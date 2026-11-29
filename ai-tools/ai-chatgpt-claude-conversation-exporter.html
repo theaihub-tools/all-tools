@@ -1,0 +1,1232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="[https://www.googletagmanager.com/gtag/js?id=G-MEQE82X4L0](https://www.googletagmanager.com/gtag/js?id=G-MEQE82X4L0)"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'G-MEQE82X4L0');
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Free AI ChatGPT / Claude Conversation Exporter Pro Online | Chat Formatter</title>
+    <meta name="description" content="Convert and export ChatGPT or Claude conversation JSON exports, multi-chat archives, and copied chat transcripts into clean Markdown (.MD), Text (.TXT), or JSON online for free in your browser.">
+    <meta name="keywords" content="chatgpt conversation exporter, claude chat exporter, export chatgpt json to markdown, format ai chat transcript, chatgpt claude backup tool">
+
+    <!-- Open Graph / Social Sharing -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Free AI ChatGPT / Claude Conversation Exporter Pro Online | The AI Hub Tools" />
+    <meta property="og:description" content="Parse ChatGPT or Claude chat exports and transcripts into clean Markdown, TXT, or JSON free in your browser." />
+    <meta property="og:url" content="[https://theaihub-tools.github.io/all-tools/ai-tools/ai-chatgpt-claude-conversation-exporter.html](https://theaihub-tools.github.io/all-tools/ai-tools/ai-chatgpt-claude-conversation-exporter.html)" />
+    <meta property="og:image" content="[https://theaihub-tools.github.io/all-tools/ai-tools/ai-chatgpt-claude-conversation-exporter-banner.jpg](https://theaihub-tools.github.io/all-tools/ai-tools/ai-chatgpt-claude-conversation-exporter-banner.jpg)" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Free AI ChatGPT / Claude Conversation Exporter Pro Online | The AI Hub Tools" />
+    <meta name="twitter:description" content="Parse ChatGPT or Claude chat exports and transcripts into clean Markdown, TXT, or JSON free in your browser." />
+    <meta name="twitter:image" content="[https://theaihub-tools.github.io/all-tools/ai-tools/ai-chatgpt-claude-conversation-exporter-banner.jpg](https://theaihub-tools.github.io/all-tools/ai-tools/ai-chatgpt-claude-conversation-exporter-banner.jpg)" />
+
+    <style>
+        :root {
+            --bg-body: #f0f2f5;
+            --bg-card: #ffffff;
+            --bg-subtle: #f8fafc;
+            --bg-result: #ebf8ff;
+            --bg-mode: #f1f5f9;
+            --text-main: #1a202c;
+            --text-body: #2d3748;
+            --text-muted: #4a5568;
+            --text-light: #718096;
+            --border-color: #cbd5e0;
+            --border-soft: #e2e8f0;
+            --border-accent: #bee3f8;
+            --accent: #3182ce;
+            --accent-hover: #2b6cb0;
+            --shadow-card: 0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        body.dark-mode {
+            --bg-body: #0b0f19;
+            --bg-card: #131a2a;
+            --bg-subtle: #1b2438;
+            --bg-result: #17233b;
+            --bg-mode: #1b2438;
+            --text-main: #f1f5f9;
+            --text-body: #e2e8f0;
+            --text-muted: #94a3b8;
+            --text-light: #94a3b8;
+            --border-color: #2d3a54;
+            --border-soft: #243047;
+            --border-accent: #2b4570;
+            --accent: #3b82f6;
+            --accent-hover: #2563eb;
+            --shadow-card: 0 8px 25px rgba(0,0,0,0.45);
+        }
+
+        * {
+          box-sizing: border-box;
+          font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+          -webkit-user-select: none;
+          -moz-user-select: none;
+          -ms-user-select: none;
+          user-select: none;
+          -webkit-touch-callout: none;
+        }
+
+        input, textarea, select {
+          -webkit-user-select: auto !important;
+          -moz-user-select: auto !important;
+          user-select: auto !important;
+        }
+
+        body { background: var(--bg-body); margin: 0; padding: 20px 10px; color: var(--text-body); transition: background 0.25s ease, color 0.25s ease; }
+        html.in-iframe-mode, html.in-iframe-mode body { padding: 8px !important; overflow: hidden !important; background: transparent !important; }
+
+        .main-container { max-width: 850px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; }
+
+        .card { position: relative; background: var(--bg-card); max-width: 640px; width: 100%; padding: 24px; border-radius: 14px; box-shadow: var(--shadow-card); border: 1px solid var(--border-soft); text-align: center; margin-bottom: 30px; transition: background 0.25s ease; }
+
+        .theme-toggle-btn {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            background: var(--bg-subtle);
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            border-radius: 20px;
+            padding: 5px 11px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            transition: 0.2s;
+        }
+        .theme-toggle-btn:hover { border-color: var(--accent); }
+
+        .pro-badge {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.4px;
+            padding: 3px 10px;
+            border-radius: 999px;
+            background: rgba(49, 130, 206, 0.14);
+            color: var(--accent);
+            border: 1px solid var(--border-accent);
+            margin-bottom: 6px;
+        }
+
+        h1 { font-size: 22px; color: var(--text-main); margin-top: 4px; margin-bottom: 6px; }
+        p.subtitle { color: var(--text-muted); font-size: 13px; margin-top: 0; margin-bottom: 18px; }
+
+        .mode-selector {
+            display: flex;
+            gap: 6px;
+            margin-bottom: 14px;
+            background: var(--bg-mode);
+            padding: 4px;
+            border-radius: 8px;
+        }
+        .mode-btn {
+            flex: 1;
+            padding: 7px 8px;
+            border: none;
+            background: transparent;
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .mode-btn.active {
+            background: var(--bg-card);
+            color: var(--accent);
+            box-shadow: 0 1px 4px rgba(0,0,0,0.15);
+        }
+
+        .file-upload-strip {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 12px;
+            padding: 8px 12px;
+            background: var(--bg-subtle);
+            border: 1px dashed var(--border-color);
+            border-radius: 8px;
+            font-size: 12px;
+        }
+
+        .control-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+
+        .slot-bar, .toggle-strip {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 10px;
+            align-items: center;
+            font-size: 11px;
+        }
+
+        .toggle-strip {
+            padding: 8px 10px;
+            background: var(--bg-subtle);
+            border: 1px solid var(--border-soft);
+            border-radius: 8px;
+            justify-content: space-between;
+        }
+        .toggle-strip label {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            font-weight: 600;
+            color: var(--text-body);
+            cursor: pointer;
+        }
+
+        .mini-input, .select-field {
+            flex: 1;
+            min-width: 140px;
+            padding: 8px 10px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            background: var(--bg-subtle);
+            color: var(--text-main);
+            font-size: 12px;
+            font-weight: 600;
+            outline: none;
+        }
+        .mini-input:focus, .select-field:focus { border-color: var(--accent); }
+
+        .chat-input-area {
+            width: 100%;
+            min-height: 155px;
+            padding: 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            background: var(--bg-subtle);
+            color: var(--text-main);
+            font-size: 12px;
+            line-height: 1.55;
+            resize: vertical;
+            outline: none;
+            margin-bottom: 12px;
+            font-family: monospace;
+        }
+        .chat-input-area:focus { border-color: var(--accent); }
+
+        .action-btn-group {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        button.btn-calc { flex: 2; min-width: 180px; background: var(--accent); color: white; border: none; border-radius: 8px; padding: 12px; font-size: 15px; font-weight: bold; cursor: pointer; transition: 0.2s; }
+        button.btn-calc:hover { background: var(--accent-hover); }
+
+        button.btn-sample {
+            flex: 1;
+            min-width: 125px;
+            background: var(--bg-subtle);
+            color: var(--text-main);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 12px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        button.btn-sample:hover { border-color: var(--accent); }
+
+        #result { display: none; margin-top: 20px; padding: 16px; background: var(--bg-result); border: 1px solid var(--border-accent); border-radius: 10px; text-align: left; }
+        .res-title { font-size: 13px; color: var(--accent); font-weight: bold; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px; }
+
+        .formatted-output-box {
+            width: 100%;
+            min-height: 190px;
+            padding: 10px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            background: var(--bg-card);
+            color: var(--text-main);
+            font-size: 12px;
+            line-height: 1.6;
+            resize: vertical;
+            outline: none;
+            font-family: monospace;
+        }
+
+        .tool-pill {
+            padding: 5px 8px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-subtle);
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--text-body);
+            cursor: pointer;
+            transition: 0.15s;
+        }
+        .tool-pill:hover { border-color: var(--accent); }
+        .tool-pill.active { background: var(--accent); color: #ffffff; border-color: var(--accent); }
+
+        .pro-stats-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 6px;
+            margin-top: 10px;
+        }
+        .pro-stat-item {
+            background: var(--bg-card);
+            border: 1px solid var(--border-accent);
+            border-radius: 6px;
+            padding: 7px 4px;
+            text-align: center;
+        }
+        .pro-stat-val { font-size: 12px; font-weight: bold; color: var(--accent); }
+        .pro-stat-lbl { font-size: 9px; color: var(--text-light); text-transform: uppercase; }
+
+        .share-actions {
+            display: flex;
+            gap: 6px;
+            margin-top: 12px;
+            flex-wrap: wrap;
+        }
+        .btn-download {
+            flex: 2;
+            min-width: 110px;
+            padding: 10px 8px;
+            border: none;
+            background: #38a169;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 700;
+            color: #ffffff;
+            transition: 0.2s;
+        }
+        .btn-download:hover { background: #2f855a; }
+        .btn-share-mini {
+            flex: 1;
+            min-width: 68px;
+            padding: 10px 8px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-card);
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-body);
+            transition: 0.2s;
+        }
+        .btn-share-mini:hover { background: var(--bg-subtle); }
+
+        .seo-text { text-align: left; font-size: 12px; color: var(--text-light); margin-top: 25px; border-top: 1px solid var(--border-soft); padding-top: 15px; }
+
+        .content-section { width: 100%; padding: 24px; border-radius: 12px; background: var(--bg-card); border: 1px solid var(--border-soft); line-height: 1.7; box-shadow: 0 2px 8px rgba(0,0,0,0.04); margin-bottom: 30px; }
+        .content-section h2 { font-size: 1.3rem; margin-top: 0; color: var(--text-main); }
+        .content-section h3 { font-size: 1.1rem; margin-top: 22px; color: var(--accent); }
+        .content-section ol { padding-left: 20px; }
+        .faq-item { margin-bottom: 15px; }
+        .faq-item strong { color: var(--text-main); }
+
+        .related-box { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 12px; padding: 22px; }
+        .related-title { font-size: 16px; font-weight: 700; margin-bottom: 14px; color: var(--text-main); }
+
+        footer { width: 100%; text-align: center; padding: 25px 15px; border-top: 1px solid var(--border-soft); background-color: var(--bg-subtle); font-family: Arial, sans-serif; font-size: 14px; line-height: 1.8; color: var(--text-muted); }
+
+        .social-share-wrap {
+            margin-top: 16px;
+            padding-top: 14px;
+            border-top: 1px solid var(--border-soft);
+        }
+        .social-share-title {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--text-muted);
+            margin-bottom: 10px;
+            text-align: left;
+        }
+        .social-share-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .share-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 7px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            color: #ffffff;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            transition: opacity 0.2s ease, transform 0.1s ease;
+        }
+        .share-btn:hover { opacity: 0.9; transform: translateY(-1px); }
+        .share-whatsapp { background-color: #25D366; }
+        .share-facebook { background-color: #1877F2; }
+        .share-twitter { background-color: #000000; }
+        .share-telegram { background-color: #229ED9; }
+        .share-linkedin { background-color: #0A66C2; }
+        .share-copy { background-color: #4B5563; }
+
+        .in-iframe-mode body { background: transparent !important; padding: 8px !important; margin: 0 !important; overflow-y: hidden !important; }
+        .in-iframe-mode .main-container { max-width: 100% !important; width: 100% !important; }
+        .in-iframe-mode .card { box-shadow: none !important; border: 1px solid var(--border-soft) !important; max-width: 100% !important; margin-bottom: 0 !important; padding: 16px !important; }
+        .in-iframe-mode .content-section,
+        .in-iframe-mode footer,
+        .in-iframe-mode .container,
+        .in-iframe-mode .social-share-wrap,
+        .in-iframe-mode #auto-embed-generator { display: none !important; }
+    </style>
+</head>
+<body oncontextmenu="return false;">
+
+<div class="main-container">
+
+    <div class="card">
+        <button type="button" class="theme-toggle-btn" id="themeToggleBtn" onclick="toggleTheme()">🌙 Dark</button>
+        <div class="pro-badge">💬 SUPER INTELLIGENT • CHATGPT & CLAUDE CONVERSATION STUDIO</div>
+        <h1>AI ChatGPT / Claude Conversation Exporter</h1>
+        <p class="subtitle">Parse ChatGPT Tree JSON, Claude Exports & Copied Transcripts into Clean Markdown (.MD), Text (.TXT) or JSON — 100% Free</p>
+
+        <!-- Output Format Selector -->
+        <div class="mode-selector">
+            <button type="button" class="mode-btn active" onclick="setExportFormat('md', this)">📝 Markdown (.MD)</button>
+            <button type="button" class="mode-btn" onclick="setExportFormat('txt', this)">📄 Plain Text (.TXT)</button>
+            <button type="button" class="mode-btn" onclick="setExportFormat('json', this)">📦 Clean JSON (.JSON)</button>
+        </div>
+
+        <input type="file" id="jsonFileInput" accept=".json,.txt,.md,application/json,text/plain" style="display:none;">
+        <div class="file-upload-strip">
+            <span id="chatFileLabel">📂 Load ChatGPT / Claude JSON or Text File</span>
+            <button type="button" class="tool-pill" onclick="document.getElementById('jsonFileInput').click()">Choose File</button>
+        </div>
+
+        <div class="slot-bar">
+            <strong style="font-size:11px;">Slots:</strong>
+            <button type="button" id="chatSlot1" class="tool-pill active" onclick="selectChatSlot(1)">Slot 1</button>
+            <button type="button" id="chatSlot2" class="tool-pill" onclick="selectChatSlot(2)">Slot 2</button>
+            <button type="button" id="chatSlot3" class="tool-pill" onclick="selectChatSlot(3)">Slot 3</button>
+            <button type="button" class="tool-pill" onclick="saveChatSlot()">💾 Save</button>
+            <button type="button" class="tool-pill" onclick="clearCurrentChatSlot()">🧹 Reset Slot</button>
+            <span id="chatDraftStatus" style="font-size:11px; color:var(--text-light); margin-left:auto;">💾 Auto-draft ready</span>
+        </div>
+
+        <div class="toggle-strip">
+            <label><input type="checkbox" id="includeMsgNumbers" checked onchange="if(lastParsedMessages.length) renderFormattedOutput();"> 🔢 Message Numbers (#1)</label>
+            <label><input type="checkbox" id="includeTimestamps" onchange="if(lastParsedMessages.length) renderFormattedOutput();"> 🕒 Timestamps</label>
+        </div>
+
+        <div class="control-row" id="multiConvRow" style="display:none;">
+            <select id="multiConvSelect" class="select-field" onchange="switchArchiveConversation()"></select>
+            <button type="button" class="tool-pill" onclick="exportAllArchiveChats()">📚 Export All Chats</button>
+        </div>
+
+        <div class="control-row">
+            <select id="roleFilterSelect" class="select-field" onchange="if(lastParsedMessages.length) renderFormattedOutput();">
+                <option value="all">Filter: All Messages</option>
+                <option value="user">User / Human Only</option>
+                <option value="assistant">Assistant / AI Only</option>
+                <option value="code">Code Blocks Only (```)</option>
+                <option value="links">Links Only (http/https)</option>
+            </select>
+
+            <input type="text" id="chatSearchFilter" class="mini-input" placeholder="🔍 Filter messages by keyword..." oninput="if(lastParsedMessages.length) renderFormattedOutput();">
+        </div>
+
+        <div class="control-row">
+            <input type="text" id="customTitleInput" class="mini-input" maxlength="120" placeholder="Custom conversation title (optional)...">
+            <input type="text" id="customExportNameInput" class="mini-input" maxlength="80" value="ai-conversation-export" placeholder="Custom export file name...">
+        </div>
+
+        <textarea id="rawChatInput" class="chat-input-area" maxlength="1000000" placeholder="Paste ChatGPT export JSON, Claude chat JSON, or copied conversation text (User: ... / Assistant: ...) here..." oninput="saveChatDraftAuto()"></textarea>
+
+        <div class="action-btn-group">
+            <button type="button" class="btn-calc" onclick="parseAndExportChat()">⚡ Format & Export Chat</button>
+            <button type="button" class="btn-sample" onclick="loadSampleConversation()">🧪 Sample Chat</button>
+        </div>
+
+        <div id="result">
+            <div class="res-title">
+                <span>✅ Formatted Conversation:</span>
+                <button type="button" onclick="copyFormattedChat(this)" class="tool-pill" style="border-color: var(--accent); color: var(--accent);">📋 Copy Output</button>
+            </div>
+
+            <textarea id="formattedChatOutput" class="formatted-output-box" placeholder="Formatted conversation will appear here..."></textarea>
+
+            <div class="pro-stats-grid">
+                <div class="pro-stat-item">
+                    <div class="pro-stat-val" id="statMsgCount">0</div>
+                    <div class="pro-stat-lbl">Messages</div>
+                </div>
+                <div class="pro-stat-item">
+                    <div class="pro-stat-val" id="statUserTurns">0</div>
+                    <div class="pro-stat-lbl">User Turns</div>
+                </div>
+                <div class="pro-stat-item">
+                    <div class="pro-stat-val" id="statAiTurns">0</div>
+                    <div class="pro-stat-lbl">AI Turns</div>
+                </div>
+                <div class="pro-stat-item">
+                    <div class="pro-stat-val" id="statWordCount">0</div>
+                    <div class="pro-stat-lbl">Words</div>
+                </div>
+                <div class="pro-stat-item">
+                    <div class="pro-stat-val" id="statCharCount">0</div>
+                    <div class="pro-stat-lbl">Chars</div>
+                </div>
+            </div>
+
+            <div class="share-actions">
+                <button type="button" class="btn-download" onclick="downloadFormattedChat()">⬇️ Download File</button>
+                <button type="button" class="btn-share-mini" onclick="copyFormattedChat(this)">📋 Copy</button>
+                <button type="button" class="btn-share-mini" onclick="resetChatExporter()">🗑️ Clear</button>
+            </div>
+        </div>
+
+        <!-- Comprehensive Social Share Buttons -->
+        <div class="social-share-wrap" id="socialShareSection">
+            <div class="social-share-title">🔗 Share this tool:</div>
+            <div class="social-share-buttons">
+                <a href="#" class="share-btn share-whatsapp" onclick="shareToPlatform('whatsapp'); return false;">💬 WhatsApp</a>
+                <a href="#" class="share-btn share-facebook" onclick="shareToPlatform('facebook'); return false;">📘 Facebook</a>
+                <a href="#" class="share-btn share-twitter" onclick="shareToPlatform('twitter'); return false;">✖ Twitter / X</a>
+                <a href="#" class="share-btn share-telegram" onclick="shareToPlatform('telegram'); return false;">✈ Telegram</a>
+                <a href="#" class="share-btn share-linkedin" onclick="shareToPlatform('linkedin'); return false;">💼 LinkedIn</a>
+                <button class="share-btn share-copy" onclick="copyPageLink(this);">📋 Copy Link</button>
+            </div>
+        </div>
+
+        <div class="seo-text">
+            <strong>ChatGPT & Claude Conversation Exporter Features:</strong>
+            <ul>
+                <li>Parses ChatGPT Tree JSON (current_node & parent chain), Multi-Chat Archives, Batch Archive Export, Claude Exports & Standard Chat JSON</li>
+                <li>Also Formats Copied Transcript Text (User / Human / Assistant / Claude Labels + Question Heuristics) & Filters Out Internal Tool/System Noise</li>
+                <li>Multi-Slot Drafts (Slot 1/2/3), Slot Reset, Custom Title & File Name, Message Numbering, Optional Timestamps & Words/Chars Analytics</li>
+                <li>Live Filter (All / User / AI / Code Blocks / Links), Keyword Filter & Output as Markdown (.MD), Text (.TXT), or Clean JSON</li>
+            </ul>
+        </div>
+
+        <!-- Automatic "Copy Embed Code" Box -->
+        <div id="auto-embed-generator"></div>
+    </div>
+
+    <!-- SEO Content Section -->
+    <section class="content-section">
+        <h2>Free AI ChatGPT / Claude Conversation Exporter — The AI Hub Tools</h2>
+        <p>The free Online AI ChatGPT / Claude Conversation Exporter by The AI Hub Tools helps you turn exported AI conversation JSON files, multi-chat archives, or copied chat transcripts into clean, readable Markdown (.MD), Plain Text (.TXT), or normalized JSON (.JSON) directly inside your browser.</p>
+
+        <h3>How to Use This Tool</h3>
+        <ol>
+            <li><strong>Paste or Upload Chat Data:</strong> Paste ChatGPT/Claude JSON or copied chat text, or upload a <code>.json</code> / <code>.txt</code> / <code>.md</code> file (or click "Sample Chat").</li>
+            <li><strong>Filter Roles, Archives & Keywords:</strong> Choose a conversation or export all archive chats at once, save across Slot 1–3, set a custom title/file name, and filter by All/User/AI/Code/Links or keyword.</li>
+            <li><strong>Select Output Format:</strong> Pick Markdown (.MD), Plain Text (.TXT), or Clean JSON (.JSON) and click "Format & Export Chat".</li>
+            <li><strong>Copy or Download:</strong> Copy the formatted conversation to clipboard or download the file.</li>
+        </ol>
+
+        <h3>Frequently Asked Questions (FAQs)</h3>
+        <div class="faq-item">
+            <p><strong>1. Does this read private tabs automatically?</strong><br>
+            No. For privacy and browser security, it processes only the JSON or text you paste or upload locally in your browser.</p>
+        </div>
+        <div class="faq-item">
+            <p><strong>2. Which export formats are supported?</strong><br>
+            You can convert and download your parsed conversation as Markdown (<code>.md</code>), Plain Text (<code>.txt</code>), or Clean JSON (<code>.json</code>).</p>
+        </div>
+        <div class="faq-item">
+            <p><strong>3. Can I extract only code blocks or links from a long chat?</strong><br>
+            Yes! Choose <strong>Code Blocks Only</strong> or <strong>Links Only</strong> in the filter dropdown to pull out code snippets or URLs quickly.</p>
+        </div>
+    </section>
+
+</div>
+
+<footer>
+    <p style="margin: 0 0 10px 0;">
+        &copy; 2026 <strong>The AI Hub Tools</strong>. All rights reserved.
+    </p>
+    <p style="margin: 0;">
+        <a href="../index.html" style="color: #007bff; text-decoration: none; margin: 0 8px;">Home</a> |
+        <a href="../about.html" style="color: #007bff; text-decoration: none; margin: 0 8px;">About Us</a> |
+        <a href="../contact.html" style="color: #007bff; text-decoration: none; margin: 0 8px;">Contact Us</a> |
+        <a href="../privacy-policy.html" style="color: #007bff; text-decoration: none; margin: 0 8px;">Privacy Policy</a> |
+        <a href="../terms.html" style="color: #007bff; text-decoration: none; margin: 0 8px;">Terms & Conditions</a>
+    </p>
+</footer>
+
+<!-- Hardened Security Shield & Dark / Light Mode -->
+<script>
+(function(){
+    'use strict';
+
+    if (localStorage.getItem('aihub_theme') === 'dark') {
+        document.body.classList.add('dark-mode');
+        const btn = document.getElementById('themeToggleBtn');
+        if (btn) btn.textContent = '☀️ Light';
+    }
+
+    const allowedHosts = ['theaihub-tools.github.io', 'localhost', '127.0.0.1', ''];
+    const currentHost = window.location.hostname;
+    if (currentHost && !allowedHosts.includes(currentHost) && !currentHost.endsWith('.github.io')) {
+        window.location.replace('https://theaihub-tools.github.io/all-tools/ai-tools/ai-chatgpt-claude-conversation-exporter.html');
+    }
+
+    document.addEventListener('keydown', function(e) {
+        const k = (e.key || '').toUpperCase();
+        if (
+            e.key === 'F12' ||
+            (e.ctrlKey && e.shiftKey && ['I', 'J', 'C', 'K'].includes(k)) ||
+            (e.ctrlKey && ['U', 'S', 'P'].includes(k)) ||
+            (e.metaKey && e.altKey && ['I', 'J', 'U', 'C'].includes(k))
+        ) {
+            e.preventDefault();
+            e.stopPropagation();
+            return false;
+        }
+    }, true);
+})();
+
+function toggleTheme() {
+    const isDark = document.body.classList.toggle('dark-mode');
+    const btn = document.getElementById('themeToggleBtn');
+    btn.textContent = isDark ? '☀️ Light' : '🌙 Dark';
+    localStorage.setItem('aihub_theme', isDark ? 'dark' : 'light');
+}
+</script>
+
+<!-- Client-side Super Intelligent ChatGPT & Claude Conversation Exporter Engine -->
+<script>
+(function() {
+    'use strict';
+
+    const DRAFT_KEY = 'aihub_chat_exporter_draft_v1';
+    const SLOTS_KEY = 'aihub_chat_exporter_slots_v1';
+
+    let exportFormat = 'md';
+    let lastParsedTitle = 'AI Conversation Export';
+    let lastParsedMessages = [];
+    let archiveConversations = [];
+    let lastParseTs = 0;
+    let activeChatSlot = 1;
+
+    const rawChatInput = document.getElementById('rawChatInput');
+    const formattedChatOutput = document.getElementById('formattedChatOutput');
+    const jsonFileInput = document.getElementById('jsonFileInput');
+    const multiConvRow = document.getElementById('multiConvRow');
+    const multiConvSelect = document.getElementById('multiConvSelect');
+    const chatDraftStatus = document.getElementById('chatDraftStatus');
+    const customTitleInput = document.getElementById('customTitleInput');
+
+    function sanitizeFileName(raw) {
+        const cleaned = String(raw || 'ai-conversation-export')
+            .replace(/[\\/:*?"<>|]+/g, '-')
+            .replace(/\s+/g, '-')
+            .replace(/^-+|-+$/g, '');
+        return cleaned || 'ai-conversation-export';
+    }
+
+    function getSlotsStore() {
+        try {
+            return JSON.parse(localStorage.getItem(SLOTS_KEY) || '{}');
+        } catch (e) {
+            return {};
+        }
+    }
+
+    function setSlotsStore(obj) {
+        try {
+            localStorage.setItem(SLOTS_KEY, JSON.stringify(obj));
+        } catch (e) {}
+    }
+
+    window.saveChatDraftAuto = function() {
+        try {
+            const val = rawChatInput.value || '';
+            localStorage.setItem(DRAFT_KEY, val);
+            const store = getSlotsStore();
+            store[activeChatSlot] = val;
+            setSlotsStore(store);
+            chatDraftStatus.textContent = `💾 Auto-saved (Slot ${activeChatSlot})`;
+        } catch (e) {}
+    };
+
+    window.selectChatSlot = function(slotNum) {
+        activeChatSlot = slotNum;
+        [1, 2, 3].forEach(n => {
+            const btn = document.getElementById('chatSlot' + n);
+            if (btn) btn.classList.toggle('active', n === slotNum);
+        });
+        const store = getSlotsStore();
+        if (store[slotNum] !== undefined) {
+            rawChatInput.value = store[slotNum];
+            chatDraftStatus.textContent = `📂 Loaded Slot ${slotNum}`;
+        } else {
+            chatDraftStatus.textContent = `📝 Slot ${slotNum} selected`;
+        }
+    };
+
+    window.saveChatSlot = function() {
+        const store = getSlotsStore();
+        store[activeChatSlot] = rawChatInput.value || '';
+        setSlotsStore(store);
+        chatDraftStatus.textContent = `💾 Saved to Slot ${activeChatSlot}`;
+    };
+
+    window.clearCurrentChatSlot = function() {
+        const store = getSlotsStore();
+        delete store[activeChatSlot];
+        setSlotsStore(store);
+        rawChatInput.value = '';
+        saveChatDraftAuto();
+        chatDraftStatus.textContent = `🧹 Slot ${activeChatSlot} reset`;
+    };
+
+    window.setExportFormat = function(fmt, btn) {
+        exportFormat = fmt;
+        document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
+        if (btn) btn.classList.add('active');
+        if (lastParsedMessages.length) renderFormattedOutput();
+    };
+
+    jsonFileInput.addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        if (file.size > 25 * 1024 * 1024) {
+            alert('Please choose a file under 25MB.');
+            return;
+        }
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+            rawChatInput.value = String(ev.target.result || '');
+            document.getElementById('chatFileLabel').textContent = `📄 ${file.name}`;
+            saveChatDraftAuto();
+            parseAndExportChat();
+        };
+        reader.readAsText(file);
+    });
+
+    window.loadSampleConversation = function() {
+        const sample = JSON.stringify({
+            title: "Content Strategy & Workflow Planning",
+            messages: [
+                { role: "user", timestamp: "2026-11-29 10:00", content: "How can I organize my daily creative tasks and keep drafts clean? Check https://example.com" },
+                { role: "assistant", timestamp: "2026-11-29 10:01", content: "Use numbered slots for active drafts, keep a clear checklist, and export important notes.\n```js\nconst saveDraft = (slot, txt) => localStorage.setItem('slot_' + slot, txt);\n```" },
+                { role: "user", timestamp: "2026-11-29 10:02", content: "Should I save summaries in JSON as well?" },
+                { role: "assistant", timestamp: "2026-11-29 10:02", content: "Yes, JSON is great for structured backups and easy reuse across tools." }
+            ]
+        }, null, 2);
+        rawChatInput.value = sample;
+        saveChatDraftAuto();
+        parseAndExportChat();
+    };
+
+    function normalizeRole(rawRole) {
+        const r = String(rawRole || '').toLowerCase().trim();
+        if (['user', 'human', 'prompt'].includes(r)) return 'user';
+        if (['assistant', 'ai', 'claude', 'chatgpt', 'model', 'response'].includes(r)) return 'assistant';
+        return 'other';
+    }
+
+    function formatTimestamp(rawTs) {
+        if (!rawTs) return '';
+        if (typeof rawTs === 'number' && isFinite(rawTs)) {
+            const ms = rawTs < 1e12 ? rawTs * 1000 : rawTs;
+            const d = new Date(ms);
+            if (!isNaN(d.getTime())) return d.toISOString().replace('T', ' ').slice(0, 19);
+        }
+        return String(rawTs).trim();
+    }
+
+    function extractSingleConversationFromJson(data) {
+        const out = [];
+        const title = (data && (data.title || data.name)) || 'AI Conversation Export';
+
+        if (data && data.mapping && typeof data.mapping === 'object') {
+            const mapping = data.mapping;
+            const visited = new Set();
+            const chain = [];
+
+            let currId = data.current_node || null;
+            if (!currId) {
+                for (const [k, node] of Object.entries(mapping)) {
+                    if (node && node.message && node.message.content) {
+                        currId = k;
+                    }
+                }
+            }
+
+            while (currId && mapping[currId] && !visited.has(currId)) {
+                visited.add(currId);
+                chain.push(mapping[currId]);
+                currId = mapping[currId].parent || null;
+            }
+
+            chain.reverse();
+
+            for (const node of chain) {
+                const msg = node && node.message;
+                if (!msg || !msg.author || !msg.content) continue;
+                const role = normalizeRole(msg.author.role);
+                if (role === 'other') continue;
+                const parts = Array.isArray(msg.content.parts) ? msg.content.parts : [];
+                const text = parts
+                    .map(p => (typeof p === 'string' ? p : ((p && (p.text || p.content)) ? String(p.text || p.content) : '')))
+                    .join('\n')
+                    .trim();
+                if (text) {
+                    out.push({
+                        role,
+                        timestamp: formatTimestamp(msg.create_time),
+                        content: text
+                    });
+                }
+            }
+
+            if (out.length) return { title, messages: out };
+        }
+
+        const list = Array.isArray(data)
+            ? data
+            : (data && (data.messages || data.chat_messages || data.conversation || []));
+
+        if (Array.isArray(list)) {
+            for (const item of list) {
+                if (!item || typeof item !== 'object') continue;
+                const role = normalizeRole(item.role || item.sender || item.author);
+                if (role === 'other') continue;
+
+                let text = '';
+                if (typeof item.content === 'string') {
+                    text = item.content;
+                } else if (typeof item.text === 'string') {
+                    text = item.text;
+                } else if (Array.isArray(item.content)) {
+                    text = item.content
+                        .map(block => (typeof block === 'string' ? block : (block && block.text) || ''))
+                        .join('\n');
+                }
+                text = String(text || '').trim();
+                if (text) {
+                    out.push({
+                        role,
+                        timestamp: formatTimestamp(item.timestamp || item.created_at || item.create_time),
+                        content: text
+                    });
+                }
+            }
+        }
+
+        return { title, messages: out };
+    }
+
+    function extractMessagesFromPlainText(rawText) {
+        const lines = String(rawText || '').split(/\r?\n/);
+        const messages = [];
+        let currentRole = null;
+        let buffer = [];
+
+        const rolePattern = /^(user|human|assistant|ai|claude|chatgpt)\s*:\s*(.*)$/i;
+
+        for (const line of lines) {
+            const match = line.match(rolePattern);
+            if (match) {
+                if (currentRole && buffer.length) {
+                    messages.push({ role: currentRole, timestamp: '', content: buffer.join('\n').trim() });
+                }
+                currentRole = normalizeRole(match[1]);
+                buffer = match[2] ? [match[2]] : [];
+            } else {
+                if (currentRole) buffer.push(line);
+            }
+        }
+
+        if (currentRole && buffer.length) {
+            messages.push({ role: currentRole, timestamp: '', content: buffer.join('\n').trim() });
+        }
+
+        if (!messages.length && rawText.trim()) {
+            const blocks = rawText.trim().split(/\n\s*\n/);
+            if (blocks.length >= 2) {
+                blocks.forEach((blk, i) => {
+                    const trimmed = blk.trim();
+                    if (!trimmed) return;
+                    const inferredRole = (i % 2 === 0 && trimmed.length < 280) ? 'user' : 'assistant';
+                    messages.push({ role: inferredRole, timestamp: '', content: trimmed });
+                });
+            } else {
+                messages.push({ role: 'assistant', timestamp: '', content: rawText.trim() });
+            }
+        }
+
+        return { title: 'Parsed Chat Transcript', messages };
+    }
+
+    function extractCodeBlocksFromText(text) {
+        const matches = [...String(text || '').matchAll(/```[\s\S]*?```/g)];
+        return matches.map(m => m[0].trim()).join('\n\n');
+    }
+
+    function extractLinksFromText(text) {
+        const matches = String(text || '').match(/https?:\/\/[^\s)\]]+/gi) || [];
+        return [...new Set(matches)].join('\n');
+    }
+
+    function getFilteredMessages(sourceList) {
+        const baseList = sourceList || lastParsedMessages;
+        const filterOpt = document.getElementById('roleFilterSelect').value;
+        const kw = (document.getElementById('chatSearchFilter').value || '').toLowerCase().trim();
+
+        const mapped = [];
+        for (const m of baseList) {
+            if (filterOpt === 'user' && m.role !== 'user') continue;
+            if (filterOpt === 'assistant' && m.role !== 'assistant') continue;
+
+            let content = m.content;
+            if (filterOpt === 'code') {
+                content = extractCodeBlocksFromText(content);
+                if (!content) continue;
+            } else if (filterOpt === 'links') {
+                content = extractLinksFromText(content);
+                if (!content) continue;
+            }
+
+            if (kw && !content.toLowerCase().includes(kw)) continue;
+            mapped.push({ ...m, content });
+        }
+        return mapped;
+    }
+
+    function formatConversationBlock(title, msgs) {
+        const showNum = document.getElementById('includeMsgNumbers').checked;
+        const showTime = document.getElementById('includeTimestamps').checked;
+
+        if (exportFormat === 'json') {
+            return JSON.stringify({
+                title,
+                totalMessages: msgs.length,
+                messages: msgs.map((m, i) => ({
+                    index: i + 1,
+                    role: m.role,
+                    ...(showTime && m.timestamp ? { timestamp: m.timestamp } : {}),
+                    content: m.content
+                }))
+            }, null, 2);
+        }
+
+        if (exportFormat === 'txt') {
+            return [
+                `${title}`,
+                '========================================',
+                ...msgs.map((m, i) => {
+                    const roleLbl = m.role === 'user' ? 'User' : 'Assistant';
+                    const prefix = showNum ? `#${i + 1} ${roleLbl}` : roleLbl;
+                    const timePart = showTime && m.timestamp ? ` (${m.timestamp})` : '';
+                    return `${prefix}${timePart}:\n${m.content}\n`;
+                })
+            ].join('\n');
+        }
+
+        return [
+            `# ${title}`,
+            '',
+            ...msgs.map((m, i) => {
+                const roleLbl = m.role === 'user' ? 'User' : 'Assistant';
+                const prefix = showNum ? `#${i + 1} ${roleLbl}` : roleLbl;
+                const timePart = showTime && m.timestamp ? ` *(${m.timestamp})*` : '';
+                return `### ${prefix}${timePart}\n\n${m.content}\n`;
+            })
+        ].join('\n');
+    }
+
+    function renderFormattedOutput() {
+        const activeTitle = (customTitleInput.value || '').trim() || lastParsedTitle;
+        const filtered = getFilteredMessages(lastParsedMessages);
+        const userCount = filtered.filter(m => m.role === 'user').length;
+        const aiCount = filtered.filter(m => m.role === 'assistant').length;
+
+        document.getElementById('statMsgCount').textContent = String(filtered.length);
+        document.getElementById('statUserTurns').textContent = String(userCount);
+        document.getElementById('statAiTurns').textContent = String(aiCount);
+
+        formattedChatOutput.value = formatConversationBlock(activeTitle, filtered);
+
+        const outTxt = formattedChatOutput.value || '';
+        const words = outTxt.trim() ? outTxt.trim().split(/\s+/).length : 0;
+        document.getElementById('statWordCount').textContent = String(words);
+        document.getElementById('statCharCount').textContent = String(outTxt.length);
+    }
+
+    window.exportAllArchiveChats = function() {
+        if (!archiveConversations.length) return;
+        const allItems = [];
+        let totalMsgs = 0;
+
+        archiveConversations.forEach((conv, idx) => {
+            const single = extractSingleConversationFromJson(conv);
+            const filtered = getFilteredMessages(single.messages || []);
+            totalMsgs += filtered.length;
+            allItems.push({
+                title: single.title || `Conversation ${idx + 1}`,
+                messages: filtered
+            });
+        });
+
+        if (exportFormat === 'json') {
+            formattedChatOutput.value = JSON.stringify({
+                archiveConversations: allItems.length,
+                totalMessages: totalMsgs,
+                conversations: allItems
+            }, null, 2);
+        } else {
+            formattedChatOutput.value = allItems
+                .map(c => formatConversationBlock(c.title, c.messages))
+                .join('\n\n----------------------------------------\n\n');
+        }
+
+        document.getElementById('statMsgCount').textContent = String(totalMsgs);
+        document.getElementById('statUserTurns').textContent = '—';
+        document.getElementById('statAiTurns').textContent = '—';
+        const outTxt = formattedChatOutput.value || '';
+        document.getElementById('statWordCount').textContent = String(outTxt.trim() ? outTxt.trim().split(/\s+/).length : 0);
+        document.getElementById('statCharCount').textContent = String(outTxt.length);
+        document.getElementById('result').style.display = 'block';
+    };
+
+    window.switchArchiveConversation = function() {
+        const idx = parseInt(multiConvSelect.value, 10);
+        if (!isNaN(idx) && archiveConversations[idx]) {
+            const single = extractSingleConversationFromJson(archiveConversations[idx]);
+            lastParsedTitle = single.title || `Conversation ${idx + 1}`;
+            lastParsedMessages = single.messages || [];
+            renderFormattedOutput();
+        }
+    };
+
+    window.parseAndExportChat = function() {
+        const now = Date.now();
+        if (now - lastParseTs < 150) return;
+        lastParseTs = now;
+
+        const raw = (rawChatInput.value || '').trim();
+        if (!raw) {
+            alert('Please paste conversation JSON or text first.');
+            return;
+        }
+
+        archiveConversations = [];
+        multiConvRow.style.display = 'none';
+
+        let parsed = null;
+        if (raw.startsWith('{') || raw.startsWith('[')) {
+            try {
+                const jsonObj = JSON.parse(raw);
+                if (Array.isArray(jsonObj) && jsonObj.length > 0 && jsonObj[0] && (jsonObj[0].mapping || jsonObj[0].chat_messages || jsonObj[0].messages)) {
+                    archiveConversations = jsonObj;
+                    multiConvSelect.innerHTML = '';
+                    jsonObj.forEach((conv, idx) => {
+                        const opt = document.createElement('option');
+                        opt.value = String(idx);
+                        opt.textContent = `${idx + 1}. ${(conv && (conv.title || conv.name)) || 'Untitled Chat'}`;
+                        multiConvSelect.appendChild(opt);
+                    });
+                    multiConvRow.style.display = 'flex';
+                    parsed = extractSingleConversationFromJson(jsonObj[0]);
+                } else {
+                    parsed = extractSingleConversationFromJson(jsonObj);
+                }
+            } catch (e) {
+                parsed = extractMessagesFromPlainText(raw);
+            }
+        } else {
+            parsed = extractMessagesFromPlainText(raw);
+        }
+
+        lastParsedTitle = parsed.title || 'AI Conversation Export';
+        lastParsedMessages = parsed.messages || [];
+
+        renderFormattedOutput();
+        document.getElementById('result').style.display = 'block';
+    };
+
+    window.copyFormattedChat = function(btn) {
+        const text = formattedChatOutput.value || '';
+        if (!text.trim()) return;
+        navigator.clipboard.writeText(text).then(() => {
+            const orig = btn.textContent;
+            btn.textContent = '✓ Copied';
+            setTimeout(() => { btn.textContent = orig; }, 1800);
+        });
+    };
+
+    window.downloadFormattedChat = function() {
+        const text = formattedChatOutput.value || '';
+        if (!text.trim()) return;
+        const baseName = sanitizeFileName(document.getElementById('customExportNameInput').value);
+        const ext = exportFormat === 'json' ? 'json' : (exportFormat === 'txt' ? 'txt' : 'md');
+        const mime = exportFormat === 'json' ? 'application/json;charset=utf-8' : 'text/plain;charset=utf-8';
+        const blob = new Blob([text], { type: mime });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.download = `${baseName}.${ext}`;
+        a.href = url;
+        a.click();
+        URL.revokeObjectURL(url);
+    };
+
+    window.resetChatExporter = function() {
+        rawChatInput.value = '';
+        formattedChatOutput.value = '';
+        jsonFileInput.value = '';
+        customTitleInput.value = '';
+        archiveConversations = [];
+        multiConvRow.style.display = 'none';
+        document.getElementById('chatFileLabel').textContent = '📂 Load ChatGPT / Claude JSON or Text File';
+        lastParsedMessages = [];
+        document.getElementById('statMsgCount').textContent = '0';
+        document.getElementById('statUserTurns').textContent = '0';
+        document.getElementById('statAiTurns').textContent = '0';
+        document.getElementById('statWordCount').textContent = '0';
+        document.getElementById('statCharCount').textContent = '0';
+        document.getElementById('result').style.display = 'none';
+        try { localStorage.removeItem(DRAFT_KEY); } catch (e) {}
+        chatDraftStatus.textContent = '💾 Cleared';
+    };
+
+    try {
+        const savedDraft = localStorage.getItem(DRAFT_KEY);
+        if (savedDraft && savedDraft.trim()) {
+            rawChatInput.value = savedDraft;
+            chatDraftStatus.textContent = '♻️ Draft restored';
+        }
+    } catch (e) {}
+})();
+</script>
+
+<script>
+    function shareToPlatform(platform) {
+        var url = encodeURIComponent(window.location.href);
+        var title = encodeURIComponent(document.title + " - Format and export AI conversations online for free:");
+        var shareUrl = "";
+
+        switch(platform) {
+            case 'whatsapp':
+                shareUrl = "https://api.whatsapp.com/send?text=" + title + "%20" + url;
+                break;
+            case 'facebook':
+                shareUrl = "https://www.facebook.com/sharer/sharer.php?u=" + url;
+                break;
+            case 'twitter':
+                shareUrl = "https://twitter.com/intent/tweet?text=" + title + "&url=" + url;
+                break;
+            case 'telegram':
+                shareUrl = "https://t.me/share/url?url=" + url + "&text=" + title;
+                break;
+            case 'linkedin':
+                shareUrl = "https://www.linkedin.com/sharing/share-offsite/?url=" + url;
+                break;
+        }
+
+        if (shareUrl) {
+            window.open(shareUrl, '_blank', 'noopener,noreferrer,width=600,height=450');
+        }
+    }
+
+    function copyPageLink(buttonElement) {
+        navigator.clipboard.writeText(window.location.href).then(function() {
+            var originalText = buttonElement.innerText;
+            buttonElement.innerText = "Copied! ✓";
+            setTimeout(function() {
+                buttonElement.innerText = originalText;
+            }, 2000);
+        }).catch(function() {
+            alert("Could not copy link. Please copy the URL from browser address bar.");
+        });
+    }
+
+    (function() {
+      var target = document.getElementById("auto-embed-generator");
+      if (!target) return;
+
+      var currentUrl = window.location.href.split('?')[0];
+      var domainUrl = window.location.origin;
+      var rootPath = "https://theaihub-tools.github.io/all-tools/";
+      var brandName = "AI ChatGPT / Claude Conversation Exporter Pro — The AI Hub Tools";
+
+      var embedSnippet = '<div class="tool-embed-box" data-tool-url="' + currentUrl + '" data-height="680px" data-brand-name="' + brandName + '" data-brand-url="' + domainUrl + '"></div>\n' +
+                         '<script src="' + rootPath + 'iframe.js" defer><\/script>';
+
+      target.innerHTML =
+        '<div style="margin-top: 25px; padding: 14px; border: 1px dashed var(--border-color); border-radius: 8px; background: var(--bg-subtle); font-family: inherit; text-align: left;">' +
+          '<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">' +
+            '<strong style="font-size: 13px; color: var(--text-main);">💻 Embed this tool on your website:</strong>' +
+            '<button id="autoCopyBtn" style="padding: 6px 12px; background: var(--accent); color: #fff; border: none; border-radius: 6px; cursor: pointer; font-size: 12px; font-weight: 600; transition: 0.2s;">Copy Embed Code</button>' +
+          '</div>' +
+          '<textarea id="autoEmbedText" readonly style="width: 100%; height: 65px; font-size: 12px; font-family: monospace; padding: 8px; border: 1px solid var(--border-color); border-radius: 6px; resize: none; background: var(--bg-card); box-sizing: border-box; color: var(--text-muted);">' +
+            embedSnippet +
+          '</textarea>' +
+        '</div>';
+
+      document.getElementById("autoCopyBtn").addEventListener("click", function() {
+        var textArea = document.getElementById("autoEmbedText");
+        textArea.select();
+        textArea.setSelectionRange(0, 99999);
+        navigator.clipboard.writeText(textArea.value);
+
+        var btn = this;
+        btn.innerText = "Copied! ✓";
+        btn.style.background = "#38a169";
+
+        setTimeout(function() {
+          btn.innerText = "Copy Embed Code";
+          btn.style.background = "var(--accent)";
+        }, 2200);
+      });
+    })();
+</script>
+
+<!-- Related AI & Utility Tools Section -->
+<div class="container" style="margin-top: 30px; margin-bottom: 30px;">
+  <div class="related-box">
+    <h3 class="related-title">
+      🤖 Related AI & Utility Tools:
+    </h3>
+    <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+      <a href="ai-watermark-cleaner.html" style="padding: 8px 14px; background: rgba(147, 51, 234, 0.12); color: #a855f7; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600;">🛡️ AI Watermark Cleaner</a>
+      <a href="ai-text-humanizer.html" style="padding: 8px 14px; background: rgba(147, 51, 234, 0.12); color: #a855f7; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600;">✍️ AI Text Humanizer</a>
+      <a href="../index.html" style="padding: 8px 14px; background: #9333ea; color: #ffffff; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600;">← All Tools</a>
+      <a href="https://api.whatsapp.com/send?text=" onclick="this.href='https://api.whatsapp.com/send?text=' + encodeURIComponent('Check out this useful tool: ' + document.title + ' - ' + window.location.href);" target="_blank" style="padding: 8px 14px; background: #25D366; color: #ffffff; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600; display: inline-flex; align-items: center; gap: 6px;">💬 Share on WhatsApp</a>
+    </div>
+  </div>
+</div>
+
+<!-- All 6 External Scripts Linked from Root Folder (Short Relative Paths) -->
+<script src="../translator.js"></script>
+<script src="../share-buttons.js"></script>
+<script src="../schema.js"></script>
+<script src="../tool-embed.js" defer></script>
+<script src="../coffee.js" defer></script>
+<script src="../trust-badge.js" defer></script>
+
+</body>
+</html>
