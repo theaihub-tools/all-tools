@@ -1,0 +1,1066 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-MEQE82X4L0"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'G-MEQE82X4L0');
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Free AI Text to Speech Natural Voice Generator Pro Online | Speech Studio</title>
+    <meta name="description" content="Convert text to natural speech online for free with customizable voice selection, smart chunked playback for long text, multi-slot script drafts, pause controls, speech speed, pitch, pause/resume controls, Hindi & English support, and browser privacy.">
+    <meta name="keywords" content="ai text to speech, natural voice generator, text to speech online free, hindi text to speech, voice synthesizer online">
+
+    <!-- Open Graph / Social Sharing -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Free AI Text to Speech Natural Voice Generator Pro Online | The AI Hub Tools" />
+    <meta property="og:description" content="Turn text into natural spoken voice with speed and pitch controls, long-text smart queue, multi-slot drafts, pause/resume, and Hindi & English voice options free in your browser." />
+    <meta property="og:url" content="https://theaihub-tools.github.io/all-tools/ai-tools/ai-text-to-speech.html" />
+    <meta property="og:image" content="https://theaihub-tools.github.io/all-tools/ai-tools/ai-text-to-speech-banner.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Free AI Text to Speech Natural Voice Generator Online | The AI Hub Tools" />
+    <meta name="twitter:description" content="Turn text into natural spoken voice with speed and pitch controls, pause/resume, and Hindi & English voice options free in your browser." />
+    <meta name="twitter:image" content="https://theaihub-tools.github.io/all-tools/ai-tools/ai-text-to-speech-banner.jpg" />
+
+    <style>
+        :root {
+            --bg-body: #f0f2f5;
+            --bg-card: #ffffff;
+            --bg-subtle: #f8fafc;
+            --bg-result: #ebf8ff;
+            --bg-mode: #f1f5f9;
+            --text-main: #1a202c;
+            --text-body: #2d3748;
+            --text-muted: #4a5568;
+            --text-light: #718096;
+            --border-color: #cbd5e0;
+            --border-soft: #e2e8f0;
+            --border-accent: #bee3f8;
+            --accent: #3182ce;
+            --accent-hover: #2b6cb0;
+            --shadow-card: 0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        body.dark-mode {
+            --bg-body: #0b0f19;
+            --bg-card: #131a2a;
+            --bg-subtle: #1b2438;
+            --bg-result: #17233b;
+            --bg-mode: #1b2438;
+            --text-main: #f1f5f9;
+            --text-body: #e2e8f0;
+            --text-muted: #94a3b8;
+            --text-light: #94a3b8;
+            --border-color: #2d3a54;
+            --border-soft: #243047;
+            --border-accent: #2b4570;
+            --accent: #3b82f6;
+            --accent-hover: #2563eb;
+            --shadow-card: 0 8px 25px rgba(0,0,0,0.45);
+        }
+
+        * {
+          box-sizing: border-box;
+          font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+          -webkit-user-select: none;
+          -moz-user-select: none;
+          -ms-user-select: none;
+          user-select: none;
+          -webkit-touch-callout: none;
+        }
+
+        input, textarea, select {
+          -webkit-user-select: auto !important;
+          -moz-user-select: auto !important;
+          user-select: auto !important;
+        }
+
+        body { background: var(--bg-body); margin: 0; padding: 20px 10px; color: var(--text-body); transition: background 0.25s ease, color 0.25s ease; }
+        html.in-iframe-mode, html.in-iframe-mode body { padding: 8px !important; overflow: hidden !important; background: transparent !important; }
+
+        .main-container { max-width: 850px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; }
+
+        .card { position: relative; background: var(--bg-card); max-width: 640px; width: 100%; padding: 24px; border-radius: 14px; box-shadow: var(--shadow-card); border: 1px solid var(--border-soft); text-align: center; margin-bottom: 30px; transition: background 0.25s ease; }
+
+        .theme-toggle-btn {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            background: var(--bg-subtle);
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            border-radius: 20px;
+            padding: 5px 11px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            transition: 0.2s;
+        }
+        .theme-toggle-btn:hover { border-color: var(--accent); }
+
+        .pro-badge {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.4px;
+            padding: 3px 10px;
+            border-radius: 999px;
+            background: rgba(49, 130, 206, 0.14);
+            color: var(--accent);
+            border: 1px solid var(--border-accent);
+            margin-bottom: 6px;
+        }
+
+        h1 { font-size: 22px; color: var(--text-main); margin-top: 4px; margin-bottom: 6px; }
+        p.subtitle { color: var(--text-muted); font-size: 13px; margin-top: 0; margin-bottom: 18px; }
+
+        .mode-selector {
+            display: flex;
+            gap: 6px;
+            margin-bottom: 14px;
+            background: var(--bg-mode);
+            padding: 4px;
+            border-radius: 8px;
+        }
+        .mode-btn {
+            flex: 1;
+            padding: 7px 8px;
+            border: none;
+            background: transparent;
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .mode-btn.active {
+            background: var(--bg-card);
+            color: var(--accent);
+            box-shadow: 0 1px 4px rgba(0,0,0,0.15);
+        }
+
+        .control-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+        .control-label { font-size: 12px; font-weight: 600; color: var(--text-body); }
+
+        .select-field, .mini-input {
+            flex: 1;
+            min-width: 150px;
+            padding: 8px 10px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            background: var(--bg-subtle);
+            color: var(--text-main);
+            font-size: 12px;
+            font-weight: 600;
+            outline: none;
+        }
+        .select-field:focus, .mini-input:focus { border-color: var(--accent); }
+
+        input[type="range"] { width: 130px; accent-color: var(--accent); cursor: pointer; }
+
+        .prep-bar, .slot-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 10px;
+            align-items: center;
+        }
+
+        .tts-textarea {
+            width: 100%;
+            min-height: 150px;
+            padding: 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            background: var(--bg-subtle);
+            color: var(--text-main);
+            font-size: 13px;
+            line-height: 1.6;
+            resize: vertical;
+            outline: none;
+            margin-bottom: 12px;
+        }
+        .tts-textarea:focus { border-color: var(--accent); }
+
+        .action-btn-group {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        button.btn-calc { flex: 2; min-width: 170px; background: var(--accent); color: white; border: none; border-radius: 8px; padding: 12px; font-size: 15px; font-weight: bold; cursor: pointer; transition: 0.2s; }
+        button.btn-calc:hover { background: var(--accent-hover); }
+        button.btn-calc.speaking { background: #dc2626; }
+
+        button.btn-secondary-ctrl {
+            flex: 1;
+            min-width: 105px;
+            background: #d97706;
+            color: #ffffff;
+            border: none;
+            border-radius: 8px;
+            padding: 12px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        button.btn-secondary-ctrl:hover:not(:disabled) { background: #b45309; }
+        button.btn-secondary-ctrl:disabled { background: #64748b; opacity: 0.6; cursor: not-allowed; }
+
+        #result { display: none; margin-top: 20px; padding: 16px; background: var(--bg-result); border: 1px solid var(--border-accent); border-radius: 10px; text-align: left; }
+        .res-title { font-size: 13px; color: var(--accent); font-weight: bold; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px; }
+
+        .status-banner {
+            background: var(--bg-card);
+            border: 1px solid var(--border-accent);
+            border-radius: 8px;
+            padding: 10px 12px;
+            font-size: 12px;
+            color: var(--text-main);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .progress-mini-track {
+            width: 100%;
+            height: 6px;
+            background: var(--border-soft);
+            border-radius: 999px;
+            overflow: hidden;
+            margin-top: 8px;
+        }
+        .progress-mini-fill {
+            width: 0%;
+            height: 100%;
+            background: var(--accent);
+            transition: width 0.25s ease;
+        }
+
+        .tool-pill {
+            padding: 5px 8px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-subtle);
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--text-body);
+            cursor: pointer;
+            transition: 0.15s;
+        }
+        .tool-pill:hover { border-color: var(--accent); }
+        .tool-pill.active { background: var(--accent); color: #ffffff; border-color: var(--accent); }
+
+        .pro-stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr 1fr;
+            gap: 6px;
+            margin-top: 10px;
+        }
+        .pro-stat-item {
+            background: var(--bg-card);
+            border: 1px solid var(--border-accent);
+            border-radius: 6px;
+            padding: 7px 4px;
+            text-align: center;
+        }
+        .pro-stat-val { font-size: 12px; font-weight: bold; color: var(--accent); }
+        .pro-stat-lbl { font-size: 9px; color: var(--text-light); text-transform: uppercase; }
+
+        .share-actions {
+            display: flex;
+            gap: 6px;
+            margin-top: 12px;
+            flex-wrap: wrap;
+        }
+        .btn-download {
+            flex: 2;
+            min-width: 130px;
+            padding: 10px 10px;
+            border: none;
+            background: #38a169;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 700;
+            color: #ffffff;
+            transition: 0.2s;
+        }
+        .btn-download:hover { background: #2f855a; }
+        .btn-share-mini {
+            flex: 1;
+            min-width: 75px;
+            padding: 10px 8px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-card);
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-body);
+            transition: 0.2s;
+        }
+        .btn-share-mini:hover { background: var(--bg-subtle); }
+
+        .seo-text { text-align: left; font-size: 12px; color: var(--text-light); margin-top: 25px; border-top: 1px solid var(--border-soft); padding-top: 15px; }
+
+        .content-section { width: 100%; padding: 24px; border-radius: 12px; background: var(--bg-card); border: 1px solid var(--border-soft); line-height: 1.7; box-shadow: 0 2px 8px rgba(0,0,0,0.04); margin-bottom: 30px; }
+        .content-section h2 { font-size: 1.3rem; margin-top: 0; color: var(--text-main); }
+        .content-section h3 { font-size: 1.1rem; margin-top: 22px; color: var(--accent); }
+        .content-section ol { padding-left: 20px; }
+        .faq-item { margin-bottom: 15px; }
+        .faq-item strong { color: var(--text-main); }
+
+        .related-box { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 12px; padding: 22px; }
+        .related-title { font-size: 16px; font-weight: 700; margin-bottom: 14px; color: var(--text-main); }
+
+        footer { width: 100%; text-align: center; padding: 25px 15px; border-top: 1px solid var(--border-soft); background-color: var(--bg-subtle); font-family: Arial, sans-serif; font-size: 14px; line-height: 1.8; color: var(--text-muted); }
+
+        .social-share-wrap {
+            margin-top: 16px;
+            padding-top: 14px;
+            border-top: 1px solid var(--border-soft);
+        }
+        .social-share-title {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--text-muted);
+            margin-bottom: 10px;
+            text-align: left;
+        }
+        .social-share-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .share-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 7px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            color: #ffffff;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            transition: opacity 0.2s ease, transform 0.1s ease;
+        }
+        .share-btn:hover { opacity: 0.9; transform: translateY(-1px); }
+        .share-whatsapp { background-color: #25D366; }
+        .share-facebook { background-color: #1877F2; }
+        .share-twitter { background-color: #000000; }
+        .share-telegram { background-color: #229ED9; }
+        .share-linkedin { background-color: #0A66C2; }
+        .share-copy { background-color: #4B5563; }
+
+        .in-iframe-mode body { background: transparent !important; padding: 8px !important; margin: 0 !important; overflow-y: hidden !important; }
+        .in-iframe-mode .main-container { max-width: 100% !important; width: 100% !important; }
+        .in-iframe-mode .card { box-shadow: none !important; border: 1px solid var(--border-soft) !important; max-width: 100% !important; margin-bottom: 0 !important; padding: 16px !important; }
+        .in-iframe-mode .content-section,
+        .in-iframe-mode footer,
+        .in-iframe-mode .container,
+        .in-iframe-mode .social-share-wrap,
+        .in-iframe-mode #auto-embed-generator { display: none !important; }
+    </style>
+</head>
+<body oncontextmenu="return false;">
+
+<div class="main-container">
+
+    <div class="card">
+        <button type="button" class="theme-toggle-btn" id="themeToggleBtn" onclick="toggleTheme()">🌙 Dark</button>
+        <div class="pro-badge">🗣️ SUPER INTELLIGENT • NATURAL VOICE STUDIO</div>
+        <h1>AI Text to Speech Natural Voice Generator</h1>
+        <p class="subtitle">Convert Text into Natural Spoken Voice with Chunked Long-Text Queue, Script Slots, Pause Controls, Speed, Pitch & Pause/Resume — 100% Free</p>
+
+        <!-- Quick Sample Presets -->
+        <div class="mode-selector">
+            <button type="button" class="mode-btn active" onclick="loadSampleText('english', this)">🌐 English Sample</button>
+            <button type="button" class="mode-btn" onclick="loadSampleText('hindi', this)">🇮🇳 हिन्दी Sample</button>
+            <button type="button" class="mode-btn" onclick="loadSampleText('story', this)">📖 Story / Reel</button>
+        </div>
+
+        <div class="control-row">
+            <input type="text" id="voiceFilterInput" class="mini-input" placeholder="🔍 Filter voice by name or language (e.g. Hindi, English, India)..." oninput="populateVoices()">
+        </div>
+
+        <div class="control-row">
+            <label for="voiceSelect" class="control-label">Natural Voice:</label>
+            <select id="voiceSelect" class="select-field"></select>
+        </div>
+
+        <div class="control-row">
+            <span class="control-label">Speech Speed (<span id="rateVal">1.0x</span>):</span>
+            <input type="range" id="rateRange" min="0.6" max="1.6" step="0.1" value="1.0" oninput="document.getElementById('rateVal').textContent = parseFloat(this.value).toFixed(1) + 'x'; updateTtsStats();">
+        </div>
+
+        <div class="control-row">
+            <span class="control-label">Voice Pitch (<span id="pitchVal">1.0</span>):</span>
+            <input type="range" id="pitchRange" min="0.7" max="1.4" step="0.1" value="1.0" oninput="document.getElementById('pitchVal').textContent = parseFloat(this.value).toFixed(1);">
+        </div>
+
+        <div class="slot-bar">
+            <span class="control-label">Script Slots:</span>
+            <button type="button" id="scriptSlot1" class="tool-pill active" onclick="selectScriptSlot(1)">Script 1</button>
+            <button type="button" id="scriptSlot2" class="tool-pill" onclick="selectScriptSlot(2)">Script 2</button>
+            <button type="button" id="scriptSlot3" class="tool-pill" onclick="selectScriptSlot(3)">Script 3</button>
+            <button type="button" class="tool-pill" onclick="saveScriptSlot()">💾 Save</button>
+        </div>
+
+        <div class="prep-bar">
+            <button type="button" class="tool-pill" onclick="cleanSpacingForSpeech()">✨ Clean Spaces</button>
+            <button type="button" class="tool-pill" onclick="stripEmojisForSpeech()">🧹 Remove Emojis</button>
+            <button type="button" class="tool-pill" onclick="applyIntelligentPacing()">🧠 Smart Pacing</button>
+            <button type="button" class="tool-pill" onclick="insertSpeechPause('. ')">⏸ + Pause</button>
+            <button type="button" class="tool-pill" onclick="insertSpeechPause('.\n\n')">⏹ + Break</button>
+        </div>
+
+        <textarea id="ttsInput" class="tts-textarea" maxlength="40000" placeholder="Type or paste your text here to convert into natural speech..." oninput="onTextChange()"></textarea>
+
+        <div class="action-btn-group">
+            <button type="button" class="btn-calc" id="speakBtn" onclick="startSpeaking()">🔊 Speak Text</button>
+            <button type="button" class="btn-secondary-ctrl" id="pauseBtn" onclick="togglePauseSpeech()" disabled>⏸ Pause</button>
+            <button type="button" class="btn-secondary-ctrl" id="stopBtn" onclick="stopSpeaking()" style="background:#4b5563;" disabled>⏹ Stop</button>
+        </div>
+
+        <div id="result">
+            <div class="res-title">
+                <span>✅ Speech Session Info:</span>
+                <button type="button" onclick="copyTtsText(this)" class="tool-pill" style="border-color: var(--accent); color: var(--accent);">📋 Copy Text</button>
+            </div>
+
+            <div class="status-banner">
+                <span id="speechStatusText">Ready to speak</span>
+                <span id="draftNoteText" style="font-size:11px; color:var(--text-light);">💾 Auto-saved (Script 1)</span>
+            </div>
+            <div class="progress-mini-track">
+                <div class="progress-mini-fill" id="speechProgressBar"></div>
+            </div>
+
+            <div class="pro-stats-grid">
+                <div class="pro-stat-item">
+                    <div class="pro-stat-val" id="ttsWords">0</div>
+                    <div class="pro-stat-lbl">Words</div>
+                </div>
+                <div class="pro-stat-item">
+                    <div class="pro-stat-val" id="ttsChars">0</div>
+                    <div class="pro-stat-lbl">Characters</div>
+                </div>
+                <div class="pro-stat-item">
+                    <div class="pro-stat-val" id="ttsEstTime">0s</div>
+                    <div class="pro-stat-lbl">Est. Speech</div>
+                </div>
+                <div class="pro-stat-item">
+                    <div class="pro-stat-val" id="ttsChunks">0</div>
+                    <div class="pro-stat-lbl">Voice Chunks</div>
+                </div>
+            </div>
+
+            <div class="share-actions">
+                <button type="button" class="btn-download" onclick="downloadScriptTxt()">⬇️ Download Script .TXT</button>
+                <button type="button" class="btn-share-mini" onclick="copyTtsText(this)">📋 Copy</button>
+                <button type="button" class="btn-share-mini" onclick="clearTtsText()">🗑️ Clear</button>
+            </div>
+        </div>
+
+        <!-- Comprehensive Social Share Buttons -->
+        <div class="social-share-wrap" id="socialShareSection">
+            <div class="social-share-title">🔗 Share this tool:</div>
+            <div class="social-share-buttons">
+                <a href="#" class="share-btn share-whatsapp" onclick="shareToPlatform('whatsapp'); return false;">💬 WhatsApp</a>
+                <a href="#" class="share-btn share-facebook" onclick="shareToPlatform('facebook'); return false;">📘 Facebook</a>
+                <a href="#" class="share-btn share-twitter" onclick="shareToPlatform('twitter'); return false;">✖ Twitter / X</a>
+                <a href="#" class="share-btn share-telegram" onclick="shareToPlatform('telegram'); return false;">✈ Telegram</a>
+                <a href="#" class="share-btn share-linkedin" onclick="shareToPlatform('linkedin'); return false;">💼 LinkedIn</a>
+                <button class="share-btn share-copy" onclick="copyPageLink(this);">📋 Copy Link</button>
+            </div>
+        </div>
+
+        <div class="seo-text">
+            <strong>Super Intelligent Natural Voice Features:</strong>
+            <ul>
+                <li>Uses Browser Speech Synthesis Voices with Language & Voice Search Filter + Auto-Match</li>
+                <li>Chunked Long-Text Queue for Smooth Stability + Adjustable Speed (0.6x–1.6x), Pitch Control & Play / Pause / Resume / Stop</li>
+                <li>Multi-Slot Scripts (Script 1/2/3), Smart Pauses & Breaks, Smart Text Pre-Processor + Quick Samples, Auto-Draft Save & .TXT Script Export</li>
+                <li>Dark & Light Theme Support with Client-Side Privacy & Anti-Tamper Protection</li>
+            </ul>
+        </div>
+
+        <!-- Automatic "Copy Embed Code" Box -->
+        <div id="auto-embed-generator"></div>
+    </div>
+
+    <!-- SEO Content Section -->
+    <section class="content-section">
+        <h2>Free AI Text to Speech Natural Voice Generator — The AI Hub Tools</h2>
+        <p>The free Online AI Text to Speech Natural Voice Generator by The AI Hub Tools converts written text into spoken audio directly inside your browser. Choose from available device/browser voices, organize multiple script drafts, add natural pauses, adjust speed and pitch, process long scripts smoothly in chunks, pause or resume anytime, and export your script as a .TXT file.</p>
+
+        <h3>How to Use This Tool</h3>
+        <ol>
+            <li><strong>Enter or Load Sample Text:</strong> Type or paste your text, load a sample, switch across Script 1–3 slots, and use Clean Spaces / Remove Emojis / Smart Pacing / Pause helpers.</li>
+            <li><strong>Choose Voice, Speed & Pitch:</strong> Filter and select a voice, then adjust speech speed and pitch sliders.</li>
+            <li><strong>Play, Pause or Stop:</strong> Click "Speak Text" to listen, and use Pause or Stop whenever needed.</li>
+            <li><strong>Copy or Export Script:</strong> Copy the text or download it as a <strong>.TXT</strong> script file.</li>
+        </ol>
+
+        <h3>Frequently Asked Questions (FAQs)</h3>
+        <div class="faq-item">
+            <p><strong>1. Which voices are available?</strong><br>
+            Available voices depend on your browser and operating system (such as Google Chrome, Edge, Android, or Windows/Mac speech voices).</p>
+        </div>
+        <div class="faq-item">
+            <p><strong>2. Can I control speaking speed, pitch, and pauses?</strong><br>
+            Yes! Use the Speech Speed slider (0.6x to 1.6x), Voice Pitch slider (0.7 to 1.4), and Smart Pacing / Pause buttons.</p>
+        </div>
+        <div class="faq-item">
+            <p><strong>3. Is my text sent to an external server?</strong><br>
+            Text synthesis runs locally through your browser's speech engine without requiring a backend server for speech playback.</p>
+        </div>
+    </section>
+
+</div>
+
+<footer>
+    <p style="margin: 0 0 10px 0;">
+        &copy; 2026 <strong>The AI Hub Tools</strong>. All rights reserved.
+    </p>
+    <p style="margin: 0;">
+        <a href="../index.html" style="color: #007bff; text-decoration: none; margin: 0 8px;">Home</a> |
+        <a href="../about.html" style="color: #007bff; text-decoration: none; margin: 0 8px;">About Us</a> |
+        <a href="../contact.html" style="color: #007bff; text-decoration: none; margin: 0 8px;">Contact Us</a> |
+        <a href="../privacy-policy.html" style="color: #007bff; text-decoration: none; margin: 0 8px;">Privacy Policy</a> |
+        <a href="../terms.html" style="color: #007bff; text-decoration: none; margin: 0 8px;">Terms & Conditions</a>
+    </p>
+</footer>
+
+<!-- Hardened Security Shield & Dark / Light Mode -->
+<script>
+(function(){
+    'use strict';
+
+    if (localStorage.getItem('aihub_theme') === 'dark') {
+        document.body.classList.add('dark-mode');
+        const btn = document.getElementById('themeToggleBtn');
+        if (btn) btn.textContent = '☀️ Light';
+    }
+
+    const allowedHosts = ['theaihub-tools.github.io', 'localhost', '127.0.0.1', ''];
+    const currentHost = window.location.hostname;
+    if (currentHost && !allowedHosts.includes(currentHost) && !currentHost.endsWith('.github.io')) {
+        window.location.replace('https://theaihub-tools.github.io/all-tools/ai-tools/ai-text-to-speech.html');
+    }
+
+    document.addEventListener('keydown', function(e) {
+        const k = (e.key || '').toUpperCase();
+        if (
+            e.key === 'F12' ||
+            (e.ctrlKey && e.shiftKey && ['I', 'J', 'C', 'K'].includes(k)) ||
+            (e.ctrlKey && ['U', 'S', 'P'].includes(k)) ||
+            (e.metaKey && e.altKey && ['I', 'J', 'U', 'C'].includes(k))
+        ) {
+            e.preventDefault();
+            e.stopPropagation();
+            return false;
+        }
+    }, true);
+
+    document.addEventListener('dragstart', function(e) {
+        if (e.target && e.target.tagName === 'IMG') {
+            e.preventDefault();
+        }
+    });
+})();
+
+function toggleTheme() {
+    const isDark = document.body.classList.toggle('dark-mode');
+    const btn = document.getElementById('themeToggleBtn');
+    btn.textContent = isDark ? '☀️ Light' : '🌙 Dark';
+    localStorage.setItem('aihub_theme', isDark ? 'dark' : 'light');
+}
+</script>
+
+<!-- Client-side Super Intelligent Natural Text to Speech Engine -->
+<script>
+(function() {
+    'use strict';
+
+    const DRAFT_KEY = 'aihub_tts_draft_v1';
+    const SLOTS_KEY = 'aihub_tts_slots_v1';
+    const synth = window.speechSynthesis || null;
+    let voices = [];
+    let isPaused = false;
+    let isSpeakingQueue = false;
+    let speechChunks = [];
+    let currentChunkIdx = 0;
+    let lastSpeakTs = 0;
+    let activeScriptSlot = 1;
+
+    const voiceSelect = document.getElementById('voiceSelect');
+    const ttsInput = document.getElementById('ttsInput');
+    const speakBtn = document.getElementById('speakBtn');
+    const pauseBtn = document.getElementById('pauseBtn');
+    const stopBtn = document.getElementById('stopBtn');
+    const speechStatusText = document.getElementById('speechStatusText');
+    const speechProgressBar = document.getElementById('speechProgressBar');
+    const draftNoteText = document.getElementById('draftNoteText');
+
+    const samples = {
+        english: "Welcome to The AI Hub Tools. Convert any text into clear, natural speech right in your browser with speed and pitch controls.",
+        hindi: "द एआई हब टूल्स में आपका स्वागत है। यहाँ आप अपने टेक्स्ट को स्पष्ट और स्वाभाविक आवाज़ में सुन सकते हैं।",
+        story: "Every great creator starts with a simple idea. Speak your words clearly, keep your pace steady, and turn everyday thoughts into engaging stories."
+    };
+
+    function getSlotsStore() {
+        try {
+            const raw = localStorage.getItem(SLOTS_KEY);
+            return raw ? JSON.parse(raw) : {};
+        } catch (e) {
+            return {};
+        }
+    }
+
+    function setSlotsStore(obj) {
+        try {
+            localStorage.setItem(SLOTS_KEY, JSON.stringify(obj));
+        } catch (e) {}
+    }
+
+    window.selectScriptSlot = function(slotNum) {
+        activeScriptSlot = slotNum;
+        [1, 2, 3].forEach(n => {
+            const btn = document.getElementById('scriptSlot' + n);
+            if (btn) btn.classList.toggle('active', n === slotNum);
+        });
+        const store = getSlotsStore();
+        if (store[slotNum] !== undefined) {
+            ttsInput.value = store[slotNum];
+            updateTtsStats();
+            draftNoteText.textContent = `📂 Loaded Script ${slotNum}`;
+        } else {
+            draftNoteText.textContent = `📝 Script ${slotNum} selected`;
+        }
+    };
+
+    window.saveScriptSlot = function() {
+        const store = getSlotsStore();
+        store[activeScriptSlot] = ttsInput.value || '';
+        setSlotsStore(store);
+        draftNoteText.textContent = `💾 Saved to Script ${activeScriptSlot}`;
+    };
+
+    function autoSelectMatchingVoice(langPrefix) {
+        if (!voices.length || !langPrefix) return;
+        const idx = voices.findIndex(v => (v.lang || '').toLowerCase().startsWith(langPrefix.toLowerCase()));
+        if (idx >= 0) {
+            const opt = [...voiceSelect.options].find(o => o.value === String(idx));
+            if (opt) voiceSelect.value = String(idx);
+        }
+    }
+
+    function splitIntoChunks(text, maxLen = 220) {
+        const clean = String(text || '').replace(/\s+/g, ' ').trim();
+        if (!clean) return [];
+        const sentences = clean.match(/[^.!?।]+[.!?।]*|[^.!?।]+$/g) || [clean];
+        const chunks = [];
+        let buf = '';
+        for (const s of sentences) {
+            const part = s.trim();
+            if (!part) continue;
+            if ((buf + ' ' + part).trim().length <= maxLen) {
+                buf = (buf + ' ' + part).trim();
+            } else {
+                if (buf) chunks.push(buf);
+                if (part.length <= maxLen) {
+                    buf = part;
+                } else {
+                    for (let i = 0; i < part.length; i += maxLen) {
+                        chunks.push(part.slice(i, i + maxLen));
+                    }
+                    buf = '';
+                }
+            }
+        }
+        if (buf) chunks.push(buf);
+        return chunks;
+    }
+
+    window.cleanSpacingForSpeech = function() {
+        ttsInput.value = (ttsInput.value || '').replace(/[ \t]+/g, ' ').replace(/\n{3,}/g, '\n\n').trim();
+        onTextChange();
+    };
+
+    window.stripEmojisForSpeech = function() {
+        ttsInput.value = (ttsInput.value || '').replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu, '').replace(/[ \t]{2,}/g, ' ').trim();
+        onTextChange();
+    };
+
+    window.applyIntelligentPacing = function() {
+        const txt = (ttsInput.value || '').replace(/\s+/g, ' ').trim();
+        if (!txt) return;
+        ttsInput.value = txt.replace(/([,;])\s*/g, '$1 ');
+        onTextChange();
+    };
+
+    window.insertSpeechPause = function(token) {
+        const cur = ttsInput.value || '';
+        ttsInput.value = cur ? (cur.trimEnd() + token) : token.trim();
+        onTextChange();
+    };
+
+    window.loadSampleText = function(key, btn) {
+        document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
+        if (btn) btn.classList.add('active');
+        ttsInput.value = samples[key] || samples.english;
+        if (key === 'hindi') autoSelectMatchingVoice('hi');
+        else autoSelectMatchingVoice('en');
+        onTextChange();
+    };
+
+    window.populateVoices = function() {
+        if (!synth) {
+            voiceSelect.innerHTML = '<option value="">Browser Speech Not Supported</option>';
+            return;
+        }
+        voices = synth.getVoices() || [];
+        const query = (document.getElementById('voiceFilterInput').value || '').toLowerCase().trim();
+        const filtered = query
+            ? voices.filter(v => v.name.toLowerCase().includes(query) || v.lang.toLowerCase().includes(query))
+            : voices;
+
+        voiceSelect.innerHTML = '';
+        if (!filtered.length) {
+            voiceSelect.innerHTML = '<option value="">Default System Voice</option>';
+            return;
+        }
+
+        filtered.forEach((v, idx) => {
+            const realIndex = voices.indexOf(v);
+            const opt = document.createElement('option');
+            opt.value = String(realIndex);
+            opt.textContent = `${v.name} (${v.lang})${v.default ? ' • Default' : ''}`;
+            if (idx === 0) opt.selected = true;
+            voiceSelect.appendChild(opt);
+        });
+    };
+
+    if (synth) {
+        window.populateVoices();
+        if (typeof synth.onvoiceschanged !== 'undefined') {
+            synth.onvoiceschanged = window.populateVoices;
+        }
+    } else {
+        window.populateVoices();
+    }
+
+    window.updateTtsStats = function() {
+        const text = ttsInput.value || '';
+        const words = text.trim() ? text.trim().split(/\s+/).length : 0;
+        const chars = text.length;
+        const rate = parseFloat(document.getElementById('rateRange').value) || 1.0;
+        const baseSeconds = (words / 155) * 60;
+        const estSec = Math.max(1, Math.round(baseSeconds / rate));
+        const chunks = splitIntoChunks(text);
+
+        document.getElementById('ttsWords').textContent = String(words);
+        document.getElementById('ttsChars').textContent = String(chars);
+        document.getElementById('ttsEstTime').textContent = words === 0 ? '0s' : (estSec >= 60 ? Math.round(estSec / 60) + 'm ' + (estSec % 60) + 's' : estSec + 's');
+        document.getElementById('ttsChunks').textContent = String(chunks.length);
+    };
+
+    window.onTextChange = function() {
+        updateTtsStats();
+        try {
+            localStorage.setItem(DRAFT_KEY, ttsInput.value || '');
+            const store = getSlotsStore();
+            store[activeScriptSlot] = ttsInput.value || '';
+            setSlotsStore(store);
+            draftNoteText.textContent = `💾 Auto-saved (Script ${activeScriptSlot})`;
+        } catch (e) {}
+    };
+
+    function speakNextChunk() {
+        if (!isSpeakingQueue || currentChunkIdx >= speechChunks.length) {
+            isSpeakingQueue = false;
+            isPaused = false;
+            speakBtn.textContent = '🔊 Speak Text';
+            speakBtn.classList.remove('speaking');
+            pauseBtn.disabled = true;
+            pauseBtn.textContent = '⏸ Pause';
+            stopBtn.disabled = true;
+            speechProgressBar.style.width = speechChunks.length > 0 ? '100%' : '0%';
+            speechStatusText.textContent = '✅ Finished speaking';
+            return;
+        }
+
+        if (isPaused) return;
+
+        const chunkText = speechChunks[currentChunkIdx];
+        const utter = new SpeechSynthesisUtterance(chunkText);
+        const selectedIdx = parseInt(voiceSelect.value, 10);
+        if (!isNaN(selectedIdx) && voices[selectedIdx]) {
+            utter.voice = voices[selectedIdx];
+            utter.lang = voices[selectedIdx].lang;
+        }
+        utter.rate = parseFloat(document.getElementById('rateRange').value) || 1.0;
+        utter.pitch = parseFloat(document.getElementById('pitchRange').value) || 1.0;
+
+        const pct = Math.round(((currentChunkIdx + 1) / speechChunks.length) * 100);
+        speechProgressBar.style.width = pct + '%';
+        speechStatusText.textContent = `● Speaking part ${currentChunkIdx + 1} of ${speechChunks.length} (${pct}%)`;
+
+        utter.onend = () => {
+            if (!isSpeakingQueue || isPaused) return;
+            currentChunkIdx++;
+            speakNextChunk();
+        };
+
+        utter.onerror = () => {
+            if (!isSpeakingQueue || isPaused) return;
+            currentChunkIdx++;
+            speakNextChunk();
+        };
+
+        synth.speak(utter);
+    }
+
+    window.startSpeaking = function() {
+        const now = Date.now();
+        if (now - lastSpeakTs < 250) return;
+        lastSpeakTs = now;
+
+        const text = (ttsInput.value || '').trim();
+        if (!text) {
+            alert('Please enter some text first.');
+            return;
+        }
+        if (!synth || typeof SpeechSynthesisUtterance === 'undefined') {
+            alert('Speech synthesis is not supported in this browser.');
+            return;
+        }
+
+        synth.cancel();
+        speechChunks = splitIntoChunks(text);
+        currentChunkIdx = 0;
+        isPaused = false;
+        isSpeakingQueue = true;
+
+        document.getElementById('result').style.display = 'block';
+        updateTtsStats();
+
+        speakBtn.textContent = '🔊 Speaking...';
+        speakBtn.classList.add('speaking');
+        pauseBtn.disabled = false;
+        pauseBtn.textContent = '⏸ Pause';
+        stopBtn.disabled = false;
+        speechProgressBar.style.width = '5%';
+
+        speakNextChunk();
+    };
+
+    window.togglePauseSpeech = function() {
+        if (!synth || !isSpeakingQueue) return;
+        if (!isPaused) {
+            isPaused = true;
+            try { synth.cancel(); } catch (e) {}
+            pauseBtn.textContent = '▶ Resume';
+            speechStatusText.textContent = `❚❚ Paused at part ${currentChunkIdx + 1} of ${speechChunks.length}`;
+        } else {
+            isPaused = false;
+            pauseBtn.textContent = '⏸ Pause';
+            speechStatusText.textContent = `● Resumed part ${currentChunkIdx + 1} of ${speechChunks.length}`;
+            speakNextChunk();
+        }
+    };
+
+    window.stopSpeaking = function() {
+        isSpeakingQueue = false;
+        isPaused = false;
+        speechChunks = [];
+        currentChunkIdx = 0;
+        if (synth) {
+            try { synth.cancel(); } catch (e) {}
+        }
+        speakBtn.textContent = '🔊 Speak Text';
+        speakBtn.classList.remove('speaking');
+        pauseBtn.disabled = true;
+        pauseBtn.textContent = '⏸ Pause';
+        stopBtn.disabled = true;
+        speechProgressBar.style.width = '0%';
+        speechStatusText.textContent = '⏹ Stopped';
+    };
+
+    window.copyTtsText = function(btn) {
+        const text = ttsInput.value || '';
+        if (!text.trim()) return;
+        navigator.clipboard.writeText(text).then(() => {
+            const orig = btn.textContent;
+            btn.textContent = '✓ Copied';
+            setTimeout(() => { btn.textContent = orig; }, 2000);
+        });
+    };
+
+    window.downloadScriptTxt = function() {
+        const text = ttsInput.value || '';
+        if (!text.trim()) return;
+        const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.download = 'speech-script.txt';
+        link.href = url;
+        link.click();
+        URL.revokeObjectURL(url);
+    };
+
+    window.clearTtsText = function() {
+        stopSpeaking();
+        ttsInput.value = '';
+        try { localStorage.removeItem(DRAFT_KEY); } catch (e) {}
+        updateTtsStats();
+    };
+
+    try {
+        const saved = localStorage.getItem(DRAFT_KEY);
+        if (saved && saved.trim()) {
+            ttsInput.value = saved;
+            document.getElementById('result').style.display = 'block';
+        } else {
+            ttsInput.value = samples.english;
+        }
+    } catch (e) {
+        ttsInput.value = samples.english;
+    }
+    updateTtsStats();
+})();
+</script>
+
+<script>
+    function shareToPlatform(platform) {
+        var url = encodeURIComponent(window.location.href);
+        var title = encodeURIComponent(document.title + " - Convert text to natural speech online for free:");
+        var shareUrl = "";
+
+        switch(platform) {
+            case 'whatsapp':
+                shareUrl = "https://api.whatsapp.com/send?text=" + title + "%20" + url;
+                break;
+            case 'facebook':
+                shareUrl = "https://www.facebook.com/sharer/sharer.php?u=" + url;
+                break;
+            case 'twitter':
+                shareUrl = "https://twitter.com/intent/tweet?text=" + title + "&url=" + url;
+                break;
+            case 'telegram':
+                shareUrl = "https://t.me/share/url?url=" + url + "&text=" + title;
+                break;
+            case 'linkedin':
+                shareUrl = "https://www.linkedin.com/sharing/share-offsite/?url=" + url;
+                break;
+        }
+
+        if (shareUrl) {
+            window.open(shareUrl, '_blank', 'noopener,noreferrer,width=600,height=450');
+        }
+    }
+
+    function copyPageLink(buttonElement) {
+        navigator.clipboard.writeText(window.location.href).then(function() {
+            var originalText = buttonElement.innerText;
+            buttonElement.innerText = "Copied! ✓";
+            setTimeout(function() {
+                buttonElement.innerText = originalText;
+            }, 2000);
+        }).catch(function() {
+            alert("Could not copy link. Please copy the URL from browser address bar.");
+        });
+    }
+
+    (function() {
+      var target = document.getElementById("auto-embed-generator");
+      if (!target) return;
+
+      var currentUrl = window.location.href.split('?')[0];
+      var domainUrl = window.location.origin;
+      var rootPath = "https://theaihub-tools.github.io/all-tools/";
+      var brandName = "AI Text to Speech Natural Voice Generator Pro — The AI Hub Tools";
+
+      var embedSnippet = '<div class="tool-embed-box" data-tool-url="' + currentUrl + '" data-height="660px" data-brand-name="' + brandName + '" data-brand-url="' + domainUrl + '"></div>\n' +
+                         '<script src="' + rootPath + 'iframe.js" defer><\/script>';
+
+      target.innerHTML =
+        '<div style="margin-top: 25px; padding: 14px; border: 1px dashed var(--border-color); border-radius: 8px; background: var(--bg-subtle); font-family: inherit; text-align: left;">' +
+          '<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">' +
+            '<strong style="font-size: 13px; color: var(--text-main);">💻 Embed this tool on your website:</strong>' +
+            '<button id="autoCopyBtn" style="padding: 6px 12px; background: var(--accent); color: #fff; border: none; border-radius: 6px; cursor: pointer; font-size: 12px; font-weight: 600; transition: 0.2s;">Copy Embed Code</button>' +
+          '</div>' +
+          '<textarea id="autoEmbedText" readonly style="width: 100%; height: 65px; font-size: 12px; font-family: monospace; padding: 8px; border: 1px solid var(--border-color); border-radius: 6px; resize: none; background: var(--bg-card); box-sizing: border-box; color: var(--text-muted);">' +
+            embedSnippet +
+          '</textarea>' +
+        '</div>';
+
+      document.getElementById("autoCopyBtn").addEventListener("click", function() {
+        var textArea = document.getElementById("autoEmbedText");
+        textArea.select();
+        textArea.setSelectionRange(0, 99999);
+        navigator.clipboard.writeText(textArea.value);
+
+        var btn = this;
+        btn.innerText = "Copied! ✓";
+        btn.style.background = "#38a169";
+
+        setTimeout(function() {
+          btn.innerText = "Copy Embed Code";
+          btn.style.background = "var(--accent)";
+        }, 2200);
+      });
+    })();
+</script>
+
+<!-- Related AI & Utility Tools Section -->
+<div class="container" style="margin-top: 30px; margin-bottom: 30px;">
+  <div class="related-box">
+    <h3 class="related-title">
+      🤖 Related AI & Utility Tools:
+    </h3>
+    <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+      <a href="ai-audio-to-text.html" style="padding: 8px 14px; background: rgba(147, 51, 234, 0.12); color: #a855f7; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600;">🎙️ AI Audio / Voice to Text</a>
+      <a href="ai-text-humanizer.html" style="padding: 8px 14px; background: rgba(147, 51, 234, 0.12); color: #a855f7; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600;">✍️ AI Text Humanizer</a>
+      <a href="../index.html" style="padding: 8px 14px; background: #9333ea; color: #ffffff; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600;">← All Tools</a>
+      <a href="https://api.whatsapp.com/send?text=" onclick="this.href='https://api.whatsapp.com/send?text=' + encodeURIComponent('Check out this useful tool: ' + document.title + ' - ' + window.location.href);" target="_blank" style="padding: 8px 14px; background: #25D366; color: #ffffff; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600; display: inline-flex; align-items: center; gap: 6px;">💬 Share on WhatsApp</a>
+    </div>
+  </div>
+</div>
+
+<!-- All 6 External Scripts Linked from Root Folder (Short Relative Paths) -->
+<script src="../translator.js"></script>
+<script src="../share-buttons.js"></script>
+<script src="../schema.js"></script>
+<script src="../tool-embed.js" defer></script>
+<script src="../coffee.js" defer></script>
+<script src="../trust-badge.js" defer></script>
+
+</body>
+</html>
