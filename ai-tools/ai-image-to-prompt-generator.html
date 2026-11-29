@@ -1,0 +1,1676 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-MEQE82X4L0"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'G-MEQE82X4L0');
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Free AI Image to Prompt Generator Pro Online | Reverse Prompt Studio</title>
+    <meta name="description" content="Convert any image into super intelligent AI prompts for Midjourney v6, Leonardo.ai, Flux, Stable Diffusion & DALL-E 3. Analyze spatial composition, lighting, colors, sharpness & generate negative prompts free in your browser.">
+    <meta name="keywords" content="ai image to prompt generator, image to prompt, reverse prompt generator, midjourney v6 prompt from image, leonardo ai prompt generator, flux prompt generator, image to text prompt online">
+
+    <!-- Open Graph / Social Sharing -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Free AI Image to Prompt Generator Pro Online | The AI Hub Tools" />
+    <meta property="og:description" content="Turn images into multi-engine AI art prompts (Midjourney, Flux, Leonardo, SDXL, DALL-E), color palettes, lighting notes, and negative prompts 100% free in your browser." />
+    <meta property="og:url" content="https://theaihub-tools.github.io/all-tools/ai-tools/ai-image-to-prompt-generator.html" />
+    <meta property="og:image" content="https://theaihub-tools.github.io/all-tools/ai-tools/ai-image-to-prompt-generator-banner.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Free AI Image to Prompt Generator Pro Online | The AI Hub Tools" />
+    <meta name="twitter:description" content="Turn images into multi-engine AI art prompts, color palettes, lighting notes, and negative prompts 100% free in your browser." />
+    <meta name="twitter:image" content="https://theaihub-tools.github.io/all-tools/ai-tools/ai-image-to-prompt-generator-banner.jpg" />
+
+    <style>
+        :root {
+            --bg-body: #f0f2f5;
+            --bg-card: #ffffff;
+            --bg-subtle: #f8fafc;
+            --bg-result: #ebf8ff;
+            --bg-mode: #f1f5f9;
+            --text-main: #1a202c;
+            --text-body: #2d3748;
+            --text-muted: #4a5568;
+            --text-light: #718096;
+            --border-color: #cbd5e0;
+            --border-soft: #e2e8f0;
+            --border-accent: #bee3f8;
+            --accent: #3182ce;
+            --accent-hover: #2b6cb0;
+            --shadow-card: 0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        body.dark-mode {
+            --bg-body: #0b0f19;
+            --bg-card: #131a2a;
+            --bg-subtle: #1b2438;
+            --bg-result: #17233b;
+            --bg-mode: #1b2438;
+            --text-main: #f1f5f9;
+            --text-body: #e2e8f0;
+            --text-muted: #94a3b8;
+            --text-light: #94a3b8;
+            --border-color: #2d3a54;
+            --border-soft: #243047;
+            --border-accent: #2b4570;
+            --accent: #3b82f6;
+            --accent-hover: #2563eb;
+            --shadow-card: 0 8px 25px rgba(0,0,0,0.45);
+        }
+
+        * {
+          box-sizing: border-box;
+          font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+          -webkit-user-select: none;
+          -moz-user-select: none;
+          -ms-user-select: none;
+          user-select: none;
+          -webkit-touch-callout: none;
+        }
+
+        input, textarea, select {
+          -webkit-user-select: auto !important;
+          -moz-user-select: auto !important;
+          user-select: auto !important;
+        }
+
+        body { background: var(--bg-body); margin: 0; padding: 20px 10px; color: var(--text-body); transition: background 0.25s ease, color 0.25s ease; }
+        html.in-iframe-mode, html.in-iframe-mode body { padding: 8px !important; overflow: hidden !important; background: transparent !important; }
+
+        .main-container { max-width: 850px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; }
+
+        .card { position: relative; background: var(--bg-card); max-width: 640px; width: 100%; padding: 24px; border-radius: 14px; box-shadow: var(--shadow-card); border: 1px solid var(--border-soft); text-align: center; margin-bottom: 30px; transition: background 0.25s ease; }
+
+        /* Theme Toggle Button */
+        .theme-toggle-btn {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            background: var(--bg-subtle);
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            border-radius: 20px;
+            padding: 5px 11px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            transition: 0.2s;
+        }
+        .theme-toggle-btn:hover { border-color: var(--accent); }
+
+        .pro-badge {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.4px;
+            padding: 3px 10px;
+            border-radius: 999px;
+            background: rgba(49, 130, 206, 0.14);
+            color: var(--accent);
+            border: 1px solid var(--border-accent);
+            margin-bottom: 6px;
+        }
+
+        h1 { font-size: 22px; color: var(--text-main); margin-top: 4px; margin-bottom: 6px; }
+        p.subtitle { color: var(--text-muted); font-size: 13px; margin-top: 0; margin-bottom: 18px; }
+
+        /* Prompt Style Mode Selector */
+        .mode-selector {
+            display: flex;
+            gap: 6px;
+            margin-bottom: 12px;
+            background: var(--bg-mode);
+            padding: 4px;
+            border-radius: 8px;
+        }
+        .mode-btn {
+            flex: 1;
+            padding: 7px 8px;
+            border: none;
+            background: transparent;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .mode-btn.active {
+            background: var(--bg-card);
+            color: var(--accent);
+            box-shadow: 0 1px 4px rgba(0,0,0,0.15);
+        }
+
+        /* Target AI Engine Bar */
+        .engine-bar {
+            display: flex;
+            gap: 5px;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-bottom: 14px;
+        }
+        .engine-pill {
+            padding: 5px 10px;
+            border-radius: 999px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-subtle);
+            color: var(--text-muted);
+            font-size: 11px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.15s;
+        }
+        .engine-pill.active {
+            background: var(--accent);
+            color: #ffffff;
+            border-color: var(--accent);
+        }
+
+        /* Upload Dropzone */
+        .upload-box {
+            border: 2px dashed var(--border-color);
+            border-radius: 10px;
+            padding: 24px 16px;
+            background: var(--bg-subtle);
+            cursor: pointer;
+            transition: 0.2s;
+            margin-bottom: 15px;
+        }
+        .upload-box:hover, .upload-box.dragover {
+            border-color: var(--accent);
+            background: var(--bg-result);
+        }
+        .upload-icon { font-size: 34px; margin-bottom: 8px; }
+        .upload-text { font-size: 14px; font-weight: 600; color: var(--text-main); margin-bottom: 4px; }
+        .upload-hint { font-size: 12px; color: var(--text-light); }
+
+        .preview-thumb-wrap {
+            display: none;
+            margin-bottom: 14px;
+            background: var(--bg-subtle);
+            border: 1px solid var(--border-soft);
+            border-radius: 10px;
+            padding: 10px;
+            text-align: center;
+        }
+        .preview-thumb-wrap img {
+            max-width: 100%;
+            max-height: 220px;
+            border-radius: 8px;
+            object-fit: contain;
+        }
+        .img-meta-line {
+            margin-top: 6px;
+            font-size: 11px;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        button.btn-calc { width: 100%; background: var(--accent); color: white; border: none; border-radius: 8px; padding: 12px; font-size: 15px; font-weight: bold; cursor: pointer; transition: 0.2s; }
+        button.btn-calc:hover { background: var(--accent-hover); }
+        button.btn-calc:disabled { background: #64748b; cursor: not-allowed; }
+
+        /* Result Section */
+        #result { display: none; margin-top: 20px; padding: 16px; background: var(--bg-result); border: 1px solid var(--border-accent); border-radius: 10px; text-align: left; }
+        .res-title { font-size: 13px; color: var(--accent); font-weight: bold; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px; }
+
+        /* Studio Tabs (5 Tabs) */
+        .studio-tabs {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 4px;
+            margin-top: 10px;
+            border-bottom: 1px solid var(--border-accent);
+            padding-bottom: 8px;
+        }
+        .tab-btn {
+            padding: 7px 3px;
+            border: 1px solid var(--border-accent);
+            background: var(--bg-card);
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--text-body);
+            cursor: pointer;
+            transition: 0.15s;
+        }
+        .tab-btn.active {
+            background: var(--accent);
+            color: #ffffff;
+            border-color: var(--accent);
+        }
+
+        .studio-panel {
+            display: none;
+            margin-top: 10px;
+            background: var(--bg-card);
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid var(--border-accent);
+        }
+        .studio-panel.active { display: block; }
+
+        .control-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+        .control-row:last-child { margin-bottom: 0; }
+        .control-label { font-size: 12px; font-weight: 600; color: var(--text-body); }
+
+        .input-field, .select-field {
+            width: 100%;
+            padding: 8px 10px;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            background: var(--bg-subtle);
+            color: var(--text-main);
+            font-size: 12px;
+            outline: none;
+        }
+        .input-field:focus, .select-field:focus { border-color: var(--accent); }
+
+        .prompt-box {
+            width: 100%;
+            min-height: 115px;
+            padding: 10px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            background: var(--bg-card);
+            color: var(--text-main);
+            font-size: 13px;
+            line-height: 1.55;
+            resize: vertical;
+            outline: none;
+        }
+        .prompt-box:focus { border-color: var(--accent); }
+
+        /* Strength Meter Bar */
+        .strength-bar-wrap {
+            margin-top: 8px;
+            background: var(--bg-subtle);
+            border: 1px solid var(--border-soft);
+            border-radius: 8px;
+            padding: 7px 10px;
+        }
+        .strength-top {
+            display: flex;
+            justify-content: space-between;
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--text-muted);
+            margin-bottom: 4px;
+        }
+        .strength-track {
+            width: 100%;
+            height: 6px;
+            background: var(--border-soft);
+            border-radius: 999px;
+            overflow: hidden;
+        }
+        .strength-fill {
+            height: 100%;
+            width: 0%;
+            background: var(--accent);
+            transition: width 0.25s ease;
+        }
+
+        /* Quick Booster Chips */
+        .booster-wrap {
+            margin-top: 8px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+        }
+        .booster-chip {
+            padding: 4px 8px;
+            border-radius: 6px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-subtle);
+            color: var(--text-body);
+            font-size: 11px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.15s;
+        }
+        .booster-chip:hover { border-color: var(--accent); }
+        .booster-chip.active {
+            background: var(--accent);
+            color: #ffffff;
+            border-color: var(--accent);
+        }
+
+        .palette-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-top: 8px;
+        }
+        .color-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 5px 9px;
+            border-radius: 999px;
+            font-size: 11px;
+            font-weight: 600;
+            background: var(--bg-subtle);
+            border: 1px solid var(--border-color);
+            color: var(--text-body);
+            cursor: pointer;
+            transition: 0.15s;
+        }
+        .color-chip:hover { border-color: var(--accent); transform: translateY(-1px); }
+        .color-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            border: 1px solid rgba(0,0,0,0.2);
+        }
+
+        .analysis-list {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            font-size: 12px;
+        }
+        .analysis-box {
+            background: var(--bg-subtle);
+            border: 1px solid var(--border-soft);
+            border-radius: 6px;
+            padding: 8px;
+        }
+        .analysis-box span {
+            display: block;
+            font-size: 10px;
+            color: var(--text-light);
+            text-transform: uppercase;
+            margin-bottom: 2px;
+        }
+        .analysis-box strong {
+            color: var(--text-main);
+            font-size: 12px;
+        }
+
+        .tool-pill {
+            padding: 5px 8px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-subtle);
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--text-body);
+            cursor: pointer;
+            transition: 0.15s;
+        }
+        .tool-pill:hover { opacity: 0.88; }
+        .tool-pill.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+        .pro-stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr 1fr;
+            gap: 6px;
+            margin-top: 10px;
+        }
+        .pro-stat-item {
+            background: var(--bg-card);
+            border: 1px solid var(--border-accent);
+            border-radius: 6px;
+            padding: 7px 4px;
+            text-align: center;
+        }
+        .pro-stat-val { font-size: 11px; font-weight: bold; color: var(--accent); }
+        .pro-stat-lbl { font-size: 9px; color: var(--text-light); text-transform: uppercase; }
+
+        .share-actions {
+            display: flex;
+            gap: 6px;
+            margin-top: 12px;
+            flex-wrap: wrap;
+        }
+        .btn-download {
+            flex: 2;
+            min-width: 125px;
+            padding: 10px 10px;
+            border: none;
+            background: #38a169;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 700;
+            color: #ffffff;
+            transition: 0.2s;
+        }
+        .btn-download:hover { background: #2f855a; }
+        .btn-share-mini {
+            flex: 1;
+            min-width: 72px;
+            padding: 10px 8px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-card);
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-body);
+            transition: 0.2s;
+        }
+        .btn-share-mini:hover { background: var(--bg-subtle); }
+
+        .seo-text { text-align: left; font-size: 12px; color: var(--text-light); margin-top: 25px; border-top: 1px solid var(--border-soft); padding-top: 15px; }
+
+        .content-section { width: 100%; padding: 24px; border-radius: 12px; background: var(--bg-card); border: 1px solid var(--border-soft); line-height: 1.7; box-shadow: 0 2px 8px rgba(0,0,0,0.04); margin-bottom: 30px; }
+        .content-section h2 { font-size: 1.3rem; margin-top: 0; color: var(--text-main); }
+        .content-section h3 { font-size: 1.1rem; margin-top: 22px; color: var(--accent); }
+        .content-section ol { padding-left: 20px; }
+        .faq-item { margin-bottom: 15px; }
+        .faq-item strong { color: var(--text-main); }
+
+        .related-box { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 12px; padding: 22px; }
+        .related-title { font-size: 16px; font-weight: 700; margin-bottom: 14px; color: var(--text-main); }
+
+        footer { width: 100%; text-align: center; padding: 25px 15px; border-top: 1px solid var(--border-soft); background-color: var(--bg-subtle); font-family: Arial, sans-serif; font-size: 14px; line-height: 1.8; color: var(--text-muted); }
+
+        /* Social Share Buttons Styles */
+        .social-share-wrap {
+            margin-top: 16px;
+            padding-top: 14px;
+            border-top: 1px solid var(--border-soft);
+        }
+        .social-share-title {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--text-muted);
+            margin-bottom: 10px;
+            text-align: left;
+        }
+        .social-share-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .share-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 7px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            color: #ffffff;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            transition: opacity 0.2s ease, transform 0.1s ease;
+        }
+        .share-btn:hover { opacity: 0.9; transform: translateY(-1px); }
+        .share-whatsapp { background-color: #25D366; }
+        .share-facebook { background-color: #1877F2; }
+        .share-twitter { background-color: #000000; }
+        .share-telegram { background-color: #229ED9; }
+        .share-linkedin { background-color: #0A66C2; }
+        .share-copy { background-color: #4B5563; }
+
+        /* === iFrame Clean Mode === */
+        .in-iframe-mode body { background: transparent !important; padding: 8px !important; margin: 0 !important; overflow-y: hidden !important; }
+        .in-iframe-mode .main-container { max-width: 100% !important; width: 100% !important; }
+        .in-iframe-mode .card { box-shadow: none !important; border: 1px solid var(--border-soft) !important; max-width: 100% !important; margin-bottom: 0 !important; padding: 16px !important; }
+        .in-iframe-mode .content-section,
+        .in-iframe-mode footer,
+        .in-iframe-mode .container,
+        .in-iframe-mode .social-share-wrap,
+        .in-iframe-mode #auto-embed-generator { display: none !important; }
+    </style>
+</head>
+<body oncontextmenu="return false;">
+
+<div class="main-container">
+
+    <div class="card">
+        <button type="button" class="theme-toggle-btn" id="themeToggleBtn" onclick="toggleTheme()">🌙 Dark</button>
+        <div class="pro-badge">🧠 SUPER INTELLIGENT VISION • 5 AI ENGINES</div>
+        <h1>AI Image to Prompt Generator</h1>
+        <p class="subtitle">Extract Zone Spatial Grid, Sharpness, Colors, Lighting & Multi-Engine AI Prompts — 100% Free</p>
+
+        <!-- Prompt Style Mode Selector -->
+        <div class="mode-selector">
+            <button type="button" class="mode-btn active" id="modeDetailed" onclick="setPromptStyle('detailed', this)">🎨 Detailed Pro</button>
+            <button type="button" class="mode-btn" id="modeCinematic" onclick="setPromptStyle('cinematic', this)">🎬 Cinematic</button>
+            <button type="button" class="mode-btn" id="modeShort" onclick="setPromptStyle('short', this)">⚡ Short & Clean</button>
+        </div>
+
+        <!-- Target AI Model Format Selector -->
+        <div class="engine-bar" id="engineBar">
+            <button type="button" class="engine-pill active" onclick="setTargetEngine('universal', this)">🌐 Universal</button>
+            <button type="button" class="engine-pill" onclick="setTargetEngine('midjourney', this)">⛵ Midjourney v6</button>
+            <button type="button" class="engine-pill" onclick="setTargetEngine('leonardo', this)">🦁 Leonardo / Flux</button>
+            <button type="button" class="engine-pill" onclick="setTargetEngine('sdxl', this)">🧬 Stable Diffusion</button>
+            <button type="button" class="engine-pill" onclick="setTargetEngine('dalle', this)">🖼️ DALL·E 3</button>
+        </div>
+
+        <input type="file" id="imageInput" accept="image/png, image/jpeg, image/webp" style="display: none;">
+
+        <div class="upload-box" id="dropZone" onclick="document.getElementById('imageInput').click()">
+            <div class="upload-icon">🖼️</div>
+            <div class="upload-text" id="uploadLabel">Click to Upload or Drag & Drop Image</div>
+            <div class="upload-hint">Supports JPG, PNG, WEBP (Max 25MB) • Ctrl+V Paste Supported</div>
+        </div>
+
+        <div class="preview-thumb-wrap" id="previewThumbWrap">
+            <img id="previewThumb" alt="Uploaded Preview">
+            <div class="img-meta-line" id="imgMetaLine"></div>
+        </div>
+
+        <button class="btn-calc" id="generateBtn" onclick="generatePrompt()" disabled>✨ Analyze & Generate Super Prompt</button>
+
+        <div id="result">
+            <div class="res-title">
+                <span>✅ Super Prompt Ready (<span id="activeEngineLabel">Universal</span>):</span>
+                <div style="display: flex; gap: 4px; flex-wrap: wrap;">
+                    <button type="button" onclick="smartEnhancePrompt()" class="tool-pill" title="Boost Prompt Depth">🚀 Smart Enhance</button>
+                    <button type="button" onclick="regeneratePrompt()" class="tool-pill" title="Regenerate Variation">🎲 Variation</button>
+                    <button type="button" onclick="copyPromptText(this)" class="tool-pill" style="border-color: var(--accent); color: var(--accent);">📋 Copy Prompt</button>
+                </div>
+            </div>
+
+            <!-- 5-Tab Pro Prompt Studio -->
+            <div class="studio-tabs">
+                <button type="button" class="tab-btn active" onclick="switchPromptTab('mainPromptTab', this)">📝 Prompt</button>
+                <button type="button" class="tab-btn" onclick="switchPromptTab('customizeTab', this)">🎛️ Customize</button>
+                <button type="button" class="tab-btn" onclick="switchPromptTab('negativeTab', this)">🚫 Negative</button>
+                <button type="button" class="tab-btn" onclick="switchPromptTab('paletteTab', this)">🎨 Colors</button>
+                <button type="button" class="tab-btn" onclick="switchPromptTab('visionTab', this)">🔬 Vision</button>
+            </div>
+
+            <!-- Tab 1: Main Prompt + Strength Meter + Smart Booster Pills -->
+            <div class="studio-panel active" id="mainPromptTab">
+                <textarea id="promptOutput" class="prompt-box" placeholder="Your generated AI prompt will appear here..." oninput="updateLiveStats()"></textarea>
+
+                <div class="strength-bar-wrap">
+                    <div class="strength-top">
+                        <span>Prompt Intelligence & Detail Strength</span>
+                        <span id="strengthScoreLabel">0%</span>
+                    </div>
+                    <div class="strength-track">
+                        <div class="strength-fill" id="strengthFill"></div>
+                    </div>
+                </div>
+
+                <div style="font-size: 11px; font-weight: 700; color: var(--text-muted); margin-top: 8px;">⚡ One-Click Quality & Lighting Boosters:</div>
+                <div class="booster-wrap" id="boosterWrap">
+                    <button type="button" class="booster-chip" onclick="toggleBooster('8k resolution, ultra detailed', this)">+ 8K UHD</button>
+                    <button type="button" class="booster-chip" onclick="toggleBooster('golden hour warm sunlight', this)">+ Golden Hour</button>
+                    <button type="button" class="booster-chip" onclick="toggleBooster('shallow depth of field, creamy bokeh', this)">+ Bokeh</button>
+                    <button type="button" class="booster-chip" onclick="toggleBooster('volumetric god rays, dramatic shadows', this)">+ Volumetric Light</button>
+                    <button type="button" class="booster-chip" onclick="toggleBooster('shot on 85mm f/1.4 lens', this)">+ 85mm Lens</button>
+                    <button type="button" class="booster-chip" onclick="toggleBooster('hyperrealistic skin & surface textures', this)">+ Hyperrealistic</button>
+                    <button type="button" class="booster-chip" onclick="toggleBooster('cyberpunk neon reflections', this)">+ Neon Glow</button>
+                    <button type="button" class="booster-chip" onclick="toggleBooster('minimalist clean background', this)">+ Clean BG</button>
+                </div>
+            </div>
+
+            <!-- Tab 2: Subject & Style Customization + Smart Subject Templates -->
+            <div class="studio-panel" id="customizeTab">
+                <div class="control-row">
+                    <span class="control-label">Quick Subject Archetypes:</span>
+                    <div class="booster-wrap" style="margin-top: 0;">
+                        <button type="button" class="booster-chip" onclick="applySubjectPreset('expressive portrait subject with natural expression', this)">👤 Portrait</button>
+                        <button type="button" class="booster-chip" onclick="applySubjectPreset('commercial product hero shot on clean surface', this)">📦 Product</button>
+                        <button type="button" class="booster-chip" onclick="applySubjectPreset('architectural space with balanced perspective', this)">🏛️ Architecture</button>
+                        <button type="button" class="booster-chip" onclick="applySubjectPreset('scenic landscape horizon with atmospheric depth', this)">🌄 Landscape</button>
+                        <button type="button" class="booster-chip" onclick="applySubjectPreset('stylized character design with detailed outfit', this)">🦸 Character</button>
+                    </div>
+                </div>
+                <div class="control-row">
+                    <span class="control-label">Subject / Scene Focus:</span>
+                    <input type="text" id="subjectInput" class="input-field" maxlength="180" placeholder="e.g. modern minimal workspace, futuristic neon street, portrait..." oninput="buildPromptText()">
+                </div>
+                <div class="control-row">
+                    <span class="control-label">Art / Render Style:</span>
+                    <select id="styleSelect" class="select-field" onchange="buildPromptText()">
+                        <option value="photorealistic DSLR photography">Photorealistic DSLR Photography</option>
+                        <option value="cinematic 35mm film still, anamorphic lens">Cinematic 35mm Film Still</option>
+                        <option value="digital concept art, trending on artstation">Digital Concept Art</option>
+                        <option value="3D octane & blender render, studio lighting">3D Octane / Blender Render</option>
+                        <option value="anime key visual, vibrant cel shading">Anime / Illustration</option>
+                        <option value="editorial luxury fashion photography">Editorial Fashion Photography</option>
+                        <option value="minimalist vector & graphic design">Minimalist Graphic Design</option>
+                        <option value="fine art oil painting, expressive brushwork">Fine Art Oil Painting</option>
+                    </select>
+                </div>
+                <div class="control-row">
+                    <span class="control-label">Camera / Framing:</span>
+                    <select id="framingSelect" class="select-field" onchange="buildPromptText()">
+                        <option value="">Auto Detect Framing</option>
+                        <option value="extreme close-up macro shot">Extreme Close-Up / Macro</option>
+                        <option value="medium portrait framing, eye-level angle">Medium Portrait / Eye-Level</option>
+                        <option value="wide-angle establishing shot">Wide-Angle Establishing Shot</option>
+                        <option value="low-angle heroic perspective">Low-Angle Perspective</option>
+                        <option value="top-down flat lay overhead shot">Top-Down Flat Lay</option>
+                    </select>
+                </div>
+                <div class="control-row">
+                    <span class="control-label">Extra Custom Tags:</span>
+                    <input type="text" id="extraTagsInput" class="input-field" maxlength="180" placeholder="e.g. rim lighting, mist, pastel aesthetic..." oninput="buildPromptText()">
+                </div>
+            </div>
+
+            <!-- Tab 3: Negative Prompt -->
+            <div class="studio-panel" id="negativeTab">
+                <textarea id="negativeOutput" class="prompt-box" style="min-height: 95px;"></textarea>
+                <div style="margin-top: 8px; display: flex; justify-content: space-between; align-items: center; gap: 6px;">
+                    <span style="font-size: 11px; color: var(--text-light);">Auto-tuned for SDXL, Leonardo & Flux</span>
+                    <button type="button" class="tool-pill" onclick="copyNegativeText(this)">📋 Copy Negative Prompt</button>
+                </div>
+            </div>
+
+            <!-- Tab 4: Extracted Color Palette -->
+            <div class="studio-panel" id="paletteTab">
+                <div class="control-label">Dominant Colors & Harmony (<span id="harmonyBadge">Balanced</span>):</div>
+                <div class="palette-row" id="paletteContainer"></div>
+            </div>
+
+            <!-- Tab 5: Deep Vision Telemetry -->
+            <div class="studio-panel" id="visionTab">
+                <div class="analysis-list">
+                    <div class="analysis-box">
+                        <span>Composition Focus</span>
+                        <strong id="visCompVal">-</strong>
+                    </div>
+                    <div class="analysis-box">
+                        <span>Detail & Sharpness</span>
+                        <strong id="visDetailVal">-</strong>
+                    </div>
+                    <div class="analysis-box">
+                        <span>Dynamic Contrast</span>
+                        <strong id="visContrastVal">-</strong>
+                    </div>
+                    <div class="analysis-box">
+                        <span>Color Saturation</span>
+                        <strong id="visSatVal">-</strong>
+                    </div>
+                    <div class="analysis-box">
+                        <span>Vertical Light Flow</span>
+                        <strong id="visVerticalVal">-</strong>
+                    </div>
+                    <div class="analysis-box">
+                        <span>Color Harmony</span>
+                        <strong id="visHarmonyVal">-</strong>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pro-stats-grid">
+                <div class="pro-stat-item">
+                    <div class="pro-stat-val" id="imgRatioStat">-</div>
+                    <div class="pro-stat-lbl">Aspect Ratio</div>
+                </div>
+                <div class="pro-stat-item">
+                    <div class="pro-stat-val" id="imgMoodStat">-</div>
+                    <div class="pro-stat-lbl">Tone & Light</div>
+                </div>
+                <div class="pro-stat-item">
+                    <div class="pro-stat-val" id="wordCountStat">-</div>
+                    <div class="pro-stat-lbl">Words / Tokens</div>
+                </div>
+                <div class="pro-stat-item">
+                    <div class="pro-stat-val" id="visionScoreStat">-</div>
+                    <div class="pro-stat-lbl">Vision Score</div>
+                </div>
+            </div>
+
+            <div class="share-actions">
+                <button type="button" class="btn-download" onclick="downloadPromptTxt()">⬇️ .TXT</button>
+                <button type="button" class="btn-share-mini" onclick="downloadPromptJson()">📦 .JSON</button>
+                <button type="button" class="btn-share-mini" onclick="copyPromptText(this)">📋 Copy</button>
+                <button type="button" class="btn-share-mini" onclick="resetTool()">🔄 New</button>
+            </div>
+        </div>
+
+        <!-- Comprehensive Social Share Buttons -->
+        <div class="social-share-wrap" id="socialShareSection">
+            <div class="social-share-title">🔗 Share this tool:</div>
+            <div class="social-share-buttons">
+                <a href="#" class="share-btn share-whatsapp" onclick="shareToPlatform('whatsapp'); return false;">💬 WhatsApp</a>
+                <a href="#" class="share-btn share-facebook" onclick="shareToPlatform('facebook'); return false;">📘 Facebook</a>
+                <a href="#" class="share-btn share-twitter" onclick="shareToPlatform('twitter'); return false;">✖ Twitter / X</a>
+                <a href="#" class="share-btn share-telegram" onclick="shareToPlatform('telegram'); return false;">✈ Telegram</a>
+                <a href="#" class="share-btn share-linkedin" onclick="shareToPlatform('linkedin'); return false;">💼 LinkedIn</a>
+                <button class="share-btn share-copy" onclick="copyPageLink(this);">📋 Copy Link</button>
+            </div>
+        </div>
+
+        <div class="seo-text">
+            <strong>Super Intelligent Reverse-Prompt Features:</strong>
+            <ul>
+                <li>Multi-Engine Formatter: Midjourney v6 (<code>--ar --v 6.1</code>), Leonardo / Flux, Stable Diffusion XL weights & DALL·E 3</li>
+                <li>3×3 Zone Spatial Grid + Edge Sharpness + Color Harmony + 6-Color HEX Palette + Prompt Strength Meter</li>
+                <li>Quick Subject Archetypes, Smart Enhance, One-Click Boosters, Custom Framing & Auto Negative Prompt</li>
+                <li>100% Client-Side Privacy with Anti-Tamper Protection & Instant .TXT / .JSON Export</li>
+            </ul>
+        </div>
+
+        <!-- Automatic "Copy Embed Code" Box -->
+        <div id="auto-embed-generator"></div>
+    </div>
+
+    <!-- SEO Content Section -->
+    <section class="content-section">
+        <h2>Free AI Image to Prompt Generator Pro — The AI Hub Tools</h2>
+        <p>The free Online AI Image to Prompt Generator Pro by The AI Hub Tools helps creators, designers, and prompt engineers turn any reference image into structured, production-ready AI prompts directly inside the browser. Analyze dominant colors, color harmony, vertical lighting flow, composition focus, edge sharpness, dynamic contrast, and aspect ratio, format prompts for Midjourney v6, Leonardo.ai, Flux, Stable Diffusion XL, or DALL·E 3, and export as .TXT or .JSON without uploading images to external servers.</p>
+
+        <h3>How to Use This Tool</h3>
+        <ol>
+            <li><strong>Upload or Paste Image:</strong> Click the upload area, drag & drop an image, or press <strong>Ctrl+V</strong> to paste from your clipboard.</li>
+            <li><strong>Select Style & Target AI Engine:</strong> Pick Detailed Pro, Cinematic, or Short mode and choose Midjourney v6, Leonardo/Flux, Stable Diffusion, DALL·E 3, or Universal.</li>
+            <li><strong>Analyze, Enhance & Boost:</strong> Click "Analyze & Generate Super Prompt", pick a quick subject archetype, use Smart Enhance, or toggle one-click lighting/lens boosters.</li>
+            <li><strong>Copy or Export:</strong> Copy the main or negative prompt with one click, or export the complete telemetry package in <strong>.TXT</strong> or <strong>.JSON</strong> format.</li>
+        </ol>
+
+        <h3>Frequently Asked Questions (FAQs)</h3>
+
+        <div class="faq-item">
+            <p><strong>1. Are my images uploaded to any server?</strong><br>
+            No! 100% private. All pixel, color, spatial-grid, and edge-sharpness analysis runs locally inside your browser using HTML5 Canvas, so your images never leave your device.</p>
+        </div>
+
+        <div class="faq-item">
+            <p><strong>2. How does the Multi-Engine Formatter work?</strong><br>
+            Selecting <strong>Midjourney v6</strong> automatically appends matching <code>--ar</code>, <code>--v 6.1</code>, and <code>--stylize</code> parameters; <strong>Stable Diffusion</strong> adds weighted emphasis tags like <code>(masterpiece:1.2)</code>; and <strong>DALL·E 3</strong> builds natural descriptive sentences.</p>
+        </div>
+
+        <div class="faq-item">
+            <p><strong>3. Can I copy individual HEX color codes from the image?</strong><br>
+            Yes! Open the <strong>🎨 Colors</strong> tab and click any of the 6 detected color swatches to copy its exact HEX code to your clipboard.</p>
+        </div>
+
+        <div class="faq-item">
+            <p><strong>4. Why does it include a Subject / Scene Focus input and quick archetypes?</strong><br>
+            Combining a quick subject archetype or custom description with automatic lighting, spatial composition, and color harmony telemetry produces much stronger and more consistent AI generations.</p>
+        </div>
+    </section>
+
+</div>
+
+<footer>
+    <p style="margin: 0 0 10px 0;">
+        &copy; 2026 <strong>The AI Hub Tools</strong>. All rights reserved.
+    </p>
+    <p style="margin: 0;">
+        <a href="../index.html" style="color: #007bff; text-decoration: none; margin: 0 8px;">Home</a> |
+        <a href="../about.html" style="color: #007bff; text-decoration: none; margin: 0 8px;">About Us</a> |
+        <a href="../contact.html" style="color: #007bff; text-decoration: none; margin: 0 8px;">Contact Us</a> |
+        <a href="../privacy-policy.html" style="color: #007bff; text-decoration: none; margin: 0 8px;">Privacy Policy</a> |
+        <a href="../terms.html" style="color: #007bff; text-decoration: none; margin: 0 8px;">Terms & Conditions</a>
+    </p>
+</footer>
+
+<!-- Hardened Security Shield & Dark / Light Mode -->
+<script>
+(function(){
+    'use strict';
+
+    if (localStorage.getItem('aihub_theme') === 'dark') {
+        document.body.classList.add('dark-mode');
+        const btn = document.getElementById('themeToggleBtn');
+        if (btn) btn.textContent = '☀️ Light';
+    }
+
+    // Domain & Framing Protection
+    const allowedHosts = ['theaihub-tools.github.io', 'localhost', '127.0.0.1', ''];
+    const currentHost = window.location.hostname;
+    if (currentHost && !allowedHosts.includes(currentHost) && !currentHost.endsWith('.github.io')) {
+        window.location.replace('https://theaihub-tools.github.io/all-tools/ai-tools/ai-image-to-prompt-generator.html');
+    }
+
+    // Block DevTools / View-Source / Save Shortcuts
+    document.addEventListener('keydown', function(e) {
+        const k = (e.key || '').toUpperCase();
+        if (
+            e.key === 'F12' ||
+            (e.ctrlKey && e.shiftKey && ['I', 'J', 'C', 'K'].includes(k)) ||
+            (e.ctrlKey && ['U', 'S', 'P'].includes(k)) ||
+            (e.metaKey && e.altKey && ['I', 'J', 'U', 'C'].includes(k))
+        ) {
+            e.preventDefault();
+            e.stopPropagation();
+            return false;
+        }
+    }, true);
+
+    document.addEventListener('dragstart', function(e) {
+        if (e.target && (e.target.tagName === 'IMG' || e.target.tagName === 'CANVAS')) {
+            e.preventDefault();
+        }
+    });
+})();
+
+function toggleTheme() {
+    const isDark = document.body.classList.toggle('dark-mode');
+    const btn = document.getElementById('themeToggleBtn');
+    btn.textContent = isDark ? '☀️ Light' : '🌙 Dark';
+    localStorage.setItem('aihub_theme', isDark ? 'dark' : 'light');
+}
+</script>
+
+<!-- Client-side Super Intelligent Vision & Multi-Engine Prompt Engine -->
+<script>
+(function() {
+    'use strict';
+
+    const MAX_FILE_BYTES = 25 * 1024 * 1024; // 25 MB safety limit
+    let selectedFile = null;
+    let promptStyle = 'detailed';
+    let targetEngine = 'universal';
+    let variationIndex = 0;
+    let activeBoosters = new Set();
+    let lastRunTs = 0;
+
+    let imageAnalysis = {
+        width: 0,
+        height: 0,
+        ratioLabel: '1:1',
+        mjRatio: '1:1',
+        orientation: 'square balanced framing',
+        moodLabel: 'Balanced Light',
+        colorSummary: 'neutral tones',
+        harmonyLabel: 'Balanced Palette',
+        harmonyPhrase: 'harmonious color balance',
+        verticalFlowLabel: 'Even Vertical Light',
+        verticalFlowPhrase: 'even lighting across top and bottom',
+        lightingPhrase: 'balanced natural studio lighting',
+        compositionLabel: 'Balanced Framing',
+        compositionPhrase: 'well-balanced rule-of-thirds composition',
+        detailLabel: 'Crisp & Detailed',
+        detailPhrase: 'sharp focus, intricate textures, high clarity',
+        contrastLabel: 'Medium Contrast',
+        saturationLabel: 'Natural Saturation',
+        visionScore: '92%',
+        palette: []
+    };
+
+    const imageInput = document.getElementById('imageInput');
+    const dropZone = document.getElementById('dropZone');
+    const generateBtn = document.getElementById('generateBtn');
+    const uploadLabel = document.getElementById('uploadLabel');
+    const previewThumbWrap = document.getElementById('previewThumbWrap');
+    const previewThumb = document.getElementById('previewThumb');
+    const imgMetaLine = document.getElementById('imgMetaLine');
+
+    const variations = [
+        'intricate surface details, cohesive color harmony, professional studio polish',
+        'balanced depth of field, atmospheric clarity, refined tonal range',
+        'crisp micro-contrast, editorial framing, high visual fidelity'
+    ];
+
+    const engineNames = {
+        universal: 'Universal',
+        midjourney: 'Midjourney v6',
+        leonardo: 'Leonardo / Flux',
+        sdxl: 'Stable Diffusion XL',
+        dalle: 'DALL·E 3'
+    };
+
+    function sanitizeText(str) {
+        return String(str || '').replace(/[<>]/g, '').replace(/\s+/g, ' ').trim();
+    }
+
+    window.setPromptStyle = function(mode, btn) {
+        promptStyle = mode;
+        document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
+        if (btn) btn.classList.add('active');
+        if (document.getElementById('result').style.display === 'block') {
+            buildPromptText();
+        }
+    };
+
+    window.setTargetEngine = function(engine, btn) {
+        targetEngine = engine;
+        document.querySelectorAll('.engine-pill').forEach(b => b.classList.remove('active'));
+        if (btn) btn.classList.add('active');
+        document.getElementById('activeEngineLabel').textContent = engineNames[engine] || 'Universal';
+        if (document.getElementById('result').style.display === 'block') {
+            buildPromptText();
+        }
+    };
+
+    window.toggleBooster = function(phrase, btn) {
+        if (activeBoosters.has(phrase)) {
+            activeBoosters.delete(phrase);
+            btn.classList.remove('active');
+        } else {
+            activeBoosters.add(phrase);
+            btn.classList.add('active');
+        }
+        if (document.getElementById('result').style.display === 'block') {
+            buildPromptText();
+        }
+    };
+
+    window.applySubjectPreset = function(presetText, btn) {
+        const subjEl = document.getElementById('subjectInput');
+        subjEl.value = presetText;
+        document.querySelectorAll('#customizeTab .booster-chip').forEach(c => c.classList.remove('active'));
+        if (btn) btn.classList.add('active');
+        if (document.getElementById('result').style.display === 'block') {
+            buildPromptText();
+        }
+    };
+
+    window.smartEnhancePrompt = function() {
+        const autoBoosts = [
+            '8k resolution, ultra detailed',
+            'shallow depth of field, creamy bokeh',
+            'volumetric god rays, dramatic shadows'
+        ];
+        autoBoosts.forEach(p => activeBoosters.add(p));
+        document.querySelectorAll('#boosterWrap .booster-chip').forEach(chip => {
+            const onClickAttr = chip.getAttribute('onclick') || '';
+            const matched = autoBoosts.some(b => onClickAttr.includes(b));
+            if (matched) chip.classList.add('active');
+        });
+        variationIndex++;
+        buildPromptText();
+    };
+
+    imageInput.addEventListener('change', (e) => {
+        if (e.target.files && e.target.files[0]) handleFileSelect(e.target.files[0]);
+    });
+
+    window.addEventListener('paste', (e) => {
+        const items = e.clipboardData && e.clipboardData.items;
+        if (!items) return;
+        for (let i = 0; i < items.length; i++) {
+            if (items[i].type.indexOf('image') !== -1) {
+                const file = items[i].getAsFile();
+                if (file) handleFileSelect(file);
+                break;
+            }
+        }
+    });
+
+    dropZone.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        dropZone.classList.add('dragover');
+    });
+    dropZone.addEventListener('dragleave', () => dropZone.classList.remove('dragover'));
+    dropZone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        dropZone.classList.remove('dragover');
+        if (e.dataTransfer.files && e.dataTransfer.files[0]) handleFileSelect(e.dataTransfer.files[0]);
+    });
+
+    function handleFileSelect(file) {
+        const allowedTypes = ['image/jpeg', 'image/png', 'image/webp'];
+        if (!allowedTypes.includes(file.type)) {
+            alert('Invalid file format. Please upload a JPG, PNG, or WEBP image.');
+            return;
+        }
+        if (file.size > MAX_FILE_BYTES) {
+            alert('Image exceeds the 25MB safety limit. Please upload a smaller image.');
+            return;
+        }
+
+        selectedFile = file;
+        const sizeKB = Math.round(file.size / 1024);
+        const sizeLabel = sizeKB > 1024 ? (sizeKB / 1024).toFixed(2) + ' MB' : sizeKB + ' KB';
+        uploadLabel.textContent = `Selected: ${file.name || 'Pasted Image'}`;
+        generateBtn.disabled = false;
+        document.getElementById('result').style.display = 'none';
+
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+            previewThumb.onload = () => {
+                imgMetaLine.textContent = `${previewThumb.naturalWidth}×${previewThumb.naturalHeight} px • ${sizeLabel}`;
+            };
+            previewThumb.src = ev.target.result;
+            previewThumbWrap.style.display = 'block';
+        };
+        reader.readAsDataURL(file);
+    }
+
+    function gcd(a, b) {
+        return b === 0 ? a : gcd(b, a % b);
+    }
+
+    function getClosestMjRatio(w, h) {
+        const safeH = Math.max(1, h);
+        const r = Math.max(1, w) / safeH;
+        const presets = [
+            { label: '1:1', val: 1 },
+            { label: '4:3', val: 4 / 3 },
+            { label: '3:4', val: 3 / 4 },
+            { label: '16:9', val: 16 / 9 },
+            { label: '9:16', val: 9 / 16 },
+            { label: '3:2', val: 3 / 2 },
+            { label: '2:3', val: 2 / 3 },
+            { label: '21:9', val: 21 / 9 }
+        ];
+        let best = presets[0];
+        let minDiff = Math.abs(r - best.val);
+        for (let i = 1; i < presets.length; i++) {
+            const diff = Math.abs(r - presets[i].val);
+            if (diff < minDiff) {
+                minDiff = diff;
+                best = presets[i];
+            }
+        }
+        return best.label;
+    }
+
+    function classifyColorName(r, g, b) {
+        const max = Math.max(r, g, b);
+        const min = Math.min(r, g, b);
+        if (max - min < 22) {
+            if (max < 50) return 'deep obsidian black';
+            if (max < 110) return 'charcoal slate';
+            if (max > 215) return 'crisp ivory white';
+            return 'soft neutral grey';
+        }
+        if (r >= g && r >= b) {
+            if (g > 155 && b < 95) return 'warm golden yellow';
+            if (g > 95) return 'burnt amber orange';
+            return b > 115 ? 'vibrant magenta rose' : 'rich crimson red';
+        }
+        if (g >= r && g >= b) {
+            return b > 125 ? 'ocean teal cyan' : 'emerald forest green';
+        }
+        return r > 125 ? 'royal violet purple' : 'deep cobalt blue';
+    }
+
+    function rgbToHue(r, g, b) {
+        const rn = r / 255, gn = g / 255, bn = b / 255;
+        const max = Math.max(rn, gn, bn);
+        const min = Math.min(rn, gn, bn);
+        const d = max - min;
+        if (d === 0) return -1;
+        let h = 0;
+        if (max === rn) h = ((gn - bn) / d) % 6;
+        else if (max === gn) h = (bn - rn) / d + 2;
+        else h = (rn - gn) / d + 4;
+        h = Math.round(h * 60);
+        return h < 0 ? h + 360 : h;
+    }
+
+    function detectColorHarmony(colors) {
+        const hues = colors
+            .map(c => {
+                const num = parseInt(c.hex.slice(1), 16);
+                return rgbToHue((num >> 16) & 255, (num >> 8) & 255, num & 255);
+            })
+            .filter(h => h >= 0);
+
+        if (hues.length < 2) {
+            return { label: 'Monochromatic', phrase: 'monochromatic tonal harmony' };
+        }
+        let maxDiff = 0;
+        for (let i = 0; i < hues.length; i++) {
+            for (let j = i + 1; j < hues.length; j++) {
+                const diff = Math.abs(hues[i] - hues[j]);
+                const circ = Math.min(diff, 360 - diff);
+                if (circ > maxDiff) maxDiff = circ;
+            }
+        }
+        if (maxDiff < 38) {
+            return { label: 'Analogous Flow', phrase: 'analogous color harmony' };
+        }
+        if (maxDiff > 135) {
+            return { label: 'Complementary Pop', phrase: 'complementary color contrast' };
+        }
+        return { label: 'Triadic / Split', phrase: 'balanced multi-hue color harmony' };
+    }
+
+    function analyzeImageCanvas(img) {
+        const w = Math.max(1, img.naturalWidth || img.width || 1);
+        const h = Math.max(1, img.naturalHeight || img.height || 1);
+        const divisor = gcd(w, h);
+        const rw = Math.round(w / divisor);
+        const rh = Math.round(h / divisor);
+        const mjRatio = getClosestMjRatio(w, h);
+        const ratioLabel = (rw <= 21 && rh <= 21) ? `${rw}:${rh}` : mjRatio;
+        const orientation = w > h * 1.15 ? 'wide landscape framing' : (h > w * 1.15 ? 'vertical portrait framing' : 'square balanced framing');
+
+        const canvas = document.createElement('canvas');
+        const S = 96;
+        canvas.width = S;
+        canvas.height = S;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, S, S);
+        const data = ctx.getImageData(0, 0, S, S).data;
+
+        let totalLuma = 0;
+        let topLuma = 0;
+        let topCount = 0;
+        let bottomLuma = 0;
+        let bottomCount = 0;
+        let lumaSqSum = 0;
+        let totalSat = 0;
+        let warmCount = 0;
+        let coolCount = 0;
+        let edgeEnergy = 0;
+        let centerEnergy = 0;
+        let outerEnergy = 0;
+        const buckets = {};
+
+        for (let y = 0; y < S; y++) {
+            for (let x = 0; x < S; x++) {
+                const idx = (y * S + x) * 4;
+                const r = data[idx];
+                const g = data[idx + 1];
+                const b = data[idx + 2];
+                const luma = 0.299 * r + 0.587 * g + 0.114 * b;
+                totalLuma += luma;
+                lumaSqSum += luma * luma;
+
+                if (y < S * 0.33) {
+                    topLuma += luma;
+                    topCount++;
+                } else if (y > S * 0.67) {
+                    bottomLuma += luma;
+                    bottomCount++;
+                }
+
+                const maxC = Math.max(r, g, b);
+                const minC = Math.min(r, g, b);
+                const sat = maxC === 0 ? 0 : (maxC - minC) / maxC;
+                totalSat += sat;
+
+                if (r - b > 18) warmCount++;
+                else if (b - r > 18) coolCount++;
+
+                if (x < S - 1 && y < S - 1) {
+                    const idxR = (y * S + (x + 1)) * 4;
+                    const idxD = ((y + 1) * S + x) * 4;
+                    const lumaR = 0.299 * data[idxR] + 0.587 * data[idxR + 1] + 0.114 * data[idxR + 2];
+                    const lumaD = 0.299 * data[idxD] + 0.587 * data[idxD + 1] + 0.114 * data[idxD + 2];
+                    const grad = Math.abs(luma - lumaR) + Math.abs(luma - lumaD);
+                    edgeEnergy += grad;
+
+                    if (x >= S * 0.25 && x <= S * 0.75 && y >= S * 0.25 && y <= S * 0.75) {
+                        centerEnergy += grad;
+                    } else {
+                        outerEnergy += grad;
+                    }
+                }
+
+                const qr = Math.min(255, Math.round(r / 42) * 42);
+                const qg = Math.min(255, Math.round(g / 42) * 42);
+                const qb = Math.min(255, Math.round(b / 42) * 42);
+                const hex = '#' + [qr, qg, qb].map(v => v.toString(16).padStart(2, '0')).join('');
+                buckets[hex] = (buckets[hex] || 0) + 1;
+            }
+        }
+
+        const pixelCount = S * S;
+        const avgLuma = totalLuma / pixelCount;
+        const avgTop = topCount > 0 ? topLuma / topCount : avgLuma;
+        const avgBottom = bottomCount > 0 ? bottomLuma / bottomCount : avgLuma;
+        const stdLuma = Math.sqrt(Math.max(0, (lumaSqSum / pixelCount) - (avgLuma * avgLuma)));
+        const avgSat = totalSat / pixelCount;
+        const avgEdge = edgeEnergy / pixelCount;
+
+        const sortedColors = Object.entries(buckets)
+            .sort((a, b) => b[1] - a[1])
+            .slice(0, 6)
+            .map(([hex]) => {
+                const num = parseInt(hex.slice(1), 16);
+                const r = (num >> 16) & 255;
+                const g = (num >> 8) & 255;
+                const b = num & 255;
+                return { hex, name: classifyColorName(r, g, b) };
+            });
+
+        const harmony = detectColorHarmony(sortedColors);
+
+        let verticalFlowLabel = 'Even Vertical Light';
+        let verticalFlowPhrase = 'even lighting across top and bottom';
+        if (avgTop - avgBottom > 28) {
+            verticalFlowLabel = 'Overhead / Sky Light';
+            verticalFlowPhrase = 'bright upper illumination descending into deeper lower tones';
+        } else if (avgBottom - avgTop > 28) {
+            verticalFlowLabel = 'Ground / Under Glow';
+            verticalFlowPhrase = 'luminous lower highlights rising toward a darker upper frame';
+        }
+
+        let moodLabel = 'Balanced Light';
+        let lightingPhrase = 'balanced natural studio lighting';
+        if (avgLuma < 72) {
+            moodLabel = 'Moody & Dark';
+            lightingPhrase = 'moody low-key chiaroscuro lighting, deep atmospheric shadows';
+        } else if (avgLuma > 188) {
+            moodLabel = 'Bright & Airy';
+            lightingPhrase = 'bright high-key diffused daylight, clean luminous highlights';
+        } else if (warmCount > coolCount * 1.35) {
+            moodLabel = 'Warm Golden';
+            lightingPhrase = 'warm golden ambient lighting, rich sunlit highlights';
+        } else if (coolCount > warmCount * 1.35) {
+            moodLabel = 'Cool Cinematic';
+            lightingPhrase = 'cool cinematic ambient lighting, crisp atmospheric tones';
+        }
+
+        const compRatio = outerEnergy > 0 ? centerEnergy / outerEnergy : 1;
+        let compositionLabel = 'Balanced Framing';
+        let compositionPhrase = 'well-balanced rule-of-thirds composition';
+        if (compRatio > 0.72) {
+            compositionLabel = 'Strong Center Focus';
+            compositionPhrase = 'strong central subject focus with subtle background separation';
+        } else if (compRatio < 0.35) {
+            compositionLabel = 'Environmental Wide';
+            compositionPhrase = 'expansive environmental composition with rich background context';
+        }
+
+        let detailLabel = 'Crisp & Detailed';
+        let detailPhrase = 'sharp focus, intricate textures, high clarity';
+        if (avgEdge > 26) {
+            detailLabel = 'Ultra-Sharp Texture';
+            detailPhrase = 'razor-sharp focus, hyper-detailed micro-textures, crisp edges';
+        } else if (avgEdge < 11) {
+            detailLabel = 'Soft & Dreamy';
+            detailPhrase = 'soft dreamy focus, smooth gradients, gentle atmospheric haze';
+        }
+
+        const contrastLabel = stdLuma > 68 ? 'High Contrast' : (stdLuma < 36 ? 'Soft Low Contrast' : 'Balanced Contrast');
+        const saturationLabel = avgSat > 0.45 ? 'Vibrant & Rich' : (avgSat < 0.18 ? 'Muted / Monochrome' : 'Natural Saturation');
+
+        const uniqueNames = [...new Set(sortedColors.map(c => c.name))].slice(0, 3);
+        const colorSummary = uniqueNames.length ? uniqueNames.join(', ') : 'balanced tones';
+        const scoreVal = Math.min(99, Math.max(85, Math.round(86 + (avgEdge * 0.22) + (stdLuma * 0.08))));
+
+        return {
+            width: w,
+            height: h,
+            ratioLabel,
+            mjRatio,
+            orientation,
+            moodLabel,
+            colorSummary,
+            harmonyLabel: harmony.label,
+            harmonyPhrase: harmony.phrase,
+            verticalFlowLabel,
+            verticalFlowPhrase,
+            lightingPhrase,
+            compositionLabel,
+            compositionPhrase,
+            detailLabel,
+            detailPhrase,
+            contrastLabel,
+            saturationLabel,
+            visionScore: scoreVal + '%',
+            palette: sortedColors
+        };
+    }
+
+    function renderPaletteChips() {
+        const container = document.getElementById('paletteContainer');
+        document.getElementById('harmonyBadge').textContent = imageAnalysis.harmonyLabel;
+        container.innerHTML = '';
+        imageAnalysis.palette.forEach(item => {
+            const chip = document.createElement('button');
+            chip.type = 'button';
+            chip.className = 'color-chip';
+            chip.title = 'Click to copy ' + item.hex.toUpperCase();
+            chip.innerHTML = `<span class="color-dot" style="background:${item.hex};"></span>${item.name} (${item.hex.toUpperCase()})`;
+            chip.onclick = () => {
+                navigator.clipboard.writeText(item.hex.toUpperCase()).then(() => {
+                    const orig = chip.innerHTML;
+                    chip.innerHTML = `<span class="color-dot" style="background:${item.hex};"></span>Copied ${item.hex.toUpperCase()} ✓`;
+                    setTimeout(() => { chip.innerHTML = orig; }, 1400);
+                });
+            };
+            container.appendChild(chip);
+        });
+    }
+
+    window.updateLiveStats = function() {
+        const text = document.getElementById('promptOutput').value || '';
+        const words = text.trim().split(/\s+/).filter(Boolean).length;
+        const estTokens = Math.round(words * 1.35);
+        document.getElementById('wordCountStat').textContent = `${words}w / ~${estTokens}t`;
+
+        const strengthPct = Math.min(100, Math.max(12, Math.round((words / 42) * 100)));
+        document.getElementById('strengthScoreLabel').textContent = strengthPct + '%';
+        document.getElementById('strengthFill').style.width = strengthPct + '%';
+    };
+
+    window.buildPromptText = function() {
+        const subjectVal = sanitizeText(document.getElementById('subjectInput').value);
+        const styleVal = document.getElementById('styleSelect').value;
+        const framingVal = document.getElementById('framingSelect').value;
+        const extraVal = sanitizeText(document.getElementById('extraTagsInput').value);
+        const varPhrase = variations[variationIndex % variations.length];
+        const boosterList = Array.from(activeBoosters);
+
+        const subjectPart = subjectVal || 'central focal subject in a carefully composed scene';
+        const framingPart = framingVal || imageAnalysis.orientation;
+        let parts = [];
+
+        if (promptStyle === 'short') {
+            parts = [
+                `${subjectPart}`,
+                `${styleVal}`,
+                `${framingPart}`,
+                `${imageAnalysis.colorSummary} palette`,
+                `${imageAnalysis.lightingPhrase}`
+            ];
+        } else if (promptStyle === 'cinematic') {
+            parts = [
+                `cinematic film frame of ${subjectPart}`,
+                `${framingPart}`,
+                `${imageAnalysis.compositionPhrase}`,
+                `${imageAnalysis.lightingPhrase}`,
+                `${imageAnalysis.verticalFlowPhrase}`,
+                `color graded in ${imageAnalysis.colorSummary} with ${imageAnalysis.harmonyPhrase}`,
+                `${imageAnalysis.detailPhrase}`,
+                `anamorphic lens flare, 35mm grain`
+            ];
+        } else {
+            parts = [
+                `${styleVal} of ${subjectPart}`,
+                `${framingPart}`,
+                `${imageAnalysis.compositionPhrase}`,
+                `featuring a ${imageAnalysis.colorSummary} color palette and ${imageAnalysis.harmonyPhrase}`,
+                `${imageAnalysis.lightingPhrase}`,
+                `${imageAnalysis.verticalFlowPhrase}`,
+                `${imageAnalysis.detailPhrase}`,
+                `${varPhrase}`
+            ];
+        }
+
+        if (boosterList.length > 0) parts.push(boosterList.join(', '));
+        if (extraVal) parts.push(extraVal);
+
+        let finalPrompt = '';
+
+        if (targetEngine === 'midjourney') {
+            finalPrompt = `${parts.join(', ')} --ar ${imageAnalysis.mjRatio} --v 6.1 --style raw --stylize 250`;
+        } else if (targetEngine === 'sdxl') {
+            finalPrompt = `(masterpiece:1.2), (best quality:1.2), ${parts.join(', ')}, (intricate detail:1.15)`;
+        } else if (targetEngine === 'leonardo') {
+            finalPrompt = `${parts.join(', ')}, ultra high definition, photorealistic lighting, crisp focus`;
+        } else if (targetEngine === 'dalle') {
+            finalPrompt = `Create a highly detailed ${styleVal} depicting ${subjectPart}. Use ${framingPart} with ${imageAnalysis.compositionPhrase}. The scene is illuminated by ${imageAnalysis.lightingPhrase} (${imageAnalysis.verticalFlowPhrase}) and dominated by ${imageAnalysis.colorSummary} tones with ${imageAnalysis.harmonyPhrase}, rendered with ${imageAnalysis.detailPhrase}${extraVal ? ', incorporating ' + extraVal : ''}.`;
+        } else {
+            finalPrompt = parts.join(', ');
+        }
+
+        document.getElementById('promptOutput').value = finalPrompt;
+        document.getElementById('negativeOutput').value =
+            'blurry, low resolution, pixelated, jpeg artifacts, distorted anatomy, deformed hands, extra limbs, watermark, signature, text overlay, oversaturated, harsh noise, bad framing, cropped awkwardly';
+
+        updateLiveStats();
+    };
+
+    window.generatePrompt = function() {
+        if (!selectedFile) return;
+
+        // Anti-spam rate guard (350ms cooldown)
+        const now = Date.now();
+        if (now - lastRunTs < 350) return;
+        lastRunTs = now;
+
+        const img = new Image();
+        img.onload = () => {
+            imageAnalysis = analyzeImageCanvas(img);
+            document.getElementById('imgRatioStat').textContent = imageAnalysis.ratioLabel;
+            document.getElementById('imgMoodStat').textContent = imageAnalysis.moodLabel;
+            document.getElementById('visionScoreStat').textContent = imageAnalysis.visionScore;
+
+            document.getElementById('visCompVal').textContent = imageAnalysis.compositionLabel;
+            document.getElementById('visDetailVal').textContent = imageAnalysis.detailLabel;
+            document.getElementById('visContrastVal').textContent = imageAnalysis.contrastLabel;
+            document.getElementById('visSatVal').textContent = imageAnalysis.saturationLabel;
+            document.getElementById('visVerticalVal').textContent = imageAnalysis.verticalFlowLabel;
+            document.getElementById('visHarmonyVal').textContent = imageAnalysis.harmonyLabel;
+
+            renderPaletteChips();
+            buildPromptText();
+            document.getElementById('result').style.display = 'block';
+
+            if (window.self !== window.top && typeof window.__sendHeightToParent === "function") {
+                setTimeout(window.__sendHeightToParent, 60);
+            }
+        };
+        img.src = previewThumb.src;
+    };
+
+    window.regeneratePrompt = function() {
+        variationIndex++;
+        buildPromptText();
+    };
+
+    window.switchPromptTab = function(tabId, btn) {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.studio-panel').forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById(tabId).classList.add('active');
+    };
+
+    window.copyPromptText = function(btn) {
+        const text = document.getElementById('promptOutput').value;
+        if (!text) return;
+        navigator.clipboard.writeText(text).then(() => {
+            const orig = btn.textContent;
+            btn.textContent = '✓ Copied';
+            setTimeout(() => { btn.textContent = orig; }, 2000);
+        });
+    };
+
+    window.copyNegativeText = function(btn) {
+        const text = document.getElementById('negativeOutput').value;
+        if (!text) return;
+        navigator.clipboard.writeText(text).then(() => {
+            const orig = btn.textContent;
+            btn.textContent = '✓ Copied';
+            setTimeout(() => { btn.textContent = orig; }, 2000);
+        });
+    };
+
+    window.downloadPromptTxt = function() {
+        const mainPrompt = document.getElementById('promptOutput').value;
+        const negPrompt = document.getElementById('negativeOutput').value;
+        if (!mainPrompt) return;
+
+        const content =
+            `=== AI Image to Prompt Generator Pro ===\n` +
+            `Target Engine: ${engineNames[targetEngine] || 'Universal'}\n` +
+            `Aspect Ratio: ${imageAnalysis.ratioLabel} (MJ: --ar ${imageAnalysis.mjRatio})\n` +
+            `Lighting & Mood: ${imageAnalysis.moodLabel} (${imageAnalysis.verticalFlowLabel})\n` +
+            `Color Harmony: ${imageAnalysis.harmonyLabel}\n` +
+            `Composition: ${imageAnalysis.compositionLabel}\n` +
+            `Sharpness: ${imageAnalysis.detailLabel}\n\n` +
+            `[MAIN PROMPT]\n${mainPrompt}\n\n` +
+            `[NEGATIVE PROMPT]\n${negPrompt}\n`;
+
+        const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        const baseName = selectedFile && selectedFile.name ? selectedFile.name.replace(/\.[^/.]+$/, "") : "image-prompt";
+        link.download = `${baseName}-prompt.txt`;
+        link.href = url;
+        link.click();
+        URL.revokeObjectURL(url);
+    };
+
+    window.downloadPromptJson = function() {
+        const mainPrompt = document.getElementById('promptOutput').value;
+        const negPrompt = document.getElementById('negativeOutput').value;
+        if (!mainPrompt) return;
+
+        const payload = {
+            generator: "The AI Hub Tools - Image to Prompt Pro",
+            engine: targetEngine,
+            styleMode: promptStyle,
+            prompt: mainPrompt,
+            negativePrompt: negPrompt,
+            telemetry: {
+                resolution: `${imageAnalysis.width}x${imageAnalysis.height}`,
+                aspectRatio: imageAnalysis.ratioLabel,
+                midjourneyAspect: imageAnalysis.mjRatio,
+                mood: imageAnalysis.moodLabel,
+                verticalLightingFlow: imageAnalysis.verticalFlowLabel,
+                colorHarmony: imageAnalysis.harmonyLabel,
+                composition: imageAnalysis.compositionLabel,
+                sharpness: imageAnalysis.detailLabel,
+                contrast: imageAnalysis.contrastLabel,
+                saturation: imageAnalysis.saturationLabel,
+                palette: imageAnalysis.palette
+            }
+        };
+
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        const baseName = selectedFile && selectedFile.name ? selectedFile.name.replace(/\.[^/.]+$/, "") : "image-prompt";
+        link.download = `${baseName}-prompt.json`;
+        link.href = url;
+        link.click();
+        URL.revokeObjectURL(url);
+    };
+
+    window.resetTool = function() {
+        selectedFile = null;
+        variationIndex = 0;
+        activeBoosters.clear();
+        document.querySelectorAll('.booster-chip').forEach(c => c.classList.remove('active'));
+        imageInput.value = '';
+        document.getElementById('subjectInput').value = '';
+        document.getElementById('extraTagsInput').value = '';
+        document.getElementById('framingSelect').selectedIndex = 0;
+        previewThumb.src = '';
+        imgMetaLine.textContent = '';
+        previewThumbWrap.style.display = 'none';
+        uploadLabel.textContent = 'Click to Upload or Drag & Drop Image';
+        generateBtn.disabled = true;
+        document.getElementById('result').style.display = 'none';
+        updateLiveStats();
+    };
+})();
+</script>
+
+<script>
+    // Social Sharing Functions
+    function shareToPlatform(platform) {
+        var url = encodeURIComponent(window.location.href);
+        var title = encodeURIComponent(document.title + " - Generate AI prompts from images online for free:");
+        var shareUrl = "";
+
+        switch(platform) {
+            case 'whatsapp':
+                shareUrl = "https://api.whatsapp.com/send?text=" + title + "%20" + url;
+                break;
+            case 'facebook':
+                shareUrl = "https://www.facebook.com/sharer/sharer.php?u=" + url;
+                break;
+            case 'twitter':
+                shareUrl = "https://twitter.com/intent/tweet?text=" + title + "&url=" + url;
+                break;
+            case 'telegram':
+                shareUrl = "https://t.me/share/url?url=" + url + "&text=" + title;
+                break;
+            case 'linkedin':
+                shareUrl = "https://www.linkedin.com/sharing/share-offsite/?url=" + url;
+                break;
+        }
+
+        if (shareUrl) {
+            window.open(shareUrl, '_blank', 'noopener,noreferrer,width=600,height=450');
+        }
+    }
+
+    function copyPageLink(buttonElement) {
+        navigator.clipboard.writeText(window.location.href).then(function() {
+            var originalText = buttonElement.innerText;
+            buttonElement.innerText = "Copied! ✓";
+            setTimeout(function() {
+                buttonElement.innerText = originalText;
+            }, 2000);
+        }).catch(function() {
+            alert("Could not copy link. Please copy the URL from browser address bar.");
+        });
+    }
+
+    // Automatic embed code box generator
+    (function() {
+      var target = document.getElementById("auto-embed-generator");
+      if (!target) return;
+
+      var currentUrl = window.location.href.split('?')[0];
+      var domainUrl = window.location.origin;
+      var rootPath = "https://theaihub-tools.github.io/all-tools/";
+      var brandName = "AI Image to Prompt Generator Pro — The AI Hub Tools";
+
+      var embedSnippet = '<div class="tool-embed-box" data-tool-url="' + currentUrl + '" data-height="680px" data-brand-name="' + brandName + '" data-brand-url="' + domainUrl + '"></div>\n' +
+                         '<script src="' + rootPath + 'iframe.js" defer><\/script>';
+
+      target.innerHTML =
+        '<div style="margin-top: 25px; padding: 14px; border: 1px dashed var(--border-color); border-radius: 8px; background: var(--bg-subtle); font-family: inherit; text-align: left;">' +
+          '<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">' +
+            '<strong style="font-size: 13px; color: var(--text-main);">💻 Embed this tool on your website:</strong>' +
+            '<button id="autoCopyBtn" style="padding: 6px 12px; background: var(--accent); color: #fff; border: none; border-radius: 6px; cursor: pointer; font-size: 12px; font-weight: 600; transition: 0.2s;">Copy Embed Code</button>' +
+          '</div>' +
+          '<textarea id="autoEmbedText" readonly style="width: 100%; height: 65px; font-size: 12px; font-family: monospace; padding: 8px; border: 1px solid var(--border-color); border-radius: 6px; resize: none; background: var(--bg-card); box-sizing: border-box; color: var(--text-muted);">' +
+            embedSnippet +
+          '</textarea>' +
+        '</div>';
+
+      document.getElementById("autoCopyBtn").addEventListener("click", function() {
+        var textArea = document.getElementById("autoEmbedText");
+        textArea.select();
+        textArea.setSelectionRange(0, 99999);
+        navigator.clipboard.writeText(textArea.value);
+
+        var btn = this;
+        btn.innerText = "Copied! ✓";
+        btn.style.background = "#38a169";
+
+        setTimeout(function() {
+          btn.innerText = "Copy Embed Code";
+          btn.style.background = "var(--accent)";
+        }, 2200);
+      });
+    })();
+</script>
+
+<!-- Related AI & Image Utility Tools Section -->
+<div class="container" style="margin-top: 30px; margin-bottom: 30px;">
+  <div class="related-box">
+    <h3 class="related-title">
+      🤖 Related AI & Image Utility Tools:
+    </h3>
+    <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+      <a href="ai-prompt-builder.html" style="padding: 8px 14px; background: rgba(147, 51, 234, 0.12); color: #a855f7; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600;">✍️ AI Prompt Builder</a>
+      <a href="ai-image-upscaler.html" style="padding: 8px 14px; background: rgba(147, 51, 234, 0.12); color: #a855f7; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600;">🔍 AI Image Upscaler</a>
+      <a href="ai-background-remover.html" style="padding: 8px 14px; background: rgba(147, 51, 234, 0.12); color: #a855f7; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600;">✂️ AI Background Remover</a>
+      <a href="../index.html" style="padding: 8px 14px; background: #9333ea; color: #ffffff; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600;">← All Tools</a>
+      <a href="https://api.whatsapp.com/send?text=" onclick="this.href='https://api.whatsapp.com/send?text=' + encodeURIComponent('Check out this useful tool: ' + document.title + ' - ' + window.location.href);" target="_blank" style="padding: 8px 14px; background: #25D366; color: #ffffff; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600; display: inline-flex; align-items: center; gap: 6px;">💬 Share on WhatsApp</a>
+    </div>
+  </div>
+</div>
+
+<!-- All 6 External Scripts Linked from Root Folder (Short Relative Paths) -->
+<script src="../translator.js"></script>
+<script src="../share-buttons.js"></script>
+<script src="../schema.js"></script>
+<script src="../tool-embed.js" defer></script>
+<script src="../coffee.js" defer></script>
+<script src="../trust-badge.js" defer></script>
+
+</body>
+</html>
