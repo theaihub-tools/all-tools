@@ -1,0 +1,1690 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-MEQE82X4L0"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'G-MEQE82X4L0');
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <title>Free AI Regex &amp; SQL Query Builder Studio Ultra | ReDoS-Safe Regex Tester, Capture Groups, Multi-Dialect SQL &amp; Code Snippets</title>
+    <meta name="description" content="Generate and live-test regular expressions from plain English with ReDoS safety, capture groups, token helpers, and replace preview, build SELECT/INSERT/UPDATE/DELETE/CREATE/JOIN SQL queries across PostgreSQL, MySQL, SQLite, and SQL Server, and export SQL, JS, Python, PHP, or JSON online for free.">
+    <meta name="keywords" content="ai regex builder, sql query builder, regex generator and tester, text to sql generator, postgresql mysql sqlite query generator, regex replace tester, sql join builder">
+
+    <!-- Open Graph / Social Sharing -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Free AI Regex &amp; SQL Query Builder Studio Ultra | The AI Hub Tools" />
+    <meta property="og:description" content="Build regular expressions with live match testing, capture groups, and multi-dialect SQL queries with ready JS/Python/PHP/SQL snippets free in your browser." />
+    <meta property="og:url" content="https://theaihub-tools.github.io/all-tools/ai-tools/ai-regex-and-sql-query-builder.html" />
+    <meta property="og:image" content="https://theaihub-tools.github.io/all-tools/ai-tools/ai-regex-and-sql-query-builder-banner.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Free AI Regex &amp; SQL Query Builder Studio Ultra | The AI Hub Tools" />
+    <meta name="twitter:description" content="Build regular expressions with live match testing, capture groups, and multi-dialect SQL queries with ready JS/Python/PHP/SQL snippets free in your browser." />
+    <meta name="twitter:image" content="https://theaihub-tools.github.io/all-tools/ai-tools/ai-regex-and-sql-query-builder-banner.jpg" />
+
+    <style>
+        :root {
+            --bg-body: #f0f2f5;
+            --bg-card: #ffffff;
+            --bg-subtle: #f8fafc;
+            --bg-result: #ebf8ff;
+            --bg-mode: #f1f5f9;
+            --text-main: #1a202c;
+            --text-body: #2d3748;
+            --text-muted: #4a5568;
+            --text-light: #718096;
+            --border-color: #cbd5e0;
+            --border-soft: #e2e8f0;
+            --border-accent: #bee3f8;
+            --accent: #3182ce;
+            --accent-hover: #2b6cb0;
+            --shadow-card: 0 4px 15px rgba(0,0,0,0.08);
+            --serp-title: #1a0dab;
+            --serp-url: #006621;
+        }
+
+        body.dark-mode {
+            --bg-body: #0b0f19;
+            --bg-card: #131a2a;
+            --bg-subtle: #1b2438;
+            --bg-result: #17233b;
+            --bg-mode: #1b2438;
+            --text-main: #f1f5f9;
+            --text-body: #e2e8f0;
+            --text-muted: #94a3b8;
+            --text-light: #94a3b8;
+            --border-color: #2d3a54;
+            --border-soft: #243047;
+            --border-accent: #2b4570;
+            --accent: #3b82f6;
+            --accent-hover: #2563eb;
+            --shadow-card: 0 8px 25px rgba(0,0,0,0.45);
+            --serp-title: #8ab4f8;
+            --serp-url: #34a853;
+        }
+
+        * {
+          box-sizing: border-box;
+          font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+          -webkit-user-select: none;
+          -moz-user-select: none;
+          -ms-user-select: none;
+          user-select: none;
+          -webkit-touch-callout: none;
+        }
+
+        input, textarea, select {
+          -webkit-user-select: auto !important;
+          -moz-user-select: auto !important;
+          user-select: auto !important;
+        }
+
+        body { background: var(--bg-body); margin: 0; padding: 20px 10px; color: var(--text-body); transition: background 0.25s ease, color 0.25s ease; }
+        html.in-iframe-mode, html.in-iframe-mode body { padding: 8px !important; overflow: hidden !important; background: transparent !important; }
+
+        .main-container { max-width: 850px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; }
+
+        .card { position: relative; background: var(--bg-card); max-width: 640px; width: 100%; padding: 24px; border-radius: 14px; box-shadow: var(--shadow-card); border: 1px solid var(--border-soft); text-align: center; margin-bottom: 30px; transition: background 0.25s ease; }
+
+        .theme-toggle-btn {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            background: var(--bg-subtle);
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            border-radius: 20px;
+            padding: 5px 11px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            transition: 0.2s;
+        }
+        .theme-toggle-btn:hover { border-color: var(--accent); }
+
+        .pro-badge {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.4px;
+            padding: 3px 10px;
+            border-radius: 999px;
+            background: rgba(49, 130, 206, 0.14);
+            color: var(--accent);
+            border: 1px solid var(--border-accent);
+            margin-bottom: 6px;
+        }
+
+        h1 { font-size: 22px; color: var(--text-main); margin-top: 4px; margin-bottom: 6px; }
+        p.subtitle { color: var(--text-muted); font-size: 13px; margin-top: 0; margin-bottom: 18px; }
+
+        .mode-selector {
+            display: flex;
+            gap: 6px;
+            margin-bottom: 14px;
+            background: var(--bg-mode);
+            padding: 4px;
+            border-radius: 8px;
+        }
+        .mode-btn {
+            flex: 1;
+            padding: 7px 8px;
+            border: none;
+            background: transparent;
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .mode-btn.active {
+            background: var(--bg-card);
+            color: var(--accent);
+            box-shadow: 0 1px 4px rgba(0,0,0,0.15);
+        }
+
+        .file-upload-strip {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 10px;
+            padding: 8px 12px;
+            background: var(--bg-subtle);
+            border: 1px dashed var(--border-color);
+            border-radius: 8px;
+            font-size: 12px;
+        }
+
+        .control-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+
+        .slot-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 10px;
+            align-items: center;
+            font-size: 11px;
+        }
+
+        .mini-input, .select-field {
+            flex: 1;
+            min-width: 135px;
+            padding: 8px 10px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            background: var(--bg-subtle);
+            color: var(--text-main);
+            font-size: 12px;
+            font-weight: 600;
+            outline: none;
+        }
+        .mini-input:focus, .select-field:focus { border-color: var(--accent); }
+
+        .seo-input-area {
+            width: 100%;
+            min-height: 86px;
+            padding: 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            background: var(--bg-subtle);
+            color: var(--text-main);
+            font-size: 13px;
+            line-height: 1.55;
+            resize: vertical;
+            outline: none;
+            margin-bottom: 12px;
+        }
+        .seo-input-area:focus { border-color: var(--accent); }
+
+        button.btn-calc { width: 100%; background: var(--accent); color: white; border: none; border-radius: 8px; padding: 12px; font-size: 15px; font-weight: bold; cursor: pointer; transition: 0.2s; }
+        button.btn-calc:hover { background: var(--accent-hover); }
+
+        #result { display: none; margin-top: 20px; padding: 16px; background: var(--bg-result); border: 1px solid var(--border-accent); border-radius: 10px; text-align: left; }
+        .res-title { font-size: 13px; color: var(--accent); font-weight: bold; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px; }
+
+        .studio-tabs {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 4px;
+            margin-bottom: 10px;
+        }
+        .tab-btn {
+            padding: 7px 4px;
+            border: 1px solid var(--border-accent);
+            background: var(--bg-card);
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--text-body);
+            cursor: pointer;
+            transition: 0.15s;
+        }
+        .tab-btn.active {
+            background: var(--accent);
+            color: #ffffff;
+            border-color: var(--accent);
+        }
+
+        .studio-panel { display: none; }
+        .studio-panel.active { display: block; }
+
+        .field-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 10px 11px;
+            margin-bottom: 8px;
+        }
+        .field-label-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--text-muted);
+            margin-bottom: 6px;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+        .field-value-input, .code-snippet-box {
+            width: 100%;
+            padding: 8px 10px;
+            border: 1px solid var(--border-soft);
+            border-radius: 6px;
+            background: var(--bg-subtle);
+            color: var(--text-main);
+            font-size: 12px;
+            line-height: 1.5;
+            outline: none;
+        }
+        .code-snippet-box {
+            min-height: 145px;
+            font-family: monospace;
+            resize: vertical;
+        }
+
+        .regex-highlight-box {
+            width: 100%;
+            min-height: 68px;
+            padding: 8px 10px;
+            border: 1px solid var(--border-soft);
+            border-radius: 6px;
+            background: var(--bg-subtle);
+            color: var(--text-main);
+            font-family: monospace;
+            font-size: 12px;
+            line-height: 1.55;
+            white-space: pre-wrap;
+            word-break: break-word;
+            margin-top: 6px;
+        }
+        .regex-hit {
+            background: rgba(49, 130, 206, 0.25);
+            color: var(--accent);
+            font-weight: 700;
+            border-radius: 3px;
+            padding: 0 2px;
+            border-bottom: 2px solid var(--accent);
+        }
+
+        .safety-banner {
+            display: none;
+            padding: 7px 10px;
+            border-radius: 6px;
+            background: rgba(221, 107, 32, 0.14);
+            border: 1px solid rgba(221, 107, 32, 0.45);
+            color: #c05621;
+            font-size: 11px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+        body.dark-mode .safety-banner {
+            color: #f6ad55;
+        }
+
+        .var-strip {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+            margin-top: 6px;
+        }
+
+        .tool-pill {
+            padding: 5px 8px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-subtle);
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--text-body);
+            cursor: pointer;
+            transition: 0.15s;
+        }
+        .tool-pill:hover { border-color: var(--accent); }
+        .tool-pill.active { background: var(--accent); color: #ffffff; border-color: var(--accent); }
+
+        .pro-stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 6px;
+            margin-top: 10px;
+        }
+        .pro-stat-item {
+            background: var(--bg-card);
+            border: 1px solid var(--border-accent);
+            border-radius: 6px;
+            padding: 7px 4px;
+            text-align: center;
+        }
+        .pro-stat-val { font-size: 12px; font-weight: bold; color: var(--accent); }
+        .pro-stat-lbl { font-size: 9px; color: var(--text-light); text-transform: uppercase; }
+
+        .share-actions {
+            display: flex;
+            gap: 6px;
+            margin-top: 12px;
+            flex-wrap: wrap;
+        }
+        .btn-download {
+            flex: 2;
+            min-width: 120px;
+            padding: 10px 8px;
+            border: none;
+            background: #38a169;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 700;
+            color: #ffffff;
+            transition: 0.2s;
+        }
+        .btn-download:hover { background: #2f855a; }
+        .btn-share-mini {
+            flex: 1;
+            min-width: 72px;
+            padding: 10px 8px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-card);
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-body);
+            transition: 0.2s;
+        }
+        .btn-share-mini:hover { background: var(--bg-subtle); }
+
+        .seo-text { text-align: left; font-size: 12px; color: var(--text-light); margin-top: 25px; border-top: 1px solid var(--border-soft); padding-top: 15px; }
+
+        .content-section { width: 100%; padding: 24px; border-radius: 12px; background: var(--bg-card); border: 1px solid var(--border-soft); line-height: 1.7; box-shadow: 0 2px 8px rgba(0,0,0,0.04); margin-bottom: 30px; }
+        .content-section h2 { font-size: 1.3rem; margin-top: 0; color: var(--text-main); }
+        .content-section h3 { font-size: 1.1rem; margin-top: 22px; color: var(--accent); }
+        .content-section ol { padding-left: 20px; }
+        .faq-item { margin-bottom: 15px; }
+        .faq-item strong { color: var(--text-main); }
+
+        .related-box { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 12px; padding: 22px; }
+        .related-title { font-size: 16px; font-weight: 700; margin-bottom: 14px; color: var(--text-main); }
+
+        footer { width: 100%; text-align: center; padding: 25px 15px; border-top: 1px solid var(--border-soft); background-color: var(--bg-subtle); font-family: Arial, sans-serif; font-size: 14px; line-height: 1.8; color: var(--text-muted); }
+
+        .social-share-wrap {
+            margin-top: 16px;
+            padding-top: 14px;
+            border-top: 1px solid var(--border-soft);
+        }
+        .social-share-title {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--text-muted);
+            margin-bottom: 10px;
+            text-align: left;
+        }
+        .social-share-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .share-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 7px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            color: #ffffff;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            transition: opacity 0.2s ease, transform 0.1s ease;
+        }
+        .share-btn:hover { opacity: 0.9; transform: translateY(-1px); }
+        .share-whatsapp { background-color: #25D366; }
+        .share-facebook { background-color: #1877F2; }
+        .share-twitter { background-color: #000000; }
+        .share-telegram { background-color: #229ED9; }
+        .share-linkedin { background-color: #0A66C2; }
+        .share-copy { background-color: #4B5563; }
+
+        .in-iframe-mode body { background: transparent !important; padding: 8px !important; margin: 0 !important; overflow-y: hidden !important; }
+        .in-iframe-mode .main-container { max-width: 100% !important; width: 100% !important; }
+        .in-iframe-mode .card { box-shadow: none !important; border: 1px solid var(--border-soft) !important; max-width: 100% !important; margin-bottom: 0 !important; padding: 16px !important; }
+        .in-iframe-mode .content-section,
+        .in-iframe-mode footer,
+        .in-iframe-mode .container,
+        .in-iframe-mode .social-share-wrap,
+        .in-iframe-mode #auto-embed-generator { display: none !important; }
+    </style>
+</head>
+<body oncontextmenu="return false;">
+
+<div class="main-container">
+
+    <div class="card">
+        <button type="button" class="theme-toggle-btn" id="themeToggleBtn" onclick="toggleTheme()">🌙 Dark</button>
+        <div class="pro-badge">🛡️ ULTRA INTELLIGENT STUDIO • AI REGEX &amp; SQL QUERY BUILDER</div>
+        <h1>AI Regex &amp; SQL Query Builder</h1>
+        <p class="subtitle">ReDoS-Safe Regex Builder, Capture Group Inspector, Token Pills &amp; Escape Helper + Multi-Dialect SQL Builder with Format/Minify &amp; Node/Python/PHP Code — 100% Free</p>
+
+        <!-- Mode Selector -->
+        <div class="mode-selector">
+            <button type="button" class="mode-btn active" onclick="setBuilderMode('both', this)">⚡ Regex + SQL Pack</button>
+            <button type="button" class="mode-btn" onclick="setBuilderMode('regex', this)">🔍 Regex Builder</button>
+            <button type="button" class="mode-btn" onclick="setBuilderMode('sql', this)">🗄️ SQL Builder</button>
+        </div>
+
+        <input type="file" id="builderFileInput" accept=".txt,.sql,.csv,.json,text/plain" style="display:none;">
+        <div class="file-upload-strip">
+            <span id="builderFileLabel">📄 Optional: Load a .TXT, .SQL or .CSV sample to seed test/schema</span>
+            <button type="button" class="tool-pill" onclick="document.getElementById('builderFileInput').click()">Choose File</button>
+        </div>
+
+        <div class="control-row">
+            <select id="sqlDialectSelect" class="select-field" onchange="rebuildCodeSnippets(); updateBuilderMetrics();">
+                <option value="postgresql">SQL Dialect: PostgreSQL</option>
+                <option value="mysql">SQL Dialect: MySQL / MariaDB</option>
+                <option value="sqlite">SQL Dialect: SQLite</option>
+                <option value="mssql">SQL Dialect: SQL Server (T-SQL)</option>
+            </select>
+            <select id="sqlOperationSelect" class="select-field">
+                <option value="SELECT">SQL Type: SELECT Query</option>
+                <option value="INSERT">SQL Type: INSERT INTO</option>
+                <option value="UPDATE">SQL Type: UPDATE Table</option>
+                <option value="DELETE">SQL Type: DELETE Rows</option>
+                <option value="CREATE">SQL Type: CREATE TABLE</option>
+            </select>
+        </div>
+
+        <div class="control-row">
+            <input type="text" id="sqlTableInput" class="mini-input" maxlength="80" placeholder="Table name (e.g. orders, users)...">
+            <input type="text" id="sqlColumnsInput" class="mini-input" maxlength="200" placeholder="Columns (e.g. id, email, total, status)...">
+        </div>
+
+        <div class="control-row">
+            <input type="text" id="regexFlagsInput" class="mini-input" maxlength="10" value="gm" placeholder="Regex flags (e.g. gm, gi)...">
+            <input type="text" id="excludeTokensInput" class="mini-input" maxlength="200" placeholder="🚫 Exclude words/columns (comma-separated)...">
+        </div>
+
+        <div class="slot-bar">
+            <strong style="font-size:11px;">Slots:</strong>
+            <button type="button" id="bldSlot1" class="tool-pill active" onclick="selectBuilderSlot(1)">Slot 1</button>
+            <button type="button" id="bldSlot2" class="tool-pill" onclick="selectBuilderSlot(2)">Slot 2</button>
+            <button type="button" id="bldSlot3" class="tool-pill" onclick="selectBuilderSlot(3)">Slot 3</button>
+            <button type="button" id="bldSlotBtnSave" class="tool-pill" onclick="saveBuilderSlot()">💾 Save</button>
+            <span id="bldDraftStatus" style="font-size:11px; color:var(--text-light); margin-left:auto;">💾 Auto-draft ready</span>
+        </div>
+
+        <textarea id="builderPromptInput" class="seo-input-area" maxlength="2000" placeholder="Describe what you want to match or query in plain English (e.g., Extract valid email addresses, Indian phone numbers, PAN or pincode, and get active users from orders where total > 500 sorted by latest)..." oninput="saveBuilderDraftAuto()"></textarea>
+
+        <button type="button" class="btn-calc" onclick="generateRegexAndSql()">🚀 Generate Regex &amp; SQL Query</button>
+
+        <div id="result">
+            <div class="res-title">
+                <span>✅ Generated Regex &amp; SQL Output:</span>
+                <button type="button" onclick="copyFullBuilderPack(this)" class="tool-pill" style="border-color: var(--accent); color: var(--accent);">📋 Copy All</button>
+            </div>
+
+            <div class="studio-tabs">
+                <button type="button" class="tab-btn active" onclick="switchBuilderTab('regexPanel', this)">🔍 Regex &amp; Test</button>
+                <button type="button" class="tab-btn" onclick="switchBuilderTab('sqlPanel', this)">🗄️ SQL Query</button>
+                <button type="button" class="tab-btn" onclick="switchBuilderTab('explainPanel', this)">🧠 Breakdown</button>
+                <button type="button" class="tab-btn" onclick="switchBuilderTab('codePanel', this)">💻 Code Pack</button>
+            </div>
+
+            <div class="studio-panel active" id="regexPanel">
+                <div class="field-card">
+                    <div class="field-label-row">
+                        <span>🔍 Generated Regular Expression (<span id="regexStatusBadge">Ready</span>)</span>
+                        <div style="display:flex;gap:4px;flex-wrap:wrap;">
+                            <button type="button" class="tool-pill" onclick="escapeRegexInputPattern()" title="Escape literal special characters">🛡️ Escape Literal</button>
+                            <button type="button" class="tool-pill" onclick="copyField('outRegexPattern', this)">📋 Copy Regex</button>
+                        </div>
+                    </div>
+                    <input type="text" id="outRegexPattern" class="field-value-input" style="font-family:monospace;" oninput="runLiveRegexTester(); rebuildCodeSnippets();">
+                    <div class="var-strip" id="regexTokenHelperStrip"></div>
+                    <div class="var-strip" id="regexPresetsStrip"></div>
+                </div>
+
+                <div class="field-card">
+                    <div class="field-label-row">
+                        <span>🧪 Live Test Sample &amp; Highlighted Matches (<span id="liveMatchCount">0</span> matches)</span>
+                        <button type="button" class="tool-pill" onclick="copyMatchesOnly(this)">📋 Copy Matches</button>
+                    </div>
+                    <textarea id="regexTestSampleInput" class="code-snippet-box" style="min-height:74px;" placeholder="Type or paste sample text here to test regex matches live..." oninput="runLiveRegexTester()"></textarea>
+                    <div class="regex-highlight-box" id="regexHighlightPreview">Matches will highlight here...</div>
+                    <textarea id="outCaptureGroupsBox" class="code-snippet-box" style="min-height:54px;margin-top:6px;display:none;" readonly></textarea>
+                </div>
+
+                <div class="field-card">
+                    <div class="field-label-row">
+                        <span>🔄 Live Regex Replace Preview</span>
+                        <button type="button" class="tool-pill" onclick="copyField('outRegexReplaced', this)">📋 Copy Replaced</button>
+                    </div>
+                    <input type="text" id="regexReplaceInput" class="field-value-input" style="margin-bottom:6px;font-family:monospace;" placeholder="Replacement pattern (e.g. [REDACTED] or $1)..." oninput="runLiveRegexTester()">
+                    <textarea id="outRegexReplaced" class="code-snippet-box" style="min-height:58px;" readonly></textarea>
+                </div>
+            </div>
+
+            <div class="studio-panel" id="sqlPanel">
+                <div class="safety-banner" id="sqlSafetyBanner">⚠️ Safety Check: Always verify your WHERE condition before running UPDATE or DELETE on production data.</div>
+                <div class="field-card">
+                    <div class="field-label-row">
+                        <span>🗄️ Generated SQL Query (<span id="sqlDialectBadge">PostgreSQL</span>)</span>
+                        <div style="display:flex;gap:4px;flex-wrap:wrap;">
+                            <button type="button" class="tool-pill" onclick="formatSqlPretty()">✨ Format</button>
+                            <button type="button" class="tool-pill" onclick="minifySqlSingleLine()">🗜️ Minify</button>
+                            <button type="button" class="tool-pill" onclick="copyField('outSqlQuery', this)">📋 Copy SQL</button>
+                        </div>
+                    </div>
+                    <textarea id="outSqlQuery" class="code-snippet-box" style="min-height:150px;" oninput="updateBuilderMetrics(); rebuildCodeSnippets();"></textarea>
+                    <div class="var-strip" id="sqlClausesStrip"></div>
+                </div>
+            </div>
+
+            <div class="studio-panel" id="explainPanel">
+                <div class="field-card">
+                    <div class="field-label-row">
+                        <span>🧠 Plain-English Regex &amp; SQL Breakdown</span>
+                        <button type="button" class="tool-pill" onclick="copyField('outBreakdownText', this)">📋 Copy</button>
+                    </div>
+                    <textarea id="outBreakdownText" class="code-snippet-box" style="min-height:165px; font-family:inherit;"></textarea>
+                </div>
+            </div>
+
+            <div class="studio-panel" id="codePanel">
+                <div class="field-card">
+                    <div class="field-label-row">
+                        <span>Ready-to-Paste JavaScript, Python &amp; PHP Snippets</span>
+                        <button type="button" class="tool-pill" onclick="copyField('outCodeSnippets', this)">📋 Copy Code</button>
+                    </div>
+                    <textarea id="outCodeSnippets" class="code-snippet-box" style="min-height:185px;"></textarea>
+                </div>
+            </div>
+
+            <div class="pro-stats-grid">
+                <div class="pro-stat-item">
+                    <div class="pro-stat-val" id="statMatchCount">0</div>
+                    <div class="pro-stat-lbl">Regex Hits</div>
+                </div>
+                <div class="pro-stat-item">
+                    <div class="pro-stat-val" id="statRegexLen">0</div>
+                    <div class="pro-stat-lbl">Regex Chars</div>
+                </div>
+                <div class="pro-stat-item">
+                    <div class="pro-stat-val" id="statSqlLines">0</div>
+                    <div class="pro-stat-lbl">SQL Lines</div>
+                </div>
+                <div class="pro-stat-item">
+                    <div class="pro-stat-val" id="statDialectName">PG</div>
+                    <div class="pro-stat-lbl">Dialect</div>
+                </div>
+            </div>
+
+            <div class="share-actions">
+                <button type="button" class="btn-download" onclick="downloadBuilderSql()">⬇️ Download .SQL</button>
+                <button type="button" class="btn-share-mini" onclick="downloadBuilderJson()">📦 .JSON</button>
+                <button type="button" class="btn-share-mini" onclick="copyFullBuilderPack(this)">📋 Copy All</button>
+                <button type="button" class="btn-share-mini" onclick="resetBuilderTool()">🗑️ Clear</button>
+            </div>
+        </div>
+
+        <!-- Comprehensive Social Share Buttons -->
+        <div class="social-share-wrap" id="socialShareSection">
+            <div class="social-share-title">🔗 Share this tool:</div>
+            <div class="social-share-buttons">
+                <a href="#" class="share-btn share-whatsapp" onclick="shareToPlatform('whatsapp'); return false;">💬 WhatsApp</a>
+                <a href="#" class="share-btn share-facebook" onclick="shareToPlatform('facebook'); return false;">📘 Facebook</a>
+                <a href="#" class="share-btn share-twitter" onclick="shareToPlatform('twitter'); return false;">✖ Twitter / X</a>
+                <a href="#" class="share-btn share-telegram" onclick="shareToPlatform('telegram'); return false;">✈ Telegram</a>
+                <a href="#" class="share-btn share-linkedin" onclick="shareToPlatform('linkedin'); return false;">💼 LinkedIn</a>
+                <button type="button" class="share-btn share-copy" onclick="copyPageLink(this);">📋 Copy Link</button>
+            </div>
+        </div>
+
+        <div class="seo-text">
+            <strong>AI Regex &amp; SQL Query Builder Features:</strong>
+            <ul>
+                <li>Generates Regular Expressions from Plain English + Presets (Email, URL, Indian Phone, PAN, Pincode, Dates, Hashtags, HEX) + Token Pills, Literal Escape &amp; ReDoS-Guarded Live Match / Capture Group Values / Replace Tester</li>
+                <li>Builds Clean SQL Queries (SELECT, INSERT, UPDATE, DELETE, CREATE TABLE) across PostgreSQL, MySQL, SQLite, and SQL Server + Format/Minify SQL, Safety Banner, 1-Click JOIN/GROUP BY/IN/BETWEEN/ASC-DESC/LIMIT Toggles</li>
+                <li>Includes Plain-English Breakdown, Ready-to-Paste JavaScript, Python &amp; PHP Parameterized Snippets, 3 Saved Slots + Auto-Draft &amp; .SQL / .JSON Export</li>
+                <li>100% Client-Side Browser Processing with Zero External API Keys Required</li>
+            </ul>
+        </div>
+
+        <!-- Automatic "Copy Embed Code" Box -->
+        <div id="auto-embed-generator"></div>
+    </div>
+
+    <!-- SEO Content Section -->
+    <section class="content-section">
+        <h2>Free AI Regex and SQL Query Builder — The AI Hub Tools</h2>
+        <p>The free Online AI Regex and SQL Query Builder by The AI Hub Tools helps developers, analysts, and students generate regular expressions from plain English, test live matches, inspect capture group values, and preview replacements safely in their browser, build multi-dialect SQL queries with joins, filters, and format/minify controls, and export ready-to-use SQL, JavaScript, Python, PHP, or JSON snippets.</p>
+
+        <h3>How to Use This Tool</h3>
+        <ol>
+            <li><strong>Describe Your Pattern or Query:</strong> Type what you want to match or query in plain English, and optionally enter your table name, columns, SQL dialect, or load a sample file.</li>
+            <li><strong>Generate Regex &amp; SQL:</strong> Click "Generate Regex &amp; SQL Query" to build both the regular expression and the structured SQL statement.</li>
+            <li><strong>Test Live Matches, Capture Groups &amp; SQL Clauses:</strong> Test regex patterns against sample text with highlighted hits, captured group inspection, token pills, and live replace preview, append SQL clauses or JOINs, format or minify SQL, and copy JavaScript, Python, or PHP snippets.</li>
+            <li><strong>Save Slots or Export:</strong> Save drafts across 3 slots, copy individual outputs, or download your query as <strong>.SQL</strong> or <strong>.JSON</strong>.</li>
+        </ol>
+
+        <h3>Frequently Asked Questions (FAQs)</h3>
+        <div class="faq-item">
+            <p><strong>1. Which SQL dialects and operations are supported?</strong><br>
+            You can generate SELECT, INSERT, UPDATE, DELETE, and CREATE TABLE statements formatted for PostgreSQL, MySQL / MariaDB, SQLite, and SQL Server (T-SQL), including dialect-specific limits, date intervals, and auto-increment syntax.</p>
+        </div>
+        <div class="faq-item">
+            <p><strong>2. Is the live regex tester safe to use on custom patterns?</strong><br>
+            Yes. It validates syntax immediately, guards against runaway backtracking and zero-length loops, extracts capture group matches cleanly, and highlights matched substrings without executing untrusted code.</p>
+        </div>
+        <div class="faq-item">
+            <p><strong>3. Does this connect to my database or upload my data?</strong><br>
+            No. Everything runs 100% client-side in your browser.</p>
+        </div>
+    </section>
+
+</div>
+
+<footer>
+    <p style="margin: 0 0 10px 0;">
+        &copy; 2026 <strong>The AI Hub Tools</strong>. All rights reserved.
+    </p>
+    <p style="margin: 0;">
+        <a href="../index.html" style="color: #007bff; text-decoration: none; margin: 0 8px;">Home</a> |
+        <a href="../about.html" style="color: #007bff; text-decoration: none; margin: 0 8px;">About Us</a> |
+        <a href="../contact.html" style="color: #007bff; text-decoration: none; margin: 0 8px;">Contact Us</a> |
+        <a href="../privacy-policy.html" style="color: #007bff; text-decoration: none; margin: 0 8px;">Privacy Policy</a> |
+        <a href="../terms.html" style="color: #007bff; text-decoration: none; margin: 0 8px;">Terms &amp; Conditions</a>
+    </p>
+</footer>
+
+<!-- Hardened Security Shield & Dark / Light Mode -->
+<script>
+(function(){
+    'use strict';
+
+    try {
+        if (localStorage.getItem('aihub_theme') === 'dark') {
+            document.body.classList.add('dark-mode');
+            const btn = document.getElementById('themeToggleBtn');
+            if (btn) btn.textContent = '☀️ Light';
+        }
+    } catch (e) {}
+
+    const allowedHosts = ['theaihub-tools.github.io', 'localhost', '127.0.0.1', ''];
+    const currentHost = window.location.hostname;
+    if (currentHost && !allowedHosts.includes(currentHost) && !currentHost.endsWith('.github.io')) {
+        window.location.replace('https://theaihub-tools.github.io/all-tools/ai-tools/ai-regex-and-sql-query-builder.html');
+    }
+
+    try {
+        if (window.top !== window.self && !document.documentElement.classList.contains('in-iframe-mode')) {
+            const parentHost = (document.referrer ? new URL(document.referrer).hostname : '');
+            if (parentHost && !allowedHosts.includes(parentHost) && !parentHost.endsWith('.github.io')) {
+                window.top.location = window.location.href;
+            }
+        }
+    } catch (e) {}
+
+    document.addEventListener('keydown', function(e) {
+        const k = (e.key || '').toUpperCase();
+        if (
+            e.key === 'F12' ||
+            (e.ctrlKey && e.shiftKey && ['I', 'J', 'C', 'K'].includes(k)) ||
+            (e.ctrlKey && ['U', 'S', 'P'].includes(k)) ||
+            (e.metaKey && e.altKey && ['I', 'J', 'U', 'C'].includes(k))
+        ) {
+            e.preventDefault();
+            e.stopPropagation();
+            return false;
+        }
+    }, true);
+})();
+
+function toggleTheme() {
+    const isDark = document.body.classList.toggle('dark-mode');
+    const btn = document.getElementById('themeToggleBtn');
+    if (btn) btn.textContent = isDark ? '☀️ Light' : '🌙 Dark';
+    try {
+        localStorage.setItem('aihub_theme', isDark ? 'dark' : 'light');
+    } catch (e) {}
+}
+</script>
+
+<!-- Client-side Hardened Ultra-Intelligent Regex & SQL Query Builder Engine -->
+<script>
+(function() {
+    'use strict';
+
+    const DRAFT_KEY = 'aihub_regex_sql_draft_v3';
+    const SLOTS_KEY = 'aihub_regex_sql_slots_v3';
+    const MAX_FILE_BYTES = 2 * 1024 * 1024;
+    const MAX_SAMPLE_CHARS = 25000;
+    const MAX_PATTERN_CHARS = 500;
+    const MAX_MATCH_LOOPS = 500;
+    const MAX_EXEC_MS = 35;
+
+    const REGEX_PRESETS = [
+        {
+            label: 'Email',
+            pattern: '([a-zA-Z0-9._%+-]+)@([a-zA-Z0-9.-]+\\.[a-zA-Z]{2,})',
+            sample: 'Contact support@theaihub.io or sales.team@example.co.in for info.',
+            explain: 'Matches email addresses and captures local user (Group 1) and domain (Group 2).'
+        },
+        {
+            label: 'URL',
+            pattern: '(https?:\\/\\/[\\w.-]+(?:\\.[\\w\\.-]+)+)[\\w\\-._~:/?#[\\]@!$&\'()*+,;=.]*',
+            sample: 'Visit https://theaihub-tools.github.io/all-tools/ or http://example.com/guide?id=12',
+            explain: 'Matches HTTP/HTTPS URLs and captures the base origin in Group 1.'
+        },
+        {
+            label: 'Indian Phone',
+            pattern: '(?:\\+91[\\s-]?)?([6-9]\\d{9})',
+            sample: 'Call +91 9876543210 or 8123456789 between 10 AM and 6 PM.',
+            explain: 'Matches 10-digit Indian mobile numbers starting with 6–9 and captures the 10-digit number in Group 1.'
+        },
+        {
+            label: 'Indian PAN',
+            pattern: '\\b[A-Z]{5}[0-9]{4}[A-Z]\\b',
+            sample: 'Valid PAN: ABCDE1234F (invalid: ABCD12345E).',
+            explain: 'Matches standard 10-character Indian PAN format (5 letters, 4 digits, 1 letter).'
+        },
+        {
+            label: 'Indian Pincode',
+            pattern: '\\b[1-9][0-9]{5}\\b',
+            sample: 'Banswara 327001 and Udaipur 313001 are in Rajasthan.',
+            explain: 'Matches 6-digit Indian postal PIN codes not starting with 0.'
+        },
+        {
+            label: 'Date YYYY-MM-DD',
+            pattern: '\\b(\\d{4})-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])\\b',
+            sample: 'Invoice dates: 2026-11-30 and 2026-01-15 (invalid: 2026-14-40).',
+            explain: 'Matches ISO dates and captures Year (1), Month (2), and Day (3).'
+        },
+        {
+            label: 'Hashtags',
+            pattern: '#([a-zA-Z0-9_\\u0900-\\u097F]+)',
+            sample: 'Trending tags: #WebTools #AIBuilder #हिंदी_शायरी #Coding2026',
+            explain: 'Matches English and Devanagari hashtags and captures the tag text in Group 1.'
+        },
+        {
+            label: 'HEX Color',
+            pattern: '#((?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6}))\\b',
+            sample: 'Brand tokens: #3182ce, #fff, and #0f172a.',
+            explain: 'Matches 3-digit or 6-digit hexadecimal colour codes.'
+        }
+    ];
+
+    let builderMode = 'both';
+    let activeSlot = 1;
+    let lastGenTs = 0;
+    let lastMatches = [];
+    let lastCapturedGroups = [];
+
+    const promptInput = document.getElementById('builderPromptInput');
+    const dialectSelect = document.getElementById('sqlDialectSelect');
+    const opSelect = document.getElementById('sqlOperationSelect');
+    const tableInput = document.getElementById('sqlTableInput');
+    const colsInput = document.getElementById('sqlColumnsInput');
+    const flagsInput = document.getElementById('regexFlagsInput');
+    const excludeInput = document.getElementById('excludeTokensInput');
+    const fileInput = document.getElementById('builderFileInput');
+
+    const outRegexPattern = document.getElementById('outRegexPattern');
+    const regexTestSampleInput = document.getElementById('regexTestSampleInput');
+    const regexHighlightPreview = document.getElementById('regexHighlightPreview');
+    const outCaptureGroupsBox = document.getElementById('outCaptureGroupsBox');
+    const regexReplaceInput = document.getElementById('regexReplaceInput');
+    const outRegexReplaced = document.getElementById('outRegexReplaced');
+    const outSqlQuery = document.getElementById('outSqlQuery');
+    const outBreakdownText = document.getElementById('outBreakdownText');
+    const outCodeSnippets = document.getElementById('outCodeSnippets');
+    const regexTokenHelperStrip = document.getElementById('regexTokenHelperStrip');
+    const regexPresetsStrip = document.getElementById('regexPresetsStrip');
+    const sqlClausesStrip = document.getElementById('sqlClausesStrip');
+    const sqlSafetyBanner = document.getElementById('sqlSafetyBanner');
+
+    function safeStr(val, maxLen) {
+        return String(val == null ? '' : val).slice(0, maxLen || 2000);
+    }
+
+    function copyTextSafe(text, onDone) {
+        const str = String(text || '');
+        if (!str) return;
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+            navigator.clipboard.writeText(str).then(() => {
+                if (typeof onDone === 'function') onDone();
+            }).catch(() => fallbackCopy(str, onDone));
+        } else {
+            fallbackCopy(str, onDone);
+        }
+    }
+
+    function fallbackCopy(str, onDone) {
+        const ta = document.createElement('textarea');
+        ta.value = str;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(ta);
+        if (typeof onDone === 'function') onDone();
+    }
+
+    window.setBuilderMode = function(mode, btn) {
+        if (!['both', 'regex', 'sql'].includes(mode)) return;
+        builderMode = mode;
+        document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
+        if (btn) btn.classList.add('active');
+        rebuildCodeSnippets();
+    };
+
+    function getSlots() {
+        try {
+            const parsed = JSON.parse(localStorage.getItem(SLOTS_KEY) || '{}');
+            return parsed && typeof parsed === 'object' ? parsed : {};
+        } catch (e) {
+            return {};
+        }
+    }
+
+    function setSlots(obj) {
+        try { localStorage.setItem(SLOTS_KEY, JSON.stringify(obj)); } catch (e) {}
+    }
+
+    window.saveBuilderDraftAuto = function() {
+        try {
+            localStorage.setItem(DRAFT_KEY, JSON.stringify({
+                prompt: safeStr(promptInput.value, 2000),
+                dialect: safeStr(dialectSelect.value, 30) || 'postgresql',
+                op: safeStr(opSelect.value, 20) || 'SELECT',
+                table: safeStr(tableInput.value, 80),
+                cols: safeStr(colsInput.value, 200),
+                flags: sanitizeFlags(flagsInput.value),
+                exclude: safeStr(excludeInput.value, 200)
+            }));
+        } catch (e) {}
+    };
+
+    window.selectBuilderSlot = function(num) {
+        if (![1, 2, 3].includes(num)) return;
+        activeSlot = num;
+        [1, 2, 3].forEach(i => {
+            const el = document.getElementById('bldSlot' + i);
+            if (el) el.classList.toggle('active', i === num);
+        });
+        const slots = getSlots();
+        if (slots[num] && typeof slots[num] === 'object') {
+            promptInput.value = safeStr(slots[num].prompt, 2000);
+            if (slots[num].dialect && dialectSelect.querySelector(`option[value="${slots[num].dialect}"]`)) {
+                dialectSelect.value = slots[num].dialect;
+            }
+            if (slots[num].op && opSelect.querySelector(`option[value="${slots[num].op}"]`)) {
+                opSelect.value = slots[num].op;
+            }
+            tableInput.value = safeStr(slots[num].table, 80);
+            colsInput.value = safeStr(slots[num].cols, 200);
+            flagsInput.value = sanitizeFlags(slots[num].flags);
+            excludeInput.value = safeStr(slots[num].exclude, 200);
+            saveBuilderDraftAuto();
+            const st = document.getElementById('bldDraftStatus');
+            if (st) st.textContent = `📂 Loaded Slot ${num}`;
+        }
+    };
+
+    window.saveBuilderSlot = function() {
+        const slots = getSlots();
+        slots[activeSlot] = {
+            prompt: safeStr(promptInput.value, 2000),
+            dialect: safeStr(dialectSelect.value, 30) || 'postgresql',
+            op: safeStr(opSelect.value, 20) || 'SELECT',
+            table: safeStr(tableInput.value, 80),
+            cols: safeStr(colsInput.value, 200),
+            flags: sanitizeFlags(flagsInput.value),
+            exclude: safeStr(excludeInput.value, 200)
+        };
+        setSlots(slots);
+        const st = document.getElementById('bldDraftStatus');
+        if (st) st.textContent = `💾 Saved Slot ${activeSlot}`;
+    };
+
+    fileInput.addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        if (file.size > MAX_FILE_BYTES) {
+            alert('Please choose a file under 2 MB.');
+            fileInput.value = '';
+            return;
+        }
+        const lbl = document.getElementById('builderFileLabel');
+        if (lbl) lbl.textContent = `📄 ${safeStr(file.name, 70)}`;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+            const text = safeStr(ev.target && ev.target.result, MAX_SAMPLE_CHARS).trim();
+            if (!text) return;
+            if (/\.csv$/i.test(file.name)) {
+                const firstLine = text.split(/\r?\n/)[0] || '';
+                if (firstLine && !colsInput.value.trim()) {
+                    colsInput.value = firstLine.replace(/["']/g, '').slice(0, 180);
+                }
+                if (!tableInput.value.trim()) {
+                    tableInput.value = file.name.replace(/\.[^.]+$/, '').replace(/[^a-zA-Z0-9_]/g, '_').toLowerCase();
+                }
+            }
+            regexTestSampleInput.value = text;
+            if (!promptInput.value.trim()) {
+                promptInput.value = `Analyze and query data from ${file.name}`;
+            }
+            saveBuilderDraftAuto();
+        };
+        reader.readAsText(file);
+    });
+
+    function sanitizeFlags(raw) {
+        const allowed = ['g', 'i', 'm', 's', 'u'];
+        const unique = [];
+        for (const ch of String(raw || 'gm')) {
+            if (allowed.includes(ch) && !unique.includes(ch)) unique.push(ch);
+        }
+        return unique.join('') || 'g';
+    }
+
+    function sanitizeSqlIdent(name, fallback) {
+        const cleaned = String(name || '')
+            .trim()
+            .replace(/[^a-zA-Z0-9_]/g, '_')
+            .replace(/^_+|_+$/g, '')
+            .slice(0, 60);
+        return cleaned || fallback;
+    }
+
+    function parseExcludedSet() {
+        return new Set(
+            safeStr(excludeInput.value, 200)
+                .toLowerCase()
+                .split(',')
+                .map(s => s.trim())
+                .filter(Boolean)
+        );
+    }
+
+    window.escapeRegexInputPattern = function() {
+        const cur = String(outRegexPattern.value || '');
+        if (!cur) return;
+        outRegexPattern.value = cur.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        runLiveRegexTester();
+        rebuildCodeSnippets();
+    };
+
+    function inferRegexFromPrompt(prompt) {
+        const lower = prompt.toLowerCase();
+        if (/\b(email|e-mail|gmail|mail id)\b/.test(lower)) return REGEX_PRESETS[0];
+        if (/\b(url|link|website|domain|http)\b/.test(lower)) return REGEX_PRESETS[1];
+        if (/\b(phone|mobile|whatsapp|contact number|indian phone)\b/.test(lower)) return REGEX_PRESETS[2];
+        if (/\b(pan|pan card)\b/.test(lower)) return REGEX_PRESETS[3];
+        if (/\b(pincode|pin code|postal|zip)\b/.test(lower)) return REGEX_PRESETS[4];
+        if (/\b(date|yyyy-mm-dd|dob|birthday|calendar)\b/.test(lower)) return REGEX_PRESETS[5];
+        if (/\b(hashtag|tag|#)\b/.test(lower)) return REGEX_PRESETS[6];
+        if (/\b(hex|color|colour|#fff)\b/.test(lower)) return REGEX_PRESETS[7];
+        if (/\b(number|digit|integer|price|amount|rupee|dollar)\b/.test(lower)) {
+            return {
+                label: 'Numbers',
+                pattern: '\\b\\d+(?:\\.\\d+)?\\b',
+                sample: 'Order #1042 cost 499.50 and saved 25 percent.',
+                explain: 'Matches whole numbers and decimal numbers.'
+            };
+        }
+        const words = prompt
+            .replace(/[^\w\s]/g, ' ')
+            .split(/\s+/)
+            .filter(w => w.length >= 3 && !['the', 'and', 'for', 'from', 'with', 'find', 'match', 'extract', 'select', 'get', 'where'].includes(w.toLowerCase()))
+            .slice(0, 3);
+        const alt = words.length ? words.map(w => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') : '\\w+';
+        return {
+            label: 'Custom Keyword Pattern',
+            pattern: `\\b(?:${alt})\\b`,
+            sample: prompt,
+            explain: `Matches whole-word occurrences of: ${words.join(', ') || 'word tokens'}.`
+        };
+    }
+
+    function buildSqlFromPrompt(prompt, dialect, op, rawTable, rawCols, excludedSet) {
+        const tableMatch = prompt.match(/\b(?:from|into|update|table)\s+([a-zA-Z0-9_]+)/i);
+        const table = sanitizeSqlIdent(rawTable || (tableMatch && tableMatch[1]) || 'records', 'records');
+
+        const parsedCols = String(rawCols || '')
+            .split(',')
+            .map(c => sanitizeSqlIdent(c, ''))
+            .filter(c => c && !excludedSet.has(c.toLowerCase()));
+        const colsList = parsedCols.length ? parsedCols : ['id', 'name', 'status', 'created_at'];
+        const colsJoined = colsList.join(', ');
+
+        const whereParts = [];
+        if (/\bactive\b/i.test(prompt) && !excludedSet.has('status')) {
+            whereParts.push(`status = 'active'`);
+        }
+        const gtMatch = prompt.match(/\b([a-zA-Z0-9_]+)\s*(?:>|greater than|above|more than)\s*(\d+(?:\.\d+)?)/i);
+        if (gtMatch) {
+            whereParts.push(`${sanitizeSqlIdent(gtMatch[1], 'amount')} > ${gtMatch[2]}`);
+        }
+        const ltMatch = prompt.match(/\b([a-zA-Z0-9_]+)\s*(?:<|less than|below|under)\s*(\d+(?:\.\d+)?)/i);
+        if (ltMatch) {
+            whereParts.push(`${sanitizeSqlIdent(ltMatch[1], 'amount')} < ${ltMatch[2]}`);
+        }
+        if (/\btoday|recent|latest|last 7 days\b/i.test(prompt)) {
+            if (dialect === 'mysql') whereParts.push(`created_at >= DATE_SUB(NOW(), INTERVAL 7 DAY)`);
+            else if (dialect === 'sqlite') whereParts.push(`created_at >= datetime('now', '-7 days')`);
+            else if (dialect === 'mssql') whereParts.push(`created_at >= DATEADD(day, -7, GETDATE())`);
+            else whereParts.push(`created_at >= NOW() - INTERVAL '7 days'`);
+        }
+
+        const whereClause = whereParts.length ? `\nWHERE ${whereParts.join('\n  AND ')}` : '';
+        const orderDir = /\b(oldest|asc|ascending|lowest)\b/i.test(prompt) ? 'ASC' : 'DESC';
+        const orderCol = colsList.includes('created_at') ? 'created_at' : colsList[0];
+        const limitNumMatch = prompt.match(/\b(?:top|limit|first)\s+(\d+)\b/i);
+        const limitNum = limitNumMatch ? Math.min(1000, Math.max(1, parseInt(limitNumMatch[1], 10))) : 50;
+
+        if (op === 'INSERT') {
+            const placeholders = colsList.map((_, idx) => dialect === 'postgresql' ? `$${idx + 1}` : '?').join(', ');
+            return `INSERT INTO ${table} (${colsJoined})\nVALUES (${placeholders});`;
+        }
+        if (op === 'UPDATE') {
+            const setPairs = colsList.filter(c => c !== 'id').map((c, idx) => `${c} = ${dialect === 'postgresql' ? `$${idx + 1}` : '?'}`).join(',\n    ');
+            return `UPDATE ${table}\nSET ${setPairs || 'status = \'updated\''}${whereClause || '\nWHERE id = 1'};`;
+        }
+        if (op === 'DELETE') {
+            return `DELETE FROM ${table}${whereClause || '\nWHERE id = 1'};`;
+        }
+        if (op === 'CREATE') {
+            const idCol = dialect === 'postgresql'
+                ? 'id SERIAL PRIMARY KEY'
+                : (dialect === 'mysql'
+                    ? 'id INT AUTO_INCREMENT PRIMARY KEY'
+                    : (dialect === 'mssql' ? 'id INT IDENTITY(1,1) PRIMARY KEY' : 'id INTEGER PRIMARY KEY AUTOINCREMENT'));
+            const extraCols = colsList.filter(c => c !== 'id').map(c => `    ${c} VARCHAR(255) NOT NULL`).join(',\n');
+            return `CREATE TABLE ${table} (\n    ${idCol}${extraCols ? ',\n' + extraCols : ''},\n    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP\n);`;
+        }
+
+        if (dialect === 'mssql') {
+            return `SELECT TOP ${limitNum} ${colsJoined}\nFROM ${table}${whereClause}\nORDER BY ${orderCol} ${orderDir};`;
+        }
+        return `SELECT ${colsJoined}\nFROM ${table}${whereClause}\nORDER BY ${orderCol} ${orderDir}\nLIMIT ${limitNum};`;
+    }
+
+    window.runLiveRegexTester = function() {
+        const patternStr = safeStr(outRegexPattern.value, MAX_PATTERN_CHARS);
+        const sampleStr = safeStr(regexTestSampleInput.value, MAX_SAMPLE_CHARS);
+        const flags = sanitizeFlags(flagsInput.value);
+        flagsInput.value = flags;
+
+        const statusBadge = document.getElementById('regexStatusBadge');
+        const hitCounter = document.getElementById('liveMatchCount');
+
+        if (!patternStr) {
+            if (statusBadge) statusBadge.textContent = 'Empty pattern';
+            if (hitCounter) hitCounter.textContent = '0';
+            regexHighlightPreview.textContent = sampleStr;
+            outRegexReplaced.value = sampleStr;
+            outCaptureGroupsBox.style.display = 'none';
+            lastMatches = [];
+            lastCapturedGroups = [];
+            updateBuilderMetrics();
+            return;
+        }
+
+        let rx;
+        try {
+            rx = new RegExp(patternStr, flags.includes('g') ? flags : flags + 'g');
+            if (statusBadge) statusBadge.textContent = `Valid /${patternStr}/${flags}`;
+        } catch (err) {
+            if (statusBadge) statusBadge.textContent = `Invalid Regex: ${err.message}`;
+            if (hitCounter) hitCounter.textContent = '0';
+            regexHighlightPreview.textContent = sampleStr;
+            outCaptureGroupsBox.style.display = 'none';
+            lastMatches = [];
+            lastCapturedGroups = [];
+            updateBuilderMetrics();
+            return;
+        }
+
+        regexHighlightPreview.innerHTML = '';
+        lastMatches = [];
+        lastCapturedGroups = [];
+        let lastIdx = 0;
+        let loops = 0;
+        let match;
+        const startTime = performance.now();
+        let timedOut = false;
+
+        while ((match = rx.exec(sampleStr)) !== null && loops < MAX_MATCH_LOOPS) {
+            loops++;
+            if (performance.now() - startTime > MAX_EXEC_MS) {
+                timedOut = true;
+                break;
+            }
+            const mText = match[0];
+            if (mText === '') {
+                rx.lastIndex++;
+                continue;
+            }
+            if (match.length > 1) {
+                const grpValues = match.slice(1).map((g, gi) => `$${gi + 1}: ${g == null ? 'null' : g}`);
+                lastCapturedGroups.push(`Match #${lastMatches.length + 1} -> ${grpValues.join(' | ')}`);
+            }
+            if (match.index > lastIdx) {
+                regexHighlightPreview.appendChild(document.createTextNode(sampleStr.slice(lastIdx, match.index)));
+            }
+            const mark = document.createElement('span');
+            mark.className = 'regex-hit';
+            mark.textContent = mText;
+            regexHighlightPreview.appendChild(mark);
+            lastMatches.push(mText);
+            lastIdx = match.index + mText.length;
+        }
+
+        if (lastIdx < sampleStr.length) {
+            regexHighlightPreview.appendChild(document.createTextNode(sampleStr.slice(lastIdx)));
+        }
+
+        if (lastCapturedGroups.length > 0) {
+            outCaptureGroupsBox.style.display = 'block';
+            outCaptureGroupsBox.value = `Capture Groups:\n${lastCapturedGroups.slice(0, 25).join('\n')}`;
+        } else {
+            outCaptureGroupsBox.style.display = 'none';
+            outCaptureGroupsBox.value = '';
+        }
+
+        if (timedOut && statusBadge) {
+            statusBadge.textContent = `Guard stopped long scan (${lastMatches.length} hits)`;
+        }
+
+        if (hitCounter) hitCounter.textContent = String(lastMatches.length);
+
+        const repVal = safeStr(regexReplaceInput.value, 500);
+        if (repVal !== '' && !timedOut) {
+            try {
+                const repRx = new RegExp(patternStr, flags);
+                outRegexReplaced.value = sampleStr.replace(repRx, repVal);
+            } catch (e) {
+                outRegexReplaced.value = sampleStr;
+            }
+        } else {
+            outRegexReplaced.value = sampleStr;
+        }
+
+        updateBuilderMetrics();
+    };
+
+    window.formatSqlPretty = function() {
+        let sql = String(outSqlQuery.value || '').replace(/\s+/g, ' ').trim();
+        if (!sql) return;
+        const keywords = ['SELECT', 'FROM', 'WHERE', 'AND', 'OR', 'GROUP BY', 'HAVING', 'ORDER BY', 'LIMIT', 'INSERT INTO', 'VALUES', 'UPDATE', 'SET', 'DELETE FROM', 'LEFT JOIN', 'INNER JOIN'];
+        keywords.forEach(kw => {
+            sql = sql.replace(new RegExp(`\\s+${kw}\\b`, 'gi'), `\n${kw}`);
+        });
+        outSqlQuery.value = sql;
+        updateBuilderMetrics();
+        rebuildCodeSnippets();
+    };
+
+    window.minifySqlSingleLine = function() {
+        const sql = String(outSqlQuery.value || '').replace(/\s+/g, ' ').trim();
+        if (!sql) return;
+        outSqlQuery.value = sql;
+        updateBuilderMetrics();
+        rebuildCodeSnippets();
+    };
+
+    function renderRegexTokenHelpers() {
+        const tokens = [
+            { label: '^ Start', tok: '^' },
+            { label: '$ End', tok: '$' },
+            { label: '\\d+ Digits', tok: '\\d+' },
+            { label: '\\w+ Word', tok: '\\w+' },
+            { label: '\\s+ Space', tok: '\\s+' },
+            { label: '(Group)', tok: '()' }
+        ];
+        regexTokenHelperStrip.innerHTML = '';
+        tokens.forEach(t => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'tool-pill';
+            btn.style.fontFamily = 'monospace';
+            btn.textContent = t.label;
+            btn.onclick = function() {
+                outRegexPattern.value = `${outRegexPattern.value || ''}${t.tok}`;
+                runLiveRegexTester();
+                rebuildCodeSnippets();
+            };
+            regexTokenHelperStrip.appendChild(btn);
+        });
+    }
+
+    function renderRegexPresets() {
+        regexPresetsStrip.innerHTML = '';
+        REGEX_PRESETS.forEach(p => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'tool-pill';
+            btn.textContent = `🔍 ${p.label}`;
+            btn.onclick = function() {
+                outRegexPattern.value = p.pattern;
+                regexTestSampleInput.value = p.sample;
+                runLiveRegexTester();
+                rebuildCodeSnippets();
+            };
+            regexPresetsStrip.appendChild(btn);
+        });
+    }
+
+    function renderSqlClauses() {
+        const clauses = [
+            { label: '+ GROUP BY', snippet: '\nGROUP BY status' },
+            { label: '+ LEFT JOIN', snippet: '\nLEFT JOIN users ON users.id = records.user_id' },
+            { label: '+ IN (...)', snippet: "\n  AND status IN ('active', 'pending')" },
+            { label: '+ DISTINCT', transform: (s) => s.replace(/^SELECT\b/i, 'SELECT DISTINCT') },
+            { label: '+ COUNT(*)', transform: (s) => s.replace(/^SELECT\s+.+?\nFROM/i, 'SELECT status, COUNT(*) AS total_count\nFROM') },
+            { label: '⇅ ASC/DESC', transform: (s) => /\bDESC\b/i.test(s) ? s.replace(/\bDESC\b/i, 'ASC') : s.replace(/\bASC\b/i, 'DESC') },
+            { label: '🔢 LIMIT 100', transform: (s) => /\bLIMIT\s+\d+/i.test(s) ? s.replace(/\bLIMIT\s+\d+/i, 'LIMIT 100') : s.replace(/\bSELECT\s+TOP\s+\d+/i, 'SELECT TOP 100') }
+        ];
+        sqlClausesStrip.innerHTML = '';
+        clauses.forEach(c => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'tool-pill';
+            btn.textContent = c.label;
+            btn.onclick = function() {
+                let cur = String(outSqlQuery.value || '').trim();
+                if (!cur) return;
+                if (typeof c.transform === 'function') {
+                    cur = c.transform(cur);
+                } else if (c.snippet) {
+                    cur = cur.replace(/;$/, '') + c.snippet + ';';
+                }
+                outSqlQuery.value = cur;
+                updateBuilderMetrics();
+                rebuildCodeSnippets();
+            };
+            sqlClausesStrip.appendChild(btn);
+        });
+    }
+
+    window.switchBuilderTab = function(panelId, btn) {
+        const panel = document.getElementById(panelId);
+        if (!panel) return;
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.studio-panel').forEach(p => p.classList.remove('active'));
+        if (btn) btn.classList.add('active');
+        panel.classList.add('active');
+    };
+
+    window.updateBuilderMetrics = function() {
+        const rxLen = (outRegexPattern.value || '').length;
+        const sqlText = String(outSqlQuery.value || '');
+        const sqlLines = sqlText.split(/\r?\n/).filter(l => l.trim()).length;
+        const dMap = { postgresql: 'PG', mysql: 'MySQL', sqlite: 'SQLite', mssql: 'MSSQL' };
+        const dShort = dMap[dialectSelect.value] || 'SQL';
+
+        if (sqlSafetyBanner) {
+            sqlSafetyBanner.style.display = /^\s*(UPDATE|DELETE)\b/i.test(sqlText) ? 'block' : 'none';
+        }
+
+        document.getElementById('statMatchCount').textContent = String(lastMatches.length);
+        document.getElementById('statRegexLen').textContent = String(rxLen);
+        document.getElementById('statSqlLines').textContent = String(sqlLines);
+        document.getElementById('statDialectName').textContent = dShort;
+        document.getElementById('sqlDialectBadge').textContent = dialectSelect.options[dialectSelect.selectedIndex].text.replace('SQL Dialect: ', '');
+    };
+
+    window.rebuildCodeSnippets = function() {
+        const rx = String(outRegexPattern.value || '');
+        const flags = sanitizeFlags(flagsInput.value);
+        const sql = String(outSqlQuery.value || '').replace(/\s+/g, ' ').trim();
+        const escapedPyRx = rx.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+        const escapedPhpRx = rx.replace(/\//g, '\\/').replace(/'/g, "\\'");
+
+        const chunks = [];
+        if (builderMode !== 'sql') {
+            chunks.push(
+                '// JavaScript Regex',
+                `const regex = new RegExp(${JSON.stringify(rx)}, ${JSON.stringify(flags)});`,
+                `const matches = sampleText.match(regex) || [];`,
+                '',
+                '# Python Regex',
+                'import re',
+                `pattern = re.compile(r'${escapedPyRx}')`,
+                'matches = pattern.findall(sample_text)',
+                '',
+                '// PHP preg_match_all',
+                `preg_match_all('/${escapedPhpRx}/${flags.replace('g', '')}', $sampleText, $matches);`
+            );
+        }
+        if (builderMode !== 'regex') {
+            if (chunks.length) chunks.push('');
+            chunks.push(
+                '-- SQL Query',
+                outSqlQuery.value || '',
+                '',
+                '// Node.js Parameterized Query Example',
+                `const rows = await db.query(${JSON.stringify(sql)}, []);`
+            );
+        }
+        outCodeSnippets.value = chunks.join('\n').trim();
+    };
+
+    window.generateRegexAndSql = function() {
+        const now = Date.now();
+        if (now - lastGenTs < 120) return;
+        lastGenTs = now;
+
+        const prompt = safeStr(promptInput.value, 2000).replace(/\s+/g, ' ').trim();
+        const rawTable = safeStr(tableInput.value, 80).trim();
+        const rawCols = safeStr(colsInput.value, 200).trim();
+
+        if (!prompt && !rawTable && !rawCols) {
+            alert('Please describe what you want to match or query first.');
+            return;
+        }
+
+        const excludedSet = parseExcludedSet();
+        const dialect = safeStr(dialectSelect.value, 30) || 'postgresql';
+        const op = safeStr(opSelect.value, 20) || 'SELECT';
+
+        const inferred = inferRegexFromPrompt(prompt || rawCols || 'email');
+        outRegexPattern.value = builderMode === 'sql' ? '' : inferred.pattern;
+        if (!regexTestSampleInput.value.trim()) {
+            regexTestSampleInput.value = inferred.sample;
+        }
+
+        const sqlOut = builderMode === 'regex'
+            ? ''
+            : buildSqlFromPrompt(prompt || 'select records', dialect, op, rawTable, rawCols, excludedSet);
+        outSqlQuery.value = sqlOut;
+
+        renderRegexTokenHelpers();
+        renderRegexPresets();
+        renderSqlClauses();
+        runLiveRegexTester();
+
+        outBreakdownText.value = [
+            '=== REGEX EXPLANATION ===',
+            `Pattern: /${inferred.pattern}/${sanitizeFlags(flagsInput.value)}`,
+            `Purpose: ${inferred.explain}`,
+            `Captured Groups: ${lastCapturedGroups.length}`,
+            '',
+            '=== SQL QUERY SUMMARY ===',
+            `Dialect: ${dialect.toUpperCase()} | Operation: ${op}`,
+            `Structure: Targets table "${sanitizeSqlIdent(rawTable, 'records')}" with safe filtering and ordering.`
+        ].join('\n');
+
+        rebuildCodeSnippets();
+        updateBuilderMetrics();
+        saveBuilderDraftAuto();
+
+        const res = document.getElementById('result');
+        if (res) res.style.display = 'block';
+    };
+
+    window.copyField = function(id, btn) {
+        const el = document.getElementById(id);
+        if (!el || !String(el.value || '').trim()) return;
+        copyTextSafe(el.value, () => {
+            if (!btn) return;
+            const orig = btn.textContent;
+            btn.textContent = '✓ Copied';
+            setTimeout(() => { btn.textContent = orig; }, 1800);
+        });
+    };
+
+    window.copyMatchesOnly = function(btn) {
+        if (!lastMatches.length) return;
+        copyTextSafe(lastMatches.join('\n'), () => {
+            if (!btn) return;
+            const orig = btn.textContent;
+            btn.textContent = '✓ Copied';
+            setTimeout(() => { btn.textContent = orig; }, 1800);
+        });
+    };
+
+    function buildFullBuilderExportText() {
+        return [
+            '=== REGULAR EXPRESSION ===',
+            `/${outRegexPattern.value || ''}/${sanitizeFlags(flagsInput.value)}`,
+            '',
+            '=== MATCHED RESULTS ===',
+            lastMatches.join(', ') || 'None',
+            '',
+            '=== SQL QUERY ===',
+            outSqlQuery.value || '',
+            '',
+            '=== BREAKDOWN ===',
+            outBreakdownText.value || '',
+            '',
+            '=== CODE SNIPPETS ===',
+            outCodeSnippets.value || ''
+        ].join('\n').trim();
+    }
+
+    window.copyFullBuilderPack = function(btn) {
+        const full = buildFullBuilderExportText();
+        if (!full) return;
+        copyTextSafe(full, () => {
+            if (!btn) return;
+            const orig = btn.textContent;
+            btn.textContent = '✓ Copied All';
+            setTimeout(() => { btn.textContent = orig; }, 2000);
+        });
+    };
+
+    window.downloadBuilderSql = function() {
+        const content = (outSqlQuery.value || buildFullBuilderExportText()).trim();
+        if (!content) return;
+        const blob = new Blob([content], { type: 'application/sql;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.download = 'generated-query.sql';
+        a.href = url;
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 500);
+    };
+
+    window.downloadBuilderJson = function() {
+        const payload = {
+            tool: 'The AI Hub Tools - AI Regex and SQL Query Builder Ultra',
+            dialect: safeStr(dialectSelect.value, 30),
+            operation: safeStr(opSelect.value, 20),
+            regexPattern: outRegexPattern.value || '',
+            regexFlags: sanitizeFlags(flagsInput.value),
+            matchedItems: lastMatches,
+            capturedGroups: lastCapturedGroups,
+            sqlQuery: outSqlQuery.value || '',
+            breakdown: outBreakdownText.value || '',
+            codeSnippets: outCodeSnippets.value || ''
+        };
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.download = 'regex-and-sql-pack.json';
+        a.href = url;
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 500);
+    };
+
+    window.resetBuilderTool = function() {
+        promptInput.value = '';
+        tableInput.value = '';
+        colsInput.value = '';
+        excludeInput.value = '';
+        flagsInput.value = 'gm';
+        fileInput.value = '';
+        lastMatches = [];
+        lastCapturedGroups = [];
+        const fileLbl = document.getElementById('builderFileLabel');
+        if (fileLbl) fileLbl.textContent = '📄 Optional: Load a .TXT, .SQL or .CSV sample to seed test/schema';
+        outRegexPattern.value = '';
+        regexTestSampleInput.value = '';
+        regexHighlightPreview.textContent = 'Matches will highlight here...';
+        outCaptureGroupsBox.style.display = 'none';
+        outCaptureGroupsBox.value = '';
+        regexReplaceInput.value = '';
+        outRegexReplaced.value = '';
+        outSqlQuery.value = '';
+        outBreakdownText.value = '';
+        outCodeSnippets.value = '';
+        updateBuilderMetrics();
+        const res = document.getElementById('result');
+        if (res) res.style.display = 'none';
+        saveBuilderDraftAuto();
+    };
+
+    try {
+        const saved = JSON.parse(localStorage.getItem(DRAFT_KEY) || '{}');
+        if (saved && typeof saved === 'object') {
+            if (typeof saved.prompt === 'string') promptInput.value = safeStr(saved.prompt, 2000);
+            if (typeof saved.dialect === 'string' && dialectSelect.querySelector(`option[value="${saved.dialect}"]`)) {
+                dialectSelect.value = saved.dialect;
+            }
+            if (typeof saved.op === 'string' && opSelect.querySelector(`option[value="${saved.op}"]`)) {
+                opSelect.value = saved.op;
+            }
+            if (typeof saved.table === 'string') tableInput.value = safeStr(saved.table, 80);
+            if (typeof saved.cols === 'string') colsInput.value = safeStr(saved.cols, 200);
+            if (typeof saved.flags === 'string') flagsInput.value = sanitizeFlags(saved.flags);
+            if (typeof saved.exclude === 'string') excludeInput.value = safeStr(saved.exclude, 200);
+        }
+    } catch (e) {}
+})();
+</script>
+
+<script>
+(function() {
+    'use strict';
+
+    window.shareToPlatform = function(platform) {
+        var url = encodeURIComponent(window.location.href);
+        var title = encodeURIComponent(document.title + " - Generate regular expressions and SQL queries online for free:");
+        var shareUrl = "";
+
+        switch(platform) {
+            case 'whatsapp':
+                shareUrl = "https://api.whatsapp.com/send?text=" + title + "%20" + url;
+                break;
+            case 'facebook':
+                shareUrl = "https://www.facebook.com/sharer/sharer.php?u=" + url;
+                break;
+            case 'twitter':
+                shareUrl = "https://twitter.com/intent/tweet?text=" + title + "&url=" + url;
+                break;
+            case 'telegram':
+                shareUrl = "https://t.me/share/url?url=" + url + "&text=" + title;
+                break;
+            case 'linkedin':
+                shareUrl = "https://www.linkedin.com/sharing/share-offsite/?url=" + url;
+                break;
+        }
+
+        if (shareUrl) {
+            window.open(shareUrl, '_blank', 'noopener,noreferrer,width=600,height=450');
+        }
+    };
+
+    window.copyPageLink = function(buttonElement) {
+        var pageUrl = window.location.href;
+        var done = function() {
+            if (!buttonElement) return;
+            var originalText = buttonElement.innerText;
+            buttonElement.innerText = "Copied! ✓";
+            setTimeout(function() {
+                buttonElement.innerText = originalText;
+            }, 2000);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(pageUrl).then(done).catch(function() {
+                alert("Could not copy link. Please copy the URL from browser address bar.");
+            });
+        } else {
+            alert("Could not copy link. Please copy the URL from browser address bar.");
+        }
+    };
+
+    var target = document.getElementById("auto-embed-generator");
+    if (!target) return;
+
+    var currentUrl = window.location.href.split('?')[0];
+    var domainUrl = window.location.origin;
+    var rootPath = "https://theaihub-tools.github.io/all-tools/";
+    var brandName = "AI Regex & SQL Query Builder Pro — The AI Hub Tools";
+
+    var embedSnippet = '<div class="tool-embed-box" data-tool-url="' + currentUrl + '" data-height="680px" data-brand-name="' + brandName + '" data-brand-url="' + domainUrl + '"></div>\n' +
+                       '<script src="' + rootPath + 'iframe.js" defer><\/script>';
+
+    target.innerHTML =
+      '<div style="margin-top: 25px; padding: 14px; border: 1px dashed var(--border-color); border-radius: 8px; background: var(--bg-subtle); font-family: inherit; text-align: left;">' +
+        '<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">' +
+          '<strong style="font-size: 13px; color: var(--text-main);">💻 Embed this tool on your website:</strong>' +
+          '<button type="button" id="autoCopyBtn" style="padding: 6px 12px; background: var(--accent); color: #fff; border: none; border-radius: 6px; cursor: pointer; font-size: 12px; font-weight: 600; transition: 0.2s;">Copy Embed Code</button>' +
+        '</div>' +
+        '<textarea id="autoEmbedText" readonly style="width: 100%; height: 65px; font-size: 12px; font-family: monospace; padding: 8px; border: 1px solid var(--border-color); border-radius: 6px; resize: none; background: var(--bg-card); box-sizing: border-box; color: var(--text-muted);">' +
+          embedSnippet +
+        '</textarea>' +
+      '</div>';
+
+    var copyBtn = document.getElementById("autoCopyBtn");
+    if (copyBtn) {
+        copyBtn.addEventListener("click", function() {
+            var textArea = document.getElementById("autoEmbedText");
+            if (!textArea) return;
+            textArea.select();
+            textArea.setSelectionRange(0, 99999);
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(textArea.value);
+            } else {
+                try { document.execCommand('copy'); } catch (e) {}
+            }
+
+            var btn = this;
+            btn.innerText = "Copied! ✓";
+            btn.style.background = "#38a169";
+
+            setTimeout(function() {
+              btn.innerText = "Copy Embed Code";
+              btn.style.background = "var(--accent)";
+            }, 2200);
+        });
+    }
+})();
+</script>
+
+<!-- Related AI & Utility Tools Section -->
+<div class="container" style="margin-top: 30px; margin-bottom: 30px;">
+  <div class="related-box">
+    <h3 class="related-title">
+      🤖 Related AI & Utility Tools:
+    </h3>
+    <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+      <a href="ai-alt-text-and-seo-meta-tag-generator.html" style="padding: 8px 14px; background: rgba(147, 51, 234, 0.12); color: #a855f7; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600;">🏷️ AI Alt Text &amp; SEO Meta Tag Generator</a>
+      <a href="ai-colour-palette-and-brand-kit-generator.html" style="padding: 8px 14px; background: rgba(147, 51, 234, 0.12); color: #a855f7; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600;">🎨 AI Colour Palette &amp; Brand Kit Generator</a>
+      <a href="ai-resume-bullet-point-and-bio-optimizer.html" style="padding: 8px 14px; background: rgba(147, 51, 234, 0.12); color: #a855f7; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600;">📄 AI Resume Bullet Point &amp; Bio Optimizer</a>
+      <a href="../index.html" style="padding: 8px 14px; background: #9333ea; color: #ffffff; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600;">← All Tools</a>
+      <a href="https://api.whatsapp.com/send?text=" onclick="this.href='https://api.whatsapp.com/send?text=' + encodeURIComponent('Check out this useful tool: ' + document.title + ' - ' + window.location.href);" target="_blank" style="padding: 8px 14px; background: #25D366; color: #ffffff; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600; display: inline-flex; align-items: center; gap: 6px;">💬 Share on WhatsApp</a>
+    </div>
+  </div>
+</div>
+
+<!-- All 6 External Scripts Linked from Root Folder (Short Relative Paths) -->
+<script src="../translator.js"></script>
+<script src="../share-buttons.js"></script>
+<script src="../schema.js"></script>
+<script src="../tool-embed.js" defer></script>
+<script src="../coffee.js" defer></script>
+<script src="../trust-badge.js" defer></script>
+
+</body>
+</html>
