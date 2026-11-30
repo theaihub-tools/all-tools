@@ -1,0 +1,2181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-MEQE82X4L0"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'G-MEQE82X4L0');
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <title>Free AI Colour Palette &amp; Brand Kit Generator Studio Pro | Brand Identity, Mockups &amp; Tokens</title>
+    <meta name="description" content="Generate cohesive AI-style colour palettes, 50–950 scales, interactive gradient angles, HEX/RGB/HSL/OKLCH tokens, WCAG AAA/AA contrast matrix, colour-blindness simulator, brand guidelines, and CSS/Tailwind/JSON/SVG/PNG kit online for free.">
+    <meta name="keywords" content="ai colour palette generator, brand kit generator, hex rgb hsl oklch palette, wcag contrast matrix, color blindness simulator, css gradient generator, tailwind css color generator, brand identity kit">
+
+    <!-- Open Graph / Social Sharing -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Free AI Colour Palette &amp; Brand Kit Generator Studio Pro | The AI Hub Tools" />
+    <meta property="og:description" content="Create colour palettes, 50–950 scales, HEX/RGB/HSL/OKLCH tokens, WCAG contrast checks, vision simulation, font pairings, brand guidelines, and CSS/Tailwind/JSON/PNG kits free in your browser." />
+    <meta property="og:url" content="https://theaihub-tools.github.io/all-tools/ai-tools/ai-colour-palette-and-brand-kit-generator.html" />
+    <meta property="og:image" content="https://theaihub-tools.github.io/all-tools/ai-tools/ai-colour-palette-and-brand-kit-generator-banner.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Free AI Colour Palette &amp; Brand Kit Generator Studio Pro | The AI Hub Tools" />
+    <meta name="twitter:description" content="Create colour palettes, 50–950 scales, HEX/RGB/HSL/OKLCH tokens, WCAG contrast checks, vision simulation, font pairings, brand guidelines, and CSS/Tailwind/JSON/PNG kits free in your browser." />
+    <meta name="twitter:image" content="https://theaihub-tools.github.io/all-tools/ai-tools/ai-colour-palette-and-brand-kit-generator-banner.jpg" />
+
+    <style>
+        :root {
+            --bg-body: #f0f2f5;
+            --bg-card: #ffffff;
+            --bg-subtle: #f8fafc;
+            --bg-result: #ebf8ff;
+            --bg-mode: #f1f5f9;
+            --text-main: #1a202c;
+            --text-body: #2d3748;
+            --text-muted: #4a5568;
+            --text-light: #718096;
+            --border-color: #cbd5e0;
+            --border-soft: #e2e8f0;
+            --border-accent: #bee3f8;
+            --accent: #3182ce;
+            --accent-hover: #2b6cb0;
+            --shadow-card: 0 4px 15px rgba(0,0,0,0.08);
+            --serp-title: #1a0dab;
+            --serp-url: #006621;
+        }
+
+        body.dark-mode {
+            --bg-body: #0b0f19;
+            --bg-card: #131a2a;
+            --bg-subtle: #1b2438;
+            --bg-result: #17233b;
+            --bg-mode: #1b2438;
+            --text-main: #f1f5f9;
+            --text-body: #e2e8f0;
+            --text-muted: #94a3b8;
+            --text-light: #94a3b8;
+            --border-color: #2d3a54;
+            --border-soft: #243047;
+            --border-accent: #2b4570;
+            --accent: #3b82f6;
+            --accent-hover: #2563eb;
+            --shadow-card: 0 8px 25px rgba(0,0,0,0.45);
+            --serp-title: #8ab4f8;
+            --serp-url: #34a853;
+        }
+
+        * {
+          box-sizing: border-box;
+          font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+          -webkit-user-select: none;
+          -moz-user-select: none;
+          -ms-user-select: none;
+          user-select: none;
+          -webkit-touch-callout: none;
+        }
+
+        input, textarea, select {
+          -webkit-user-select: auto !important;
+          -moz-user-select: auto !important;
+          user-select: auto !important;
+        }
+
+        body { background: var(--bg-body); margin: 0; padding: 20px 10px; color: var(--text-body); transition: background 0.25s ease, color 0.25s ease; }
+        html.in-iframe-mode, html.in-iframe-mode body { padding: 8px !important; overflow: hidden !important; background: transparent !important; }
+
+        .main-container { max-width: 850px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; }
+
+        .card { position: relative; background: var(--bg-card); max-width: 640px; width: 100%; padding: 24px; border-radius: 14px; box-shadow: var(--shadow-card); border: 1px solid var(--border-soft); text-align: center; margin-bottom: 30px; transition: background 0.25s ease; }
+
+        .theme-toggle-btn {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            background: var(--bg-subtle);
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            border-radius: 20px;
+            padding: 5px 11px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            transition: 0.2s;
+        }
+        .theme-toggle-btn:hover { border-color: var(--accent); }
+
+        .pro-badge {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.4px;
+            padding: 3px 10px;
+            border-radius: 999px;
+            background: rgba(49, 130, 206, 0.14);
+            color: var(--accent);
+            border: 1px solid var(--border-accent);
+            margin-bottom: 6px;
+        }
+
+        h1 { font-size: 22px; color: var(--text-main); margin-top: 4px; margin-bottom: 6px; }
+        p.subtitle { color: var(--text-muted); font-size: 13px; margin-top: 0; margin-bottom: 18px; }
+
+        .mode-selector {
+            display: flex;
+            gap: 6px;
+            margin-bottom: 14px;
+            background: var(--bg-mode);
+            padding: 4px;
+            border-radius: 8px;
+        }
+        .mode-btn {
+            flex: 1;
+            padding: 7px 8px;
+            border: none;
+            background: transparent;
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .mode-btn.active {
+            background: var(--bg-card);
+            color: var(--accent);
+            box-shadow: 0 1px 4px rgba(0,0,0,0.15);
+        }
+
+        .file-upload-strip {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 10px;
+            padding: 8px 12px;
+            background: var(--bg-subtle);
+            border: 1px dashed var(--border-color);
+            border-radius: 8px;
+            font-size: 12px;
+        }
+
+        .img-preview-box {
+            display: none;
+            margin-bottom: 10px;
+            padding: 8px;
+            background: var(--bg-subtle);
+            border: 1px solid var(--border-soft);
+            border-radius: 8px;
+            text-align: center;
+        }
+        .img-preview-box img {
+            max-width: 100%;
+            max-height: 150px;
+            border-radius: 6px;
+            object-fit: contain;
+        }
+        .img-meta-info {
+            font-size: 11px;
+            color: var(--text-muted);
+            margin-top: 6px;
+            font-weight: 600;
+        }
+
+        .control-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+
+        .slot-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 10px;
+            align-items: center;
+            font-size: 11px;
+        }
+
+        .mini-input, .select-field {
+            flex: 1;
+            min-width: 135px;
+            padding: 8px 10px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            background: var(--bg-subtle);
+            color: var(--text-main);
+            font-size: 12px;
+            font-weight: 600;
+            outline: none;
+        }
+        .mini-input:focus, .select-field:focus { border-color: var(--accent); }
+
+        .color-picker-inline {
+            width: 44px;
+            height: 34px;
+            padding: 2px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            background: var(--bg-subtle);
+            cursor: pointer;
+        }
+
+        .seo-input-area {
+            width: 100%;
+            min-height: 84px;
+            padding: 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            background: var(--bg-subtle);
+            color: var(--text-main);
+            font-size: 13px;
+            line-height: 1.55;
+            resize: vertical;
+            outline: none;
+            margin-bottom: 12px;
+        }
+        .seo-input-area:focus { border-color: var(--accent); }
+
+        button.btn-calc { width: 100%; background: var(--accent); color: white; border: none; border-radius: 8px; padding: 12px; font-size: 15px; font-weight: bold; cursor: pointer; transition: 0.2s; }
+        button.btn-calc:hover { background: var(--accent-hover); }
+
+        #result { display: none; margin-top: 20px; padding: 16px; background: var(--bg-result); border: 1px solid var(--border-accent); border-radius: 10px; text-align: left; }
+        .res-title { font-size: 13px; color: var(--accent); font-weight: bold; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px; }
+
+        .studio-tabs {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 4px;
+            margin-bottom: 10px;
+        }
+        .tab-btn {
+            padding: 7px 4px;
+            border: 1px solid var(--border-accent);
+            background: var(--bg-card);
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--text-body);
+            cursor: pointer;
+            transition: 0.15s;
+        }
+        .tab-btn.active {
+            background: var(--accent);
+            color: #ffffff;
+            border-color: var(--accent);
+        }
+
+        .studio-panel { display: none; }
+        .studio-panel.active { display: block; }
+
+        .field-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 10px 11px;
+            margin-bottom: 8px;
+        }
+        .field-label-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--text-muted);
+            margin-bottom: 6px;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+        .field-value-input, .code-snippet-box {
+            width: 100%;
+            padding: 8px 10px;
+            border: 1px solid var(--border-soft);
+            border-radius: 6px;
+            background: var(--bg-subtle);
+            color: var(--text-main);
+            font-size: 12px;
+            line-height: 1.5;
+            outline: none;
+        }
+        .code-snippet-box {
+            min-height: 170px;
+            font-family: monospace;
+            resize: vertical;
+        }
+
+        .palette-swatches-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+        @media (max-width: 520px) {
+            .palette-swatches-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        .swatch-card {
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            overflow: hidden;
+            background: var(--bg-subtle);
+            text-align: center;
+        }
+        .swatch-color-box {
+            height: 54px;
+            width: 100%;
+            cursor: pointer;
+            position: relative;
+        }
+        .swatch-meta {
+            padding: 5px 4px 2px 4px;
+            font-size: 10px;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+        .swatch-hex-input {
+            width: 100%;
+            border: none;
+            background: transparent;
+            text-align: center;
+            font-size: 11px;
+            font-weight: 700;
+            font-family: monospace;
+            color: var(--text-main);
+            padding: 2px;
+        }
+        .swatch-lock-btn {
+            width: 100%;
+            border: none;
+            border-top: 1px solid var(--border-soft);
+            background: var(--bg-card);
+            color: var(--text-muted);
+            font-size: 10px;
+            font-weight: 700;
+            padding: 3px;
+            cursor: pointer;
+        }
+        .swatch-lock-btn.locked {
+            background: rgba(49, 130, 206, 0.16);
+            color: var(--accent);
+        }
+
+        .shade-scale-row {
+            display: grid;
+            grid-template-columns: repeat(11, 1fr);
+            gap: 3px;
+            margin-top: 6px;
+        }
+        @media (max-width: 520px) {
+            .shade-scale-row { grid-template-columns: repeat(6, 1fr); }
+        }
+        .shade-chip {
+            border-radius: 5px;
+            padding: 5px 2px;
+            text-align: center;
+            font-size: 9px;
+            font-weight: 700;
+            cursor: pointer;
+            border: 1px solid rgba(0,0,0,0.08);
+        }
+
+        .gradient-bar-preview {
+            height: 38px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            margin-top: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 10px;
+            font-size: 11px;
+            font-weight: 700;
+            color: #ffffff;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.55);
+            cursor: pointer;
+        }
+
+        .brand-preview-box {
+            border-radius: 10px;
+            padding: 16px;
+            border: 1px solid var(--border-color);
+            transition: 0.2s;
+        }
+
+        .vision-sim-strip {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+            margin-bottom: 8px;
+        }
+
+        .contrast-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 11px;
+            margin-top: 8px;
+        }
+        .contrast-table th, .contrast-table td {
+            border: 1px solid var(--border-soft);
+            padding: 5px 6px;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        .var-strip {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+            margin-top: 6px;
+        }
+
+        .tool-pill {
+            padding: 5px 8px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-subtle);
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--text-body);
+            cursor: pointer;
+            transition: 0.15s;
+        }
+        .tool-pill:hover { border-color: var(--accent); }
+        .tool-pill.active { background: var(--accent); color: #ffffff; border-color: var(--accent); }
+
+        .pro-stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 6px;
+            margin-top: 10px;
+        }
+        .pro-stat-item {
+            background: var(--bg-card);
+            border: 1px solid var(--border-accent);
+            border-radius: 6px;
+            padding: 7px 4px;
+            text-align: center;
+        }
+        .pro-stat-val { font-size: 12px; font-weight: bold; color: var(--accent); }
+        .pro-stat-lbl { font-size: 9px; color: var(--text-light); text-transform: uppercase; }
+
+        .share-actions {
+            display: flex;
+            gap: 6px;
+            margin-top: 12px;
+            flex-wrap: wrap;
+        }
+        .btn-download {
+            flex: 2;
+            min-width: 120px;
+            padding: 10px 8px;
+            border: none;
+            background: #38a169;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 700;
+            color: #ffffff;
+            transition: 0.2s;
+        }
+        .btn-download:hover { background: #2f855a; }
+        .btn-share-mini {
+            flex: 1;
+            min-width: 72px;
+            padding: 10px 8px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-card);
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-body);
+            transition: 0.2s;
+        }
+        .btn-share-mini:hover { background: var(--bg-subtle); }
+
+        .seo-text { text-align: left; font-size: 12px; color: var(--text-light); margin-top: 25px; border-top: 1px solid var(--border-soft); padding-top: 15px; }
+
+        .content-section { width: 100%; padding: 24px; border-radius: 12px; background: var(--bg-card); border: 1px solid var(--border-soft); line-height: 1.7; box-shadow: 0 2px 8px rgba(0,0,0,0.04); margin-bottom: 30px; }
+        .content-section h2 { font-size: 1.3rem; margin-top: 0; color: var(--text-main); }
+        .content-section h3 { font-size: 1.1rem; margin-top: 22px; color: var(--accent); }
+        .content-section ol { padding-left: 20px; }
+        .faq-item { margin-bottom: 15px; }
+        .faq-item strong { color: var(--text-main); }
+
+        .related-box { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 12px; padding: 22px; }
+        .related-title { font-size: 16px; font-weight: 700; margin-bottom: 14px; color: var(--text-main); }
+
+        footer { width: 100%; text-align: center; padding: 25px 15px; border-top: 1px solid var(--border-soft); background-color: var(--bg-subtle); font-family: Arial, sans-serif; font-size: 14px; line-height: 1.8; color: var(--text-muted); }
+
+        .social-share-wrap {
+            margin-top: 16px;
+            padding-top: 14px;
+            border-top: 1px solid var(--border-soft);
+        }
+        .social-share-title {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--text-muted);
+            margin-bottom: 10px;
+            text-align: left;
+        }
+        .social-share-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .share-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 7px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            color: #ffffff;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            transition: opacity 0.2s ease, transform 0.1s ease;
+        }
+        .share-btn:hover { opacity: 0.9; transform: translateY(-1px); }
+        .share-whatsapp { background-color: #25D366; }
+        .share-facebook { background-color: #1877F2; }
+        .share-twitter { background-color: #000000; }
+        .share-telegram { background-color: #229ED9; }
+        .share-linkedin { background-color: #0A66C2; }
+        .share-copy { background-color: #4B5563; }
+
+        .in-iframe-mode body { background: transparent !important; padding: 8px !important; margin: 0 !important; overflow-y: hidden !important; }
+        .in-iframe-mode .main-container { max-width: 100% !important; width: 100% !important; }
+        .in-iframe-mode .card { box-shadow: none !important; border: 1px solid var(--border-soft) !important; max-width: 100% !important; margin-bottom: 0 !important; padding: 16px !important; }
+        .in-iframe-mode .content-section,
+        .in-iframe-mode footer,
+        .in-iframe-mode .container,
+        .in-iframe-mode .social-share-wrap,
+        .in-iframe-mode #auto-embed-generator { display: none !important; }
+    </style>
+</head>
+<body oncontextmenu="return false;">
+
+<div class="main-container">
+
+    <div class="card">
+        <button type="button" class="theme-toggle-btn" id="themeToggleBtn" onclick="toggleTheme()">🌙 Dark</button>
+        <div class="pro-badge">🛡️ HARDENED STUDIO PRO • AI COLOUR PALETTE &amp; BRAND KIT GENERATOR</div>
+        <h1>AI Colour Palette &amp; Brand Kit Generator</h1>
+        <p class="subtitle">Generate Cohesive Palettes, 50–950 Scales, Gradient Angle Builder, Vision Simulator, WCAG Contrast, Brand Kit &amp; CSS/Tailwind/SVG/PNG — 100% Free</p>
+
+        <!-- Mode Selector -->
+        <div class="mode-selector">
+            <button type="button" class="mode-btn active" onclick="setBrandMode('both', this)">⚡ Palette + Brand Kit</button>
+            <button type="button" class="mode-btn" onclick="setBrandMode('palette', this)">🎨 Colour Palette</button>
+            <button type="button" class="mode-btn" onclick="setBrandMode('kit', this)">📦 Brand Guidelines</button>
+        </div>
+
+        <input type="file" id="brandImageFileInput" accept="image/*" style="display:none;">
+        <div class="file-upload-strip">
+            <span id="brandImageFileLabel">🖼️ Optional: Pick an image/logo to extract 5-colour palette &amp; seed brand</span>
+            <button type="button" class="tool-pill" onclick="document.getElementById('brandImageFileInput').click()">Choose Image</button>
+        </div>
+
+        <div class="img-preview-box" id="brandImgPreviewBox">
+            <img id="brandImgPreviewTag" alt="Uploaded brand reference">
+            <div class="img-meta-info" id="brandImgMetaInfo"></div>
+        </div>
+
+        <div class="control-row">
+            <input type="color" id="brandSeedColor" class="color-picker-inline" value="#3182ce" title="Pick Seed Colour" oninput="syncSeedHexFromPicker()">
+            <input type="text" id="brandSeedHex" class="mini-input" maxlength="10" placeholder="Seed HEX (e.g. #3182ce)..." oninput="syncSeedPickerFromHex()">
+            <select id="brandHarmonySelect" class="select-field">
+                <option value="analogous">Analogous Harmony</option>
+                <option value="complementary">Complementary Harmony</option>
+                <option value="triadic">Triadic Harmony</option>
+                <option value="split">Split-Complementary</option>
+                <option value="monochromatic">Monochromatic Scale</option>
+                <option value="tetradic">Tetradic Square</option>
+            </select>
+        </div>
+
+        <div class="control-row">
+            <input type="text" id="brandNameInput" class="mini-input" maxlength="80" placeholder="Brand / Project name (optional)...">
+            <input type="text" id="brandVibeInput" class="mini-input" maxlength="80" placeholder="Vibe / Industry (e.g. minimal, tech, luxury)...">
+        </div>
+
+        <div class="control-row">
+            <input type="text" id="brandExcludeWords" class="mini-input" maxlength="200" placeholder="🚫 Exclude words/tones (comma-separated, optional)...">
+            <input type="text" id="brandWebsiteInput" class="mini-input" maxlength="220" placeholder="Brand URL (e.g. https://yourbrand.com)..." oninput="rebuildBrandCode(); updateBrandPreview();">
+        </div>
+
+        <div class="slot-bar">
+            <strong style="font-size:11px;">Slots:</strong>
+            <button type="button" id="brandSlot1" class="tool-pill active" onclick="selectBrandSlot(1)">Slot 1</button>
+            <button type="button" id="brandSlot2" class="tool-pill" onclick="selectBrandSlot(2)">Slot 2</button>
+            <button type="button" id="brandSlot3" class="tool-pill" onclick="selectBrandSlot(3)">Slot 3</button>
+            <button type="button" id="brandSlotBtnSave" class="tool-pill" onclick="saveBrandSlot()">💾 Save</button>
+            <span id="brandDraftStatus" style="font-size:11px; color:var(--text-light); margin-left:auto;">💾 Auto-draft ready</span>
+        </div>
+
+        <textarea id="brandBriefInput" class="seo-input-area" maxlength="1000" placeholder="Describe your brand, product, audience, or mood (e.g., Modern AI productivity studio with trustworthy blue and warm energy)..." oninput="saveBrandDraftAuto()"></textarea>
+
+        <button type="button" class="btn-calc" onclick="generateColourAndBrandKit()">🚀 Generate Colour Palette &amp; Brand Kit</button>
+
+        <div id="result">
+            <div class="res-title">
+                <span>✅ Generated Colour Palette &amp; Brand Kit:</span>
+                <div style="display:flex;gap:4px;flex-wrap:wrap;">
+                    <button type="button" onclick="downloadBrandSwatchPng()" class="tool-pill" style="border-color:#38a169;color:#38a169;">🖼️ PNG Card</button>
+                    <button type="button" onclick="copyFullBrandKit(this)" class="tool-pill" style="border-color: var(--accent); color: var(--accent);">📋 Copy All</button>
+                </div>
+            </div>
+
+            <div class="studio-tabs">
+                <button type="button" class="tab-btn active" onclick="switchBrandTab('paletteKitPanel', this)">🎨 Palette &amp; Kit</button>
+                <button type="button" class="tab-btn" onclick="switchBrandTab('brandPreviewPanel', this)">👁️ Preview &amp; AA</button>
+                <button type="button" class="tab-btn" onclick="switchBrandTab('cssTokensPanel', this)">💻 CSS / Tailwind</button>
+                <button type="button" class="tab-btn" onclick="switchBrandTab('valuesPanel', this)">🔢 RGB/HSL/OKLCH</button>
+            </div>
+
+            <div class="studio-panel active" id="paletteKitPanel">
+                <div class="field-card">
+                    <div class="field-label-row">
+                        <span>🎨 5-Colour Brand Palette (Lock swatches, click HEX to copy)</span>
+                        <div style="display:flex;gap:4px;flex-wrap:wrap;">
+                            <button type="button" class="tool-pill" onclick="shufflePaletteShades()">🎲 Shift Hue</button>
+                            <button type="button" class="tool-pill" onclick="autoFixPaletteContrast()">♿ Fix AA Contrast</button>
+                        </div>
+                    </div>
+                    <div class="palette-swatches-grid" id="paletteSwatchesGrid"></div>
+                    <div style="font-size:10px;font-weight:700;color:var(--text-muted);margin-top:6px;">50–950 Tonal Scale (Primary Hue • Click chip to copy)</div>
+                    <div class="shade-scale-row" id="shadeScaleRow"></div>
+                    <div class="gradient-bar-preview" id="brandGradientBar" title="Click to copy CSS linear-gradient" onclick="copyGradientCss()">
+                        <span id="gradientLabelText">✨ Brand Gradient Preview (Click to Copy CSS)</span>
+                        <span id="gradientAngleBadge" onclick="event.stopPropagation(); cycleGradientAngle();" style="background:rgba(0,0,0,0.35);padding:2px 7px;border-radius:999px;">135deg ↻</span>
+                    </div>
+                    <div class="var-strip" id="palettePresetsStrip"></div>
+                </div>
+
+                <div class="field-card">
+                    <div class="field-label-row">
+                        <span>🏷️ Brand Tagline &amp; Positioning</span>
+                        <button type="button" class="tool-pill" onclick="copyField('outBrandTagline', this)">📋 Copy</button>
+                    </div>
+                    <input type="text" id="outBrandTagline" class="field-value-input" oninput="updateBrandMetrics(); rebuildBrandCode(); updateBrandPreview();">
+                    <div class="var-strip" id="taglineVariationsStrip"></div>
+                </div>
+
+                <div class="field-card">
+                    <div class="field-label-row">
+                        <span>📖 Brand Story &amp; Voice Guidelines</span>
+                        <button type="button" class="tool-pill" onclick="copyField('outBrandGuidelines', this)">📋 Copy</button>
+                    </div>
+                    <textarea id="outBrandGuidelines" class="code-snippet-box" style="min-height:76px; font-family:inherit;" oninput="updateBrandMetrics(); rebuildBrandCode(); updateBrandPreview();"></textarea>
+                </div>
+
+                <div class="field-card">
+                    <div class="field-label-row">
+                        <span>✍️ Recommended Typography Pairing</span>
+                        <button type="button" class="tool-pill" onclick="copyField('outFontPairing', this)">📋 Copy</button>
+                    </div>
+                    <input type="text" id="outFontPairing" class="field-value-input" oninput="rebuildBrandCode(); updateBrandPreview();">
+                    <div class="var-strip" id="fontPresetsStrip"></div>
+                </div>
+            </div>
+
+            <div class="studio-panel" id="brandPreviewPanel">
+                <div class="vision-sim-strip">
+                    <button type="button" id="simNormalBtn" class="tool-pill active" onclick="setVisionSimulation('normal', this)">👁️ Normal Vision</button>
+                    <button type="button" id="simProtanBtn" class="tool-pill" onclick="setVisionSimulation('protanopia', this)">🔴 Protanopia</button>
+                    <button type="button" id="simDeutanBtn" class="tool-pill" onclick="setVisionSimulation('deuteranopia', this)">🟢 Deuteranopia</button>
+                    <button type="button" id="simTritanBtn" class="tool-pill" onclick="setVisionSimulation('tritanopia', this)">🔵 Tritanopia</button>
+                </div>
+
+                <div class="brand-preview-box" id="liveBrandPreviewCard">
+                    <div style="font-size:11px; font-weight:700; opacity:0.8; margin-bottom:4px;" id="previewBrandUrl">https://yourbrand.com</div>
+                    <div style="font-size:19px; font-weight:800; margin-bottom:6px;" id="previewBrandTitle">Brand Name</div>
+                    <div style="font-size:13px; font-weight:600; margin-bottom:8px;" id="previewBrandTagline">Your crisp brand tagline appears here</div>
+                    <div style="font-size:12px; line-height:1.5; margin-bottom:12px;" id="previewBrandDesc">Brand voice and identity summary preview.</div>
+                    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+                        <button type="button" id="previewBrandCta" style="border:none; border-radius:6px; padding:8px 14px; font-size:12px; font-weight:700; cursor:pointer;">Primary Action</button>
+                        <button type="button" id="previewBrandSecondaryBtn" style="border-radius:6px; padding:8px 12px; font-size:12px; font-weight:700; cursor:pointer; background:transparent;">Secondary</button>
+                    </div>
+                    <div style="margin-top:10px; font-size:11px; font-weight:700;" id="previewContrastBadge">Contrast Ratio: —</div>
+                </div>
+
+                <div class="field-card" style="margin-top:8px;">
+                    <div class="field-label-row">
+                        <span>♿ WCAG Contrast Matrix (Palette Swatches vs Light #FFFFFF &amp; Dark #0F172A)</span>
+                    </div>
+                    <table class="contrast-table" id="contrastMatrixTable"></table>
+                </div>
+            </div>
+
+            <div class="studio-panel" id="cssTokensPanel">
+                <div class="field-card">
+                    <div class="field-label-row">
+                        <span>Code Format:</span>
+                        <div style="display:flex;gap:4px;flex-wrap:wrap;">
+                            <button type="button" id="codeFmtCss" class="tool-pill active" onclick="setCodeFormat('css', this)">CSS + SVG</button>
+                            <button type="button" id="codeFmtTailwind" class="tool-pill" onclick="setCodeFormat('tailwind', this)">Tailwind v3/v4</button>
+                            <button type="button" id="codeFmtTokens" class="tool-pill" onclick="setCodeFormat('tokens', this)">Design Tokens</button>
+                        </div>
+                        <button type="button" class="tool-pill" onclick="copyField('outBrandCodeSnippet', this)">📋 Copy Code</button>
+                    </div>
+                    <textarea id="outBrandCodeSnippet" class="code-snippet-box"></textarea>
+                </div>
+            </div>
+
+            <div class="studio-panel" id="valuesPanel">
+                <div class="field-card">
+                    <div class="field-label-row">
+                        <span>HEX, RGB, HSL &amp; OKLCH Colour Table</span>
+                        <button type="button" class="tool-pill" onclick="copyField('outColorFormats', this)">📋 Copy Values</button>
+                    </div>
+                    <textarea id="outColorFormats" class="code-snippet-box" style="min-height:115px;" oninput="rebuildBrandCode()"></textarea>
+                </div>
+            </div>
+
+            <div class="pro-stats-grid">
+                <div class="pro-stat-item">
+                    <div class="pro-stat-val" id="statSwatchCount">5</div>
+                    <div class="pro-stat-lbl">Colours</div>
+                </div>
+                <div class="pro-stat-item">
+                    <div class="pro-stat-val" id="statContrastRatio">0.0:1</div>
+                    <div class="pro-stat-lbl">Contrast</div>
+                </div>
+                <div class="pro-stat-item">
+                    <div class="pro-stat-val" id="statTaglineChars">0</div>
+                    <div class="pro-stat-lbl">Tagline Chars</div>
+                </div>
+                <div class="pro-stat-item">
+                    <div class="pro-stat-val" id="statGuideChars">0</div>
+                    <div class="pro-stat-lbl">Guide Chars</div>
+                </div>
+            </div>
+
+            <div class="share-actions">
+                <button type="button" class="btn-download" onclick="downloadBrandTxt()">⬇️ Download .TXT</button>
+                <button type="button" class="btn-share-mini" onclick="downloadBrandJson()">📦 .JSON</button>
+                <button type="button" class="btn-share-mini" onclick="copyFullBrandKit(this)">📋 Copy All</button>
+                <button type="button" class="btn-share-mini" onclick="resetBrandTool()">🗑️ Clear</button>
+            </div>
+        </div>
+
+        <!-- Comprehensive Social Share Buttons -->
+        <div class="social-share-wrap" id="socialShareSection">
+            <div class="social-share-title">🔗 Share this tool:</div>
+            <div class="social-share-buttons">
+                <a href="#" class="share-btn share-whatsapp" onclick="shareToPlatform('whatsapp'); return false;">💬 WhatsApp</a>
+                <a href="#" class="share-btn share-facebook" onclick="shareToPlatform('facebook'); return false;">📘 Facebook</a>
+                <a href="#" class="share-btn share-twitter" onclick="shareToPlatform('twitter'); return false;">✖ Twitter / X</a>
+                <a href="#" class="share-btn share-telegram" onclick="shareToPlatform('telegram'); return false;">✈ Telegram</a>
+                <a href="#" class="share-btn share-linkedin" onclick="shareToPlatform('linkedin'); return false;">💼 LinkedIn</a>
+                <button type="button" class="share-btn share-copy" onclick="copyPageLink(this);">📋 Copy Link</button>
+            </div>
+        </div>
+
+        <div class="seo-text">
+            <strong>AI Colour Palette &amp; Brand Kit Generator Features:</strong>
+            <ul>
+                <li>Generates 5-Colour Harmonies (including Tetradic) with Swatch Lock, 50–950 Scale, Interactive Gradient Angle Builder, PNG Swatch Card Export, HEX/RGB/HSL/OKLCH Values, Brand Taglines + Variations, Voice Guidelines &amp; Font Pairings + Presets</li>
+                <li>Includes Live Brand Card Preview, Colour-Blindness Vision Simulator (Protanopia, Deuteranopia, Tritanopia), WCAG Contrast Matrix + Auto-Fix &amp; Switchable CSS + SVG, Tailwind v3/v4, or Design Tokens</li>
+                <li>Extracts Dominant Multi-Swatch Palette from Uploaded Images + Negative / Exclude Words, Multi-Slot Drafts &amp; .TXT / .JSON / .PNG Export</li>
+                <li>100% Client-Side Browser Processing with Zero External API Keys Required</li>
+            </ul>
+        </div>
+
+        <!-- Automatic "Copy Embed Code" Box -->
+        <div id="auto-embed-generator"></div>
+    </div>
+
+    <!-- SEO Content Section -->
+    <section class="content-section">
+        <h2>Free AI Colour Palette and Brand Kit Generator — The AI Hub Tools</h2>
+        <p>The free Online AI Colour Palette and Brand Kit Generator by The AI Hub Tools helps creators, founders, and designers build harmonious colour palettes, 50–950 tonal scales, custom-angle gradients, HEX/RGB/HSL/OKLCH tokens, WCAG contrast checks, colour-blindness simulations, brand taglines, typography pairings, live previews, and CSS/Tailwind/JSON/PNG brand kits directly in their browser.</p>
+
+        <h3>How to Use This Tool</h3>
+        <ol>
+            <li><strong>Pick a Seed Colour, Harmony or Image:</strong> Choose a seed colour, select a colour harmony rule, or upload an image/logo to extract a 5-colour palette and seed your brand brief.</li>
+            <li><strong>Add Brand Details &amp; Exclusions:</strong> Enter your brand name, vibe, brand brief, or optional words to exclude, then click "Generate Colour Palette &amp; Brand Kit".</li>
+            <li><strong>Lock Swatches, Test Vision &amp; Export Assets:</strong> Lock favourite swatches while shifting hues, cycle gradient angles, apply font presets, test colour-blindness modes, run WCAG AA contrast auto-fix, copy gradients/CSS/Tailwind/SVG, or download a PNG swatch card.</li>
+            <li><strong>Save Slots or Export:</strong> Save drafts across 3 slots, copy individual fields, or download your full brand kit as <strong>.TXT</strong>, <strong>.JSON</strong>, or <strong>.PNG</strong>.</li>
+        </ol>
+
+        <h3>Frequently Asked Questions (FAQs)</h3>
+        <div class="faq-item">
+            <p><strong>1. How does the colour harmony, 50–950 scale, and gradient builder work?</strong><br>
+            It computes balanced hue, saturation, and lightness steps from your seed colour across harmony modes, generates an 11-step 50–950 tonal scale alongside HEX, RGB, HSL, and OKLCH representations, and lets you cycle CSS linear gradient angles.</p>
+        </div>
+        <div class="faq-item">
+            <p><strong>2. What do the colour-blindness simulator and WCAG contrast auto-fix do?</strong><br>
+            They simulate Protanopia, Deuteranopia, and Tritanopia on the live brand card preview, check contrast ratios against WCAG AA thresholds, and nudge unlocked swatch lightness to improve readability.</p>
+        </div>
+        <div class="faq-item">
+            <p><strong>3. Does this upload my images or brand data to a server?</strong><br>
+            No. Everything runs 100% client-side in your browser.</p>
+        </div>
+    </section>
+
+</div>
+
+<footer>
+    <p style="margin: 0 0 10px 0;">
+        &copy; 2026 <strong>The AI Hub Tools</strong>. All rights reserved.
+    </p>
+    <p style="margin: 0;">
+        <a href="../index.html" style="color: #007bff; text-decoration: none; margin: 0 8px;">Home</a> |
+        <a href="../about.html" style="color: #007bff; text-decoration: none; margin: 0 8px;">About Us</a> |
+        <a href="../contact.html" style="color: #007bff; text-decoration: none; margin: 0 8px;">Contact Us</a> |
+        <a href="../privacy-policy.html" style="color: #007bff; text-decoration: none; margin: 0 8px;">Privacy Policy</a> |
+        <a href="../terms.html" style="color: #007bff; text-decoration: none; margin: 0 8px;">Terms &amp; Conditions</a>
+    </p>
+</footer>
+
+<!-- Hardened Security Shield & Dark / Light Mode -->
+<script>
+(function(){
+    'use strict';
+
+    try {
+        if (localStorage.getItem('aihub_theme') === 'dark') {
+            document.body.classList.add('dark-mode');
+            const btn = document.getElementById('themeToggleBtn');
+            if (btn) btn.textContent = '☀️ Light';
+        }
+    } catch (e) {}
+
+    const allowedHosts = ['theaihub-tools.github.io', 'localhost', '127.0.0.1', ''];
+    const currentHost = window.location.hostname;
+    if (currentHost && !allowedHosts.includes(currentHost) && !currentHost.endsWith('.github.io')) {
+        window.location.replace('https://theaihub-tools.github.io/all-tools/ai-tools/ai-colour-palette-and-brand-kit-generator.html');
+    }
+
+    try {
+        if (window.top !== window.self && !document.documentElement.classList.contains('in-iframe-mode')) {
+            const parentHost = (document.referrer ? new URL(document.referrer).hostname : '');
+            if (parentHost && !allowedHosts.includes(parentHost) && !parentHost.endsWith('.github.io')) {
+                window.top.location = window.location.href;
+            }
+        }
+    } catch (e) {}
+
+    document.addEventListener('keydown', function(e) {
+        const k = (e.key || '').toUpperCase();
+        if (
+            e.key === 'F12' ||
+            (e.ctrlKey && e.shiftKey && ['I', 'J', 'C', 'K'].includes(k)) ||
+            (e.ctrlKey && ['U', 'S', 'P'].includes(k)) ||
+            (e.metaKey && e.altKey && ['I', 'J', 'U', 'C'].includes(k))
+        ) {
+            e.preventDefault();
+            e.stopPropagation();
+            return false;
+        }
+    }, true);
+})();
+
+function toggleTheme() {
+    const isDark = document.body.classList.toggle('dark-mode');
+    const btn = document.getElementById('themeToggleBtn');
+    if (btn) btn.textContent = isDark ? '☀️ Light' : '🌙 Dark';
+    try {
+        localStorage.setItem('aihub_theme', isDark ? 'dark' : 'light');
+    } catch (e) {}
+}
+</script>
+
+<!-- Client-side Hardened Studio Pro AI Colour Palette & Brand Kit Generator Engine -->
+<script>
+(function() {
+    'use strict';
+
+    const DRAFT_KEY = 'aihub_brand_kit_draft_v1';
+    const SLOTS_KEY = 'aihub_brand_kit_slots_v1';
+    const GRADIENT_ANGLES = [135, 90, 45, 0, 180, 225];
+    const MAX_FILE_BYTES = 12 * 1024 * 1024;
+
+    let brandMode = 'both';
+    let codeFormat = 'css';
+    let visionMode = 'normal';
+    let gradientAngleIdx = 0;
+    let activeSlot = 1;
+    let lastGenTs = 0;
+    let shadeShift = 0;
+    let currentPalette = ['#3182ce', '#2b6cb0', '#38b2ac', '#f6ad55', '#edf2f7'];
+    let lockedSwatches = [false, false, false, false, false];
+
+    const briefInput = document.getElementById('brandBriefInput');
+    const vibeInput = document.getElementById('brandVibeInput');
+    const nameInput = document.getElementById('brandNameInput');
+    const excludeInput = document.getElementById('brandExcludeWords');
+    const websiteInput = document.getElementById('brandWebsiteInput');
+    const seedColorInput = document.getElementById('brandSeedColor');
+    const seedHexInput = document.getElementById('brandSeedHex');
+    const harmonySelect = document.getElementById('brandHarmonySelect');
+    const fileInput = document.getElementById('brandImageFileInput');
+
+    const swatchesGrid = document.getElementById('paletteSwatchesGrid');
+    const shadeScaleRow = document.getElementById('shadeScaleRow');
+    const brandGradientBar = document.getElementById('brandGradientBar');
+    const presetsStrip = document.getElementById('palettePresetsStrip');
+    const fontPresetsStrip = document.getElementById('fontPresetsStrip');
+    const outBrandTagline = document.getElementById('outBrandTagline');
+    const outBrandGuidelines = document.getElementById('outBrandGuidelines');
+    const outFontPairing = document.getElementById('outFontPairing');
+    const outBrandCodeSnippet = document.getElementById('outBrandCodeSnippet');
+    const outColorFormats = document.getElementById('outColorFormats');
+    const taglineVariationsStrip = document.getElementById('taglineVariationsStrip');
+
+    function safeStr(val, maxLen) {
+        return String(val == null ? '' : val).slice(0, maxLen || 1000);
+    }
+
+    function sanitizeHttpUrl(rawUrl) {
+        const trimmed = safeStr(rawUrl, 240).trim();
+        if (!trimmed) return '';
+        try {
+            const parsed = new URL(trimmed);
+            if (parsed.protocol === 'https:' || parsed.protocol === 'http:') {
+                return parsed.href;
+            }
+        } catch (e) {}
+        return '';
+    }
+
+    function copyTextSafe(text, onDone) {
+        const str = String(text || '');
+        if (!str) return;
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+            navigator.clipboard.writeText(str).then(() => {
+                if (typeof onDone === 'function') onDone();
+            }).catch(() => {
+                fallbackCopy(str, onDone);
+            });
+        } else {
+            fallbackCopy(str, onDone);
+        }
+    }
+
+    function fallbackCopy(str, onDone) {
+        const ta = document.createElement('textarea');
+        ta.value = str;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(ta);
+        if (typeof onDone === 'function') onDone();
+    }
+
+    window.setBrandMode = function(mode, btn) {
+        if (!['both', 'palette', 'kit'].includes(mode)) return;
+        brandMode = mode;
+        document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
+        if (btn) btn.classList.add('active');
+        rebuildBrandCode();
+    };
+
+    window.setCodeFormat = function(fmt, btn) {
+        if (!['css', 'tailwind', 'tokens'].includes(fmt)) return;
+        codeFormat = fmt;
+        ['codeFmtCss', 'codeFmtTailwind', 'codeFmtTokens'].forEach(id => {
+            const el = document.getElementById(id);
+            if (el) el.classList.remove('active');
+        });
+        if (btn) btn.classList.add('active');
+        rebuildBrandCode();
+    };
+
+    window.setVisionSimulation = function(mode, btn) {
+        if (!['normal', 'protanopia', 'deuteranopia', 'tritanopia'].includes(mode)) return;
+        visionMode = mode;
+        ['simNormalBtn', 'simProtanBtn', 'simDeutanBtn', 'simTritanBtn'].forEach(id => {
+            const el = document.getElementById(id);
+            if (el) el.classList.remove('active');
+        });
+        if (btn) btn.classList.add('active');
+        updateBrandPreview();
+    };
+
+    function isValidHexInput(hex) {
+        const clean = String(hex || '').trim().replace(/^#/, '');
+        return /^[0-9a-fA-F]{3}$/.test(clean) || /^[0-9a-fA-F]{6}$/.test(clean);
+    }
+
+    function normalizeHex(hex) {
+        let clean = String(hex || '').trim().replace(/^#/, '');
+        if (/^[0-9a-fA-F]{3}$/.test(clean)) {
+            clean = clean.split('').map(c => c + c).join('');
+        }
+        if (/^[0-9a-fA-F]{6}$/.test(clean)) {
+            return '#' + clean.toLowerCase();
+        }
+        return '#3182ce';
+    }
+
+    window.syncSeedHexFromPicker = function() {
+        seedHexInput.value = normalizeHex(seedColorInput.value);
+        saveBrandDraftAuto();
+    };
+
+    window.syncSeedPickerFromHex = function() {
+        if (isValidHexInput(seedHexInput.value)) {
+            seedColorInput.value = normalizeHex(seedHexInput.value);
+        }
+        saveBrandDraftAuto();
+    };
+
+    function hexToRgb(hex) {
+        const h = normalizeHex(hex).slice(1);
+        return {
+            r: parseInt(h.slice(0, 2), 16),
+            g: parseInt(h.slice(2, 4), 16),
+            b: parseInt(h.slice(4, 6), 16)
+        };
+    }
+
+    function rgbToHex(r, g, b) {
+        const clamp = (n) => Math.max(0, Math.min(255, Math.round(Number(n) || 0)));
+        return '#' + [clamp(r), clamp(g), clamp(b)]
+            .map(x => x.toString(16).padStart(2, '0'))
+            .join('');
+    }
+
+    function simulateColorBlindHex(hex, mode) {
+        if (mode === 'normal') return normalizeHex(hex);
+        const { r, g, b } = hexToRgb(hex);
+        let nr = r, ng = g, nb = b;
+        if (mode === 'protanopia') {
+            nr = 0.567 * r + 0.433 * g;
+            ng = 0.558 * r + 0.442 * g;
+            nb = 0.242 * g + 0.758 * b;
+        } else if (mode === 'deuteranopia') {
+            nr = 0.625 * r + 0.375 * g;
+            ng = 0.700 * r + 0.300 * g;
+            nb = 0.300 * g + 0.700 * b;
+        } else if (mode === 'tritanopia') {
+            nr = 0.950 * r + 0.050 * g;
+            ng = 0.433 * g + 0.567 * b;
+            nb = 0.475 * g + 0.525 * b;
+        }
+        return rgbToHex(nr, ng, nb);
+    }
+
+    function rgbToHsl(r, g, b) {
+        r /= 255; g /= 255; b /= 255;
+        const max = Math.max(r, g, b), min = Math.min(r, g, b);
+        let h = 0, s = 0, l = (max + min) / 2;
+        if (max !== min) {
+            const d = max - min;
+            s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+            switch (max) {
+                case r: h = (g - b) / d + (g < b ? 6 : 0); break;
+                case g: h = (b - r) / d + 2; break;
+                case b: h = (r - g) / d + 4; break;
+            }
+            h /= 6;
+        }
+        return {
+            h: Math.round(h * 360),
+            s: Math.round(s * 100),
+            l: Math.round(l * 100)
+        };
+    }
+
+    function hexToOklchApprox(hex) {
+        const { r, g, b } = hexToRgb(hex);
+        const hsl = rgbToHsl(r, g, b);
+        const L = ((0.2126 * (r / 255) + 0.7152 * (g / 255) + 0.0722 * (b / 255)) * 100).toFixed(1);
+        const C = ((hsl.s / 100) * 0.24).toFixed(3);
+        return `oklch(${L}% ${C} ${hsl.h})`;
+    }
+
+    function hslToHex(h, s, l) {
+        h = ((Number(h) % 360) + 360) % 360;
+        s = Math.max(0, Math.min(100, Number(s) || 0)) / 100;
+        l = Math.max(0, Math.min(100, Number(l) || 0)) / 100;
+        const c = (1 - Math.abs(2 * l - 1)) * s;
+        const x = c * (1 - Math.abs(((h / 60) % 2) - 1));
+        const m = l - c / 2;
+        let r1 = 0, g1 = 0, b1 = 0;
+        if (h < 60) { r1 = c; g1 = x; }
+        else if (h < 120) { r1 = x; g1 = c; }
+        else if (h < 180) { g1 = c; b1 = x; }
+        else if (h < 240) { g1 = x; b1 = c; }
+        else if (h < 300) { r1 = x; b1 = c; }
+        else { r1 = c; b1 = x; }
+        return rgbToHex((r1 + m) * 255, (g1 + m) * 255, (b1 + m) * 255);
+    }
+
+    function buildShadeScale(hex) {
+        const { r, g, b } = hexToRgb(hex);
+        const hsl = rgbToHsl(r, g, b);
+        const stops = [
+            { step: 50, l: 96 },
+            { step: 100, l: 91 },
+            { step: 200, l: 83 },
+            { step: 300, l: 72 },
+            { step: 400, l: 61 },
+            { step: 500, l: Math.max(25, Math.min(75, hsl.l || 50)) },
+            { step: 600, l: 42 },
+            { step: 700, l: 34 },
+            { step: 800, l: 26 },
+            { step: 900, l: 19 },
+            { step: 950, l: 12 }
+        ];
+        return stops.map(st => ({
+            step: st.step,
+            hex: hslToHex(hsl.h, Math.min(92, Math.max(16, hsl.s || 65)), st.l)
+        }));
+    }
+
+    function relLuminance(hex) {
+        const { r, g, b } = hexToRgb(hex);
+        const toLin = (c) => {
+            const v = c / 255;
+            return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
+        };
+        return 0.2126 * toLin(r) + 0.7152 * toLin(g) + 0.0722 * toLin(b);
+    }
+
+    function contrastRatio(hex1, hex2) {
+        const l1 = relLuminance(hex1);
+        const l2 = relLuminance(hex2);
+        const lighter = Math.max(l1, l2);
+        const darker = Math.min(l1, l2);
+        return ((lighter + 0.05) / (darker + 0.05)).toFixed(2);
+    }
+
+    function nudgeColorForContrast(hex, bgHex, targetRatio) {
+        const cur = normalizeHex(hex);
+        if (Number(contrastRatio(cur, bgHex)) >= targetRatio) return cur;
+        const { r, g, b } = hexToRgb(cur);
+        const hsl = rgbToHsl(r, g, b);
+        for (let delta = 2; delta <= 32; delta += 2) {
+            const darker = hslToHex(hsl.h, hsl.s, Math.max(8, hsl.l - delta));
+            if (Number(contrastRatio(darker, bgHex)) >= targetRatio) return darker;
+            const lighter = hslToHex(hsl.h, hsl.s, Math.min(94, hsl.l + delta));
+            if (Number(contrastRatio(lighter, bgHex)) >= targetRatio) return lighter;
+        }
+        return cur;
+    }
+
+    function buildHarmonyPalette(baseHex, mode, shift, existingPalette) {
+        const { r, g, b } = hexToRgb(baseHex);
+        const hsl = rgbToHsl(r, g, b);
+        const h = (hsl.h + shift) % 360;
+        const s = hsl.s > 25 ? hsl.s : 68;
+        const l = Math.max(32, Math.min(62, hsl.l || 48));
+
+        let next = [];
+        if (mode === 'complementary') {
+            next = [
+                normalizeHex(baseHex),
+                hslToHex((h + 180) % 360, s, l),
+                hslToHex(h, Math.max(20, s - 15), Math.min(82, l + 22)),
+                hslToHex((h + 180) % 360, Math.max(20, s - 10), Math.max(22, l - 16)),
+                hslToHex(h, 18, 96)
+            ];
+        } else if (mode === 'triadic') {
+            next = [
+                normalizeHex(baseHex),
+                hslToHex((h + 120) % 360, s, l),
+                hslToHex((h + 240) % 360, s, l),
+                hslToHex(h, Math.max(22, s - 12), Math.max(24, l - 14)),
+                hslToHex(h, 16, 96)
+            ];
+        } else if (mode === 'split') {
+            next = [
+                normalizeHex(baseHex),
+                hslToHex((h + 150) % 360, s, l),
+                hslToHex((h + 210) % 360, s, l),
+                hslToHex(h, Math.max(20, s - 18), Math.min(84, l + 24)),
+                hslToHex(h, 15, 96)
+            ];
+        } else if (mode === 'tetradic') {
+            next = [
+                normalizeHex(baseHex),
+                hslToHex((h + 90) % 360, s, l),
+                hslToHex((h + 180) % 360, s, l),
+                hslToHex((h + 270) % 360, Math.max(22, s - 10), Math.max(24, l - 12)),
+                hslToHex(h, 16, 96)
+            ];
+        } else if (mode === 'monochromatic') {
+            next = [
+                normalizeHex(baseHex),
+                hslToHex(h, s, Math.max(20, l - 18)),
+                hslToHex(h, Math.max(25, s - 10), Math.min(72, l + 14)),
+                hslToHex(h, Math.max(15, s - 28), Math.min(88, l + 28)),
+                hslToHex(h, 14, 96)
+            ];
+        } else {
+            next = [
+                normalizeHex(baseHex),
+                hslToHex((h + 28) % 360, s, l),
+                hslToHex((h - 28 + 360) % 360, Math.max(25, s - 8), Math.min(76, l + 10)),
+                hslToHex(h, Math.max(20, s - 20), Math.max(22, l - 18)),
+                hslToHex(h, 16, 96)
+            ];
+        }
+
+        return next.map((col, idx) => (lockedSwatches[idx] && existingPalette && existingPalette[idx]) ? normalizeHex(existingPalette[idx]) : col);
+    }
+
+    function getSlots() {
+        try {
+            const parsed = JSON.parse(localStorage.getItem(SLOTS_KEY) || '{}');
+            return parsed && typeof parsed === 'object' ? parsed : {};
+        } catch (e) {
+            return {};
+        }
+    }
+
+    function setSlots(obj) {
+        try { localStorage.setItem(SLOTS_KEY, JSON.stringify(obj)); } catch (e) {}
+    }
+
+    window.saveBrandDraftAuto = function() {
+        try {
+            localStorage.setItem(DRAFT_KEY, JSON.stringify({
+                brief: safeStr(briefInput.value, 1000),
+                vibe: safeStr(vibeInput.value, 80),
+                brandName: safeStr(nameInput.value, 80),
+                exclude: safeStr(excludeInput.value, 200),
+                website: safeStr(websiteInput.value, 220),
+                seedHex: normalizeHex(seedHexInput.value || '#3182ce'),
+                harmony: safeStr(harmonySelect.value, 30) || 'analogous'
+            }));
+        } catch (e) {}
+    };
+
+    window.selectBrandSlot = function(num) {
+        if (![1, 2, 3].includes(num)) return;
+        activeSlot = num;
+        [1, 2, 3].forEach(i => {
+            const el = document.getElementById('brandSlot' + i);
+            if (el) el.classList.toggle('active', i === num);
+        });
+        const slots = getSlots();
+        if (slots[num] && typeof slots[num] === 'object') {
+            briefInput.value = safeStr(slots[num].brief, 1000);
+            vibeInput.value = safeStr(slots[num].vibe, 80);
+            nameInput.value = safeStr(slots[num].brandName, 80);
+            excludeInput.value = safeStr(slots[num].exclude, 200);
+            websiteInput.value = safeStr(slots[num].website, 220);
+            seedHexInput.value = normalizeHex(slots[num].seedHex || '#3182ce');
+            seedColorInput.value = normalizeHex(seedHexInput.value);
+            harmonySelect.value = safeStr(slots[num].harmony, 30) || 'analogous';
+            saveBrandDraftAuto();
+            const st = document.getElementById('brandDraftStatus');
+            if (st) st.textContent = `📂 Loaded Slot ${num}`;
+        }
+    };
+
+    window.saveBrandSlot = function() {
+        const slots = getSlots();
+        slots[activeSlot] = {
+            brief: safeStr(briefInput.value, 1000),
+            vibe: safeStr(vibeInput.value, 80),
+            brandName: safeStr(nameInput.value, 80),
+            exclude: safeStr(excludeInput.value, 200),
+            website: safeStr(websiteInput.value, 220),
+            seedHex: normalizeHex(seedHexInput.value || '#3182ce'),
+            harmony: safeStr(harmonySelect.value, 30) || 'analogous'
+        };
+        setSlots(slots);
+        const st = document.getElementById('brandDraftStatus');
+        if (st) st.textContent = `💾 Saved Slot ${activeSlot}`;
+    };
+
+    fileInput.addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        if (!String(file.type || '').startsWith('image/')) {
+            alert('Please select a valid image file.');
+            fileInput.value = '';
+            return;
+        }
+        if (file.size > MAX_FILE_BYTES) {
+            alert('Please choose an image smaller than 12 MB.');
+            fileInput.value = '';
+            return;
+        }
+        const fileLbl = document.getElementById('brandImageFileLabel');
+        if (fileLbl) fileLbl.textContent = `🖼️ ${safeStr(file.name, 80)}`;
+
+        if (!briefInput.value.trim()) {
+            const cleanName = safeStr(file.name, 120)
+                .replace(/\.[^.]+$/, '')
+                .replace(/[-_]+/g, ' ')
+                .replace(/\s+/g, ' ')
+                .trim();
+            if (cleanName) briefInput.value = cleanName;
+        }
+
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+            const box = document.getElementById('brandImgPreviewBox');
+            const img = document.getElementById('brandImgPreviewTag');
+            const metaInfo = document.getElementById('brandImgMetaInfo');
+            if (!box || !img || !metaInfo) return;
+
+            img.onload = function() {
+                const canvas = document.createElement('canvas');
+                const ctx = canvas.getContext('2d');
+                canvas.width = 48;
+                canvas.height = 48;
+                if (ctx && img.naturalWidth && img.naturalHeight) {
+                    ctx.drawImage(img, 0, 0, 48, 48);
+                    const data = ctx.getImageData(0, 0, 48, 48).data;
+                    const buckets = [];
+                    for (let i = 0; i < data.length; i += 4) {
+                        if (data[i + 3] > 180) {
+                            const qr = Math.round(data[i] / 64) * 64;
+                            const qg = Math.round(data[i + 1] / 64) * 64;
+                            const qb = Math.round(data[i + 2] / 64) * 64;
+                            const key = `${qr},${qg},${qb}`;
+                            let found = buckets.find(b => b.key === key);
+                            if (!found) {
+                                found = { key, count: 0, r: 0, g: 0, b: 0 };
+                                buckets.push(found);
+                            }
+                            found.count++;
+                            found.r += data[i];
+                            found.g += data[i + 1];
+                            found.b += data[i + 2];
+                        }
+                    }
+                    if (buckets.length > 0) {
+                        buckets.sort((a, b) => b.count - a.count);
+                        const topHexes = buckets.slice(0, 3).map(b => rgbToHex(b.r / b.count, b.g / b.count, b.b / b.count));
+                        const primaryHex = topHexes[0];
+                        seedHexInput.value = primaryHex;
+                        seedColorInput.value = primaryHex;
+                        const generated = buildHarmonyPalette(primaryHex, harmonySelect.value, shadeShift, currentPalette);
+                        if (topHexes[1] && !lockedSwatches[1]) generated[1] = topHexes[1];
+                        if (topHexes[2] && !lockedSwatches[2]) generated[2] = topHexes[2];
+                        currentPalette = generated;
+                        metaInfo.textContent = `🎨 Extracted ${primaryHex.toUpperCase()} + accents • ${img.naturalWidth} × ${img.naturalHeight} px`;
+                        saveBrandDraftAuto();
+                    }
+                }
+            };
+            img.src = String(ev.target.result || '');
+            box.style.display = 'block';
+        };
+        reader.readAsDataURL(file);
+        saveBrandDraftAuto();
+    });
+
+    function parseExcludedSet() {
+        return new Set(
+            safeStr(excludeInput.value, 200)
+                .toLowerCase()
+                .split(',')
+                .map(s => s.trim())
+                .filter(Boolean)
+        );
+    }
+
+    function scrubExcluded(text, excludedSet) {
+        let out = String(text || '');
+        for (const bad of excludedSet) {
+            const escaped = bad.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+            out = out.replace(new RegExp(escaped, 'gi'), '').replace(/\s{2,}/g, ' ').trim();
+        }
+        return out;
+    }
+
+    function escapeAttr(str) {
+        return String(str || '')
+            .replace(/&/g, '&amp;')
+            .replace(/"/g, '&quot;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;');
+    }
+
+    function getGradientAngle() {
+        return GRADIENT_ANGLES[gradientAngleIdx % GRADIENT_ANGLES.length];
+    }
+
+    window.cycleGradientAngle = function() {
+        gradientAngleIdx = (gradientAngleIdx + 1) % GRADIENT_ANGLES.length;
+        const badge = document.getElementById('gradientAngleBadge');
+        if (badge) badge.textContent = `${getGradientAngle()}deg ↻`;
+        renderShadeScale();
+        rebuildBrandCode();
+    };
+
+    function getGradientCssString() {
+        const angle = getGradientAngle();
+        const p = normalizeHex(currentPalette[0] || '#3182ce');
+        const s = normalizeHex(currentPalette[1] || '#2b6cb0');
+        const a = normalizeHex(currentPalette[2] || '#38b2ac');
+        return `linear-gradient(${angle}deg, ${p} 0%, ${s} 50%, ${a} 100%)`;
+    }
+
+    window.copyGradientCss = function() {
+        const cssVal = `background: ${getGradientCssString()};`;
+        copyTextSafe(cssVal, () => {
+            const lbl = document.getElementById('gradientLabelText');
+            if (lbl) {
+                const prev = lbl.textContent;
+                lbl.textContent = '✓ Gradient CSS Copied!';
+                setTimeout(() => { lbl.textContent = prev; }, 1400);
+            }
+        });
+    };
+
+    function buildColorFormatsText(colors) {
+        const roles = ['Primary', 'Secondary', 'Accent', 'Deep Tone', 'Surface'];
+        return colors.map((hex, idx) => {
+            const clean = normalizeHex(hex);
+            const { r, g, b } = hexToRgb(clean);
+            const hsl = rgbToHsl(r, g, b);
+            const oklch = hexToOklchApprox(clean);
+            const role = roles[idx] || `Swatch ${idx + 1}`;
+            return `${role}: ${clean.toUpperCase()} | rgb(${r}, ${g}, ${b}) | hsl(${hsl.h}, ${hsl.s}%, ${hsl.l}%) | ${oklch}`;
+        }).join('\n');
+    }
+
+    function renderShadeScale() {
+        const scale = buildShadeScale(currentPalette[0] || '#3182ce');
+        shadeScaleRow.innerHTML = '';
+        scale.forEach(item => {
+            const chip = document.createElement('div');
+            chip.className = 'shade-chip';
+            chip.style.backgroundColor = item.hex;
+            chip.style.color = relLuminance(item.hex) > 0.42 ? '#0f172a' : '#ffffff';
+            chip.textContent = String(item.step);
+            chip.title = `${item.step}: ${item.hex.toUpperCase()} (Click to copy)`;
+            chip.onclick = function() {
+                copyTextSafe(item.hex.toUpperCase(), () => {
+                    chip.textContent = '✓';
+                    setTimeout(() => { chip.textContent = String(item.step); }, 900);
+                });
+            };
+            shadeScaleRow.appendChild(chip);
+        });
+        if (brandGradientBar) {
+            brandGradientBar.style.background = getGradientCssString();
+        }
+    }
+
+    function renderContrastMatrix() {
+        const table = document.getElementById('contrastMatrixTable');
+        if (!table) return;
+        const roles = ['Primary', 'Secondary', 'Accent', 'Dark', 'Surface'];
+        table.innerHTML = '';
+
+        const thead = document.createElement('thead');
+        const headRow = document.createElement('tr');
+        ['Role', 'On #FFF', 'On #0F172A', 'AA Status'].forEach(h => {
+            const th = document.createElement('th');
+            th.textContent = h;
+            headRow.appendChild(th);
+        });
+        thead.appendChild(headRow);
+        table.appendChild(thead);
+
+        const tbody = document.createElement('tbody');
+        currentPalette.forEach((hex, i) => {
+            const clean = normalizeHex(hex);
+            const cLight = Number(contrastRatio(clean, '#ffffff'));
+            const cDark = Number(contrastRatio(clean, '#0f172a'));
+            const best = Math.max(cLight, cDark);
+            const status = best >= 4.5 ? '✅ AA Pass' : (best >= 3.0 ? '⚠️ Large/UI' : '❌ Low');
+
+            const tr = document.createElement('tr');
+            const tdRole = document.createElement('td');
+            const dot = document.createElement('span');
+            dot.style.cssText = `display:inline-block;width:9px;height:9px;border-radius:2px;background:${clean};margin-right:4px;vertical-align:middle;`;
+            tdRole.appendChild(dot);
+            tdRole.appendChild(document.createTextNode(roles[i] || 'C' + (i + 1)));
+
+            const tdLight = document.createElement('td');
+            tdLight.textContent = `${cLight.toFixed(2)}:1`;
+
+            const tdDark = document.createElement('td');
+            tdDark.textContent = `${cDark.toFixed(2)}:1`;
+
+            const tdStatus = document.createElement('td');
+            tdStatus.textContent = status;
+
+            tr.appendChild(tdRole);
+            tr.appendChild(tdLight);
+            tr.appendChild(tdDark);
+            tr.appendChild(tdStatus);
+            tbody.appendChild(tr);
+        });
+        table.appendChild(tbody);
+    }
+
+    function renderPaletteSwatches() {
+        const roles = ['Primary', 'Secondary', 'Accent', 'Dark', 'Surface'];
+        swatchesGrid.innerHTML = '';
+        currentPalette.forEach((hex, idx) => {
+            const clean = normalizeHex(hex);
+            const isLocked = Boolean(lockedSwatches[idx]);
+            const card = document.createElement('div');
+            card.className = 'swatch-card';
+
+            const colorBox = document.createElement('div');
+            colorBox.className = 'swatch-color-box';
+            colorBox.style.backgroundColor = clean;
+            colorBox.title = 'Click to copy HEX';
+            colorBox.onclick = function() {
+                copyTextSafe(clean.toUpperCase(), () => {
+                    colorBox.innerHTML = '<span style="display:inline-block;margin-top:16px;background:rgba(0,0,0,0.65);color:#fff;padding:2px 6px;border-radius:4px;font-size:10px;">Copied!</span>';
+                    setTimeout(() => { colorBox.innerHTML = ''; }, 1000);
+                });
+            };
+
+            const meta = document.createElement('div');
+            meta.className = 'swatch-meta';
+            meta.textContent = roles[idx] || `Color ${idx + 1}`;
+
+            const hexInp = document.createElement('input');
+            hexInp.type = 'text';
+            hexInp.className = 'swatch-hex-input';
+            hexInp.value = clean.toUpperCase();
+            hexInp.maxLength = 7;
+            hexInp.onchange = function() {
+                const nextHex = normalizeHex(hexInp.value);
+                currentPalette[idx] = nextHex;
+                hexInp.value = nextHex.toUpperCase();
+                colorBox.style.backgroundColor = nextHex;
+                outColorFormats.value = buildColorFormatsText(currentPalette);
+                renderShadeScale();
+                renderContrastMatrix();
+                rebuildBrandCode();
+                updateBrandPreview();
+                updateBrandMetrics();
+            };
+
+            const lockBtn = document.createElement('button');
+            lockBtn.type = 'button';
+            lockBtn.className = 'swatch-lock-btn' + (isLocked ? ' locked' : '');
+            lockBtn.textContent = isLocked ? '🔒 Locked' : '🔓 Lock';
+            lockBtn.onclick = function() {
+                lockedSwatches[idx] = !lockedSwatches[idx];
+                renderPaletteSwatches();
+            };
+
+            card.appendChild(colorBox);
+            card.appendChild(meta);
+            card.appendChild(hexInp);
+            card.appendChild(lockBtn);
+            swatchesGrid.appendChild(card);
+        });
+        renderShadeScale();
+        renderContrastMatrix();
+    }
+
+    function renderPalettePresets() {
+        const presets = [
+            { name: 'Ocean Tech', colors: ['#0284c7', '#0369a1', '#14b8a6', '#0f172a', '#f0f9ff'] },
+            { name: 'Warm Sunset', colors: ['#e11d48', '#f97316', '#f59e0b', '#27272a', '#fff7ed'] },
+            { name: 'Forest Editorial', colors: ['#15803d', '#166534', '#84cc16', '#14532d', '#f7fee7'] },
+            { name: 'Royal Studio', colors: ['#7c3aed', '#4f46e5', '#ec4899', '#1e1b4b', '#faf5ff'] }
+        ];
+        presetsStrip.innerHTML = '';
+        presets.forEach(p => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'tool-pill';
+            btn.textContent = `🎨 ${p.name}`;
+            btn.onclick = function() {
+                currentPalette = p.colors.map((c, i) => lockedSwatches[i] ? normalizeHex(currentPalette[i]) : c);
+                seedHexInput.value = currentPalette[0];
+                seedColorInput.value = currentPalette[0];
+                renderPaletteSwatches();
+                outColorFormats.value = buildColorFormatsText(currentPalette);
+                rebuildBrandCode();
+                updateBrandPreview();
+                updateBrandMetrics();
+            };
+            presetsStrip.appendChild(btn);
+        });
+    }
+
+    function renderFontPresets() {
+        const pairs = [
+            'Plus Jakarta Sans + Inter',
+            'Playfair Display + Inter',
+            'Space Grotesk + JetBrains Mono',
+            'Poppins + Noto Sans Devanagari'
+        ];
+        fontPresetsStrip.innerHTML = '';
+        pairs.forEach(pair => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'tool-pill';
+            btn.textContent = `✍️ ${pair}`;
+            btn.onclick = function() {
+                outFontPairing.value = pair;
+                rebuildBrandCode();
+                updateBrandPreview();
+            };
+            fontPresetsStrip.appendChild(btn);
+        });
+    }
+
+    window.shufflePaletteShades = function() {
+        shadeShift = (shadeShift + 18) % 360;
+        const baseHex = normalizeHex(seedHexInput.value || currentPalette[0]);
+        currentPalette = buildHarmonyPalette(baseHex, harmonySelect.value, shadeShift, currentPalette);
+        renderPaletteSwatches();
+        outColorFormats.value = buildColorFormatsText(currentPalette);
+        rebuildBrandCode();
+        updateBrandPreview();
+        updateBrandMetrics();
+    };
+
+    window.autoFixPaletteContrast = function() {
+        const surfaceHex = normalizeHex(currentPalette[4] || '#f8fafc');
+        currentPalette = currentPalette.map((hex, idx) => {
+            if (lockedSwatches[idx] || idx === 4) return normalizeHex(hex);
+            return nudgeColorForContrast(hex, surfaceHex, 4.5);
+        });
+        renderPaletteSwatches();
+        outColorFormats.value = buildColorFormatsText(currentPalette);
+        rebuildBrandCode();
+        updateBrandPreview();
+        updateBrandMetrics();
+    };
+
+    function renderTaglineVariations(brandLabel, vibeText, excludedSet) {
+        taglineVariationsStrip.innerHTML = '';
+        const v1 = scrubExcluded(`${brandLabel} — Smart, Bold & Built for Clarity`, excludedSet);
+        const v2 = scrubExcluded(`Elevate Your ${vibeText || 'Workflow'} with ${brandLabel}`, excludedSet);
+        const v3 = scrubExcluded(`${brandLabel}: Simple Ideas, Lasting Impact`, excludedSet);
+        [
+            { label: 'Bold', val: v1 },
+            { label: 'Vibe-Focused', val: v2 },
+            { label: 'Crisp', val: v3 }
+        ].forEach(opt => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'tool-pill';
+            btn.textContent = `Use ${opt.label}`;
+            btn.onclick = function() {
+                outBrandTagline.value = opt.val;
+                updateBrandMetrics();
+                rebuildBrandCode();
+                updateBrandPreview();
+            };
+            taglineVariationsStrip.appendChild(btn);
+        });
+    }
+
+    window.switchBrandTab = function(panelId, btn) {
+        const targetPanel = document.getElementById(panelId);
+        if (!targetPanel) return;
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.studio-panel').forEach(p => p.classList.remove('active'));
+        if (btn) btn.classList.add('active');
+        targetPanel.classList.add('active');
+    };
+
+    window.updateBrandMetrics = function() {
+        const primary = normalizeHex(currentPalette[0] || '#3182ce');
+        const surface = normalizeHex(currentPalette[4] || '#f8fafc');
+        const ratio = contrastRatio(primary, surface);
+        const tLen = (outBrandTagline.value || '').length;
+        const gLen = (outBrandGuidelines.value || '').length;
+
+        document.getElementById('statSwatchCount').textContent = String(currentPalette.length);
+        document.getElementById('statContrastRatio').textContent = `${ratio}:1`;
+        document.getElementById('statTaglineChars').textContent = String(tLen);
+        document.getElementById('statGuideChars').textContent = String(gLen);
+    };
+
+    window.updateBrandPreview = function() {
+        const rawPrimary = normalizeHex(currentPalette[0] || '#3182ce');
+        const rawAccent = normalizeHex(currentPalette[2] || rawPrimary);
+        const rawDark = normalizeHex(currentPalette[3] || '#1a202c');
+        const rawSurface = normalizeHex(currentPalette[4] || '#f8fafc');
+        const ratio = contrastRatio(rawPrimary, rawSurface);
+
+        const primary = simulateColorBlindHex(rawPrimary, visionMode);
+        const accent = simulateColorBlindHex(rawAccent, visionMode);
+        const dark = simulateColorBlindHex(rawDark, visionMode);
+        const surface = simulateColorBlindHex(rawSurface, visionMode);
+
+        const card = document.getElementById('liveBrandPreviewCard');
+        const titleEl = document.getElementById('previewBrandTitle');
+        const tagEl = document.getElementById('previewBrandTagline');
+        const descEl = document.getElementById('previewBrandDesc');
+        const urlEl = document.getElementById('previewBrandUrl');
+        const ctaEl = document.getElementById('previewBrandCta');
+        const secBtnEl = document.getElementById('previewBrandSecondaryBtn');
+        const badgeEl = document.getElementById('previewContrastBadge');
+
+        if (!card || !titleEl || !tagEl || !descEl || !urlEl || !ctaEl || !secBtnEl || !badgeEl) return;
+
+        card.style.backgroundColor = surface;
+        card.style.color = dark;
+        titleEl.style.color = primary;
+        titleEl.textContent = safeStr(nameInput.value, 80).trim() || 'Brand Name';
+        tagEl.textContent = safeStr(outBrandTagline.value, 140) || 'Brand tagline preview';
+        descEl.textContent = safeStr(outBrandGuidelines.value, 350) || 'Brand identity guidelines preview...';
+        urlEl.textContent = sanitizeHttpUrl(websiteInput.value) || 'https://yourbrand.com';
+        ctaEl.style.backgroundColor = accent;
+        ctaEl.style.color = '#ffffff';
+        secBtnEl.style.border = `1px solid ${primary}`;
+        secBtnEl.style.color = primary;
+        badgeEl.textContent = `Contrast: ${ratio}:1 (${Number(ratio) >= 4.5 ? 'WCAG AA Pass' : 'Below 4.5:1 AA'}) • Vision: ${visionMode}`;
+    };
+
+    window.rebuildBrandCode = function() {
+        const p = normalizeHex(currentPalette[0] || '#3182ce');
+        const s = normalizeHex(currentPalette[1] || '#2b6cb0');
+        const a = normalizeHex(currentPalette[2] || '#38b2ac');
+        const d = normalizeHex(currentPalette[3] || '#1a202c');
+        const bg = normalizeHex(currentPalette[4] || '#f8fafc');
+        const grad = getGradientCssString();
+        const fontPair = escapeAttr(outFontPairing.value || 'Poppins / Inter');
+        const scale = buildShadeScale(p);
+
+        const lines = [];
+        if (codeFormat === 'tailwind') {
+            const scaleMap = scale.map(x => `        ${x.step}: '${x.hex}'`).join(',\n');
+            lines.push(
+                `// Tailwind v3 config snippet`,
+                `module.exports = { theme: { extend: { colors: { brand: {\n${scaleMap},\n          accent: '${a}',\n          dark: '${d}',\n          surface: '${bg}'\n        } } } } };`,
+                ``,
+                `/* Tailwind v4 @theme block */`,
+                `@theme {\n  --color-brand-primary: ${p};\n  --color-brand-secondary: ${s};\n  --color-brand-accent: ${a};\n  --color-brand-dark: ${d};\n  --color-brand-surface: ${bg};\n}`
+            );
+        } else if (codeFormat === 'tokens') {
+            lines.push(
+                JSON.stringify({
+                    color: {
+                        primary: { value: p },
+                        secondary: { value: s },
+                        accent: { value: a },
+                        dark: { value: d },
+                        surface: { value: bg },
+                        gradient: { value: grad }
+                    },
+                    typography: { pairing: { value: outFontPairing.value || 'Poppins / Inter' } }
+                }, null, 2)
+            );
+        } else {
+            if (brandMode !== 'kit') {
+                lines.push(
+                    `:root {`,
+                    `  --brand-primary: ${p};`,
+                    `  --brand-secondary: ${s};`,
+                    `  --brand-accent: ${a};`,
+                    `  --brand-dark: ${d};`,
+                    `  --brand-surface: ${bg};`,
+                    `  --brand-gradient: ${grad};`,
+                    `  --brand-fonts: "${fontPair}";`,
+                    `}`
+                );
+            }
+            if (brandMode !== 'palette') {
+                lines.push(
+                    ``,
+                    `<!-- Brand Palette SVG Strip -->`,
+                    `<svg xmlns="http://www.w3.org/2000/svg" width="500" height="80" viewBox="0 0 500 80">`,
+                    `  <rect x="0" y="0" width="100" height="80" fill="${p}"/>`,
+                    `  <rect x="100" y="0" width="100" height="80" fill="${s}"/>`,
+                    `  <rect x="200" y="0" width="100" height="80" fill="${a}"/>`,
+                    `  <rect x="300" y="0" width="100" height="80" fill="${d}"/>`,
+                    `  <rect x="400" y="0" width="100" height="80" fill="${bg}"/>`,
+                    `</svg>`
+                );
+            }
+        }
+        outBrandCodeSnippet.value = lines.join('\n').trim();
+    };
+
+    window.downloadBrandSwatchPng = function() {
+        const canvas = document.createElement('canvas');
+        canvas.width = 900;
+        canvas.height = 420;
+        const ctx = canvas.getContext('2d');
+        if (!ctx) return;
+
+        ctx.fillStyle = '#0f172a';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        const brandTitle = safeStr(nameInput.value, 60).trim() || 'Brand Colour Palette';
+        const tagline = safeStr(outBrandTagline.value, 90).trim() || 'Generated with The AI Hub Tools';
+
+        ctx.fillStyle = '#f8fafc';
+        ctx.font = 'bold 26px sans-serif';
+        ctx.fillText(brandTitle, 36, 52);
+
+        ctx.fillStyle = '#94a3b8';
+        ctx.font = '15px sans-serif';
+        ctx.fillText(tagline.slice(0, 88), 36, 78);
+
+        const roles = ['Primary', 'Secondary', 'Accent', 'Dark', 'Surface'];
+        const padX = 36;
+        const gap = 14;
+        const swatchW = (canvas.width - padX * 2 - gap * 4) / 5;
+
+        currentPalette.forEach((hex, idx) => {
+            const clean = normalizeHex(hex).toUpperCase();
+            const x = padX + idx * (swatchW + gap);
+            const y = 112;
+            const h = 230;
+
+            ctx.fillStyle = clean;
+            ctx.fillRect(x, y, swatchW, h);
+
+            ctx.fillStyle = '#1e293b';
+            ctx.fillRect(x, y + h, swatchW, 44);
+
+            ctx.fillStyle = '#f8fafc';
+            ctx.font = 'bold 12px sans-serif';
+            ctx.fillText(roles[idx] || `C${idx + 1}`, x + 8, y + h + 18);
+            ctx.fillStyle = '#cbd5e1';
+            ctx.font = '11px monospace';
+            ctx.fillText(clean, x + 8, y + h + 34);
+        });
+
+        ctx.fillStyle = '#64748b';
+        ctx.font = '12px sans-serif';
+        ctx.fillText('theaihub-tools.github.io/all-tools', 36, 400);
+
+        const link = document.createElement('a');
+        link.download = 'brand-colour-palette.png';
+        link.href = canvas.toDataURL('image/png');
+        link.click();
+    };
+
+    window.generateColourAndBrandKit = function() {
+        const now = Date.now();
+        if (now - lastGenTs < 150) return;
+        lastGenTs = now;
+
+        const rawBrief = safeStr(briefInput.value, 1000).replace(/\s+/g, ' ').trim();
+        const rawVibe = safeStr(vibeInput.value, 80).replace(/\s+/g, ' ').trim();
+        const rawName = safeStr(nameInput.value, 80).replace(/\s+/g, ' ').trim();
+
+        if (!rawBrief && !rawName && !rawVibe) {
+            alert('Please enter a brand name, vibe, or brand brief first.');
+            return;
+        }
+
+        const excludedSet = parseExcludedSet();
+        const brief = scrubExcluded(rawBrief || rawName || rawVibe, excludedSet);
+        const vibe = scrubExcluded(rawVibe || 'modern & clear', excludedSet);
+        const brandLabel = scrubExcluded(rawName || (brief.split(/\s+/).slice(0, 2).join(' ') || 'Brand Studio'), excludedSet);
+
+        const baseHex = normalizeHex(seedHexInput.value || seedColorInput.value || '#3182ce');
+        seedHexInput.value = baseHex;
+        seedColorInput.value = baseHex;
+
+        currentPalette = brandMode === 'kit'
+            ? currentPalette
+            : buildHarmonyPalette(baseHex, harmonySelect.value, shadeShift, currentPalette);
+
+        const tagline = scrubExcluded(`${brandLabel} — ${vibe.charAt(0).toUpperCase() + vibe.slice(1)} identity built for ${brief.slice(0, 55)}.`, excludedSet);
+        const guidelines = scrubExcluded(`Voice: ${vibe} and clear. Focus: ${brief}. Keep headlines punchy, spacing generous, and primary actions high-contrast.`, excludedSet);
+        const fontPairing = scrubExcluded(
+            /luxury|editorial|book|classic/i.test(vibe + ' ' + brief)
+                ? 'Playfair Display (Headings) + Inter (Body)'
+                : 'Plus Jakarta Sans (Headings) + Inter (Body)',
+            excludedSet
+        );
+
+        outBrandTagline.value = brandMode === 'palette' ? '' : tagline.slice(0, 120);
+        outBrandGuidelines.value = brandMode === 'palette' ? '' : guidelines.slice(0, 320);
+        outFontPairing.value = fontPairing;
+        outColorFormats.value = buildColorFormatsText(currentPalette);
+
+        renderPaletteSwatches();
+        renderPalettePresets();
+        renderFontPresets();
+        renderTaglineVariations(brandLabel, vibe, excludedSet);
+        rebuildBrandCode();
+        updateBrandPreview();
+        updateBrandMetrics();
+        saveBrandDraftAuto();
+        const res = document.getElementById('result');
+        if (res) res.style.display = 'block';
+    };
+
+    window.copyField = function(inputId, btn) {
+        const el = document.getElementById(inputId);
+        if (!el || !String(el.value || '').trim()) return;
+        copyTextSafe(el.value, () => {
+            if (!btn) return;
+            const orig = btn.textContent;
+            btn.textContent = '✓ Copied';
+            setTimeout(() => { btn.textContent = orig; }, 1800);
+        });
+    };
+
+    function buildFullBrandExportText() {
+        return [
+            '=== COLOUR PALETTE (HEX) ===',
+            currentPalette.map(c => normalizeHex(c).toUpperCase()).join(', '),
+            '',
+            '=== GRADIENT ===',
+            getGradientCssString(),
+            '',
+            '=== HEX / RGB / HSL / OKLCH ===',
+            outColorFormats.value || '',
+            '',
+            '=== BRAND TAGLINE ===',
+            outBrandTagline.value || '',
+            '',
+            '=== BRAND GUIDELINES ===',
+            outBrandGuidelines.value || '',
+            '',
+            '=== TYPOGRAPHY PAIRING ===',
+            outFontPairing.value || '',
+            '',
+            '=== CODE TOKENS ===',
+            outBrandCodeSnippet.value || ''
+        ].join('\n');
+    }
+
+    window.copyFullBrandKit = function(btn) {
+        const full = buildFullBrandExportText().trim();
+        if (!full) return;
+        copyTextSafe(full, () => {
+            if (!btn) return;
+            const orig = btn.textContent;
+            btn.textContent = '✓ Copied All';
+            setTimeout(() => { btn.textContent = orig; }, 2000);
+        });
+    };
+
+    window.downloadBrandTxt = function() {
+        const full = buildFullBrandExportText().trim();
+        if (!full) return;
+        const blob = new Blob([full], { type: 'text/plain;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.download = 'colour-palette-brand-kit.txt';
+        a.href = url;
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 500);
+    };
+
+    window.downloadBrandJson = function() {
+        const payload = {
+            tool: 'The AI Hub Tools - AI Colour Palette and Brand Kit Generator Pro',
+            brandName: safeStr(nameInput.value, 80),
+            vibe: safeStr(vibeInput.value, 80),
+            paletteHex: currentPalette.map(c => normalizeHex(c).toUpperCase()),
+            gradientCss: getGradientCssString(),
+            shadeScale50to950: buildShadeScale(currentPalette[0] || '#3182ce'),
+            colorFormats: outColorFormats.value || '',
+            tagline: outBrandTagline.value || '',
+            guidelines: outBrandGuidelines.value || '',
+            fontPairing: outFontPairing.value || '',
+            codeSnippet: outBrandCodeSnippet.value || ''
+        };
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.download = 'colour-palette-brand-kit.json';
+        a.href = url;
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 500);
+    };
+
+    window.resetBrandTool = function() {
+        briefInput.value = '';
+        vibeInput.value = '';
+        nameInput.value = '';
+        excludeInput.value = '';
+        websiteInput.value = '';
+        fileInput.value = '';
+        shadeShift = 0;
+        gradientAngleIdx = 0;
+        visionMode = 'normal';
+        lockedSwatches = [false, false, false, false, false];
+        seedColorInput.value = '#3182ce';
+        seedHexInput.value = '#3182ce';
+        currentPalette = ['#3182ce', '#2b6cb0', '#38b2ac', '#f6ad55', '#edf2f7'];
+        const badge = document.getElementById('gradientAngleBadge');
+        if (badge) badge.textContent = '135deg ↻';
+        const fileLbl = document.getElementById('brandImageFileLabel');
+        if (fileLbl) fileLbl.textContent = '🖼️ Optional: Pick an image/logo to extract 5-colour palette & seed brand';
+        const prevBox = document.getElementById('brandImgPreviewBox');
+        if (prevBox) prevBox.style.display = 'none';
+        const metaInfo = document.getElementById('brandImgMetaInfo');
+        if (metaInfo) metaInfo.textContent = '';
+        outBrandTagline.value = '';
+        outBrandGuidelines.value = '';
+        outFontPairing.value = '';
+        outBrandCodeSnippet.value = '';
+        outColorFormats.value = '';
+        taglineVariationsStrip.innerHTML = '';
+        updateBrandMetrics();
+        const res = document.getElementById('result');
+        if (res) res.style.display = 'none';
+        saveBrandDraftAuto();
+    };
+
+    try {
+        const saved = JSON.parse(localStorage.getItem(DRAFT_KEY) || '{}');
+        if (saved && typeof saved === 'object') {
+            if (typeof saved.brief === 'string') briefInput.value = safeStr(saved.brief, 1000);
+            if (typeof saved.vibe === 'string') vibeInput.value = safeStr(saved.vibe, 80);
+            if (typeof saved.brandName === 'string') nameInput.value = safeStr(saved.brandName, 80);
+            if (typeof saved.exclude === 'string') excludeInput.value = safeStr(saved.exclude, 200);
+            if (typeof saved.website === 'string') websiteInput.value = safeStr(saved.website, 220);
+            if (typeof saved.seedHex === 'string') {
+                seedHexInput.value = normalizeHex(saved.seedHex);
+                seedColorInput.value = normalizeHex(saved.seedHex);
+            }
+            if (typeof saved.harmony === 'string' && harmonySelect.querySelector(`option[value="${saved.harmony}"]`)) {
+                harmonySelect.value = saved.harmony;
+            }
+        }
+    } catch (e) {}
+})();
+</script>
+
+<script>
+(function() {
+    'use strict';
+
+    window.shareToPlatform = function(platform) {
+        var url = encodeURIComponent(window.location.href);
+        var title = encodeURIComponent(document.title + " - Generate colour palettes and brand kits online for free:");
+        var shareUrl = "";
+
+        switch(platform) {
+            case 'whatsapp':
+                shareUrl = "https://api.whatsapp.com/send?text=" + title + "%20" + url;
+                break;
+            case 'facebook':
+                shareUrl = "https://www.facebook.com/sharer/sharer.php?u=" + url;
+                break;
+            case 'twitter':
+                shareUrl = "https://twitter.com/intent/tweet?text=" + title + "&url=" + url;
+                break;
+            case 'telegram':
+                shareUrl = "https://t.me/share/url?url=" + url + "&text=" + title;
+                break;
+            case 'linkedin':
+                shareUrl = "https://www.linkedin.com/sharing/share-offsite/?url=" + url;
+                break;
+        }
+
+        if (shareUrl) {
+            window.open(shareUrl, '_blank', 'noopener,noreferrer,width=600,height=450');
+        }
+    };
+
+    window.copyPageLink = function(buttonElement) {
+        var pageUrl = window.location.href;
+        var done = function() {
+            if (!buttonElement) return;
+            var originalText = buttonElement.innerText;
+            buttonElement.innerText = "Copied! ✓";
+            setTimeout(function() {
+                buttonElement.innerText = originalText;
+            }, 2000);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(pageUrl).then(done).catch(function() {
+                alert("Could not copy link. Please copy the URL from browser address bar.");
+            });
+        } else {
+            alert("Could not copy link. Please copy the URL from browser address bar.");
+        }
+    };
+
+    var target = document.getElementById("auto-embed-generator");
+    if (!target) return;
+
+    var currentUrl = window.location.href.split('?')[0];
+    var domainUrl = window.location.origin;
+    var rootPath = "https://theaihub-tools.github.io/all-tools/";
+    var brandName = "AI Colour Palette & Brand Kit Generator Pro — The AI Hub Tools";
+
+    var embedSnippet = '<div class="tool-embed-box" data-tool-url="' + currentUrl + '" data-height="680px" data-brand-name="' + brandName + '" data-brand-url="' + domainUrl + '"></div>\n' +
+                       '<script src="' + rootPath + 'iframe.js" defer><\/script>';
+
+    target.innerHTML =
+      '<div style="margin-top: 25px; padding: 14px; border: 1px dashed var(--border-color); border-radius: 8px; background: var(--bg-subtle); font-family: inherit; text-align: left;">' +
+        '<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">' +
+          '<strong style="font-size: 13px; color: var(--text-main);">💻 Embed this tool on your website:</strong>' +
+          '<button type="button" id="autoCopyBtn" style="padding: 6px 12px; background: var(--accent); color: #fff; border: none; border-radius: 6px; cursor: pointer; font-size: 12px; font-weight: 600; transition: 0.2s;">Copy Embed Code</button>' +
+        '</div>' +
+        '<textarea id="autoEmbedText" readonly style="width: 100%; height: 65px; font-size: 12px; font-family: monospace; padding: 8px; border: 1px solid var(--border-color); border-radius: 6px; resize: none; background: var(--bg-card); box-sizing: border-box; color: var(--text-muted);">' +
+          embedSnippet +
+        '</textarea>' +
+      '</div>';
+
+    var copyBtn = document.getElementById("autoCopyBtn");
+    if (copyBtn) {
+        copyBtn.addEventListener("click", function() {
+            var textArea = document.getElementById("autoEmbedText");
+            if (!textArea) return;
+            textArea.select();
+            textArea.setSelectionRange(0, 99999);
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(textArea.value);
+            } else {
+                try { document.execCommand('copy'); } catch (e) {}
+            }
+
+            var btn = this;
+            btn.innerText = "Copied! ✓";
+            btn.style.background = "#38a169";
+
+            setTimeout(function() {
+              btn.innerText = "Copy Embed Code";
+              btn.style.background = "var(--accent)";
+            }, 2200);
+        });
+    }
+})();
+</script>
+
+<!-- Related AI & Utility Tools Section -->
+<div class="container" style="margin-top: 30px; margin-bottom: 30px;">
+  <div class="related-box">
+    <h3 class="related-title">
+      🤖 Related AI & Utility Tools:
+    </h3>
+    <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+      <a href="ai-youtube-title-tag-hashtag-generator.html" style="padding: 8px 14px; background: rgba(147, 51, 234, 0.12); color: #a855f7; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600;">🎬 AI YouTube Title &amp; Tag Generator</a>
+      <a href="ai-watermark-cleaner.html" style="padding: 8px 14px; background: rgba(147, 51, 234, 0.12); color: #a855f7; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600;">🛡️ AI Watermark Cleaner</a>
+      <a href="../index.html" style="padding: 8px 14px; background: #9333ea; color: #ffffff; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600;">← All Tools</a>
+      <a href="https://api.whatsapp.com/send?text=" onclick="this.href='https://api.whatsapp.com/send?text=' + encodeURIComponent('Check out this useful tool: ' + document.title + ' - ' + window.location.href);" target="_blank" style="padding: 8px 14px; background: #25D366; color: #ffffff; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600; display: inline-flex; align-items: center; gap: 6px;">💬 Share on WhatsApp</a>
+    </div>
+  </div>
+</div>
+
+<!-- All 6 External Scripts Linked from Root Folder (Short Relative Paths) -->
+<script src="../translator.js"></script>
+<script src="../share-buttons.js"></script>
+<script src="../schema.js"></script>
+<script src="../tool-embed.js" defer></script>
+<script src="../coffee.js" defer></script>
+<script src="../trust-badge.js" defer></script>
+
+</body>
+</html>
