@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://theaihub-tools.github.io/all-tools/</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <priority>1.00</priority>
   </url>
   <url>
@@ -139,5 +139,145 @@
     <loc>https://theaihub-tools.github.io/all-tools/word-counter.html</loc>
     <lastmod>2026-10-05</lastmod>
     <priority>0.90</priority>
+  </url>
+
+  <!-- AI Tool 1: AI Alt Text & SEO Meta Tag Generator -->
+  <url>
+    <loc>https://theaihub-tools.github.io/all-tools/ai-tools/ai-alt-text-and-seo-meta-tag-generator.html</loc>
+    <lastmod>2026-11-30</lastmod>
+    <priority>0.85</priority>
+  </url>
+
+  <!-- AI Tool 2: AI Audio to Text -->
+  <url>
+    <loc>https://theaihub-tools.github.io/all-tools/ai-tools/ai-audio-to-text.html</loc>
+    <lastmod>2026-11-30</lastmod>
+    <priority>0.85</priority>
+  </url>
+
+  <!-- AI Tool 3: AI Background Remover -->
+  <url>
+    <loc>https://theaihub-tools.github.io/all-tools/ai-tools/ai-background-remover.html</loc>
+    <lastmod>2026-11-30</lastmod>
+    <priority>0.85</priority>
+  </url>
+
+  <!-- AI Tool 4: AI ChatGPT & Claude Conversation Exporter -->
+  <url>
+    <loc>https://theaihub-tools.github.io/all-tools/ai-tools/ai-chatgpt-claude-conversation-exporter.html</loc>
+    <lastmod>2026-11-30</lastmod>
+    <priority>0.85</priority>
+  </url>
+
+  <!-- AI Tool 5: AI Colour Palette & Brand Kit Generator -->
+  <url>
+    <loc>https://theaihub-tools.github.io/all-tools/ai-tools/ai-colour-palette-and-brand-kit-generator.html</loc>
+    <lastmod>2026-11-30</lastmod>
+    <priority>0.85</priority>
+  </url>
+
+  <!-- AI Tool 6: AI Face Blur -->
+  <url>
+    <loc>https://theaihub-tools.github.io/all-tools/ai-tools/ai-face-blur.html</loc>
+    <lastmod>2026-11-30</lastmod>
+    <priority>0.85</priority>
+  </url>
+
+  <!-- AI Tool 7: AI Image to Prompt Generator -->
+  <url>
+    <loc>https://theaihub-tools.github.io/all-tools/ai-tools/ai-image-to-prompt-generator.html</loc>
+    <lastmod>2026-11-30</lastmod>
+    <priority>0.85</priority>
+  </url>
+
+  <!-- AI Tool 8: AI Image Upscaler -->
+  <url>
+    <loc>https://theaihub-tools.github.io/all-tools/ai-tools/ai-image-upscaler.html</loc>
+    <lastmod>2026-11-30</lastmod>
+    <priority>0.85</priority>
+  </url>
+
+  <!-- AI Tool 9: AI OCR -->
+  <url>
+    <loc>https://theaihub-tools.github.io/all-tools/ai-tools/ai-ocr.html</loc>
+    <lastmod>2026-11-30</lastmod>
+    <priority>0.85</priority>
+  </url>
+
+  <!-- AI Tool 10: AI Prompt Builder -->
+  <url>
+    <loc>https://theaihub-tools.github.io/all-tools/ai-tools/ai-prompt-builder.html</loc>
+    <lastmod>2026-11-30</lastmod>
+    <priority>0.85</priority>
+  </url>
+
+  <!-- AI Tool 11: AI Prompt Library & Variable Replacer -->
+  <url>
+    <loc>https://theaihub-tools.github.io/all-tools/ai-tools/ai-prompt-library-and-variable-replacer.html</loc>
+    <lastmod>2026-11-30</lastmod>
+    <priority>0.85</priority>
+  </url>
+
+  <!-- AI Tool 12: AI Regex & SQL Query Builder -->
+  <url>
+    <loc>https://theaihub-tools.github.io/all-tools/ai-tools/ai-regex-and-sql-query-builder.html</loc>
+    <lastmod>2026-11-30</lastmod>
+    <priority>0.85</priority>
+  </url>
+
+  <!-- AI Tool 13: AI Resume Bullet Point & Bio Optimizer -->
+  <url>
+    <loc>https://theaihub-tools.github.io/all-tools/ai-tools/ai-resume-bullet-point-and-bio-optimizer.html</loc>
+    <lastmod>2026-11-30</lastmod>
+    <priority>0.85</priority>
+  </url>
+
+  <!-- AI Tool 14: AI Social Media Carousel & Thread Splitter -->
+  <url>
+    <loc>https://theaihub-tools.github.io/all-tools/ai-tools/ai-social-media-carousel-and-thread-splitter.html</loc>
+    <lastmod>2026-11-30</lastmod>
+    <priority>0.85</priority>
+  </url>
+
+  <!-- AI Tool 15: AI Text Humanizer -->
+  <url>
+    <loc>https://theaihub-tools.github.io/all-tools/ai-tools/ai-text-humanizer.html</loc>
+    <lastmod>2026-11-30</lastmod>
+    <priority>0.85</priority>
+  </url>
+
+  <!-- AI Tool 16: AI Text to Speech -->
+  <url>
+    <loc>https://theaihub-tools.github.io/all-tools/ai-tools/ai-text-to-speech.html</loc>
+    <lastmod>2026-11-30</lastmod>
+    <priority>0.85</priority>
+  </url>
+
+  <!-- AI Tool 17: AI Token Cost Calculator -->
+  <url>
+    <loc>https://theaihub-tools.github.io/all-tools/ai-tools/ai-token-cost-calculator.html</loc>
+    <lastmod>2026-11-30</lastmod>
+    <priority>0.85</priority>
+  </url>
+
+  <!-- AI Tool 18: AI Video Script Generator -->
+  <url>
+    <loc>https://theaihub-tools.github.io/all-tools/ai-tools/ai-video-script-generator.html</loc>
+    <lastmod>2026-11-30</lastmod>
+    <priority>0.85</priority>
+  </url>
+
+  <!-- AI Tool 19: AI Watermark Cleaner -->
+  <url>
+    <loc>https://theaihub-tools.github.io/all-tools/ai-tools/ai-watermark-cleaner.html</loc>
+    <lastmod>2026-11-30</lastmod>
+    <priority>0.85</priority>
+  </url>
+
+  <!-- AI Tool 20: AI YouTube Title, Tag & Hashtag Generator -->
+  <url>
+    <loc>https://theaihub-tools.github.io/all-tools/ai-tools/ai-youtube-title-tag-hashtag-generator.html</loc>
+    <lastmod>2026-11-30</lastmod>
+    <priority>0.85</priority>
   </url>
 </urlset>
