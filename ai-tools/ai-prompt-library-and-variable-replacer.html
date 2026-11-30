@@ -1,0 +1,1738 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-MEQE82X4L0"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'G-MEQE82X4L0');
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <title>Free AI Prompt Library &amp; Variable Replacer Studio Ultra+ | Default Fallbacks, Prompt Enhancer, Custom Variables, Library Backup &amp; Direct AI Launch</title>
+    <meta name="description" content="Build, search, enhance, and run AI prompt templates with dynamic {{variable:default}} fallbacks, custom variable builder, 1-click prompt enhancer, output modifiers, direct ChatGPT/Claude/Gemini launch, full JSON library backup/restore, and TXT/JSON/Markdown export online for free.">
+    <meta name="keywords" content="ai prompt library, prompt variable replacer, dynamic prompt templates, chatgpt claude gemini prompt builder, prompt manager, custom prompts library, prompt optimizer">
+
+    <!-- Open Graph / Social Sharing -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Free AI Prompt Library &amp; Variable Replacer Studio Ultra+ | The AI Hub Tools" />
+    <meta property="og:description" content="Replace {{variable:default}} placeholders dynamically, auto-enhance prompts, launch directly into ChatGPT/Claude/Gemini, back up your entire library, and export free in your browser." />
+    <meta property="og:url" content="https://theaihub-tools.github.io/all-tools/ai-tools/ai-prompt-library-and-variable-replacer.html" />
+    <meta property="og:image" content="https://theaihub-tools.github.io/all-tools/ai-tools/ai-prompt-library-and-variable-replacer-banner.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Free AI Prompt Library &amp; Variable Replacer Studio Ultra+ | The AI Hub Tools" />
+    <meta name="twitter:description" content="Replace {{variable:default}} placeholders dynamically, auto-enhance prompts, launch directly into ChatGPT/Claude/Gemini, back up your entire library, and export free in your browser." />
+    <meta name="twitter:image" content="https://theaihub-tools.github.io/all-tools/ai-tools/ai-prompt-library-and-variable-replacer-banner.jpg" />
+
+    <style>
+        :root {
+            --bg-body: #f0f2f5;
+            --bg-card: #ffffff;
+            --bg-subtle: #f8fafc;
+            --bg-result: #ebf8ff;
+            --bg-mode: #f1f5f9;
+            --text-main: #1a202c;
+            --text-body: #2d3748;
+            --text-muted: #4a5568;
+            --text-light: #718096;
+            --border-color: #cbd5e0;
+            --border-soft: #e2e8f0;
+            --border-accent: #bee3f8;
+            --accent: #3182ce;
+            --accent-hover: #2b6cb0;
+            --shadow-card: 0 4px 15px rgba(0,0,0,0.08);
+            --serp-title: #1a0dab;
+            --serp-url: #006621;
+        }
+
+        body.dark-mode {
+            --bg-body: #0b0f19;
+            --bg-card: #131a2a;
+            --bg-subtle: #1b2438;
+            --bg-result: #17233b;
+            --bg-mode: #1b2438;
+            --text-main: #f1f5f9;
+            --text-body: #e2e8f0;
+            --text-muted: #94a3b8;
+            --text-light: #94a3b8;
+            --border-color: #2d3a54;
+            --border-soft: #243047;
+            --border-accent: #2b4570;
+            --accent: #3b82f6;
+            --accent-hover: #2563eb;
+            --shadow-card: 0 8px 25px rgba(0,0,0,0.45);
+            --serp-title: #8ab4f8;
+            --serp-url: #34a853;
+        }
+
+        * {
+          box-sizing: border-box;
+          font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+          -webkit-user-select: none;
+          -moz-user-select: none;
+          -ms-user-select: none;
+          user-select: none;
+          -webkit-touch-callout: none;
+        }
+
+        input, textarea, select {
+          -webkit-user-select: auto !important;
+          -moz-user-select: auto !important;
+          user-select: auto !important;
+        }
+
+        body { background: var(--bg-body); margin: 0; padding: 20px 10px; color: var(--text-body); transition: background 0.25s ease, color 0.25s ease; }
+        html.in-iframe-mode, html.in-iframe-mode body { padding: 8px !important; overflow: hidden !important; background: transparent !important; }
+
+        .main-container { max-width: 850px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; }
+
+        .card { position: relative; background: var(--bg-card); max-width: 640px; width: 100%; padding: 24px; border-radius: 14px; box-shadow: var(--shadow-card); border: 1px solid var(--border-soft); text-align: center; margin-bottom: 30px; transition: background 0.25s ease; }
+
+        .theme-toggle-btn {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            background: var(--bg-subtle);
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            border-radius: 20px;
+            padding: 5px 11px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            transition: 0.2s;
+        }
+        .theme-toggle-btn:hover { border-color: var(--accent); }
+
+        .pro-badge {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.4px;
+            padding: 3px 10px;
+            border-radius: 999px;
+            background: rgba(49, 130, 206, 0.14);
+            color: var(--accent);
+            border: 1px solid var(--border-accent);
+            margin-bottom: 6px;
+        }
+
+        h1 { font-size: 22px; color: var(--text-main); margin-top: 4px; margin-bottom: 6px; }
+        p.subtitle { color: var(--text-muted); font-size: 13px; margin-top: 0; margin-bottom: 18px; }
+
+        .mode-selector {
+            display: flex;
+            gap: 6px;
+            margin-bottom: 14px;
+            background: var(--bg-mode);
+            padding: 4px;
+            border-radius: 8px;
+        }
+        .mode-btn {
+            flex: 1;
+            padding: 7px 8px;
+            border: none;
+            background: transparent;
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .mode-btn.active {
+            background: var(--bg-card);
+            color: var(--accent);
+            box-shadow: 0 1px 4px rgba(0,0,0,0.15);
+        }
+
+        .file-upload-strip {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 10px;
+            padding: 8px 12px;
+            background: var(--bg-subtle);
+            border: 1px dashed var(--border-color);
+            border-radius: 8px;
+            font-size: 12px;
+        }
+
+        .control-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+
+        .slot-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 10px;
+            align-items: center;
+            font-size: 11px;
+        }
+
+        .mini-input, .select-field {
+            flex: 1;
+            min-width: 135px;
+            padding: 8px 10px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            background: var(--bg-subtle);
+            color: var(--text-main);
+            font-size: 12px;
+            font-weight: 600;
+            outline: none;
+        }
+        .mini-input:focus, .select-field:focus { border-color: var(--accent); }
+
+        .quick-insert-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+            margin-bottom: 8px;
+            align-items: center;
+            text-align: left;
+        }
+
+        .seo-input-area {
+            width: 100%;
+            min-height: 98px;
+            padding: 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            background: var(--bg-subtle);
+            color: var(--text-main);
+            font-size: 13px;
+            line-height: 1.55;
+            resize: vertical;
+            outline: none;
+            margin-bottom: 12px;
+        }
+        .seo-input-area:focus { border-color: var(--accent); }
+
+        button.btn-calc { width: 100%; background: var(--accent); color: white; border: none; border-radius: 8px; padding: 12px; font-size: 15px; font-weight: bold; cursor: pointer; transition: 0.2s; }
+        button.btn-calc:hover { background: var(--accent-hover); }
+
+        #result { display: none; margin-top: 20px; padding: 16px; background: var(--bg-result); border: 1px solid var(--border-accent); border-radius: 10px; text-align: left; }
+        .res-title { font-size: 13px; color: var(--accent); font-weight: bold; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px; }
+
+        .studio-tabs {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 4px;
+            margin-bottom: 10px;
+        }
+        .tab-btn {
+            padding: 7px 4px;
+            border: 1px solid var(--border-accent);
+            background: var(--bg-card);
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--text-body);
+            cursor: pointer;
+            transition: 0.15s;
+        }
+        .tab-btn.active {
+            background: var(--accent);
+            color: #ffffff;
+            border-color: var(--accent);
+        }
+
+        .studio-panel { display: none; }
+        .studio-panel.active { display: block; }
+
+        .field-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 10px 11px;
+            margin-bottom: 8px;
+        }
+        .field-label-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--text-muted);
+            margin-bottom: 6px;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+        .field-value-input, .code-snippet-box {
+            width: 100%;
+            padding: 8px 10px;
+            border: 1px solid var(--border-soft);
+            border-radius: 6px;
+            background: var(--bg-subtle);
+            color: var(--text-main);
+            font-size: 12px;
+            line-height: 1.55;
+            outline: none;
+        }
+        .code-snippet-box {
+            min-height: 155px;
+            font-family: monospace;
+            resize: vertical;
+        }
+
+        .var-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 8px;
+            margin-top: 6px;
+        }
+        @media (max-width: 520px) {
+            .var-grid { grid-template-columns: 1fr; }
+        }
+        .var-box {
+            background: var(--bg-subtle);
+            border: 1px solid var(--border-soft);
+            border-radius: 6px;
+            padding: 7px 8px;
+            transition: border-color 0.2s ease;
+        }
+        .var-box.unfilled {
+            border-color: #dd6b20;
+            background: rgba(221, 107, 32, 0.08);
+        }
+        .var-box-label {
+            font-size: 10px;
+            font-weight: 700;
+            color: var(--accent);
+            margin-bottom: 4px;
+            font-family: monospace;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .var-box.unfilled .var-box-label {
+            color: #c05621;
+        }
+        body.dark-mode .var-box.unfilled .var-box-label {
+            color: #f6ad55;
+        }
+
+        .saved-prompt-item {
+            background: var(--bg-subtle);
+            border: 1px solid var(--border-soft);
+            border-radius: 8px;
+            padding: 8px 10px;
+            margin-bottom: 7px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .saved-prompt-title {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+        .saved-prompt-meta {
+            font-size: 10px;
+            color: var(--text-muted);
+        }
+
+        .var-strip {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+            margin-top: 6px;
+        }
+
+        .tool-pill {
+            padding: 5px 8px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-subtle);
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--text-body);
+            cursor: pointer;
+            transition: 0.15s;
+        }
+        .tool-pill:hover { border-color: var(--accent); }
+        .tool-pill.active { background: var(--accent); color: #ffffff; border-color: var(--accent); }
+
+        .pro-stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 6px;
+            margin-top: 10px;
+        }
+        .pro-stat-item {
+            background: var(--bg-card);
+            border: 1px solid var(--border-accent);
+            border-radius: 6px;
+            padding: 7px 4px;
+            text-align: center;
+        }
+        .pro-stat-val { font-size: 12px; font-weight: bold; color: var(--accent); }
+        .pro-stat-lbl { font-size: 9px; color: var(--text-light); text-transform: uppercase; }
+
+        .share-actions {
+            display: flex;
+            gap: 6px;
+            margin-top: 12px;
+            flex-wrap: wrap;
+        }
+        .btn-download {
+            flex: 2;
+            min-width: 120px;
+            padding: 10px 8px;
+            border: none;
+            background: #38a169;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 700;
+            color: #ffffff;
+            transition: 0.2s;
+        }
+        .btn-download:hover { background: #2f855a; }
+        .btn-share-mini {
+            flex: 1;
+            min-width: 72px;
+            padding: 10px 8px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-card);
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-body);
+            transition: 0.2s;
+        }
+        .btn-share-mini:hover { background: var(--bg-subtle); }
+
+        .seo-text { text-align: left; font-size: 12px; color: var(--text-light); margin-top: 25px; border-top: 1px solid var(--border-soft); padding-top: 15px; }
+
+        .content-section { width: 100%; padding: 24px; border-radius: 12px; background: var(--bg-card); border: 1px solid var(--border-soft); line-height: 1.7; box-shadow: 0 2px 8px rgba(0,0,0,0.04); margin-bottom: 30px; }
+        .content-section h2 { font-size: 1.3rem; margin-top: 0; color: var(--text-main); }
+        .content-section h3 { font-size: 1.1rem; margin-top: 22px; color: var(--accent); }
+        .content-section ol { padding-left: 20px; }
+        .faq-item { margin-bottom: 15px; }
+        .faq-item strong { color: var(--text-main); }
+
+        .related-box { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 12px; padding: 22px; }
+        .related-title { font-size: 16px; font-weight: 700; margin-bottom: 14px; color: var(--text-main); }
+
+        footer { width: 100%; text-align: center; padding: 25px 15px; border-top: 1px solid var(--border-soft); background-color: var(--bg-subtle); font-family: Arial, sans-serif; font-size: 14px; line-height: 1.8; color: var(--text-muted); }
+
+        .social-share-wrap {
+            margin-top: 16px;
+            padding-top: 14px;
+            border-top: 1px solid var(--border-soft);
+        }
+        .social-share-title {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--text-muted);
+            margin-bottom: 10px;
+            text-align: left;
+        }
+        .social-share-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .share-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 7px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            color: #ffffff;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            transition: opacity 0.2s ease, transform 0.1s ease;
+        }
+        .share-btn:hover { opacity: 0.9; transform: translateY(-1px); }
+        .share-whatsapp { background-color: #25D366; }
+        .share-facebook { background-color: #1877F2; }
+        .share-twitter { background-color: #000000; }
+        .share-telegram { background-color: #229ED9; }
+        .share-linkedin { background-color: #0A66C2; }
+        .share-copy { background-color: #4B5563; }
+
+        .in-iframe-mode body { background: transparent !important; padding: 8px !important; margin: 0 !important; overflow-y: hidden !important; }
+        .in-iframe-mode .main-container { max-width: 100% !important; width: 100% !important; }
+        .in-iframe-mode .card { box-shadow: none !important; border: 1px solid var(--border-soft) !important; max-width: 100% !important; margin-bottom: 0 !important; padding: 16px !important; }
+        .in-iframe-mode .content-section,
+        .in-iframe-mode footer,
+        .in-iframe-mode .container,
+        .in-iframe-mode .social-share-wrap,
+        .in-iframe-mode #auto-embed-generator { display: none !important; }
+    </style>
+</head>
+<body oncontextmenu="return false;">
+
+<div class="main-container">
+
+    <div class="card">
+        <button type="button" class="theme-toggle-btn" id="themeToggleBtn" onclick="toggleTheme()">🌙 Dark</button>
+        <div class="pro-badge">🛡️ ULTRA+ INTELLIGENT STUDIO • AI PROMPT LIBRARY &amp; VARIABLE REPLACER</div>
+        <h1>AI Prompt Library &amp; Variable Replacer</h1>
+        <p class="subtitle">Dynamic {{Variable:Default}} Fallbacks, Custom Variable Builder, 1-Click Prompt Enhancer, Searchable Libraries, Direct ChatGPT/Claude Launch, Full Library Backup &amp; Export — 100% Free</p>
+
+        <!-- Mode Selector -->
+        <div class="mode-selector">
+            <button type="button" class="mode-btn active" onclick="setPromptMode('render', this)">⚡ Render Prompt</button>
+            <button type="button" class="mode-btn" onclick="setPromptMode('library', this)">📚 Built-In Library</button>
+            <button type="button" class="mode-btn" onclick="setPromptMode('saved', this)">⭐ My Saved Prompts</button>
+        </div>
+
+        <input type="file" id="promptFileInput" accept=".txt,.md,.json,text/plain,application/json" style="display:none;">
+        <div class="file-upload-strip">
+            <span id="promptFileLabel">📄 Optional: Load a .TXT, .MD or .JSON prompt / library backup</span>
+            <button type="button" class="tool-pill" onclick="document.getElementById('promptFileInput').click()">Choose File</button>
+        </div>
+
+        <div class="control-row">
+            <select id="promptCategorySelect" class="select-field" onchange="renderBuiltInLibrary()">
+                <option value="all">Category: All Templates</option>
+                <option value="creator">Creator &amp; Hooks</option>
+                <option value="coding">Coding &amp; Debugging</option>
+                <option value="writing">Writing &amp; Editing</option>
+                <option value="marketing">Marketing &amp; SEO</option>
+                <option value="analysis">Data &amp; Research</option>
+            </select>
+            <input type="text" id="promptTitleInput" class="mini-input" maxlength="90" placeholder="Prompt title (e.g. Viral Hook Generator)...">
+        </div>
+
+        <div class="control-row">
+            <input type="text" id="promptPersonaInput" class="mini-input" maxlength="100" placeholder="🎭 Role / Persona (e.g. Senior Copywriter)...">
+            <input type="text" id="promptExcludeInput" class="mini-input" maxlength="200" placeholder="🚫 Exclude words/fluff (comma-separated)...">
+        </div>
+
+        <div class="slot-bar">
+            <strong style="font-size:11px;">Slots:</strong>
+            <button type="button" id="prmSlot1" class="tool-pill active" onclick="selectPromptSlot(1)">Slot 1</button>
+            <button type="button" id="prmSlot2" class="tool-pill" onclick="selectPromptSlot(2)">Slot 2</button>
+            <button type="button" id="prmSlot3" class="tool-pill" onclick="selectPromptSlot(3)">Slot 3</button>
+            <button type="button" id="prmSlotBtnSave" class="tool-pill" onclick="savePromptSlot()">💾 Save</button>
+            <span id="prmDraftStatus" style="font-size:11px; color:var(--text-light); margin-left:auto;">💾 Auto-draft ready</span>
+        </div>
+
+        <div class="quick-insert-bar">
+            <span style="font-size:10px;font-weight:700;color:var(--text-muted);">+ Insert:</span>
+            <button type="button" class="tool-pill" style="padding:3px 7px;font-size:10px;font-family:monospace;" onclick="insertVariableToken('{{topic}}')">{{topic}}</button>
+            <button type="button" class="tool-pill" style="padding:3px 7px;font-size:10px;font-family:monospace;" onclick="insertVariableToken('{{audience:beginners}}')">{{audience:default}}</button>
+            <button type="button" class="tool-pill" style="padding:3px 7px;font-size:10px;font-family:monospace;" onclick="insertVariableToken('{{tone:crisp & practical}}')">{{tone:default}}</button>
+            <button type="button" class="tool-pill" style="padding:3px 7px;font-size:10px;font-family:monospace;" onclick="insertVariableToken('{{role}}')">{{role}}</button>
+            <button type="button" class="tool-pill" style="padding:3px 7px;font-size:10px;" onclick="insertCustomVariablePrompt()">+ Custom {{var}}</button>
+            <button type="button" class="tool-pill" style="padding:3px 7px;font-size:10px;" onclick="insertRulesBlock()">+ Rules</button>
+            <button type="button" class="tool-pill" style="padding:3px 7px;font-size:10px;border-color:var(--accent);color:var(--accent);" onclick="autoEnhanceTemplate()">✨ Auto-Structure</button>
+        </div>
+
+        <textarea id="promptTemplateInput" class="seo-input-area" maxlength="4000" placeholder="Write or pick a prompt template using {{variable}} or {{variable:default}} placeholders — e.g., Act as a {{role:Senior Strategist}}. Create 5 punchy hooks about {{topic}} for {{audience:creators}} in {{tone:crisp}} tone." oninput="savePromptDraftAuto(); syncVariableInputsFromTemplate();"></textarea>
+
+        <button type="button" class="btn-calc" onclick="compileFinalPrompt()">🚀 Compile &amp; Replace Variables</button>
+
+        <div id="result">
+            <div class="res-title">
+                <span>✅ Prompt Studio Output:</span>
+                <div style="display:flex;gap:4px;flex-wrap:wrap;">
+                    <button type="button" onclick="saveCurrentToMyLibrary()" class="tool-pill" style="border-color:#38a169;color:#38a169;">⭐ Save to Library</button>
+                    <button type="button" onclick="copyFullPromptPack(this)" class="tool-pill" style="border-color: var(--accent); color: var(--accent);">📋 Copy All</button>
+                </div>
+            </div>
+
+            <div class="studio-tabs">
+                <button type="button" class="tab-btn active" onclick="switchPromptTab('variablesPanel', this)">🔧 Variables</button>
+                <button type="button" class="tab-btn" onclick="switchPromptTab('finalPromptPanel', this)">✨ Final Prompt</button>
+                <button type="button" class="tab-btn" onclick="switchPromptTab('presetsLibraryPanel', this)">📚 Templates</button>
+                <button type="button" class="tab-btn" onclick="switchPromptTab('myLibraryPanel', this)">⭐ Saved</button>
+            </div>
+
+            <div class="studio-panel active" id="variablesPanel">
+                <div class="field-card">
+                    <div class="field-label-row">
+                        <span>🔧 Detected {{Variables}} &amp; {{Default}} Fallbacks</span>
+                        <div style="display:flex;gap:4px;flex-wrap:wrap;">
+                            <button type="button" class="tool-pill" onclick="fillSampleVariables()">✨ Sample Values</button>
+                            <button type="button" class="tool-pill" onclick="clearAllVariableValues()">🧹 Clear Vars</button>
+                        </div>
+                    </div>
+                    <div class="var-grid" id="dynamicVariablesGrid"></div>
+                </div>
+            </div>
+
+            <div class="studio-panel" id="finalPromptPanel">
+                <div class="field-card">
+                    <div class="field-label-row">
+                        <span>✨ Compiled Ready-to-Run Prompt (<span id="promptTokenEstimateBadge">~0 tokens</span>)</span>
+                        <div style="display:flex;gap:4px;flex-wrap:wrap;">
+                            <button type="button" class="tool-pill" onclick="wrapPromptInMarkdownBlock()">```MD```</button>
+                            <button type="button" class="tool-pill" onclick="copyField('outCompiledPrompt', this)">📋 Copy Prompt</button>
+                        </div>
+                    </div>
+                    <textarea id="outCompiledPrompt" class="code-snippet-box" style="min-height:175px; font-family:inherit;" oninput="updatePromptMetrics()"></textarea>
+                    <div class="var-strip" id="promptModifiersStrip"></div>
+                    <div class="var-strip" id="directAiLaunchStrip">
+                        <button type="button" class="tool-pill" style="border-color:#10a37f;color:#10a37f;" onclick="launchPromptInAi('chatgpt')">↗ Open in ChatGPT</button>
+                        <button type="button" class="tool-pill" style="border-color:#d97706;color:#d97706;" onclick="launchPromptInAi('claude')">↗ Open in Claude</button>
+                        <button type="button" class="tool-pill" style="border-color:#2563eb;color:#2563eb;" onclick="launchPromptInAi('perplexity')">↗ Ask Perplexity</button>
+                    </div>
+                    <div class="var-strip" id="unreplacedVarBadgeStrip"></div>
+                </div>
+            </div>
+
+            <div class="studio-panel" id="presetsLibraryPanel">
+                <div class="field-card">
+                    <div class="field-label-row">
+                        <span>📚 Built-In Prompt Templates (Search &amp; Load into Editor)</span>
+                    </div>
+                    <input type="text" id="builtInSearchInput" class="field-value-input" style="margin-bottom:8px;" placeholder="🔍 Search built-in templates (e.g. hook, bug, SEO, outline, data)..." oninput="renderBuiltInLibrary()">
+                    <div id="builtInTemplatesList"></div>
+                </div>
+            </div>
+
+            <div class="studio-panel" id="myLibraryPanel">
+                <div class="field-card">
+                    <div class="field-label-row">
+                        <span>⭐ Your Personal Saved Prompts (Search, Backup, Restore &amp; Manage)</span>
+                        <div style="display:flex;gap:4px;flex-wrap:wrap;">
+                            <button type="button" class="tool-pill" onclick="saveCurrentToMyLibrary()">+ Save Current</button>
+                            <button type="button" class="tool-pill" onclick="exportFullLibraryBackup()">📦 Backup All</button>
+                        </div>
+                    </div>
+                    <input type="text" id="savedSearchInput" class="field-value-input" style="margin-bottom:8px;" placeholder="🔍 Search your saved prompts..." oninput="renderMySavedPrompts()">
+                    <div id="mySavedPromptsList"></div>
+                </div>
+            </div>
+
+            <div class="pro-stats-grid">
+                <div class="pro-stat-item">
+                    <div class="pro-stat-val" id="statVarCount">0</div>
+                    <div class="pro-stat-lbl">Variables</div>
+                </div>
+                <div class="pro-stat-item">
+                    <div class="pro-stat-val" id="statUnfilledVars">0</div>
+                    <div class="pro-stat-lbl">Unfilled</div>
+                </div>
+                <div class="pro-stat-item">
+                    <div class="pro-stat-val" id="statPromptWords">0</div>
+                    <div class="pro-stat-lbl">Words</div>
+                </div>
+                <div class="pro-stat-item">
+                    <div class="pro-stat-val" id="statSavedCount">0</div>
+                    <div class="pro-stat-lbl">Saved</div>
+                </div>
+            </div>
+
+            <div class="share-actions">
+                <button type="button" class="btn-download" onclick="downloadPromptTxt()">⬇️ Download .TXT</button>
+                <button type="button" class="btn-share-mini" onclick="downloadPromptJson()">📦 .JSON</button>
+                <button type="button" class="btn-share-mini" onclick="copyFullPromptPack(this)">📋 Copy All</button>
+                <button type="button" class="btn-share-mini" onclick="resetPromptTool()">🗑️ Clear</button>
+            </div>
+        </div>
+
+        <!-- Comprehensive Social Share Buttons -->
+        <div class="social-share-wrap" id="socialShareSection">
+            <div class="social-share-title">🔗 Share this tool:</div>
+            <div class="social-share-buttons">
+                <a href="#" class="share-btn share-whatsapp" onclick="shareToPlatform('whatsapp'); return false;">💬 WhatsApp</a>
+                <a href="#" class="share-btn share-facebook" onclick="shareToPlatform('facebook'); return false;">📘 Facebook</a>
+                <a href="#" class="share-btn share-twitter" onclick="shareToPlatform('twitter'); return false;">✖ Twitter / X</a>
+                <a href="#" class="share-btn share-telegram" onclick="shareToPlatform('telegram'); return false;">✈ Telegram</a>
+                <a href="#" class="share-btn share-linkedin" onclick="shareToPlatform('linkedin'); return false;">💼 LinkedIn</a>
+                <button type="button" class="share-btn share-copy" onclick="copyPageLink(this);">📋 Copy Link</button>
+            </div>
+        </div>
+
+        <div class="seo-text">
+            <strong>AI Prompt Library &amp; Variable Replacer Features:</strong>
+            <ul>
+                <li>Supports Dynamic <code>{{variable}}</code> and Default Fallback <code>{{variable:default}}</code> Placeholders, Custom Variable Creator, 1-Click Auto-Structure Enhancer &amp; Unfilled Field Highlighting</li>
+                <li>Includes Searchable Built-In Templates (Creator, Coding, Writing, Marketing, Data &amp; Research) + Searchable Personal Saved Library with Duplicate, Copy &amp; Full JSON Backup/Restore</li>
+                <li>Includes Output Format Modifiers, Direct Launch to ChatGPT/Claude/Perplexity, Token Estimator, 3 Saved Slots + Auto-Draft &amp; .TXT / .JSON Export</li>
+                <li>100% Client-Side Browser Processing with Zero External API Keys Required</li>
+            </ul>
+        </div>
+
+        <!-- Automatic "Copy Embed Code" Box -->
+        <div id="auto-embed-generator"></div>
+    </div>
+
+    <!-- SEO Content Section -->
+    <section class="content-section">
+        <h2>Free AI Prompt Library and Variable Replacer — The AI Hub Tools</h2>
+        <p>The free Online AI Prompt Library and Variable Replacer by The AI Hub Tools helps creators, developers, writers, and marketers organize reusable AI prompts, insert and replace <strong>{{variable}}</strong> and <strong>{{variable:default}}</strong> placeholders dynamically, auto-structure rough ideas into crisp role-task-rules prompts, search built-in and personal prompt libraries, launch compiled prompts directly in ChatGPT, Claude, or Perplexity, and back up or export clean prompt packs directly in their browser.</p>
+
+        <h3>How to Use This Tool</h3>
+        <ol>
+            <li><strong>Write, Auto-Structure or Pick a Template:</strong> Enter a prompt template with <strong>{{variable}}</strong> or <strong>{{variable:default}}</strong> placeholders, click Auto-Structure to organize a rough prompt, search the built-in template library, or import a <strong>.TXT</strong> / <strong>.MD</strong> / <strong>.JSON</strong> file.</li>
+            <li><strong>Set Persona, Exclusions &amp; Fill Variables:</strong> Optionally add a role/persona, excluded buzzwords, and fill in each variable field (or rely on built-in default fallbacks).</li>
+            <li><strong>Compile, Apply Modifiers &amp; Launch:</strong> Click "Compile &amp; Replace Variables", append output format modifiers, launch directly into ChatGPT/Claude/Perplexity, or save to your personal library.</li>
+            <li><strong>Back Up Library or Export:</strong> Save drafts across 3 slots, export a full JSON backup of all saved prompts, or download your compiled prompt as <strong>.TXT</strong> or <strong>.JSON</strong>.</li>
+        </ol>
+
+        <h3>Frequently Asked Questions (FAQs)</h3>
+        <div class="faq-item">
+            <p><strong>1. How do {{variable:default}} fallback placeholders work?</strong><br>
+            If you write <code>{{tone:crisp and practical}}</code> and leave the input blank, the compiler automatically uses <code>crisp and practical</code> as the fallback value.</p>
+        </div>
+        <div class="faq-item">
+            <p><strong>2. Can I back up and restore all my saved prompts?</strong><br>
+            Yes. Click "Backup All" in the Saved tab to download a JSON backup of your entire library, and load that JSON file anytime using "Choose File" to restore your prompts.</p>
+        </div>
+        <div class="faq-item">
+            <p><strong>3. Does this send my prompts to any server?</strong><br>
+            No. Everything runs 100% client-side in your browser.</p>
+        </div>
+    </section>
+
+</div>
+
+<footer>
+    <p style="margin: 0 0 10px 0;">
+        &copy; 2026 <strong>The AI Hub Tools</strong>. All rights reserved.
+    </p>
+    <p style="margin: 0;">
+        <a href="../index.html" style="color: #007bff; text-decoration: none; margin: 0 8px;">Home</a> |
+        <a href="../about.html" style="color: #007bff; text-decoration: none; margin: 0 8px;">About Us</a> |
+        <a href="../contact.html" style="color: #007bff; text-decoration: none; margin: 0 8px;">Contact Us</a> |
+        <a href="../privacy-policy.html" style="color: #007bff; text-decoration: none; margin: 0 8px;">Privacy Policy</a> |
+        <a href="../terms.html" style="color: #007bff; text-decoration: none; margin: 0 8px;">Terms &amp; Conditions</a>
+    </p>
+</footer>
+
+<!-- Hardened Security Shield & Dark / Light Mode -->
+<script>
+(function(){
+    'use strict';
+
+    try {
+        if (localStorage.getItem('aihub_theme') === 'dark') {
+            document.body.classList.add('dark-mode');
+            const btn = document.getElementById('themeToggleBtn');
+            if (btn) btn.textContent = '☀️ Light';
+        }
+    } catch (e) {}
+
+    const allowedHosts = ['theaihub-tools.github.io', 'localhost', '127.0.0.1', ''];
+    const currentHost = window.location.hostname;
+    if (currentHost && !allowedHosts.includes(currentHost) && !currentHost.endsWith('.github.io')) {
+        window.location.replace('https://theaihub-tools.github.io/all-tools/ai-tools/ai-prompt-library-and-variable-replacer.html');
+    }
+
+    try {
+        if (window.top !== window.self && !document.documentElement.classList.contains('in-iframe-mode')) {
+            const parentHost = (document.referrer ? new URL(document.referrer).hostname : '');
+            if (parentHost && !allowedHosts.includes(parentHost) && !parentHost.endsWith('.github.io')) {
+                window.top.location = window.location.href;
+            }
+        }
+    } catch (e) {}
+
+    document.addEventListener('keydown', function(e) {
+        const k = (e.key || '').toUpperCase();
+        if (
+            e.key === 'F12' ||
+            (e.ctrlKey && e.shiftKey && ['I', 'J', 'C', 'K'].includes(k)) ||
+            (e.ctrlKey && ['U', 'S', 'P'].includes(k)) ||
+            (e.metaKey && e.altKey && ['I', 'J', 'U', 'C'].includes(k))
+        ) {
+            e.preventDefault();
+            e.stopPropagation();
+            return false;
+        }
+    }, true);
+})();
+
+function toggleTheme() {
+    const isDark = document.body.classList.toggle('dark-mode');
+    const btn = document.getElementById('themeToggleBtn');
+    if (btn) btn.textContent = isDark ? '☀️ Light' : '🌙 Dark';
+    try {
+        localStorage.setItem('aihub_theme', isDark ? 'dark' : 'light');
+    } catch (e) {}
+}
+</script>
+
+<!-- Client-side Hardened Ultra+ Prompt Library & Variable Replacer Engine -->
+<script>
+(function() {
+    'use strict';
+
+    const DRAFT_KEY = 'aihub_prompt_lib_draft_v3';
+    const SLOTS_KEY = 'aihub_prompt_lib_slots_v3';
+    const SAVED_PROMPTS_KEY = 'aihub_prompt_lib_saved_v3';
+    const MAX_FILE_BYTES = 2 * 1024 * 1024;
+    const MAX_SAVED_PROMPTS = 60;
+
+    const BUILT_IN_PROMPTS = [
+        {
+            title: 'High-Retention Reel / Thread Hooks',
+            category: 'creator',
+            template: 'Act as a {{role:Viral Content Strategist}}. Write 7 sharp, curiosity-driven hooks about {{topic}} for {{audience:creators}} in a {{tone:crisp & direct}} tone. Keep each hook under 14 words.'
+        },
+        {
+            title: 'Bug Root-Cause & Clean Fix',
+            category: 'coding',
+            template: 'Act as a senior {{stack:JavaScript}} engineer. Diagnose this issue in {{context:web app}}: {{issue}}. Provide a minimal, bug-free fix and explain why it works.'
+        },
+        {
+            title: 'Structured Article / Script Outline',
+            category: 'writing',
+            template: 'Create a clear outline for {{topic}} aimed at {{audience:general readers}}. Include an opening hook, 4 practical sections with examples, and a crisp call-to-action in {{tone:engaging}} tone.'
+        },
+        {
+            title: 'Landing Page Value Proposition & SEO',
+            category: 'marketing',
+            template: 'Write a compelling value proposition, 3 benefit bullets, and an SEO meta description for {{product}} targeting {{audience:small businesses}} focused on {{benefit:saving time}}.'
+        },
+        {
+            title: 'Code Review & Security Hardening',
+            category: 'coding',
+            template: 'Review this {{stack:frontend}} code for edge-case bugs, XSS/injection risks, and performance bottlenecks: {{issue}}. Return hardened code only.'
+        },
+        {
+            title: 'Carousel Slide Script Builder',
+            category: 'creator',
+            template: 'Turn {{topic}} into a 7-slide carousel script for {{audience:founders}}. Slide 1: bold hook. Slides 2-6: actionable insights. Slide 7: clear CTA in {{tone:practical}} tone.'
+        },
+        {
+            title: 'Executive Research & Decision Brief',
+            category: 'analysis',
+            template: 'Analyze {{topic}} for {{audience:decision makers}}. Summarize key pros, cons, hidden risks, and a 3-point recommendation table in {{tone:objective}} tone.'
+        }
+    ];
+
+    const OUTPUT_MODIFIERS = [
+        { label: '+ Bullet Points', text: 'Format the response as concise, scannable bullet points.' },
+        { label: '+ Step-by-Step', text: 'Present the solution as a numbered step-by-step action plan.' },
+        { label: '+ JSON Output', text: 'Return valid, strictly structured JSON with clear keys and no extra commentary.' },
+        { label: '+ Short & Crisp', text: 'Keep the entire answer under 150 words with zero filler.' }
+    ];
+
+    let promptMode = 'render';
+    let activeSlot = 1;
+    let lastGenTs = 0;
+    let varValuesMap = {};
+
+    const templateInput = document.getElementById('promptTemplateInput');
+    const categorySelect = document.getElementById('promptCategorySelect');
+    const titleInput = document.getElementById('promptTitleInput');
+    const personaInput = document.getElementById('promptPersonaInput');
+    const excludeInput = document.getElementById('promptExcludeInput');
+    const fileInput = document.getElementById('promptFileInput');
+    const builtInSearchInput = document.getElementById('builtInSearchInput');
+    const savedSearchInput = document.getElementById('savedSearchInput');
+
+    const varGridEl = document.getElementById('dynamicVariablesGrid');
+    const outCompiledPrompt = document.getElementById('outCompiledPrompt');
+    const promptModifiersStrip = document.getElementById('promptModifiersStrip');
+    const unreplacedBadgeStrip = document.getElementById('unreplacedVarBadgeStrip');
+    const builtInListEl = document.getElementById('builtInTemplatesList');
+    const mySavedListEl = document.getElementById('mySavedPromptsList');
+
+    function safeStr(val, maxLen) {
+        return String(val == null ? '' : val).slice(0, maxLen || 4000);
+    }
+
+    function copyTextSafe(text, onDone) {
+        const str = String(text || '');
+        if (!str) return;
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+            navigator.clipboard.writeText(str).then(() => {
+                if (typeof onDone === 'function') onDone();
+            }).catch(() => fallbackCopy(str, onDone));
+        } else {
+            fallbackCopy(str, onDone);
+        }
+    }
+
+    function fallbackCopy(str, onDone) {
+        const ta = document.createElement('textarea');
+        ta.value = str;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(ta);
+        if (typeof onDone === 'function') onDone();
+    }
+
+    function parseTemplateVariables(tpl) {
+        const rx = /\{\{\s*([a-zA-Z0-9_]+)(?::([^}]+))?\s*\}\}/g;
+        const found = [];
+        const seen = new Set();
+        let m;
+        while ((m = rx.exec(String(tpl || ''))) !== null) {
+            const key = m[1];
+            const defVal = m[2] != null ? m[2].trim() : '';
+            if (!seen.has(key)) {
+                seen.add(key);
+                found.push({ key, defaultVal: defVal });
+            }
+        }
+        return found.slice(0, 24);
+    }
+
+    window.insertVariableToken = function(token) {
+        const start = templateInput.selectionStart != null ? templateInput.selectionStart : templateInput.value.length;
+        const end = templateInput.selectionEnd != null ? templateInput.selectionEnd : templateInput.value.length;
+        const before = templateInput.value.slice(0, start);
+        const after = templateInput.value.slice(end);
+        const spacer = before && !/\s$/.test(before) ? ' ' : '';
+        templateInput.value = safeStr(`${before}${spacer}${token}${after}`, 4000);
+        templateInput.focus();
+        syncVariableInputsFromTemplate();
+        savePromptDraftAuto();
+    };
+
+    window.insertCustomVariablePrompt = function() {
+        const rawName = window.prompt('Enter custom variable name (letters, numbers, underscore):', 'target_niche');
+        if (!rawName) return;
+        const cleanName = rawName.trim().replace(/[^a-zA-Z0-9_]/g, '_').replace(/^_+|_+$/g, '').slice(0, 32);
+        if (!cleanName) return;
+        insertVariableToken(`{{${cleanName}}}`);
+    };
+
+    window.insertRulesBlock = function() {
+        const cur = String(templateInput.value || '').trim();
+        if (cur.includes('### Rules:')) return;
+        const block = `${cur ? cur + '\n\n' : ''}### Rules:\n- Be direct, practical, and accurate.\n- Avoid generic filler.`;
+        templateInput.value = safeStr(block, 4000);
+        syncVariableInputsFromTemplate();
+        savePromptDraftAuto();
+    };
+
+    window.autoEnhanceTemplate = function() {
+        const raw = safeStr(templateInput.value, 3500).trim();
+        const persona = safeStr(personaInput.value, 100).trim() || '{{role:Expert Specialist}}';
+        if (!raw) {
+            templateInput.value = `### Role:\nAct as a ${persona}.\n\n### Task:\nCreate a high-impact response about {{topic}} tailored for {{audience:beginners}} in {{tone:clear & practical}} tone.\n\n### Rules:\n- Focus on concrete, actionable steps.\n- Avoid fluff or vague generalities.`;
+        } else if (!raw.includes('### Task:')) {
+            templateInput.value = safeStr(
+                `### Role:\nAct as a ${persona}.\n\n### Task:\n${raw}\n\n### Rules:\n- Keep output structured, specific, and immediately usable.\n- Avoid generic filler.`,
+                4000
+            );
+        }
+        syncVariableInputsFromTemplate();
+        savePromptDraftAuto();
+    };
+
+    window.setPromptMode = function(mode, btn) {
+        if (!['render', 'library', 'saved'].includes(mode)) return;
+        promptMode = mode;
+        document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
+        if (btn) btn.classList.add('active');
+        if (mode === 'library') {
+            switchPromptTab('presetsLibraryPanel', document.querySelectorAll('.tab-btn')[2]);
+            const res = document.getElementById('result');
+            if (res) res.style.display = 'block';
+        } else if (mode === 'saved') {
+            switchPromptTab('myLibraryPanel', document.querySelectorAll('.tab-btn')[3]);
+            const res = document.getElementById('result');
+            if (res) res.style.display = 'block';
+        } else {
+            switchPromptTab('variablesPanel', document.querySelectorAll('.tab-btn')[0]);
+        }
+    };
+
+    function getSlots() {
+        try {
+            const parsed = JSON.parse(localStorage.getItem(SLOTS_KEY) || '{}');
+            return parsed && typeof parsed === 'object' ? parsed : {};
+        } catch (e) {
+            return {};
+        }
+    }
+
+    function setSlots(obj) {
+        try { localStorage.setItem(SLOTS_KEY, JSON.stringify(obj)); } catch (e) {}
+    }
+
+    function getSavedPrompts() {
+        try {
+            const arr = JSON.parse(localStorage.getItem(SAVED_PROMPTS_KEY) || '[]');
+            return Array.isArray(arr) ? arr : [];
+        } catch (e) {
+            return [];
+        }
+    }
+
+    function setSavedPrompts(arr) {
+        try { localStorage.setItem(SAVED_PROMPTS_KEY, JSON.stringify(arr.slice(0, MAX_SAVED_PROMPTS))); } catch (e) {}
+    }
+
+    window.savePromptDraftAuto = function() {
+        try {
+            localStorage.setItem(DRAFT_KEY, JSON.stringify({
+                template: safeStr(templateInput.value, 4000),
+                category: safeStr(categorySelect.value, 30) || 'all',
+                title: safeStr(titleInput.value, 90),
+                persona: safeStr(personaInput.value, 100),
+                exclude: safeStr(excludeInput.value, 200),
+                vars: varValuesMap
+            }));
+        } catch (e) {}
+    };
+
+    window.selectPromptSlot = function(num) {
+        if (![1, 2, 3].includes(num)) return;
+        activeSlot = num;
+        [1, 2, 3].forEach(i => {
+            const el = document.getElementById('prmSlot' + i);
+            if (el) el.classList.toggle('active', i === num);
+        });
+        const slots = getSlots();
+        if (slots[num] && typeof slots[num] === 'object') {
+            templateInput.value = safeStr(slots[num].template, 4000);
+            if (slots[num].category && categorySelect.querySelector(`option[value="${slots[num].category}"]`)) {
+                categorySelect.value = slots[num].category;
+            }
+            titleInput.value = safeStr(slots[num].title, 90);
+            personaInput.value = safeStr(slots[num].persona, 100);
+            excludeInput.value = safeStr(slots[num].exclude, 200);
+            if (slots[num].vars && typeof slots[num].vars === 'object') {
+                varValuesMap = Object.assign({}, slots[num].vars);
+            }
+            syncVariableInputsFromTemplate();
+            savePromptDraftAuto();
+            const st = document.getElementById('prmDraftStatus');
+            if (st) st.textContent = `📂 Loaded Slot ${num}`;
+        }
+    };
+
+    window.savePromptSlot = function() {
+        const slots = getSlots();
+        slots[activeSlot] = {
+            template: safeStr(templateInput.value, 4000),
+            category: safeStr(categorySelect.value, 30) || 'all',
+            title: safeStr(titleInput.value, 90),
+            persona: safeStr(personaInput.value, 100),
+            exclude: safeStr(excludeInput.value, 200),
+            vars: Object.assign({}, varValuesMap)
+        };
+        setSlots(slots);
+        const st = document.getElementById('prmDraftStatus');
+        if (st) st.textContent = `💾 Saved Slot ${activeSlot}`;
+    };
+
+    fileInput.addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        if (file.size > MAX_FILE_BYTES) {
+            alert('Please pick a file under 2 MB.');
+            fileInput.value = '';
+            return;
+        }
+        const lbl = document.getElementById('promptFileLabel');
+        if (lbl) lbl.textContent = `📄 ${safeStr(file.name, 70)}`;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+            const raw = safeStr(ev.target && ev.target.result, 150000).trim();
+            if (!raw) return;
+            if (/\.json$/i.test(file.name)) {
+                try {
+                    const parsed = JSON.parse(raw);
+                    if (parsed && Array.isArray(parsed.savedPrompts)) {
+                        const existing = getSavedPrompts();
+                        const merged = parsed.savedPrompts
+                            .filter(item => item && typeof item.template === 'string')
+                            .map(item => ({
+                                title: safeStr(item.title, 90) || 'Imported Prompt',
+                                template: safeStr(item.template, 4000),
+                                vars: item.vars && typeof item.vars === 'object' ? item.vars : {}
+                            }))
+                            .concat(existing);
+                        setSavedPrompts(merged);
+                        renderMySavedPrompts();
+                        if (merged[0]) {
+                            titleInput.value = merged[0].title;
+                            templateInput.value = merged[0].template;
+                            varValuesMap = Object.assign({}, merged[0].vars);
+                        }
+                    } else if (parsed && typeof parsed.template === 'string') {
+                        templateInput.value = safeStr(parsed.template, 4000);
+                        if (parsed.title) titleInput.value = safeStr(parsed.title, 90);
+                        if (parsed.persona) personaInput.value = safeStr(parsed.persona, 100);
+                        if (parsed.vars && typeof parsed.vars === 'object') {
+                            varValuesMap = Object.assign({}, parsed.vars);
+                        }
+                    } else {
+                        templateInput.value = safeStr(raw, 4000);
+                    }
+                } catch (err) {
+                    templateInput.value = safeStr(raw, 4000);
+                }
+            } else {
+                templateInput.value = safeStr(raw, 4000);
+            }
+            syncVariableInputsFromTemplate();
+            savePromptDraftAuto();
+        };
+        reader.readAsText(file);
+    });
+
+    function parseExcludedList() {
+        return safeStr(excludeInput.value, 200)
+            .split(',')
+            .map(s => s.trim())
+            .filter(Boolean);
+    }
+
+    function scrubExcluded(text, excludedList) {
+        let out = String(text || '');
+        for (const bad of excludedList) {
+            const escaped = bad.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+            out = out.replace(new RegExp(escaped, 'gi'), '').replace(/\s{2,}/g, ' ').trim();
+        }
+        return out;
+    }
+
+    window.syncVariableInputsFromTemplate = function() {
+        const items = parseTemplateVariables(templateInput.value);
+        varGridEl.innerHTML = '';
+
+        if (!items.length) {
+            const emptyMsg = document.createElement('div');
+            emptyMsg.style.cssText = 'font-size:11px;color:var(--text-muted);grid-column:1/-1;';
+            emptyMsg.textContent = 'No {{variable}} placeholders detected in template. Click {{topic}} or {{role}} above to insert dynamic inputs.';
+            varGridEl.appendChild(emptyMsg);
+            buildCompiledPromptText();
+            return;
+        }
+
+        items.forEach(({ key, defaultVal }) => {
+            const curVal = safeStr(varValuesMap[key] || '', 300);
+            const isSatisfied = curVal.trim().length > 0 || defaultVal.length > 0;
+            const box = document.createElement('div');
+            box.className = 'var-box' + (isSatisfied ? '' : ' unfilled');
+
+            const lbl = document.createElement('div');
+            lbl.className = 'var-box-label';
+            const leftSpan = document.createElement('span');
+            leftSpan.textContent = defaultVal ? `{{${key}:${defaultVal}}}` : `{{${key}}}`;
+            const statusSpan = document.createElement('span');
+            statusSpan.textContent = curVal.trim() ? '✓' : (defaultVal ? 'Default' : 'Required');
+            lbl.appendChild(leftSpan);
+            lbl.appendChild(statusSpan);
+
+            const inp = document.createElement('input');
+            inp.type = 'text';
+            inp.className = 'field-value-input';
+            inp.placeholder = defaultVal ? `Default: ${defaultVal}` : `Value for ${key}...`;
+            inp.value = curVal;
+            inp.oninput = function() {
+                const nextV = safeStr(inp.value, 300);
+                varValuesMap[key] = nextV;
+                const ok = nextV.trim().length > 0 || defaultVal.length > 0;
+                box.className = 'var-box' + (ok ? '' : ' unfilled');
+                statusSpan.textContent = nextV.trim() ? '✓' : (defaultVal ? 'Default' : 'Required');
+                buildCompiledPromptText();
+                savePromptDraftAuto();
+            };
+
+            box.appendChild(lbl);
+            box.appendChild(inp);
+            varGridEl.appendChild(box);
+        });
+
+        buildCompiledPromptText();
+    };
+
+    window.fillSampleVariables = function() {
+        const samples = {
+            role: 'Senior Content Strategist',
+            topic: 'Client-Side AI Web Tools',
+            audience: 'Creators & Developers',
+            tone: 'clear, direct & practical',
+            stack: 'HTML/CSS/JS',
+            context: 'Browser utility app',
+            issue: 'Duplicate event listeners on re-render',
+            product: 'AI Hub Studio',
+            benefit: 'zero-server speed & privacy'
+        };
+        const items = parseTemplateVariables(templateInput.value);
+        items.forEach(({ key, defaultVal }) => {
+            varValuesMap[key] = defaultVal || samples[key.toLowerCase()] || `Sample ${key}`;
+        });
+        syncVariableInputsFromTemplate();
+        savePromptDraftAuto();
+    };
+
+    window.clearAllVariableValues = function() {
+        varValuesMap = {};
+        syncVariableInputsFromTemplate();
+        savePromptDraftAuto();
+    };
+
+    function renderOutputModifiers() {
+        promptModifiersStrip.innerHTML = '';
+        OUTPUT_MODIFIERS.forEach(mod => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'tool-pill';
+            btn.textContent = mod.label;
+            btn.onclick = function() {
+                const cur = String(outCompiledPrompt.value || '').trim();
+                if (!cur || cur.includes(mod.text)) return;
+                outCompiledPrompt.value = `${cur}\n\n${mod.text}`;
+                updatePromptMetrics();
+            };
+            promptModifiersStrip.appendChild(btn);
+        });
+    }
+
+    function buildCompiledPromptText() {
+        const excludedList = parseExcludedList();
+        const persona = scrubExcluded(personaInput.value, excludedList).trim();
+        let compiled = safeStr(templateInput.value, 4000);
+
+        const items = parseTemplateVariables(compiled);
+        items.forEach(({ key, defaultVal }) => {
+            const userVal = safeStr(varValuesMap[key] || '', 300).trim();
+            const chosen = userVal || defaultVal;
+            if (chosen) {
+                compiled = compiled.replace(new RegExp(`\\{\\{\\s*${key}(?::[^}]+)?\\s*\\}\\}`, 'g'), chosen);
+            }
+        });
+
+        if (persona && !compiled.toLowerCase().includes(persona.toLowerCase())) {
+            compiled = `Role / Persona: ${persona}\n\n${compiled}`;
+        }
+        if (excludedList.length) {
+            compiled = `${compiled.trim()}\n\nAvoid these words or buzzwords: ${excludedList.join(', ')}.`;
+        }
+
+        outCompiledPrompt.value = scrubExcluded(compiled, excludedList).trim();
+
+        const remaining = parseTemplateVariables(outCompiledPrompt.value);
+        unreplacedBadgeStrip.innerHTML = '';
+        remaining.forEach(rem => {
+            const pill = document.createElement('span');
+            pill.className = 'tool-pill active';
+            pill.textContent = `⚠️ Unfilled {{${rem.key}}}`;
+            unreplacedBadgeStrip.appendChild(pill);
+        });
+
+        updatePromptMetrics();
+    }
+
+    window.launchPromptInAi = function(target) {
+        const text = String(outCompiledPrompt.value || '').trim();
+        if (!text) return;
+        const encoded = encodeURIComponent(text.slice(0, 3500));
+        let url = '';
+        if (target === 'chatgpt') url = `https://chatgpt.com/?q=${encoded}`;
+        else if (target === 'claude') url = `https://claude.ai/new?q=${encoded}`;
+        else if (target === 'perplexity') url = `https://www.perplexity.ai/search?q=${encoded}`;
+        if (url) {
+            window.open(url, '_blank', 'noopener,noreferrer');
+        }
+    };
+
+    window.wrapPromptInMarkdownBlock = function() {
+        const cur = String(outCompiledPrompt.value || '').trim();
+        if (!cur || cur.startsWith('```')) return;
+        outCompiledPrompt.value = `\`\`\`text\n${cur}\n\`\`\``;
+        updatePromptMetrics();
+    };
+
+    window.renderBuiltInLibrary = function() {
+        const cat = categorySelect.value || 'all';
+        const q = safeStr(builtInSearchInput ? builtInSearchInput.value : '', 80).toLowerCase().trim();
+        const filtered = BUILT_IN_PROMPTS.filter(p => {
+            const matchCat = cat === 'all' || p.category === cat;
+            const matchQ = !q || p.title.toLowerCase().includes(q) || p.template.toLowerCase().includes(q) || p.category.toLowerCase().includes(q);
+            return matchCat && matchQ;
+        });
+        builtInListEl.innerHTML = '';
+
+        if (!filtered.length) {
+            const none = document.createElement('div');
+            none.style.cssText = 'font-size:11px;color:var(--text-muted);';
+            none.textContent = 'No built-in templates match your filter.';
+            builtInListEl.appendChild(none);
+            return;
+        }
+
+        filtered.forEach(item => {
+            const row = document.createElement('div');
+            row.className = 'saved-prompt-item';
+
+            const info = document.createElement('div');
+            const tDiv = document.createElement('div');
+            tDiv.className = 'saved-prompt-title';
+            tDiv.textContent = item.title;
+
+            const mDiv = document.createElement('div');
+            mDiv.className = 'saved-prompt-meta';
+            mDiv.textContent = `${item.category.toUpperCase()} • ${item.template.slice(0, 78)}…`;
+
+            info.appendChild(tDiv);
+            info.appendChild(mDiv);
+
+            const loadBtn = document.createElement('button');
+            loadBtn.type = 'button';
+            loadBtn.className = 'tool-pill';
+            loadBtn.textContent = 'Load';
+            loadBtn.onclick = function() {
+                titleInput.value = item.title;
+                templateInput.value = item.template;
+                syncVariableInputsFromTemplate();
+                fillSampleVariables();
+                switchPromptTab('variablesPanel', document.querySelectorAll('.tab-btn')[0]);
+                savePromptDraftAuto();
+            };
+
+            row.appendChild(info);
+            row.appendChild(loadBtn);
+            builtInListEl.appendChild(row);
+        });
+    };
+
+    window.renderMySavedPrompts = function() {
+        const list = getSavedPrompts();
+        const q = safeStr(savedSearchInput ? savedSearchInput.value : '', 80).toLowerCase().trim();
+        mySavedListEl.innerHTML = '';
+
+        if (!list.length) {
+            const empty = document.createElement('div');
+            empty.style.cssText = 'font-size:11px;color:var(--text-muted);';
+            empty.textContent = 'No custom prompts saved yet. Click "+ Save Current" to keep your own prompts here.';
+            mySavedListEl.appendChild(empty);
+            updatePromptMetrics();
+            return;
+        }
+
+        list.forEach((item, idx) => {
+            const titleStr = safeStr(item.title, 90) || `Saved Prompt #${idx + 1}`;
+            const tplStr = safeStr(item.template, 4000);
+            if (q && !titleStr.toLowerCase().includes(q) && !tplStr.toLowerCase().includes(q)) {
+                return;
+            }
+
+            const row = document.createElement('div');
+            row.className = 'saved-prompt-item';
+
+            const info = document.createElement('div');
+            const tDiv = document.createElement('div');
+            tDiv.className = 'saved-prompt-title';
+            tDiv.textContent = titleStr;
+
+            const mDiv = document.createElement('div');
+            mDiv.className = 'saved-prompt-meta';
+            mDiv.textContent = tplStr.slice(0, 80);
+
+            info.appendChild(tDiv);
+            info.appendChild(mDiv);
+
+            const btns = document.createElement('div');
+            btns.style.cssText = 'display:flex;gap:4px;flex-wrap:wrap;';
+
+            const useBtn = document.createElement('button');
+            useBtn.type = 'button';
+            useBtn.className = 'tool-pill';
+            useBtn.textContent = 'Use';
+            useBtn.onclick = function() {
+                titleInput.value = titleStr;
+                templateInput.value = tplStr;
+                if (item.vars && typeof item.vars === 'object') {
+                    varValuesMap = Object.assign({}, item.vars);
+                }
+                syncVariableInputsFromTemplate();
+                switchPromptTab('variablesPanel', document.querySelectorAll('.tab-btn')[0]);
+                savePromptDraftAuto();
+            };
+
+            const copyDirectBtn = document.createElement('button');
+            copyDirectBtn.type = 'button';
+            copyDirectBtn.className = 'tool-pill';
+            copyDirectBtn.textContent = '📋';
+            copyDirectBtn.title = 'Copy template directly';
+            copyDirectBtn.onclick = function() {
+                copyTextSafe(tplStr, () => {
+                    copyDirectBtn.textContent = '✓';
+                    setTimeout(() => { copyDirectBtn.textContent = '📋'; }, 1400);
+                });
+            };
+
+            const dupBtn = document.createElement('button');
+            dupBtn.type = 'button';
+            dupBtn.className = 'tool-pill';
+            dupBtn.textContent = 'Dup';
+            dupBtn.title = 'Duplicate prompt';
+            dupBtn.onclick = function() {
+                const updated = getSavedPrompts();
+                updated.splice(idx + 1, 0, {
+                    title: `${titleStr} (Copy)`,
+                    template: tplStr,
+                    vars: item.vars ? Object.assign({}, item.vars) : {}
+                });
+                setSavedPrompts(updated);
+                renderMySavedPrompts();
+            };
+
+            const delBtn = document.createElement('button');
+            delBtn.type = 'button';
+            delBtn.className = 'tool-pill';
+            delBtn.textContent = '✕';
+            delBtn.onclick = function() {
+                const updated = getSavedPrompts();
+                updated.splice(idx, 1);
+                setSavedPrompts(updated);
+                renderMySavedPrompts();
+            };
+
+            btns.appendChild(useBtn);
+            btns.appendChild(copyDirectBtn);
+            btns.appendChild(dupBtn);
+            btns.appendChild(delBtn);
+            row.appendChild(info);
+            row.appendChild(btns);
+            mySavedListEl.appendChild(row);
+        });
+
+        updatePromptMetrics();
+    };
+
+    window.saveCurrentToMyLibrary = function() {
+        const tpl = safeStr(templateInput.value, 4000).trim();
+        if (!tpl) return;
+        const list = getSavedPrompts();
+        const entryTitle = safeStr(titleInput.value, 90).trim() || tpl.slice(0, 42);
+        list.unshift({
+            title: entryTitle,
+            template: tpl,
+            vars: Object.assign({}, varValuesMap)
+        });
+        setSavedPrompts(list);
+        renderMySavedPrompts();
+    };
+
+    window.exportFullLibraryBackup = function() {
+        const backup = {
+            tool: 'The AI Hub Tools - AI Prompt Library Backup',
+            exportedAt: new Date().toISOString(),
+            savedPrompts: getSavedPrompts()
+        };
+        const blob = new Blob([JSON.stringify(backup, null, 2)], { type: 'application/json;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.download = 'my-ai-prompt-library-backup.json';
+        a.href = url;
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 500);
+    };
+
+    window.switchPromptTab = function(panelId, btn) {
+        const panel = document.getElementById(panelId);
+        if (!panel) return;
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.studio-panel').forEach(p => p.classList.remove('active'));
+        if (btn) btn.classList.add('active');
+        panel.classList.add('active');
+    };
+
+    window.updatePromptMetrics = function() {
+        const items = parseTemplateVariables(templateInput.value);
+        const compiledStr = String(outCompiledPrompt.value || '');
+        const remaining = parseTemplateVariables(compiledStr);
+        const words = compiledStr.trim().split(/\s+/).filter(Boolean).length;
+        const estTokens = Math.max(0, Math.ceil(compiledStr.length / 4));
+        const savedCount = getSavedPrompts().length;
+
+        const tokBadge = document.getElementById('promptTokenEstimateBadge');
+        if (tokBadge) tokBadge.textContent = `~${estTokens} tokens • ${compiledStr.length} chars`;
+
+        document.getElementById('statVarCount').textContent = String(items.length);
+        document.getElementById('statUnfilledVars').textContent = String(remaining.length);
+        document.getElementById('statPromptWords').textContent = String(words);
+        document.getElementById('statSavedCount').textContent = String(savedCount);
+    };
+
+    window.compileFinalPrompt = function() {
+        const now = Date.now();
+        if (now - lastGenTs < 120) return;
+        lastGenTs = now;
+
+        const tpl = safeStr(templateInput.value, 4000).trim();
+        const title = safeStr(titleInput.value, 90).trim();
+        const persona = safeStr(personaInput.value, 100).trim();
+
+        if (!tpl && !title && !persona) {
+            alert('Please enter a prompt template, title, or persona first.');
+            return;
+        }
+
+        if (!tpl) {
+            templateInput.value = `Act as a ${persona || 'helpful specialist'}. Deliver clear, actionable output for {{topic}}.`;
+        }
+
+        syncVariableInputsFromTemplate();
+        renderOutputModifiers();
+        renderBuiltInLibrary();
+        renderMySavedPrompts();
+        savePromptDraftAuto();
+
+        const res = document.getElementById('result');
+        if (res) res.style.display = 'block';
+    };
+
+    window.copyField = function(id, btn) {
+        const el = document.getElementById(id);
+        if (!el || !String(el.value || '').trim()) return;
+        copyTextSafe(el.value, () => {
+            if (!btn) return;
+            const orig = btn.textContent;
+            btn.textContent = '✓ Copied';
+            setTimeout(() => { btn.textContent = orig; }, 1800);
+        });
+    };
+
+    function buildFullPromptExportText() {
+        return [
+            `=== PROMPT: ${safeStr(titleInput.value, 90).trim() || 'Compiled Prompt'} ===`,
+            outCompiledPrompt.value || '',
+            '',
+            '=== TEMPLATE ===',
+            templateInput.value || ''
+        ].join('\n').trim();
+    }
+
+    window.copyFullPromptPack = function(btn) {
+        const full = buildFullPromptExportText();
+        if (!full) return;
+        copyTextSafe(full, () => {
+            if (!btn) return;
+            const orig = btn.textContent;
+            btn.textContent = '✓ Copied All';
+            setTimeout(() => { btn.textContent = orig; }, 2000);
+        });
+    };
+
+    window.downloadPromptTxt = function() {
+        const full = buildFullPromptExportText();
+        if (!full) return;
+        const blob = new Blob([full], { type: 'text/plain;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.download = 'compiled-ai-prompt.txt';
+        a.href = url;
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 500);
+    };
+
+    window.downloadPromptJson = function() {
+        const payload = {
+            tool: 'The AI Hub Tools - AI Prompt Library and Variable Replacer Ultra+',
+            exportedAt: new Date().toISOString(),
+            category: safeStr(categorySelect.value, 30),
+            title: safeStr(titleInput.value, 90),
+            persona: safeStr(personaInput.value, 100),
+            template: safeStr(templateInput.value, 4000),
+            variables: varValuesMap,
+            compiledPrompt: outCompiledPrompt.value || ''
+        };
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.download = 'ai-prompt-pack.json';
+        a.href = url;
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 500);
+    };
+
+    window.resetPromptTool = function() {
+        templateInput.value = '';
+        titleInput.value = '';
+        personaInput.value = '';
+        excludeInput.value = '';
+        fileInput.value = '';
+        varValuesMap = {};
+        const fileLbl = document.getElementById('promptFileLabel');
+        if (fileLbl) fileLbl.textContent = '📄 Optional: Load a .TXT, .MD or .JSON prompt / library backup';
+        varGridEl.innerHTML = '';
+        outCompiledPrompt.value = '';
+        promptModifiersStrip.innerHTML = '';
+        unreplacedBadgeStrip.innerHTML = '';
+        updatePromptMetrics();
+        const res = document.getElementById('result');
+        if (res) res.style.display = 'none';
+        savePromptDraftAuto();
+    };
+
+    try {
+        const saved = JSON.parse(localStorage.getItem(DRAFT_KEY) || '{}');
+        if (saved && typeof saved === 'object') {
+            if (typeof saved.template === 'string') templateInput.value = safeStr(saved.template, 4000);
+            if (typeof saved.category === 'string' && categorySelect.querySelector(`option[value="${saved.category}"]`)) {
+                categorySelect.value = saved.category;
+            }
+            if (typeof saved.title === 'string') titleInput.value = safeStr(saved.title, 90);
+            if (typeof saved.persona === 'string') personaInput.value = safeStr(saved.persona, 100);
+            if (typeof saved.exclude === 'string') excludeInput.value = safeStr(saved.exclude, 200);
+            if (saved.vars && typeof saved.vars === 'object') {
+                varValuesMap = Object.assign({}, saved.vars);
+            }
+        }
+    } catch (e) {}
+
+    syncVariableInputsFromTemplate();
+    renderOutputModifiers();
+    renderBuiltInLibrary();
+    renderMySavedPrompts();
+})();
+</script>
+
+<script>
+(function() {
+    'use strict';
+
+    window.shareToPlatform = function(platform) {
+        var url = encodeURIComponent(window.location.href);
+        var title = encodeURIComponent(document.title + " - Organize AI prompts and replace variables online for free:");
+        var shareUrl = "";
+
+        switch(platform) {
+            case 'whatsapp':
+                shareUrl = "[https://api.whatsapp.com/send?text=](https://api.whatsapp.com/send?text=)" + title + "%20" + url;
+                break;
+            case 'facebook':
+                shareUrl = "[https://www.facebook.com/sharer/sharer.php?u=](https://www.facebook.com/sharer/sharer.php?u=)" + url;
+                break;
+            case 'twitter':
+                shareUrl = "[https://twitter.com/intent/tweet?text=](https://twitter.com/intent/tweet?text=)" + title + "&url=" + url;
+                break;
+            case 'telegram':
+                shareUrl = "[https://t.me/share/url?url=](https://t.me/share/url?url=)" + url + "&text=" + title;
+                break;
+            case 'linkedin':
+                shareUrl = "[https://www.linkedin.com/sharing/share-offsite/?url=](https://www.linkedin.com/sharing/share-offsite/?url=)" + url;
+                break;
+        }
+
+        if (shareUrl) {
+            window.open(shareUrl, '_blank', 'noopener,noreferrer,width=600,height=450');
+        }
+    };
+
+    window.copyPageLink = function(buttonElement) {
+        var pageUrl = window.location.href;
+        var done = function() {
+            if (!buttonElement) return;
+            var originalText = buttonElement.innerText;
+            buttonElement.innerText = "Copied! ✓";
+            setTimeout(function() {
+                buttonElement.innerText = originalText;
+            }, 2000);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(pageUrl).then(done).catch(function() {
+                alert("Could not copy link. Please copy the URL from browser address bar.");
+            });
+        } else {
+            alert("Could not copy link. Please copy the URL from browser address bar.");
+        }
+    };
+
+    var target = document.getElementById("auto-embed-generator");
+    if (!target) return;
+
+    var currentUrl = window.location.href.split('?')[0];
+    var domainUrl = window.location.origin;
+    var rootPath = "[https://theaihub-tools.github.io/all-tools/](https://theaihub-tools.github.io/all-tools/)";
+    var brandName = "AI Prompt Library & Variable Replacer Ultra — The AI Hub Tools";
+
+    var embedSnippet = '<div class="tool-embed-box" data-tool-url="' + currentUrl + '" data-height="680px" data-brand-name="' + brandName + '" data-brand-url="' + domainUrl + '"></div>\n' +
+                       '<script src="' + rootPath + 'iframe.js" defer><\/script>';
+
+    target.innerHTML =
+      '<div style="margin-top: 25px; padding: 14px; border: 1px dashed var(--border-color); border-radius: 8px; background: var(--bg-subtle); font-family: inherit; text-align: left;">' +
+        '<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">' +
+          '<strong style="font-size: 13px; color: var(--text-main);">💻 Embed this tool on your website:</strong>' +
+          '<button type="button" id="autoCopyBtn" style="padding: 6px 12px; background: var(--accent); color: #fff; border: none; border-radius: 6px; cursor: pointer; font-size: 12px; font-weight: 600; transition: 0.2s;">Copy Embed Code</button>' +
+        '</div>' +
+        '<textarea id="autoEmbedText" readonly style="width: 100%; height: 65px; font-size: 12px; font-family: monospace; padding: 8px; border: 1px solid var(--border-color); border-radius: 6px; resize: none; background: var(--bg-card); box-sizing: border-box; color: var(--text-muted);">' +
+          embedSnippet +
+        '</textarea>' +
+      '</div>';
+
+    var copyBtn = document.getElementById("autoCopyBtn");
+    if (copyBtn) {
+        copyBtn.addEventListener("click", function() {
+            var textArea = document.getElementById("autoEmbedText");
+            if (!textArea) return;
+            textArea.select();
+            textArea.setSelectionRange(0, 99999);
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(textArea.value);
+            } else {
+                try { document.execCommand('copy'); } catch (e) {}
+            }
+
+            var btn = this;
+            btn.innerText = "Copied! ✓";
+            btn.style.background = "#38a169";
+
+            setTimeout(function() {
+              btn.innerText = "Copy Embed Code";
+              btn.style.background = "var(--accent)";
+            }, 2200);
+        });
+    }
+})();
+</script>
+
+<!-- Related AI & Utility Tools Section -->
+<div class="container" style="margin-top: 30px; margin-bottom: 30px;">
+  <div class="related-box">
+    <h3 class="related-title">
+      🤖 Related AI & Utility Tools:
+    </h3>
+    <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+      <a href="ai-alt-text-and-seo-meta-tag-generator.html" style="padding: 8px 14px; background: rgba(147, 51, 234, 0.12); color: #a855f7; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600;">🏷️ AI Alt Text &amp; SEO Meta Tag Generator</a>
+      <a href="ai-colour-palette-and-brand-kit-generator.html" style="padding: 8px 14px; background: rgba(147, 51, 234, 0.12); color: #a855f7; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600;">🎨 AI Colour Palette &amp; Brand Kit Generator</a>
+      <a href="ai-resume-bullet-point-and-bio-optimizer.html" style="padding: 8px 14px; background: rgba(147, 51, 234, 0.12); color: #a855f7; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600;">📄 AI Resume Bullet Point &amp; Bio Optimizer</a>
+      <a href="ai-regex-and-sql-query-builder.html" style="padding: 8px 14px; background: rgba(147, 51, 234, 0.12); color: #a855f7; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600;">🔍 AI Regex &amp; SQL Query Builder</a>
+      <a href="ai-social-media-carousel-and-thread-splitter.html" style="padding: 8px 14px; background: rgba(147, 51, 234, 0.12); color: #a855f7; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600;">🎠 AI Social Media Carousel &amp; Thread Splitter</a>
+      <a href="../index.html" style="padding: 8px 14px; background: #9333ea; color: #ffffff; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600;">← All Tools</a>
+      <a href="[https://api.whatsapp.com/send?text=](https://api.whatsapp.com/send?text=)" onclick="this.href='[https://api.whatsapp.com/send?text=](https://api.whatsapp.com/send?text=)' + encodeURIComponent('Check out this useful tool: ' + document.title + ' - ' + window.location.href);" target="_blank" style="padding: 8px 14px; background: #25D366; color: #ffffff; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600; display: inline-flex; align-items: center; gap: 6px;">💬 Share on WhatsApp</a>
+    </div>
+  </div>
+</div>
+
+<!-- All 6 External Scripts Linked from Root Folder (Short Relative Paths) -->
+<script src="../translator.js"></script>
+<script src="../share-buttons.js"></script>
+<script src="../schema.js"></script>
+<script src="../tool-embed.js" defer></script>
+<script src="../coffee.js" defer></script>
+<script src="../trust-badge.js" defer></script>
+
+</body>
+</html>
