@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Merge PDF Online Free – Combine PDF Files | PanchalTools</title>
+  <meta name="description" content="Merge multiple PDF files into one single PDF document online for free. 100% client-side in your browser with no file uploads." />
+  <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-2: #0b1220;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #22c55e;
+      --border: #334155;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 20px 14px 48px;
+    }
+    .container { max-width: 780px; margin: 0 auto; }
+    header { text-align: center; margin-bottom: 22px; }
+    h1 { font-size: clamp(1.5rem, 4vw, 2rem); margin-bottom: 6px; }
+    .subtitle { color: var(--muted); font-size: 0.95rem; }
+    .box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+    .dropzone {
+      border: 2px dashed #475569;
+      border-radius: 12px;
+      padding: 26px 16px;
+      text-align: center;
+      cursor: pointer;
+      background: var(--card-2);
+    }
+    .dropzone p { color: var(--muted); font-size: 0.9rem; margin-top: 6px; }
+    input[type="file"] { display: none; }
+    .btn {
+      padding: 10px 16px;
+      border-radius: 9px;
+      border: none;
+      font-weight: 600;
+      font-size: 0.92rem;
+      cursor: pointer;
+    }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-success { background: var(--accent-2); color: #052e16; margin-top: 14px; }
+    .btn-ghost { background: #334155; color: var(--text); padding: 6px 10px; font-size: 0.82rem; }
+    .file-list { list-style: none; margin-top: 14px; display: flex; flex-direction: column; gap: 8px; }
+    .file-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+    }
+    .file-actions { display: flex; gap: 6px; }
+    .status { margin-top: 10px; font-size: 0.9rem; color: var(--accent); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Merge PDF Files Online</h1>
+      <p class="subtitle">Combine multiple PDFs into one file directly in your browser.</p>
+    </header>
+
+    <main class="box">
+      <label class="dropzone" for="pdfInput">
+        <strong>Tap or Drop PDF Files Here</strong>
+        <p>Select 2 or more PDF files to combine</p>
+      </label>
+      <input type="file" id="pdfInput" accept=".pdf,application/pdf" multiple />
+      <ul class="file-list" id="fileList"></ul>
+      <button type="button" class="btn btn-success" id="mergeBtn" disabled>Merge & Download PDF</button>
+      <div class="status" id="statusMsg"></div>
+    </main>
+    
