@@ -1,93 +1,1447 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Merge PDF Online Free – Combine PDF Files | PanchalTools</title>
-  <meta name="description" content="Merge multiple PDF files into one single PDF document online for free. 100% client-side in your browser with no file uploads." />
-  <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
-  <style>
-    :root {
-      --bg: #0f172a;
-      --card: #1e293b;
-      --card-2: #0b1220;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --accent: #38bdf8;
-      --accent-2: #22c55e;
-      --border: #334155;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-      padding: 20px 14px 48px;
-    }
-    .container { max-width: 780px; margin: 0 auto; }
-    header { text-align: center; margin-bottom: 22px; }
-    h1 { font-size: clamp(1.5rem, 4vw, 2rem); margin-bottom: 6px; }
-    .subtitle { color: var(--muted); font-size: 0.95rem; }
-    .box {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 20px;
-      margin-bottom: 16px;
-    }
-    .dropzone {
-      border: 2px dashed #475569;
-      border-radius: 12px;
-      padding: 26px 16px;
-      text-align: center;
-      cursor: pointer;
-      background: var(--card-2);
-    }
-    .dropzone p { color: var(--muted); font-size: 0.9rem; margin-top: 6px; }
-    input[type="file"] { display: none; }
-    .btn {
-      padding: 10px 16px;
-      border-radius: 9px;
-      border: none;
-      font-weight: 600;
-      font-size: 0.92rem;
-      cursor: pointer;
-    }
-    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
-    .btn-success { background: var(--accent-2); color: #052e16; margin-top: 14px; }
-    .btn-ghost { background: #334155; color: var(--text); padding: 6px 10px; font-size: 0.82rem; }
-    .file-list { list-style: none; margin-top: 14px; display: flex; flex-direction: column; gap: 8px; }
-    .file-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      background: var(--card-2);
-      border: 1px solid var(--border);
-      padding: 10px 12px;
-      border-radius: 10px;
-      font-size: 0.9rem;
-    }
-    .file-actions { display: flex; gap: 6px; }
-    .status { margin-top: 10px; font-size: 0.9rem; color: var(--accent); }
-  </style>
-</head>
-<body>
-  <div class="container">
-    <header>
-      <h1>Merge PDF Files Online</h1>
-      <p class="subtitle">Combine multiple PDFs into one file directly in your browser.</p>
-    </header>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-MEQE82X4L0"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
 
-    <main class="box">
-      <label class="dropzone" for="pdfInput">
-        <strong>Tap or Drop PDF Files Here</strong>
-        <p>Select 2 or more PDF files to combine</p>
-      </label>
-      <input type="file" id="pdfInput" accept=".pdf,application/pdf" multiple />
-      <ul class="file-list" id="fileList"></ul>
-      <button type="button" class="btn btn-success" id="mergeBtn" disabled>Merge & Download PDF</button>
-      <div class="status" id="statusMsg"></div>
-    </main>
+      gtag('config', 'G-MEQE82X4L0');
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin">
+    <title>Free Merge PDF Online | Pro PDF Studio: TOC, 2-in-1, 4-in-1, Interleave & Watermark | The AI Hub Tools</title>
+    <meta name="description" content="Merge multiple PDF files into one single PDF document online for free. Fast, private, 100% client-side with custom/reverse page ranges, Interleave duplex merge, auto Table of Contents, 2-in-1 & 4-in-1 grid layouts, watermark, and live preview.">
+    <meta name="keywords" content="merge pdf, combine pdf online, free pdf merger, join pdf files, interleave pdf pages, pdf table of contents, 2 pages per sheet pdf, 4 pages per sheet pdf, watermark pdf">
     
+    <!-- Open Graph / Social Sharing -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Pro Online Merge PDF Studio | The AI Hub Tools" />
+    <meta property="og:description" content="Combine multiple PDF files into one single PDF online for free with TOC, 2-in-1/4-in-1 grid, Interleave merge, watermark & live preview." />
+    <meta property="og:url" content="https://theaihub-tools.github.io/all-tools/pdf-tools/merge-pdf.html" />
+    <meta property="og:image" content="https://theaihub-tools.github.io/all-tools/age-calculator-banner.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Pro Online Merge PDF Studio | The AI Hub Tools" />
+    <meta name="twitter:description" content="Combine multiple PDF files into one single PDF online for free with TOC, 2-in-1/4-in-1 grid, Interleave merge, watermark & live preview." />
+    <meta name="twitter:image" content="https://theaihub-tools.github.io/all-tools/age-calculator-banner.jpg" />
+
+    <!-- JSON-LD Structured Data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebApplication",
+          "name": "Merge PDF Online — The AI Hub Tools",
+          "url": "https://theaihub-tools.github.io/all-tools/pdf-tools/merge-pdf.html",
+          "applicationCategory": "UtilitiesApplication",
+          "operatingSystem": "Any",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          }
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Are my PDF files uploaded to any server?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No. All PDF merging, interleaving, TOC generation, watermarking, rotation, and previewing run 100% locally in your browser."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "What is Interleave A+B merge?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "If you scanned odd/front pages in PDF 1 and even/back pages in PDF 2, Interleave A+B automatically alternates pages (1, 1, 2, 2...) into proper reading order."
+              }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+
+    <!-- Client-side PDF Library with Primary + Fallback CDN Loader -->
+    <script>
+      (function() {
+        var cdns = [
+          "https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js",
+          "https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js",
+          "https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"
+        ];
+        window.__pdfLibReady = new Promise(function(resolve, reject) {
+          var idx = 0;
+          function tryLoad() {
+            if (window.PDFLib && window.PDFLib.PDFDocument) {
+              resolve(window.PDFLib);
+              return;
+            }
+            if (idx >= cdns.length) {
+              reject(new Error("CDN_LOAD_FAILED"));
+              return;
+            }
+            var s = document.createElement("script");
+            s.src = cdns[idx++];
+            s.crossOrigin = "anonymous";
+            s.onload = function() {
+              if (window.PDFLib && window.PDFLib.PDFDocument) resolve(window.PDFLib);
+              else tryLoad();
+            };
+            s.onerror = tryLoad;
+            document.head.appendChild(s);
+          }
+          tryLoad();
+        });
+      })();
+    </script>
+
+    <style>
+        * { 
+          box-sizing: border-box; 
+          font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+          /* Prevent text selection theft */
+          -webkit-user-select: none;
+          -moz-user-select: none;
+          -ms-user-select: none;
+          user-select: none;
+        }
+
+        /* Allow typing and selection in inputs */
+        input, textarea, select {
+          -webkit-user-select: auto !important;
+          -moz-user-select: auto !important;
+          user-select: auto !important;
+        }
+
+        body { background: #f0f2f5; margin: 0; padding: 20px 10px; color: #2d3748; }
+        html.in-iframe-mode, html.in-iframe-mode body { padding: 8px !important; overflow: hidden !important; background: transparent !important; }
+
+        .main-container { max-width: 850px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; }
+
+        .card { background: #ffffff; max-width: 570px; width: 100%; padding: 24px; border-radius: 14px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); text-align: center; margin-bottom: 30px; }
+        h1 { font-size: 22px; color: #1a202c; margin-top: 0; margin-bottom: 6px; }
+        p.subtitle { color: #4a5568; font-size: 13px; margin-top: 0; margin-bottom: 20px; }
+        
+        label.field-lbl { display: block; text-align: left; font-size: 13px; font-weight: bold; margin-bottom: 6px; color: #2d3748; }
+
+        .dropzone {
+          display: block;
+          border: 2px dashed #90cdf4;
+          background: #f7fafc;
+          border-radius: 10px;
+          padding: 18px 14px;
+          cursor: pointer;
+          transition: 0.2s;
+          margin-bottom: 14px;
+        }
+        .dropzone:hover, .dropzone.dragover { border-color: #3182ce; background: #ebf8ff; }
+        .dropzone strong { display: block; font-size: 14px; color: #2b6cb0; }
+        .dropzone span { display: block; font-size: 12px; color: #718096; margin-top: 4px; }
+        input[type="file"] { display: none; }
+
+        .smart-note {
+          display: none;
+          text-align: left;
+          background: #f0f9ff;
+          border: 1px solid #bae6fd;
+          border-radius: 8px;
+          padding: 8px 10px;
+          margin-bottom: 10px;
+          font-size: 12px;
+          color: #1e3a8a;
+        }
+
+        .summary-bar {
+          display: none;
+          justify-content: space-between;
+          flex-wrap: wrap;
+          gap: 6px;
+          background: #f1f5f9;
+          border: 1px solid #cbd5e0;
+          border-radius: 8px;
+          padding: 8px 10px;
+          margin-bottom: 10px;
+          font-size: 12px;
+          font-weight: 600;
+          color: #2d3748;
+        }
+
+        .quick-bar {
+          display: none;
+          flex-wrap: wrap;
+          gap: 5px;
+          margin-bottom: 12px;
+          text-align: left;
+        }
+        .chip-btn {
+          padding: 5px 8px;
+          font-size: 11px;
+          font-weight: 600;
+          background: #f8fafc;
+          color: #2d3748;
+          border: 1px solid #cbd5e0;
+          border-radius: 6px;
+          cursor: pointer;
+        }
+        .chip-btn:hover:not(:disabled) { background: #edf2f7; }
+        .chip-btn.active { background: #3182ce; color: #fff; border-color: #3182ce; }
+
+        .file-list { list-style: none; padding: 0; margin: 0 0 14px 0; display: flex; flex-direction: column; gap: 8px; text-align: left; }
+        .file-item {
+          background: #f8fafc;
+          border: 1px solid #e2e8f0;
+          border-radius: 8px;
+          padding: 10px;
+          font-size: 13px;
+        }
+        .file-item.dragging { opacity: 0.5; border-style: dashed; border-color: #3182ce; }
+        .file-item.blank-item { background: #fffbeb; border-color: #fde68a; }
+        .file-top { display: flex; align-items: center; justify-content: space-between; gap: 5px; }
+        .drag-grip { cursor: grab; color: #718096; font-weight: bold; padding-right: 3px; }
+        .file-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1; font-weight: 700; color: #1a202c; }
+        .file-meta { font-size: 11px; color: #718096; margin-left: 5px; font-weight: normal; }
+        .orient-tag {
+          display: inline-block;
+          font-size: 10px;
+          font-weight: 700;
+          padding: 1px 5px;
+          border-radius: 4px;
+          background: #e2e8f0;
+          color: #334155;
+          margin-left: 5px;
+        }
+        .file-btns { display: flex; gap: 3px; flex-shrink: 0; }
+        .mini-btn {
+          padding: 4px 6px;
+          font-size: 11px;
+          font-weight: 600;
+          border: 1px solid #cbd5e0;
+          background: #fff;
+          color: #2d3748;
+          border-radius: 5px;
+          cursor: pointer;
+        }
+        .mini-btn:hover:not(:disabled) { background: #edf2f7; }
+        .mini-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+        .mini-btn.del { color: #c53030; border-color: #feb2b2; background: #fff5f5; }
+
+        .file-opts {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 5px;
+          margin-top: 8px;
+          padding-top: 8px;
+          border-top: 1px dashed #e2e8f0;
+          align-items: center;
+          font-size: 12px;
+        }
+        .range-inp {
+          flex: 1;
+          min-width: 115px;
+          padding: 6px 8px;
+          border: 1px solid #cbd5e0;
+          border-radius: 6px;
+          font-size: 12px;
+          background: #fff;
+        }
+        .rot-sel {
+          padding: 6px 6px;
+          border: 1px solid #cbd5e0;
+          border-radius: 6px;
+          font-size: 11px;
+          background: #fff;
+          font-weight: 600;
+        }
+        .page-badge { font-size: 11px; font-weight: 700; color: #2b6cb0; }
+
+        .extra-opts {
+          display: none;
+          grid-template-columns: 1fr 1fr;
+          gap: 8px;
+          margin-bottom: 12px;
+          text-align: left;
+        }
+        .extra-opts select, .extra-opts input {
+          width: 100%;
+          padding: 8px 10px;
+          border: 1px solid #cbd5e0;
+          border-radius: 8px;
+          font-size: 12px;
+          background: #fff;
+          color: #2d3748;
+        }
+
+        .out-row {
+          display: none;
+          align-items: center;
+          gap: 6px;
+          margin-bottom: 14px;
+          text-align: left;
+          font-size: 13px;
+          font-weight: 600;
+        }
+        .out-row input {
+          flex: 1;
+          padding: 9px 10px;
+          border: 1px solid #cbd5e0;
+          border-radius: 8px;
+          font-size: 13px;
+        }
+
+        button.btn-calc { width: 100%; background: #3182ce; color: white; border: none; border-radius: 8px; padding: 12px; font-size: 15px; font-weight: bold; cursor: pointer; transition: 0.2s; }
+        button.btn-calc:hover:not(:disabled) { background: #2b6cb0; }
+        button.btn-calc:disabled { opacity: 0.5; cursor: not-allowed; }
+
+        .sub-actions { display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
+        .btn-sec {
+          flex: 1;
+          padding: 8px 10px;
+          border: 1px solid #cbd5e0;
+          background: #f8fafc;
+          color: #2d3748;
+          border-radius: 7px;
+          font-size: 12px;
+          font-weight: 600;
+          cursor: pointer;
+        }
+        .btn-sec:hover:not(:disabled) { background: #edf2f7; }
+        .btn-sec:disabled { opacity: 0.45; cursor: not-allowed; }
+
+        .progress-box { display: none; margin-top: 12px; text-align: left; font-size: 12px; }
+        .progress-bar { width: 100%; height: 7px; background: #e2e8f0; border-radius: 999px; overflow: hidden; margin-top: 4px; }
+        .progress-fill { height: 100%; width: 0%; background: #3182ce; transition: width 0.2s; }
+
+        #result { display: none; margin-top: 20px; padding: 16px; background: #ebf8ff; border: 1px solid #bee3f8; border-radius: 10px; text-align: left; }
+        .res-title { font-size: 14px; color: #2b6cb0; font-weight: bold; margin-bottom: 8px; }
+        .res-value { font-size: 14px; color: #2d3748; line-height: 1.6; }
+
+        .preview-wrap { display: none; margin-top: 14px; border: 1px solid #cbd5e0; border-radius: 8px; overflow: hidden; }
+        .preview-head { display: flex; justify-content: space-between; align-items: center; padding: 7px 10px; background: #edf2f7; font-size: 12px; font-weight: 700; }
+        .preview-frame { width: 100%; height: 340px; border: none; display: block; background: #fff; }
+
+        .share-actions {
+            display: flex;
+            gap: 8px;
+            margin-top: 12px;
+            flex-wrap: wrap;
+        }
+        .btn-share-mini {
+            flex: 1;
+            padding: 7px 10px;
+            border: 1px solid #cbd5e0;
+            background: #fff;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+            color: #2d3748;
+            transition: 0.2s;
+        }
+        .btn-share-mini:hover {
+            background: #edf2f7;
+        }
+
+        .seo-text { text-align: left; font-size: 12px; color: #718096; margin-top: 25px; border-top: 1px solid #edf2f7; padding-top: 15px; }
+
+        .content-section { width: 100%; padding: 24px; border-radius: 12px; background: #ffffff; border: 1px solid #e2e8f0; line-height: 1.7; box-shadow: 0 2px 8px rgba(0,0,0,0.04); margin-bottom: 30px; }
+        .content-section h2 { font-size: 1.3rem; margin-top: 0; color: #1a202c; }
+        .content-section h3 { font-size: 1.1rem; margin-top: 22px; color: #2b6cb0; }
+        .content-section ol { padding-left: 20px; }
+        .faq-item { margin-bottom: 15px; }
+        .faq-item strong { color: #2d3748; }
+
+        footer { width: 100%; text-align: center; padding: 25px 15px; border-top: 1px solid #e0e0e0; background-color: #f8f9fa; font-family: Arial, sans-serif; font-size: 14px; line-height: 1.8; }
+
+        /* Social Share Buttons Styles */
+        .social-share-wrap {
+            margin-top: 16px;
+            padding-top: 14px;
+            border-top: 1px solid #edf2f7;
+        }
+        .social-share-title {
+            font-size: 13px;
+            font-weight: 700;
+            color: #4a5568;
+            margin-bottom: 10px;
+            text-align: left;
+        }
+        .social-share-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .share-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 7px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            color: #ffffff;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            transition: opacity 0.2s ease, transform 0.1s ease;
+        }
+        .share-btn:hover {
+            opacity: 0.9;
+            transform: translateY(-1px);
+        }
+        .share-whatsapp { background-color: #25D366; }
+        .share-facebook { background-color: #1877F2; }
+        .share-twitter { background-color: #000000; }
+        .share-telegram { background-color: #229ED9; }
+        .share-linkedin { background-color: #0A66C2; }
+        .share-copy { background-color: #4B5563; }
+
+        /* === iFrame Clean Mode (When embedded on external sites) === */
+        .in-iframe-mode body {
+          background: transparent !important;
+          padding: 8px !important;
+          margin: 0 !important;
+          overflow-y: hidden !important;
+        }
+        .in-iframe-mode .main-container {
+          max-width: 100% !important;
+          width: 100% !important;
+        }
+        .in-iframe-mode .card {
+          box-shadow: none !important;
+          border: 1px solid #e2e8f0 !important;
+          max-width: 100% !important;
+          margin-bottom: 0 !important;
+          padding: 16px !important;
+        }
+        .in-iframe-mode .content-section,
+        .in-iframe-mode footer,
+        .in-iframe-mode .container,
+        .in-iframe-mode .social-share-wrap,
+        .in-iframe-mode #auto-embed-generator {
+          display: none !important;
+        }
+    </style>
+</head>
+<body> 
+
+<div class="main-container">
+
+    <div class="card">
+        <h1>Merge PDF Online</h1>
+        <p class="subtitle">Combine PDFs, pick Odd/Even or custom ranges, Interleave duplex scans, 2-in-1 & 4-in-1 grids, TOC, watermark & live preview</p>
+
+        <label class="field-lbl" for="pdfInput">Select or Drop PDF Files (Up to 25 PDFs • Max 35 MB each):</label>
+        <label class="dropzone" id="dropzone" for="pdfInput">
+            <strong>📄 Tap or Drop PDF Files Here</strong>
+            <span>100% client-side in your browser • No file uploads</span>
+        </label>
+        <input type="file" id="pdfInput" accept=".pdf,application/pdf" multiple>
+
+        <div class="smart-note" id="smartNote"></div>
+
+        <div class="summary-bar" id="summaryBar">
+            <span id="sumFiles">PDFs: 0</span>
+            <span id="sumPages">Export Pages: 0</span>
+            <span id="sumSize">Est. Size: 0 B</span>
+        </div>
+
+        <div class="quick-bar" id="quickBar">
+            <button type="button" class="chip-btn" onclick="smartSortItems()">✨ Smart Order</button>
+            <button type="button" class="chip-btn" id="interleaveBtn" onclick="toggleInterleave()">🔀 Interleave: OFF</button>
+            <button type="button" class="chip-btn" onclick="reverseItems()">⇅ Reverse</button>
+            <button type="button" class="chip-btn" onclick="addDuplexBlanks()">📄 Duplex Blanks</button>
+            <button type="button" class="chip-btn" onclick="addBlankPage()">+ Blank</button>
+            <button type="button" class="chip-btn" onclick="rotateAll(90)">↻ Rotate All</button>
+            <button type="button" class="chip-btn" onclick="clearAllPdfs()">🗑 Clear</button>
+        </div>
+
+        <ul class="file-list" id="fileList"></ul>
+
+        <div class="extra-opts" id="extraOpts">
+            <select id="pageSizeMode">
+                <option value="original">Layout: Original Page Sizes</option>
+                <option value="a4">Layout: Fit Uniform A4</option>
+                <option value="2up">Layout: 2-in-1 Side-by-Side A4</option>
+                <option value="4up">Layout: 4-in-1 Grid A4</option>
+            </select>
+            <select id="stampMode">
+                <option value="none">Page Numbers: None</option>
+                <option value="pageOfN">Bottom: Page 1 of N</option>
+                <option value="topRight">Top Right: Page 1 / N</option>
+            </select>
+            <select id="tocMode">
+                <option value="none">Index Page: None</option>
+                <option value="toc">Auto Table of Contents (Page 1)</option>
+            </select>
+            <select id="borderMode">
+                <option value="none">Page Border: None</option>
+                <option value="thin">Page Border: Thin Frame</option>
+            </select>
+            <input type="text" id="watermarkText" maxlength="40" placeholder="Watermark text (e.g. DRAFT)">
+            <input type="text" id="metaTitle" maxlength="100" placeholder="PDF Title (optional)">
+            <input type="text" id="metaAuthor" maxlength="80" placeholder="Author (optional)" style="grid-column: 1 / -1;">
+        </div>
+
+        <div class="out-row" id="outRow">
+            <label for="outFileName">Output Name:</label>
+            <input type="text" id="outFileName" value="merged-document" maxlength="80">
+            <span>.pdf</span>
+        </div>
+
+        <button type="button" class="btn-calc" id="mergeBtn" onclick="runMerge(false)" disabled>Merge & Download PDF</button>
+
+        <div class="sub-actions" id="subActions" style="display:none;">
+            <button type="button" class="btn-sec" id="previewBtn" onclick="runMerge(true)">👁 Live Preview</button>
+            <button type="button" class="btn-sec" id="cancelBtn" onclick="cancelMerge()" style="display:none; color:#c53030;">✕ Cancel</button>
+        </div>
+
+        <div class="progress-box" id="progressBox">
+            <div style="display:flex; justify-content:space-between; font-weight:600;">
+                <span id="progressLabel">Processing...</span>
+                <span id="progressPct">0%</span>
+            </div>
+            <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+        </div>
+
+        <div id="result">
+            <div class="res-title" id="resultTitle">Merge Result:</div>
+            <div class="res-value" id="mergeOutput"></div>
+
+            <div class="share-actions">
+                <button type="button" class="btn-share-mini" onclick="copyMergeSummary()">📋 Copy Summary</button>
+                <button type="button" class="btn-share-mini" onclick="shareMergeWhatsApp()">💬 Share on WhatsApp</button>
+                <button type="button" class="btn-share-mini" id="sharePdfFileBtn" onclick="shareGeneratedPdfFile()" style="display:none;">📤 Share PDF File</button>
+            </div>
+        </div>
+
+        <div class="preview-wrap" id="previewWrap">
+            <div class="preview-head">
+                <span>📄 Merged PDF Preview</span>
+                <button type="button" class="mini-btn del" onclick="closePreview()">Close ✕</button>
+            </div>
+            <iframe class="preview-frame" id="previewFrame" title="Merged PDF Preview"></iframe>
+        </div>
+
+        <!-- Comprehensive Social Share Buttons -->
+        <div class="social-share-wrap" id="socialShareSection">
+            <div class="social-share-title">🔗 Share this tool:</div>
+            <div class="social-share-buttons">
+                <a href="#" class="share-btn share-whatsapp" onclick="shareToPlatform('whatsapp'); return false;">💬 WhatsApp</a>
+                <a href="#" class="share-btn share-facebook" onclick="shareToPlatform('facebook'); return false;">📘 Facebook</a>
+                <a href="#" class="share-btn share-twitter" onclick="shareToPlatform('twitter'); return false;">✖ Twitter / X</a>
+                <a href="#" class="share-btn share-telegram" onclick="shareToPlatform('telegram'); return false;">✈ Telegram</a>
+                <a href="#" class="share-btn share-linkedin" onclick="shareToPlatform('linkedin'); return false;">💼 LinkedIn</a>
+                <button type="button" class="share-btn share-copy" onclick="copyPageLink(this);">📋 Copy Link</button>
+            </div>
+        </div>
+
+        <div class="seo-text">
+            <strong>Key Features:</strong>
+            <ul>
+                <li>Combine PDFs with custom ranges (<code>1-3, 5</code>), reverse ranges (<code>4-1</code>), Odd/Even presets & Interleave A+B duplex merge</li>
+                <li>Auto Table of Contents cover page, 2-in-1 & 4-in-1 grid layouts, thin page borders, diagonal watermark & page numbering</li>
+                <li>Live browser preview, direct PDF file sharing on mobile & instant download with zero server uploads</li>
+                <li>Secure, private, and 100% free online tool</li>
+            </ul>
+        </div>
+
+        <!-- Automatic "Copy Embed Code" Box -->
+        <div id="auto-embed-generator"></div>
+    </div> 
+
+    <!-- SEO Content Section -->
+    <section class="content-section">
+        <h2>Online Merge PDF Tool — The AI Hub Tools</h2>
+        <p>The free Online Merge PDF tool by The AI Hub Tools combines multiple PDF files into a single document directly inside your browser. Choose specific page ranges, interleave front/back scans, generate an automatic Table of Contents, place 2 or 4 pages per sheet, add watermarks or page numbers, preview your result, and download cleanly without uploading files to external servers.</p>
+        
+        <h3>How to Use This Tool</h3>
+        <ol>
+            <li><strong>Select PDF Files:</strong> Tap the upload box above or drop PDF files from your device.</li>
+            <li><strong>Customize Order & Layout:</strong> Drag or use <strong>↑</strong> / <strong>↓</strong> to reorder, enter page ranges like <code>1-3, 5</code> or tap <strong>Odd</strong>/<strong>Even</strong>/<strong>All</strong>, and optionally enable Interleave, Table of Contents, 2-in-1 / 4-in-1 grid, or watermark.</li>
+            <li><strong>Preview or Merge:</strong> Click <strong>Merge & Download PDF</strong> to save your combined PDF or <strong>Live Preview</strong> to inspect it first.</li>
+        </ol>
+
+        <h3>Frequently Asked Questions (FAQs)</h3>
+        
+        <div class="faq-item">
+            <p><strong>1. What is Interleave merge?</strong><br>
+            When you scan front pages into one PDF and back pages into another PDF, enabling <strong>Interleave</strong> automatically alternates pages (File 1 Page 1, File 2 Page 1, File 1 Page 2, File 2 Page 2...) into proper sequence.</p>
+        </div>
+
+        <div class="faq-item">
+            <p><strong>2. What are 2-in-1 and 4-in-1 Grid layouts?</strong><br>
+            They place 2 pages side-by-side or 4 pages in a 2×2 grid onto standard A4 sheets—ideal for printing study notes, handouts, or receipts.</p>
+        </div>
+
+        <div class="faq-item">
+            <p><strong>3. Are my PDF files uploaded to any server?</strong><br>
+            No. All PDF processing happens locally inside your browser, keeping your documents private.</p>
+        </div>
+
+        <div class="faq-item">
+            <p><strong>4. Is this tool completely free to use?</strong><br>
+            Yes, this Merge PDF tool by The AI Hub Tools is free to use with no sign-up required.</p>
+        </div>
+    </section>
+
+</div>
+
+<footer style="text-align: center; padding: 25px 15px; border-top: 1px solid #e0e0e0; margin-top: 30px; background-color: #f8f9fa; font-family: Arial, sans-serif; font-size: 14px; line-height: 1.8;">
+    <p style="margin: 0 0 10px 0; color: #555;">
+        &copy; 2026 <strong>The AI Hub Tools</strong>. All rights reserved.
+    </p>
+    <p style="margin: 0;">
+        <a href="../index.html" style="color: #007bff; text-decoration: none; margin: 0 8px;">Home</a> | 
+        <a href="../about.html" style="color: #007bff; text-decoration: none; margin: 0 8px;">About Us</a> | 
+        <a href="../contact.html" style="color: #007bff; text-decoration: none; margin: 0 8px;">Contact Us</a> | 
+        <a href="../privacy-policy.html" style="color: #007bff; text-decoration: none; margin: 0 8px;">Privacy Policy</a> | 
+        <a href="../terms.html" style="color: #007bff; text-decoration: none; margin: 0 8px;">Terms & Conditions</a>
+    </p>
+</footer>
+
+<script>
+    const LIMITS = Object.freeze({
+        MAX_FILES: 25,
+        MAX_FILE_SIZE: 35 * 1024 * 1024,
+        MAX_PAGES: 600
+    });
+    const ROTATIONS = new Set([0, 90, 180, 270]);
+
+    let items = [];
+    let isBusy = false;
+    let cancelFlag = false;
+    let interleaveMode = false;
+    let previewUrl = null;
+    let lastSummary = "";
+    let lastGeneratedBlob = null;
+    let lastGeneratedName = "merged-document.pdf";
+    let dragSrcIdx = null;
+
+    function escapeHtml(str) {
+        return String(str || "")
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;")
+            .replace(/'/g, "&#39;");
+    }
+
+    function formatBytes(b) {
+        if (!Number.isFinite(b) || b <= 0) return "0 B";
+        if (b < 1024) return b + " B";
+        if (b < 1048576) return (b / 1024).toFixed(1) + " KB";
+        return (b / 1048576).toFixed(2) + " MB";
+    }
+
+    function sanitizeName(name) {
+        const s = String(name || "merged-document")
+            .replace(/\.pdf$/i, "")
+            .replace(/[^a-zA-Z0-9._-]/g, "-")
+            .replace(/-+/g, "-")
+            .replace(/^[-._]+|[-._]+$/g, "");
+        return (s || "merged-document") + ".pdf";
+    }
+
+    function yieldUi() {
+        return new Promise(r => setTimeout(r, 0));
+    }
+
+    function setProgress(pct, label) {
+        const box = document.getElementById("progressBox");
+        if (pct === null) { box.style.display = "none"; return; }
+        box.style.display = "block";
+        const v = Math.max(0, Math.min(100, Math.round(pct)));
+        document.getElementById("progressFill").style.width = v + "%";
+        document.getElementById("progressPct").textContent = v + "%";
+        if (label) document.getElementById("progressLabel").textContent = label;
+    }
+
+    function showResult(title, html, isErr = false) {
+        const div = document.getElementById("result");
+        const t = document.getElementById("resultTitle");
+        t.textContent = title;
+        t.style.color = isErr ? "#c53030" : "#2b6cb0";
+        div.style.background = isErr ? "#fff5f5" : "#ebf8ff";
+        div.style.borderColor = isErr ? "#feb2b2" : "#bee3f8";
+        document.getElementById("mergeOutput").innerHTML = html;
+        div.style.display = "block";
+        if (window.self !== window.top && typeof window.__sendHeightToParent === "function") {
+            setTimeout(window.__sendHeightToParent, 60);
+        }
+    }
+
+    function closePreview() {
+        document.getElementById("previewWrap").style.display = "none";
+        document.getElementById("previewFrame").src = "about:blank";
+        if (previewUrl) { URL.revokeObjectURL(previewUrl); previewUrl = null; }
+    }
+
+    async function hasPdfHeader(file) {
+        try {
+            const buf = await file.slice(0, 5).arrayBuffer();
+            return String.fromCharCode.apply(null, new Uint8Array(buf)) === "%PDF-";
+        } catch (_) { return false; }
+    }
+
+    async function inspectPdf(file) {
+        try {
+            const lib = window.PDFLib && window.PDFLib.PDFDocument ? window.PDFLib : await window.__pdfLibReady;
+            const buf = await file.arrayBuffer();
+            const doc = await lib.PDFDocument.load(buf, { ignoreEncryption: false });
+            const cnt = doc.getPageCount();
+            if (!cnt || cnt > LIMITS.MAX_PAGES) return null;
+
+            let land = 0, port = 0;
+            const dims = new Set();
+            const limit = Math.min(cnt, 20);
+            for (let i = 0; i < limit; i++) {
+                const { width, height } = doc.getPage(i).getSize();
+                const rot = doc.getPage(i).getRotation().angle || 0;
+                const ew = (rot === 90 || rot === 270) ? height : width;
+                const eh = (rot === 90 || rot === 270) ? width : height;
+                if (ew > eh * 1.05) land++; else port++;
+                dims.add(Math.round(ew) + "x" + Math.round(eh));
+            }
+
+            return {
+                pageCount: cnt,
+                orientation: land > port ? "Landscape" : "Portrait",
+                mixedSizes: dims.size > 1
+            };
+        } catch (_) { return null; }
+    }
+
+    function parseRange(str, total) {
+        const raw = String(str || "").trim();
+        if (!raw) return { indices: Array.from({ length: total }, (_, i) => i) };
+        const indices = [];
+        for (const part of raw.split(",")) {
+            const tok = part.trim();
+            if (!tok) continue;
+            if (/^\d+$/.test(tok)) {
+                const n = parseInt(tok, 10);
+                if (n < 1 || n > total) return { error: "Page " + n + " out of 1-" + total };
+                indices.push(n - 1);
+            } else if (/^(\d+)\s*-\s*(\d+)$/.test(tok)) {
+                const m = tok.match(/^(\d+)\s*-\s*(\d+)$/);
+                const a = parseInt(m[1], 10), b = parseInt(m[2], 10);
+                if (a < 1 || b < 1 || a > total || b > total) return { error: "Range " + tok + " out of 1-" + total };
+                if (a <= b) { for (let p = a; p <= b; p++) indices.push(p - 1); }
+                else { for (let p = a; p >= b; p--) indices.push(p - 1); }
+            } else {
+                return { error: "Invalid range '" + tok + "'" };
+            }
+        }
+        if (!indices.length) return { error: "No pages selected" };
+        return { indices };
+    }
+
+    function presetRange(type, count) {
+        if (type === "all") return "";
+        if (type === "1st") return "1";
+        if (type === "last") return String(count);
+        if (type === "odd") {
+            const r = []; for (let p = 1; p <= count; p += 2) r.push(p);
+            return r.join(", ");
+        }
+        if (type === "even") {
+            const r = []; for (let p = 2; p <= count; p += 2) r.push(p);
+            return r.length ? r.join(", ") : "1";
+        }
+        return "";
+    }
+
+    async function handleFiles(fileList) {
+        if (!fileList || !fileList.length || isBusy) return;
+        let added = 0, dupes = 0, bad = 0;
+
+        for (const f of Array.from(fileList)) {
+            const pdfCnt = items.filter(x => x.kind === "pdf").length;
+            if (pdfCnt >= LIMITS.MAX_FILES) { bad++; continue; }
+            if (items.some(x => x.kind === "pdf" && x.file.name === f.name && x.file.size === f.size && x.file.lastModified === f.lastModified)) {
+                dupes++; continue;
+            }
+            const isPdf = f.type === "application/pdf" || f.name.toLowerCase().endsWith(".pdf");
+            if (!isPdf || f.size <= 0 || f.size > LIMITS.MAX_FILE_SIZE) { bad++; continue; }
+            if (!(await hasPdfHeader(f))) { bad++; continue; }
+            const info = await inspectPdf(f);
+            if (!info) { bad++; continue; }
+
+            items.push({
+                kind: "pdf",
+                file: f,
+                pageCount: info.pageCount,
+                orientation: info.orientation,
+                mixedSizes: info.mixedSizes,
+                rangeText: "",
+                rotation: 0
+            });
+            added++;
+            if (added % 3 === 0) await yieldUi();
+        }
+
+        renderItems();
+        const notes = [];
+        if (dupes) notes.push(dupes + " duplicate skipped");
+        if (bad) notes.push(bad + " invalid/encrypted/over-limit skipped");
+        if (notes.length) showResult("Notice", notes.join(" • "), added === 0);
+    }
+
+    function toggleInterleave() {
+        if (isBusy) return;
+        interleaveMode = !interleaveMode;
+        const btn = document.getElementById("interleaveBtn");
+        btn.textContent = interleaveMode ? "🔀 Interleave: ON" : "🔀 Interleave: OFF";
+        btn.classList.toggle("active", interleaveMode);
+    }
+
+    function smartSortItems() {
+        if (isBusy || items.length < 2) return;
+        const coll = new Intl.Collator(undefined, { numeric: true, sensitivity: "base" });
+        items.sort((a, b) => {
+            if (a.kind === "blank") return 1;
+            if (b.kind === "blank") return -1;
+            return coll.compare(a.file.name, b.file.name);
+        });
+        renderItems();
+    }
+
+    function reverseItems() {
+        if (isBusy || items.length < 2) return;
+        items.reverse();
+        renderItems();
+    }
+
+    function addDuplexBlanks() {
+        if (isBusy || !items.length) return;
+        const out = [];
+        for (let i = 0; i < items.length; i++) {
+            out.push(items[i]);
+            if (items[i].kind === "pdf" && i < items.length - 1) {
+                const pr = parseRange(items[i].rangeText, items[i].pageCount);
+                const pages = pr.error ? items[i].pageCount : pr.indices.length;
+                if (pages % 2 === 1 && items[i + 1].kind !== "blank") out.push({ kind: "blank" });
+            }
+        }
+        items = out;
+        renderItems();
+    }
+
+    function addBlankPage() {
+        if (isBusy) return;
+        items.push({ kind: "blank" });
+        renderItems();
+    }
+
+    function rotateAll(deg) {
+        if (isBusy) return;
+        items.forEach(it => { if (it.kind === "pdf") it.rotation = (it.rotation + deg) % 360; });
+        renderItems();
+    }
+
+    function clearAllPdfs() {
+        if (isBusy) return;
+        items = [];
+        interleaveMode = false;
+        const ib = document.getElementById("interleaveBtn");
+        ib.textContent = "🔀 Interleave: OFF";
+        ib.classList.remove("active");
+        lastGeneratedBlob = null;
+        setProgress(null);
+        closePreview();
+        document.getElementById("result").style.display = "none";
+        renderItems();
+    }
+
+    function cancelMerge() {
+        if (!isBusy) return;
+        cancelFlag = true;
+        document.getElementById("progressLabel").textContent = "Cancelling...";
+    }
+
+    function updateSmartNote() {
+        const noteEl = document.getElementById("smartNote");
+        const pdfs = items.filter(x => x.kind === "pdf");
+        if (!pdfs.length) { noteEl.style.display = "none"; return; }
+
+        const orients = new Set(pdfs.map(p => p.orientation));
+        const anyMix = pdfs.some(p => p.mixedSizes);
+        const oddCnt = pdfs.filter(p => p.pageCount % 2 === 1).length;
+        const msgs = [];
+
+        if (orients.size > 1 || anyMix) msgs.push("Mixed sizes/orientations detected — try <b>Fit Uniform A4</b>.");
+        if (pdfs.length === 2) msgs.push("2 PDFs loaded — use <b>Interleave</b> if combining front & back scans.");
+        else if (pdfs.length > 2 && oddCnt > 0) msgs.push("<b>" + oddCnt + "</b> PDF(s) have odd page count — use <b>Duplex Blanks</b> if needed.");
+
+        if (msgs.length) {
+            noteEl.innerHTML = "💡 " + msgs.join(" ");
+            noteEl.style.display = "block";
+        } else {
+            noteEl.style.display = "none";
+        }
+    }
+
+    function calcStats() {
+        let exportPages = 0, rawBytes = 0, pdfCount = 0, hasErr = false;
+        const perItem = items.map(it => {
+            if (it.kind === "blank") { exportPages += 1; return { count: 1, err: false }; }
+            pdfCount++;
+            rawBytes += it.file.size;
+            const pr = parseRange(it.rangeText, it.pageCount);
+            if (pr.error) { hasErr = true; return { count: 0, err: true }; }
+            exportPages += pr.indices.length;
+            return { count: pr.indices.length, err: false };
+        });
+        const origPages = items.reduce((s, x) => s + (x.kind === "pdf" ? x.pageCount : 0), 0);
+        const selPdfPages = items.reduce((s, x, idx) => s + (x.kind === "pdf" ? (perItem[idx].err ? x.pageCount : perItem[idx].count) : 0), 0);
+        const estBytes = origPages > 0 ? Math.round(rawBytes * (selPdfPages / origPages)) : 0;
+        return { pdfCount, exportPages, estBytes, hasErr, perItem };
+    }
+
+    function renderItems() {
+        const list = document.getElementById("fileList");
+        list.innerHTML = "";
+        updateSmartNote();
+        const st = calcStats();
+
+        const hasItems = items.length > 0;
+        document.getElementById("summaryBar").style.display = hasItems ? "flex" : "none";
+        document.getElementById("quickBar").style.display = hasItems ? "flex" : "none";
+        document.getElementById("extraOpts").style.display = hasItems ? "grid" : "none";
+        document.getElementById("outRow").style.display = hasItems ? "flex" : "none";
+        document.getElementById("subActions").style.display = hasItems ? "flex" : "none";
+
+        document.getElementById("sumFiles").textContent = "PDFs: " + st.pdfCount + "/" + LIMITS.MAX_FILES;
+        document.getElementById("sumPages").textContent = "Export Pages: " + st.exportPages;
+        document.getElementById("sumSize").textContent = "Est. Size: ~" + formatBytes(st.estBytes);
+
+        const ready = !isBusy && !st.hasErr && st.exportPages >= 2 && st.pdfCount >= 1;
+        document.getElementById("mergeBtn").disabled = !ready;
+        document.getElementById("previewBtn").disabled = !ready;
+        document.getElementById("cancelBtn").style.display = isBusy ? "block" : "none";
+
+        items.forEach((it, idx) => {
+            const li = document.createElement("li");
+            li.className = "file-item" + (it.kind === "blank" ? " blank-item" : "");
+            li.draggable = !isBusy;
+
+            li.addEventListener("dragstart", () => { if (!isBusy) { dragSrcIdx = idx; li.classList.add("dragging"); } });
+            li.addEventListener("dragend", () => { dragSrcIdx = null; li.classList.remove("dragging"); });
+            li.addEventListener("dragover", e => { if (!isBusy && dragSrcIdx !== null && dragSrcIdx !== idx) e.preventDefault(); });
+            li.addEventListener("drop", e => {
+                e.preventDefault();
+                if (isBusy || dragSrcIdx === null || dragSrcIdx === idx) return;
+                const moved = items.splice(dragSrcIdx, 1)[0];
+                items.splice(idx, 0, moved);
+                dragSrcIdx = null;
+                renderItems();
+            });
+
+            const top = document.createElement("div");
+            top.className = "file-top";
+
+            const grip = document.createElement("span");
+            grip.className = "drag-grip";
+            grip.textContent = "⋮⋮";
+
+            const title = document.createElement("div");
+            title.className = "file-name";
+            if (it.kind === "blank") {
+                title.textContent = (idx + 1) + ". Blank Page (A4)";
+            } else {
+                title.textContent = (idx + 1) + ". " + it.file.name;
+                const meta = document.createElement("span");
+                meta.className = "file-meta";
+                meta.textContent = "(" + it.pageCount + "p • " + formatBytes(it.file.size) + ")";
+                title.appendChild(meta);
+
+                const tag = document.createElement("span");
+                tag.className = "orient-tag";
+                tag.textContent = it.orientation;
+                title.appendChild(tag);
+            }
+
+            const btns = document.createElement("div");
+            btns.className = "file-btns";
+
+            const copyBtn = document.createElement("button");
+            copyBtn.type = "button"; copyBtn.className = "mini-btn"; copyBtn.textContent = "+Copy";
+            copyBtn.disabled = isBusy;
+            copyBtn.onclick = () => {
+                const clone = it.kind === "blank" ? { kind: "blank" } : { ...it };
+                items.splice(idx + 1, 0, clone);
+                renderItems();
+            };
+
+            const up = document.createElement("button");
+            up.type = "button"; up.className = "mini-btn"; up.textContent = "↑";
+            up.disabled = idx === 0 || isBusy;
+            up.onclick = () => { const t = items[idx]; items[idx] = items[idx - 1]; items[idx - 1] = t; renderItems(); };
+
+            const dn = document.createElement("button");
+            dn.type = "button"; dn.className = "mini-btn"; dn.textContent = "↓";
+            dn.disabled = idx === items.length - 1 || isBusy;
+            dn.onclick = () => { const t = items[idx]; items[idx] = items[idx + 1]; items[idx + 1] = t; renderItems(); };
+
+            const del = document.createElement("button");
+            del.type = "button"; del.className = "mini-btn del"; del.textContent = "✕";
+            del.disabled = isBusy;
+            del.onclick = () => { items.splice(idx, 1); renderItems(); };
+
+            btns.append(copyBtn, up, dn, del);
+            top.append(grip, title, btns);
+            li.appendChild(top);
+
+            if (it.kind === "pdf") {
+                const opts = document.createElement("div");
+                opts.className = "file-opts";
+
+                const rInp = document.createElement("input");
+                rInp.type = "text"; rInp.className = "range-inp";
+                rInp.placeholder = "Pages (e.g. 1-3, 5 or 4-1)";
+                rInp.value = it.rangeText; rInp.disabled = isBusy;
+
+                const badge = document.createElement("span");
+                badge.className = "page-badge";
+                badge.textContent = st.perItem[idx].err ? "Err" : st.perItem[idx].count + "p";
+
+                rInp.addEventListener("input", e => {
+                    it.rangeText = e.target.value;
+                    const u = calcStats();
+                    badge.textContent = u.perItem[idx].err ? "Err" : u.perItem[idx].count + "p";
+                    document.getElementById("sumPages").textContent = "Export Pages: " + u.exportPages;
+                    document.getElementById("sumSize").textContent = "Est. Size: ~" + formatBytes(u.estBytes);
+                    const ok = !isBusy && !u.hasErr && u.exportPages >= 2 && u.pdfCount >= 1;
+                    document.getElementById("mergeBtn").disabled = !ok;
+                    document.getElementById("previewBtn").disabled = !ok;
+                });
+
+                const rot = document.createElement("select");
+                rot.className = "rot-sel"; rot.disabled = isBusy;
+                [0, 90, 180, 270].forEach(d => {
+                    const o = document.createElement("option");
+                    o.value = String(d); o.textContent = d + "°";
+                    if (it.rotation === d) o.selected = true;
+                    rot.appendChild(o);
+                });
+                rot.onchange = e => { const v = parseInt(e.target.value, 10); it.rotation = ROTATIONS.has(v) ? v : 0; };
+
+                const oddBtn = document.createElement("button");
+                oddBtn.type = "button"; oddBtn.className = "mini-btn"; oddBtn.textContent = "Odd";
+                oddBtn.onclick = () => { it.rangeText = presetRange("odd", it.pageCount); renderItems(); };
+
+                const evenBtn = document.createElement("button");
+                evenBtn.type = "button"; evenBtn.className = "mini-btn"; evenBtn.textContent = "Even";
+                evenBtn.onclick = () => { it.rangeText = presetRange("even", it.pageCount); renderItems(); };
+
+                const allBtn = document.createElement("button");
+                allBtn.type = "button"; allBtn.className = "mini-btn"; allBtn.textContent = "All";
+                allBtn.onclick = () => { it.rangeText = ""; renderItems(); };
+
+                opts.append(rInp, oddBtn, evenBtn, allBtn, badge, rot);
+                li.appendChild(opts);
+            }
+
+            list.appendChild(li);
+        });
+    }
+
+    async function runMerge(isPreview) {
+        if (isBusy) return;
+        const st = calcStats();
+        if (st.hasErr || st.exportPages < 2) {
+            showResult("Check Selection", "Please check page ranges and ensure at least 2 pages are selected.", true);
+            return;
+        }
+
+        let lib;
+        try { lib = window.PDFLib && window.PDFLib.PDFDocument ? window.PDFLib : await window.__pdfLibReady; }
+        catch (_) { showResult("Library Error", "Failed to load PDF engine. Check internet connection.", true); return; }
+
+        isBusy = true; cancelFlag = false;
+        renderItems();
+        setProgress(5, "Starting PDF engine...");
+
+        try {
+            const { PDFDocument, degrees, StandardFonts, rgb } = lib;
+            const outPdf = await PDFDocument.create();
+            const sizeMode = document.getElementById("pageSizeMode").value;
+            const stampMode = document.getElementById("stampMode").value;
+            const tocMode = document.getElementById("tocMode").value;
+            const borderMode = document.getElementById("borderMode").value;
+            const wmRaw = (document.getElementById("watermarkText").value || "").trim().replace(/[^\x20-\x7E]/g, "");
+            const mTitle = (document.getElementById("metaTitle").value || "").trim();
+            const mAuthor = (document.getElementById("metaAuthor").value || "").trim();
+            if (mTitle) outPdf.setTitle(mTitle);
+            if (mAuthor) outPdf.setAuthor(mAuthor);
+
+            const A4_W = 595.28, A4_H = 841.89;
+            const font = await outPdf.embedFont(StandardFonts.Helvetica);
+            const boldFont = await outPdf.embedFont(StandardFonts.HelveticaBold);
+
+            const buckets = [];
+            const tocEntries = [];
+            let runningPage = tocMode === "toc" ? 2 : 1;
+
+            for (let i = 0; i < items.length; i++) {
+                if (cancelFlag) throw new Error("CANCELLED");
+                setProgress(10 + Math.round(((i + 0.5) / items.length) * 55), "Loading item " + (i + 1) + " of " + items.length + "...");
+                await yieldUi();
+
+                const it = items[i];
+                if (it.kind === "blank") {
+                    const tmp = await PDFDocument.create();
+                    const bp = tmp.addPage([A4_W, A4_H]);
+                    buckets.push([{ doc: tmp, page: bp }]);
+                    runningPage += 1;
+                    continue;
+                }
+
+                const pr = parseRange(it.rangeText, it.pageCount);
+                if (pr.error) throw new Error(pr.error);
+
+                const safeTitle = it.file.name.replace(/[^\x20-\x7E]/g, "?");
+                tocEntries.push({ title: safeTitle, startPage: runningPage, count: pr.indices.length });
+                runningPage += pr.indices.length;
+
+                const buf = await it.file.arrayBuffer();
+                const src = await PDFDocument.load(buf, { ignoreEncryption: false });
+                const rot = ROTATIONS.has(it.rotation) ? it.rotation : 0;
+                const tmp = await PDFDocument.create();
+                const copied = await tmp.copyPages(src, pr.indices);
+                const pageObjs = [];
+
+                for (const pg of copied) {
+                    if (rot !== 0) {
+                        const cur = pg.getRotation().angle || 0;
+                        pg.setRotation(degrees((cur + rot) % 360));
+                    }
+                    tmp.addPage(pg);
+                    pageObjs.push({ doc: tmp, page: pg });
+                }
+                buckets.push(pageObjs);
+            }
+
+            if (cancelFlag) throw new Error("CANCELLED");
+
+            const stagePdf = await PDFDocument.create();
+            if (interleaveMode && buckets.length >= 2) {
+                const maxLen = Math.max(...buckets.map(b => b.length));
+                for (let pIdx = 0; pIdx < maxLen; pIdx++) {
+                    for (let bIdx = 0; bIdx < buckets.length; bIdx++) {
+                        const entry = buckets[bIdx][pIdx];
+                        if (entry) {
+                            const [cp] = await stagePdf.copyPages(entry.doc, [pIdx]);
+                            stagePdf.addPage(cp);
+                        }
+                    }
+                }
+            } else {
+                for (let bIdx = 0; bIdx < buckets.length; bIdx++) {
+                    const count = buckets[bIdx].length;
+                    if (!count) continue;
+                    const idxs = Array.from({ length: count }, (_, k) => k);
+                    const copied = await stagePdf.copyPages(buckets[bIdx][0].doc, idxs);
+                    copied.forEach(p => stagePdf.addPage(p));
+                }
+            }
+
+            if (tocMode === "toc" && !interleaveMode) {
+                const tocPage = outPdf.addPage([A4_W, A4_H]);
+                tocPage.drawText("Table of Contents", { x: 48, y: A4_H - 64, size: 20, font: boldFont, color: rgb(0.1, 0.14, 0.22) });
+                let yPos = A4_H - 102;
+                const divFactor = sizeMode === "4up" ? 4 : (sizeMode === "2up" ? 2 : 1);
+                tocEntries.slice(0, 28).forEach((entry, idx) => {
+                    const label = (idx + 1) + ". " + entry.title.slice(0, 52) + " (" + entry.count + "p)";
+                    const pgLabel = "Page " + Math.max(2, Math.ceil(entry.startPage / divFactor));
+                    tocPage.drawText(label, { x: 48, y: yPos, size: 11, font, color: rgb(0.2, 0.24, 0.3) });
+                    tocPage.drawText(pgLabel, { x: A4_W - 105, y: yPos, size: 11, font: boldFont, color: rgb(0.17, 0.42, 0.69) });
+                    yPos -= 23;
+                });
+            }
+
+            const stageCount = stagePdf.getPageCount();
+            const allIndices = Array.from({ length: stageCount }, (_, i) => i);
+
+            if (sizeMode === "4up") {
+                const embedded = await outPdf.embedPdf(stagePdf, allIndices);
+                for (let k = 0; k < embedded.length; k += 4) {
+                    const sheet = outPdf.addPage([A4_W, A4_H]);
+                    const cellW = (A4_W - 36) / 2;
+                    const cellH = (A4_H - 36) / 2;
+                    for (let s = 0; s < 4; s++) {
+                        const ep = embedded[k + s];
+                        if (!ep) continue;
+                        const col = s % 2;
+                        const row = Math.floor(s / 2);
+                        const sc = Math.min(cellW / ep.width, cellH / ep.height);
+                        const dw = ep.width * sc, dh = ep.height * sc;
+                        const baseX = col === 0 ? 14 : 22 + cellW;
+                        const baseY = row === 0 ? A4_H - 14 - cellH : 14;
+                        sheet.drawPage(ep, {
+                            x: baseX + (cellW - dw) / 2,
+                            y: baseY + (cellH - dh) / 2,
+                            width: dw,
+                            height: dh
+                        });
+                    }
+                }
+            } else if (sizeMode === "2up") {
+                const L_W = A4_H, L_H = A4_W;
+                const embedded = await outPdf.embedPdf(stagePdf, allIndices);
+                for (let k = 0; k < embedded.length; k += 2) {
+                    const sheet = outPdf.addPage([L_W, L_H]);
+                    const halfW = (L_W - 36) / 2;
+                    const maxH = L_H - 36;
+                    [embedded[k], embedded[k + 1]].forEach((ep, slot) => {
+                        if (!ep) return;
+                        const sc = Math.min(halfW / ep.width, maxH / ep.height);
+                        const dw = ep.width * sc, dh = ep.height * sc;
+                        const xOff = slot === 0 ? 14 + (halfW - dw) / 2 : 22 + halfW + (halfW - dw) / 2;
+                        const yOff = 18 + (maxH - dh) / 2;
+                        sheet.drawPage(ep, { x: xOff, y: yOff, width: dw, height: dh });
+                    });
+                }
+            } else if (sizeMode === "a4") {
+                const embedded = await outPdf.embedPdf(stagePdf, allIndices);
+                for (const ep of embedded) {
+                    const page = outPdf.addPage([A4_W, A4_H]);
+                    const sc = Math.min(A4_W / ep.width, A4_H / ep.height);
+                    const w = ep.width * sc, h = ep.height * sc;
+                    page.drawPage(ep, { x: (A4_W - w) / 2, y: (A4_H - h) / 2, width: w, height: h });
+                }
+            } else {
+                const copied = await outPdf.copyPages(stagePdf, allIndices);
+                copied.forEach(p => outPdf.addPage(p));
+            }
+
+            const pages = outPdf.getPages();
+            pages.forEach((p, idx) => {
+                const { width, height } = p.getSize();
+                if (borderMode === "thin") {
+                    p.drawRectangle({
+                        x: 10,
+                        y: 10,
+                        width: Math.max(10, width - 20),
+                        height: Math.max(10, height - 20),
+                        borderWidth: 0.8,
+                        borderColor: rgb(0.65, 0.7, 0.78)
+                    });
+                }
+                if (wmRaw) {
+                    const wmSize = Math.max(24, Math.min(48, Math.round(width / 11)));
+                    p.drawText(wmRaw, {
+                        x: width * 0.22,
+                        y: height * 0.45,
+                        size: wmSize,
+                        font: boldFont,
+                        color: rgb(0.75, 0.78, 0.82),
+                        rotate: degrees(35),
+                        opacity: 0.35
+                    });
+                }
+                if (stampMode === "pageOfN") {
+                    const txt = "Page " + (idx + 1) + " of " + pages.length;
+                    const tw = font.widthOfTextAtSize(txt, 9);
+                    p.drawText(txt, { x: Math.max(12, (width - tw) / 2), y: 14, size: 9, font, color: rgb(0.35, 0.38, 0.44) });
+                } else if (stampMode === "topRight") {
+                    const txt = "Page " + (idx + 1) + " / " + pages.length;
+                    const tw = font.widthOfTextAtSize(txt, 9);
+                    p.drawText(txt, { x: Math.max(12, width - tw - 18), y: Math.max(20, height - 20), size: 9, font, color: rgb(0.35, 0.38, 0.44) });
+                }
+            });
+
+            setProgress(94, "Saving PDF...");
+            const bytes = await outPdf.save();
+            const blob = new Blob([bytes], { type: "application/pdf" });
+            const url = URL.createObjectURL(blob);
+            const fileName = sanitizeName(document.getElementById("outFileName").value);
+            const safeNameHtml = escapeHtml(fileName);
+
+            lastGeneratedBlob = blob;
+            lastGeneratedName = fileName;
+            lastSummary = "Merged " + pages.length + " pages into " + fileName + " (" + formatBytes(blob.size) + ") | " + window.location.href;
+
+            const shareFileBtn = document.getElementById("sharePdfFileBtn");
+            if (shareFileBtn) {
+                shareFileBtn.style.display = (navigator.canShare && navigator.share) ? "inline-block" : "none";
+            }
+
+            if (isPreview) {
+                closePreview();
+                previewUrl = url;
+                document.getElementById("previewFrame").src = url;
+                document.getElementById("previewWrap").style.display = "block";
+                showResult("Preview Ready ✓", "Pages: <strong>" + pages.length + "</strong> • Size: <strong>" + formatBytes(blob.size) + "</strong>", false);
+            } else {
+                const a = document.createElement("a");
+                a.href = url; a.download = fileName; a.rel = "noopener noreferrer";
+                document.body.appendChild(a); a.click(); a.remove();
+                setTimeout(() => URL.revokeObjectURL(url), 4000);
+                showResult("Merged Successfully ✓", "Downloaded <strong>" + safeNameHtml + "</strong> (<strong>" + pages.length + "</strong> pages • <strong>" + formatBytes(blob.size) + "</strong>)", false);
+            }
+            setProgress(100, "Done!");
+        } catch (e) {
+            setProgress(null);
+            showResult("Merge Failed", e && e.message === "CANCELLED" ? "Cancelled by user." : "Could not merge PDF (file may be encrypted, corrupted, or invalid).", true);
+        } finally {
+            isBusy = false; cancelFlag = false;
+            renderItems();
+        }
+    }
+
+    async function shareGeneratedPdfFile() {
+        if (!lastGeneratedBlob || !navigator.share) return;
+        try {
+            const file = new File([lastGeneratedBlob], lastGeneratedName, { type: "application/pdf" });
+            if (navigator.canShare && navigator.canShare({ files: [file] })) {
+                await navigator.share({ files: [file], title: lastGeneratedName });
+            }
+        } catch (_) {}
+    }
+
+    function copyMergeSummary() {
+        if (!lastSummary || !navigator.clipboard) return;
+        navigator.clipboard.writeText(lastSummary);
+        alert("Summary copied! ✓");
+    }
+
+    function shareMergeWhatsApp() {
+        if (!lastSummary) return;
+        window.open("https://api.whatsapp.com/send?text=" + encodeURIComponent(lastSummary), "_blank");
+    }
+
+    // 1. Initial configuration
+    document.addEventListener("DOMContentLoaded", function() {
+        const inp = document.getElementById("pdfInput");
+        const dz = document.getElementById("dropzone");
+        if (inp) inp.addEventListener("change", e => { handleFiles(e.target.files); inp.value = ""; });
+        if (dz) {
+            ["dragenter", "dragover"].forEach(ev => dz.addEventListener(ev, e => { e.preventDefault(); dz.classList.add("dragover"); }));
+            ["dragleave", "drop"].forEach(ev => dz.addEventListener(ev, e => { e.preventDefault(); dz.classList.remove("dragover"); }));
+            dz.addEventListener("drop", e => { if (e.dataTransfer && e.dataTransfer.files) handleFiles(e.dataTransfer.files); });
+        }
+    });
+
+    // 2. Social Sharing Functions
+    function shareToPlatform(platform) {
+        var url = encodeURIComponent(window.location.href);
+        var title = encodeURIComponent(document.title + " - Combine PDF files online easily:");
+        var shareUrl = "";
+
+        switch(platform) {
+            case 'whatsapp':
+                shareUrl = "https://api.whatsapp.com/send?text=" + title + "%20" + url;
+                break;
+            case 'facebook':
+                shareUrl = "https://www.facebook.com/sharer/sharer.php?u=" + url;
+                break;
+            case 'twitter':
+                shareUrl = "https://twitter.com/intent/tweet?text=" + title + "&url=" + url;
+                break;
+            case 'telegram':
+                shareUrl = "https://t.me/share/url?url=" + url + "&text=" + title;
+                break;
+            case 'linkedin':
+                shareUrl = "https://www.linkedin.com/sharing/share-offsite/?url=" + url;
+                break;
+        }
+
+        if (shareUrl) {
+            window.open(shareUrl, '_blank', 'noopener,noreferrer,width=600,height=450');
+        }
+    }
+
+    function copyPageLink(buttonElement) {
+        navigator.clipboard.writeText(window.location.href).then(function() {
+            var originalText = buttonElement.innerText;
+            buttonElement.innerText = "Copied! ✓";
+            setTimeout(function() {
+                buttonElement.innerText = originalText;
+            }, 2000);
+        }).catch(function() {
+            alert("Could not copy link. Please copy the URL from browser address bar.");
+        });
+    }
+
+    // 5. Automatic embed code box generator
+    (function() {
+      var target = document.getElementById("auto-embed-generator");
+      if (!target) return;
+
+      var currentUrl = window.location.href.split('?')[0];
+      var domainUrl = window.location.origin;
+      var basePath = "https://theaihub-tools.github.io/all-tools/";
+      var brandName = "Merge PDF — The AI Hub Tools";
+
+      var embedSnippet = '<div class="tool-embed-box" data-tool-url="' + currentUrl + '" data-height="540px" data-brand-name="' + brandName + '" data-brand-url="' + domainUrl + '"></div>\n' +
+                         '<script src="' + basePath + 'iframe.js" defer><\/script>';
+
+      target.innerHTML = 
+        '<div style="margin-top: 25px; padding: 14px; border: 1px dashed #cbd5e1; border-radius: 8px; background: #f8fafc; font-family: inherit; text-align: left;">' +
+          '<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">' +
+            '<strong style="font-size: 13px; color: #334155;">💻 Embed this tool on your website:</strong>' +
+            '<button id="autoCopyBtn" style="padding: 6px 12px; background: #3182ce; color: #fff; border: none; border-radius: 6px; cursor: pointer; font-size: 12px; font-weight: 600; transition: 0.2s;">Copy Embed Code</button>' +
+          '</div>' +
+          '<textarea id="autoEmbedText" readonly style="width: 100%; height: 65px; font-size: 12px; font-family: monospace; padding: 8px; border: 1px solid #cbd5e1; border-radius: 6px; resize: none; background: #fff; box-sizing: border-box; color: #475569;">' + 
+            embedSnippet + 
+          '</textarea>' +
+        '</div>';
+
+      document.getElementById("autoCopyBtn").addEventListener("click", function() {
+        var textArea = document.getElementById("autoEmbedText");
+        textArea.select();
+        textArea.setSelectionRange(0, 99999);
+        navigator.clipboard.writeText(textArea.value);
+
+        var btn = this;
+        btn.innerText = "Copied! ✓";
+        btn.style.background = "#38a169";
+
+        setTimeout(function() {
+          btn.innerText = "Copy Embed Code";
+          btn.style.background = "#3182ce";
+        }, 2200);
+      });
+    })();
+</script>
+
+<!-- Related Calculator & Utility Tools Section -->
+<div class="container" style="margin-top: 30px; margin-bottom: 30px;">
+  <div style="background: #ffffff; border: 1px solid #cbd5e1; border-radius: 12px; padding: 22px;">
+    <h3 style="font-size: 16px; font-weight: 700; margin-bottom: 14px; color: #0f172a;">
+      📄 Related PDF & Utility Tools:
+    </h3>
+    <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+      <a href="../word-counter.html" style="padding: 8px 14px; background: rgba(147, 51, 234, 0.08); color: #9333ea; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600;">📊 Word Counter</a>
+      <a href="../age-calculator.html" style="padding: 8px 14px; background: rgba(147, 51, 234, 0.08); color: #9333ea; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600;">🎂 Age Calculator</a>
+      <a href="../index.html" style="padding: 8px 14px; background: #9333ea; color: #ffffff; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600;">← All Tools</a> 
+      <a href="https://api.whatsapp.com/send?text=" onclick="this.href='https://api.whatsapp.com/send?text=' + encodeURIComponent('Check out this useful tool: ' + document.title + ' - ' + window.location.href);" target="_blank" style="padding: 8px 14px; background: #25D366; color: #ffffff; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600; display: inline-flex; align-items: center; gap: 6px;">💬 Share on WhatsApp</a>
+    </div>
+  </div>
+</div>
+
+<!-- All Pre-existing Scripts Preserved -->
+<script src="../translator.js"></script>
+<script src="../share-buttons.js"></script>
+<script src="../schema.js"></script> 
+<script src="https://theaihub-tools.github.io/all-tools/tool-embed.js" defer></script>
+<script src="https://theaihub-tools.github.io/all-tools/coffee.js" defer></script>
+<script src="https://theaihub-tools.github.io/all-tools/trust-badge.js" defer></script>
+
+</body>
+</html>
