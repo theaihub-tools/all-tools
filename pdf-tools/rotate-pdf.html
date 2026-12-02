@@ -1,0 +1,1248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-MEQE82X4L0"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'G-MEQE82X4L0');
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self' https://theaihub-tools.github.io blob: data:; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://unpkg.com https://cdnjs.cloudflare.com https://theaihub-tools.github.io; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data: https:; connect-src 'self' https://www.google-analytics.com https://region1.google-analytics.com https://cdnjs.cloudflare.com https://unpkg.com https://theaihub-tools.github.io; worker-src 'self' blob: https://cdnjs.cloudflare.com;">
+    <title>Free Rotate PDF Online | Rotate PDF Pages 90, 180, 270 Degrees</title>
+    <meta name="description" content="Rotate PDF pages online for free. Rotate all pages or individual PDF pages by 90, 180, or 270 degrees with live preview and smart orientation presets in your browser.">
+    <meta name="keywords" content="rotate pdf, rotate pdf pages online free, turn pdf page 90 degrees, fix upside down pdf, client side rotate pdf">
+
+    <!-- Open Graph / Social Sharing -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Free Online Rotate PDF Tool | The AI Hub Tools" />
+    <meta property="og:description" content="Rotate all pages or individual pages of a PDF securely in your browser with live preview." />
+    <meta property="og:url" content="https://theaihub-tools.github.io/all-tools/pdf-tools/rotate-pdf.html" />
+    <meta property="og:image" content="https://theaihub-tools.github.io/all-tools/rotate-pdf-banner.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Free Online Rotate PDF Tool | The AI Hub Tools" />
+    <meta name="twitter:description" content="Rotate all pages or individual pages of a PDF securely in your browser with live preview." />
+    <meta name="twitter:image" content="https://theaihub-tools.github.io/all-tools/rotate-pdf-banner.jpg" />
+
+    <!-- Client-side PDF & Preview Libraries -->
+    <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js" crossorigin="anonymous"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" crossorigin="anonymous"></script>
+
+    <style>
+        * {
+          box-sizing: border-box;
+          font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+          /* Prevent text selection theft */
+          -webkit-user-select: none;
+          -moz-user-select: none;
+          -ms-user-select: none;
+          user-select: none;
+        }
+
+        /* Allow typing and selection in inputs */
+        input, textarea {
+          -webkit-user-select: auto !important;
+          -moz-user-select: auto !important;
+          user-select: auto !important;
+        }
+
+        body { background: #f0f2f5; margin: 0; padding: 20px 10px; color: #2d3748; }
+        html.in-iframe-mode, html.in-iframe-mode body { padding: 8px !important; overflow: hidden !important; background: transparent !important; }
+
+        .main-container { max-width: 850px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; }
+
+        .card { background: #ffffff; max-width: 560px; width: 100%; padding: 24px; border-radius: 14px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); text-align: center; margin-bottom: 30px; }
+        h1 { font-size: 22px; color: #1a202c; margin-top: 0; margin-bottom: 6px; }
+        p.subtitle { color: #4a5568; font-size: 13px; margin-top: 0; margin-bottom: 20px; }
+
+        label { display: block; text-align: left; font-size: 13px; font-weight: bold; margin-bottom: 6px; color: #2d3748; }
+        input[type="file"],
+        input[type="text"],
+        select {
+            width: 100%;
+            padding: 11px 12px;
+            border: 1px solid #cbd5e0;
+            border-radius: 8px;
+            font-size: 14px;
+            margin-bottom: 14px;
+            outline: none;
+            transition: 0.2s;
+            background: #ffffff;
+            color: #2d3748;
+        }
+        input[type="file"]:focus,
+        input[type="text"]:focus,
+        select:focus {
+            border-color: #3182ce;
+            box-shadow: 0 0 0 3px rgba(49, 130, 206, 0.15);
+        }
+
+        .file-info-box {
+            display: none;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 10px 12px;
+            margin-bottom: 14px;
+            text-align: left;
+            font-size: 13px;
+            color: #334155;
+        }
+
+        .smart-tip-box {
+            display: none;
+            background: #ebf8ff;
+            border-left: 4px solid #3182ce;
+            border-radius: 6px;
+            padding: 8px 11px;
+            margin-bottom: 14px;
+            text-align: left;
+            font-size: 12px;
+            color: #2c5282;
+        }
+
+        .status-banner {
+            display: none;
+            font-size: 12px;
+            font-weight: 600;
+            padding: 9px 11px;
+            border-radius: 7px;
+            margin-bottom: 12px;
+            text-align: left;
+            background: #edf2f7;
+            color: #2d3748;
+            line-height: 1.45;
+        }
+
+        .progress-track {
+            display: none;
+            width: 100%;
+            height: 7px;
+            background: #e2e8f0;
+            border-radius: 999px;
+            overflow: hidden;
+            margin-bottom: 12px;
+        }
+        .progress-bar-fill {
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(90deg, #3182ce, #2b6cb0);
+            transition: width 0.18s ease;
+        }
+
+        /* Batch Presets & Page Rotation Cards */
+        .rotate-workspace {
+            display: none;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 10px;
+            margin-bottom: 14px;
+            text-align: left;
+        }
+        .preset-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 10px;
+        }
+        .preset-btn {
+            padding: 5px 9px;
+            font-size: 11px;
+            font-weight: 600;
+            border-radius: 5px;
+            border: 1px solid #cbd5e0;
+            background: #ffffff;
+            color: #2d3748;
+            cursor: pointer;
+            transition: 0.15s;
+        }
+        .preset-btn:hover:not(:disabled) {
+            background: #ebf8ff;
+            border-color: #3182ce;
+            color: #2b6cb0;
+        }
+        .preset-btn.smart-fix-btn {
+            background: #2b6cb0;
+            border-color: #2b6cb0;
+            color: #ffffff;
+        }
+        .preset-btn.smart-fix-btn:hover:not(:disabled) {
+            background: #1e4e8c;
+            color: #ffffff;
+        }
+        .preset-btn:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+        .pages-rotate-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(128px, 1fr));
+            gap: 8px;
+            max-height: 255px;
+            overflow-y: auto;
+            padding: 4px 2px;
+        }
+        .page-rot-card {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            padding: 7px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+        }
+        .page-rot-card.modified {
+            border-color: #3182ce;
+            background: #f0f9ff;
+        }
+        .page-thumb-frame {
+            width: 100%;
+            height: 92px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #f1f5f9;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+        .page-thumb-frame canvas {
+            max-width: 82px;
+            max-height: 82px;
+            transition: transform 0.2s ease;
+        }
+        .page-rot-label {
+            font-size: 11px;
+            font-weight: 700;
+            color: #1e293b;
+        }
+        .page-rot-actions {
+            display: flex;
+            gap: 4px;
+            width: 100%;
+            justify-content: center;
+        }
+        .mini-rot-btn {
+            padding: 3px 7px;
+            font-size: 11px;
+            font-weight: 700;
+            border-radius: 4px;
+            border: 1px solid #cbd5e1;
+            background: #f8fafc;
+            color: #2d3748;
+            cursor: pointer;
+        }
+        .mini-rot-btn:hover {
+            background: #ebf8ff;
+            border-color: #3182ce;
+            color: #2b6cb0;
+        }
+
+        .range-apply-box {
+            display: none;
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 9px;
+            margin-bottom: 10px;
+        }
+        .range-apply-row {
+            display: flex;
+            gap: 6px;
+            align-items: center;
+        }
+        .range-apply-row input {
+            flex: 1;
+            margin-bottom: 0;
+            padding: 8px 10px;
+            font-size: 13px;
+        }
+        .range-apply-row select {
+            width: auto;
+            margin-bottom: 0;
+            padding: 8px 9px;
+            font-size: 12px;
+        }
+
+        .action-row-main {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+        button.btn-calc { flex: 1; background: #3182ce; color: white; border: none; border-radius: 8px; padding: 12px; font-size: 15px; font-weight: bold; cursor: pointer; transition: 0.2s; }
+        button.btn-calc:hover { background: #2b6cb0; }
+        button.btn-calc:disabled { background: #a0aec0; cursor: not-allowed; }
+        button.btn-reset {
+            background: #edf2f7;
+            color: #2d3748;
+            border: 1px solid #cbd5e0;
+            border-radius: 8px;
+            padding: 12px 14px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        button.btn-reset:hover { background: #e2e8f0; }
+
+        #result { display: none; margin-top: 20px; padding: 16px; background: #ebf8ff; border: 1px solid #bee3f8; border-radius: 10px; text-align: left; }
+        .res-title { font-size: 14px; color: #2b6cb0; font-weight: bold; margin-bottom: 8px; }
+        .res-value { font-size: 14px; color: #2d3748; line-height: 1.6; }
+
+        .download-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #ffffff;
+            border: 1px solid #bee3f8;
+            border-radius: 8px;
+            padding: 10px 12px;
+            font-size: 13px;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        .btn-dl {
+            background: #2f855a;
+            color: #ffffff;
+            text-decoration: none;
+            padding: 7px 14px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+        .btn-dl:hover { background: #276749; }
+
+        .share-actions {
+            display: flex;
+            gap: 8px;
+            margin-top: 12px;
+        }
+        .btn-share-mini {
+            flex: 1;
+            padding: 7px 10px;
+            border: 1px solid #cbd5e0;
+            background: #fff;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+            color: #2d3748;
+            transition: 0.2s;
+        }
+        .btn-share-mini:hover { background: #edf2f7; }
+
+        .seo-text { text-align: left; font-size: 12px; color: #718096; margin-top: 25px; border-top: 1px solid #edf2f7; padding-top: 15px; }
+
+        .content-section { width: 100%; padding: 24px; border-radius: 12px; background: #ffffff; border: 1px solid #e2e8f0; line-height: 1.7; box-shadow: 0 2px 8px rgba(0,0,0,0.04); margin-bottom: 30px; }
+        .content-section h2 { font-size: 1.3rem; margin-top: 0; color: #1a202c; }
+        .content-section h3 { font-size: 1.1rem; margin-top: 22px; color: #2b6cb0; }
+        .content-section ol { padding-left: 20px; }
+        .faq-item { margin-bottom: 15px; }
+        .faq-item strong { color: #2d3748; }
+
+        footer { width: 100%; text-align: center; padding: 25px 15px; border-top: 1px solid #e0e0e0; background-color: #f8f9fa; font-family: Arial, sans-serif; font-size: 14px; line-height: 1.8; }
+
+        /* Social Share Buttons Styles */
+        .social-share-wrap {
+            margin-top: 16px;
+            padding-top: 14px;
+            border-top: 1px solid #edf2f7;
+        }
+        .social-share-title {
+            font-size: 13px;
+            font-weight: 700;
+            color: #4a5568;
+            margin-bottom: 10px;
+            text-align: left;
+        }
+        .social-share-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .share-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 7px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            color: #ffffff;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            transition: opacity 0.2s ease, transform 0.1s ease;
+        }
+        .share-btn:hover {
+            opacity: 0.9;
+            transform: translateY(-1px);
+        }
+        .share-whatsapp { background-color: #25D366; }
+        .share-facebook { background-color: #1877F2; }
+        .share-twitter { background-color: #000000; }
+        .share-telegram { background-color: #229ED9; }
+        .share-linkedin { background-color: #0A66C2; }
+        .share-copy { background-color: #4B5563; }
+
+        /* === iFrame Clean Mode (When embedded on external sites) === */
+        .in-iframe-mode body {
+          background: transparent !important;
+          padding: 8px !important;
+          margin: 0 !important;
+          overflow-y: hidden !important;
+        }
+        .in-iframe-mode .main-container {
+          max-width: 100% !important;
+          width: 100% !important;
+        }
+        .in-iframe-mode .card {
+          box-shadow: none !important;
+          border: 1px solid #e2e8f0 !important;
+          max-width: 100% !important;
+          margin-bottom: 0 !important;
+          padding: 16px !important;
+        }
+        .in-iframe-mode .content-section,
+        .in-iframe-mode footer,
+        .in-iframe-mode .container,
+        .in-iframe-mode .social-share-wrap,
+        .in-iframe-mode #auto-embed-generator {
+          display: none !important;
+        }
+    </style>
+</head>
+<body>
+
+<div class="main-container">
+
+    <div class="card" id="mainToolCard">
+        <h1>Rotate PDF Online</h1>
+        <p class="subtitle">Rotate all pages or individual pages by 90°, 180°, or 270° with live page preview</p>
+
+        <div id="statusBanner" class="status-banner"></div>
+        <div id="progressTrack" class="progress-track">
+            <div id="progressBarFill" class="progress-bar-fill"></div>
+        </div>
+
+        <label for="pdfFile">Select a PDF File (Max 100 MB recommended):</label>
+        <input type="file" id="pdfFile" accept="application/pdf,.pdf" onchange="handlePdfSelect(event)">
+
+        <div id="fileInfoBox" class="file-info-box"></div>
+        <div id="smartTipBox" class="smart-tip-box"></div>
+
+        <div id="rotateWorkspace" class="rotate-workspace">
+            <div class="preset-row">
+                <button type="button" class="preset-btn smart-fix-btn" onclick="smartAutoFixPages()">⚡ Smart Fix</button>
+                <button type="button" class="preset-btn" onclick="rotateAllPages(90)">↻ All +90°</button>
+                <button type="button" class="preset-btn" onclick="rotateAllPages(270)">↺ All -90°</button>
+                <button type="button" class="preset-btn" onclick="rotateAllPages(180)">↻ All 180°</button>
+                <button type="button" class="preset-btn" onclick="autoNormalizeOrientation('landscape')">↔ Landscape</button>
+                <button type="button" class="preset-btn" onclick="autoNormalizeOrientation('portrait')">↕ Portrait</button>
+                <button type="button" class="preset-btn" onclick="toggleRangeApplyBox()">🎯 Range</button>
+                <button type="button" id="undoRotateBtn" class="preset-btn" onclick="undoRotationStep()" disabled>↩ Undo</button>
+                <button type="button" class="preset-btn" onclick="resetAllRotations()">↺ Reset</button>
+            </div>
+
+            <div id="rangeApplyBox" class="range-apply-box">
+                <label for="rangePagesInput" style="margin-bottom: 6px;">Rotate Specific Pages (e.g. 1-3, 5):</label>
+                <div class="range-apply-row">
+                    <input type="text" id="rangePagesInput" placeholder="1-3, 5">
+                    <select id="rangeAngleSelect">
+                        <option value="90">+90° CW</option>
+                        <option value="270">-90° CCW</option>
+                        <option value="180">180°</option>
+                    </select>
+                    <button type="button" class="preset-btn" style="padding: 8px 10px;" onclick="applyAngleToRange()">Apply</button>
+                </div>
+            </div>
+
+            <div id="pagesRotateGrid" class="pages-rotate-grid"></div>
+        </div>
+
+        <label for="customPrefix">Output PDF File Name (Optional):</label>
+        <input type="text" id="customPrefix" maxlength="60" placeholder="Default: original-rotated">
+
+        <div class="action-row-main">
+            <button class="btn-calc" id="rotateBtn" onclick="saveRotatedPdf()">Save & Download Rotated PDF</button>
+            <button type="button" class="btn-reset" onclick="resetToolState()" title="Reset Tool (Esc)">↺ Reset</button>
+        </div>
+
+        <div id="result">
+            <div class="res-title">Rotated PDF Ready:</div>
+            <div class="res-value" id="rotateSummary"></div>
+            <div id="downloadContainer"></div>
+
+            <div class="share-actions">
+                <button class="btn-share-mini" onclick="copyRotateSummary()">📋 Copy Summary</button>
+                <button class="btn-share-mini" onclick="shareResultWhatsApp()">💬 Share on WhatsApp</button>
+            </div>
+        </div>
+
+        <!-- Comprehensive Social Share Buttons -->
+        <div class="social-share-wrap" id="socialShareSection">
+            <div class="social-share-title">🔗 Share this tool:</div>
+            <div class="social-share-buttons">
+                <a href="#" class="share-btn share-whatsapp" onclick="shareToPlatform('whatsapp'); return false;">💬 WhatsApp</a>
+                <a href="#" class="share-btn share-facebook" onclick="shareToPlatform('facebook'); return false;">📘 Facebook</a>
+                <a href="#" class="share-btn share-twitter" onclick="shareToPlatform('twitter'); return false;">✖ Twitter / X</a>
+                <a href="#" class="share-btn share-telegram" onclick="shareToPlatform('telegram'); return false;">✈ Telegram</a>
+                <a href="#" class="share-btn share-linkedin" onclick="shareToPlatform('linkedin'); return false;">💼 LinkedIn</a>
+                <button class="share-btn share-copy" onclick="copyPageLink(this);">📋 Copy Link</button>
+            </div>
+        </div>
+
+        <div class="seo-text">
+            <strong>Key Features:</strong>
+            <ul>
+                <li>Rotate entire PDFs or individual pages by 90°, 180°, or 270°</li>
+                <li>Smart Fix, live page thumbnail preview, Undo history, and orientation normalization</li>
+                <li>100% browser-based processing — your PDF never leaves your device</li>
+                <li>Fast, private, and free online PDF utility</li>
+            </ul>
+        </div>
+
+        <!-- Automatic "Copy Embed Code" Box -->
+        <div id="auto-embed-generator"></div>
+    </div>
+
+    <!-- SEO Content Section -->
+    <section class="content-section">
+        <h2>Online Rotate PDF Tool — The AI Hub Tools</h2>
+        <p>The free Online Rotate PDF Tool by The AI Hub Tools lets you fix sideways or upside-down PDF pages in seconds. Rotate every page at once or adjust individual pages with live visual thumbnails right inside your browser.</p>
+
+        <h3>How to Use This Tool</h3>
+        <ol>
+            <li><strong>Select Your PDF:</strong> Choose a PDF document from your device.</li>
+            <li><strong>Rotate Pages:</strong> Use Smart Fix, quick batch buttons (All +90°, -90°, 180°), or rotate individual page cards.</li>
+            <li><strong>Save Rotated PDF:</strong> Click "Save & Download Rotated PDF" to download your updated document.</li>
+        </ol>
+
+        <h3>Frequently Asked Questions (FAQs)</h3>
+
+        <div class="faq-item">
+            <p><strong>1. Are my PDF files uploaded to a server?</strong><br>
+            No. All PDF rotation happens locally inside your browser using client-side JavaScript.</p>
+        </div>
+
+        <div class="faq-item">
+            <p><strong>2. Can I rotate only one or two pages in a PDF?</strong><br>
+            Yes! Each page card has its own rotation buttons, and you can also target custom page ranges.</p>
+        </div>
+
+        <div class="faq-item">
+            <p><strong>3. Does rotating change my original PDF file?</strong><br>
+            No. Your original file stays untouched and a new rotated PDF is generated for download.</p>
+        </div>
+
+        <div class="faq-item">
+            <p><strong>4. Is this Rotate PDF tool free?</strong><br>
+            Yes, it is completely free to use with no sign-up required.</p>
+        </div>
+    </section>
+
+</div>
+
+<footer style="text-align: center; padding: 25px 15px; border-top: 1px solid #e0e0e0; margin-top: 30px; background-color: #f8f9fa; font-family: Arial, sans-serif; font-size: 14px; line-height: 1.8;">
+    <p style="margin: 0 0 10px 0; color: #555;">
+        &copy; 2026 <strong>The AI Hub Tools</strong>. All rights reserved.
+    </p>
+    <p style="margin: 0;">
+        <a href="index.html" style="color: #007bff; text-decoration: none; margin: 0 8px;">Home</a> |
+        <a href="about.html" style="color: #007bff; text-decoration: none; margin: 0 8px;">About Us</a> |
+        <a href="contact.html" style="color: #007bff; text-decoration: none; margin: 0 8px;">Contact Us</a> |
+        <a href="privacy-policy.html" style="color: #007bff; text-decoration: none; margin: 0 8px;">Privacy Policy</a> |
+        <a href="terms.html" style="color: #007bff; text-decoration: none; margin: 0 8px;">Terms & Conditions</a>
+    </p>
+</footer>
+
+<script>
+    if (window.pdfjsLib && window.pdfjsLib.GlobalWorkerOptions) {
+        window.pdfjsLib.GlobalWorkerOptions.workerSrc =
+            "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+    }
+
+    var ROTATE_LIMITS = Object.freeze({
+        MAX_FILE_BYTES: 100 * 1024 * 1024, // 100 MB safety cap
+        MAX_PREVIEW_THUMBS: 60
+    });
+
+    var loadedPdfBytes = null;
+    var cachedPdfLibDoc = null;
+    var loadedPdfName = "document";
+    var loadedPageCount = 0;
+    var pageAngles = []; // added angle per page (0, 90, 180, 270)
+    var rotationHistory = [];
+    var pageDimsList = []; // { width, height, baseAngle }
+    var generatedBlobUrl = null;
+    var lastRotateSummary = "";
+
+    document.addEventListener("DOMContentLoaded", function() {
+        document.addEventListener("keydown", function(e) {
+            if ((e.ctrlKey || e.metaKey) && e.key === "Enter") {
+                e.preventDefault();
+                saveRotatedPdf();
+            } else if (e.key === "Escape") {
+                resetToolState();
+            }
+        });
+        window.addEventListener("beforeunload", cleanupBlobUrl);
+        window.addEventListener("error", function() {
+            setProgress(0, false);
+            var btn = document.getElementById("rotateBtn");
+            if (btn) {
+                btn.disabled = false;
+                btn.textContent = "Save & Download Rotated PDF";
+            }
+        });
+        verifyCoreDomIntegrity();
+    });
+
+    function verifyCoreDomIntegrity() {
+        var card = document.getElementById("mainToolCard");
+        var btn = document.getElementById("rotateBtn");
+        if (!card || !btn) {
+            showStatus("Integrity warning: Core tool elements missing.", "warn");
+        }
+    }
+
+    function pushRotationHistory() {
+        rotationHistory.push(pageAngles.slice());
+        if (rotationHistory.length > 25) rotationHistory.shift();
+        syncUndoButton();
+    }
+
+    function syncUndoButton() {
+        var undoBtn = document.getElementById("undoRotateBtn");
+        if (undoBtn) undoBtn.disabled = rotationHistory.length === 0;
+    }
+
+    function undoRotationStep() {
+        if (rotationHistory.length === 0) return;
+        pageAngles = rotationHistory.pop();
+        syncUndoButton();
+        syncAllThumbTransforms();
+        showStatus("Reverted last rotation step.", "ok");
+    }
+
+    function showStatus(message, type) {
+        var banner = document.getElementById("statusBanner");
+        if (!banner) return;
+        if (!message) {
+            banner.style.display = "none";
+            banner.textContent = "";
+            return;
+        }
+        banner.style.display = "block";
+        banner.textContent = message;
+        if (type === "error") {
+            banner.style.background = "#fed7d7";
+            banner.style.color = "#9b2c2c";
+        } else if (type === "warn") {
+            banner.style.background = "#fefcbf";
+            banner.style.color = "#744210";
+        } else {
+            banner.style.background = "#e6fffa";
+            banner.style.color = "#234e52";
+        }
+        syncParentIframeHeight();
+    }
+
+    function setProgress(pct, visible) {
+        var track = document.getElementById("progressTrack");
+        var fill = document.getElementById("progressBarFill");
+        if (!track || !fill) return;
+        track.style.display = visible ? "block" : "none";
+        fill.style.width = Math.max(0, Math.min(100, pct)) + "%";
+    }
+
+    function yieldToUi() {
+        return new Promise(function(resolve) { setTimeout(resolve, 0); });
+    }
+
+    function syncParentIframeHeight() {
+        if (window.self !== window.top && typeof window.__sendHeightToParent === "function") {
+            setTimeout(window.__sendHeightToParent, 40);
+            setTimeout(window.__sendHeightToParent, 180);
+        }
+    }
+
+    function sanitizeFileBaseName(rawName) {
+        var cleaned = String(rawName || "document")
+            .replace(/\.pdf$/i, "")
+            .replace(/[^a-zA-Z0-9_-]+/g, "-")
+            .replace(/^-+|-+$/g, "");
+        return cleaned.slice(0, 50) || "document";
+    }
+
+    function escapeHtml(str) {
+        return String(str)
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;");
+    }
+
+    function hasPdfHeader(uint8Arr) {
+        if (!uint8Arr || uint8Arr.length < 5) return false;
+        var limit = Math.min(uint8Arr.length - 4, 1024);
+        for (var i = 0; i < limit; i++) {
+            if (
+                uint8Arr[i] === 0x25 &&
+                uint8Arr[i + 1] === 0x50 &&
+                uint8Arr[i + 2] === 0x44 &&
+                uint8Arr[i + 3] === 0x46 &&
+                uint8Arr[i + 4] === 0x2D
+            ) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    function cleanupBlobUrl() {
+        if (generatedBlobUrl) {
+            URL.revokeObjectURL(generatedBlobUrl);
+            generatedBlobUrl = null;
+        }
+    }
+
+    function resetToolState() {
+        cleanupBlobUrl();
+        loadedPdfBytes = null;
+        cachedPdfLibDoc = null;
+        loadedPdfName = "document";
+        loadedPageCount = 0;
+        pageAngles = [];
+        rotationHistory = [];
+        pageDimsList = [];
+        lastRotateSummary = "";
+        syncUndoButton();
+        var fileInput = document.getElementById("pdfFile");
+        if (fileInput) fileInput.value = "";
+        var prefixInput = document.getElementById("customPrefix");
+        if (prefixInput) prefixInput.value = "";
+        var rangeInput = document.getElementById("rangePagesInput");
+        if (rangeInput) rangeInput.value = "";
+        document.getElementById("fileInfoBox").style.display = "none";
+        document.getElementById("smartTipBox").style.display = "none";
+        document.getElementById("rotateWorkspace").style.display = "none";
+        document.getElementById("rangeApplyBox").style.display = "none";
+        document.getElementById("pagesRotateGrid").innerHTML = "";
+        document.getElementById("result").style.display = "none";
+        document.getElementById("downloadContainer").innerHTML = "";
+        setProgress(0, false);
+        showStatus("Tool reset cleanly.", "ok");
+        syncParentIframeHeight();
+    }
+
+    function toggleRangeApplyBox() {
+        var box = document.getElementById("rangeApplyBox");
+        if (!box) return;
+        box.style.display = (box.style.display === "block") ? "none" : "block";
+        syncParentIframeHeight();
+    }
+
+    function parseRangeIndices(rangeStr, maxPages) {
+        var list = [];
+        var seen = new Set();
+        var parts = rangeStr.split(",");
+        for (var i = 0; i < parts.length; i++) {
+            var token = parts[i].trim();
+            if (!token) continue;
+            if (token.indexOf("-") !== -1) {
+                var bounds = token.split("-");
+                if (bounds.length !== 2) return null;
+                var start = parseInt(bounds[0].trim(), 10);
+                var end = parseInt(bounds[1].trim(), 10);
+                if (isNaN(start) || isNaN(end) || start < 1 || end < start || end > maxPages) return null;
+                for (var p = start; p <= end; p++) {
+                    var idx = p - 1;
+                    if (!seen.has(idx)) { seen.add(idx); list.push(idx); }
+                }
+            } else {
+                var single = parseInt(token, 10);
+                if (isNaN(single) || single < 1 || single > maxPages) return null;
+                var sIdx = single - 1;
+                if (!seen.has(sIdx)) { seen.add(sIdx); list.push(sIdx); }
+            }
+        }
+        return list;
+    }
+
+    function applyAngleToRange() {
+        if (!loadedPageCount) return;
+        var raw = document.getElementById("rangePagesInput").value.trim();
+        var angleVal = parseInt(document.getElementById("rangeAngleSelect").value, 10) || 90;
+        var indices = parseRangeIndices(raw, loadedPageCount);
+        if (!indices || indices.length === 0) {
+            showStatus("Invalid page range! Enter pages between 1 and " + loadedPageCount + ".", "error");
+            return;
+        }
+        pushRotationHistory();
+        indices.forEach(function(idx) {
+            pageAngles[idx] = ((pageAngles[idx] || 0) + angleVal) % 360;
+        });
+        syncAllThumbTransforms();
+        showStatus("Applied +" + angleVal + "° to " + indices.length + " page(s).", "ok");
+    }
+
+    function smartAutoFixPages() {
+        if (!loadedPageCount || pageDimsList.length === 0) return;
+        var land = 0;
+        var port = 0;
+        pageDimsList.forEach(function(d) {
+            if (d.width > d.height) land++;
+            else port++;
+        });
+        if (land > port && land === pageDimsList.length) {
+            rotateAllPages(90);
+            showStatus("Smart Fix: Rotated all Landscape pages +90° to Portrait.", "ok");
+        } else if (land > 0 && port > 0) {
+            autoNormalizeOrientation("portrait");
+        } else {
+            rotateAllPages(90);
+        }
+    }
+
+    function analyzeSmartOrientationTip() {
+        var tipBox = document.getElementById("smartTipBox");
+        if (!tipBox || pageDimsList.length === 0) return;
+        var land = 0;
+        var port = 0;
+        pageDimsList.forEach(function(d) {
+            if (d.width > d.height) land++;
+            else port++;
+        });
+        if (land > 0 && port > 0) {
+            tipBox.innerHTML = "<strong>Smart Tip:</strong> Mixed layout detected (" + port + " Portrait, " + land + " Landscape). Click <strong>⚡ Smart Fix</strong> or <strong>↕ Portrait</strong> to align pages.";
+        } else if (land === pageDimsList.length) {
+            tipBox.innerHTML = "<strong>Smart Tip:</strong> All pages are Landscape — click <strong>⚡ Smart Fix</strong> or <strong>All +90°</strong> to rotate.";
+        } else {
+            tipBox.innerHTML = "<strong>Smart Tip:</strong> Click ↻ / ↺ on any page card, or use <strong>Undo</strong> to revert changes anytime.";
+        }
+        tipBox.style.display = "block";
+    }
+
+    async function handlePdfSelect(event) {
+        var file = event.target.files && event.target.files[0];
+        var infoBox = document.getElementById("fileInfoBox");
+        cleanupBlobUrl();
+        cachedPdfLibDoc = null;
+        document.getElementById("result").style.display = "none";
+        showStatus("", "");
+        setProgress(0, false);
+
+        if (!file) {
+            resetToolState();
+            return;
+        }
+
+        if (file.size <= 0 || file.size > ROTATE_LIMITS.MAX_FILE_BYTES) {
+            event.target.value = "";
+            showStatus("File size invalid or exceeds 100 MB limit.", "error");
+            return;
+        }
+
+        loadedPdfName = sanitizeFileBaseName(file.name);
+        setProgress(20, true);
+        var buf = await file.arrayBuffer();
+        var bytes = new Uint8Array(buf);
+
+        if (!hasPdfHeader(bytes)) {
+            event.target.value = "";
+            setProgress(0, false);
+            showStatus("Invalid PDF signature. Please select a valid PDF file.", "error");
+            return;
+        }
+
+        loadedPdfBytes = bytes;
+
+        try {
+            cachedPdfLibDoc = await PDFLib.PDFDocument.load(loadedPdfBytes, { ignoreEncryption: true });
+            if (cachedPdfLibDoc.isEncrypted) {
+                loadedPdfBytes = null;
+                cachedPdfLibDoc = null;
+                setProgress(0, false);
+                showStatus("This PDF is encrypted/password-protected. Please unlock it first.", "warn");
+                return;
+            }
+
+            loadedPageCount = cachedPdfLibDoc.getPageCount();
+            pageAngles = [];
+            rotationHistory = [];
+            pageDimsList = [];
+            syncUndoButton();
+
+            var pages = cachedPdfLibDoc.getPages();
+            for (var i = 0; i < pages.length; i++) {
+                pageAngles.push(0);
+                var sz = pages[i].getSize();
+                pageDimsList.push({
+                    width: sz.width,
+                    height: sz.height,
+                    baseAngle: pages[i].getRotation().angle || 0
+                });
+            }
+
+            var sizeKb = (file.size / 1024).toFixed(1);
+            infoBox.innerHTML =
+                "<strong>File:</strong> " + escapeHtml(file.name) + "<br>" +
+                "<strong>Total Pages:</strong> " + loadedPageCount + " | <strong>Size:</strong> " + sizeKb + " KB";
+            infoBox.style.display = "block";
+            analyzeSmartOrientationTip();
+
+            await buildRotationCardsAndThumbnails();
+            setProgress(100, true);
+            setTimeout(function() { setProgress(0, false); }, 500);
+            showStatus("PDF loaded (" + loadedPageCount + " page(s) ready to rotate).", "ok");
+            syncParentIframeHeight();
+        } catch (err) {
+            loadedPdfBytes = null;
+            cachedPdfLibDoc = null;
+            setProgress(0, false);
+            showStatus("Could not open PDF. It may be password-protected or corrupted.", "error");
+        }
+    }
+
+    async function buildRotationCardsAndThumbnails() {
+        var workspace = document.getElementById("rotateWorkspace");
+        var grid = document.getElementById("pagesRotateGrid");
+        if (!workspace || !grid) return;
+
+        grid.innerHTML = "";
+        var thumbLimit = Math.min(loadedPageCount, ROTATE_LIMITS.MAX_PREVIEW_THUMBS);
+        var loadingTask = null;
+        var pdfJsDoc = null;
+
+        try {
+            if (window.pdfjsLib) {
+                loadingTask = window.pdfjsLib.getDocument({ data: loadedPdfBytes.slice(0) });
+                pdfJsDoc = await loadingTask.promise;
+            }
+        } catch (e) {
+            pdfJsDoc = null;
+        }
+
+        for (var i = 0; i < loadedPageCount; i++) {
+            var card = document.createElement("div");
+            card.className = "page-rot-card";
+            card.id = "rotPageCard_" + i;
+
+            var frame = document.createElement("div");
+            frame.className = "page-thumb-frame";
+
+            var canvas = document.createElement("canvas");
+            canvas.id = "rotThumbCanvas_" + i;
+
+            if (pdfJsDoc && i < thumbLimit) {
+                try {
+                    var pg = await pdfJsDoc.getPage(i + 1);
+                    var vp = pg.getViewport({ scale: 0.22 });
+                    canvas.width = Math.max(1, Math.floor(vp.width));
+                    canvas.height = Math.max(1, Math.floor(vp.height));
+                    await pg.render({ canvasContext: canvas.getContext("2d"), viewport: vp }).promise;
+                } catch (err) {
+                    canvas.width = 48;
+                    canvas.height = 64;
+                }
+            } else {
+                canvas.width = 48;
+                canvas.height = 64;
+            }
+
+            frame.appendChild(canvas);
+
+            var lbl = document.createElement("div");
+            lbl.className = "page-rot-label";
+            lbl.id = "rotPageLabel_" + i;
+            lbl.textContent = "Page " + (i + 1) + " (0°)";
+
+            var btnRow = document.createElement("div");
+            btnRow.className = "page-rot-actions";
+            btnRow.innerHTML =
+                '<button type="button" class="mini-rot-btn" title="Rotate -90°" onclick="rotateSinglePage(' + i + ', 270)">↺</button>' +
+                '<button type="button" class="mini-rot-btn" title="Rotate +90°" onclick="rotateSinglePage(' + i + ', 90)">↻</button>' +
+                '<button type="button" class="mini-rot-btn" title="Rotate 180°" onclick="rotateSinglePage(' + i + ', 180)">180°</button>';
+
+            card.appendChild(frame);
+            card.appendChild(lbl);
+            card.appendChild(btnRow);
+            grid.appendChild(card);
+
+            if ((i + 1) % 8 === 0) {
+                setProgress(25 + Math.round(((i + 1) / loadedPageCount) * 70), true);
+                await yieldToUi();
+            }
+        }
+
+        try { if (pdfJsDoc) await pdfJsDoc.destroy(); } catch (e) {}
+        try { if (loadingTask) await loadingTask.destroy(); } catch (e) {}
+
+        workspace.style.display = "block";
+        syncAllThumbTransforms();
+        syncParentIframeHeight();
+    }
+
+    function syncAllThumbTransforms() {
+        for (var i = 0; i < loadedPageCount; i++) {
+            var angle = ((pageAngles[i] || 0) % 360 + 360) % 360;
+            var canvas = document.getElementById("rotThumbCanvas_" + i);
+            var lbl = document.getElementById("rotPageLabel_" + i);
+            var card = document.getElementById("rotPageCard_" + i);
+            if (canvas) {
+                canvas.style.transform = "rotate(" + angle + "deg)";
+            }
+            if (card) {
+                if (angle > 0) card.classList.add("modified");
+                else card.classList.remove("modified");
+            }
+            if (lbl) {
+                lbl.textContent = "Page " + (i + 1) + (angle ? " (+" + angle + "°)" : " (0°)");
+            }
+        }
+    }
+
+    function rotateSinglePage(idx, deltaDeg) {
+        if (idx < 0 || idx >= loadedPageCount) return;
+        pushRotationHistory();
+        pageAngles[idx] = ((pageAngles[idx] || 0) + deltaDeg) % 360;
+        syncAllThumbTransforms();
+    }
+
+    function rotateAllPages(deltaDeg) {
+        if (!loadedPageCount) return;
+        pushRotationHistory();
+        for (var i = 0; i < loadedPageCount; i++) {
+            pageAngles[i] = ((pageAngles[i] || 0) + deltaDeg) % 360;
+        }
+        syncAllThumbTransforms();
+        showStatus("Rotated all " + loadedPageCount + " page(s) by +" + deltaDeg + "°.", "ok");
+    }
+
+    function autoNormalizeOrientation(desired) {
+        if (!loadedPageCount || pageDimsList.length === 0) return;
+        pushRotationHistory();
+        var changed = 0;
+        for (var i = 0; i < loadedPageCount; i++) {
+            var info = pageDimsList[i];
+            var totalAngle = ((info.baseAngle + (pageAngles[i] || 0)) % 360 + 360) % 360;
+            var isRotated90or270 = (totalAngle === 90 || totalAngle === 270);
+            var effW = isRotated90or270 ? info.height : info.width;
+            var effH = isRotated90or270 ? info.width : info.height;
+
+            if (desired === "landscape" && effW < effH) {
+                pageAngles[i] = ((pageAngles[i] || 0) + 90) % 360;
+                changed++;
+            } else if (desired === "portrait" && effW > effH) {
+                pageAngles[i] = ((pageAngles[i] || 0) + 90) % 360;
+                changed++;
+            }
+        }
+        syncAllThumbTransforms();
+        showStatus("Normalized " + changed + " page(s) toward " + desired + " layout.", "ok");
+    }
+
+    function resetAllRotations() {
+        if (!loadedPageCount) return;
+        pushRotationHistory();
+        for (var i = 0; i < loadedPageCount; i++) {
+            pageAngles[i] = 0;
+        }
+        syncAllThumbTransforms();
+        showStatus("All page rotation angles reset to 0°.", "ok");
+    }
+
+    async function saveRotatedPdf() {
+        if (!loadedPdfBytes || loadedPageCount < 1) {
+            showStatus("Please select a valid PDF file first.", "error");
+            return;
+        }
+
+        var btn = document.getElementById("rotateBtn");
+        var customRaw = document.getElementById("customPrefix").value.trim();
+        var outFileName = sanitizeFileBaseName(customRaw || (loadedPdfName + "-rotated")) + ".pdf";
+
+        cleanupBlobUrl();
+
+        try {
+            btn.disabled = true;
+            btn.textContent = "Rotating...";
+            setProgress(25, true);
+            showStatus("Applying rotation angles & saving PDF...", "ok");
+
+            var pdfDoc = cachedPdfLibDoc || await PDFLib.PDFDocument.load(loadedPdfBytes);
+            var pages = pdfDoc.getPages();
+            var rotatedPagesCount = 0;
+
+            for (var i = 0; i < pages.length; i++) {
+                var addDeg = ((pageAngles[i] || 0) % 360 + 360) % 360;
+                if (addDeg > 0) {
+                    var currentDeg = pages[i].getRotation().angle || 0;
+                    pages[i].setRotation(PDFLib.degrees((currentDeg + addDeg) % 360));
+                    rotatedPagesCount++;
+                }
+            }
+
+            setProgress(75, true);
+            var outBytes = await pdfDoc.save({ useObjectStreams: true });
+            var blob = new Blob([outBytes], { type: "application/pdf" });
+            generatedBlobUrl = URL.createObjectURL(blob);
+            var kbSize = (outBytes.byteLength / 1024).toFixed(1);
+
+            document.getElementById("rotateSummary").innerHTML =
+                "Updated <strong>" + rotatedPagesCount + "</strong> of <strong>" + pages.length + "</strong> page(s) in <strong>" + escapeHtml(outFileName) + "</strong> (" + kbSize + " KB).";
+
+            document.getElementById("downloadContainer").innerHTML =
+                '<div class="download-item">' +
+                    '<span>📄 ' + escapeHtml(outFileName) + ' (' + kbSize + ' KB)</span>' +
+                    '<a class="btn-dl" href="' + generatedBlobUrl + '" download="' + escapeHtml(outFileName) + '" rel="noopener noreferrer">⬇ Download PDF</a>' +
+                '</div>';
+
+            lastRotateSummary = "Rotated " + rotatedPagesCount + " PDF page(s) using The AI Hub Tools: " + window.location.href;
+            document.getElementById("result").style.display = "block";
+            setProgress(100, true);
+            showStatus("Done! Your rotated PDF is ready to download.", "ok");
+            setTimeout(function() { setProgress(0, false); }, 600);
+            syncParentIframeHeight();
+        } catch (err) {
+            setProgress(0, false);
+            showStatus("Failed to save rotated PDF. File may be encrypted or damaged.", "error");
+        } finally {
+            btn.disabled = false;
+            btn.textContent = "Save & Download Rotated PDF";
+        }
+    }
+
+    function copyRotateSummary() {
+        if (!lastRotateSummary) return;
+        navigator.clipboard.writeText(lastRotateSummary);
+        showStatus("Summary copied to clipboard.", "ok");
+    }
+
+    function shareResultWhatsApp() {
+        if (!lastRotateSummary) return;
+        window.open("https://api.whatsapp.com/send?text=" + encodeURIComponent(lastRotateSummary), "_blank", "noopener,noreferrer");
+    }
+
+    // Social Sharing Functions
+    function shareToPlatform(platform) {
+        var url = encodeURIComponent(window.location.href);
+        var title = encodeURIComponent(document.title + " - Rotate PDF pages online:");
+        var shareUrl = "";
+
+        switch(platform) {
+            case 'whatsapp':
+                shareUrl = "https://api.whatsapp.com/send?text=" + title + "%20" + url;
+                break;
+            case 'facebook':
+                shareUrl = "https://www.facebook.com/sharer/sharer.php?u=" + url;
+                break;
+            case 'twitter':
+                shareUrl = "https://twitter.com/intent/tweet?text=" + title + "&url=" + url;
+                break;
+            case 'telegram':
+                shareUrl = "https://t.me/share/url?url=" + url + "&text=" + title;
+                break;
+            case 'linkedin':
+                shareUrl = "https://www.linkedin.com/sharing/share-offsite/?url=" + url;
+                break;
+        }
+
+        if (shareUrl) {
+            window.open(shareUrl, '_blank', 'noopener,noreferrer,width=600,height=450');
+        }
+    }
+
+    function copyPageLink(buttonElement) {
+        navigator.clipboard.writeText(window.location.href).then(function() {
+            var originalText = buttonElement.innerText;
+            buttonElement.innerText = "Copied! ✓";
+            setTimeout(function() {
+                buttonElement.innerText = originalText;
+            }, 2000);
+        }).catch(function() {
+            showStatus("Could not copy link. Please copy the URL from browser address bar.", "warn");
+        });
+    }
+
+    // Automatic embed code box generator
+    (function() {
+      var target = document.getElementById("auto-embed-generator");
+      if (!target) return;
+
+      var currentUrl = window.location.href.split('?')[0];
+      var domainUrl = window.location.origin;
+      var basePath = window.location.href.substring(0, window.location.href.lastIndexOf('/') + 1);
+      var brandName = "Rotate PDF — The AI Hub Tools";
+
+      var embedSnippet = '<div class="tool-embed-box" data-tool-url="' + currentUrl + '" data-height="560px" data-brand-name="' + brandName + '" data-brand-url="' + domainUrl + '"></div>\n' +
+                         '<script src="' + basePath + 'iframe.js" defer><\/script>';
+
+      target.innerHTML =
+        '<div style="margin-top: 25px; padding: 14px; border: 1px dashed #cbd5e1; border-radius: 8px; background: #f8fafc; font-family: inherit; text-align: left;">' +
+          '<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">' +
+            '<strong style="font-size: 13px; color: #334155;">💻 Embed this tool on your website:</strong>' +
+            '<button id="autoCopyBtn" style="padding: 6px 12px; background: #3182ce; color: #fff; border: none; border-radius: 6px; cursor: pointer; font-size: 12px; font-weight: 600; transition: 0.2s;">Copy Embed Code</button>' +
+          '</div>' +
+          '<textarea id="autoEmbedText" readonly style="width: 100%; height: 65px; font-size: 12px; font-family: monospace; padding: 8px; border: 1px solid #cbd5e1; border-radius: 6px; resize: none; background: #fff; box-sizing: border-box; color: #475569;">' +
+            embedSnippet +
+          '</textarea>' +
+        '</div>';
+
+      document.getElementById("autoCopyBtn").addEventListener("click", function() {
+        var textArea = document.getElementById("autoEmbedText");
+        textArea.select();
+        textArea.setSelectionRange(0, 99999);
+        navigator.clipboard.writeText(textArea.value);
+
+        var btn = this;
+        btn.innerText = "Copied! ✓";
+        btn.style.background = "#38a169";
+
+        setTimeout(function() {
+          btn.innerText = "Copy Embed Code";
+          btn.style.background = "#3182ce";
+        }, 2200);
+      });
+    })();
+</script>
+
+<!-- Related Calculator & Utility Tools Section -->
+<div class="container" style="margin-top: 30px; margin-bottom: 30px;">
+  <div style="background: #ffffff; border: 1px solid #cbd5e1; border-radius: 12px; padding: 22px;">
+    <h3 style="font-size: 16px; font-weight: 700; margin-bottom: 14px; color: #0f172a;">
+      🔢 Related Calculator & Utility Tools:
+    </h3>
+    <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+      <a href="merge-pdf.html" style="padding: 8px 14px; background: rgba(147, 51, 234, 0.08); color: #9333ea; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600;">📎 Merge PDF</a>
+      <a href="split-pdf.html" style="padding: 8px 14px; background: rgba(147, 51, 234, 0.08); color: #9333ea; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600;">✂️ Split PDF</a>
+      <a href="img-to-pdf.html" style="padding: 8px 14px; background: rgba(147, 51, 234, 0.08); color: #9333ea; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600;">🖼️ Image to PDF</a>
+      <a href="../index.html" style="padding: 8px 14px; background: #9333ea; color: #ffffff; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600;">← All Tools</a>
+      <a href="https://api.whatsapp.com/send?text=" onclick="this.href='https://api.whatsapp.com/send?text=' + encodeURIComponent('Check out this useful tool: ' + document.title + ' - ' + window.location.href);" target="_blank" style="padding: 8px 14px; background: #25D366; color: #ffffff; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600; display: inline-flex; align-items: center; gap: 6px;">💬 Share on WhatsApp</a>
+    </div>
+  </div>
+</div>
+
+<!-- All Pre-existing Scripts Preserved -->
+<script src="translator.js"></script>
+<script src="share-buttons.js"></script>
+<script src="schema.js"></script>
+<script src="https://theaihub-tools.github.io/all-tools/tool-embed.js" defer></script>
+<script src="https://theaihub-tools.github.io/all-tools/coffee.js" defer></script>
+<script src="https://theaihub-tools.github.io/all-tools/trust-badge.js" defer></script>
+
+</body>
+</html>
