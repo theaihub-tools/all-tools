@@ -1,0 +1,1523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-MEQE82X4L0"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'G-MEQE82X4L0');
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self' https://theaihub-tools.github.io blob: data:; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://unpkg.com https://theaihub-tools.github.io; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data: https:; connect-src 'self' https://www.google-analytics.com https://region1.google-analytics.com https://unpkg.com https://theaihub-tools.github.io;">
+    <title>Free Image to PDF Converter Online | JPG, PNG, WebP to PDF</title>
+    <meta name="description" content="Convert JPG, PNG, and WebP images to a single PDF online for free. Reorder images, set A4 or Letter size, auto-fit target KB size, apply scan filter, and convert securely in your browser.">
+    <meta name="keywords" content="image to pdf, img to pdf converter, jpg to pdf, png to pdf, photos to pdf online free, convert images to pdf under 200kb, client side image to pdf">
+
+    <!-- Open Graph / Social Sharing -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Free Image to PDF Converter | The AI Hub Tools" />
+    <meta property="og:description" content="Convert JPG, PNG, and WebP images into a clean, high-quality PDF securely in your browser." />
+    <meta property="og:url" content="https://theaihub-tools.github.io/all-tools/pdf-tools/img-to-pdf.html" />
+    <meta property="og:image" content="https://theaihub-tools.github.io/all-tools/img-to-pdf-banner.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Free Image to PDF Converter | The AI Hub Tools" />
+    <meta name="twitter:description" content="Convert JPG, PNG, and WebP images into a clean, high-quality PDF securely in your browser." />
+    <meta name="twitter:image" content="https://theaihub-tools.github.io/all-tools/img-to-pdf-banner.jpg" />
+
+    <!-- Client-side PDF Library -->
+    <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js" crossorigin="anonymous"></script>
+
+    <style>
+        * {
+          box-sizing: border-box;
+          font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+          /* Prevent text selection theft */
+          -webkit-user-select: none;
+          -moz-user-select: none;
+          -ms-user-select: none;
+          user-select: none;
+        }
+
+        /* Allow typing and selection in inputs */
+        input, textarea {
+          -webkit-user-select: auto !important;
+          -moz-user-select: auto !important;
+          user-select: auto !important;
+        }
+
+        body { background: #f0f2f5; margin: 0; padding: 20px 10px; color: #2d3748; }
+        html.in-iframe-mode, html.in-iframe-mode body { padding: 8px !important; overflow: hidden !important; background: transparent !important; }
+
+        .main-container { max-width: 850px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; }
+
+        .card { background: #ffffff; max-width: 560px; width: 100%; padding: 24px; border-radius: 14px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); text-align: center; margin-bottom: 30px; }
+        h1 { font-size: 22px; color: #1a202c; margin-top: 0; margin-bottom: 6px; }
+        p.subtitle { color: #4a5568; font-size: 13px; margin-top: 0; margin-bottom: 20px; }
+
+        label { display: block; text-align: left; font-size: 13px; font-weight: bold; margin-bottom: 6px; color: #2d3748; }
+        input[type="file"],
+        input[type="text"],
+        input[type="number"],
+        select {
+            width: 100%;
+            padding: 11px 12px;
+            border: 1px solid #cbd5e0;
+            border-radius: 8px;
+            font-size: 14px;
+            margin-bottom: 14px;
+            outline: none;
+            transition: 0.2s;
+            background: #ffffff;
+            color: #2d3748;
+        }
+        input[type="file"]:focus,
+        input[type="text"]:focus,
+        input[type="number"]:focus,
+        select:focus {
+            border-color: #3182ce;
+            box-shadow: 0 0 0 3px rgba(49, 130, 206, 0.15);
+        }
+
+        .drop-zone {
+            border: 2px dashed #90cdf4;
+            background: #f8fafc;
+            border-radius: 10px;
+            padding: 16px 12px;
+            margin-bottom: 14px;
+            cursor: pointer;
+            transition: 0.2s;
+            text-align: center;
+        }
+        .drop-zone:hover, .drop-zone.dragover {
+            background: #ebf8ff;
+            border-color: #3182ce;
+        }
+        .drop-zone-title {
+            font-size: 14px;
+            font-weight: 700;
+            color: #2b6cb0;
+            margin-bottom: 4px;
+        }
+        .drop-zone-sub {
+            font-size: 12px;
+            color: #718096;
+        }
+
+        .pro-grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+        @media (max-width: 480px) {
+            .pro-grid-2 { grid-template-columns: 1fr; }
+        }
+
+        .status-banner {
+            display: none;
+            font-size: 12px;
+            font-weight: 600;
+            padding: 9px 11px;
+            border-radius: 7px;
+            margin-bottom: 12px;
+            text-align: left;
+            background: #edf2f7;
+            color: #2d3748;
+            line-height: 1.45;
+        }
+
+        .progress-track {
+            display: none;
+            width: 100%;
+            height: 7px;
+            background: #e2e8f0;
+            border-radius: 999px;
+            overflow: hidden;
+            margin-bottom: 12px;
+        }
+        .progress-bar-fill {
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(90deg, #3182ce, #2b6cb0);
+            transition: width 0.18s ease;
+        }
+
+        /* Image Queue List */
+        .queue-wrap {
+            display: none;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 10px;
+            margin-bottom: 14px;
+            text-align: left;
+        }
+        .queue-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+            margin-bottom: 8px;
+            font-size: 12px;
+            font-weight: 700;
+            color: #334155;
+        }
+        .queue-toolbar {
+            display: flex;
+            gap: 5px;
+            flex-wrap: wrap;
+        }
+        .mini-tool-btn {
+            padding: 4px 8px;
+            font-size: 11px;
+            font-weight: 600;
+            border-radius: 5px;
+            border: 1px solid #cbd5e0;
+            background: #ffffff;
+            color: #2d3748;
+            cursor: pointer;
+        }
+        .mini-tool-btn:hover {
+            background: #ebf8ff;
+            border-color: #3182ce;
+            color: #2b6cb0;
+        }
+        .image-queue-list {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+            max-height: 240px;
+            overflow-y: auto;
+            padding-right: 2px;
+        }
+        .image-item-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            padding: 7px 9px;
+        }
+        .image-item-left {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            min-width: 0;
+            flex: 1;
+        }
+        .image-thumb {
+            width: 38px;
+            height: 38px;
+            object-fit: cover;
+            border-radius: 5px;
+            border: 1px solid #e2e8f0;
+            flex-shrink: 0;
+            cursor: zoom-in;
+            transition: transform 0.15s ease;
+        }
+        .image-meta {
+            min-width: 0;
+            flex: 1;
+        }
+        .image-name {
+            font-size: 12px;
+            font-weight: 600;
+            color: #1e293b;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .image-sub {
+            font-size: 11px;
+            color: #64748b;
+        }
+        .image-controls {
+            display: flex;
+            gap: 4px;
+            flex-shrink: 0;
+        }
+        .icon-btn {
+            width: 26px;
+            height: 26px;
+            border-radius: 5px;
+            border: 1px solid #cbd5e1;
+            background: #f8fafc;
+            color: #334155;
+            font-size: 11px;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .icon-btn:hover { background: #ebf8ff; border-color: #3182ce; }
+        .icon-btn.danger:hover { background: #fed7d7; border-color: #e53e3e; color: #9b2c2c; }
+
+        /* Lightbox Preview Modal */
+        .lightbox-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.82);
+            z-index: 9999;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+        .lightbox-box {
+            background: #ffffff;
+            border-radius: 12px;
+            max-width: 92vw;
+            max-height: 90vh;
+            padding: 12px;
+            text-align: center;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.35);
+        }
+        .lightbox-box img {
+            max-width: 85vw;
+            max-height: 74vh;
+            object-fit: contain;
+            border-radius: 6px;
+            display: block;
+            margin: 0 auto 10px auto;
+        }
+        .lightbox-caption {
+            font-size: 12px;
+            font-weight: 600;
+            color: #334155;
+            margin-bottom: 8px;
+        }
+
+        .checkbox-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 14px;
+            font-size: 13px;
+            color: #2d3748;
+            text-align: left;
+            cursor: pointer;
+        }
+        .checkbox-row input {
+            width: auto;
+            margin: 0;
+            cursor: pointer;
+        }
+
+        .action-row-main {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+        button.btn-calc { flex: 1; background: #3182ce; color: white; border: none; border-radius: 8px; padding: 12px; font-size: 15px; font-weight: bold; cursor: pointer; transition: 0.2s; }
+        button.btn-calc:hover { background: #2b6cb0; }
+        button.btn-calc:disabled { background: #a0aec0; cursor: not-allowed; }
+        button.btn-reset {
+            background: #edf2f7;
+            color: #2d3748;
+            border: 1px solid #cbd5e0;
+            border-radius: 8px;
+            padding: 12px 14px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        button.btn-reset:hover { background: #e2e8f0; }
+
+        #result { display: none; margin-top: 20px; padding: 16px; background: #ebf8ff; border: 1px solid #bee3f8; border-radius: 10px; text-align: left; }
+        .res-title { font-size: 14px; color: #2b6cb0; font-weight: bold; margin-bottom: 8px; }
+        .res-value { font-size: 14px; color: #2d3748; line-height: 1.6; }
+
+        .download-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #ffffff;
+            border: 1px solid #bee3f8;
+            border-radius: 8px;
+            padding: 10px 12px;
+            font-size: 13px;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        .btn-dl {
+            background: #2f855a;
+            color: #ffffff;
+            text-decoration: none;
+            padding: 7px 14px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            white-space: nowrap;
+            cursor: pointer;
+            border: none;
+        }
+        .btn-dl:hover {
+            background: #276749;
+        }
+
+        .share-actions {
+            display: flex;
+            gap: 8px;
+            margin-top: 12px;
+        }
+        .btn-share-mini {
+            flex: 1;
+            padding: 7px 10px;
+            border: 1px solid #cbd5e0;
+            background: #fff;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+            color: #2d3748;
+            transition: 0.2s;
+        }
+        .btn-share-mini:hover {
+            background: #edf2f7;
+        }
+
+        .seo-text { text-align: left; font-size: 12px; color: #718096; margin-top: 25px; border-top: 1px solid #edf2f7; padding-top: 15px; }
+
+        .content-section { width: 100%; padding: 24px; border-radius: 12px; background: #ffffff; border: 1px solid #e2e8f0; line-height: 1.7; box-shadow: 0 2px 8px rgba(0,0,0,0.04); margin-bottom: 30px; }
+        .content-section h2 { font-size: 1.3rem; margin-top: 0; color: #1a202c; }
+        .content-section h3 { font-size: 1.1rem; margin-top: 22px; color: #2b6cb0; }
+        .content-section ol { padding-left: 20px; }
+        .faq-item { margin-bottom: 15px; }
+        .faq-item strong { color: #2d3748; }
+
+        footer { width: 100%; text-align: center; padding: 25px 15px; border-top: 1px solid #e0e0e0; background-color: #f8f9fa; font-family: Arial, sans-serif; font-size: 14px; line-height: 1.8; }
+
+        /* Social Share Buttons Styles */
+        .social-share-wrap {
+            margin-top: 16px;
+            padding-top: 14px;
+            border-top: 1px solid #edf2f7;
+        }
+        .social-share-title {
+            font-size: 13px;
+            font-weight: 700;
+            color: #4a5568;
+            margin-bottom: 10px;
+            text-align: left;
+        }
+        .social-share-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .share-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 7px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            color: #ffffff;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            transition: opacity 0.2s ease, transform 0.1s ease;
+        }
+        .share-btn:hover {
+            opacity: 0.9;
+            transform: translateY(-1px);
+        }
+        .share-whatsapp { background-color: #25D366; }
+        .share-facebook { background-color: #1877F2; }
+        .share-twitter { background-color: #000000; }
+        .share-telegram { background-color: #229ED9; }
+        .share-linkedin { background-color: #0A66C2; }
+        .share-copy { background-color: #4B5563; }
+
+        /* === iFrame Clean Mode (When embedded on external sites) === */
+        .in-iframe-mode body {
+          background: transparent !important;
+          padding: 8px !important;
+          margin: 0 !important;
+          overflow-y: hidden !important;
+        }
+        .in-iframe-mode .main-container {
+          max-width: 100% !important;
+          width: 100% !important;
+        }
+        .in-iframe-mode .card {
+          box-shadow: none !important;
+          border: 1px solid #e2e8f0 !important;
+          max-width: 100% !important;
+          margin-bottom: 0 !important;
+          padding: 16px !important;
+        }
+        .in-iframe-mode .content-section,
+        .in-iframe-mode footer,
+        .in-iframe-mode .container,
+        .in-iframe-mode .social-share-wrap,
+        .in-iframe-mode #auto-embed-generator {
+          display: none !important;
+        }
+    </style>
+</head>
+<body>
+
+<div class="main-container">
+
+    <div class="card" id="mainToolCard">
+        <h1>Image to PDF Converter</h1>
+        <p class="subtitle">Convert JPG, PNG, and WebP photos into a clean PDF with target KB auto-fit & scan filters</p>
+
+        <div id="statusBanner" class="status-banner"></div>
+        <div id="progressTrack" class="progress-track">
+            <div id="progressBarFill" class="progress-bar-fill"></div>
+        </div>
+
+        <label for="imageFiles">Select Images (JPG, PNG, WebP — Max 100 MB total):</label>
+        <div id="dropZone" class="drop-zone" onclick="document.getElementById('imageFiles').click()">
+            <div class="drop-zone-title">🖼️ Tap to Choose Images or Drag & Drop Here</div>
+            <div class="drop-zone-sub">Supports multiple photos at once • Tap thumbnails to preview • 100% private</div>
+        </div>
+        <input type="file" id="imageFiles" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" multiple style="display: none;" onchange="handleImagesSelect(event)">
+
+        <div id="queueWrap" class="queue-wrap">
+            <div class="queue-header">
+                <span id="queueCountLabel">0 Image(s) Ready</span>
+                <div class="queue-toolbar">
+                    <button type="button" class="mini-tool-btn" onclick="document.getElementById('imageFiles').click()">+ Add</button>
+                    <button type="button" class="mini-tool-btn" onclick="rotateAllImages(90)">↻ All +90°</button>
+                    <button type="button" class="mini-tool-btn" onclick="sortImagesByName()">A→Z</button>
+                    <button type="button" class="mini-tool-btn" onclick="reverseImagesOrder()">⇅ Reverse</button>
+                    <button type="button" class="mini-tool-btn" onclick="clearImageQueue()">✕ Clear</button>
+                </div>
+            </div>
+            <div id="imageQueueList" class="image-queue-list"></div>
+        </div>
+
+        <div class="pro-grid-2">
+            <div>
+                <label for="pageSize">PDF Page Size:</label>
+                <select id="pageSize">
+                    <option value="auto">Auto (Match Image Size)</option>
+                    <option value="a4" selected>A4 (210 × 297 mm)</option>
+                    <option value="letter">US Letter (8.5 × 11 in)</option>
+                </select>
+            </div>
+            <div>
+                <label for="pageOrientation">Page Orientation:</label>
+                <select id="pageOrientation">
+                    <option value="auto" selected>Auto (Match Photo)</option>
+                    <option value="portrait">Portrait</option>
+                    <option value="landscape">Landscape</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="pro-grid-2">
+            <div>
+                <label for="pageMargin">Page Margin:</label>
+                <select id="pageMargin">
+                    <option value="0">No Margin (Full Bleed)</option>
+                    <option value="20" selected>Small Margin (20 pt)</option>
+                    <option value="42">Medium Margin (42 pt)</option>
+                </select>
+            </div>
+            <div>
+                <label for="fitMode">Page Fit Mode:</label>
+                <select id="fitMode">
+                    <option value="fit" selected>Fit Inside (No Crop)</option>
+                    <option value="fill">Fill Page (Edge-to-Edge Crop)</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="pro-grid-2">
+            <div>
+                <label for="imageQuality">PDF Size / Quality Mode:</label>
+                <select id="imageQuality" onchange="toggleTargetKbBox()">
+                    <option value="target_kb">🎯 Smart Target Size (Auto-Fit KB)</option>
+                    <option value="original">Original Lossless Quality</option>
+                    <option value="0.90" selected>High Quality (Recommended)</option>
+                    <option value="0.72">Balanced (Smaller PDF)</option>
+                    <option value="0.52">Compact (Form Upload Size)</option>
+                </select>
+            </div>
+            <div>
+                <label for="scanFilter">Image Color / Scan Filter:</label>
+                <select id="scanFilter">
+                    <option value="none" selected>Original Colors</option>
+                    <option value="grayscale">Grayscale (Black & White)</option>
+                    <option value="doc_scan">Document Scan (Crisp B&W Contrast)</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="pro-grid-2">
+            <div id="targetKbWrap" style="display: none;">
+                <label for="targetKbInput">Target Max PDF Size (KB):</label>
+                <input type="number" id="targetKbInput" min="30" max="50000" value="250" placeholder="Example: 250">
+            </div>
+            <div id="pdfNameWrap" style="grid-column: 1 / -1;">
+                <label for="customPdfName">Output PDF File Name (Optional):</label>
+                <input type="text" id="customPdfName" maxlength="60" placeholder="Example: my-documents">
+            </div>
+        </div>
+
+        <label class="checkbox-row">
+            <input type="checkbox" id="addPageNumbers">
+            <span>Add subtle page numbers at the bottom (Page 1, Page 2...)</span>
+        </label>
+
+        <div class="action-row-main">
+            <button class="btn-calc" id="convertBtn" onclick="convertImagesToPdf()">Convert to PDF</button>
+            <button type="button" class="btn-reset" onclick="resetToolState()" title="Reset Tool (Esc)">↺ Reset</button>
+        </div>
+
+        <div id="result">
+            <div class="res-title">PDF Ready:</div>
+            <div class="res-value" id="convertSummary"></div>
+            <div id="downloadContainer"></div>
+
+            <div class="share-actions">
+                <button class="btn-share-mini" onclick="copyConvertSummary()">📋 Copy Summary</button>
+                <button class="btn-share-mini" onclick="shareResultWhatsApp()">💬 Share on WhatsApp</button>
+            </div>
+        </div>
+
+        <!-- Comprehensive Social Share Buttons -->
+        <div class="social-share-wrap" id="socialShareSection">
+            <div class="social-share-title">🔗 Share this tool:</div>
+            <div class="social-share-buttons">
+                <a href="#" class="share-btn share-whatsapp" onclick="shareToPlatform('whatsapp'); return false;">💬 WhatsApp</a>
+                <a href="#" class="share-btn share-facebook" onclick="shareToPlatform('facebook'); return false;">📘 Facebook</a>
+                <a href="#" class="share-btn share-twitter" onclick="shareToPlatform('twitter'); return false;">✖ Twitter / X</a>
+                <a href="#" class="share-btn share-telegram" onclick="shareToPlatform('telegram'); return false;">✈ Telegram</a>
+                <a href="#" class="share-btn share-linkedin" onclick="shareToPlatform('linkedin'); return false;">💼 LinkedIn</a>
+                <button class="share-btn share-copy" onclick="copyPageLink(this);">📋 Copy Link</button>
+            </div>
+        </div>
+
+        <div class="seo-text">
+            <strong>Key Features:</strong>
+            <ul>
+                <li>Convert JPG, PNG, and WebP photos into a multi-page PDF instantly</li>
+                <li>Smart Target KB Auto-Fit for government exams, scholarships, and job portals</li>
+                <li>Built-in Document Scan & Grayscale filters plus batch rotation and reordering</li>
+                <li>100% browser-based processing — your images never leave your device</li>
+            </ul>
+        </div>
+
+        <!-- Automatic "Copy Embed Code" Box -->
+        <div id="auto-embed-generator"></div>
+    </div>
+
+    <!-- SEO Content Section -->
+    <section class="content-section">
+        <h2>Online Image to PDF Converter — The AI Hub Tools</h2>
+        <p>The free Online Image to PDF Converter by The AI Hub Tools turns your JPG, PNG, and WebP photos, scanned notes, receipts, and ID documents into a single clean PDF file within seconds. Everything runs directly in your browser without uploading files to any server.</p>
+
+        <h3>How to Use This Tool</h3>
+        <ol>
+            <li><strong>Select Your Images:</strong> Tap the upload area or drag and drop one or more JPG, PNG, or WebP images.</li>
+            <li><strong>Arrange & Rotate:</strong> Reorder pages using the up/down arrows, rotate sideways photos, or tap any thumbnail to preview.</li>
+            <li><strong>Customize Page & Size Settings:</strong> Choose A4, US Letter, or Auto page size, apply Document Scan filter, or set a Target Max Size in KB.</li>
+            <li><strong>Convert & Download:</strong> Click "Convert to PDF" and download your ready PDF file immediately.</li>
+        </ol>
+
+        <h3>Frequently Asked Questions (FAQs)</h3>
+
+        <div class="faq-item">
+            <p><strong>1. Are my photos uploaded to any server?</strong><br>
+            No. All image-to-PDF conversion happens locally inside your web browser for complete privacy.</p>
+        </div>
+
+        <div class="faq-item">
+            <p><strong>2. How does Smart Target Size (Auto-Fit KB) work?</strong><br>
+            Select "Smart Target Size (Auto-Fit KB)" and enter your required KB limit (such as 200 KB or 500 KB). The tool automatically adjusts image resolution and compression across passes to fit under that size.</p>
+        </div>
+
+        <div class="faq-item">
+            <p><strong>3. What does the Document Scan filter do?</strong><br>
+            It converts photos into high-contrast black-and-white scans so handwritten notes, ID cards, and receipts look sharp and take less space.</p>
+        </div>
+
+        <div class="faq-item">
+            <p><strong>4. Can I change the order of images before converting?</strong><br>
+            Yes. Use the Up/Down arrows, Reverse button, or A→Z Sort button to arrange images in your exact preferred sequence.</p>
+        </div>
+
+        <div class="faq-item">
+            <p><strong>5. Is this Image to PDF Converter completely free?</strong><br>
+            Yes, it is 100% free to use with no watermarks or registration required.</p>
+        </div>
+    </section>
+
+</div>
+
+<!-- Lightbox Image Preview Modal -->
+<div id="lightboxOverlay" class="lightbox-overlay" onclick="closeLightbox(event)">
+    <div class="lightbox-box" onclick="event.stopPropagation()">
+        <img id="lightboxImg" src="" alt="Preview">
+        <div id="lightboxCaption" class="lightbox-caption"></div>
+        <button type="button" class="mini-tool-btn" onclick="closeLightbox()">✕ Close Preview</button>
+    </div>
+</div>
+
+<footer style="text-align: center; padding: 25px 15px; border-top: 1px solid #e0e0e0; margin-top: 30px; background-color: #f8f9fa; font-family: Arial, sans-serif; font-size: 14px; line-height: 1.8;">
+    <p style="margin: 0 0 10px 0; color: #555;">
+        &copy; 2026 <strong>The AI Hub Tools</strong>. All rights reserved.
+    </p>
+    <p style="margin: 0;">
+        <a href="index.html" style="color: #007bff; text-decoration: none; margin: 0 8px;">Home</a> |
+        <a href="about.html" style="color: #007bff; text-decoration: none; margin: 0 8px;">About Us</a> |
+        <a href="contact.html" style="color: #007bff; text-decoration: none; margin: 0 8px;">Contact Us</a> |
+        <a href="privacy-policy.html" style="color: #007bff; text-decoration: none; margin: 0 8px;">Privacy Policy</a> |
+        <a href="terms.html" style="color: #007bff; text-decoration: none; margin: 0 8px;">Terms & Conditions</a>
+    </p>
+</footer>
+
+<script>
+    var TOOL_LIMITS = Object.freeze({
+        MAX_TOTAL_BYTES: 100 * 1024 * 1024, // 100 MB safety cap
+        MAX_IMAGES_COUNT: 200,
+        MIN_TARGET_KB: 30,
+        MAX_TARGET_KB: 50000
+    });
+
+    var imageItems = []; // { id, file, name, size, lastModified, width, height, thumbUrl, rotation }
+    var generatedPdfUrl = null;
+    var lastConvertSummary = "";
+    var itemCounter = 0;
+    var sharedConvertCanvas = null;
+
+    document.addEventListener("DOMContentLoaded", function() {
+        setupDragAndDrop();
+        document.addEventListener("keydown", function(e) {
+            if ((e.ctrlKey || e.metaKey) && e.key === "Enter") {
+                e.preventDefault();
+                convertImagesToPdf();
+            } else if (e.key === "Escape") {
+                var lb = document.getElementById("lightboxOverlay");
+                if (lb && lb.style.display === "flex") {
+                    closeLightbox();
+                } else {
+                    resetToolState();
+                }
+            }
+        });
+        window.addEventListener("beforeunload", cleanupAllResources);
+        window.addEventListener("error", function() {
+            setProgress(0, false);
+            releaseSharedConvertCanvas();
+            var btn = document.getElementById("convertBtn");
+            if (btn) {
+                btn.disabled = false;
+                btn.textContent = "Convert to PDF";
+            }
+        });
+        toggleTargetKbBox();
+        verifyCoreDomIntegrity();
+    });
+
+    function verifyCoreDomIntegrity() {
+        var card = document.getElementById("mainToolCard");
+        var btn = document.getElementById("convertBtn");
+        var list = document.getElementById("imageQueueList");
+        if (!card || !btn || !list) {
+            showStatus("Integrity warning: Core tool elements missing.", "warn");
+        }
+    }
+
+    function toggleTargetKbBox() {
+        var mode = document.getElementById("imageQuality").value;
+        var targetWrap = document.getElementById("targetKbWrap");
+        var nameWrap = document.getElementById("pdfNameWrap");
+        var isTarget = mode === "target_kb";
+        if (targetWrap) targetWrap.style.display = isTarget ? "block" : "none";
+        if (nameWrap) nameWrap.style.gridColumn = isTarget ? "auto" : "1 / -1";
+        syncParentIframeHeight();
+    }
+
+    function getSharedConvertCanvas(w, h) {
+        if (!sharedConvertCanvas) {
+            sharedConvertCanvas = document.createElement("canvas");
+        }
+        sharedConvertCanvas.width = Math.max(1, Math.floor(w));
+        sharedConvertCanvas.height = Math.max(1, Math.floor(h));
+        return sharedConvertCanvas;
+    }
+
+    function releaseSharedConvertCanvas() {
+        if (sharedConvertCanvas) {
+            sharedConvertCanvas.width = 0;
+            sharedConvertCanvas.height = 0;
+            sharedConvertCanvas = null;
+        }
+    }
+
+    function setupDragAndDrop() {
+        var dz = document.getElementById("dropZone");
+        if (!dz) return;
+
+        ["dragenter", "dragover"].forEach(function(evtName) {
+            dz.addEventListener(evtName, function(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                dz.classList.add("dragover");
+            });
+        });
+
+        ["dragleave", "drop"].forEach(function(evtName) {
+            dz.addEventListener(evtName, function(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                dz.classList.remove("dragover");
+            });
+        });
+
+        dz.addEventListener("drop", function(e) {
+            var dt = e.dataTransfer;
+            if (dt && dt.files && dt.files.length > 0) {
+                addFilesToQueue(dt.files);
+            }
+        });
+    }
+
+    function showStatus(message, type) {
+        var banner = document.getElementById("statusBanner");
+        if (!banner) return;
+        if (!message) {
+            banner.style.display = "none";
+            banner.textContent = "";
+            return;
+        }
+        banner.style.display = "block";
+        banner.textContent = message;
+        if (type === "error") {
+            banner.style.background = "#fed7d7";
+            banner.style.color = "#9b2c2c";
+        } else if (type === "warn") {
+            banner.style.background = "#fefcbf";
+            banner.style.color = "#744210";
+        } else {
+            banner.style.background = "#e6fffa";
+            banner.style.color = "#234e52";
+        }
+        syncParentIframeHeight();
+    }
+
+    function setProgress(pct, visible) {
+        var track = document.getElementById("progressTrack");
+        var fill = document.getElementById("progressBarFill");
+        if (!track || !fill) return;
+        track.style.display = visible ? "block" : "none";
+        fill.style.width = Math.max(0, Math.min(100, pct)) + "%";
+    }
+
+    function yieldToUi() {
+        return new Promise(function(resolve) { setTimeout(resolve, 0); });
+    }
+
+    function syncParentIframeHeight() {
+        if (window.self !== window.top && typeof window.__sendHeightToParent === "function") {
+            setTimeout(window.__sendHeightToParent, 40);
+            setTimeout(window.__sendHeightToParent, 180);
+        }
+    }
+
+    function sanitizeFileBaseName(rawName) {
+        var cleaned = String(rawName || "images-to-pdf")
+            .replace(/\.pdf$/i, "")
+            .replace(/[^a-zA-Z0-9_-]+/g, "-")
+            .replace(/^-+|-+$/g, "");
+        return cleaned.slice(0, 50) || "images-to-pdf";
+    }
+
+    function escapeHtml(str) {
+        return String(str)
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;");
+    }
+
+    async function isValidImageSignature(file) {
+        try {
+            var slice = file.slice(0, 16);
+            var buf = await slice.arrayBuffer();
+            var b = new Uint8Array(buf);
+            if (b.length < 4) return false;
+            if (b[0] === 0xFF && b[1] === 0xD8 && b[2] === 0xFF) return true;
+            if (b[0] === 0x89 && b[1] === 0x50 && b[2] === 0x4E && b[3] === 0x47) return true;
+            if (b.length >= 12 &&
+                b[0] === 0x52 && b[1] === 0x49 && b[2] === 0x46 && b[3] === 0x46 &&
+                b[8] === 0x57 && b[9] === 0x45 && b[10] === 0x42 && b[11] === 0x50) return true;
+            return false;
+        } catch (e) {
+            return false;
+        }
+    }
+
+    function probeImageDimensions(file) {
+        return new Promise(function(resolve) {
+            var tempUrl = URL.createObjectURL(file);
+            var img = new Image();
+            img.onload = function() {
+                var dims = { w: img.naturalWidth || 0, h: img.naturalHeight || 0 };
+                URL.revokeObjectURL(tempUrl);
+                resolve(dims);
+            };
+            img.onerror = function() {
+                URL.revokeObjectURL(tempUrl);
+                resolve({ w: 0, h: 0 });
+            };
+            img.src = tempUrl;
+        });
+    }
+
+    async function handleImagesSelect(event) {
+        var files = event.target.files;
+        if (files && files.length > 0) {
+            await addFilesToQueue(files);
+        }
+        event.target.value = "";
+    }
+
+    async function addFilesToQueue(fileList) {
+        var currentBytes = imageItems.reduce(function(acc, item) { return acc + item.size; }, 0);
+        var addedCount = 0;
+        var skippedCount = 0;
+        var dupCount = 0;
+
+        for (var i = 0; i < fileList.length; i++) {
+            var file = fileList[i];
+            if (imageItems.length >= TOOL_LIMITS.MAX_IMAGES_COUNT) {
+                skippedCount++;
+                continue;
+            }
+            if (file.size <= 0 || currentBytes + file.size > TOOL_LIMITS.MAX_TOTAL_BYTES) {
+                skippedCount++;
+                continue;
+            }
+
+            var isDup = imageItems.some(function(existing) {
+                return existing.name === file.name &&
+                       existing.size === file.size &&
+                       existing.lastModified === file.lastModified;
+            });
+            if (isDup) {
+                dupCount++;
+                continue;
+            }
+
+            var validSig = await isValidImageSignature(file);
+            if (!validSig) {
+                skippedCount++;
+                continue;
+            }
+
+            var dims = await probeImageDimensions(file);
+            currentBytes += file.size;
+            addedCount++;
+            itemCounter++;
+            imageItems.push({
+                id: itemCounter,
+                file: file,
+                name: file.name,
+                size: file.size,
+                lastModified: file.lastModified,
+                width: dims.w,
+                height: dims.h,
+                thumbUrl: URL.createObjectURL(file),
+                rotation: 0
+            });
+        }
+
+        renderQueueUi();
+        if (addedCount > 0 && skippedCount === 0 && dupCount === 0) {
+            showStatus("Added " + addedCount + " image(s). Ready to convert.", "ok");
+        } else if (addedCount > 0) {
+            showStatus("Added " + addedCount + " image(s)" + (dupCount ? ", skipped " + dupCount + " duplicate(s)" : "") + (skippedCount ? ", skipped " + skippedCount + " invalid/large file(s)" : "") + ".", "warn");
+        } else if (dupCount > 0 && skippedCount === 0) {
+            showStatus("Skipped " + dupCount + " duplicate image(s) already in queue.", "warn");
+        } else if (skippedCount > 0) {
+            showStatus("No valid JPG/PNG/WebP images added (check format or 100 MB limit).", "error");
+        }
+    }
+
+    function openLightbox(idx) {
+        var item = imageItems[idx];
+        var overlay = document.getElementById("lightboxOverlay");
+        var imgEl = document.getElementById("lightboxImg");
+        var capEl = document.getElementById("lightboxCaption");
+        if (!item || !overlay || !imgEl) return;
+        imgEl.src = item.thumbUrl;
+        imgEl.style.transform = "rotate(" + item.rotation + "deg)";
+        capEl.textContent = (idx + 1) + ". " + item.name + " (" + item.width + "×" + item.height + "px)";
+        overlay.style.display = "flex";
+    }
+
+    function closeLightbox() {
+        var overlay = document.getElementById("lightboxOverlay");
+        if (overlay) overlay.style.display = "none";
+    }
+
+    function renderQueueUi() {
+        var wrap = document.getElementById("queueWrap");
+        var list = document.getElementById("imageQueueList");
+        var countLabel = document.getElementById("queueCountLabel");
+        if (!wrap || !list || !countLabel) return;
+
+        list.innerHTML = "";
+        if (imageItems.length === 0) {
+            wrap.style.display = "none";
+            syncParentIframeHeight();
+            return;
+        }
+
+        var totalKb = (imageItems.reduce(function(sum, it) { return sum + it.size; }, 0) / 1024).toFixed(1);
+        countLabel.textContent = imageItems.length + " Image(s) (" + totalKb + " KB)";
+
+        imageItems.forEach(function(item, index) {
+            var row = document.createElement("div");
+            row.className = "image-item-row";
+            var kb = (item.size / 1024).toFixed(1);
+            var dimText = (item.width && item.height) ? (item.width + "×" + item.height + "px · ") : "";
+            row.innerHTML =
+                '<div class="image-item-left">' +
+                    '<img class="image-thumb" src="' + item.thumbUrl + '" alt="thumb" title="Click to preview" onclick="openLightbox(' + index + ')" style="transform: rotate(' + item.rotation + 'deg);">' +
+                    '<div class="image-meta">' +
+                        '<div class="image-name">' + (index + 1) + '. ' + escapeHtml(item.name) + '</div>' +
+                        '<div class="image-sub">' + dimText + kb + ' KB' + (item.rotation ? ' · Rotated ' + item.rotation + '°' : '') + '</div>' +
+                    '</div>' +
+                '</div>' +
+                '<div class="image-controls">' +
+                    '<button type="button" class="icon-btn" title="Rotate 90°" onclick="rotateImageItem(' + index + ')">↻</button>' +
+                    '<button type="button" class="icon-btn" title="Move Up" onclick="moveImageItem(' + index + ', -1)">↑</button>' +
+                    '<button type="button" class="icon-btn" title="Move Down" onclick="moveImageItem(' + index + ', 1)">↓</button>' +
+                    '<button type="button" class="icon-btn danger" title="Remove" onclick="removeImageItem(' + index + ')">✕</button>' +
+                '</div>';
+            list.appendChild(row);
+        });
+
+        wrap.style.display = "block";
+        syncParentIframeHeight();
+    }
+
+    function rotateImageItem(idx) {
+        if (!imageItems[idx]) return;
+        imageItems[idx].rotation = (imageItems[idx].rotation + 90) % 360;
+        renderQueueUi();
+    }
+
+    function rotateAllImages(deg) {
+        if (imageItems.length === 0) return;
+        imageItems.forEach(function(item) {
+            item.rotation = (item.rotation + deg) % 360;
+        });
+        renderQueueUi();
+        showStatus("Rotated all " + imageItems.length + " image(s) by +" + deg + "°.", "ok");
+    }
+
+    function moveImageItem(idx, dir) {
+        var targetIdx = idx + dir;
+        if (targetIdx < 0 || targetIdx >= imageItems.length) return;
+        var temp = imageItems[idx];
+        imageItems[idx] = imageItems[targetIdx];
+        imageItems[targetIdx] = temp;
+        renderQueueUi();
+    }
+
+    function sortImagesByName() {
+        if (imageItems.length < 2) return;
+        imageItems.sort(function(a, b) {
+            return a.name.localeCompare(b.name, undefined, { numeric: true, sensitivity: "base" });
+        });
+        renderQueueUi();
+    }
+
+    function reverseImagesOrder() {
+        if (imageItems.length < 2) return;
+        imageItems.reverse();
+        renderQueueUi();
+    }
+
+    function removeImageItem(idx) {
+        if (!imageItems[idx]) return;
+        URL.revokeObjectURL(imageItems[idx].thumbUrl);
+        imageItems.splice(idx, 1);
+        renderQueueUi();
+    }
+
+    function clearImageQueue() {
+        imageItems.forEach(function(item) {
+            URL.revokeObjectURL(item.thumbUrl);
+        });
+        imageItems = [];
+        renderQueueUi();
+        showStatus("Image list cleared.", "ok");
+    }
+
+    function cleanupAllResources() {
+        clearImageQueue();
+        releaseSharedConvertCanvas();
+        if (generatedPdfUrl) {
+            URL.revokeObjectURL(generatedPdfUrl);
+            generatedPdfUrl = null;
+        }
+    }
+
+    function resetToolState() {
+        cleanupAllResources();
+        lastConvertSummary = "";
+        var nameInput = document.getElementById("customPdfName");
+        if (nameInput) nameInput.value = "";
+        document.getElementById("result").style.display = "none";
+        document.getElementById("downloadContainer").innerHTML = "";
+        setProgress(0, false);
+        showStatus("Tool reset cleanly.", "ok");
+        syncParentIframeHeight();
+    }
+
+    function loadHtmlImageFromFile(file) {
+        return new Promise(function(resolve, reject) {
+            var objUrl = URL.createObjectURL(file);
+            var img = new Image();
+            img.onload = function() {
+                URL.revokeObjectURL(objUrl);
+                resolve(img);
+            };
+            img.onerror = function() {
+                URL.revokeObjectURL(objUrl);
+                reject(new Error("Image decode failed"));
+            };
+            img.src = objUrl;
+        });
+    }
+
+    function canvasToJpegBytesAsync(canvas, quality) {
+        return new Promise(function(resolve, reject) {
+            canvas.toBlob(async function(blob) {
+                if (!blob) {
+                    reject(new Error("JPEG blob encoding failed"));
+                    return;
+                }
+                var buf = await blob.arrayBuffer();
+                resolve(new Uint8Array(buf));
+            }, "image/jpeg", quality);
+        });
+    }
+
+    function applyScanFilterToCanvas(ctx, w, h, filterMode) {
+        if (!filterMode || filterMode === "none") return;
+        var imgData = ctx.getImageData(0, 0, w, h);
+        var d = imgData.data;
+        var isDocScan = filterMode === "doc_scan";
+
+        for (var i = 0; i < d.length; i += 4) {
+            var gray = 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
+            if (isDocScan) {
+                // Boost contrast & brighten paper background cleanly
+                gray = ((gray - 128) * 1.45) + 142;
+                if (gray > 235) gray = 255;
+                if (gray < 20) gray = 0;
+            }
+            d[i] = gray;
+            d[i + 1] = gray;
+            d[i + 2] = gray;
+        }
+        ctx.putImageData(imgData, 0, 0);
+    }
+
+    async function prepareImageBytesForPdf(item, qualityNumeric, maxDimLimit, filterMode, allowRawLossless) {
+        var file = item.file;
+        var isPng = file.type === "image/png";
+        var isJpeg = file.type === "image/jpeg";
+
+        if (allowRawLossless && item.rotation === 0 && filterMode === "none" && (isPng || isJpeg)) {
+            var rawBuf = await file.arrayBuffer();
+            return {
+                bytes: new Uint8Array(rawBuf),
+                format: isPng ? "png" : "jpg"
+            };
+        }
+
+        var img = await loadHtmlImageFromFile(file);
+        var rot = item.rotation % 360;
+        var swapDims = (rot === 90 || rot === 270);
+        var rawW = swapDims ? img.naturalHeight : img.naturalWidth;
+        var rawH = swapDims ? img.naturalWidth : img.naturalHeight;
+
+        var downscale = 1;
+        if (maxDimLimit > 0 && Math.max(rawW, rawH) > maxDimLimit) {
+            downscale = maxDimLimit / Math.max(rawW, rawH);
+        }
+
+        var targetW = Math.max(1, Math.round(rawW * downscale));
+        var targetH = Math.max(1, Math.round(rawH * downscale));
+        var canvas = getSharedConvertCanvas(targetW, targetH);
+
+        var ctx = canvas.getContext("2d", { willReadFrequently: filterMode !== "none" });
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        ctx.save();
+        ctx.translate(canvas.width / 2, canvas.height / 2);
+        ctx.rotate((rot * Math.PI) / 180);
+        ctx.drawImage(
+            img,
+            -(img.naturalWidth * downscale) / 2,
+            -(img.naturalHeight * downscale) / 2,
+            img.naturalWidth * downscale,
+            img.naturalHeight * downscale
+        );
+        ctx.restore();
+
+        if (filterMode !== "none") {
+            applyScanFilterToCanvas(ctx, canvas.width, canvas.height, filterMode);
+        }
+
+        var outBytes = await canvasToJpegBytesAsync(canvas, qualityNumeric);
+        return { bytes: outBytes, format: "jpg" };
+    }
+
+    function getTargetPageDimensions(pageSizeKey, orientationKey, imgW, imgH) {
+        if (pageSizeKey === "auto") {
+            return { width: imgW, height: imgH };
+        }
+        var baseW = pageSizeKey === "letter" ? 612 : 595.28;
+        var baseH = pageSizeKey === "letter" ? 792 : 841.89;
+
+        var useLandscape = false;
+        if (orientationKey === "landscape") {
+            useLandscape = true;
+        } else if (orientationKey === "auto") {
+            useLandscape = imgW > imgH;
+        }
+
+        return useLandscape
+            ? { width: baseH, height: baseW }
+            : { width: baseW, height: baseH };
+    }
+
+    async function buildPdfDocumentPass(options) {
+        var pdfDoc = await PDFLib.PDFDocument.create();
+        pdfDoc.setTitle(options.cleanTitle);
+        var font = options.addNumbers ? await pdfDoc.embedFont(PDFLib.StandardFonts.Helvetica) : null;
+
+        for (var i = 0; i < imageItems.length; i++) {
+            var item = imageItems[i];
+            var prepared = await prepareImageBytesForPdf(
+                item,
+                options.qualityNumeric,
+                options.maxDimLimit,
+                options.filterMode,
+                options.allowRawLossless
+            );
+            var embeddedImg = prepared.format === "png"
+                ? await pdfDoc.embedPng(prepared.bytes)
+                : await pdfDoc.embedJpg(prepared.bytes);
+
+            var imgW = embeddedImg.width;
+            var imgH = embeddedImg.height;
+            var effectiveMargin = options.pageSizeKey === "auto" ? 0 : options.marginPt;
+            var dims = getTargetPageDimensions(options.pageSizeKey, options.orientationKey, imgW, imgH);
+
+            var page = pdfDoc.addPage([dims.width, dims.height]);
+            var availW = Math.max(10, dims.width - effectiveMargin * 2);
+            var availH = Math.max(10, dims.height - effectiveMargin * 2);
+
+            var scale = (options.fitMode === "fill" && options.pageSizeKey !== "auto")
+                ? Math.max(availW / imgW, availH / imgH)
+                : Math.min(availW / imgW, availH / imgH);
+
+            var drawW = imgW * scale;
+            var drawH = imgH * scale;
+            var drawX = (dims.width - drawW) / 2;
+            var drawY = (dims.height - drawH) / 2;
+
+            page.drawImage(embeddedImg, {
+                x: drawX,
+                y: drawY,
+                width: drawW,
+                height: drawH
+            });
+
+            if (options.addNumbers && font) {
+                var label = "Page " + (i + 1) + " of " + imageItems.length;
+                var textWidth = font.widthOfTextAtSize(label, 9);
+                page.drawText(label, {
+                    x: (dims.width - textWidth) / 2,
+                    y: 10,
+                    size: 9,
+                    font: font,
+                    color: PDFLib.rgb(0.4, 0.45, 0.5)
+                });
+            }
+
+            if (options.progressSpan > 0) {
+                setProgress(options.progressStart + Math.round(((i + 1) / imageItems.length) * options.progressSpan), true);
+            }
+            if ((i + 1) % 2 === 0) await yieldToUi();
+        }
+
+        return await pdfDoc.save({ useObjectStreams: true });
+    }
+
+    async function convertImagesToPdf() {
+        if (imageItems.length === 0) {
+            showStatus("Please select at least one JPG, PNG, or WebP image first.", "error");
+            return;
+        }
+
+        var btn = document.getElementById("convertBtn");
+        var pageSizeKey = document.getElementById("pageSize").value;
+        var orientationKey = document.getElementById("pageOrientation").value;
+        var marginPt = parseFloat(document.getElementById("pageMargin").value) || 0;
+        var fitMode = document.getElementById("fitMode").value;
+        var qualityMode = document.getElementById("imageQuality").value;
+        var filterMode = document.getElementById("scanFilter").value;
+        var addNumbers = document.getElementById("addPageNumbers").checked;
+        var customNameRaw = document.getElementById("customPdfName").value.trim();
+
+        var defaultBase = imageItems[0].name.replace(/\.[^.]+$/, "");
+        var cleanTitle = sanitizeFileBaseName(customNameRaw || defaultBase);
+        var outFileName = cleanTitle + ".pdf";
+
+        var targetBytesLimit = 0;
+        if (qualityMode === "target_kb") {
+            var kbVal = parseFloat(document.getElementById("targetKbInput").value);
+            if (isNaN(kbVal) || kbVal < TOOL_LIMITS.MIN_TARGET_KB || kbVal > TOOL_LIMITS.MAX_TARGET_KB) {
+                showStatus("Please enter a valid target PDF size between 30 KB and 50,000 KB.", "error");
+                return;
+            }
+            targetBytesLimit = Math.floor(kbVal * 1024);
+        }
+
+        if (generatedPdfUrl) {
+            URL.revokeObjectURL(generatedPdfUrl);
+            generatedPdfUrl = null;
+        }
+
+        try {
+            btn.disabled = true;
+            btn.textContent = "Converting...";
+            setProgress(8, true);
+            showStatus("Building your PDF locally at high speed...", "ok");
+
+            var pdfBytes = null;
+
+            if (qualityMode === "target_kb") {
+                var passes = [
+                    { q: 0.82, maxDim: 1800 },
+                    { q: 0.65, maxDim: 1400 },
+                    { q: 0.48, maxDim: 1100 },
+                    { q: 0.34, maxDim: 850 },
+                    { q: 0.24, maxDim: 680 }
+                ];
+                var bestBytes = null;
+                for (var step = 0; step < passes.length; step++) {
+                    showStatus("Auto-fitting target KB (Pass " + (step + 1) + " of " + passes.length + ")...", "ok");
+                    var candidate = await buildPdfDocumentPass({
+                        cleanTitle: cleanTitle,
+                        pageSizeKey: pageSizeKey,
+                        orientationKey: orientationKey,
+                        marginPt: marginPt,
+                        fitMode: fitMode,
+                        addNumbers: addNumbers,
+                        filterMode: filterMode,
+                        qualityNumeric: passes[step].q,
+                        maxDimLimit: passes[step].maxDim,
+                        allowRawLossless: false,
+                        progressStart: 10 + step * 16,
+                        progressSpan: 15
+                    });
+                    bestBytes = candidate;
+                    if (candidate.byteLength <= targetBytesLimit) {
+                        break;
+                    }
+                }
+                pdfBytes = bestBytes;
+            } else {
+                var isOriginal = qualityMode === "original";
+                var qNum = isOriginal ? 0.95 : parseFloat(qualityMode);
+                var maxDim = isOriginal ? 0 : (qNum <= 0.55 ? 1200 : (qNum <= 0.75 ? 1600 : 2200));
+                pdfBytes = await buildPdfDocumentPass({
+                    cleanTitle: cleanTitle,
+                    pageSizeKey: pageSizeKey,
+                    orientationKey: orientationKey,
+                    marginPt: marginPt,
+                    fitMode: fitMode,
+                    addNumbers: addNumbers,
+                    filterMode: filterMode,
+                    qualityNumeric: qNum,
+                    maxDimLimit: maxDim,
+                    allowRawLossless: isOriginal,
+                    progressStart: 12,
+                    progressSpan: 80
+                });
+            }
+
+            var pdfBlob = new Blob([pdfBytes], { type: "application/pdf" });
+            generatedPdfUrl = URL.createObjectURL(pdfBlob);
+            var outKb = (pdfBytes.byteLength / 1024).toFixed(1);
+
+            document.getElementById("convertSummary").innerHTML =
+                "Converted <strong>" + imageItems.length + "</strong> image(s) into <strong>" + escapeHtml(outFileName) + "</strong> (" + outKb + " KB).";
+
+            document.getElementById("downloadContainer").innerHTML =
+                '<div class="download-item">' +
+                    '<span>📄 ' + escapeHtml(outFileName) + ' (' + outKb + ' KB)</span>' +
+                    '<a class="btn-dl" href="' + generatedPdfUrl + '" download="' + escapeHtml(outFileName) + '" rel="noopener noreferrer">⬇ Download PDF</a>' +
+                '</div>';
+
+            lastConvertSummary = "Converted " + imageItems.length + " images to PDF (" + outKb + " KB) using The AI Hub Tools: " + window.location.href;
+            document.getElementById("result").style.display = "block";
+            setProgress(100, true);
+            if (qualityMode === "target_kb" && pdfBytes.byteLength > targetBytesLimit) {
+                showStatus("Built smallest PDF (" + outKb + " KB), slightly above target — try Document Scan (B&W) filter.", "warn");
+            } else {
+                showStatus("Done! Your PDF (" + outKb + " KB) is ready to download.", "ok");
+            }
+            setTimeout(function() { setProgress(0, false); }, 600);
+            syncParentIframeHeight();
+        } catch (err) {
+            setProgress(0, false);
+            showStatus("Failed to convert images. Please ensure all files are valid JPG, PNG, or WebP images.", "error");
+        } finally {
+            releaseSharedConvertCanvas();
+            btn.disabled = false;
+            btn.textContent = "Convert to PDF";
+        }
+    }
+
+    function copyConvertSummary() {
+        if (!lastConvertSummary) return;
+        navigator.clipboard.writeText(lastConvertSummary);
+        showStatus("Conversion summary copied to clipboard.", "ok");
+    }
+
+    function shareResultWhatsApp() {
+        if (!lastConvertSummary) return;
+        window.open("https://api.whatsapp.com/send?text=" + encodeURIComponent(lastConvertSummary), "_blank", "noopener,noreferrer");
+    }
+
+    // Social Sharing Functions
+    function shareToPlatform(platform) {
+        var url = encodeURIComponent(window.location.href);
+        var title = encodeURIComponent(document.title + " - Convert JPG, PNG, WebP images to PDF online:");
+        var shareUrl = "";
+
+        switch(platform) {
+            case 'whatsapp':
+                shareUrl = "https://api.whatsapp.com/send?text=" + title + "%20" + url;
+                break;
+            case 'facebook':
+                shareUrl = "https://www.facebook.com/sharer/sharer.php?u=" + url;
+                break;
+            case 'twitter':
+                shareUrl = "https://twitter.com/intent/tweet?text=" + title + "&url=" + url;
+                break;
+            case 'telegram':
+                shareUrl = "https://t.me/share/url?url=" + url + "&text=" + title;
+                break;
+            case 'linkedin':
+                shareUrl = "https://www.linkedin.com/sharing/share-offsite/?url=" + url;
+                break;
+        }
+
+        if (shareUrl) {
+            window.open(shareUrl, '_blank', 'noopener,noreferrer,width=600,height=450');
+        }
+    }
+
+    function copyPageLink(buttonElement) {
+        navigator.clipboard.writeText(window.location.href).then(function() {
+            var originalText = buttonElement.innerText;
+            buttonElement.innerText = "Copied! ✓";
+            setTimeout(function() {
+                buttonElement.innerText = originalText;
+            }, 2000);
+        }).catch(function() {
+            showStatus("Could not copy link. Please copy the URL from browser address bar.", "warn");
+        });
+    }
+
+    // Automatic embed code box generator
+    (function() {
+      var target = document.getElementById("auto-embed-generator");
+      if (!target) return;
+
+      var currentUrl = window.location.href.split('?')[0];
+      var domainUrl = window.location.origin;
+      var basePath = window.location.href.substring(0, window.location.href.lastIndexOf('/') + 1);
+      var brandName = "Image to PDF Converter — The AI Hub Tools";
+
+      var embedSnippet = '<div class="tool-embed-box" data-tool-url="' + currentUrl + '" data-height="580px" data-brand-name="' + brandName + '" data-brand-url="' + domainUrl + '"></div>\n' +
+                         '<script src="' + basePath + 'iframe.js" defer><\/script>';
+
+      target.innerHTML =
+        '<div style="margin-top: 25px; padding: 14px; border: 1px dashed #cbd5e1; border-radius: 8px; background: #f8fafc; font-family: inherit; text-align: left;">' +
+          '<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">' +
+            '<strong style="font-size: 13px; color: #334155;">💻 Embed this tool on your website:</strong>' +
+            '<button id="autoCopyBtn" style="padding: 6px 12px; background: #3182ce; color: #fff; border: none; border-radius: 6px; cursor: pointer; font-size: 12px; font-weight: 600; transition: 0.2s;">Copy Embed Code</button>' +
+          '</div>' +
+          '<textarea id="autoEmbedText" readonly style="width: 100%; height: 65px; font-size: 12px; font-family: monospace; padding: 8px; border: 1px solid #cbd5e1; border-radius: 6px; resize: none; background: #fff; box-sizing: border-box; color: #475569;">' +
+            embedSnippet +
+          '</textarea>' +
+        '</div>';
+
+      document.getElementById("autoCopyBtn").addEventListener("click", function() {
+        var textArea = document.getElementById("autoEmbedText");
+        textArea.select();
+        textArea.setSelectionRange(0, 99999);
+        navigator.clipboard.writeText(textArea.value);
+
+        var btn = this;
+        btn.innerText = "Copied! ✓";
+        btn.style.background = "#38a169";
+
+        setTimeout(function() {
+          btn.innerText = "Copy Embed Code";
+          btn.style.background = "#3182ce";
+        }, 2200);
+      });
+    })();
+</script>
+
+<!-- Related Calculator & Utility Tools Section -->
+<div class="container" style="margin-top: 30px; margin-bottom: 30px;">
+  <div style="background: #ffffff; border: 1px solid #cbd5e1; border-radius: 12px; padding: 22px;">
+    <h3 style="font-size: 16px; font-weight: 700; margin-bottom: 14px; color: #0f172a;">
+      🔢 Related Calculator & Utility Tools:
+    </h3>
+    <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+      <a href="merge-pdf.html" style="padding: 8px 14px; background: rgba(147, 51, 234, 0.08); color: #9333ea; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600;">📎 Merge PDF</a>
+      <a href="split-pdf.html" style="padding: 8px 14px; background: rgba(147, 51, 234, 0.08); color: #9333ea; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600;">✂️ Split PDF</a>
+      <a href="pdf-to-image.html" style="padding: 8px 14px; background: rgba(147, 51, 234, 0.08); color: #9333ea; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600;">🖼️ PDF to Image</a>
+      <a href="../index.html" style="padding: 8px 14px; background: #9333ea; color: #ffffff; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600;">← All Tools</a>
+      <a href="https://api.whatsapp.com/send?text=" onclick="this.href='https://api.whatsapp.com/send?text=' + encodeURIComponent('Check out this useful tool: ' + document.title + ' - ' + window.location.href);" target="_blank" style="padding: 8px 14px; background: #25D366; color: #ffffff; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600; display: inline-flex; align-items: center; gap: 6px;">💬 Share on WhatsApp</a>
+    </div>
+  </div>
+</div>
+
+<!-- All Pre-existing Scripts Preserved -->
+<script src="translator.js"></script>
+<script src="share-buttons.js"></script>
+<script src="schema.js"></script>
+<script src="https://theaihub-tools.github.io/all-tools/tool-embed.js" defer></script>
+<script src="https://theaihub-tools.github.io/all-tools/coffee.js" defer></script>
+<script src="https://theaihub-tools.github.io/all-tools/trust-badge.js" defer></script>
+
+</body>
+</html>
