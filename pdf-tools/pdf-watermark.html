@@ -1,0 +1,1239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-MEQE82X4L0"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'G-MEQE82X4L0');
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self' https://theaihub-tools.github.io blob: data:; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://unpkg.com https://theaihub-tools.github.io; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data: https:; connect-src 'self' https://www.google-analytics.com https://region1.google-analytics.com https://unpkg.com https://theaihub-tools.github.io;">
+    <title>Free PDF Watermark Tool Online | Add Text or Logo Watermark to PDF</title>
+    <meta name="description" content="Add custom text or image watermarks to PDF pages online for free. Customize position, opacity, angle, and page range securely in your browser.">
+    <meta name="keywords" content="pdf watermark, add watermark to pdf online free, stamp text on pdf, pdf logo watermark, client side pdf watermark">
+
+    <!-- Open Graph / Social Sharing -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Free Online PDF Watermark Tool | The AI Hub Tools" />
+    <meta property="og:description" content="Add text or image watermarks to PDF pages securely inside your browser." />
+    <meta property="og:url" content="https://theaihub-tools.github.io/all-tools/pdf-tools/pdf-watermark.html" />
+    <meta property="og:image" content="https://theaihub-tools.github.io/all-tools/pdf-watermark-banner.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Free Online PDF Watermark Tool | The AI Hub Tools" />
+    <meta name="twitter:description" content="Add text or image watermarks to PDF pages securely inside your browser." />
+    <meta name="twitter:image" content="https://theaihub-tools.github.io/all-tools/pdf-watermark-banner.jpg" />
+
+    <!-- Client-side PDF Library -->
+    <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js" crossorigin="anonymous"></script>
+
+    <style>
+        * {
+          box-sizing: border-box;
+          font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+          /* Prevent text selection theft */
+          -webkit-user-select: none;
+          -moz-user-select: none;
+          -ms-user-select: none;
+          user-select: none;
+        }
+
+        /* Allow typing and selection in inputs */
+        input, textarea {
+          -webkit-user-select: auto !important;
+          -moz-user-select: auto !important;
+          user-select: auto !important;
+        }
+
+        body { background: #f0f2f5; margin: 0; padding: 20px 10px; color: #2d3748; }
+        html.in-iframe-mode, html.in-iframe-mode body { padding: 8px !important; overflow: hidden !important; background: transparent !important; }
+
+        .main-container { max-width: 850px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; }
+
+        .card { background: #ffffff; max-width: 560px; width: 100%; padding: 24px; border-radius: 14px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); text-align: center; margin-bottom: 30px; }
+        h1 { font-size: 22px; color: #1a202c; margin-top: 0; margin-bottom: 6px; }
+        p.subtitle { color: #4a5568; font-size: 13px; margin-top: 0; margin-bottom: 20px; }
+
+        label { display: block; text-align: left; font-size: 13px; font-weight: bold; margin-bottom: 6px; color: #2d3748; }
+        input[type="file"],
+        input[type="text"],
+        input[type="number"],
+        input[type="color"],
+        select {
+            width: 100%;
+            padding: 11px 12px;
+            border: 1px solid #cbd5e0;
+            border-radius: 8px;
+            font-size: 14px;
+            margin-bottom: 14px;
+            outline: none;
+            transition: 0.2s;
+            background: #ffffff;
+            color: #2d3748;
+        }
+        input[type="color"] {
+            padding: 4px 6px;
+            height: 42px;
+            cursor: pointer;
+        }
+        input[type="file"]:focus,
+        input[type="text"]:focus,
+        input[type="number"]:focus,
+        select:focus {
+            border-color: #3182ce;
+            box-shadow: 0 0 0 3px rgba(49, 130, 206, 0.15);
+        }
+
+        .pro-grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+        @media (max-width: 480px) {
+            .pro-grid-2 { grid-template-columns: 1fr; }
+        }
+
+        .file-info-box {
+            display: none;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 10px 12px;
+            margin-bottom: 14px;
+            text-align: left;
+            font-size: 13px;
+            color: #334155;
+        }
+
+        .preset-stamp-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: -6px;
+            margin-bottom: 12px;
+        }
+        .stamp-chip {
+            padding: 4px 9px;
+            font-size: 11px;
+            font-weight: 700;
+            border-radius: 5px;
+            border: 1px solid #cbd5e0;
+            background: #f8fafc;
+            color: #2d3748;
+            cursor: pointer;
+        }
+        .stamp-chip:hover {
+            background: #ebf8ff;
+            border-color: #3182ce;
+            color: #2b6cb0;
+        }
+
+        .live-wm-preview {
+            background: #f8fafc;
+            border: 1px dashed #cbd5e1;
+            border-radius: 10px;
+            height: 86px;
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+        }
+        .live-wm-text {
+            font-weight: 800;
+            letter-spacing: 1px;
+            transition: all 0.15s ease;
+            white-space: nowrap;
+        }
+
+        .helper-hint {
+            display: block;
+            text-align: left;
+            font-size: 12px;
+            color: #718096;
+            margin-top: -10px;
+            margin-bottom: 14px;
+        }
+
+        .status-banner {
+            display: none;
+            font-size: 12px;
+            font-weight: 600;
+            padding: 9px 11px;
+            border-radius: 7px;
+            margin-bottom: 12px;
+            text-align: left;
+            background: #edf2f7;
+            color: #2d3748;
+            line-height: 1.45;
+        }
+
+        .progress-track {
+            display: none;
+            width: 100%;
+            height: 7px;
+            background: #e2e8f0;
+            border-radius: 999px;
+            overflow: hidden;
+            margin-bottom: 12px;
+        }
+        .progress-bar-fill {
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(90deg, #3182ce, #2b6cb0);
+            transition: width 0.18s ease;
+        }
+
+        .action-row-main {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+        button.btn-calc { flex: 1; background: #3182ce; color: white; border: none; border-radius: 8px; padding: 12px; font-size: 15px; font-weight: bold; cursor: pointer; transition: 0.2s; }
+        button.btn-calc:hover { background: #2b6cb0; }
+        button.btn-calc:disabled { background: #a0aec0; cursor: not-allowed; }
+        button.btn-reset {
+            background: #edf2f7;
+            color: #2d3748;
+            border: 1px solid #cbd5e0;
+            border-radius: 8px;
+            padding: 12px 14px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        button.btn-reset:hover { background: #e2e8f0; }
+
+        #result { display: none; margin-top: 20px; padding: 16px; background: #ebf8ff; border: 1px solid #bee3f8; border-radius: 10px; text-align: left; }
+        .res-title { font-size: 14px; color: #2b6cb0; font-weight: bold; margin-bottom: 8px; }
+        .res-value { font-size: 14px; color: #2d3748; line-height: 1.6; }
+
+        .download-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #ffffff;
+            border: 1px solid #bee3f8;
+            border-radius: 8px;
+            padding: 10px 12px;
+            font-size: 13px;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        .btn-dl {
+            background: #2f855a;
+            color: #ffffff;
+            text-decoration: none;
+            padding: 7px 14px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+        .btn-dl:hover { background: #276749; }
+
+        .share-actions {
+            display: flex;
+            gap: 8px;
+            margin-top: 12px;
+        }
+        .btn-share-mini {
+            flex: 1;
+            padding: 7px 10px;
+            border: 1px solid #cbd5e0;
+            background: #fff;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+            color: #2d3748;
+            transition: 0.2s;
+        }
+        .btn-share-mini:hover { background: #edf2f7; }
+
+        .seo-text { text-align: left; font-size: 12px; color: #718096; margin-top: 25px; border-top: 1px solid #edf2f7; padding-top: 15px; }
+
+        .content-section { width: 100%; padding: 24px; border-radius: 12px; background: #ffffff; border: 1px solid #e2e8f0; line-height: 1.7; box-shadow: 0 2px 8px rgba(0,0,0,0.04); margin-bottom: 30px; }
+        .content-section h2 { font-size: 1.3rem; margin-top: 0; color: #1a202c; }
+        .content-section h3 { font-size: 1.1rem; margin-top: 22px; color: #2b6cb0; }
+        .content-section ol { padding-left: 20px; }
+        .faq-item { margin-bottom: 15px; }
+        .faq-item strong { color: #2d3748; }
+
+        footer { width: 100%; text-align: center; padding: 25px 15px; border-top: 1px solid #e0e0e0; background-color: #f8f9fa; font-family: Arial, sans-serif; font-size: 14px; line-height: 1.8; }
+
+        /* Social Share Buttons Styles */
+        .social-share-wrap {
+            margin-top: 16px;
+            padding-top: 14px;
+            border-top: 1px solid #edf2f7;
+        }
+        .social-share-title {
+            font-size: 13px;
+            font-weight: 700;
+            color: #4a5568;
+            margin-bottom: 10px;
+            text-align: left;
+        }
+        .social-share-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .share-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 7px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            color: #ffffff;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            transition: opacity 0.2s ease, transform 0.1s ease;
+        }
+        .share-btn:hover {
+            opacity: 0.9;
+            transform: translateY(-1px);
+        }
+        .share-whatsapp { background-color: #25D366; }
+        .share-facebook { background-color: #1877F2; }
+        .share-twitter { background-color: #000000; }
+        .share-telegram { background-color: #229ED9; }
+        .share-linkedin { background-color: #0A66C2; }
+        .share-copy { background-color: #4B5563; }
+
+        /* === iFrame Clean Mode (When embedded on external sites) === */
+        .in-iframe-mode body {
+          background: transparent !important;
+          padding: 8px !important;
+          margin: 0 !important;
+          overflow-y: hidden !important;
+        }
+        .in-iframe-mode .main-container {
+          max-width: 100% !important;
+          width: 100% !important;
+        }
+        .in-iframe-mode .card {
+          box-shadow: none !important;
+          border: 1px solid #e2e8f0 !important;
+          max-width: 100% !important;
+          margin-bottom: 0 !important;
+          padding: 16px !important;
+        }
+        .in-iframe-mode .content-section,
+        .in-iframe-mode footer,
+        .in-iframe-mode .container,
+        .in-iframe-mode .social-share-wrap,
+        .in-iframe-mode #auto-embed-generator {
+          display: none !important;
+        }
+    </style>
+</head>
+<body>
+
+<div class="main-container">
+
+    <div class="card" id="mainToolCard">
+        <h1>PDF Watermark Tool</h1>
+        <p class="subtitle">Add text or logo watermarks to PDF pages with smart presets, live preview & fast batching</p>
+
+        <div id="statusBanner" class="status-banner"></div>
+        <div id="progressTrack" class="progress-track">
+            <div id="progressBarFill" class="progress-bar-fill"></div>
+        </div>
+
+        <label for="pdfFile">Select a PDF File (Max 100 MB recommended):</label>
+        <input type="file" id="pdfFile" accept="application/pdf,.pdf" onchange="handlePdfSelect(event)">
+
+        <div id="fileInfoBox" class="file-info-box"></div>
+
+        <div class="pro-grid-2">
+            <div>
+                <label for="watermarkType">Watermark Type:</label>
+                <select id="watermarkType" onchange="toggleWatermarkInputs()">
+                    <option value="text" selected>Text Watermark</option>
+                    <option value="image">Logo / Image Watermark</option>
+                </select>
+            </div>
+            <div>
+                <label for="watermarkPosition">Position Style:</label>
+                <select id="watermarkPosition" onchange="refreshLivePreview()">
+                    <option value="center" selected>Center Diagonal</option>
+                    <option value="tile">Repeated Grid / Stamp</option>
+                    <option value="top_center">Top Header</option>
+                    <option value="bottom_center">Bottom Footer</option>
+                </select>
+            </div>
+        </div>
+
+        <div id="textWatermarkGroup">
+            <div class="pro-grid-2">
+                <div>
+                    <label for="watermarkText">Watermark Text:</label>
+                    <input type="text" id="watermarkText" maxlength="80" value="CONFIDENTIAL" placeholder="e.g. DRAFT / SAMPLE" oninput="refreshLivePreview()">
+                </div>
+                <div>
+                    <label for="watermarkColor">Text Color:</label>
+                    <input type="color" id="watermarkColor" value="#3182ce" oninput="refreshLivePreview()">
+                </div>
+            </div>
+
+            <div class="preset-stamp-row">
+                <button type="button" class="stamp-chip" onclick="applyStampPreset('CONFIDENTIAL')">CONFIDENTIAL</button>
+                <button type="button" class="stamp-chip" onclick="applyStampPreset('DRAFT')">DRAFT</button>
+                <button type="button" class="stamp-chip" onclick="applyStampPreset('SAMPLE')">SAMPLE</button>
+                <button type="button" class="stamp-chip" onclick="applyStampPreset('PAID')">PAID</button>
+                <button type="button" class="stamp-chip" onclick="applyStampPreset('COPY')">COPY</button>
+            </div>
+
+            <div class="pro-grid-2">
+                <div>
+                    <label for="fontSizeInput">Font Size (pt):</label>
+                    <input type="number" id="fontSizeInput" min="10" max="140" value="42" oninput="refreshLivePreview()">
+                </div>
+                <div>
+                    <label for="angleInput">Rotation Angle (deg):</label>
+                    <input type="number" id="angleInput" min="-180" max="180" value="35" oninput="refreshLivePreview()">
+                </div>
+            </div>
+
+            <div class="live-wm-preview" id="liveWmPreviewBox">
+                <span class="live-wm-text" id="liveWmTextEl">CONFIDENTIAL</span>
+            </div>
+        </div>
+
+        <div id="imageWatermarkGroup" style="display: none;">
+            <label for="watermarkImgFile">Select Watermark Image (PNG / JPG — Max 15 MB):</label>
+            <input type="file" id="watermarkImgFile" accept="image/png,image/jpeg,.png,.jpg,.jpeg" onchange="handleWatermarkImageSelect(event)">
+            <div class="pro-grid-2">
+                <div>
+                    <label for="imgScalePct">Image Size (% of Page Width):</label>
+                    <input type="number" id="imgScalePct" min="8" max="90" value="28">
+                </div>
+                <div>
+                    <label for="imgAngleInput">Rotation Angle (deg):</label>
+                    <input type="number" id="imgAngleInput" min="-180" max="180" value="0">
+                </div>
+            </div>
+        </div>
+
+        <div class="pro-grid-2">
+            <div>
+                <label for="opacitySelect">Watermark Opacity:</label>
+                <select id="opacitySelect" onchange="refreshLivePreview()">
+                    <option value="0.15">Light (15%)</option>
+                    <option value="0.28" selected>Medium-Light (28%)</option>
+                    <option value="0.45">Medium (45%)</option>
+                    <option value="0.70">Strong (70%)</option>
+                </select>
+            </div>
+            <div>
+                <label for="pageApplyMode">Apply To Pages:</label>
+                <select id="pageApplyMode" onchange="toggleRangeBox()">
+                    <option value="all" selected>All Pages</option>
+                    <option value="custom">Custom Pages / Ranges</option>
+                </select>
+            </div>
+        </div>
+
+        <div id="customRangeGroup" style="display: none;">
+            <label for="pageRangesInput">Page Numbers or Ranges:</label>
+            <input type="text" id="pageRangesInput" placeholder="Example: 1-3, 5">
+            <span class="helper-hint">Enter page numbers or ranges separated by commas (e.g., 1-2, 4).</span>
+        </div>
+
+        <label for="customPrefix">Output PDF File Name (Optional):</label>
+        <input type="text" id="customPrefix" maxlength="60" placeholder="Default: original-watermarked">
+
+        <div class="action-row-main">
+            <button class="btn-calc" id="applyBtn" onclick="applyWatermarkToPdf()">Apply Watermark & Download</button>
+            <button type="button" class="btn-reset" onclick="resetToolState()" title="Reset Tool (Esc)">↺ Reset</button>
+        </div>
+
+        <div id="result">
+            <div class="res-title">Watermarked PDF Ready:</div>
+            <div class="res-value" id="watermarkSummary"></div>
+            <div id="downloadContainer"></div>
+
+            <div class="share-actions">
+                <button class="btn-share-mini" onclick="copyWatermarkSummary()">📋 Copy Summary</button>
+                <button class="btn-share-mini" onclick="shareResultWhatsApp()">💬 Share on WhatsApp</button>
+            </div>
+        </div>
+
+        <!-- Comprehensive Social Share Buttons -->
+        <div class="social-share-wrap" id="socialShareSection">
+            <div class="social-share-title">🔗 Share this tool:</div>
+            <div class="social-share-buttons">
+                <a href="#" class="share-btn share-whatsapp" onclick="shareToPlatform('whatsapp'); return false;">💬 WhatsApp</a>
+                <a href="#" class="share-btn share-facebook" onclick="shareToPlatform('facebook'); return false;">📘 Facebook</a>
+                <a href="#" class="share-btn share-twitter" onclick="shareToPlatform('twitter'); return false;">✖ Twitter / X</a>
+                <a href="#" class="share-btn share-telegram" onclick="shareToPlatform('telegram'); return false;">✈ Telegram</a>
+                <a href="#" class="share-btn share-linkedin" onclick="shareToPlatform('linkedin'); return false;">💼 LinkedIn</a>
+                <button class="share-btn share-copy" onclick="copyPageLink(this);">📋 Copy Link</button>
+            </div>
+        </div>
+
+        <div class="seo-text">
+            <strong>Key Features:</strong>
+            <ul>
+                <li>Add custom text or PNG/JPG logo watermarks with instant live preview</li>
+                <li>Quick stamp presets, opacity control, angle, position, and custom page ranges</li>
+                <li>100% browser-based processing — your PDF never leaves your device</li>
+                <li>Fast, private, and free online PDF utility</li>
+            </ul>
+        </div>
+
+        <!-- Automatic "Copy Embed Code" Box -->
+        <div id="auto-embed-generator"></div>
+    </div>
+
+    <!-- SEO Content Section -->
+    <section class="content-section">
+        <h2>Online PDF Watermark Tool — The AI Hub Tools</h2>
+        <p>The free Online PDF Watermark Tool by The AI Hub Tools lets you stamp text or logo watermarks onto PDF pages in seconds. Protect drafts, mark invoices or study notes, and customize placement and transparency right inside your browser.</p>
+
+        <h3>How to Use This Tool</h3>
+        <ol>
+            <li><strong>Select Your PDF:</strong> Choose a PDF document from your device.</li>
+            <li><strong>Configure Watermark:</strong> Pick a quick stamp preset or type custom text / upload a PNG or JPG logo, then adjust opacity and angle.</li>
+            <li><strong>Apply & Download:</strong> Click "Apply Watermark & Download" to save your watermarked PDF.</li>
+        </ol>
+
+        <h3>Frequently Asked Questions (FAQs)</h3>
+
+        <div class="faq-item">
+            <p><strong>1. Are my PDF files uploaded to a server?</strong><br>
+            No. All watermarking happens locally inside your browser using client-side JavaScript.</p>
+        </div>
+
+        <div class="faq-item">
+            <p><strong>2. Can I add both text and logo watermarks?</strong><br>
+            Yes! Switch between Text Watermark and Logo / Image Watermark in the Watermark Type dropdown.</p>
+        </div>
+
+        <div class="faq-item">
+            <p><strong>3. Can I watermark only selected pages?</strong><br>
+            Yes. Choose "Custom Pages / Ranges" under Apply To Pages and enter ranges such as <code>1-3, 6</code>.</p>
+        </div>
+
+        <div class="faq-item">
+            <p><strong>4. Is this PDF Watermark tool free?</strong><br>
+            Yes, it is completely free to use with no sign-up required.</p>
+        </div>
+    </section>
+
+</div>
+
+<footer style="text-align: center; padding: 25px 15px; border-top: 1px solid #e0e0e0; margin-top: 30px; background-color: #f8f9fa; font-family: Arial, sans-serif; font-size: 14px; line-height: 1.8;">
+    <p style="margin: 0 0 10px 0; color: #555;">
+        &copy; 2026 <strong>The AI Hub Tools</strong>. All rights reserved.
+    </p>
+    <p style="margin: 0;">
+        <a href="index.html" style="color: #007bff; text-decoration: none; margin: 0 8px;">Home</a> |
+        <a href="about.html" style="color: #007bff; text-decoration: none; margin: 0 8px;">About Us</a> |
+        <a href="contact.html" style="color: #007bff; text-decoration: none; margin: 0 8px;">Contact Us</a> |
+        <a href="privacy-policy.html" style="color: #007bff; text-decoration: none; margin: 0 8px;">Privacy Policy</a> |
+        <a href="terms.html" style="color: #007bff; text-decoration: none; margin: 0 8px;">Terms & Conditions</a>
+    </p>
+</footer>
+
+<script>
+    var WATERMARK_LIMITS = Object.freeze({
+        MAX_PDF_BYTES: 100 * 1024 * 1024, // 100 MB safety cap
+        MAX_LOGO_BYTES: 15 * 1024 * 1024 // 15 MB logo cap
+    });
+
+    var loadedPdfBytes = null;
+    var loadedPdfName = "document";
+    var loadedPageCount = 0;
+    var watermarkImgBytes = null;
+    var watermarkImgMime = "image/png";
+    var generatedBlobUrl = null;
+    var lastWatermarkSummary = "";
+
+    document.addEventListener("DOMContentLoaded", function() {
+        document.addEventListener("keydown", function(e) {
+            if ((e.ctrlKey || e.metaKey) && e.key === "Enter") {
+                e.preventDefault();
+                applyWatermarkToPdf();
+            } else if (e.key === "Escape") {
+                resetToolState();
+            }
+        });
+        window.addEventListener("beforeunload", cleanupBlobUrl);
+        window.addEventListener("error", function() {
+            setProgress(0, false);
+            var btn = document.getElementById("applyBtn");
+            if (btn) {
+                btn.disabled = false;
+                btn.textContent = "Apply Watermark & Download";
+            }
+        });
+        toggleWatermarkInputs();
+        toggleRangeBox();
+        refreshLivePreview();
+        verifyCoreDomIntegrity();
+    });
+
+    function verifyCoreDomIntegrity() {
+        var card = document.getElementById("mainToolCard");
+        var btn = document.getElementById("applyBtn");
+        if (!card || !btn) {
+            showStatus("Integrity warning: Core tool elements missing.", "warn");
+        }
+    }
+
+    function applyStampPreset(word) {
+        var txtEl = document.getElementById("watermarkText");
+        if (!txtEl) return;
+        txtEl.value = word;
+        refreshLivePreview();
+        showStatus("Applied stamp preset: " + word, "ok");
+    }
+
+    function refreshLivePreview() {
+        var previewEl = document.getElementById("liveWmTextEl");
+        var boxEl = document.getElementById("liveWmPreviewBox");
+        if (!previewEl || !boxEl) return;
+
+        var rawText = (document.getElementById("watermarkText").value || "WATERMARK").trim();
+        var colorHex = document.getElementById("watermarkColor").value || "#3182ce";
+        var opacity = parseFloat(document.getElementById("opacitySelect").value) || 0.28;
+        var angleDeg = parseFloat(document.getElementById("angleInput").value) || 0;
+        var posMode = document.getElementById("watermarkPosition").value;
+
+        // Guard against near-white text on light preview background
+        var cleanHex = colorHex.replace("#", "");
+        var r = parseInt(cleanHex.slice(0, 2), 16) || 49;
+        var g = parseInt(cleanHex.slice(2, 4), 16) || 130;
+        var b = parseInt(cleanHex.slice(4, 6), 16) || 206;
+        if (r > 235 && g > 235 && b > 235) {
+            r = 71; g = 85; b = 105;
+        }
+
+        previewEl.textContent = rawText;
+        previewEl.style.color = "rgba(" + r + ", " + g + ", " + b + ", " + Math.max(0.15, Math.min(0.95, opacity + 0.15)) + ")";
+        previewEl.style.fontSize = (posMode === "tile") ? "16px" : "22px";
+        previewEl.style.transform = (posMode === "top_center" || posMode === "bottom_center")
+            ? "rotate(0deg)"
+            : "rotate(" + (-angleDeg) + "deg)";
+
+        if (posMode === "top_center") {
+            boxEl.style.alignItems = "flex-start";
+            boxEl.style.paddingTop = "10px";
+        } else if (posMode === "bottom_center") {
+            boxEl.style.alignItems = "flex-end";
+            boxEl.style.paddingBottom = "10px";
+        } else {
+            boxEl.style.alignItems = "center";
+            boxEl.style.paddingTop = "0";
+            boxEl.style.paddingBottom = "0";
+        }
+    }
+
+    function showStatus(message, type) {
+        var banner = document.getElementById("statusBanner");
+        if (!banner) return;
+        if (!message) {
+            banner.style.display = "none";
+            banner.textContent = "";
+            return;
+        }
+        banner.style.display = "block";
+        banner.textContent = message;
+        if (type === "error") {
+            banner.style.background = "#fed7d7";
+            banner.style.color = "#9b2c2c";
+        } else if (type === "warn") {
+            banner.style.background = "#fefcbf";
+            banner.style.color = "#744210";
+        } else {
+            banner.style.background = "#e6fffa";
+            banner.style.color = "#234e52";
+        }
+        syncParentIframeHeight();
+    }
+
+    function setProgress(pct, visible) {
+        var track = document.getElementById("progressTrack");
+        var fill = document.getElementById("progressBarFill");
+        if (!track || !fill) return;
+        track.style.display = visible ? "block" : "none";
+        fill.style.width = Math.max(0, Math.min(100, pct)) + "%";
+    }
+
+    function yieldToUi() {
+        return new Promise(function(resolve) { setTimeout(resolve, 0); });
+    }
+
+    function syncParentIframeHeight() {
+        if (window.self !== window.top && typeof window.__sendHeightToParent === "function") {
+            setTimeout(window.__sendHeightToParent, 40);
+            setTimeout(window.__sendHeightToParent, 180);
+        }
+    }
+
+    function sanitizeFileBaseName(rawName) {
+        var cleaned = String(rawName || "document")
+            .replace(/\.pdf$/i, "")
+            .replace(/[^a-zA-Z0-9_-]+/g, "-")
+            .replace(/^-+|-+$/g, "");
+        return cleaned.slice(0, 50) || "document";
+    }
+
+    function escapeHtml(str) {
+        return String(str)
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;");
+    }
+
+    function hasPdfHeader(uint8Arr) {
+        if (!uint8Arr || uint8Arr.length < 5) return false;
+        var limit = Math.min(uint8Arr.length - 4, 1024);
+        for (var i = 0; i < limit; i++) {
+            if (
+                uint8Arr[i] === 0x25 &&
+                uint8Arr[i + 1] === 0x50 &&
+                uint8Arr[i + 2] === 0x44 &&
+                uint8Arr[i + 3] === 0x46 &&
+                uint8Arr[i + 4] === 0x2D
+            ) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    function hasImageSignature(uint8Arr) {
+        if (!uint8Arr || uint8Arr.length < 4) return false;
+        if (uint8Arr[0] === 0xFF && uint8Arr[1] === 0xD8 && uint8Arr[2] === 0xFF) return "image/jpeg";
+        if (uint8Arr[0] === 0x89 && uint8Arr[1] === 0x50 && uint8Arr[2] === 0x4E && uint8Arr[3] === 0x47) return "image/png";
+        return null;
+    }
+
+    function toggleWatermarkInputs() {
+        var t = document.getElementById("watermarkType").value;
+        var textGrp = document.getElementById("textWatermarkGroup");
+        var imgGrp = document.getElementById("imageWatermarkGroup");
+        if (textGrp) textGrp.style.display = (t === "text") ? "block" : "none";
+        if (imgGrp) imgGrp.style.display = (t === "image") ? "block" : "none";
+        syncParentIframeHeight();
+    }
+
+    function toggleRangeBox() {
+        var m = document.getElementById("pageApplyMode").value;
+        var grp = document.getElementById("customRangeGroup");
+        if (grp) grp.style.display = (m === "custom") ? "block" : "none";
+        syncParentIframeHeight();
+    }
+
+    function parseRangeIndices(rangeStr, maxPages) {
+        var list = [];
+        var seen = new Set();
+        var parts = rangeStr.split(",");
+        for (var i = 0; i < parts.length; i++) {
+            var token = parts[i].trim();
+            if (!token) continue;
+            if (token.indexOf("-") !== -1) {
+                var bounds = token.split("-");
+                if (bounds.length !== 2) return null;
+                var start = parseInt(bounds[0].trim(), 10);
+                var end = parseInt(bounds[1].trim(), 10);
+                if (isNaN(start) || isNaN(end) || start < 1 || end < start || end > maxPages) return null;
+                for (var p = start; p <= end; p++) {
+                    var idx = p - 1;
+                    if (!seen.has(idx)) { seen.add(idx); list.push(idx); }
+                }
+            } else {
+                var single = parseInt(token, 10);
+                if (isNaN(single) || single < 1 || single > maxPages) return null;
+                var sIdx = single - 1;
+                if (!seen.has(sIdx)) { seen.add(sIdx); list.push(sIdx); }
+            }
+        }
+        return list;
+    }
+
+    function hexToRgbNormalized(hexStr) {
+        var clean = String(hexStr || "#3182ce").replace("#", "");
+        if (clean.length !== 6) return PDFLib.rgb(0.19, 0.51, 0.81);
+        var r = parseInt(clean.slice(0, 2), 16) / 255;
+        var g = parseInt(clean.slice(2, 4), 16) / 255;
+        var b = parseInt(clean.slice(4, 6), 16) / 255;
+        return PDFLib.rgb(
+            isNaN(r) ? 0.19 : r,
+            isNaN(g) ? 0.51 : g,
+            isNaN(b) ? 0.81 : b
+        );
+    }
+
+    function cleanupBlobUrl() {
+        if (generatedBlobUrl) {
+            URL.revokeObjectURL(generatedBlobUrl);
+            generatedBlobUrl = null;
+        }
+    }
+
+    function resetToolState() {
+        cleanupBlobUrl();
+        loadedPdfBytes = null;
+        loadedPdfName = "document";
+        loadedPageCount = 0;
+        watermarkImgBytes = null;
+        lastWatermarkSummary = "";
+        var f1 = document.getElementById("pdfFile");
+        if (f1) f1.value = "";
+        var f2 = document.getElementById("watermarkImgFile");
+        if (f2) f2.value = "";
+        var prefix = document.getElementById("customPrefix");
+        if (prefix) prefix.value = "";
+        var rng = document.getElementById("pageRangesInput");
+        if (rng) rng.value = "";
+        document.getElementById("fileInfoBox").style.display = "none";
+        document.getElementById("result").style.display = "none";
+        document.getElementById("downloadContainer").innerHTML = "";
+        setProgress(0, false);
+        showStatus("Tool reset cleanly.", "ok");
+        syncParentIframeHeight();
+    }
+
+    async function handlePdfSelect(event) {
+        var file = event.target.files && event.target.files[0];
+        var infoBox = document.getElementById("fileInfoBox");
+        cleanupBlobUrl();
+        document.getElementById("result").style.display = "none";
+        showStatus("", "");
+        setProgress(0, false);
+
+        if (!file) {
+            loadedPdfBytes = null;
+            loadedPageCount = 0;
+            infoBox.style.display = "none";
+            return;
+        }
+
+        if (file.size <= 0 || file.size > WATERMARK_LIMITS.MAX_PDF_BYTES) {
+            event.target.value = "";
+            showStatus("File size invalid or exceeds 100 MB limit.", "error");
+            return;
+        }
+
+        loadedPdfName = sanitizeFileBaseName(file.name);
+        setProgress(30, true);
+        var buf = await file.arrayBuffer();
+        var bytes = new Uint8Array(buf);
+
+        if (!hasPdfHeader(bytes)) {
+            event.target.value = "";
+            setProgress(0, false);
+            showStatus("Invalid PDF signature. Please upload a valid PDF file.", "error");
+            return;
+        }
+
+        loadedPdfBytes = bytes;
+
+        try {
+            setProgress(70, true);
+            var doc = await PDFLib.PDFDocument.load(loadedPdfBytes, { ignoreEncryption: true });
+            if (doc.isEncrypted) {
+                loadedPdfBytes = null;
+                loadedPageCount = 0;
+                infoBox.style.display = "none";
+                setProgress(0, false);
+                showStatus("This PDF is encrypted/password-protected. Please unlock it first.", "warn");
+                return;
+            }
+            loadedPageCount = doc.getPageCount();
+            var kb = (file.size / 1024).toFixed(1);
+            infoBox.innerHTML =
+                "<strong>File:</strong> " + escapeHtml(file.name) + "<br>" +
+                "<strong>Total Pages:</strong> " + loadedPageCount + " | <strong>Size:</strong> " + kb + " KB";
+            infoBox.style.display = "block";
+            setProgress(100, true);
+            setTimeout(function() { setProgress(0, false); }, 500);
+            showStatus("PDF loaded (" + loadedPageCount + " page(s) ready).", "ok");
+            syncParentIframeHeight();
+        } catch (err) {
+            loadedPdfBytes = null;
+            loadedPageCount = 0;
+            infoBox.style.display = "none";
+            setProgress(0, false);
+            showStatus("Could not read this PDF file. Please select a valid, unlocked PDF.", "error");
+        }
+    }
+
+    async function handleWatermarkImageSelect(event) {
+        var file = event.target.files && event.target.files[0];
+        watermarkImgBytes = null;
+        if (!file) return;
+
+        if (file.size <= 0 || file.size > WATERMARK_LIMITS.MAX_LOGO_BYTES) {
+            event.target.value = "";
+            showStatus("Watermark logo must be between 1 byte and 15 MB.", "error");
+            return;
+        }
+
+        var buf = await file.arrayBuffer();
+        var bytes = new Uint8Array(buf);
+        var detectedMime = hasImageSignature(bytes);
+        if (!detectedMime) {
+            event.target.value = "";
+            showStatus("Please choose a valid PNG or JPG watermark image.", "error");
+            return;
+        }
+
+        watermarkImgBytes = bytes;
+        watermarkImgMime = detectedMime;
+        showStatus("Watermark image verified (" + file.name + ").", "ok");
+    }
+
+    function drawTextWatermarkOnPage(page, font, text, color, fontSize, opacity, angleDeg, positionMode) {
+        var sz = page.getSize();
+        var textW = font.widthOfTextAtSize(text, fontSize);
+        var textH = font.heightAtSize(fontSize);
+        var rot = PDFLib.degrees(angleDeg);
+
+        if (positionMode === "tile") {
+            var stepX = Math.max(140, textW + 90);
+            var stepY = Math.max(110, textH + 75);
+            for (var y = 40; y < sz.height - 20; y += stepY) {
+                for (var x = 25; x < sz.width - 20; x += stepX) {
+                    page.drawText(text, {
+                        x: x,
+                        y: y,
+                        size: fontSize,
+                        font: font,
+                        color: color,
+                        opacity: opacity,
+                        rotate: rot
+                    });
+                }
+            }
+            return;
+        }
+
+        var drawX = (sz.width - textW) / 2;
+        var drawY = (sz.height - textH) / 2;
+
+        if (positionMode === "top_center") {
+            drawY = sz.height - textH - 28;
+        } else if (positionMode === "bottom_center") {
+            drawY = 24;
+        }
+
+        page.drawText(text, {
+            x: Math.max(12, drawX),
+            y: Math.max(12, drawY),
+            size: fontSize,
+            font: font,
+            color: color,
+            opacity: opacity,
+            rotate: rot
+        });
+    }
+
+    function drawImageWatermarkOnPage(page, embeddedImg, scalePct, opacity, angleDeg, positionMode) {
+        var sz = page.getSize();
+        var ratio = embeddedImg.height / Math.max(1, embeddedImg.width);
+        var targetW = Math.max(24, sz.width * (scalePct / 100));
+        var targetH = targetW * ratio;
+        var rot = PDFLib.degrees(angleDeg);
+
+        if (positionMode === "tile") {
+            var stepX = Math.max(120, targetW + 60);
+            var stepY = Math.max(120, targetH + 60);
+            for (var y = 30; y < sz.height - 20; y += stepY) {
+                for (var x = 25; x < sz.width - 20; x += stepX) {
+                    page.drawImage(embeddedImg, {
+                        x: x,
+                        y: y,
+                        width: targetW,
+                        height: targetH,
+                        opacity: opacity,
+                        rotate: rot
+                    });
+                }
+            }
+            return;
+        }
+
+        var drawX = (sz.width - targetW) / 2;
+        var drawY = (sz.height - targetH) / 2;
+
+        if (positionMode === "top_center") {
+            drawY = sz.height - targetH - 24;
+        } else if (positionMode === "bottom_center") {
+            drawY = 20;
+        }
+
+        page.drawImage(embeddedImg, {
+            x: Math.max(10, drawX),
+            y: Math.max(10, drawY),
+            width: targetW,
+            height: targetH,
+            opacity: opacity,
+            rotate: rot
+        });
+    }
+
+    async function applyWatermarkToPdf() {
+        if (!loadedPdfBytes || loadedPageCount < 1) {
+            showStatus("Please select a valid PDF file first.", "error");
+            return;
+        }
+
+        var wmType = document.getElementById("watermarkType").value;
+        var positionMode = document.getElementById("watermarkPosition").value;
+        var opacity = parseFloat(document.getElementById("opacitySelect").value) || 0.28;
+        var applyMode = document.getElementById("pageApplyMode").value;
+        var customRaw = document.getElementById("customPrefix").value.trim();
+        var outFileName = sanitizeFileBaseName(customRaw || (loadedPdfName + "-watermarked")) + ".pdf";
+
+        var wmText = "";
+        var fontSize = 42;
+        var angleDeg = 35;
+        var textColor = PDFLib.rgb(0.19, 0.51, 0.81);
+        var imgScalePct = 28;
+
+        if (wmType === "text") {
+            wmText = document.getElementById("watermarkText").value.trim();
+            if (!wmText) {
+                showStatus("Please enter watermark text.", "error");
+                return;
+            }
+            fontSize = parseFloat(document.getElementById("fontSizeInput").value) || 42;
+            if (fontSize < 10 || fontSize > 140) {
+                showStatus("Font size must be between 10 and 140 pt.", "error");
+                return;
+            }
+            angleDeg = parseFloat(document.getElementById("angleInput").value) || 0;
+            textColor = hexToRgbNormalized(document.getElementById("watermarkColor").value);
+        } else {
+            if (!watermarkImgBytes) {
+                showStatus("Please select a valid PNG or JPG watermark image first.", "error");
+                return;
+            }
+            imgScalePct = parseFloat(document.getElementById("imgScalePct").value) || 28;
+            if (imgScalePct < 8 || imgScalePct > 90) {
+                showStatus("Image scale percentage must be between 8% and 90%.", "error");
+                return;
+            }
+            angleDeg = parseFloat(document.getElementById("imgAngleInput").value) || 0;
+        }
+
+        var targetIndices = [];
+        if (applyMode === "custom") {
+            var rangeStr = document.getElementById("pageRangesInput").value.trim();
+            if (!rangeStr) {
+                showStatus("Please enter page numbers or ranges (e.g., 1-3, 5).", "error");
+                return;
+            }
+            var parsed = parseRangeIndices(rangeStr, loadedPageCount);
+            if (!parsed || parsed.length === 0) {
+                showStatus("Invalid page range! Use numbers between 1 and " + loadedPageCount + ".", "error");
+                return;
+            }
+            targetIndices = parsed;
+        } else {
+            for (var p = 0; p < loadedPageCount; p++) targetIndices.push(p);
+        }
+
+        var btn = document.getElementById("applyBtn");
+        cleanupBlobUrl();
+
+        try {
+            btn.disabled = true;
+            btn.textContent = "Applying...";
+            setProgress(15, true);
+            showStatus("Adding watermark locally in your browser...", "ok");
+
+            var pdfDoc = await PDFLib.PDFDocument.load(loadedPdfBytes);
+            var pages = pdfDoc.getPages();
+            var font = wmType === "text" ? await pdfDoc.embedFont(PDFLib.StandardFonts.HelveticaBold) : null;
+            var embeddedLogo = null;
+            if (wmType === "image") {
+                embeddedLogo = watermarkImgMime === "image/png"
+                    ? await pdfDoc.embedPng(watermarkImgBytes)
+                    : await pdfDoc.embedJpg(watermarkImgBytes);
+            }
+
+            for (var i = 0; i < targetIndices.length; i++) {
+                var pg = pages[targetIndices[i]];
+                if (!pg) continue;
+                if (wmType === "text" && font) {
+                    drawTextWatermarkOnPage(pg, font, wmText, textColor, fontSize, opacity, angleDeg, positionMode);
+                } else if (wmType === "image" && embeddedLogo) {
+                    drawImageWatermarkOnPage(pg, embeddedLogo, imgScalePct, opacity, angleDeg, positionMode);
+                }
+
+                setProgress(20 + Math.round(((i + 1) / targetIndices.length) * 65), true);
+                if ((i + 1) % 5 === 0) await yieldToUi();
+            }
+
+            setProgress(90, true);
+            var outBytes = await pdfDoc.save({ useObjectStreams: true });
+            var blob = new Blob([outBytes], { type: "application/pdf" });
+            generatedBlobUrl = URL.createObjectURL(blob);
+            var kbSize = (outBytes.byteLength / 1024).toFixed(1);
+
+            document.getElementById("watermarkSummary").innerHTML =
+                "Added watermark to <strong>" + targetIndices.length + "</strong> page(s) in <strong>" + escapeHtml(outFileName) + "</strong> (" + kbSize + " KB).";
+
+            document.getElementById("downloadContainer").innerHTML =
+                '<div class="download-item">' +
+                    '<span>📄 ' + escapeHtml(outFileName) + ' (' + kbSize + ' KB)</span>' +
+                    '<a class="btn-dl" href="' + generatedBlobUrl + '" download="' + escapeHtml(outFileName) + '" rel="noopener noreferrer">⬇ Download PDF</a>' +
+                '</div>';
+
+            lastWatermarkSummary = "Added watermark to " + targetIndices.length + " PDF page(s) using The AI Hub Tools: " + window.location.href;
+            document.getElementById("result").style.display = "block";
+            setProgress(100, true);
+            showStatus("Done! Your watermarked PDF is ready.", "ok");
+            setTimeout(function() { setProgress(0, false); }, 600);
+            syncParentIframeHeight();
+        } catch (err) {
+            setProgress(0, false);
+            showStatus("Failed to apply watermark. File may be encrypted or corrupted.", "error");
+        } finally {
+            btn.disabled = false;
+            btn.textContent = "Apply Watermark & Download";
+        }
+    }
+
+    function copyWatermarkSummary() {
+        if (!lastWatermarkSummary) return;
+        navigator.clipboard.writeText(lastWatermarkSummary);
+        showStatus("Summary copied to clipboard.", "ok");
+    }
+
+    function shareResultWhatsApp() {
+        if (!lastWatermarkSummary) return;
+        window.open("https://api.whatsapp.com/send?text=" + encodeURIComponent(lastWatermarkSummary), "_blank", "noopener,noreferrer");
+    }
+
+    // Social Sharing Functions
+    function shareToPlatform(platform) {
+        var url = encodeURIComponent(window.location.href);
+        var title = encodeURIComponent(document.title + " - Add watermark to PDF online:");
+        var shareUrl = "";
+
+        switch(platform) {
+            case 'whatsapp':
+                shareUrl = "https://api.whatsapp.com/send?text=" + title + "%20" + url;
+                break;
+            case 'facebook':
+                shareUrl = "https://www.facebook.com/sharer/sharer.php?u=" + url;
+                break;
+            case 'twitter':
+                shareUrl = "https://twitter.com/intent/tweet?text=" + title + "&url=" + url;
+                break;
+            case 'telegram':
+                shareUrl = "https://t.me/share/url?url=" + url + "&text=" + title;
+                break;
+            case 'linkedin':
+                shareUrl = "https://www.linkedin.com/sharing/share-offsite/?url=" + url;
+                break;
+        }
+
+        if (shareUrl) {
+            window.open(shareUrl, '_blank', 'noopener,noreferrer,width=600,height=450');
+        }
+    }
+
+    function copyPageLink(buttonElement) {
+        navigator.clipboard.writeText(window.location.href).then(function() {
+            var originalText = buttonElement.innerText;
+            buttonElement.innerText = "Copied! ✓";
+            setTimeout(function() {
+                buttonElement.innerText = originalText;
+            }, 2000);
+        }).catch(function() {
+            showStatus("Could not copy link. Please copy the URL from browser address bar.", "warn");
+        });
+    }
+
+    // Automatic embed code box generator
+    (function() {
+      var target = document.getElementById("auto-embed-generator");
+      if (!target) return;
+
+      var currentUrl = window.location.href.split('?')[0];
+      var domainUrl = window.location.origin;
+      var basePath = window.location.href.substring(0, window.location.href.lastIndexOf('/') + 1);
+      var brandName = "PDF Watermark — The AI Hub Tools";
+
+      var embedSnippet = '<div class="tool-embed-box" data-tool-url="' + currentUrl + '" data-height="580px" data-brand-name="' + brandName + '" data-brand-url="' + domainUrl + '"></div>\n' +
+                         '<script src="' + basePath + 'iframe.js" defer><\/script>';
+
+      target.innerHTML =
+        '<div style="margin-top: 25px; padding: 14px; border: 1px dashed #cbd5e1; border-radius: 8px; background: #f8fafc; font-family: inherit; text-align: left;">' +
+          '<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">' +
+            '<strong style="font-size: 13px; color: #334155;">💻 Embed this tool on your website:</strong>' +
+            '<button id="autoCopyBtn" style="padding: 6px 12px; background: #3182ce; color: #fff; border: none; border-radius: 6px; cursor: pointer; font-size: 12px; font-weight: 600; transition: 0.2s;">Copy Embed Code</button>' +
+          '</div>' +
+          '<textarea id="autoEmbedText" readonly style="width: 100%; height: 65px; font-size: 12px; font-family: monospace; padding: 8px; border: 1px solid #cbd5e1; border-radius: 6px; resize: none; background: #fff; box-sizing: border-box; color: #475569;">' +
+            embedSnippet +
+          '</textarea>' +
+        '</div>';
+
+      document.getElementById("autoCopyBtn").addEventListener("click", function() {
+        var textArea = document.getElementById("autoEmbedText");
+        textArea.select();
+        textArea.setSelectionRange(0, 99999);
+        navigator.clipboard.writeText(textArea.value);
+
+        var btn = this;
+        btn.innerText = "Copied! ✓";
+        btn.style.background = "#38a169";
+
+        setTimeout(function() {
+          btn.innerText = "Copy Embed Code";
+          btn.style.background = "#3182ce";
+        }, 2200);
+      });
+    })();
+</script>
+
+<!-- Related Calculator & Utility Tools Section -->
+<div class="container" style="margin-top: 30px; margin-bottom: 30px;">
+  <div style="background: #ffffff; border: 1px solid #cbd5e1; border-radius: 12px; padding: 22px;">
+    <h3 style="font-size: 16px; font-weight: 700; margin-bottom: 14px; color: #0f172a;">
+      🔢 Related Calculator & Utility Tools:
+    </h3>
+    <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+      <a href="merge-pdf.html" style="padding: 8px 14px; background: rgba(147, 51, 234, 0.08); color: #9333ea; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600;">📎 Merge PDF</a>
+      <a href="split-pdf.html" style="padding: 8px 14px; background: rgba(147, 51, 234, 0.08); color: #9333ea; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600;">✂️ Split PDF</a>
+      <a href="img-to-pdf.html" style="padding: 8px 14px; background: rgba(147, 51, 234, 0.08); color: #9333ea; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600;">🖼️ Image to PDF</a>
+      <a href="../index.html" style="padding: 8px 14px; background: #9333ea; color: #ffffff; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600;">← All Tools</a>
+      <a href="https://api.whatsapp.com/send?text=" onclick="this.href='https://api.whatsapp.com/send?text=' + encodeURIComponent('Check out this useful tool: ' + document.title + ' - ' + window.location.href);" target="_blank" style="padding: 8px 14px; background: #25D366; color: #ffffff; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600; display: inline-flex; align-items: center; gap: 6px;">💬 Share on WhatsApp</a>
+    </div>
+  </div>
+</div>
+
+<!-- All Pre-existing Scripts Preserved -->
+<script src="translator.js"></script>
+<script src="share-buttons.js"></script>
+<script src="schema.js"></script>
+<script src="https://theaihub-tools.github.io/all-tools/tool-embed.js" defer></script>
+<script src="https://theaihub-tools.github.io/all-tools/coffee.js" defer></script>
+<script src="https://theaihub-tools.github.io/all-tools/trust-badge.js" defer></script>
+
+</body>
+</html>
