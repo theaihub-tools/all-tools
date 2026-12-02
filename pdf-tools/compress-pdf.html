@@ -1,0 +1,1314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-MEQE82X4L0"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'G-MEQE82X4L0');
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self' https://theaihub-tools.github.io blob: data:; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://unpkg.com https://cdnjs.cloudflare.com https://theaihub-tools.github.io; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data: https:; connect-src 'self' https://www.google-analytics.com https://region1.google-analytics.com https://cdnjs.cloudflare.com https://unpkg.com https://theaihub-tools.github.io; worker-src 'self' blob: https://cdnjs.cloudflare.com;">
+    <title>Free Compress PDF Online | Reduce PDF File Size in Browser</title>
+    <meta name="description" content="Compress PDF files online for free and reduce PDF size to exact KB or MB without uploading to any server. Fast, secure client-side PDF optimizer for forms and emails.">
+    <meta name="keywords" content="compress pdf, reduce pdf size, pdf compressor online free, shrink pdf file size, compress pdf to 200kb, client side pdf compressor">
+
+    <!-- Open Graph / Social Sharing -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Free Online Compress PDF Tool | The AI Hub Tools" />
+    <meta property="og:description" content="Reduce PDF file size securely inside your browser with zero server uploads." />
+    <meta property="og:url" content="https://theaihub-tools.github.io/all-tools/pdf-tools/compress-pdf.html" />
+    <meta property="og:image" content="https://theaihub-tools.github.io/all-tools/compress-pdf-banner.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Free Online Compress PDF Tool | The AI Hub Tools" />
+    <meta name="twitter:description" content="Reduce PDF file size securely inside your browser with zero server uploads." />
+    <meta name="twitter:image" content="https://theaihub-tools.github.io/all-tools/compress-pdf-banner.jpg" />
+
+    <!-- Client-side PDF Libraries -->
+    <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js" crossorigin="anonymous"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" crossorigin="anonymous"></script>
+
+    <style>
+        * {
+          box-sizing: border-box;
+          font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+          /* Prevent text selection theft */
+          -webkit-user-select: none;
+          -moz-user-select: none;
+          -ms-user-select: none;
+          user-select: none;
+        }
+
+        /* Allow typing and selection in inputs */
+        input, textarea {
+          -webkit-user-select: auto !important;
+          -moz-user-select: auto !important;
+          user-select: auto !important;
+        }
+
+        body { background: #f0f2f5; margin: 0; padding: 20px 10px; color: #2d3748; }
+        html.in-iframe-mode, html.in-iframe-mode body { padding: 8px !important; overflow: hidden !important; background: transparent !important; }
+
+        .main-container { max-width: 850px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; }
+
+        .card { background: #ffffff; max-width: 560px; width: 100%; padding: 24px; border-radius: 14px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); text-align: center; margin-bottom: 30px; }
+        h1 { font-size: 22px; color: #1a202c; margin-top: 0; margin-bottom: 6px; }
+        p.subtitle { color: #4a5568; font-size: 13px; margin-top: 0; margin-bottom: 20px; }
+
+        label { display: block; text-align: left; font-size: 13px; font-weight: bold; margin-bottom: 6px; color: #2d3748; }
+        input[type="file"],
+        input[type="text"],
+        input[type="number"],
+        select {
+            width: 100%;
+            padding: 11px 12px;
+            border: 1px solid #cbd5e0;
+            border-radius: 8px;
+            font-size: 14px;
+            margin-bottom: 14px;
+            outline: none;
+            transition: 0.2s;
+            background: #ffffff;
+            color: #2d3748;
+        }
+        input[type="file"]:focus,
+        input[type="text"]:focus,
+        input[type="number"]:focus,
+        select:focus {
+            border-color: #3182ce;
+            box-shadow: 0 0 0 3px rgba(49, 130, 206, 0.15);
+        }
+
+        .pro-grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+        @media (max-width: 480px) {
+            .pro-grid-2 { grid-template-columns: 1fr; }
+        }
+
+        .file-info-box {
+            display: none;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 10px 12px;
+            margin-bottom: 14px;
+            text-align: left;
+            font-size: 13px;
+            color: #334155;
+        }
+
+        .mode-hint-box {
+            background: #ebf8ff;
+            border-left: 4px solid #3182ce;
+            border-radius: 6px;
+            padding: 8px 11px;
+            margin-top: -6px;
+            margin-bottom: 14px;
+            text-align: left;
+            font-size: 12px;
+            color: #2c5282;
+        }
+
+        .helper-hint {
+            display: block;
+            text-align: left;
+            font-size: 12px;
+            color: #718096;
+            margin-top: -10px;
+            margin-bottom: 14px;
+        }
+
+        .checkbox-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 10px;
+            font-size: 13px;
+            color: #2d3748;
+            text-align: left;
+            cursor: pointer;
+        }
+        .checkbox-row input {
+            width: auto;
+            margin: 0;
+            cursor: pointer;
+        }
+
+        .status-banner {
+            display: none;
+            font-size: 12px;
+            font-weight: 600;
+            padding: 9px 11px;
+            border-radius: 7px;
+            margin-bottom: 12px;
+            text-align: left;
+            background: #edf2f7;
+            color: #2d3748;
+            line-height: 1.45;
+        }
+
+        .progress-track {
+            display: none;
+            width: 100%;
+            height: 7px;
+            background: #e2e8f0;
+            border-radius: 999px;
+            overflow: hidden;
+            margin-bottom: 12px;
+        }
+        .progress-bar-fill {
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(90deg, #3182ce, #2b6cb0);
+            transition: width 0.18s ease;
+        }
+
+        .action-row-main {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            margin-top: 6px;
+        }
+        button.btn-calc { flex: 1; background: #3182ce; color: white; border: none; border-radius: 8px; padding: 12px; font-size: 15px; font-weight: bold; cursor: pointer; transition: 0.2s; }
+        button.btn-calc:hover { background: #2b6cb0; }
+        button.btn-calc:disabled { background: #a0aec0; cursor: not-allowed; }
+        button.btn-reset {
+            background: #edf2f7;
+            color: #2d3748;
+            border: 1px solid #cbd5e0;
+            border-radius: 8px;
+            padding: 12px 14px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        button.btn-reset:hover { background: #e2e8f0; }
+
+        #result { display: none; margin-top: 20px; padding: 16px; background: #ebf8ff; border: 1px solid #bee3f8; border-radius: 10px; text-align: left; }
+        .res-title { font-size: 14px; color: #2b6cb0; font-weight: bold; margin-bottom: 8px; }
+
+        .stats-compare-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+        @media (max-width: 440px) {
+            .stats-compare-grid { grid-template-columns: 1fr; }
+        }
+        .stat-pill {
+            background: #ffffff;
+            border: 1px solid #bee3f8;
+            border-radius: 8px;
+            padding: 8px;
+            text-align: center;
+        }
+        .stat-pill-val {
+            font-size: 14px;
+            font-weight: 700;
+            color: #1e4e8c;
+        }
+        .stat-pill-lbl {
+            font-size: 11px;
+            color: #64748b;
+            text-transform: uppercase;
+        }
+
+        .download-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #ffffff;
+            border: 1px solid #bee3f8;
+            border-radius: 8px;
+            padding: 10px 12px;
+            font-size: 13px;
+            gap: 10px;
+            margin-bottom: 8px;
+        }
+        .btn-dl {
+            background: #2f855a;
+            color: #ffffff;
+            text-decoration: none;
+            padding: 7px 14px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+        .btn-dl:hover { background: #276749; }
+
+        .preview-card-wrap {
+            display: none;
+            background: #ffffff;
+            border: 1px solid #bee3f8;
+            border-radius: 8px;
+            padding: 8px;
+            margin-top: 10px;
+            text-align: center;
+        }
+        .preview-card-title {
+            font-size: 11px;
+            font-weight: 700;
+            color: #4a5568;
+            margin-bottom: 6px;
+        }
+        .preview-card-wrap canvas {
+            max-width: 100%;
+            max-height: 170px;
+            border: 1px solid #edf2f7;
+            border-radius: 4px;
+        }
+
+        .share-actions {
+            display: flex;
+            gap: 8px;
+            margin-top: 12px;
+        }
+        .btn-share-mini {
+            flex: 1;
+            padding: 7px 10px;
+            border: 1px solid #cbd5e0;
+            background: #fff;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+            color: #2d3748;
+            transition: 0.2s;
+        }
+        .btn-share-mini:hover { background: #edf2f7; }
+
+        .seo-text { text-align: left; font-size: 12px; color: #718096; margin-top: 25px; border-top: 1px solid #edf2f7; padding-top: 15px; }
+
+        .content-section { width: 100%; padding: 24px; border-radius: 12px; background: #ffffff; border: 1px solid #e2e8f0; line-height: 1.7; box-shadow: 0 2px 8px rgba(0,0,0,0.04); margin-bottom: 30px; }
+        .content-section h2 { font-size: 1.3rem; margin-top: 0; color: #1a202c; }
+        .content-section h3 { font-size: 1.1rem; margin-top: 22px; color: #2b6cb0; }
+        .content-section ol { padding-left: 20px; }
+        .faq-item { margin-bottom: 15px; }
+        .faq-item strong { color: #2d3748; }
+
+        footer { width: 100%; text-align: center; padding: 25px 15px; border-top: 1px solid #e0e0e0; background-color: #f8f9fa; font-family: Arial, sans-serif; font-size: 14px; line-height: 1.8; }
+
+        /* Social Share Buttons Styles */
+        .social-share-wrap {
+            margin-top: 16px;
+            padding-top: 14px;
+            border-top: 1px solid #edf2f7;
+        }
+        .social-share-title {
+            font-size: 13px;
+            font-weight: 700;
+            color: #4a5568;
+            margin-bottom: 10px;
+            text-align: left;
+        }
+        .social-share-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .share-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 7px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            color: #ffffff;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            transition: opacity 0.2s ease, transform 0.1s ease;
+        }
+        .share-btn:hover {
+            opacity: 0.9;
+            transform: translateY(-1px);
+        }
+        .share-whatsapp { background-color: #25D366; }
+        .share-facebook { background-color: #1877F2; }
+        .share-twitter { background-color: #000000; }
+        .share-telegram { background-color: #229ED9; }
+        .share-linkedin { background-color: #0A66C2; }
+        .share-copy { background-color: #4B5563; }
+
+        /* === iFrame Clean Mode (When embedded on external sites) === */
+        .in-iframe-mode body {
+          background: transparent !important;
+          padding: 8px !important;
+          margin: 0 !important;
+          overflow-y: hidden !important;
+        }
+        .in-iframe-mode .main-container {
+          max-width: 100% !important;
+          width: 100% !important;
+        }
+        .in-iframe-mode .card {
+          box-shadow: none !important;
+          border: 1px solid #e2e8f0 !important;
+          max-width: 100% !important;
+          margin-bottom: 0 !important;
+          padding: 16px !important;
+        }
+        .in-iframe-mode .content-section,
+        .in-iframe-mode footer,
+        .in-iframe-mode .container,
+        .in-iframe-mode .social-share-wrap,
+        .in-iframe-mode #auto-embed-generator {
+          display: none !important;
+        }
+    </style>
+</head>
+<body>
+
+<div class="main-container">
+
+    <div class="card" id="mainToolCard">
+        <h1>Compress PDF Online</h1>
+        <p class="subtitle">Reduce PDF file size to exact KB/MB targets for job forms, exams, and email</p>
+
+        <div id="statusBanner" class="status-banner"></div>
+        <div id="progressTrack" class="progress-track">
+            <div id="progressBarFill" class="progress-bar-fill"></div>
+        </div>
+
+        <label for="pdfFile">Select a PDF File (Max 100 MB recommended):</label>
+        <input type="file" id="pdfFile" accept="application/pdf,.pdf" onchange="handlePdfSelect(event)">
+
+        <div id="fileInfoBox" class="file-info-box"></div>
+
+        <div class="pro-grid-2">
+            <div>
+                <label for="compressionLevel">Compression Mode:</label>
+                <select id="compressionLevel" onchange="updateModeHint()">
+                    <option value="target_kb">🎯 Smart Target Size (Auto-Fit KB)</option>
+                    <option value="lossless">✨ Lossless Cleanup (Text Crisp)</option>
+                    <option value="balanced" selected>⚖️ Balanced Compression (Recommended)</option>
+                    <option value="strong">💪 Strong Compression (Smaller KB)</option>
+                    <option value="extreme">🔥 Extreme Compression (Max Shrink)</option>
+                </select>
+            </div>
+            <div id="targetKbGroup" style="display: none;">
+                <label for="targetKbInput">Target Max Size (KB):</label>
+                <input type="number" id="targetKbInput" min="20" max="50000" value="200" placeholder="Example: 200">
+            </div>
+            <div id="prefixColWrap">
+                <label for="customPrefix">Output File Name (Optional):</label>
+                <input type="text" id="customPrefix" maxlength="60" placeholder="Default: original-compressed">
+            </div>
+        </div>
+
+        <div id="modeHintBox" class="mode-hint-box">
+            <strong>Balanced Mode:</strong> Re-renders pages at optimized resolution & JPEG compression to shrink scanned or image-heavy PDFs cleanly.
+        </div>
+
+        <div class="pro-grid-2">
+            <div>
+                <label for="pageScope">Pages to Compress:</label>
+                <select id="pageScope" onchange="togglePageRangeBox()">
+                    <option value="all" selected>All Pages</option>
+                    <option value="custom">Custom Pages / Ranges</option>
+                </select>
+            </div>
+            <div id="customRangeCol" style="display: none;">
+                <label for="pageRanges">Page Numbers (e.g. 1-3, 5):</label>
+                <input type="text" id="pageRanges" placeholder="1-3, 5">
+            </div>
+        </div>
+
+        <label class="checkbox-row">
+            <input type="checkbox" id="grayscaleMode">
+            <span>Convert to Grayscale (Black & White) for extra size reduction & crisp scan text</span>
+        </label>
+
+        <label class="checkbox-row">
+            <input type="checkbox" id="stripMetadata" checked>
+            <span>Remove hidden PDF metadata (Author, Creator, Producer) for extra privacy & smaller size</span>
+        </label>
+
+        <div class="action-row-main">
+            <button class="btn-calc" id="compressBtn" onclick="compressPdfFile()">Compress PDF</button>
+            <button type="button" class="btn-reset" onclick="resetToolState()" title="Reset Tool (Esc)">↺ Reset</button>
+        </div>
+
+        <div id="result">
+            <div class="res-title">Compression Summary:</div>
+            <div class="stats-compare-grid">
+                <div class="stat-pill">
+                    <div class="stat-pill-val" id="origSizeStat">-</div>
+                    <div class="stat-pill-lbl">Original Size</div>
+                </div>
+                <div class="stat-pill">
+                    <div class="stat-pill-val" id="newSizeStat">-</div>
+                    <div class="stat-pill-lbl">Compressed Size</div>
+                </div>
+                <div class="stat-pill">
+                    <div class="stat-pill-val" id="savedPctStat">-</div>
+                    <div class="stat-pill-lbl">Size Saved</div>
+                </div>
+            </div>
+            <div id="downloadContainer"></div>
+
+            <div id="previewCardWrap" class="preview-card-wrap">
+                <div class="preview-card-title">Compressed Page 1 Quality Preview:</div>
+                <canvas id="compressedPreviewCanvas"></canvas>
+            </div>
+
+            <div class="share-actions">
+                <button class="btn-share-mini" onclick="copyCompressSummary()">📋 Copy Summary</button>
+                <button class="btn-share-mini" onclick="shareResultWhatsApp()">💬 Share on WhatsApp</button>
+            </div>
+        </div>
+
+        <!-- Comprehensive Social Share Buttons -->
+        <div class="social-share-wrap" id="socialShareSection">
+            <div class="social-share-title">🔗 Share this tool:</div>
+            <div class="social-share-buttons">
+                <a href="#" class="share-btn share-whatsapp" onclick="shareToPlatform('whatsapp'); return false;">💬 WhatsApp</a>
+                <a href="#" class="share-btn share-facebook" onclick="shareToPlatform('facebook'); return false;">📘 Facebook</a>
+                <a href="#" class="share-btn share-twitter" onclick="shareToPlatform('twitter'); return false;">✖ Twitter / X</a>
+                <a href="#" class="share-btn share-telegram" onclick="shareToPlatform('telegram'); return false;">✈ Telegram</a>
+                <a href="#" class="share-btn share-linkedin" onclick="shareToPlatform('linkedin'); return false;">💼 LinkedIn</a>
+                <button class="share-btn share-copy" onclick="copyPageLink(this);">📋 Copy Link</button>
+            </div>
+        </div>
+
+        <div class="seo-text">
+            <strong>Key Features:</strong>
+            <ul>
+                <li>Smart Target Size (Auto-Fit KB) plus Lossless, Balanced, Strong, and Extreme presets</li>
+                <li>Optional Grayscale (B&W) scan mode and custom page range compression</li>
+                <li>Live Page 1 clarity preview and exact before/after KB comparison</li>
+                <li>100% client-side processing — your PDF never leaves your browser</li>
+            </ul>
+        </div>
+
+        <!-- Automatic "Copy Embed Code" Box -->
+        <div id="auto-embed-generator"></div>
+    </div>
+
+    <!-- SEO Content Section -->
+    <section class="content-section">
+        <h2>Online Compress PDF Tool — The AI Hub Tools</h2>
+        <p>The free Online Compress PDF Tool by The AI Hub Tools reduces PDF file size directly inside your web browser. Whether you need to shrink a scanned certificate under 200 KB for a government job portal, attach documents to an email, or save storage space, everything runs privately on your device.</p>
+
+        <h3>How to Use This Tool</h3>
+        <ol>
+            <li><strong>Select Your PDF:</strong> Click the file input above and choose the PDF you want to compress.</li>
+            <li><strong>Pick Compression Mode:</strong> Choose Smart Target Size (KB), Lossless Cleanup, Balanced, Strong, or Extreme compression.</li>
+            <li><strong>Optional Settings:</strong> Enable Grayscale for scanned documents or select specific pages to compress.</li>
+            <li><strong>Compress & Download:</strong> Click "Compress PDF", verify Page 1 clarity in the preview, and download your smaller PDF.</li>
+        </ol>
+
+        <h3>Frequently Asked Questions (FAQs)</h3>
+
+        <div class="faq-item">
+            <p><strong>1. Is my PDF uploaded to any server?</strong><br>
+            No. All compression happens locally in your browser using JavaScript.</p>
+        </div>
+
+        <div class="faq-item">
+            <p><strong>2. How does Smart Target Size (KB) work?</strong><br>
+            Enter your desired limit (such as 200 KB or 500 KB), and the tool automatically tests progressive quality presets until your PDF fits under that size.</p>
+        </div>
+
+        <div class="faq-item">
+            <p><strong>3. What if a PDF is already heavily compressed?</strong><br>
+            If the compressed output is not smaller than the original file, the tool warns you and lets you keep the smaller file.</p>
+        </div>
+
+        <div class="faq-item">
+            <p><strong>4. Does Grayscale mode reduce file size even further?</strong><br>
+            Yes! Converting color scans to Grayscale reduces image data and often improves text contrast for forms and documents.</p>
+        </div>
+
+        <div class="faq-item">
+            <p><strong>5. Is this PDF Compressor completely free?</strong><br>
+            Yes, it is 100% free with no watermarks or limits on usage.</p>
+        </div>
+    </section>
+
+</div>
+
+<footer style="text-align: center; padding: 25px 15px; border-top: 1px solid #e0e0e0; margin-top: 30px; background-color: #f8f9fa; font-family: Arial, sans-serif; font-size: 14px; line-height: 1.8;">
+    <p style="margin: 0 0 10px 0; color: #555;">
+        &copy; 2026 <strong>The AI Hub Tools</strong>. All rights reserved.
+    </p>
+    <p style="margin: 0;">
+        <a href="index.html" style="color: #007bff; text-decoration: none; margin: 0 8px;">Home</a> |
+        <a href="about.html" style="color: #007bff; text-decoration: none; margin: 0 8px;">About Us</a> |
+        <a href="contact.html" style="color: #007bff; text-decoration: none; margin: 0 8px;">Contact Us</a> |
+        <a href="privacy-policy.html" style="color: #007bff; text-decoration: none; margin: 0 8px;">Privacy Policy</a> |
+        <a href="terms.html" style="color: #007bff; text-decoration: none; margin: 0 8px;">Terms & Conditions</a>
+    </p>
+</footer>
+
+<script>
+    if (window.pdfjsLib && window.pdfjsLib.GlobalWorkerOptions) {
+        window.pdfjsLib.GlobalWorkerOptions.workerSrc =
+            "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+    }
+
+    var SECURITY_CONFIG = Object.freeze({
+        MAX_FILE_BYTES: 100 * 1024 * 1024, // 100 MB safety cap
+        MAX_SAFE_PAGES: 1000,
+        MIN_TARGET_KB: 20,
+        MAX_TARGET_KB: 50000
+    });
+
+    var loadedPdfBytes = null;
+    var loadedOriginalSize = 0;
+    var loadedPdfName = "document";
+    var loadedPageCount = 0;
+    var generatedBlobUrls = [];
+    var lastCompressSummary = "";
+    var sharedWorkCanvas = null;
+
+    document.addEventListener("DOMContentLoaded", function() {
+        document.addEventListener("keydown", function(e) {
+            if ((e.ctrlKey || e.metaKey) && e.key === "Enter") {
+                e.preventDefault();
+                compressPdfFile();
+            } else if (e.key === "Escape") {
+                resetToolState();
+            }
+        });
+        window.addEventListener("beforeunload", cleanupResources);
+        window.addEventListener("error", function() {
+            setProgress(0, false);
+            var btn = document.getElementById("compressBtn");
+            if (btn) {
+                btn.disabled = false;
+                btn.textContent = "Compress PDF";
+            }
+        });
+        updateModeHint();
+        togglePageRangeBox();
+        verifyCoreDomIntegrity();
+    });
+
+    function getSharedCanvas(width, height) {
+        if (!sharedWorkCanvas) {
+            sharedWorkCanvas = document.createElement("canvas");
+        }
+        sharedWorkCanvas.width = Math.max(1, Math.floor(width));
+        sharedWorkCanvas.height = Math.max(1, Math.floor(height));
+        return sharedWorkCanvas;
+    }
+
+    function releaseSharedCanvas() {
+        if (sharedWorkCanvas) {
+            sharedWorkCanvas.width = 0;
+            sharedWorkCanvas.height = 0;
+            sharedWorkCanvas = null;
+        }
+    }
+
+    function verifyCoreDomIntegrity() {
+        var card = document.getElementById("mainToolCard");
+        var btn = document.getElementById("compressBtn");
+        if (!card || !btn) {
+            showStatus("Integrity warning: Core tool elements missing.", "warn");
+        }
+    }
+
+    function showStatus(message, type) {
+        var banner = document.getElementById("statusBanner");
+        if (!banner) return;
+        if (!message) {
+            banner.style.display = "none";
+            banner.textContent = "";
+            return;
+        }
+        banner.style.display = "block";
+        banner.textContent = message;
+        if (type === "error") {
+            banner.style.background = "#fed7d7";
+            banner.style.color = "#9b2c2c";
+        } else if (type === "warn") {
+            banner.style.background = "#fefcbf";
+            banner.style.color = "#744210";
+        } else {
+            banner.style.background = "#e6fffa";
+            banner.style.color = "#234e52";
+        }
+        syncParentIframeHeight();
+    }
+
+    function setProgress(pct, visible) {
+        var track = document.getElementById("progressTrack");
+        var fill = document.getElementById("progressBarFill");
+        if (!track || !fill) return;
+        track.style.display = visible ? "block" : "none";
+        fill.style.width = Math.max(0, Math.min(100, pct)) + "%";
+    }
+
+    function yieldToUi() {
+        return new Promise(function(resolve) { setTimeout(resolve, 0); });
+    }
+
+    function syncParentIframeHeight() {
+        if (window.self !== window.top && typeof window.__sendHeightToParent === "function") {
+            setTimeout(window.__sendHeightToParent, 40);
+            setTimeout(window.__sendHeightToParent, 180);
+        }
+    }
+
+    function sanitizeFileBaseName(rawName) {
+        var cleaned = String(rawName || "document")
+            .replace(/\.pdf$/i, "")
+            .replace(/[^a-zA-Z0-9_-]+/g, "-")
+            .replace(/^-+|-+$/g, "");
+        return cleaned.slice(0, 50) || "document";
+    }
+
+    function escapeHtml(str) {
+        return String(str)
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;");
+    }
+
+    function formatBytes(bytes) {
+        if (bytes >= 1024 * 1024) {
+            return (bytes / (1024 * 1024)).toFixed(2) + " MB";
+        }
+        return (bytes / 1024).toFixed(1) + " KB";
+    }
+
+    function hasPdfHeader(uint8Arr) {
+        if (!uint8Arr || uint8Arr.length < 5) return false;
+        var limit = Math.min(uint8Arr.length - 4, 1024);
+        for (var i = 0; i < limit; i++) {
+            if (
+                uint8Arr[i] === 0x25 &&
+                uint8Arr[i + 1] === 0x50 &&
+                uint8Arr[i + 2] === 0x44 &&
+                uint8Arr[i + 3] === 0x46 &&
+                uint8Arr[i + 4] === 0x2D
+            ) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    function parsePageRangesOrdered(rangeStr, maxPages) {
+        var pagesList = [];
+        var seen = new Set();
+        var parts = rangeStr.split(",");
+
+        for (var i = 0; i < parts.length; i++) {
+            var token = parts[i].trim();
+            if (!token) continue;
+
+            if (token.indexOf("-") !== -1) {
+                var bounds = token.split("-");
+                if (bounds.length !== 2) return null;
+                var start = parseInt(bounds[0].trim(), 10);
+                var end = parseInt(bounds[1].trim(), 10);
+                if (isNaN(start) || isNaN(end) || start < 1 || end < start || end > maxPages) {
+                    return null;
+                }
+                for (var p = start; p <= end; p++) {
+                    var idx = p - 1;
+                    if (!seen.has(idx)) {
+                        seen.add(idx);
+                        pagesList.push(idx);
+                    }
+                }
+            } else {
+                var single = parseInt(token, 10);
+                if (isNaN(single) || single < 1 || single > maxPages) {
+                    return null;
+                }
+                var sIdx = single - 1;
+                if (!seen.has(sIdx)) {
+                    seen.add(sIdx);
+                    pagesList.push(sIdx);
+                }
+            }
+        }
+
+        return pagesList;
+    }
+
+    function updateModeHint() {
+        var level = document.getElementById("compressionLevel").value;
+        var box = document.getElementById("modeHintBox");
+        var targetGroup = document.getElementById("targetKbGroup");
+        var prefixWrap = document.getElementById("prefixColWrap");
+
+        if (targetGroup) {
+            targetGroup.style.display = level === "target_kb" ? "block" : "none";
+        }
+        if (prefixWrap) {
+            prefixWrap.style.gridColumn = level === "target_kb" ? "1 / -1" : "auto";
+        }
+
+        if (!box) return;
+        if (level === "target_kb") {
+            box.innerHTML = "<strong>Smart Target Size Mode:</strong> Automatically tunes resolution and JPEG compression across passes to fit under your target KB limit.";
+        } else if (level === "lossless") {
+            box.innerHTML = "<strong>Lossless Mode:</strong> Rebuilds PDF object streams and strips metadata while keeping selectable text sharp.";
+        } else if (level === "strong") {
+            box.innerHTML = "<strong>Strong Mode:</strong> Compresses pages at medium resolution (1.1x, 58% JPEG quality) for strong size reduction.";
+        } else if (level === "extreme") {
+            box.innerHTML = "<strong>Extreme Mode:</strong> Maximum compression (0.85x, 42% JPEG quality) for strict KB upload limits.";
+        } else {
+            box.innerHTML = "<strong>Balanced Mode:</strong> Re-renders pages at optimized resolution (1.35x, 74% JPEG quality) for fast, clean compression.";
+        }
+        syncParentIframeHeight();
+    }
+
+    function togglePageRangeBox() {
+        var scope = document.getElementById("pageScope").value;
+        var col = document.getElementById("customRangeCol");
+        if (col) {
+            col.style.display = scope === "custom" ? "block" : "none";
+        }
+        syncParentIframeHeight();
+    }
+
+    function cleanupBlobUrl() {
+        for (var i = 0; i < generatedBlobUrls.length; i++) {
+            URL.revokeObjectURL(generatedBlobUrls[i]);
+        }
+        generatedBlobUrls = [];
+    }
+
+    function cleanupResources() {
+        cleanupBlobUrl();
+        releaseSharedCanvas();
+    }
+
+    function resetToolState() {
+        cleanupResources();
+        loadedPdfBytes = null;
+        loadedOriginalSize = 0;
+        loadedPdfName = "document";
+        loadedPageCount = 0;
+        lastCompressSummary = "";
+        var fileInput = document.getElementById("pdfFile");
+        if (fileInput) fileInput.value = "";
+        var prefixInput = document.getElementById("customPrefix");
+        if (prefixInput) prefixInput.value = "";
+        var rangeInput = document.getElementById("pageRanges");
+        if (rangeInput) rangeInput.value = "";
+        document.getElementById("fileInfoBox").style.display = "none";
+        document.getElementById("result").style.display = "none";
+        document.getElementById("previewCardWrap").style.display = "none";
+        document.getElementById("downloadContainer").innerHTML = "";
+        setProgress(0, false);
+        showStatus("Tool reset cleanly.", "ok");
+        syncParentIframeHeight();
+    }
+
+    function applySmartModeSuggestion(fileSizeBytes, pageCount) {
+        var levelSelect = document.getElementById("compressionLevel");
+        if (!levelSelect) return;
+        if (fileSizeBytes < 350 * 1024 && pageCount <= 5) {
+            levelSelect.value = "lossless";
+            updateModeHint();
+            showStatus("Smart Tip: File is already small (" + formatBytes(fileSizeBytes) + ") — selected Lossless Cleanup first.", "ok");
+        } else if (fileSizeBytes > 4 * 1024 * 1024) {
+            levelSelect.value = "balanced";
+            updateModeHint();
+            showStatus("Smart Tip: Large PDF detected (" + formatBytes(fileSizeBytes) + ") — Balanced mode ready.", "ok");
+        } else {
+            showStatus("PDF verified & ready (" + formatBytes(fileSizeBytes) + ").", "ok");
+        }
+    }
+
+    async function handlePdfSelect(event) {
+        var file = event.target.files && event.target.files[0];
+        var infoBox = document.getElementById("fileInfoBox");
+        cleanupBlobUrl();
+        document.getElementById("result").style.display = "none";
+        document.getElementById("previewCardWrap").style.display = "none";
+        showStatus("", "");
+        setProgress(0, false);
+
+        if (!file) {
+            loadedPdfBytes = null;
+            loadedOriginalSize = 0;
+            loadedPageCount = 0;
+            infoBox.style.display = "none";
+            return;
+        }
+
+        if (file.size <= 0 || file.size > SECURITY_CONFIG.MAX_FILE_BYTES) {
+            event.target.value = "";
+            loadedPdfBytes = null;
+            loadedOriginalSize = 0;
+            loadedPageCount = 0;
+            infoBox.style.display = "none";
+            showStatus("File size invalid or exceeds 100 MB limit.", "error");
+            return;
+        }
+
+        loadedPdfName = sanitizeFileBaseName(file.name);
+        loadedOriginalSize = file.size;
+        setProgress(30, true);
+        var buf = await file.arrayBuffer();
+        var bytes = new Uint8Array(buf);
+
+        if (!hasPdfHeader(bytes)) {
+            event.target.value = "";
+            loadedPdfBytes = null;
+            loadedOriginalSize = 0;
+            loadedPageCount = 0;
+            infoBox.style.display = "none";
+            setProgress(0, false);
+            showStatus("Invalid PDF signature. Please upload a valid PDF file.", "error");
+            return;
+        }
+
+        loadedPdfBytes = bytes;
+
+        try {
+            setProgress(70, true);
+            var doc = await PDFLib.PDFDocument.load(loadedPdfBytes, { ignoreEncryption: true });
+            if (doc.isEncrypted) {
+                loadedPdfBytes = null;
+                loadedOriginalSize = 0;
+                loadedPageCount = 0;
+                infoBox.style.display = "none";
+                setProgress(0, false);
+                showStatus("This PDF is encrypted/password-protected. Please unlock it before compressing.", "warn");
+                return;
+            }
+            loadedPageCount = doc.getPageCount();
+            if (loadedPageCount > SECURITY_CONFIG.MAX_SAFE_PAGES) {
+                showStatus("Large PDF (" + loadedPageCount + " pages): Consider compressing specific page ranges.", "warn");
+            } else {
+                applySmartModeSuggestion(loadedOriginalSize, loadedPageCount);
+            }
+            infoBox.innerHTML =
+                "<strong>File:</strong> " + escapeHtml(file.name) + "<br>" +
+                "<strong>Pages:</strong> " + loadedPageCount + " | <strong>Original Size:</strong> " + formatBytes(loadedOriginalSize);
+            infoBox.style.display = "block";
+            setProgress(100, true);
+            setTimeout(function() { setProgress(0, false); }, 500);
+            syncParentIframeHeight();
+        } catch (err) {
+            loadedPdfBytes = null;
+            loadedOriginalSize = 0;
+            loadedPageCount = 0;
+            infoBox.style.display = "none";
+            setProgress(0, false);
+            showStatus("Could not read this PDF file. Please select a valid, unlocked PDF.", "error");
+        }
+    }
+
+    function applyMetadataStrip(pdfDoc, shouldStrip) {
+        if (!shouldStrip) return;
+        try {
+            pdfDoc.setTitle("");
+            pdfDoc.setAuthor("");
+            pdfDoc.setSubject("");
+            pdfDoc.setKeywords([]);
+            pdfDoc.setProducer("");
+            pdfDoc.setCreator("");
+        } catch (e) {}
+    }
+
+    function applyGrayscaleToCanvas(ctx, width, height) {
+        var imgData = ctx.getImageData(0, 0, width, height);
+        var d = imgData.data;
+        for (var i = 0; i < d.length; i += 4) {
+            var lum = 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
+            d[i] = lum;
+            d[i + 1] = lum;
+            d[i + 2] = lum;
+        }
+        ctx.putImageData(imgData, 0, 0);
+    }
+
+    function canvasToJpegBytesAsync(canvas, jpegQuality) {
+        return new Promise(function(resolve, reject) {
+            canvas.toBlob(async function(blob) {
+                if (!blob) {
+                    reject(new Error("JPEG blob encoding failed"));
+                    return;
+                }
+                var arrBuf = await blob.arrayBuffer();
+                resolve(new Uint8Array(arrBuf));
+            }, "image/jpeg", jpegQuality);
+        });
+    }
+
+    async function compressLossless(srcBytes, targetIndices, shouldStrip) {
+        var srcDoc = await PDFLib.PDFDocument.load(srcBytes);
+        var cleanDoc = await PDFLib.PDFDocument.create();
+        var copied = await cleanDoc.copyPages(srcDoc, targetIndices);
+        copied.forEach(function(p) { cleanDoc.addPage(p); });
+        applyMetadataStrip(cleanDoc, shouldStrip);
+        return await cleanDoc.save({ useObjectStreams: true, updateFieldAppearances: false });
+    }
+
+    async function compressRasterized(srcBytes, targetIndices, scale, jpegQuality, useGrayscale, shouldStrip, progressStart, progressSpan) {
+        var loadingTask = window.pdfjsLib.getDocument({ data: srcBytes.slice(0) });
+        var pdfJsDoc = await loadingTask.promise;
+        var outPdf = await PDFLib.PDFDocument.create();
+        var total = targetIndices.length;
+
+        try {
+            for (var idx = 0; idx < total; idx++) {
+                var pageNum = targetIndices[idx] + 1;
+                var page = await pdfJsDoc.getPage(pageNum);
+                var origViewport = page.getViewport({ scale: 1 });
+                var renderViewport = page.getViewport({ scale: scale });
+
+                var canvas = getSharedCanvas(renderViewport.width, renderViewport.height);
+                var ctx = canvas.getContext("2d", { willReadFrequently: useGrayscale });
+                ctx.fillStyle = "#ffffff";
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+                await page.render({ canvasContext: ctx, viewport: renderViewport }).promise;
+
+                if (useGrayscale) {
+                    applyGrayscaleToCanvas(ctx, canvas.width, canvas.height);
+                }
+
+                var jpgBytes = await canvasToJpegBytesAsync(canvas, jpegQuality);
+                var jpgImg = await outPdf.embedJpg(jpgBytes);
+                var pdfPage = outPdf.addPage([origViewport.width, origViewport.height]);
+                pdfPage.drawImage(jpgImg, {
+                    x: 0,
+                    y: 0,
+                    width: origViewport.width,
+                    height: origViewport.height
+                });
+
+                if (progressSpan > 0) {
+                    setProgress(progressStart + Math.round(((idx + 1) / total) * progressSpan), true);
+                }
+                await yieldToUi();
+            }
+        } finally {
+            releaseSharedCanvas();
+            try { await loadingTask.destroy(); } catch (e) {}
+            try { await pdfJsDoc.destroy(); } catch (e) {}
+        }
+
+        applyMetadataStrip(outPdf, shouldStrip);
+        return await outPdf.save({ useObjectStreams: true, updateFieldAppearances: false });
+    }
+
+    async function renderFirstPagePreview(pdfBytes) {
+        var wrap = document.getElementById("previewCardWrap");
+        var canvas = document.getElementById("compressedPreviewCanvas");
+        if (!wrap || !canvas || !window.pdfjsLib) return;
+
+        var loadingTask = null;
+        var doc = null;
+        try {
+            loadingTask = window.pdfjsLib.getDocument({ data: pdfBytes.slice(0) });
+            doc = await loadingTask.promise;
+            var page = await doc.getPage(1);
+            var vp = page.getViewport({ scale: 0.45 });
+            canvas.width = Math.max(1, Math.floor(vp.width));
+            canvas.height = Math.max(1, Math.floor(vp.height));
+            var ctx = canvas.getContext("2d");
+            await page.render({ canvasContext: ctx, viewport: vp }).promise;
+            wrap.style.display = "block";
+        } catch (e) {
+            wrap.style.display = "none";
+        } finally {
+            try { if (doc) await doc.destroy(); } catch (err) {}
+            try { if (loadingTask) await loadingTask.destroy(); } catch (err) {}
+        }
+    }
+
+    async function compressPdfFile() {
+        if (!loadedPdfBytes || loadedPageCount < 1) {
+            showStatus("Please select a valid PDF file first.", "error");
+            return;
+        }
+
+        var btn = document.getElementById("compressBtn");
+        var level = document.getElementById("compressionLevel").value;
+        var shouldStrip = document.getElementById("stripMetadata").checked;
+        var useGrayscale = document.getElementById("grayscaleMode").checked;
+        var scope = document.getElementById("pageScope").value;
+        var customRaw = document.getElementById("customPrefix").value.trim();
+        var outName = sanitizeFileBaseName(customRaw || (loadedPdfName + "-compressed")) + ".pdf";
+
+        var targetIndices = [];
+        if (scope === "custom") {
+            var rangeStr = document.getElementById("pageRanges").value.trim();
+            if (!rangeStr) {
+                showStatus("Please enter page numbers or ranges (e.g. 1-3, 5).", "error");
+                return;
+            }
+            var parsed = parsePageRangesOrdered(rangeStr, loadedPageCount);
+            if (!parsed || parsed.length === 0) {
+                showStatus("Invalid page range! Use numbers between 1 and " + loadedPageCount + ".", "error");
+                return;
+            }
+            targetIndices = parsed;
+        } else {
+            for (var p = 0; p < loadedPageCount; p++) targetIndices.push(p);
+        }
+
+        var targetBytesLimit = 0;
+        if (level === "target_kb") {
+            var targetKbVal = parseFloat(document.getElementById("targetKbInput").value);
+            if (isNaN(targetKbVal) || targetKbVal < SECURITY_CONFIG.MIN_TARGET_KB || targetKbVal > SECURITY_CONFIG.MAX_TARGET_KB) {
+                showStatus("Please enter a valid target size between 20 KB and 50,000 KB.", "error");
+                return;
+            }
+            targetBytesLimit = Math.floor(targetKbVal * 1024);
+        }
+
+        cleanupBlobUrl();
+        document.getElementById("previewCardWrap").style.display = "none";
+
+        try {
+            btn.disabled = true;
+            btn.textContent = "Compressing...";
+            setProgress(10, true);
+            showStatus("Compressing PDF locally at high speed...", "ok");
+
+            var outBytes = null;
+
+            if (level === "target_kb") {
+                var passes = [
+                    { scale: 1.35, q: 0.78 },
+                    { scale: 1.15, q: 0.62 },
+                    { scale: 0.95, q: 0.48 },
+                    { scale: 0.78, q: 0.36 },
+                    { scale: 0.62, q: 0.26 }
+                ];
+                var bestBytes = null;
+                for (var step = 0; step < passes.length; step++) {
+                    var pass = passes[step];
+                    showStatus("Auto-fitting target KB (Pass " + (step + 1) + " of " + passes.length + ")...", "ok");
+                    var candidate = await compressRasterized(
+                        loadedPdfBytes,
+                        targetIndices,
+                        pass.scale,
+                        pass.q,
+                        useGrayscale,
+                        shouldStrip,
+                        12 + step * 16,
+                        15
+                    );
+                    bestBytes = candidate;
+                    if (candidate.byteLength <= targetBytesLimit) {
+                        break;
+                    }
+                }
+                outBytes = bestBytes;
+            } else if (level === "lossless") {
+                setProgress(55, true);
+                outBytes = await compressLossless(loadedPdfBytes, targetIndices, shouldStrip);
+            } else if (level === "strong") {
+                outBytes = await compressRasterized(loadedPdfBytes, targetIndices, 1.1, 0.58, useGrayscale, shouldStrip, 12, 80);
+            } else if (level === "extreme") {
+                outBytes = await compressRasterized(loadedPdfBytes, targetIndices, 0.85, 0.42, useGrayscale, shouldStrip, 12, 80);
+            } else {
+                outBytes = await compressRasterized(loadedPdfBytes, targetIndices, 1.35, 0.74, useGrayscale, shouldStrip, 12, 80);
+            }
+
+            var newSize = outBytes.byteLength;
+            var diff = loadedOriginalSize - newSize;
+            var pctSaved = loadedOriginalSize > 0 ? ((diff / loadedOriginalSize) * 100) : 0;
+
+            document.getElementById("origSizeStat").textContent = formatBytes(loadedOriginalSize);
+            document.getElementById("newSizeStat").textContent = formatBytes(newSize);
+
+            if (pctSaved > 0.5) {
+                document.getElementById("savedPctStat").textContent = pctSaved.toFixed(1) + "%";
+                document.getElementById("savedPctStat").style.color = "#2f855a";
+            } else {
+                document.getElementById("savedPctStat").textContent = "0% (Minimal)";
+                document.getElementById("savedPctStat").style.color = "#b7791f";
+            }
+
+            var blob = new Blob([outBytes], { type: "application/pdf" });
+            var outUrl = URL.createObjectURL(blob);
+            generatedBlobUrls.push(outUrl);
+
+            var dlHtml =
+                '<div class="download-item">' +
+                    '<span>📄 ' + escapeHtml(outName) + ' (' + formatBytes(newSize) + ')</span>' +
+                    '<a class="btn-dl" href="' + outUrl + '" download="' + escapeHtml(outName) + '" rel="noopener noreferrer">⬇ Download PDF</a>' +
+                '</div>';
+
+            if (scope === "all" && newSize >= loadedOriginalSize) {
+                var origBlob = new Blob([loadedPdfBytes], { type: "application/pdf" });
+                var origUrl = URL.createObjectURL(origBlob);
+                generatedBlobUrls.push(origUrl);
+                var origFallbackName = loadedPdfName + "-original.pdf";
+                dlHtml +=
+                    '<div class="download-item">' +
+                        '<span>🛡️ Original Smaller File (' + formatBytes(loadedOriginalSize) + ')</span>' +
+                        '<a class="btn-dl" style="background:#2b6cb0;" href="' + origUrl + '" download="' + escapeHtml(origFallbackName) + '" rel="noopener noreferrer">⬇ Keep Original</a>' +
+                    '</div>';
+            }
+
+            document.getElementById("downloadContainer").innerHTML = dlHtml;
+            await renderFirstPagePreview(outBytes);
+
+            lastCompressSummary =
+                "Compressed PDF from " + formatBytes(loadedOriginalSize) + " to " + formatBytes(newSize) +
+                (pctSaved > 0.5 ? " (" + pctSaved.toFixed(1) + "% saved)" : "") +
+                " using The AI Hub Tools: " + window.location.href;
+
+            document.getElementById("result").style.display = "block";
+            setProgress(100, true);
+            if (level === "target_kb" && newSize > targetBytesLimit) {
+                showStatus("Compressed to lowest preset (" + formatBytes(newSize) + "), slightly above target KB — try Grayscale or fewer pages.", "warn");
+            } else if (newSize >= loadedOriginalSize && scope === "all") {
+                showStatus("Original PDF was already smaller than re-encoded output. Try Strong/Extreme or keep original.", "warn");
+            } else {
+                showStatus("Done! PDF optimized to " + formatBytes(newSize) + ".", "ok");
+            }
+            setTimeout(function() { setProgress(0, false); }, 600);
+            syncParentIframeHeight();
+        } catch (err) {
+            setProgress(0, false);
+            showStatus("Failed to compress PDF. File may be encrypted or damaged.", "error");
+        } finally {
+            btn.disabled = false;
+            btn.textContent = "Compress PDF";
+        }
+    }
+
+    function copyCompressSummary() {
+        if (!lastCompressSummary) return;
+        navigator.clipboard.writeText(lastCompressSummary);
+        showStatus("Compression summary copied to clipboard.", "ok");
+    }
+
+    function shareResultWhatsApp() {
+        if (!lastCompressSummary) return;
+        window.open("https://api.whatsapp.com/send?text=" + encodeURIComponent(lastCompressSummary), "_blank", "noopener,noreferrer");
+    }
+
+    // Social Sharing Functions
+    function shareToPlatform(platform) {
+        var url = encodeURIComponent(window.location.href);
+        var title = encodeURIComponent(document.title + " - Reduce PDF file size securely online:");
+        var shareUrl = "";
+
+        switch(platform) {
+            case 'whatsapp':
+                shareUrl = "https://api.whatsapp.com/send?text=" + title + "%20" + url;
+                break;
+            case 'facebook':
+                shareUrl = "https://www.facebook.com/sharer/sharer.php?u=" + url;
+                break;
+            case 'twitter':
+                shareUrl = "https://twitter.com/intent/tweet?text=" + title + "&url=" + url;
+                break;
+            case 'telegram':
+                shareUrl = "https://t.me/share/url?url=" + url + "&text=" + title;
+                break;
+            case 'linkedin':
+                shareUrl = "https://www.linkedin.com/sharing/share-offsite/?url=" + url;
+                break;
+        }
+
+        if (shareUrl) {
+            window.open(shareUrl, '_blank', 'noopener,noreferrer,width=600,height=450');
+        }
+    }
+
+    function copyPageLink(buttonElement) {
+        navigator.clipboard.writeText(window.location.href).then(function() {
+            var originalText = buttonElement.innerText;
+            buttonElement.innerText = "Copied! ✓";
+            setTimeout(function() {
+                buttonElement.innerText = originalText;
+            }, 2000);
+        }).catch(function() {
+            showStatus("Could not copy link. Please copy the URL from browser address bar.", "warn");
+        });
+    }
+
+    // Automatic embed code box generator
+    (function() {
+      var target = document.getElementById("auto-embed-generator");
+      if (!target) return;
+
+      var currentUrl = window.location.href.split('?')[0];
+      var domainUrl = window.location.origin;
+      var basePath = window.location.href.substring(0, window.location.href.lastIndexOf('/') + 1);
+      var brandName = "Compress PDF — The AI Hub Tools";
+
+      var embedSnippet = '<div class="tool-embed-box" data-tool-url="' + currentUrl + '" data-height="580px" data-brand-name="' + brandName + '" data-brand-url="' + domainUrl + '"></div>\n' +
+                         '<script src="' + basePath + 'iframe.js" defer><\/script>';
+
+      target.innerHTML =
+        '<div style="margin-top: 25px; padding: 14px; border: 1px dashed #cbd5e1; border-radius: 8px; background: #f8fafc; font-family: inherit; text-align: left;">' +
+          '<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">' +
+            '<strong style="font-size: 13px; color: #334155;">💻 Embed this tool on your website:</strong>' +
+            '<button id="autoCopyBtn" style="padding: 6px 12px; background: #3182ce; color: #fff; border: none; border-radius: 6px; cursor: pointer; font-size: 12px; font-weight: 600; transition: 0.2s;">Copy Embed Code</button>' +
+          '</div>' +
+          '<textarea id="autoEmbedText" readonly style="width: 100%; height: 65px; font-size: 12px; font-family: monospace; padding: 8px; border: 1px solid #cbd5e1; border-radius: 6px; resize: none; background: #fff; box-sizing: border-box; color: #475569;">' +
+            embedSnippet +
+          '</textarea>' +
+        '</div>';
+
+      document.getElementById("autoCopyBtn").addEventListener("click", function() {
+        var textArea = document.getElementById("autoEmbedText");
+        textArea.select();
+        textArea.setSelectionRange(0, 99999);
+        navigator.clipboard.writeText(textArea.value);
+
+        var btn = this;
+        btn.innerText = "Copied! ✓";
+        btn.style.background = "#38a169";
+
+        setTimeout(function() {
+          btn.innerText = "Copy Embed Code";
+          btn.style.background = "#3182ce";
+        }, 2200);
+      });
+    })();
+</script>
+
+<!-- Related Calculator & Utility Tools Section -->
+<div class="container" style="margin-top: 30px; margin-bottom: 30px;">
+  <div style="background: #ffffff; border: 1px solid #cbd5e1; border-radius: 12px; padding: 22px;">
+    <h3 style="font-size: 16px; font-weight: 700; margin-bottom: 14px; color: #0f172a;">
+      🔢 Related Calculator & Utility Tools:
+    </h3>
+    <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+      <a href="merge-pdf.html" style="padding: 8px 14px; background: rgba(147, 51, 234, 0.08); color: #9333ea; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600;">📎 Merge PDF</a>
+      <a href="split-pdf.html" style="padding: 8px 14px; background: rgba(147, 51, 234, 0.08); color: #9333ea; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600;">✂️ Split PDF</a>
+      <a href="img-to-pdf.html" style="padding: 8px 14px; background: rgba(147, 51, 234, 0.08); color: #9333ea; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600;">🖼️ Image to PDF</a>
+      <a href="../index.html" style="padding: 8px 14px; background: #9333ea; color: #ffffff; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600;">← All Tools</a>
+      <a href="https://api.whatsapp.com/send?text=" onclick="this.href='https://api.whatsapp.com/send?text=' + encodeURIComponent('Check out this useful tool: ' + document.title + ' - ' + window.location.href);" target="_blank" style="padding: 8px 14px; background: #25D366; color: #ffffff; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600; display: inline-flex; align-items: center; gap: 6px;">💬 Share on WhatsApp</a>
+    </div>
+  </div>
+</div>
+
+<!-- All Pre-existing Scripts Preserved -->
+<script src="translator.js"></script>
+<script src="share-buttons.js"></script>
+<script src="schema.js"></script>
+<script src="https://theaihub-tools.github.io/all-tools/tool-embed.js" defer></script>
+<script src="https://theaihub-tools.github.io/all-tools/coffee.js" defer></script>
+<script src="https://theaihub-tools.github.io/all-tools/trust-badge.js" defer></script>
+
+</body>
+</html>
