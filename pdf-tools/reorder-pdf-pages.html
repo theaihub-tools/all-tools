@@ -1,0 +1,1405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Client-Side Content Security Policy -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self' https: data: blob:; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://unpkg.com https://cdnjs.cloudflare.com https://theaihub-tools.github.io; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; connect-src 'self' https://www.google-analytics.com https://analytics.google.com;">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-MEQE82X4L0"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-MEQE82X4L0');
+    </script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rearrange PDF Pages Online Free | Reorder Pages in PDF</title>
+    <meta name="description" content="Rearrange or reorder PDF pages online for free. Move pages up, down, reverse order, or enter custom page sequence and download instantly in your browser.">
+    <meta name="keywords" content="rearrange pdf pages, reorder pdf pages online, change pdf page order, move pages in pdf free, pdf page sorter">
+
+    <!-- Open Graph / Social Sharing -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Rearrange PDF Pages Online Free | The AI Hub Tools" />
+    <meta property="og:description" content="Change PDF page order quickly, smartly, and securely in your browser." />
+    <meta property="og:url" content="https://theaihub-tools.github.io/all-tools/pdf-tools/reorder-pdf-pages.html" />
+    <meta property="og:image" content="https://theaihub-tools.github.io/all-tools/pdf-tools/reorder-pdf-pages-banner.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Rearrange PDF Pages Online Free | The AI Hub Tools" />
+    <meta name="twitter:description" content="Change PDF page order quickly, smartly, and securely in your browser." />
+    <meta name="twitter:image" content="https://theaihub-tools.github.io/all-tools/pdf-tools/reorder-pdf-pages-banner.jpg" />
+
+    <!-- Client-Side PDF Engine & Renderer -->
+    <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js" crossorigin="anonymous"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" crossorigin="anonymous"></script>
+
+    <style>
+        * {
+          box-sizing: border-box;
+          font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+          -webkit-user-select: none;
+          -moz-user-select: none;
+          -ms-user-select: none;
+          user-select: none;
+        }
+
+        input, textarea {
+          -webkit-user-select: auto !important;
+          -moz-user-select: auto !important;
+          user-select: auto !important;
+        }
+
+        body { background: #f0f2f5; margin: 0; padding: 20px 10px; color: #2d3748; }
+        html.in-iframe-mode, html.in-iframe-mode body { padding: 8px !important; overflow: hidden !important; background: transparent !important; }
+
+        .main-container { max-width: 850px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; }
+
+        .card { background: #ffffff; max-width: 640px; width: 100%; padding: 24px; border-radius: 14px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); text-align: center; margin-bottom: 30px; }
+        h1 { font-size: 22px; color: #1a202c; margin-top: 0; margin-bottom: 6px; }
+        p.subtitle { color: #4a5568; font-size: 13px; margin-top: 0; margin-bottom: 20px; }
+
+        label { display: block; text-align: left; font-size: 13px; font-weight: bold; margin-bottom: 6px; color: #2d3748; }
+        input[type="file"], input[type="text"], input[type="number"] {
+            width: 100%;
+            padding: 11px 12px;
+            border: 1px solid #cbd5e0;
+            border-radius: 8px;
+            font-size: 14px;
+            margin-bottom: 14px;
+            outline: none;
+            transition: 0.2s;
+            background: #fff;
+        }
+        input[type="file"]:focus, input[type="text"]:focus, input[type="number"]:focus {
+            border-color: #3182ce;
+            box-shadow: 0 0 0 3px rgba(49, 130, 206, 0.15);
+        }
+
+        .drop-zone {
+            border: 2px dashed #90cdf4;
+            background: #f7fafc;
+            border-radius: 10px;
+            padding: 12px;
+            margin-bottom: 14px;
+            font-size: 12px;
+            color: #4a5568;
+            transition: 0.2s;
+        }
+        .drop-zone.drag-over {
+            border-color: #2b6cb0;
+            background: #ebf8ff;
+        }
+
+        .warning-banner {
+            display: none;
+            margin-bottom: 12px;
+            padding: 8px 12px;
+            border-radius: 8px;
+            background: #fffaf0;
+            border: 1px solid #fbd38d;
+            color: #9c4221;
+            font-size: 12px;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        .smart-chips { display: flex; gap: 7px; margin-bottom: 12px; flex-wrap: wrap; }
+        .btn-mini {
+            flex: 1;
+            min-width: 95px;
+            padding: 7px 9px;
+            border: 1px solid #cbd5e0;
+            background: #f8fafc;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+            color: #2d3748;
+            transition: 0.15s;
+        }
+        .btn-mini:hover { background: #edf2f7; }
+
+        .jump-bar {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            margin-bottom: 10px;
+            flex-wrap: wrap;
+        }
+        .jump-bar input[type="number"] {
+            margin-bottom: 0;
+            padding: 7px 10px;
+            font-size: 13px;
+            flex: 1;
+            min-width: 110px;
+        }
+
+        .extra-options-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 14px;
+            padding: 10px 12px;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 12px;
+            text-align: left;
+        }
+        .extra-options-bar label {
+            margin: 0;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .progress-wrap {
+            display: none;
+            width: 100%;
+            height: 8px;
+            background: #e2e8f0;
+            border-radius: 999px;
+            overflow: hidden;
+            margin-bottom: 14px;
+        }
+        .progress-bar {
+            height: 100%;
+            width: 0%;
+            background: #3182ce;
+            transition: width 0.2s ease;
+        }
+
+        #pagesPreviewArea {
+            display: none;
+            margin-top: 12px;
+            margin-bottom: 16px;
+            padding: 12px;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            background: #f8fafc;
+            text-align: left;
+        }
+
+        .pages-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(125px, 1fr));
+            gap: 10px;
+            max-height: 360px;
+            overflow-y: auto;
+            padding-right: 4px;
+        }
+
+        .page-tile {
+            border: 2px solid #cbd5e0;
+            border-radius: 8px;
+            padding: 6px;
+            background: #ffffff;
+            text-align: center;
+            transition: 0.15s;
+            position: relative;
+        }
+        .page-tile.drag-target {
+            border-color: #3182ce;
+            background: #ebf8ff;
+        }
+        .page-tile.jump-focus {
+            box-shadow: 0 0 0 3px rgba(49, 130, 206, 0.45);
+        }
+        .page-tile canvas {
+            width: 100%;
+            height: auto;
+            border-radius: 4px;
+            display: block;
+            margin-bottom: 6px;
+            cursor: grab;
+        }
+        .page-tile-label {
+            font-size: 11px;
+            font-weight: 700;
+            color: #2d3748;
+            margin-bottom: 5px;
+        }
+        .move-btns {
+            display: flex;
+            gap: 3px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        .move-btn {
+            padding: 3px 6px;
+            font-size: 10px;
+            font-weight: 700;
+            border: 1px solid #cbd5e0;
+            background: #f8fafc;
+            color: #2d3748;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        .move-btn:hover:not(:disabled) { background: #e2e8f0; }
+        .move-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+        /* Zoom Preview Modal */
+        .zoom-modal-backdrop {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.78);
+            z-index: 9999;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+        .zoom-modal-box {
+            background: #ffffff;
+            border-radius: 12px;
+            max-width: 680px;
+            width: 100%;
+            max-height: 90vh;
+            overflow: auto;
+            padding: 16px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+        }
+        .zoom-modal-box canvas {
+            max-width: 100%;
+            height: auto;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+        }
+
+        button.btn-calc {
+            width: 100%;
+            background: #3182ce;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 12px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        button.btn-calc:hover { background: #2b6cb0; }
+        button.btn-calc:disabled { background: #a0aec0; cursor: not-allowed; }
+
+        #result {
+            display: none;
+            margin-top: 20px;
+            padding: 16px;
+            background: #ebf8ff;
+            border: 1px solid #bee3f8;
+            border-radius: 10px;
+            text-align: left;
+        }
+        .res-title { font-size: 14px; color: #2b6cb0; font-weight: bold; margin-bottom: 8px; }
+        .res-value { font-size: 14px; color: #2d3748; line-height: 1.6; }
+
+        .btn-download {
+            display: inline-block;
+            margin-top: 12px;
+            padding: 10px 16px;
+            background: #2f855a;
+            color: #ffffff;
+            text-decoration: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+        .btn-download:hover { background: #276749; }
+
+        .seo-text { text-align: left; font-size: 12px; color: #718096; margin-top: 25px; border-top: 1px solid #edf2f7; padding-top: 15px; }
+
+        .content-section { width: 100%; padding: 24px; border-radius: 12px; background: #ffffff; border: 1px solid #e2e8f0; line-height: 1.7; box-shadow: 0 2px 8px rgba(0,0,0,0.04); margin-bottom: 30px; }
+        .content-section h2 { font-size: 1.3rem; margin-top: 0; color: #1a202c; }
+        .content-section h3 { font-size: 1.1rem; margin-top: 22px; color: #2b6cb0; }
+        .content-section ol { padding-left: 20px; }
+        .faq-item { margin-bottom: 15px; }
+        .faq-item strong { color: #2d3748; }
+
+        footer { width: 100%; text-align: center; padding: 25px 15px; border-top: 1px solid #e0e0e0; background-color: #f8f9fa; font-family: Arial, sans-serif; font-size: 14px; line-height: 1.8; }
+
+        /* Social Share Buttons Styles */
+        .social-share-wrap {
+            margin-top: 16px;
+            padding-top: 14px;
+            border-top: 1px solid #edf2f7;
+        }
+        .social-share-title {
+            font-size: 13px;
+            font-weight: 700;
+            color: #4a5568;
+            margin-bottom: 10px;
+            text-align: left;
+        }
+        .social-share-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .share-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 7px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            color: #ffffff;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            transition: opacity 0.2s ease, transform 0.1s ease;
+        }
+        .share-btn:hover {
+            opacity: 0.9;
+            transform: translateY(-1px);
+        }
+        .share-whatsapp { background-color: #25D366; }
+        .share-facebook { background-color: #1877F2; }
+        .share-twitter { background-color: #000000; }
+        .share-telegram { background-color: #229ED9; }
+        .share-linkedin { background-color: #0A66C2; }
+        .share-copy { background-color: #4B5563; }
+
+        /* === iFrame Clean Mode === */
+        .in-iframe-mode body {
+          background: transparent !important;
+          padding: 8px !important;
+          margin: 0 !important;
+          overflow-y: hidden !important;
+        }
+        .in-iframe-mode .main-container {
+          max-width: 100% !important;
+          width: 100% !important;
+        }
+        .in-iframe-mode .card {
+          box-shadow: none !important;
+          border: 1px solid #e2e8f0 !important;
+          max-width: 100% !important;
+          margin-bottom: 0 !important;
+          padding: 16px !important;
+        }
+        .in-iframe-mode .content-section,
+        .in-iframe-mode footer,
+        .in-iframe-mode .container,
+        .in-iframe-mode .social-share-wrap,
+        .in-iframe-mode #auto-embed-generator {
+          display: none !important;
+        }
+    </style>
+</head>
+<body>
+
+<div class="main-container" id="appRoot">
+
+    <div class="card">
+        <h1>Rearrange PDF Pages Online</h1>
+        <p class="subtitle">Reorder PDF pages visually or by custom sequence—100% private in browser</p>
+
+        <label for="pdfFile">Select PDF File (Max 100 MB):</label>
+        <input type="file" id="pdfFile" accept="application/pdf,.pdf">
+        <div class="drop-zone" id="pdfDropZone">Drag & drop a PDF file here or choose above</div>
+
+        <label for="pageOrderInput">Custom Page Sequence (e.g. 3, 1, 2, 4-6):</label>
+        <input type="text" id="pageOrderInput" placeholder="Leave blank to use visual order or type e.g. 3, 1, 2">
+
+        <div class="warning-banner" id="sequenceWarningBanner"></div>
+
+        <div class="extra-options-bar">
+            <label>
+                <input type="checkbox" id="stampToolProducerToggle" checked> Tag producer (The AI Hub Tools)
+            </label>
+            <label>
+                <input type="checkbox" id="preserveMetaToggle" checked> Preserve PDF metadata
+            </label>
+            <label>
+                <input type="checkbox" id="dedupeSequenceToggle"> Remove duplicate page numbers
+            </label>
+            <div style="display:flex; gap:6px;">
+                <button type="button" class="btn-mini" style="min-width:auto; padding:5px 8px;" onclick="undoOrder()">↩ Undo</button>
+                <button type="button" class="btn-mini" style="min-width:auto; padding:5px 8px;" onclick="redoOrder()">↪ Redo</button>
+            </div>
+        </div>
+
+        <div class="progress-wrap" id="progressWrap">
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
+
+        <div id="pagesPreviewArea">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; flex-wrap:wrap; gap:6px;">
+                <span id="pdfStatusText" style="font-size:12px; font-weight:700; color:#2d3748;">Loaded pages:</span>
+                <span id="orderSummaryBadge" style="font-size:12px; font-weight:700; color:#2b6cb0;">Order ready</span>
+            </div>
+            <div class="jump-bar">
+                <input type="number" id="jumpSlotInput" min="1" placeholder="Jump to slot #...">
+                <button type="button" class="btn-mini" style="flex:0 0 auto;" onclick="jumpToSlot()">Go to Slot</button>
+                <button type="button" class="btn-mini" style="flex:0 0 auto;" onclick="applyOrderPreset('swap-ends')">Swap 1st & Last</button>
+            </div>
+            <div class="smart-chips">
+                <button type="button" class="btn-mini" onclick="applyOrderPreset('reset')">Reset (1..N)</button>
+                <button type="button" class="btn-mini" onclick="applyOrderPreset('reverse')">Reverse All</button>
+                <button type="button" class="btn-mini" onclick="applyOrderPreset('move-last-first')">Last → 1st</button>
+                <button type="button" class="btn-mini" onclick="applyOrderPreset('move-first-last')">1st → Last</button>
+                <button type="button" class="btn-mini" onclick="applyOrderPreset('odd-even')">Odd Then Even</button>
+                <button type="button" class="btn-mini" onclick="applyOrderPreset('even-odd')">Even Then Odd</button>
+            </div>
+            <div id="pagesGrid" class="pages-grid"></div>
+        </div>
+
+        <button type="button" class="btn-calc" id="saveOrderBtn" onclick="saveReorderedPdf()">Save Reordered PDF & Download</button>
+
+        <div id="result">
+            <div class="res-title">PDF Reordered Successfully:</div>
+            <div class="res-value" id="resultSummary"></div>
+            <a id="downloadLink" class="btn-download" download="reordered-document.pdf">⬇ Download Reordered PDF</a>
+        </div>
+
+        <!-- Comprehensive Social Share Buttons -->
+        <div class="social-share-wrap" id="socialShareSection">
+            <div class="social-share-title">🔗 Share this tool:</div>
+            <div class="social-share-buttons">
+                <a href="#" class="share-btn share-whatsapp" onclick="shareToPlatform('whatsapp'); return false;">💬 WhatsApp</a>
+                <a href="#" class="share-btn share-facebook" onclick="shareToPlatform('facebook'); return false;">📘 Facebook</a>
+                <a href="#" class="share-btn share-twitter" onclick="shareToPlatform('twitter'); return false;">✖ Twitter / X</a>
+                <a href="#" class="share-btn share-telegram" onclick="shareToPlatform('telegram'); return false;">✈ Telegram</a>
+                <a href="#" class="share-btn share-linkedin" onclick="shareToPlatform('linkedin'); return false;">💼 LinkedIn</a>
+                <button class="share-btn share-copy" onclick="copyPageLink(this);">📋 Copy Link</button>
+            </div>
+        </div>
+
+        <div class="seo-text">
+            <strong>Key Features:</strong>
+            <ul>
+                <li>Parallel fast thumbnail rendering + viewport lazy loading + zoom preview modal</li>
+                <li>Move to start/end, left/right, drag cards, or type custom ranges like <code>3, 1, 2, 4-6</code></li>
+                <li>Quick presets: Reset, Reverse, Swap Ends, Odd/Even ordering, metadata keep & duplicate cleanup</li>
+                <li>100% browser-based processing—your PDF never uploads to any server</li>
+            </ul>
+        </div>
+
+        <!-- Automatic "Copy Embed Code" Box -->
+        <div id="auto-embed-generator"></div>
+    </div>
+
+    <!-- SEO Content Section -->
+    <section class="content-section">
+        <h2>Rearrange / Reorder PDF Pages Online — The AI Hub Tools</h2>
+        <p>The free Rearrange PDF Pages tool by The AI Hub Tools lets you change the sequence of pages in any PDF document in seconds. Reorder scanned sheets, move cover or appendix pages, or reverse page order directly inside your browser.</p>
+
+        <h3>How to Use This Tool</h3>
+        <ol>
+            <li><strong>Upload Your PDF:</strong> Select or drag and drop your PDF file (up to 100 MB).</li>
+            <li><strong>Arrange Pages:</strong> Use arrow/jump/zoom buttons on page cards, drag cards, pick a quick preset, or type a custom sequence like <code>2, 1, 3-5</code>.</li>
+            <li><strong>Download New PDF:</strong> Click "Save Reordered PDF & Download" to get your updated file.</li>
+        </ol>
+
+        <h3>Frequently Asked Questions (FAQs)</h3>
+
+        <div class="faq-item">
+            <p><strong>1. Are my PDF files uploaded to a server?</strong><br>
+            No. Reordering runs completely inside your browser using client-side JavaScript.</p>
+        </div>
+
+        <div class="faq-item">
+            <p><strong>2. Can I include only selected pages in the custom sequence?</strong><br>
+            Yes! Any valid page numbers or ranges you type in the sequence box (such as <code>3, 1, 4</code>) will be placed in that exact order.</p>
+        </div>
+
+        <div class="faq-item">
+            <p><strong>3. Can I undo a mistake while rearranging?</strong><br>
+            Yes, use the Undo / Redo buttons or <code>Ctrl+Z</code> / <code>Ctrl+Y</code> before downloading.</p>
+        </div>
+
+        <div class="faq-item">
+            <p><strong>4. Does this add any watermark?</strong><br>
+            No, your downloaded PDF has no watermarks added by this tool.</p>
+        </div>
+
+        <div class="faq-item">
+            <p><strong>5. Is this tool free to use?</strong><br>
+            Yes, completely free with no login required.</p>
+        </div>
+    </section>
+
+</div>
+
+<!-- Zoom Preview Modal -->
+<div class="zoom-modal-backdrop" id="zoomModalBackdrop" onclick="closeZoomModal(event)">
+    <div class="zoom-modal-box" onclick="event.stopPropagation()">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+            <strong id="zoomModalTitle" style="font-size:14px; color:#1a202c;">Page Preview</strong>
+            <button type="button" class="btn-mini" style="flex:0 0 auto; min-width:auto;" onclick="closeZoomModal()">✕ Close</button>
+        </div>
+        <div id="zoomCanvasHolder"></div>
+    </div>
+</div>
+
+<footer style="text-align: center; padding: 25px 15px; border-top: 1px solid #e0e0e0; margin-top: 30px; background-color: #f8f9fa; font-family: Arial, sans-serif; font-size: 14px; line-height: 1.8;">
+    <p style="margin: 0 0 10px 0; color: #555;">
+        &copy; 2026 <strong>The AI Hub Tools</strong>. All rights reserved.
+    </p>
+    <p style="margin: 0;">
+        <a href="../index.html" style="color: #007bff; text-decoration: none; margin: 0 8px;">Home</a> |
+        <a href="../about.html" style="color: #007bff; text-decoration: none; margin: 0 8px;">About Us</a> |
+        <a href="../contact.html" style="color: #007bff; text-decoration: none; margin: 0 8px;">Contact Us</a> |
+        <a href="../privacy-policy.html" style="color: #007bff; text-decoration: none; margin: 0 8px;">Privacy Policy</a> |
+        <a href="../terms.html" style="color: #007bff; text-decoration: none; margin: 0 8px;">Terms & Conditions</a>
+    </p>
+</footer>
+
+<script>
+    (function() {
+        document.addEventListener("contextmenu", function(e) {
+            var tag = e.target && e.target.tagName ? e.target.tagName.toLowerCase() : "";
+            if (tag !== "input" && tag !== "textarea") {
+                e.preventDefault();
+            }
+        });
+
+        document.addEventListener("keydown", function(e) {
+            if (
+                e.key === "F12" ||
+                (e.ctrlKey && e.shiftKey && ["I", "J", "C", "i", "j", "c"].includes(e.key)) ||
+                (e.ctrlKey && ["U", "u", "S", "s"].includes(e.key))
+            ) {
+                e.preventDefault();
+            }
+            if (e.ctrlKey && !e.shiftKey && e.key.toLowerCase() === "z") {
+                e.preventDefault();
+                undoOrder();
+            }
+            if ((e.ctrlKey && !e.shiftKey && e.key.toLowerCase() === "y") || (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === "z")) {
+                e.preventDefault();
+                redoOrder();
+            }
+            if (e.key === "Escape") {
+                closeZoomModal();
+            }
+        });
+
+        if (window.pdfjsLib) {
+            pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+        }
+
+        const MAX_FILE_BYTES = 100 * 1024 * 1024;
+        const MAX_CACHED_CANVASES = 120;
+        let currentPdfBytes = null;
+        let currentBaseName = "document";
+        let originalFileSize = 0;
+        let totalPagesCount = 0;
+        let pageOrderList = [];
+        let canvasCache = new Map();
+        let failedPagesSet = new Set();
+        let pdfJsDocRef = null;
+        let tileObserver = null;
+        let lastBlobUrl = null;
+        let isBusy = false;
+        let draggedIndex = null;
+        let renderToken = 0;
+        let inputSyncTimer = null;
+
+        let undoStack = [];
+        let redoStack = [];
+
+        function pushOrderHistory() {
+            undoStack.push(pageOrderList.slice());
+            if (undoStack.length > 50) undoStack.shift();
+            redoStack = [];
+        }
+
+        function undoOrder() {
+            if (!undoStack.length) return;
+            redoStack.push(pageOrderList.slice());
+            pageOrderList = undoStack.pop();
+            clearWarningBanner();
+            syncOrderInput();
+            renderOrderGrid(false);
+        }
+
+        function redoOrder() {
+            if (!redoStack.length) return;
+            undoStack.push(pageOrderList.slice());
+            pageOrderList = redoStack.pop();
+            clearWarningBanner();
+            syncOrderInput();
+            renderOrderGrid(false);
+        }
+
+        window.undoOrder = undoOrder;
+        window.redoOrder = redoOrder;
+
+        function setWarningBanner(msg) {
+            const el = document.getElementById("sequenceWarningBanner");
+            if (!el) return;
+            if (msg) {
+                el.textContent = msg;
+                el.style.display = "block";
+            } else {
+                el.textContent = "";
+                el.style.display = "none";
+            }
+        }
+
+        function clearWarningBanner() {
+            setWarningBanner("");
+        }
+
+        function cacheCanvasBounded(pageNum, canvas) {
+            if (canvasCache.has(pageNum)) {
+                canvasCache.delete(pageNum);
+            } else if (canvasCache.size >= MAX_CACHED_CANVASES) {
+                const oldestKey = canvasCache.keys().next().value;
+                canvasCache.delete(oldestKey);
+            }
+            canvasCache.set(pageNum, canvas);
+        }
+
+        function formatBytes(bytes) {
+            if (!bytes || bytes <= 0) return "0 KB";
+            const kb = bytes / 1024;
+            if (kb < 1024) return kb.toFixed(1) + " KB";
+            return (kb / 1024).toFixed(2) + " MB";
+        }
+
+        function setProgress(pct, show) {
+            const wrap = document.getElementById("progressWrap");
+            const bar = document.getElementById("progressBar");
+            if (!wrap || !bar) return;
+            wrap.style.display = show ? "block" : "none";
+            bar.style.width = Math.max(0, Math.min(100, pct)) + "%";
+        }
+
+        function sanitizeFileBaseName(name) {
+            const cleaned = String(name || "document")
+                .replace(/\.pdf$/i, "")
+                .replace(/[^a-zA-Z0-9._-]/g, "_")
+                .slice(0, 60);
+            return cleaned || "document";
+        }
+
+        function resetState() {
+            renderToken++;
+            pageOrderList = [];
+            canvasCache.clear();
+            failedPagesSet.clear();
+            undoStack = [];
+            redoStack = [];
+            totalPagesCount = 0;
+            originalFileSize = 0;
+            pdfJsDocRef = null;
+            clearWarningBanner();
+            if (tileObserver) {
+                tileObserver.disconnect();
+                tileObserver = null;
+            }
+            if (lastBlobUrl) {
+                URL.revokeObjectURL(lastBlobUrl);
+                lastBlobUrl = null;
+            }
+            document.getElementById("pageOrderInput").value = "";
+            document.getElementById("result").style.display = "none";
+            document.getElementById("pagesGrid").innerHTML = "";
+        }
+
+        document.addEventListener("DOMContentLoaded", function() {
+            const fileInput = document.getElementById("pdfFile");
+            const orderInput = document.getElementById("pageOrderInput");
+            const dropZone = document.getElementById("pdfDropZone");
+            const dedupeToggle = document.getElementById("dedupeSequenceToggle");
+
+            if (fileInput) {
+                fileInput.addEventListener("change", handlePdfUpload);
+            }
+
+            if (dropZone && fileInput) {
+                ["dragenter", "dragover"].forEach(evtName => {
+                    dropZone.addEventListener(evtName, function(e) {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        dropZone.classList.add("drag-over");
+                    });
+                });
+                ["dragleave", "drop"].forEach(evtName => {
+                    dropZone.addEventListener(evtName, function(e) {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        dropZone.classList.remove("drag-over");
+                    });
+                });
+                dropZone.addEventListener("drop", function(e) {
+                    const files = e.dataTransfer && e.dataTransfer.files;
+                    if (files && files.length > 0) {
+                        fileInput.files = files;
+                        handlePdfUpload({ target: { files: files, value: "" } });
+                    }
+                });
+            }
+
+            if (orderInput) {
+                const applyManualSequence = function() {
+                    if (!totalPagesCount) return;
+                    const parsedResult = parseSequence(orderInput.value, totalPagesCount, dedupeToggle && dedupeToggle.checked);
+                    if (parsedResult.invalidTokens.length > 0) {
+                        setWarningBanner("Ignored invalid/out-of-range items: " + parsedResult.invalidTokens.join(", "));
+                    } else {
+                        clearWarningBanner();
+                    }
+                    if (parsedResult.pages.length > 0) {
+                        pushOrderHistory();
+                        pageOrderList = parsedResult.pages;
+                        renderOrderGrid(false);
+                    }
+                };
+
+                orderInput.addEventListener("input", function() {
+                    clearTimeout(inputSyncTimer);
+                    inputSyncTimer = setTimeout(applyManualSequence, 250);
+                });
+
+                orderInput.addEventListener("keydown", function(e) {
+                    if (e.key === "Enter") {
+                        e.preventDefault();
+                        clearTimeout(inputSyncTimer);
+                        applyManualSequence();
+                    }
+                });
+
+                orderInput.addEventListener("change", applyManualSequence);
+            }
+
+            if (dedupeToggle) {
+                dedupeToggle.addEventListener("change", function() {
+                    if (dedupeToggle.checked && pageOrderList.length > 0) {
+                        pushOrderHistory();
+                        pageOrderList = Array.from(new Set(pageOrderList));
+                        syncOrderInput();
+                        renderOrderGrid(false);
+                    }
+                });
+            }
+
+            if (!document.getElementById("appRoot") || !window.PDFLib) {
+                console.warn("PDF engine or root element missing.");
+            }
+        });
+
+        async function handlePdfUpload(event) {
+            if (isBusy) return;
+            const file = event.target.files && event.target.files[0];
+            if (!file) return;
+
+            if (file.size > MAX_FILE_BYTES) {
+                alert("File size exceeds 100 MB browser limit. Please choose a smaller PDF.");
+                event.target.value = "";
+                return;
+            }
+
+            resetState();
+            const myToken = renderToken;
+            isBusy = true;
+            setProgress(15, true);
+
+            try {
+                const rawBuffer = await file.arrayBuffer();
+                if (myToken !== renderToken) return;
+
+                const headerBytes = new Uint8Array(rawBuffer.slice(0, 5));
+                const signature = String.fromCharCode.apply(null, headerBytes);
+                if (signature !== "%PDF-") {
+                    throw new Error("Invalid PDF header");
+                }
+
+                currentPdfBytes = rawBuffer;
+                originalFileSize = file.size;
+                currentBaseName = sanitizeFileBaseName(file.name);
+
+                const pdfDoc = await PDFLib.PDFDocument.load(currentPdfBytes, { ignoreEncryption: false });
+                if (myToken !== renderToken) return;
+
+                totalPagesCount = pdfDoc.getPageCount();
+                pageOrderList = Array.from({ length: totalPagesCount }, (_, idx) => idx + 1);
+                syncOrderInput();
+
+                setProgress(40, true);
+                document.getElementById("pdfStatusText").textContent =
+                    "Pages: " + totalPagesCount + " (" + formatBytes(originalFileSize) + ") | " + currentBaseName + ".pdf";
+                document.getElementById("pagesPreviewArea").style.display = "block";
+
+                if (window.pdfjsLib) {
+                    pdfJsDocRef = await pdfjsLib.getDocument({ data: currentPdfBytes.slice(0) }).promise;
+                }
+                if (myToken !== renderToken) return;
+
+                await renderOrderGrid(true, myToken);
+                if (myToken !== renderToken) return;
+
+                setProgress(100, true);
+                setTimeout(() => setProgress(0, false), 400);
+                notifyIframeHeight();
+            } catch (err) {
+                setProgress(0, false);
+                document.getElementById("pagesPreviewArea").style.display = "none";
+                alert("Could not open PDF. It may be password-protected, encrypted, or corrupted.");
+            } finally {
+                isBusy = false;
+            }
+        }
+
+        async function ensureThumbnail(pageNum, tile) {
+            if (canvasCache.has(pageNum)) {
+                const cachedCanvas = canvasCache.get(pageNum);
+                const ph = tile.querySelector(".thumb-placeholder");
+                if (ph) ph.replaceWith(cachedCanvas);
+                return;
+            }
+            if (!pdfJsDocRef || tile.dataset.rendering === "1") return;
+            tile.dataset.rendering = "1";
+            try {
+                const page = await pdfJsDocRef.getPage(pageNum);
+                const viewport = page.getViewport({ scale: 0.22 });
+                const canvas = document.createElement("canvas");
+                const ctx = canvas.getContext("2d");
+                canvas.width = Math.max(1, Math.floor(viewport.width));
+                canvas.height = Math.max(1, Math.floor(viewport.height));
+                await page.render({ canvasContext: ctx, viewport: viewport }).promise;
+                cacheCanvasBounded(pageNum, canvas);
+
+                const ph = tile.querySelector(".thumb-placeholder");
+                if (ph) ph.replaceWith(canvas);
+            } catch (err) {
+                failedPagesSet.add(pageNum);
+                const ph = tile.querySelector(".thumb-placeholder");
+                if (ph) ph.textContent = "P" + pageNum + " (Err)";
+            }
+        }
+
+        window.openPageZoom = async function(pageNum) {
+            if (!pdfJsDocRef || !pageNum) return;
+            const backdrop = document.getElementById("zoomModalBackdrop");
+            const titleEl = document.getElementById("zoomModalTitle");
+            const holder = document.getElementById("zoomCanvasHolder");
+            if (!backdrop || !holder) return;
+
+            titleEl.textContent = "Original Page " + pageNum + " Preview";
+            holder.innerHTML = "<div style='padding:24px;font-size:13px;color:#4a5568;'>Rendering high-res preview...</div>";
+            backdrop.style.display = "flex";
+
+            try {
+                const page = await pdfJsDocRef.getPage(pageNum);
+                const viewport = page.getViewport({ scale: 1.15 });
+                const canvas = document.createElement("canvas");
+                const ctx = canvas.getContext("2d");
+                canvas.width = Math.max(1, Math.floor(viewport.width));
+                canvas.height = Math.max(1, Math.floor(viewport.height));
+                await page.render({ canvasContext: ctx, viewport: viewport }).promise;
+                holder.innerHTML = "";
+                holder.appendChild(canvas);
+            } catch (err) {
+                holder.innerHTML = "<div style='padding:20px;color:#c53030;font-size:13px;'>Unable to render zoom preview for page " + pageNum + ".</div>";
+            }
+        };
+
+        window.closeZoomModal = function(e) {
+            if (e && e.target !== e.currentTarget) return;
+            const backdrop = document.getElementById("zoomModalBackdrop");
+            const holder = document.getElementById("zoomCanvasHolder");
+            if (backdrop) backdrop.style.display = "none";
+            if (holder) holder.innerHTML = "";
+        };
+
+        async function renderOrderGrid(initialRender, tokenSnapshot) {
+            const grid = document.getElementById("pagesGrid");
+            if (!grid) return;
+            if (tileObserver) {
+                tileObserver.disconnect();
+                tileObserver = null;
+            }
+            grid.innerHTML = "";
+
+            const tiles = [];
+            for (let idx = 0; idx < pageOrderList.length; idx++) {
+                const origPage = pageOrderList[idx];
+                const tile = document.createElement("div");
+                tile.className = "page-tile";
+                tile.draggable = true;
+                tile.dataset.index = String(idx);
+
+                if (canvasCache.has(origPage)) {
+                    tile.appendChild(canvasCache.get(origPage));
+                } else {
+                    const ph = document.createElement("div");
+                    ph.className = "thumb-placeholder";
+                    ph.style.cssText = "height:90px;background:#edf2f7;border-radius:4px;margin-bottom:6px;display:flex;align-items:center;justify-content:center;font-size:10px;color:#718096;";
+                    ph.textContent = failedPagesSet.has(origPage) ? ("P" + origPage + " (Err)") : ("P" + origPage);
+                    tile.appendChild(ph);
+                }
+
+                const lbl = document.createElement("div");
+                lbl.className = "page-tile-label";
+                lbl.textContent = "#" + (idx + 1) + " (Orig P" + origPage + ")";
+                tile.appendChild(lbl);
+
+                const btns = document.createElement("div");
+                btns.className = "move-btns";
+
+                const startBtn = document.createElement("button");
+                startBtn.type = "button";
+                startBtn.className = "move-btn";
+                startBtn.textContent = "⏮";
+                startBtn.title = "Move to Start";
+                startBtn.disabled = idx === 0;
+                startBtn.addEventListener("click", function(e) {
+                    e.stopPropagation();
+                    moveItem(idx, 0);
+                });
+
+                const leftBtn = document.createElement("button");
+                leftBtn.type = "button";
+                leftBtn.className = "move-btn";
+                leftBtn.textContent = "◀";
+                leftBtn.title = "Move Earlier";
+                leftBtn.disabled = idx === 0;
+                leftBtn.addEventListener("click", function(e) {
+                    e.stopPropagation();
+                    moveItem(idx, idx - 1);
+                });
+
+                const rightBtn = document.createElement("button");
+                rightBtn.type = "button";
+                rightBtn.className = "move-btn";
+                rightBtn.textContent = "▶";
+                rightBtn.title = "Move Later";
+                rightBtn.disabled = idx === pageOrderList.length - 1;
+                rightBtn.addEventListener("click", function(e) {
+                    e.stopPropagation();
+                    moveItem(idx, idx + 1);
+                });
+
+                const endBtn = document.createElement("button");
+                endBtn.type = "button";
+                endBtn.className = "move-btn";
+                endBtn.textContent = "⏭";
+                endBtn.title = "Move to End";
+                endBtn.disabled = idx === pageOrderList.length - 1;
+                endBtn.addEventListener("click", function(e) {
+                    e.stopPropagation();
+                    moveItem(idx, pageOrderList.length - 1);
+                });
+
+                const zoomBtn = document.createElement("button");
+                zoomBtn.type = "button";
+                zoomBtn.className = "move-btn";
+                zoomBtn.textContent = "🔍";
+                zoomBtn.title = "Zoom Preview";
+                zoomBtn.addEventListener("click", function(e) {
+                    e.stopPropagation();
+                    openPageZoom(origPage);
+                });
+
+                btns.appendChild(startBtn);
+                btns.appendChild(leftBtn);
+                btns.appendChild(rightBtn);
+                btns.appendChild(endBtn);
+                btns.appendChild(zoomBtn);
+                tile.appendChild(btns);
+
+                tile.addEventListener("dragstart", function() {
+                    draggedIndex = idx;
+                });
+                tile.addEventListener("dragover", function(e) {
+                    e.preventDefault();
+                    tile.classList.add("drag-target");
+                });
+                tile.addEventListener("dragleave", function() {
+                    tile.classList.remove("drag-target");
+                });
+                tile.addEventListener("drop", function(e) {
+                    e.preventDefault();
+                    tile.classList.remove("drag-target");
+                    if (draggedIndex !== null && draggedIndex !== idx) {
+                        moveItem(draggedIndex, idx);
+                    }
+                    draggedIndex = null;
+                });
+
+                grid.appendChild(tile);
+                tiles.push({ tile, origPage });
+            }
+
+            document.getElementById("orderSummaryBadge").textContent =
+                pageOrderList.length + " pages in sequence";
+
+            if (pdfJsDocRef) {
+                const eagerCount = Math.min(tiles.length, initialRender ? 24 : 12);
+                const concurrency = 4;
+                let cursor = 0;
+                let completed = 0;
+
+                async function parallelWorker() {
+                    while (cursor < eagerCount) {
+                        if (tokenSnapshot && tokenSnapshot !== renderToken) return;
+                        const i = cursor++;
+                        await ensureThumbnail(tiles[i].origPage, tiles[i].tile);
+                        completed++;
+                        if (initialRender) {
+                            setProgress(40 + Math.round((completed / Math.max(1, eagerCount)) * 58), true);
+                        }
+                    }
+                }
+
+                const pool = [];
+                for (let w = 0; w < Math.min(concurrency, eagerCount); w++) {
+                    pool.push(parallelWorker());
+                }
+                await Promise.all(pool);
+
+                if (tokenSnapshot && tokenSnapshot !== renderToken) return;
+
+                if ("IntersectionObserver" in window) {
+                    tileObserver = new IntersectionObserver(function(entries) {
+                        entries.forEach(function(entry) {
+                            if (entry.isIntersecting) {
+                                const i = Number(entry.target.dataset.index);
+                                if (tiles[i]) ensureThumbnail(tiles[i].origPage, tiles[i].tile);
+                                tileObserver.unobserve(entry.target);
+                            }
+                        });
+                    }, { root: grid, rootMargin: "120px" });
+
+                    for (let i = eagerCount; i < tiles.length; i++) {
+                        tileObserver.observe(tiles[i].tile);
+                    }
+                }
+            }
+        }
+
+        function moveItem(fromIdx, toIdx) {
+            if (fromIdx === toIdx || fromIdx < 0 || toIdx < 0 || toIdx >= pageOrderList.length) return;
+            pushOrderHistory();
+            clearWarningBanner();
+            const moved = pageOrderList.splice(fromIdx, 1)[0];
+            pageOrderList.splice(toIdx, 0, moved);
+            syncOrderInput();
+            renderOrderGrid(false);
+        }
+
+        window.jumpToSlot = async function() {
+            if (!pageOrderList.length) return;
+            const slotNum = parseInt(document.getElementById("jumpSlotInput").value, 10);
+            if (isNaN(slotNum) || slotNum < 1 || slotNum > pageOrderList.length) {
+                alert("Enter a valid slot between 1 and " + pageOrderList.length);
+                return;
+            }
+            const idx = slotNum - 1;
+            const tile = document.querySelector('.page-tile[data-index="' + idx + '"]');
+            if (tile) {
+                await ensureThumbnail(pageOrderList[idx], tile);
+                tile.scrollIntoView({ behavior: "smooth", block: "center" });
+                tile.classList.add("jump-focus");
+                setTimeout(() => tile.classList.remove("jump-focus"), 1400);
+            }
+        };
+
+        function syncOrderInput() {
+            document.getElementById("pageOrderInput").value = pageOrderList.join(", ");
+        }
+
+        function parseSequence(str, maxPages, dedupe) {
+            const pages = [];
+            const invalidTokens = [];
+            const seen = new Set();
+            if (!str || !str.trim()) return { pages, invalidTokens };
+
+            const parts = str.split(",");
+            for (const raw of parts) {
+                const p = raw.trim();
+                if (!p) continue;
+
+                const pushNum = (num) => {
+                    if (!isNaN(num) && num >= 1 && num <= maxPages) {
+                        if (!dedupe || !seen.has(num)) {
+                            seen.add(num);
+                            pages.push(num);
+                        }
+                    } else {
+                        invalidTokens.push(String(num));
+                    }
+                };
+
+                if (p.includes("-")) {
+                    const bounds = p.split("-").map(x => parseInt(x.trim(), 10));
+                    if (bounds.length === 2 && !isNaN(bounds[0]) && !isNaN(bounds[1]) && bounds[0] >= 1 && bounds[0] <= maxPages && bounds[1] >= 1 && bounds[1] <= maxPages) {
+                        if (bounds[0] <= bounds[1]) {
+                            for (let n = bounds[0]; n <= bounds[1]; n++) pushNum(n);
+                        } else {
+                            for (let n = bounds[0]; n >= bounds[1]; n--) pushNum(n);
+                        }
+                    } else {
+                        invalidTokens.push(p);
+                    }
+                } else {
+                    const parsedInt = parseInt(p, 10);
+                    if (/^\d+$/.test(p) && !isNaN(parsedInt) && parsedInt >= 1 && parsedInt <= maxPages) {
+                        pushNum(parsedInt);
+                    } else {
+                        invalidTokens.push(p);
+                    }
+                }
+            }
+            return { pages, invalidTokens };
+        }
+
+        window.applyOrderPreset = function(preset) {
+            if (!totalPagesCount) return;
+            pushOrderHistory();
+            clearWarningBanner();
+            if (preset === "reset") {
+                pageOrderList = Array.from({ length: totalPagesCount }, (_, i) => i + 1);
+            } else if (preset === "reverse") {
+                pageOrderList = pageOrderList.slice().reverse();
+            } else if (preset === "swap-ends") {
+                if (pageOrderList.length > 1) {
+                    const temp = pageOrderList[0];
+                    pageOrderList[0] = pageOrderList[pageOrderList.length - 1];
+                    pageOrderList[pageOrderList.length - 1] = temp;
+                }
+            } else if (preset === "move-last-first") {
+                if (pageOrderList.length > 1) {
+                    const last = pageOrderList.pop();
+                    pageOrderList.unshift(last);
+                }
+            } else if (preset === "move-first-last") {
+                if (pageOrderList.length > 1) {
+                    const first = pageOrderList.shift();
+                    pageOrderList.push(first);
+                }
+            } else if (preset === "odd-even") {
+                const odds = pageOrderList.filter(p => p % 2 === 1);
+                const evens = pageOrderList.filter(p => p % 2 === 0);
+                pageOrderList = odds.concat(evens);
+            } else if (preset === "even-odd") {
+                const evens = pageOrderList.filter(p => p % 2 === 0);
+                const odds = pageOrderList.filter(p => p % 2 === 1);
+                pageOrderList = evens.concat(odds);
+            }
+            syncOrderInput();
+            renderOrderGrid(false);
+        };
+
+        window.saveReorderedPdf = async function() {
+            if (isBusy) return;
+            if (!currentPdfBytes || !totalPagesCount) {
+                alert("Please select a PDF file first!");
+                return;
+            }
+
+            const dedupeToggle = document.getElementById("dedupeSequenceToggle");
+            const preserveMetaToggle = document.getElementById("preserveMetaToggle");
+            const manualVal = document.getElementById("pageOrderInput").value.trim();
+
+            let finalSequence = [];
+            if (manualVal) {
+                const parsed = parseSequence(manualVal, totalPagesCount, dedupeToggle && dedupeToggle.checked);
+                if (parsed.invalidTokens.length > 0) {
+                    setWarningBanner("Ignored invalid/out-of-range items: " + parsed.invalidTokens.join(", "));
+                }
+                finalSequence = parsed.pages;
+            } else {
+                finalSequence = dedupeToggle && dedupeToggle.checked ? Array.from(new Set(pageOrderList)) : pageOrderList.slice();
+            }
+
+            if (!finalSequence.length) {
+                alert("Please provide a valid page order sequence.");
+                return;
+            }
+
+            isBusy = true;
+            const btn = document.getElementById("saveOrderBtn");
+            btn.disabled = true;
+            btn.textContent = "Generating Reordered PDF...";
+            setProgress(35, true);
+
+            try {
+                const srcDoc = await PDFLib.PDFDocument.load(currentPdfBytes);
+                const newDoc = await PDFLib.PDFDocument.create();
+                const zeroBasedIndices = finalSequence.map(p => p - 1);
+
+                setProgress(70, true);
+                const copiedPages = await newDoc.copyPages(srcDoc, zeroBasedIndices);
+                copiedPages.forEach(page => newDoc.addPage(page));
+
+                if (preserveMetaToggle && preserveMetaToggle.checked) {
+                    const srcTitle = srcDoc.getTitle();
+                    const srcAuthor = srcDoc.getAuthor();
+                    const srcSubject = srcDoc.getSubject();
+                    const srcKeywords = srcDoc.getKeywords();
+                    if (srcTitle) newDoc.setTitle(srcTitle);
+                    if (srcAuthor) newDoc.setAuthor(srcAuthor);
+                    if (srcSubject) newDoc.setSubject(srcSubject);
+                    if (srcKeywords) newDoc.setKeywords(srcKeywords);
+                }
+
+                const producerToggle = document.getElementById("stampToolProducerToggle");
+                if (producerToggle && producerToggle.checked) {
+                    newDoc.setProducer("The AI Hub Tools — Rearrange PDF Pages");
+                }
+
+                const outBytes = await newDoc.save();
+                const blob = new Blob([outBytes], { type: "application/pdf" });
+
+                if (lastBlobUrl) {
+                    URL.revokeObjectURL(lastBlobUrl);
+                }
+                lastBlobUrl = URL.createObjectURL(blob);
+
+                const downloadLink = document.getElementById("downloadLink");
+                downloadLink.href = lastBlobUrl;
+                downloadLink.download = currentBaseName + "-reordered.pdf";
+
+                const summaryEl = document.getElementById("resultSummary");
+                summaryEl.innerHTML = "";
+
+                const line1 = document.createElement("div");
+                line1.textContent = "New page order: " + finalSequence.join(" → ");
+                const line2 = document.createElement("div");
+                line2.textContent = "Total output pages: " + finalSequence.length + " | Size: " + formatBytes(originalFileSize) + " → " + formatBytes(blob.size);
+
+                summaryEl.appendChild(line1);
+                summaryEl.appendChild(line2);
+
+                document.getElementById("result").style.display = "block";
+                setProgress(100, true);
+                setTimeout(() => setProgress(0, false), 400);
+                notifyIframeHeight();
+            } catch (err) {
+                setProgress(0, false);
+                alert("Failed to generate reordered PDF. Please try another file.");
+            } finally {
+                isBusy = false;
+                btn.disabled = false;
+                btn.textContent = "Save Reordered PDF & Download";
+            }
+        };
+
+        function notifyIframeHeight() {
+            if (window.self !== window.top && typeof window.__sendHeightToParent === "function") {
+                setTimeout(window.__sendHeightToParent, 60);
+            }
+        }
+
+        window.shareToPlatform = function(platform) {
+            var url = encodeURIComponent(window.location.href);
+            var title = encodeURIComponent(document.title + " - Rearrange PDF pages online for free:");
+            var shareUrl = "";
+
+            switch(platform) {
+                case 'whatsapp':
+                    shareUrl = "https://api.whatsapp.com/send?text=" + title + "%20" + url;
+                    break;
+                case 'facebook':
+                    shareUrl = "https://www.facebook.com/sharer/sharer.php?u=" + url;
+                    break;
+                case 'twitter':
+                    shareUrl = "https://twitter.com/intent/tweet?text=" + title + "&url=" + url;
+                    break;
+                case 'telegram':
+                    shareUrl = "https://t.me/share/url?url=" + url + "&text=" + title;
+                    break;
+                case 'linkedin':
+                    shareUrl = "https://www.linkedin.com/sharing/share-offsite/?url=" + url;
+                    break;
+            }
+
+            if (shareUrl) {
+                window.open(shareUrl, '_blank', 'noopener,noreferrer,width=600,height=450');
+            }
+        };
+
+        window.copyPageLink = function(buttonElement) {
+            navigator.clipboard.writeText(window.location.href).then(function() {
+                var originalText = buttonElement.innerText;
+                buttonElement.innerText = "Copied! ✓";
+                setTimeout(function() {
+                    buttonElement.innerText = originalText;
+                }, 2000);
+            }).catch(function() {
+                alert("Could not copy link. Please copy the URL from browser address bar.");
+            });
+        };
+
+        // Automatic embed code box generator
+        var target = document.getElementById("auto-embed-generator");
+        if (target) {
+            var currentUrl = window.location.href.split('?')[0];
+            var domainUrl = window.location.origin;
+            var basePath = window.location.href.substring(0, window.location.href.lastIndexOf('/') + 1);
+            var brandName = "Rearrange PDF Pages — The AI Hub Tools";
+
+            var embedSnippet = '<div class="tool-embed-box" data-tool-url="' + currentUrl + '" data-height="540px" data-auto-resize="true" data-brand-name="' + brandName + '" data-brand-url="' + domainUrl + '"></div>\n' +
+                               '<script src="' + basePath + 'iframe.js" defer><\/script>';
+
+            target.innerHTML =
+                '<div style="margin-top: 25px; padding: 14px; border: 1px dashed #cbd5e1; border-radius: 8px; background: #f8fafc; font-family: inherit; text-align: left;">' +
+                  '<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">' +
+                    '<strong style="font-size: 13px; color: #334155;">💻 Embed this tool on your website:</strong>' +
+                    '<button id="autoCopyBtn" style="padding: 6px 12px; background: #3182ce; color: #fff; border: none; border-radius: 6px; cursor: pointer; font-size: 12px; font-weight: 600; transition: 0.2s;">Copy Embed Code</button>' +
+                  '</div>' +
+                  '<textarea id="autoEmbedText" readonly style="width: 100%; height: 65px; font-size: 12px; font-family: monospace; padding: 8px; border: 1px solid #cbd5e1; border-radius: 6px; resize: none; background: #fff; box-sizing: border-box; color: #475569;">' +
+                    embedSnippet +
+                  '</textarea>' +
+                '</div>';
+
+            document.getElementById("autoCopyBtn").addEventListener("click", function() {
+                var textArea = document.getElementById("autoEmbedText");
+                textArea.select();
+                textArea.setSelectionRange(0, 99999);
+                navigator.clipboard.writeText(textArea.value);
+
+                var btn = this;
+                btn.innerText = "Copied! ✓";
+                btn.style.background = "#38a169";
+
+                setTimeout(function() {
+                    btn.innerText = "Copy Embed Code";
+                    btn.style.background = "#3182ce";
+                }, 2200);
+            });
+        }
+    })();
+</script>
+
+<!-- Related PDF & Utility Tools Section -->
+<div class="container" style="margin-top: 30px; margin-bottom: 30px;">
+  <div style="background: #ffffff; border: 1px solid #cbd5e1; border-radius: 12px; padding: 22px;">
+    <h3 style="font-size: 16px; font-weight: 700; margin-bottom: 14px; color: #0f172a;">
+      📄 Related PDF & Utility Tools:
+    </h3>
+    <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+      <a href="delete-pdf-pages.html" style="padding: 8px 14px; background: rgba(147, 51, 234, 0.08); color: #9333ea; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600;">🗑 Delete PDF Pages</a>
+      <a href="merge-pdf.html" style="padding: 8px 14px; background: rgba(147, 51, 234, 0.08); color: #9333ea; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600;">📎 Merge PDF</a>
+      <a href="split-pdf.html" style="padding: 8px 14px; background: rgba(147, 51, 234, 0.08); color: #9333ea; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600;">✂ Split PDF</a>
+      <a href="../index.html" style="padding: 8px 14px; background: #9333ea; color: #ffffff; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600;">← All Tools</a>
+      <a href="https://api.whatsapp.com/send?text=" onclick="this.href='https://api.whatsapp.com/send?text=' + encodeURIComponent('Check out this useful tool: ' + document.title + ' - ' + window.location.href);" target="_blank" style="padding: 8px 14px; background: #25D366; color: #ffffff; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600; display: inline-flex; align-items: center; gap: 6px;">💬 Share on WhatsApp</a>
+    </div>
+  </div>
+</div>
+
+<!-- All Pre-existing Scripts Preserved (Adjusted for pdf-tools subfolder) -->
+<script src="../translator.js"></script>
+<script src="../share-buttons.js"></script>
+<script src="../schema.js"></script>
+<script src="https://theaihub-tools.github.io/all-tools/tool-embed.js" defer></script>
+<script src="https://theaihub-tools.github.io/all-tools/coffee.js" defer></script>
+<script src="https://theaihub-tools.github.io/all-tools/trust-badge.js" defer></script>
+
+</body>
+</html>
