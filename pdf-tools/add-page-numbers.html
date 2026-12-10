@@ -1,0 +1,1149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Client-Side Content Security Policy -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self' https: data: blob:; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://unpkg.com https://cdnjs.cloudflare.com https://theaihub-tools.github.io; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; connect-src 'self' https://www.google-analytics.com https://analytics.google.com;">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-MEQE82X4L0"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-MEQE82X4L0');
+    </script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Page Numbers to PDF Online Free | Insert PDF Page Numbers</title>
+    <meta name="description" content="Add page numbers to PDF online for free. Choose position, format (Page 1 of N, 1/N), font size, color, start number, and skip cover page directly in your browser.">
+    <meta name="keywords" content="add page numbers to pdf, insert page numbers in pdf online, pdf page numbering tool free, number pdf pages">
+
+    <!-- Open Graph / Social Sharing -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Add Page Numbers to PDF Online Free | The AI Hub Tools" />
+    <meta property="og:description" content="Insert customizable page numbers onto your PDF pages quickly and securely in your browser." />
+    <meta property="og:url" content="https://theaihub-tools.github.io/all-tools/pdf-tools/add-page-numbers.html" />
+    <meta property="og:image" content="https://theaihub-tools.github.io/all-tools/pdf-tools/add-page-numbers-banner.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Add Page Numbers to PDF Online Free | The AI Hub Tools" />
+    <meta name="twitter:description" content="Insert customizable page numbers onto your PDF pages quickly and securely in your browser." />
+    <meta name="twitter:image" content="https://theaihub-tools.github.io/all-tools/pdf-tools/add-page-numbers-banner.jpg" />
+
+    <!-- Client-Side PDF Engine & Renderer -->
+    <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js" crossorigin="anonymous"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" crossorigin="anonymous"></script>
+
+    <style>
+        * {
+          box-sizing: border-box;
+          font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+          -webkit-user-select: none;
+          -moz-user-select: none;
+          -ms-user-select: none;
+          user-select: none;
+        }
+
+        input, textarea, select {
+          -webkit-user-select: auto !important;
+          -moz-user-select: auto !important;
+          user-select: auto !important;
+        }
+
+        body { background: #f0f2f5; margin: 0; padding: 20px 10px; color: #2d3748; }
+        html.in-iframe-mode, html.in-iframe-mode body { padding: 8px !important; overflow: hidden !important; background: transparent !important; }
+
+        .main-container { max-width: 850px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; }
+
+        .card { background: #ffffff; max-width: 640px; width: 100%; padding: 24px; border-radius: 14px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); text-align: center; margin-bottom: 30px; }
+        h1 { font-size: 22px; color: #1a202c; margin-top: 0; margin-bottom: 6px; }
+        p.subtitle { color: #4a5568; font-size: 13px; margin-top: 0; margin-bottom: 20px; }
+
+        label { display: block; text-align: left; font-size: 13px; font-weight: bold; margin-bottom: 6px; color: #2d3748; }
+        input[type="file"], input[type="text"], input[type="number"], select {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #cbd5e0;
+            border-radius: 8px;
+            font-size: 14px;
+            margin-bottom: 14px;
+            outline: none;
+            transition: 0.2s;
+            background: #fff;
+        }
+        input[type="color"] {
+            width: 100%;
+            height: 41px;
+            padding: 3px;
+            border: 1px solid #cbd5e0;
+            border-radius: 8px;
+            margin-bottom: 14px;
+            background: #fff;
+            cursor: pointer;
+        }
+        input:focus, select:focus {
+            border-color: #3182ce;
+            box-shadow: 0 0 0 3px rgba(49, 130, 206, 0.15);
+        }
+
+        .drop-zone {
+            border: 2px dashed #90cdf4;
+            background: #f7fafc;
+            border-radius: 10px;
+            padding: 12px;
+            margin-bottom: 14px;
+            font-size: 12px;
+            color: #4a5568;
+            transition: 0.2s;
+        }
+        .drop-zone.drag-over {
+            border-color: #2b6cb0;
+            background: #ebf8ff;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+        .grid-3 {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 10px;
+        }
+        @media (max-width: 540px) {
+            .grid-2, .grid-3 { grid-template-columns: 1fr; }
+        }
+
+        .warning-banner {
+            display: none;
+            margin-bottom: 12px;
+            padding: 8px 12px;
+            border-radius: 8px;
+            background: #fffaf0;
+            border: 1px solid #fbd38d;
+            color: #9c4221;
+            font-size: 12px;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        .extra-options-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 14px;
+            padding: 10px 12px;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 12px;
+            text-align: left;
+        }
+        .extra-options-bar label {
+            margin: 0;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .progress-wrap {
+            display: none;
+            width: 100%;
+            height: 8px;
+            background: #e2e8f0;
+            border-radius: 999px;
+            overflow: hidden;
+            margin-bottom: 14px;
+        }
+        .progress-bar {
+            height: 100%;
+            width: 0%;
+            background: #3182ce;
+            transition: width 0.2s ease;
+        }
+
+        #livePreviewBox {
+            display: none;
+            margin-bottom: 16px;
+            padding: 12px;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            background: #f8fafc;
+            text-align: center;
+        }
+        #livePreviewCanvas {
+            max-width: 100%;
+            max-height: 360px;
+            border: 1px solid #cbd5e0;
+            border-radius: 6px;
+            background: #fff;
+        }
+        .btn-mini {
+            padding: 6px 10px;
+            border: 1px solid #cbd5e0;
+            background: #ffffff;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+            color: #2d3748;
+            transition: 0.15s;
+        }
+        .btn-mini:hover:not(:disabled) { background: #edf2f7; }
+        .btn-mini:disabled { opacity: 0.45; cursor: not-allowed; }
+
+        button.btn-calc {
+            width: 100%;
+            background: #3182ce;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 12px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        button.btn-calc:hover { background: #2b6cb0; }
+        button.btn-calc:disabled { background: #a0aec0; cursor: not-allowed; }
+
+        #result {
+            display: none;
+            margin-top: 20px;
+            padding: 16px;
+            background: #ebf8ff;
+            border: 1px solid #bee3f8;
+            border-radius: 10px;
+            text-align: left;
+        }
+        .res-title { font-size: 14px; color: #2b6cb0; font-weight: bold; margin-bottom: 8px; }
+        .res-value { font-size: 14px; color: #2d3748; line-height: 1.6; }
+
+        .btn-download {
+            display: inline-block;
+            margin-top: 12px;
+            padding: 10px 16px;
+            background: #2f855a;
+            color: #ffffff;
+            text-decoration: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+        .btn-download:hover { background: #276749; }
+
+        .seo-text { text-align: left; font-size: 12px; color: #718096; margin-top: 25px; border-top: 1px solid #edf2f7; padding-top: 15px; }
+
+        .content-section { width: 100%; padding: 24px; border-radius: 12px; background: #ffffff; border: 1px solid #e2e8f0; line-height: 1.7; box-shadow: 0 2px 8px rgba(0,0,0,0.04); margin-bottom: 30px; }
+        .content-section h2 { font-size: 1.3rem; margin-top: 0; color: #1a202c; }
+        .content-section h3 { font-size: 1.1rem; margin-top: 22px; color: #2b6cb0; }
+        .content-section ol { padding-left: 20px; }
+        .faq-item { margin-bottom: 15px; }
+        .faq-item strong { color: #2d3748; }
+
+        footer { width: 100%; text-align: center; padding: 25px 15px; border-top: 1px solid #e0e0e0; background-color: #f8f9fa; font-family: Arial, sans-serif; font-size: 14px; line-height: 1.8; }
+
+        /* Social Share Buttons Styles */
+        .social-share-wrap {
+            margin-top: 16px;
+            padding-top: 14px;
+            border-top: 1px solid #edf2f7;
+        }
+        .social-share-title {
+            font-size: 13px;
+            font-weight: 700;
+            color: #4a5568;
+            margin-bottom: 10px;
+            text-align: left;
+        }
+        .social-share-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .share-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 7px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            color: #ffffff;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            transition: opacity 0.2s ease, transform 0.1s ease;
+        }
+        .share-btn:hover {
+            opacity: 0.9;
+            transform: translateY(-1px);
+        }
+        .share-whatsapp { background-color: #25D366; }
+        .share-facebook { background-color: #1877F2; }
+        .share-twitter { background-color: #000000; }
+        .share-telegram { background-color: #229ED9; }
+        .share-linkedin { background-color: #0A66C2; }
+        .share-copy { background-color: #4B5563; }
+
+        /* === iFrame Clean Mode === */
+        .in-iframe-mode body {
+          background: transparent !important;
+          padding: 8px !important;
+          margin: 0 !important;
+          overflow-y: hidden !important;
+        }
+        .in-iframe-mode .main-container {
+          max-width: 100% !important;
+          width: 100% !important;
+        }
+        .in-iframe-mode .card {
+          box-shadow: none !important;
+          border: 1px solid #e2e8f0 !important;
+          max-width: 100% !important;
+          margin-bottom: 0 !important;
+          padding: 16px !important;
+        }
+        .in-iframe-mode .content-section,
+        .in-iframe-mode footer,
+        .in-iframe-mode .container,
+        .in-iframe-mode .social-share-wrap,
+        .in-iframe-mode #auto-embed-generator {
+          display: none !important;
+        }
+    </style>
+</head>
+<body>
+
+<div class="main-container" id="appRoot">
+
+    <div class="card">
+        <h1>Add Page Numbers to PDF</h1>
+        <p class="subtitle">Insert custom page numbers with live preview—100% private in browser</p>
+
+        <label for="pdfFile">Select PDF File (Max 100 MB):</label>
+        <input type="file" id="pdfFile" accept="application/pdf,.pdf">
+        <div class="drop-zone" id="pdfDropZone">Drag & drop a PDF file here or choose above</div>
+
+        <div class="grid-2">
+            <div>
+                <label for="positionSelect">Number Position:</label>
+                <select id="positionSelect">
+                    <option value="bottom-center" selected>Bottom Center</option>
+                    <option value="bottom-right">Bottom Right</option>
+                    <option value="bottom-left">Bottom Left</option>
+                    <option value="top-center">Top Center</option>
+                    <option value="top-right">Top Right</option>
+                    <option value="top-left">Top Left</option>
+                </select>
+            </div>
+            <div>
+                <label for="formatSelect">Number Format:</label>
+                <select id="formatSelect">
+                    <option value="n" selected>1, 2, 3...</option>
+                    <option value="page-n">Page 1</option>
+                    <option value="page-n-of-total">Page 1 of N</option>
+                    <option value="n-slash-total">1 / N</option>
+                    <option value="dash-n">- 1 -</option>
+                    <option value="roman">i, ii, iii, iv...</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="grid-3">
+            <div>
+                <label for="fontSelect">Font Style:</label>
+                <select id="fontSelect">
+                    <option value="Helvetica" selected>Helvetica (Sans)</option>
+                    <option value="HelveticaBold">Helvetica Bold</option>
+                    <option value="TimesRoman">Times Roman</option>
+                    <option value="Courier">Courier (Mono)</option>
+                </select>
+            </div>
+            <div>
+                <label for="fontSizeInput">Font Size (pt):</label>
+                <input type="number" id="fontSizeInput" value="12" min="6" max="48">
+            </div>
+            <div>
+                <label for="textColorInput">Text Color:</label>
+                <input type="color" id="textColorInput" value="#1a202c">
+            </div>
+        </div>
+
+        <div class="grid-3">
+            <div>
+                <label for="startNumberInput">Start Number From:</label>
+                <input type="number" id="startNumberInput" value="1" min="0" max="99999">
+            </div>
+            <div>
+                <label for="marginInput">Edge Margin (pt):</label>
+                <input type="number" id="marginInput" value="24" min="6" max="120">
+            </div>
+            <div>
+                <label for="pageRangeInput">Apply to Pages (Optional):</label>
+                <input type="text" id="pageRangeInput" placeholder="All or e.g. 2-10">
+            </div>
+        </div>
+
+        <div class="grid-2">
+            <div>
+                <label for="prefixTextInput">Custom Prefix (Optional):</label>
+                <input type="text" id="prefixTextInput" placeholder="e.g. Doc - ">
+            </div>
+            <div>
+                <label for="suffixTextInput">Custom Suffix (Optional):</label>
+                <input type="text" id="suffixTextInput" placeholder="e.g.  (Draft)">
+            </div>
+        </div>
+
+        <div class="warning-banner" id="numberWarningBanner"></div>
+
+        <div class="extra-options-bar">
+            <label>
+                <input type="checkbox" id="skipFirstPageToggle"> Skip 1st page (Cover)
+            </label>
+            <label>
+                <input type="checkbox" id="oddOnlyToggle"> Odd pages only
+            </label>
+            <label>
+                <input type="checkbox" id="evenOnlyToggle"> Even pages only
+            </label>
+            <label>
+                <input type="checkbox" id="whitePillBgToggle" checked> Clean white label box
+            </label>
+            <label>
+                <input type="checkbox" id="preserveMetaToggle" checked> Preserve PDF metadata
+            </label>
+            <label>
+                <input type="checkbox" id="stampToolProducerToggle" checked> Tag producer (The AI Hub Tools)
+            </label>
+        </div>
+
+        <div class="progress-wrap" id="progressWrap">
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
+
+        <div id="livePreviewBox">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; flex-wrap:wrap; gap:6px;">
+                <span id="previewPageInfo" style="font-size:12px; font-weight:700; color:#2d3748;">Live Preview</span>
+                <div style="display:flex; gap:6px;">
+                    <button type="button" class="btn-mini" id="prevPreviewBtn" onclick="stepPreviewPage(-1)">◀ Prev</button>
+                    <button type="button" class="btn-mini" id="nextPreviewBtn" onclick="stepPreviewPage(1)">Next ▶</button>
+                </div>
+            </div>
+            <canvas id="livePreviewCanvas"></canvas>
+        </div>
+
+        <button type="button" class="btn-calc" id="applyNumbersBtn" onclick="applyPageNumbersToPdf()">Add Page Numbers & Download PDF</button>
+
+        <div id="result">
+            <div class="res-title">Page Numbers Added Successfully:</div>
+            <div class="res-value" id="resultSummary"></div>
+            <a id="downloadLink" class="btn-download" download="numbered-document.pdf">⬇ Download Numbered PDF</a>
+        </div>
+
+        <!-- Comprehensive Social Share Buttons -->
+        <div class="social-share-wrap" id="socialShareSection">
+            <div class="social-share-title">🔗 Share this tool:</div>
+            <div class="social-share-buttons">
+                <a href="#" class="share-btn share-whatsapp" onclick="shareToPlatform('whatsapp'); return false;">💬 WhatsApp</a>
+                <a href="#" class="share-btn share-facebook" onclick="shareToPlatform('facebook'); return false;">📘 Facebook</a>
+                <a href="#" class="share-btn share-twitter" onclick="shareToPlatform('twitter'); return false;">✖ Twitter / X</a>
+                <a href="#" class="share-btn share-telegram" onclick="shareToPlatform('telegram'); return false;">✈ Telegram</a>
+                <a href="#" class="share-btn share-linkedin" onclick="shareToPlatform('linkedin'); return false;">💼 LinkedIn</a>
+                <button class="share-btn share-copy" onclick="copyPageLink(this);">📋 Copy Link</button>
+            </div>
+        </div>
+
+        <div class="seo-text">
+            <strong>Key Features:</strong>
+            <ul>
+                <li>6 positions (Top/Bottom Left, Center, Right) + 6 formats (<code>1</code>, <code>Page 1</code>, <code>Page 1 of N</code>, <code>1 / N</code>, <code>- 1 -</code>, <code>i, ii...</code>)</li>
+                <li>Live page-by-page visual preview with matching font family before generating the final PDF</li>
+                <li>Skip cover page, odd/even filter, custom prefix/suffix, start number, font, size, color, margin & page range</li>
+                <li>100% browser-based processing—files never leave your device</li>
+            </ul>
+        </div>
+
+        <!-- Automatic "Copy Embed Code" Box -->
+        <div id="auto-embed-generator"></div>
+    </div>
+
+    <!-- SEO Content Section -->
+    <section class="content-section">
+        <h2>Add Page Numbers to PDF Online — The AI Hub Tools</h2>
+        <p>The free Add Page Numbers to PDF tool by The AI Hub Tools lets you insert clean, customizable page numbers onto any PDF document in seconds. Perfect for reports, study notes, eBooks, legal documents, and project files—processed completely inside your browser.</p>
+
+        <h3>How to Use This Tool</h3>
+        <ol>
+            <li><strong>Upload Your PDF:</strong> Select or drag and drop your PDF file (up to 100 MB).</li>
+            <li><strong>Customize Numbering:</strong> Choose position, format (such as <code>Page 1 of N</code>), font, size, color, start number, prefix/suffix, and optional cover-page skip.</li>
+            <li><strong>Preview & Download:</strong> Inspect the live preview and click "Add Page Numbers & Download PDF".</li>
+        </ol>
+
+        <h3>Frequently Asked Questions (FAQs)</h3>
+
+        <div class="faq-item">
+            <p><strong>1. Are my PDF files uploaded to any server?</strong><br>
+            No. Page numbering runs 100% locally inside your web browser.</p>
+        </div>
+
+        <div class="faq-item">
+            <p><strong>2. Can I skip numbering the cover page (Page 1)?</strong><br>
+            Yes! Enable "Skip 1st page (Cover)" so numbering starts from Page 2.</p>
+        </div>
+
+        <div class="faq-item">
+            <p><strong>3. Can I number only specific pages or odd/even pages?</strong><br>
+            Yes, enter specific pages or ranges like <code>2-15</code> or toggle Odd/Even pages.</p>
+        </div>
+
+        <div class="faq-item">
+            <p><strong>4. Does this add any watermark?</strong><br>
+            No, only your chosen page numbers are added with zero tool watermarks.</p>
+        </div>
+
+        <div class="faq-item">
+            <p><strong>5. Is this tool free to use?</strong><br>
+            Yes, completely free with no login or registration required.</p>
+        </div>
+    </section>
+
+</div>
+
+<footer style="text-align: center; padding: 25px 15px; border-top: 1px solid #e0e0e0; margin-top: 30px; background-color: #f8f9fa; font-family: Arial, sans-serif; font-size: 14px; line-height: 1.8;">
+    <p style="margin: 0 0 10px 0; color: #555;">
+        &copy; 2026 <strong>The AI Hub Tools</strong>. All rights reserved.
+    </p>
+    <p style="margin: 0;">
+        <a href="../index.html" style="color: #007bff; text-decoration: none; margin: 0 8px;">Home</a> |
+        <a href="../about.html" style="color: #007bff; text-decoration: none; margin: 0 8px;">About Us</a> |
+        <a href="../contact.html" style="color: #007bff; text-decoration: none; margin: 0 8px;">Contact Us</a> |
+        <a href="../privacy-policy.html" style="color: #007bff; text-decoration: none; margin: 0 8px;">Privacy Policy</a> |
+        <a href="../terms.html" style="color: #007bff; text-decoration: none; margin: 0 8px;">Terms & Conditions</a>
+    </p>
+</footer>
+
+<script>
+    (function() {
+        document.addEventListener("contextmenu", function(e) {
+            var tag = e.target && e.target.tagName ? e.target.tagName.toLowerCase() : "";
+            if (tag !== "input" && tag !== "textarea" && tag !== "select") {
+                e.preventDefault();
+            }
+        });
+
+        document.addEventListener("keydown", function(e) {
+            if (
+                e.key === "F12" ||
+                (e.ctrlKey && e.shiftKey && ["I", "J", "C", "i", "j", "c"].includes(e.key)) ||
+                (e.ctrlKey && ["U", "u", "S", "s"].includes(e.key))
+            ) {
+                e.preventDefault();
+            }
+        });
+
+        if (window.pdfjsLib) {
+            pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+        }
+
+        const MAX_FILE_BYTES = 100 * 1024 * 1024;
+        let currentPdfBytes = null;
+        let currentBaseName = "document";
+        let totalPagesCount = 0;
+        let pdfJsDocRef = null;
+        let previewPageNum = 1;
+        let lastBlobUrl = null;
+        let isBusy = false;
+        let previewToken = 0;
+        let previewDebounceTimer = null;
+
+        function setProgress(pct, show) {
+            const wrap = document.getElementById("progressWrap");
+            const bar = document.getElementById("progressBar");
+            if (!wrap || !bar) return;
+            wrap.style.display = show ? "block" : "none";
+            bar.style.width = Math.max(0, Math.min(100, pct)) + "%";
+        }
+
+        function setWarningBanner(msg) {
+            const el = document.getElementById("numberWarningBanner");
+            if (!el) return;
+            if (msg) {
+                el.textContent = msg;
+                el.style.display = "block";
+            } else {
+                el.textContent = "";
+                el.style.display = "none";
+            }
+        }
+
+        function formatBytes(bytes) {
+            if (!bytes || bytes <= 0) return "0 KB";
+            const kb = bytes / 1024;
+            if (kb < 1024) return kb.toFixed(1) + " KB";
+            return (kb / 1024).toFixed(2) + " MB";
+        }
+
+        function sanitizeFileBaseName(name) {
+            const cleaned = String(name || "document")
+                .replace(/\.pdf$/i, "")
+                .replace(/[^a-zA-Z0-9._-]/g, "_")
+                .slice(0, 60);
+            return cleaned || "document";
+        }
+
+        function toRoman(num) {
+            let n = Math.floor(num);
+            if (n <= 0 || n > 3999) return String(num);
+            const map = [
+                [1000, "m"], [900, "cm"], [500, "d"], [400, "cd"],
+                [100, "c"], [90, "xc"], [50, "l"], [40, "xl"],
+                [10, "x"], [9, "ix"], [5, "v"], [4, "iv"], [1, "i"]
+            ];
+            let res = "";
+            for (const [val, sym] of map) {
+                while (n >= val) {
+                    res += sym;
+                    n -= val;
+                }
+            }
+            return res;
+        }
+
+        function getCssFontFromChoice(choice) {
+            if (choice === "HelveticaBold") return "bold";
+            if (choice === "TimesRoman") return "normal";
+            if (choice === "Courier") return "normal";
+            return "normal";
+        }
+
+        function getCssFontFamilyFromChoice(choice) {
+            if (choice === "TimesRoman") return "Georgia, 'Times New Roman', serif";
+            if (choice === "Courier") return "'Courier New', Courier, monospace";
+            return "Helvetica, Arial, sans-serif";
+        }
+
+        function hexToRgb(hex) {
+            const clean = String(hex || "#1a202c").replace("#", "");
+            const num = parseInt(clean.length === 3 ? clean.split("").map(c => c + c).join("") : clean, 16);
+            if (isNaN(num)) return { r: 26, g: 32, b: 44 };
+            return {
+                r: (num >> 16) & 255,
+                g: (num >> 8) & 255,
+                b: num & 255
+            };
+        }
+
+        function parsePageRangeSet(inputStr, maxPages) {
+            const set = new Set();
+            const invalid = [];
+            if (!inputStr || !inputStr.trim()) {
+                for (let p = 1; p <= maxPages; p++) set.add(p);
+                return { set, invalid };
+            }
+            const parts = inputStr.split(",");
+            for (const raw of parts) {
+                const token = raw.trim();
+                if (!token) continue;
+                if (token.includes("-")) {
+                    const bounds = token.split("-").map(x => parseInt(x.trim(), 10));
+                    if (bounds.length === 2 && !isNaN(bounds[0]) && !isNaN(bounds[1]) && bounds[0] >= 1 && bounds[0] <= maxPages && bounds[1] >= 1 && bounds[1] <= maxPages) {
+                        const start = Math.min(bounds[0], bounds[1]);
+                        const end = Math.max(bounds[0], bounds[1]);
+                        for (let p = start; p <= end; p++) set.add(p);
+                    } else {
+                        invalid.push(token);
+                    }
+                } else if (/^\d+$/.test(token)) {
+                    const num = parseInt(token, 10);
+                    if (num >= 1 && num <= maxPages) {
+                        set.add(num);
+                    } else {
+                        invalid.push(token);
+                    }
+                } else {
+                    invalid.push(token);
+                }
+            }
+            return { set, invalid };
+        }
+
+        function buildNumberingPlan() {
+            if (!totalPagesCount) return { plan: new Map(), invalid: [] };
+            const rangeRaw = document.getElementById("pageRangeInput").value;
+            const parsed = parsePageRangeSet(rangeRaw, totalPagesCount);
+            const skipFirst = !!(document.getElementById("skipFirstPageToggle") && document.getElementById("skipFirstPageToggle").checked);
+            const oddOnly = !!(document.getElementById("oddOnlyToggle") && document.getElementById("oddOnlyToggle").checked);
+            const evenOnly = !!(document.getElementById("evenOnlyToggle") && document.getElementById("evenOnlyToggle").checked);
+
+            const rawStart = parseInt(document.getElementById("startNumberInput").value, 10);
+            const startNum = isNaN(rawStart) ? 1 : Math.max(0, rawStart);
+            const fmt = document.getElementById("formatSelect").value;
+            const prefix = (document.getElementById("prefixTextInput").value || "");
+            const suffix = (document.getElementById("suffixTextInput").value || "");
+
+            const targetPages = [];
+            for (let p = 1; p <= totalPagesCount; p++) {
+                if (skipFirst && p === 1) continue;
+                if (oddOnly && !evenOnly && p % 2 === 0) continue;
+                if (evenOnly && !oddOnly && p % 2 === 1) continue;
+                if (parsed.set.has(p)) targetPages.push(p);
+            }
+
+            const totalDisplay = startNum + Math.max(0, targetPages.length - 1);
+            const plan = new Map();
+            targetPages.forEach((pageNum, idx) => {
+                const displayNum = startNum + idx;
+                let core = String(displayNum);
+                if (fmt === "page-n") core = "Page " + displayNum;
+                else if (fmt === "page-n-of-total") core = "Page " + displayNum + " of " + totalDisplay;
+                else if (fmt === "n-slash-total") core = displayNum + " / " + totalDisplay;
+                else if (fmt === "dash-n") core = "- " + displayNum + " -";
+                else if (fmt === "roman") core = toRoman(displayNum);
+                plan.set(pageNum, prefix + core + suffix);
+            });
+
+            return { plan, invalid: parsed.invalid };
+        }
+
+        async function renderLivePreview() {
+            if (!pdfJsDocRef || !totalPagesCount) return;
+            const myToken = ++previewToken;
+            const canvas = document.getElementById("livePreviewCanvas");
+            const infoEl = document.getElementById("previewPageInfo");
+            if (!canvas) return;
+
+            const { plan, invalid } = buildNumberingPlan();
+            if (invalid.length > 0) {
+                setWarningBanner("Ignored invalid/out-of-range page numbers: " + invalid.join(", "));
+            } else {
+                setWarningBanner("");
+            }
+
+            const labelText = plan.get(previewPageNum) || "(No number on this page)";
+            infoEl.textContent = "Preview: Page " + previewPageNum + " of " + totalPagesCount + " → " + labelText;
+
+            document.getElementById("prevPreviewBtn").disabled = previewPageNum <= 1;
+            document.getElementById("nextPreviewBtn").disabled = previewPageNum >= totalPagesCount;
+
+            try {
+                const page = await pdfJsDocRef.getPage(previewPageNum);
+                if (myToken !== previewToken) return;
+
+                const unscaledVp = page.getViewport({ scale: 1 });
+                const scale = Math.min(0.85, 520 / Math.max(1, unscaledVp.width));
+                const viewport = page.getViewport({ scale: scale });
+
+                const ctx = canvas.getContext("2d");
+                canvas.width = Math.max(1, Math.floor(viewport.width));
+                canvas.height = Math.max(1, Math.floor(viewport.height));
+
+                await page.render({ canvasContext: ctx, viewport: viewport }).promise;
+                if (myToken !== previewToken) return;
+
+                const stampText = plan.get(previewPageNum);
+                if (stampText) {
+                    const pos = document.getElementById("positionSelect").value;
+                    const fontChoice = document.getElementById("fontSelect").value;
+                    const fontSizePt = Math.max(6, Math.min(48, parseInt(document.getElementById("fontSizeInput").value, 10) || 12));
+                    const marginPt = Math.max(6, Math.min(120, parseInt(document.getElementById("marginInput").value, 10) || 24));
+                    const colorHex = document.getElementById("textColorInput").value;
+                    const whitePill = !!(document.getElementById("whitePillBgToggle") && document.getElementById("whitePillBgToggle").checked);
+
+                    const fontPx = fontSizePt * scale;
+                    const marginPx = marginPt * scale;
+
+                    ctx.save();
+                    ctx.font = getCssFontFromChoice(fontChoice) + " " + Math.max(8, fontPx) + "px " + getCssFontFamilyFromChoice(fontChoice);
+                    const metrics = ctx.measureText(stampText);
+                    const textW = metrics.width;
+                    const textH = fontPx;
+
+                    let x = (canvas.width - textW) / 2;
+                    if (pos.endsWith("left")) x = marginPx;
+                    else if (pos.endsWith("right")) x = canvas.width - marginPx - textW;
+                    x = Math.max(4 * scale, Math.min(canvas.width - textW - 4 * scale, x));
+
+                    let y = canvas.height - marginPx;
+                    if (pos.startsWith("top")) y = marginPx + textH;
+                    y = Math.max(textH + 4 * scale, Math.min(canvas.height - 4 * scale, y));
+
+                    if (whitePill) {
+                        const padX = 6 * scale;
+                        const padY = 3 * scale;
+                        ctx.fillStyle = "rgba(255,255,255,0.88)";
+                        ctx.fillRect(x - padX, y - textH, textW + padX * 2, textH + padY * 1.6);
+                    }
+
+                    ctx.fillStyle = colorHex;
+                    ctx.fillText(stampText, x, y);
+                    ctx.restore();
+                }
+            } catch (e) {}
+        }
+
+        function scheduleLivePreview() {
+            clearTimeout(previewDebounceTimer);
+            previewDebounceTimer = setTimeout(renderLivePreview, 100);
+        }
+
+        window.stepPreviewPage = function(delta) {
+            if (!totalPagesCount) return;
+            const next = previewPageNum + delta;
+            if (next >= 1 && next <= totalPagesCount) {
+                previewPageNum = next;
+                renderLivePreview();
+            }
+        };
+
+        document.addEventListener("DOMContentLoaded", function() {
+            const fileInput = document.getElementById("pdfFile");
+            const dropZone = document.getElementById("pdfDropZone");
+
+            if (fileInput) {
+                fileInput.addEventListener("change", handlePdfUpload);
+            }
+
+            if (dropZone && fileInput) {
+                ["dragenter", "dragover"].forEach(evtName => {
+                    dropZone.addEventListener(evtName, function(e) {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        dropZone.classList.add("drag-over");
+                    });
+                });
+                ["dragleave", "drop"].forEach(evtName => {
+                    dropZone.addEventListener(evtName, function(e) {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        dropZone.classList.remove("drag-over");
+                    });
+                });
+                dropZone.addEventListener("drop", function(e) {
+                    const files = e.dataTransfer && e.dataTransfer.files;
+                    if (files && files.length > 0) {
+                        fileInput.files = files;
+                        handlePdfUpload({ target: { files: files, value: "" } });
+                    }
+                });
+            }
+
+            [
+                "positionSelect",
+                "formatSelect",
+                "fontSelect",
+                "fontSizeInput",
+                "textColorInput",
+                "startNumberInput",
+                "marginInput",
+                "pageRangeInput",
+                "prefixTextInput",
+                "suffixTextInput",
+                "skipFirstPageToggle",
+                "oddOnlyToggle",
+                "evenOnlyToggle",
+                "whitePillBgToggle"
+            ].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) {
+                    el.addEventListener("input", scheduleLivePreview);
+                    el.addEventListener("change", renderLivePreview);
+                }
+            });
+        });
+
+        async function handlePdfUpload(event) {
+            if (isBusy) return;
+            const file = event.target.files && event.target.files[0];
+            if (!file) return;
+
+            if (file.size > MAX_FILE_BYTES) {
+                alert("File size exceeds 100 MB browser limit. Please choose a smaller PDF.");
+                event.target.value = "";
+                return;
+            }
+
+            isBusy = true;
+            setProgress(20, true);
+            document.getElementById("result").style.display = "none";
+            if (lastBlobUrl) {
+                URL.revokeObjectURL(lastBlobUrl);
+                lastBlobUrl = null;
+            }
+
+            try {
+                const rawBuffer = await file.arrayBuffer();
+                const headerBytes = new Uint8Array(rawBuffer.slice(0, 5));
+                const signature = String.fromCharCode.apply(null, headerBytes);
+                if (signature !== "%PDF-") {
+                    throw new Error("Invalid PDF header");
+                }
+
+                currentPdfBytes = rawBuffer;
+                currentBaseName = sanitizeFileBaseName(file.name);
+                previewPageNum = 1;
+
+                const pdfDoc = await PDFLib.PDFDocument.load(currentPdfBytes, { ignoreEncryption: false });
+                totalPagesCount = pdfDoc.getPageCount();
+                setProgress(55, true);
+
+                if (window.pdfjsLib) {
+                    pdfJsDocRef = await pdfjsLib.getDocument({ data: currentPdfBytes.slice(0) }).promise;
+                    document.getElementById("livePreviewBox").style.display = "block";
+                    await renderLivePreview();
+                }
+
+                setProgress(100, true);
+                setTimeout(() => setProgress(0, false), 350);
+                notifyIframeHeight();
+            } catch (err) {
+                setProgress(0, false);
+                document.getElementById("livePreviewBox").style.display = "none";
+                alert("Could not open PDF. It may be password-protected, encrypted, or corrupted.");
+            } finally {
+                isBusy = false;
+            }
+        }
+
+        window.applyPageNumbersToPdf = async function() {
+            if (isBusy) return;
+            if (!currentPdfBytes || !totalPagesCount) {
+                alert("Please select a PDF file first!");
+                return;
+            }
+
+            const { plan } = buildNumberingPlan();
+            if (plan.size === 0) {
+                alert("No pages selected for numbering based on your current settings.");
+                return;
+            }
+
+            isBusy = true;
+            const btn = document.getElementById("applyNumbersBtn");
+            btn.disabled = true;
+            btn.textContent = "Stamping Page Numbers...";
+            setProgress(30, true);
+
+            try {
+                const pdfDoc = await PDFLib.PDFDocument.load(currentPdfBytes);
+                const fontChoice = document.getElementById("fontSelect").value;
+                const standardFontEnum = PDFLib.StandardFonts[fontChoice] || PDFLib.StandardFonts.Helvetica;
+                const embeddedFont = await pdfDoc.embedFont(standardFontEnum);
+
+                const pos = document.getElementById("positionSelect").value;
+                const fontSize = Math.max(6, Math.min(48, parseInt(document.getElementById("fontSizeInput").value, 10) || 12));
+                const margin = Math.max(6, Math.min(120, parseInt(document.getElementById("marginInput").value, 10) || 24));
+                const rgbObj = hexToRgb(document.getElementById("textColorInput").value);
+                const textColor = PDFLib.rgb(rgbObj.r / 255, rgbObj.g / 255, rgbObj.b / 255);
+                const whitePill = !!(document.getElementById("whitePillBgToggle") && document.getElementById("whitePillBgToggle").checked);
+
+                const pages = pdfDoc.getPages();
+                plan.forEach((labelText, pageNum) => {
+                    const page = pages[pageNum - 1];
+                    if (!page) return;
+                    const { width, height } = page.getSize();
+                    const textWidth = embeddedFont.widthOfTextAtSize(labelText, fontSize);
+                    const textHeight = embeddedFont.heightAtSize(fontSize);
+
+                    let x = (width - textWidth) / 2;
+                    if (pos.endsWith("left")) x = margin;
+                    else if (pos.endsWith("right")) x = width - margin - textWidth;
+                    x = Math.max(4, Math.min(width - textWidth - 4, x));
+
+                    let y = margin;
+                    if (pos.startsWith("top")) y = height - margin - textHeight;
+                    y = Math.max(4, Math.min(height - textHeight - 4, y));
+
+                    if (whitePill) {
+                        page.drawRectangle({
+                            x: Math.max(0, x - 5),
+                            y: Math.max(0, y - 3),
+                            width: Math.min(width, textWidth + 10),
+                            height: Math.min(height, textHeight + 5),
+                            color: PDFLib.rgb(1, 1, 1),
+                            opacity: 0.88
+                        });
+                    }
+
+                    page.drawText(labelText, {
+                        x: x,
+                        y: y,
+                        size: fontSize,
+                        font: embeddedFont,
+                        color: textColor
+                    });
+                });
+
+                setProgress(75, true);
+
+                const producerToggle = document.getElementById("stampToolProducerToggle");
+                if (producerToggle && producerToggle.checked) {
+                    pdfDoc.setProducer("The AI Hub Tools — Add Page Numbers to PDF");
+                }
+
+                const preserveMetaToggle = document.getElementById("preserveMetaToggle");
+                if (preserveMetaToggle && !preserveMetaToggle.checked) {
+                    pdfDoc.setTitle("");
+                    pdfDoc.setAuthor("");
+                    pdfDoc.setSubject("");
+                    pdfDoc.setKeywords([]);
+                }
+
+                const outBytes = await pdfDoc.save();
+                const blob = new Blob([outBytes], { type: "application/pdf" });
+
+                if (lastBlobUrl) {
+                    URL.revokeObjectURL(lastBlobUrl);
+                }
+                lastBlobUrl = URL.createObjectURL(blob);
+
+                const downloadLink = document.getElementById("downloadLink");
+                downloadLink.href = lastBlobUrl;
+                downloadLink.download = currentBaseName + "-numbered.pdf";
+
+                const summaryEl = document.getElementById("resultSummary");
+                summaryEl.innerHTML = "";
+                const l1 = document.createElement("div");
+                l1.textContent = "Numbered pages: " + plan.size + " of " + totalPagesCount + " (" + pos + ")";
+                const l2 = document.createElement("div");
+                l2.textContent = "Output size: " + formatBytes(blob.size);
+                summaryEl.appendChild(l1);
+                summaryEl.appendChild(l2);
+
+                document.getElementById("result").style.display = "block";
+                setProgress(100, true);
+                setTimeout(() => setProgress(0, false), 400);
+                notifyIframeHeight();
+            } catch (err) {
+                setProgress(0, false);
+                alert("Failed to add page numbers to PDF. Please try another file.");
+            } finally {
+                isBusy = false;
+                btn.disabled = false;
+                btn.textContent = "Add Page Numbers & Download PDF";
+            }
+        };
+
+        function notifyIframeHeight() {
+            if (window.self !== window.top && typeof window.__sendHeightToParent === "function") {
+                setTimeout(window.__sendHeightToParent, 60);
+            }
+        }
+
+        window.shareToPlatform = function(platform) {
+            var url = encodeURIComponent(window.location.href);
+            var title = encodeURIComponent(document.title + " - Add page numbers to PDF online for free:");
+            var shareUrl = "";
+
+            switch(platform) {
+                case 'whatsapp':
+                    shareUrl = "https://api.whatsapp.com/send?text=" + title + "%20" + url;
+                    break;
+                case 'facebook':
+                    shareUrl = "https://www.facebook.com/sharer/sharer.php?u=" + url;
+                    break;
+                case 'twitter':
+                    shareUrl = "https://twitter.com/intent/tweet?text=" + title + "&url=" + url;
+                    break;
+                case 'telegram':
+                    shareUrl = "https://t.me/share/url?url=" + url + "&text=" + title;
+                    break;
+                case 'linkedin':
+                    shareUrl = "https://www.linkedin.com/sharing/share-offsite/?url=" + url;
+                    break;
+            }
+
+            if (shareUrl) {
+                window.open(shareUrl, '_blank', 'noopener,noreferrer,width=600,height=450');
+            }
+        };
+
+        window.copyPageLink = function(buttonElement) {
+            navigator.clipboard.writeText(window.location.href).then(function() {
+                var originalText = buttonElement.innerText;
+                buttonElement.innerText = "Copied! ✓";
+                setTimeout(function() {
+                    buttonElement.innerText = originalText;
+                }, 2000);
+            }).catch(function() {
+                alert("Could not copy link. Please copy the URL from browser address bar.");
+            });
+        };
+
+        // Automatic embed code box generator
+        var target = document.getElementById("auto-embed-generator");
+        if (target) {
+            var currentUrl = window.location.href.split('?')[0];
+            var domainUrl = window.location.origin;
+            var basePath = window.location.href.substring(0, window.location.href.lastIndexOf('/') + 1);
+            var brandName = "Add Page Numbers to PDF — The AI Hub Tools";
+
+            var embedSnippet = '<div class="tool-embed-box" data-tool-url="' + currentUrl + '" data-height="540px" data-auto-resize="true" data-brand-name="' + brandName + '" data-brand-url="' + domainUrl + '"></div>\n' +
+                               '<script src="' + basePath + 'iframe.js" defer><\/script>';
+
+            target.innerHTML =
+                '<div style="margin-top: 25px; padding: 14px; border: 1px dashed #cbd5e1; border-radius: 8px; background: #f8fafc; font-family: inherit; text-align: left;">' +
+                  '<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">' +
+                    '<strong style="font-size: 13px; color: #334155;">💻 Embed this tool on your website:</strong>' +
+                    '<button id="autoCopyBtn" style="padding: 6px 12px; background: #3182ce; color: #fff; border: none; border-radius: 6px; cursor: pointer; font-size: 12px; font-weight: 600; transition: 0.2s;">Copy Embed Code</button>' +
+                  '</div>' +
+                  '<textarea id="autoEmbedText" readonly style="width: 100%; height: 65px; font-size: 12px; font-family: monospace; padding: 8px; border: 1px solid #cbd5e1; border-radius: 6px; resize: none; background: #fff; box-sizing: border-box; color: #475569;">' +
+                    embedSnippet +
+                  '</textarea>' +
+                '</div>';
+
+            document.getElementById("autoCopyBtn").addEventListener("click", function() {
+                var textArea = document.getElementById("autoEmbedText");
+                textArea.select();
+                textArea.setSelectionRange(0, 99999);
+                navigator.clipboard.writeText(textArea.value);
+
+                var btn = this;
+                btn.innerText = "Copied! ✓";
+                btn.style.background = "#38a169";
+
+                setTimeout(function() {
+                    btn.innerText = "Copy Embed Code";
+                    btn.style.background = "#3182ce";
+                }, 2200);
+            });
+        }
+    })();
+</script>
+
+<!-- Related PDF & Utility Tools Section -->
+<div class="container" style="margin-top: 30px; margin-bottom: 30px;">
+  <div style="background: #ffffff; border: 1px solid #cbd5e1; border-radius: 12px; padding: 22px;">
+    <h3 style="font-size: 16px; font-weight: 700; margin-bottom: 14px; color: #0f172a;">
+      📄 Related PDF & Utility Tools:
+    </h3>
+    <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+      <a href="delete-pdf-pages.html" style="padding: 8px 14px; background: rgba(147, 51, 234, 0.08); color: #9333ea; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600;">🗑 Delete PDF Pages</a>
+      <a href="reorder-pdf-pages.html" style="padding: 8px 14px; background: rgba(147, 51, 234, 0.08); color: #9333ea; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600;">🔀 Rearrange PDF Pages</a>
+      <a href="extract-pdf-pages.html" style="padding: 8px 14px; background: rgba(147, 51, 234, 0.08); color: #9333ea; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600;">📑 Extract PDF Pages</a>
+      <a href="../index.html" style="padding: 8px 14px; background: #9333ea; color: #ffffff; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600;">← All Tools</a>
+      <a href="https://api.whatsapp.com/send?text=" onclick="this.href='https://api.whatsapp.com/send?text=' + encodeURIComponent('Check out this useful tool: ' + document.title + ' - ' + window.location.href);" target="_blank" style="padding: 8px 14px; background: #25D366; color: #ffffff; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600; display: inline-flex; align-items: center; gap: 6px;">💬 Share on WhatsApp</a>
+    </div>
+  </div>
+</div>
+
+<!-- All Pre-existing Scripts Preserved (Adjusted for pdf-tools subfolder) -->
+<script src="../translator.js"></script>
+<script src="../share-buttons.js"></script>
+<script src="../schema.js"></script>
+<script src="https://theaihub-tools.github.io/all-tools/tool-embed.js" defer></script>
+<script src="https://theaihub-tools.github.io/all-tools/coffee.js" defer></script>
+<script src="https://theaihub-tools.github.io/all-tools/trust-badge.js" defer></script>
+
+</body>
+</html>
