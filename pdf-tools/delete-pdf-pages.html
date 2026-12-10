@@ -1,0 +1,1214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Strict Client-Side Content Security Policy -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self' https: data: blob:; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://unpkg.com https://cdnjs.cloudflare.com https://theaihub-tools.github.io; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; connect-src 'self' https://www.google-analytics.com https://analytics.google.com; frame-ancestors 'self' https://theaihub-tools.github.io;">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-MEQE82X4L0"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-MEQE82X4L0');
+    </script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delete PDF Pages Online Free | Remove Unwanted Pages from PDF</title>
+    <meta name="description" content="Delete or remove unwanted pages from a PDF file online for free. Select pages visually or use smart ranges, patterns, and instant client-side processing.">
+    <meta name="keywords" content="delete pdf pages, remove pdf pages online, remove pages from pdf free, delete specific pages from pdf, pdf page remover">
+
+    <!-- Open Graph / Social Sharing -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Delete PDF Pages Online Free | The AI Hub Tools" />
+    <meta property="og:description" content="Remove unwanted pages from any PDF file quickly, smartly, and securely in your browser." />
+    <meta property="og:url" content="https://theaihub-tools.github.io/all-tools/pdf-tools/delete-pdf-pages.html" />
+    <meta property="og:image" content="https://theaihub-tools.github.io/all-tools/pdf-tools/delete-pdf-pages-banner.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Delete PDF Pages Online Free | The AI Hub Tools" />
+    <meta name="twitter:description" content="Remove unwanted pages from any PDF file quickly, smartly, and securely in your browser." />
+    <meta name="twitter:image" content="https://theaihub-tools.github.io/all-tools/pdf-tools/delete-pdf-pages-banner.jpg" />
+
+    <!-- Client-Side PDF Engine & Renderer -->
+    <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js" crossorigin="anonymous"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" crossorigin="anonymous"></script>
+
+    <style>
+        * {
+          box-sizing: border-box;
+          font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+          -webkit-user-select: none;
+          -moz-user-select: none;
+          -ms-user-select: none;
+          user-select: none;
+        }
+
+        input, textarea {
+          -webkit-user-select: auto !important;
+          -moz-user-select: auto !important;
+          user-select: auto !important;
+        }
+
+        body { background: #f0f2f5; margin: 0; padding: 20px 10px; color: #2d3748; }
+        html.in-iframe-mode, html.in-iframe-mode body { padding: 8px !important; overflow: hidden !important; background: transparent !important; }
+
+        .main-container { max-width: 850px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; }
+
+        .card { background: #ffffff; max-width: 640px; width: 100%; padding: 24px; border-radius: 14px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); text-align: center; margin-bottom: 30px; }
+        h1 { font-size: 22px; color: #1a202c; margin-top: 0; margin-bottom: 6px; }
+        p.subtitle { color: #4a5568; font-size: 13px; margin-top: 0; margin-bottom: 20px; }
+
+        label { display: block; text-align: left; font-size: 13px; font-weight: bold; margin-bottom: 6px; color: #2d3748; }
+        input[type="file"], input[type="text"], input[type="number"] {
+            width: 100%;
+            padding: 11px 12px;
+            border: 1px solid #cbd5e0;
+            border-radius: 8px;
+            font-size: 14px;
+            margin-bottom: 14px;
+            outline: none;
+            transition: 0.2s;
+            background: #fff;
+        }
+        input[type="file"]:focus, input[type="text"]:focus, input[type="number"]:focus {
+            border-color: #3182ce;
+            box-shadow: 0 0 0 3px rgba(49, 130, 206, 0.15);
+        }
+
+        .drop-zone {
+            border: 2px dashed #90cdf4;
+            background: #f7fafc;
+            border-radius: 10px;
+            padding: 12px;
+            margin-bottom: 14px;
+            font-size: 12px;
+            color: #4a5568;
+            transition: 0.2s;
+        }
+        .drop-zone.drag-over {
+            border-color: #2b6cb0;
+            background: #ebf8ff;
+        }
+
+        .smart-chips { display: flex; gap: 7px; margin-bottom: 12px; flex-wrap: wrap; }
+        .btn-mini {
+            flex: 1;
+            min-width: 95px;
+            padding: 7px 9px;
+            border: 1px solid #cbd5e0;
+            background: #f8fafc;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+            color: #2d3748;
+            transition: 0.15s;
+        }
+        .btn-mini:hover { background: #edf2f7; }
+
+        .jump-bar {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        .jump-bar input[type="number"] {
+            margin-bottom: 0;
+            padding: 7px 10px;
+            font-size: 13px;
+            flex: 1;
+        }
+
+        .extra-options-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 14px;
+            padding: 10px 12px;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 12px;
+            text-align: left;
+        }
+        .extra-options-bar label {
+            margin: 0;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .progress-wrap {
+            display: none;
+            width: 100%;
+            height: 8px;
+            background: #e2e8f0;
+            border-radius: 999px;
+            overflow: hidden;
+            margin-bottom: 14px;
+        }
+        .progress-bar {
+            height: 100%;
+            width: 0%;
+            background: #3182ce;
+            transition: width 0.2s ease;
+        }
+
+        #pagesPreviewArea {
+            display: none;
+            margin-top: 12px;
+            margin-bottom: 16px;
+            padding: 12px;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            background: #f8fafc;
+            text-align: left;
+        }
+
+        .pages-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+            gap: 10px;
+            max-height: 350px;
+            overflow-y: auto;
+            padding-right: 4px;
+        }
+
+        .page-tile {
+            border: 2px solid #cbd5e0;
+            border-radius: 8px;
+            padding: 6px;
+            background: #ffffff;
+            text-align: center;
+            cursor: pointer;
+            transition: 0.15s;
+            position: relative;
+        }
+        .page-tile.selected-delete {
+            border-color: #e53e3e;
+            background: #fff5f5;
+        }
+        .page-tile.highlighted-jump {
+            box-shadow: 0 0 0 3px rgba(49, 130, 206, 0.45);
+        }
+        .page-tile canvas {
+            width: 100%;
+            height: auto;
+            border-radius: 4px;
+            display: block;
+            margin-bottom: 6px;
+        }
+        .page-tile-label {
+            font-size: 11px;
+            font-weight: 700;
+            color: #2d3748;
+        }
+        .page-tile.selected-delete .page-tile-label {
+            color: #c53030;
+        }
+        .blank-tag {
+            display: inline-block;
+            font-size: 10px;
+            background: #fefcbf;
+            color: #744210;
+            padding: 1px 5px;
+            border-radius: 4px;
+            margin-top: 3px;
+            font-weight: 700;
+        }
+
+        button.btn-calc {
+            width: 100%;
+            background: #3182ce;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 12px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        button.btn-calc:hover { background: #2b6cb0; }
+        button.btn-calc:disabled { background: #a0aec0; cursor: not-allowed; }
+
+        #result {
+            display: none;
+            margin-top: 20px;
+            padding: 16px;
+            background: #ebf8ff;
+            border: 1px solid #bee3f8;
+            border-radius: 10px;
+            text-align: left;
+        }
+        .res-title { font-size: 14px; color: #2b6cb0; font-weight: bold; margin-bottom: 8px; }
+        .res-value { font-size: 14px; color: #2d3748; line-height: 1.6; }
+
+        .btn-download {
+            display: inline-block;
+            margin-top: 12px;
+            padding: 10px 16px;
+            background: #2f855a;
+            color: #ffffff;
+            text-decoration: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+        .btn-download:hover { background: #276749; }
+
+        .seo-text { text-align: left; font-size: 12px; color: #718096; margin-top: 25px; border-top: 1px solid #edf2f7; padding-top: 15px; }
+
+        .content-section { width: 100%; padding: 24px; border-radius: 12px; background: #ffffff; border: 1px solid #e2e8f0; line-height: 1.7; box-shadow: 0 2px 8px rgba(0,0,0,0.04); margin-bottom: 30px; }
+        .content-section h2 { font-size: 1.3rem; margin-top: 0; color: #1a202c; }
+        .content-section h3 { font-size: 1.1rem; margin-top: 22px; color: #2b6cb0; }
+        .content-section ol { padding-left: 20px; }
+        .faq-item { margin-bottom: 15px; }
+        .faq-item strong { color: #2d3748; }
+
+        footer { width: 100%; text-align: center; padding: 25px 15px; border-top: 1px solid #e0e0e0; background-color: #f8f9fa; font-family: Arial, sans-serif; font-size: 14px; line-height: 1.8; }
+
+        /* Social Share Buttons Styles */
+        .social-share-wrap {
+            margin-top: 16px;
+            padding-top: 14px;
+            border-top: 1px solid #edf2f7;
+        }
+        .social-share-title {
+            font-size: 13px;
+            font-weight: 700;
+            color: #4a5568;
+            margin-bottom: 10px;
+            text-align: left;
+        }
+        .social-share-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .share-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 7px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            color: #ffffff;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            transition: opacity 0.2s ease, transform 0.1s ease;
+        }
+        .share-btn:hover {
+            opacity: 0.9;
+            transform: translateY(-1px);
+        }
+        .share-whatsapp { background-color: #25D366; }
+        .share-facebook { background-color: #1877F2; }
+        .share-twitter { background-color: #000000; }
+        .share-telegram { background-color: #229ED9; }
+        .share-linkedin { background-color: #0A66C2; }
+        .share-copy { background-color: #4B5563; }
+
+        /* === iFrame Clean Mode === */
+        .in-iframe-mode body {
+          background: transparent !important;
+          padding: 8px !important;
+          margin: 0 !important;
+          overflow-y: hidden !important;
+        }
+        .in-iframe-mode .main-container {
+          max-width: 100% !important;
+          width: 100% !important;
+        }
+        .in-iframe-mode .card {
+          box-shadow: none !important;
+          border: 1px solid #e2e8f0 !important;
+          max-width: 100% !important;
+          margin-bottom: 0 !important;
+          padding: 16px !important;
+        }
+        .in-iframe-mode .content-section,
+        .in-iframe-mode footer,
+        .in-iframe-mode .container,
+        .in-iframe-mode .social-share-wrap,
+        .in-iframe-mode #auto-embed-generator {
+          display: none !important;
+        }
+    </style>
+</head>
+<body>
+
+<div class="main-container" id="appRoot">
+
+    <div class="card">
+        <h1>Delete PDF Pages Online</h1>
+        <p class="subtitle">Smart, fast & private browser tool to remove unwanted pages from any PDF</p>
+
+        <label for="pdfFile">Select PDF File (Max 100 MB):</label>
+        <input type="file" id="pdfFile" accept="application/pdf,.pdf">
+        <div class="drop-zone" id="pdfDropZone">Drag & drop a PDF file here or choose above</div>
+
+        <label for="pagesToDeleteInput">Smart Page Selector (e.g. 1, 3, 5-8, even, odd, first, last):</label>
+        <input type="text" id="pagesToDeleteInput" placeholder="Example: 2, 4-6 or even">
+
+        <div class="extra-options-bar">
+            <label>
+                <input type="checkbox" id="reverseOrderToggle"> Reverse remaining page order
+            </label>
+            <label>
+                <input type="checkbox" id="stampToolProducerToggle" checked> Tag producer (The AI Hub Tools)
+            </label>
+            <div style="display:flex; gap:6px;">
+                <button type="button" class="btn-mini" style="min-width:auto; padding:5px 8px;" onclick="undoSelection()">↩ Undo</button>
+                <button type="button" class="btn-mini" style="min-width:auto; padding:5px 8px;" onclick="redoSelection()">↪ Redo</button>
+            </div>
+        </div>
+
+        <div class="progress-wrap" id="progressWrap">
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
+
+        <div id="pagesPreviewArea">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; flex-wrap:wrap; gap:6px;">
+                <span id="pdfStatusText" style="font-size:12px; font-weight:700; color:#2d3748;">Loaded pages:</span>
+                <span id="selectedCountBadge" style="font-size:12px; font-weight:700; color:#c53030;">0 selected to delete</span>
+            </div>
+            <div class="jump-bar">
+                <input type="number" id="jumpPageInput" min="1" placeholder="Jump to page #...">
+                <button type="button" class="btn-mini" style="flex:0 0 auto;" onclick="jumpAndTogglePage()">Go & Toggle</button>
+                <button type="button" class="btn-mini" style="flex:0 0 auto;" onclick="keepOnlySelectedPages()">Keep Only Selected</button>
+            </div>
+            <div class="smart-chips">
+                <button type="button" class="btn-mini" onclick="applySmartRule('clear')">Clear</button>
+                <button type="button" class="btn-mini" onclick="applySmartRule('first-last')">1st & Last</button>
+                <button type="button" class="btn-mini" onclick="applySmartRule('even')">Even Pages</button>
+                <button type="button" class="btn-mini" onclick="applySmartRule('odd')">Odd Pages</button>
+                <button type="button" class="btn-mini" onclick="applySmartRule('blank')">Blank Pages</button>
+                <button type="button" class="btn-mini" onclick="applySmartRule('invert')">Invert</button>
+            </div>
+            <div id="pagesGrid" class="pages-grid"></div>
+        </div>
+
+        <button type="button" class="btn-calc" id="deletePagesBtn" onclick="deleteSelectedPdfPages()">Delete Selected Pages & Download</button>
+
+        <div id="result">
+            <div class="res-title">PDF Updated Successfully:</div>
+            <div class="res-value" id="resultSummary"></div>
+            <a id="downloadLink" class="btn-download" download="modified-document.pdf">⬇ Download Updated PDF</a>
+        </div>
+
+        <!-- Comprehensive Social Share Buttons -->
+        <div class="social-share-wrap" id="socialShareSection">
+            <div class="social-share-title">🔗 Share this tool:</div>
+            <div class="social-share-buttons">
+                <a href="#" class="share-btn share-whatsapp" onclick="shareToPlatform('whatsapp'); return false;">💬 WhatsApp</a>
+                <a href="#" class="share-btn share-facebook" onclick="shareToPlatform('facebook'); return false;">📘 Facebook</a>
+                <a href="#" class="share-btn share-twitter" onclick="shareToPlatform('twitter'); return false;">✖ Twitter / X</a>
+                <a href="#" class="share-btn share-telegram" onclick="shareToPlatform('telegram'); return false;">✈ Telegram</a>
+                <a href="#" class="share-btn share-linkedin" onclick="shareToPlatform('linkedin'); return false;">💼 LinkedIn</a>
+                <button class="share-btn share-copy" onclick="copyPageLink(this);">📋 Copy Link</button>
+            </div>
+        </div>
+
+        <div class="seo-text">
+            <strong>Key Features:</strong>
+            <ul>
+                <li>Smart selection: page numbers, ranges, even/odd, blank-page scan, keep-only & invert</li>
+                <li>Fast parallel thumbnail rendering + viewport lazy loading + instant local PDF rebuild</li>
+                <li>100% browser-based processing—files never upload to any server</li>
+                <li>Free online PDF page remover with zero watermark</li>
+            </ul>
+        </div>
+
+        <!-- Automatic "Copy Embed Code" Box -->
+        <div id="auto-embed-generator"></div>
+    </div>
+
+    <!-- SEO Content Section -->
+    <section class="content-section">
+        <h2>Delete / Remove PDF Pages Online — The AI Hub Tools</h2>
+        <p>The free Delete PDF Pages tool by The AI Hub Tools lets you remove blank, duplicate, or unwanted pages from any PDF document in seconds. With visual page thumbnails and smart selection rules, you can clean up PDFs for forms, study notes, or sharing directly in your browser.</p>
+
+        <h3>How to Use This Tool</h3>
+        <ol>
+            <li><strong>Upload Your PDF:</strong> Select your PDF file (up to 100 MB).</li>
+            <li><strong>Select Pages Smartly:</strong> Click page cards or use quick filters like 1st & Last, Even, Odd, Blank Pages, Keep Only Selected, or type ranges like <code>1, 3, 5-8</code>.</li>
+            <li><strong>Delete & Download:</strong> Click "Delete Selected Pages & Download" to save your clean PDF.</li>
+        </ol>
+
+        <h3>Frequently Asked Questions (FAQs)</h3>
+
+        <div class="faq-item">
+            <p><strong>1. Are my PDF files uploaded to any server?</strong><br>
+            No. All processing runs locally inside your browser using JavaScript.</p>
+        </div>
+
+        <div class="faq-item">
+            <p><strong>2. Can I auto-detect blank pages?</strong><br>
+            Yes! Click "Blank Pages" after loading a PDF to highlight near-empty pages automatically, then verify before deleting.</p>
+        </div>
+
+        <div class="faq-item">
+            <p><strong>3. Can I delete all pages from a PDF?</strong><br>
+            No, at least one page must stay in the PDF so the output file remains valid.</p>
+        </div>
+
+        <div class="faq-item">
+            <p><strong>4. Does this tool add any watermark?</strong><br>
+            No, your downloaded PDF has no watermarks added by this tool.</p>
+        </div>
+
+        <div class="faq-item">
+            <p><strong>5. Is this tool free to use?</strong><br>
+            Yes, completely free with no registration required.</p>
+        </div>
+    </section>
+
+</div>
+
+<footer style="text-align: center; padding: 25px 15px; border-top: 1px solid #e0e0e0; margin-top: 30px; background-color: #f8f9fa; font-family: Arial, sans-serif; font-size: 14px; line-height: 1.8;">
+    <p style="margin: 0 0 10px 0; color: #555;">
+        &copy; 2026 <strong>The AI Hub Tools</strong>. All rights reserved.
+    </p>
+    <p style="margin: 0;">
+        <a href="../index.html" style="color: #007bff; text-decoration: none; margin: 0 8px;">Home</a> |
+        <a href="../about.html" style="color: #007bff; text-decoration: none; margin: 0 8px;">About Us</a> |
+        <a href="../contact.html" style="color: #007bff; text-decoration: none; margin: 0 8px;">Contact Us</a> |
+        <a href="../privacy-policy.html" style="color: #007bff; text-decoration: none; margin: 0 8px;">Privacy Policy</a> |
+        <a href="../terms.html" style="color: #007bff; text-decoration: none; margin: 0 8px;">Terms & Conditions</a>
+    </p>
+</footer>
+
+<script>
+    (function() {
+        // 1. Client-side anti-tamper & basic inspection friction (honest client-side hardening)
+        if (window.self !== window.top) {
+            try {
+                var parentHost = new URL(document.referrer).hostname;
+                var allowed = ["theaihub-tools.github.io", window.location.hostname];
+                if (!allowed.includes(parentHost)) {
+                    document.documentElement.innerHTML = "<p style='font-family:sans-serif;padding:16px;'>Embedding is restricted to authorized domains.</p>";
+                    return;
+                }
+            } catch (e) {}
+        }
+
+        document.addEventListener("contextmenu", function(e) {
+            var tag = e.target && e.target.tagName ? e.target.tagName.toLowerCase() : "";
+            if (tag !== "input" && tag !== "textarea") {
+                e.preventDefault();
+            }
+        });
+
+        document.addEventListener("keydown", function(e) {
+            if (
+                e.key === "F12" ||
+                (e.ctrlKey && e.shiftKey && ["I", "J", "C", "i", "j", "c"].includes(e.key)) ||
+                (e.ctrlKey && ["U", "u", "S", "s"].includes(e.key))
+            ) {
+                e.preventDefault();
+            }
+            if (e.ctrlKey && !e.shiftKey && e.key.toLowerCase() === "z") {
+                e.preventDefault();
+                undoSelection();
+            }
+            if ((e.ctrlKey && !e.shiftKey && e.key.toLowerCase() === "y") || (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === "z")) {
+                e.preventDefault();
+                redoSelection();
+            }
+        });
+
+        if (window.pdfjsLib) {
+            pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+        }
+
+        const MAX_FILE_BYTES = 100 * 1024 * 1024; // 100 MB
+        let currentPdfBytes = null;
+        let currentBaseName = "document";
+        let originalFileSize = 0;
+        let totalPagesCount = 0;
+        let selectedDeleteSet = new Set();
+        let blankPagesSet = new Set();
+        let lastBlobUrl = null;
+        let isBusy = false;
+        let pdfJsDocRef = null;
+        let tileObserver = null;
+
+        let undoStack = [];
+        let redoStack = [];
+
+        function pushHistorySnapshot() {
+            undoStack.push(Array.from(selectedDeleteSet).sort((a, b) => a - b));
+            if (undoStack.length > 40) undoStack.shift();
+            redoStack = [];
+        }
+
+        function undoSelection() {
+            if (!undoStack.length) return;
+            redoStack.push(Array.from(selectedDeleteSet).sort((a, b) => a - b));
+            const prev = undoStack.pop();
+            selectedDeleteSet = new Set(prev);
+            syncInputWithSelection();
+            syncTilesWithSelection();
+            updateSelectionUI();
+        }
+
+        function redoSelection() {
+            if (!redoStack.length) return;
+            undoStack.push(Array.from(selectedDeleteSet).sort((a, b) => a - b));
+            const next = redoStack.pop();
+            selectedDeleteSet = new Set(next);
+            syncInputWithSelection();
+            syncTilesWithSelection();
+            updateSelectionUI();
+        }
+
+        window.undoSelection = undoSelection;
+        window.redoSelection = redoSelection;
+
+        function formatBytes(bytes) {
+            if (!bytes || bytes <= 0) return "0 KB";
+            const kb = bytes / 1024;
+            if (kb < 1024) return kb.toFixed(1) + " KB";
+            return (kb / 1024).toFixed(2) + " MB";
+        }
+
+        function setProgress(pct, show) {
+            const wrap = document.getElementById("progressWrap");
+            const bar = document.getElementById("progressBar");
+            if (!wrap || !bar) return;
+            wrap.style.display = show ? "block" : "none";
+            bar.style.width = Math.max(0, Math.min(100, pct)) + "%";
+        }
+
+        function sanitizeFileBaseName(name) {
+            const cleaned = String(name || "document")
+                .replace(/\.pdf$/i, "")
+                .replace(/[^a-zA-Z0-9._-]/g, "_")
+                .slice(0, 60);
+            return cleaned || "document";
+        }
+
+        function resetState() {
+            selectedDeleteSet.clear();
+            blankPagesSet.clear();
+            undoStack = [];
+            redoStack = [];
+            totalPagesCount = 0;
+            originalFileSize = 0;
+            pdfJsDocRef = null;
+            if (tileObserver) {
+                tileObserver.disconnect();
+                tileObserver = null;
+            }
+            if (lastBlobUrl) {
+                URL.revokeObjectURL(lastBlobUrl);
+                lastBlobUrl = null;
+            }
+            document.getElementById("pagesToDeleteInput").value = "";
+            document.getElementById("result").style.display = "none";
+            document.getElementById("pagesGrid").innerHTML = "";
+        }
+
+        document.addEventListener("DOMContentLoaded", function() {
+            const fileInput = document.getElementById("pdfFile");
+            const rangeInput = document.getElementById("pagesToDeleteInput");
+            const dropZone = document.getElementById("pdfDropZone");
+
+            if (fileInput) {
+                fileInput.addEventListener("change", handlePdfUpload);
+            }
+
+            if (dropZone && fileInput) {
+                ["dragenter", "dragover"].forEach(evtName => {
+                    dropZone.addEventListener(evtName, function(e) {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        dropZone.classList.add("drag-over");
+                    });
+                });
+                ["dragleave", "drop"].forEach(evtName => {
+                    dropZone.addEventListener(evtName, function(e) {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        dropZone.classList.remove("drag-over");
+                    });
+                });
+                dropZone.addEventListener("drop", function(e) {
+                    const files = e.dataTransfer && e.dataTransfer.files;
+                    if (files && files.length > 0) {
+                        fileInput.files = files;
+                        handlePdfUpload({ target: { files: files, value: "" } });
+                    }
+                });
+            }
+
+            if (rangeInput) {
+                rangeInput.addEventListener("input", function() {
+                    if (!totalPagesCount) return;
+                    pushHistorySnapshot();
+                    selectedDeleteSet = parseSmartSelection(rangeInput.value, totalPagesCount);
+                    syncTilesWithSelection();
+                    updateSelectionUI();
+                });
+            }
+
+            // Runtime sanity self-check
+            if (!document.getElementById("appRoot") || !window.PDFLib) {
+                console.warn("PDF engine or root element missing.");
+            }
+        });
+
+        async function handlePdfUpload(event) {
+            if (isBusy) return;
+            const file = event.target.files && event.target.files[0];
+            if (!file) return;
+
+            if (file.size > MAX_FILE_BYTES) {
+                alert("File size exceeds 100 MB browser limit. Please choose a smaller PDF.");
+                event.target.value = "";
+                return;
+            }
+
+            resetState();
+            isBusy = true;
+            setProgress(15, true);
+
+            try {
+                const rawBuffer = await file.arrayBuffer();
+                const headerBytes = new Uint8Array(rawBuffer.slice(0, 5));
+                const signature = String.fromCharCode.apply(null, headerBytes);
+                if (signature !== "%PDF-") {
+                    throw new Error("Invalid PDF header");
+                }
+
+                currentPdfBytes = rawBuffer;
+                originalFileSize = file.size;
+                currentBaseName = sanitizeFileBaseName(file.name);
+
+                const pdfDoc = await PDFLib.PDFDocument.load(currentPdfBytes, { ignoreEncryption: false });
+                totalPagesCount = pdfDoc.getPageCount();
+                setProgress(40, true);
+
+                document.getElementById("pdfStatusText").textContent =
+                    "Pages: " + totalPagesCount + " (" + formatBytes(originalFileSize) + ") | " + sanitizeFileBaseName(file.name) + ".pdf";
+                document.getElementById("pagesPreviewArea").style.display = "block";
+
+                await renderThumbnailsFast(currentPdfBytes.slice(0));
+                setProgress(100, true);
+                setTimeout(() => setProgress(0, false), 400);
+
+                updateSelectionUI();
+                notifyIframeHeight();
+            } catch (err) {
+                setProgress(0, false);
+                document.getElementById("pagesPreviewArea").style.display = "none";
+                alert("Could not open PDF. It may be password-protected, encrypted, or corrupted.");
+            } finally {
+                isBusy = false;
+            }
+        }
+
+        function isCanvasMostlyBlank(canvas) {
+            try {
+                const ctx = canvas.getContext("2d", { willReadFrequently: true });
+                const w = canvas.width;
+                const h = canvas.height;
+                if (!w || !h) return false;
+                const data = ctx.getImageData(0, 0, w, h).data;
+                let nonWhitePixels = 0;
+                const totalPixels = w * h;
+                for (let i = 0; i < data.length; i += 4) {
+                    const r = data[i];
+                    const g = data[i + 1];
+                    const b = data[i + 2];
+                    const a = data[i + 3];
+                    if (a > 10 && (r < 245 || g < 245 || b < 245)) {
+                        nonWhitePixels++;
+                    }
+                }
+                return (nonWhitePixels / totalPixels) < 0.008;
+            } catch (e) {
+                return false;
+            }
+        }
+
+        async function renderSinglePageThumbnail(pageNum, tile) {
+            if (!pdfJsDocRef || tile.dataset.rendered === "1") return;
+            tile.dataset.rendered = "1";
+            try {
+                const page = await pdfJsDocRef.getPage(pageNum);
+                const viewport = page.getViewport({ scale: 0.22 });
+                const canvas = document.createElement("canvas");
+                const ctx = canvas.getContext("2d");
+                canvas.width = Math.max(1, Math.floor(viewport.width));
+                canvas.height = Math.max(1, Math.floor(viewport.height));
+                await page.render({ canvasContext: ctx, viewport: viewport }).promise;
+
+                const placeholder = tile.querySelector(".thumb-placeholder");
+                if (placeholder) placeholder.replaceWith(canvas);
+
+                if (isCanvasMostlyBlank(canvas)) {
+                    blankPagesSet.add(pageNum);
+                    if (!tile.querySelector(".blank-tag")) {
+                        const badge = document.createElement("div");
+                        badge.className = "blank-tag";
+                        badge.textContent = "Blank?";
+                        tile.appendChild(badge);
+                    }
+                }
+            } catch (e) {}
+        }
+
+        async function renderThumbnailsFast(bytesCopy) {
+            const grid = document.getElementById("pagesGrid");
+            grid.innerHTML = "";
+
+            if (!window.pdfjsLib) {
+                for (let i = 1; i <= totalPagesCount; i++) {
+                    grid.appendChild(createTileElement(i, null, false));
+                }
+                return;
+            }
+
+            pdfJsDocRef = await pdfjsLib.getDocument({ data: bytesCopy }).promise;
+            const eagerLimit = Math.min(pdfJsDocRef.numPages, 24);
+            const tiles = new Array(pdfJsDocRef.numPages);
+
+            for (let p = 1; p <= pdfJsDocRef.numPages; p++) {
+                tiles[p - 1] = createTileElement(p, null, false);
+                grid.appendChild(tiles[p - 1]);
+            }
+
+            const concurrency = 4;
+            let nextPage = 1;
+            let completed = 0;
+
+            async function worker() {
+                while (nextPage <= eagerLimit) {
+                    const pageNum = nextPage++;
+                    await renderSinglePageThumbnail(pageNum, tiles[pageNum - 1]);
+                    completed++;
+                    setProgress(40 + Math.round((completed / Math.max(1, eagerLimit)) * 58), true);
+                }
+            }
+
+            const workers = [];
+            for (let c = 0; c < Math.min(concurrency, eagerLimit); c++) {
+                workers.push(worker());
+            }
+            await Promise.all(workers);
+
+            if (pdfJsDocRef.numPages > eagerLimit && "IntersectionObserver" in window) {
+                tileObserver = new IntersectionObserver(function(entries) {
+                    entries.forEach(function(entry) {
+                        if (entry.isIntersecting) {
+                            const pNum = Number(entry.target.dataset.page);
+                            renderSinglePageThumbnail(pNum, entry.target);
+                            tileObserver.unobserve(entry.target);
+                        }
+                    });
+                }, { root: grid, rootMargin: "120px" });
+
+                for (let p = eagerLimit + 1; p <= pdfJsDocRef.numPages; p++) {
+                    tileObserver.observe(tiles[p - 1]);
+                }
+            }
+        }
+
+        function createTileElement(pageNum, canvas, isBlank) {
+            const tile = document.createElement("div");
+            tile.className = "page-tile";
+            tile.dataset.page = String(pageNum);
+
+            if (canvas) {
+                tile.appendChild(canvas);
+            } else {
+                const ph = document.createElement("div");
+                ph.className = "thumb-placeholder";
+                ph.style.cssText = "height:90px;background:#edf2f7;border-radius:4px;margin-bottom:6px;display:flex;align-items:center;justify-content:center;font-size:10px;color:#718096;";
+                ph.textContent = "#" + pageNum;
+                tile.appendChild(ph);
+            }
+
+            const lbl = document.createElement("div");
+            lbl.className = "page-tile-label";
+            lbl.textContent = "Page " + pageNum;
+            tile.appendChild(lbl);
+
+            if (isBlank) {
+                const badge = document.createElement("div");
+                badge.className = "blank-tag";
+                badge.textContent = "Blank?";
+                tile.appendChild(badge);
+            }
+
+            tile.addEventListener("click", function() {
+                pushHistorySnapshot();
+                if (selectedDeleteSet.has(pageNum)) {
+                    selectedDeleteSet.delete(pageNum);
+                } else {
+                    selectedDeleteSet.add(pageNum);
+                }
+                syncInputWithSelection();
+                syncTilesWithSelection();
+                updateSelectionUI();
+            });
+
+            return tile;
+        }
+
+        window.jumpAndTogglePage = async function() {
+            if (!totalPagesCount) return;
+            const input = document.getElementById("jumpPageInput");
+            const pNum = parseInt(input.value, 10);
+            if (isNaN(pNum) || pNum < 1 || pNum > totalPagesCount) {
+                alert("Enter a valid page number between 1 and " + totalPagesCount);
+                return;
+            }
+            const tile = document.querySelector('.page-tile[data-page="' + pNum + '"]');
+            if (tile) {
+                await renderSinglePageThumbnail(pNum, tile);
+                tile.scrollIntoView({ behavior: "smooth", block: "center" });
+                tile.classList.add("highlighted-jump");
+                setTimeout(() => tile.classList.remove("highlighted-jump"), 1400);
+                tile.click();
+            }
+        };
+
+        window.keepOnlySelectedPages = function() {
+            if (!totalPagesCount) return;
+            if (selectedDeleteSet.size === 0) {
+                alert("Select the pages you want to KEEP first.");
+                return;
+            }
+            pushHistorySnapshot();
+            const keepSet = new Set(selectedDeleteSet);
+            const nextDelete = new Set();
+            for (let p = 1; p <= totalPagesCount; p++) {
+                if (!keepSet.has(p)) nextDelete.add(p);
+            }
+            if (nextDelete.size >= totalPagesCount) {
+                alert("Cannot delete all pages.");
+                return;
+            }
+            selectedDeleteSet = nextDelete;
+            syncInputWithSelection();
+            syncTilesWithSelection();
+            updateSelectionUI();
+        };
+
+        function syncTilesWithSelection() {
+            const tiles = document.querySelectorAll(".page-tile");
+            tiles.forEach(function(tile) {
+                const p = Number(tile.dataset.page);
+                const lbl = tile.querySelector(".page-tile-label");
+                if (selectedDeleteSet.has(p)) {
+                    tile.classList.add("selected-delete");
+                    if (lbl) lbl.textContent = "Page " + p + " (Delete)";
+                } else {
+                    tile.classList.remove("selected-delete");
+                    if (lbl) lbl.textContent = "Page " + p;
+                }
+            });
+        }
+
+        function syncInputWithSelection() {
+            const sorted = Array.from(selectedDeleteSet).sort((a, b) => a - b);
+            document.getElementById("pagesToDeleteInput").value = sorted.join(", ");
+        }
+
+        function applySmartRule(rule) {
+            if (!totalPagesCount && rule !== "clear") return;
+            pushHistorySnapshot();
+            const nextSet = new Set();
+
+            if (rule === "clear") {
+                // empty
+            } else if (rule === "first-last") {
+                nextSet.add(1);
+                if (totalPagesCount > 1) nextSet.add(totalPagesCount);
+            } else if (rule === "even") {
+                for (let p = 2; p <= totalPagesCount; p += 2) nextSet.add(p);
+            } else if (rule === "odd") {
+                for (let p = 1; p <= totalPagesCount; p += 2) nextSet.add(p);
+            } else if (rule === "blank") {
+                blankPagesSet.forEach(p => nextSet.add(p));
+                if (nextSet.size === 0) {
+                    alert("No obvious blank pages detected.");
+                }
+            } else if (rule === "invert") {
+                for (let p = 1; p <= totalPagesCount; p++) {
+                    if (!selectedDeleteSet.has(p)) nextSet.add(p);
+                }
+            }
+
+            selectedDeleteSet = nextSet;
+            syncInputWithSelection();
+            syncTilesWithSelection();
+            updateSelectionUI();
+        }
+
+        function parseSmartSelection(inputStr, maxPages) {
+            const result = new Set();
+            if (!inputStr || !inputStr.trim()) return result;
+
+            const tokens = inputStr.toLowerCase().split(",");
+            for (const rawToken of tokens) {
+                const token = rawToken.trim();
+                if (!token) continue;
+
+                if (token === "even") {
+                    for (let p = 2; p <= maxPages; p += 2) result.add(p);
+                } else if (token === "odd") {
+                    for (let p = 1; p <= maxPages; p += 2) result.add(p);
+                } else if (token === "first") {
+                    if (maxPages >= 1) result.add(1);
+                } else if (token === "last") {
+                    if (maxPages >= 1) result.add(maxPages);
+                } else if (token === "blank") {
+                    blankPagesSet.forEach(p => result.add(p));
+                } else if (token.includes("-")) {
+                    const bounds = token.split("-").map(s => parseInt(s.trim(), 10));
+                    if (bounds.length === 2 && !isNaN(bounds[0]) && !isNaN(bounds[1])) {
+                        const start = Math.max(1, Math.min(bounds[0], bounds[1]));
+                        const end = Math.min(maxPages, Math.max(bounds[0], bounds[1]));
+                        for (let p = start; p <= end; p++) result.add(p);
+                    }
+                } else {
+                    const num = parseInt(token, 10);
+                    if (!isNaN(num) && num >= 1 && num <= maxPages) {
+                        result.add(num);
+                    }
+                }
+            }
+            return result;
+        }
+
+        function updateSelectionUI() {
+            const count = selectedDeleteSet.size;
+            const remaining = Math.max(0, totalPagesCount - count);
+            document.getElementById("selectedCountBadge").textContent =
+                count + " selected to delete (" + remaining + " remaining)";
+        }
+
+        window.applySmartRule = applySmartRule;
+
+        window.deleteSelectedPdfPages = async function() {
+            if (isBusy) return;
+            if (!currentPdfBytes || !totalPagesCount) {
+                alert("Please select a PDF file first!");
+                return;
+            }
+
+            const rangeText = document.getElementById("pagesToDeleteInput").value;
+            const pagesToRemove = rangeText.trim()
+                ? parseSmartSelection(rangeText, totalPagesCount)
+                : new Set(selectedDeleteSet);
+
+            if (pagesToRemove.size === 0) {
+                alert("Please select at least one page to delete!");
+                return;
+            }
+
+            if (pagesToRemove.size >= totalPagesCount) {
+                alert("Cannot delete all pages. At least 1 page must remain.");
+                return;
+            }
+
+            isBusy = true;
+            const btn = document.getElementById("deletePagesBtn");
+            btn.disabled = true;
+            btn.textContent = "Building Clean PDF...";
+            setProgress(35, true);
+
+            try {
+                const srcDoc = await PDFLib.PDFDocument.load(currentPdfBytes);
+                const newDoc = await PDFLib.PDFDocument.create();
+
+                const keepIndices = [];
+                for (let i = 0; i < totalPagesCount; i++) {
+                    if (!pagesToRemove.has(i + 1)) {
+                        keepIndices.push(i);
+                    }
+                }
+
+                const reverseToggle = document.getElementById("reverseOrderToggle");
+                if (reverseToggle && reverseToggle.checked) {
+                    keepIndices.reverse();
+                }
+
+                setProgress(70, true);
+                const copiedPages = await newDoc.copyPages(srcDoc, keepIndices);
+                copiedPages.forEach(page => newDoc.addPage(page));
+
+                const producerToggle = document.getElementById("stampToolProducerToggle");
+                if (producerToggle && producerToggle.checked) {
+                    newDoc.setProducer("The AI Hub Tools — Delete PDF Pages");
+                }
+
+                const outBytes = await newDoc.save();
+                const blob = new Blob([outBytes], { type: "application/pdf" });
+
+                if (lastBlobUrl) {
+                    URL.revokeObjectURL(lastBlobUrl);
+                }
+                lastBlobUrl = URL.createObjectURL(blob);
+
+                const downloadLink = document.getElementById("downloadLink");
+                downloadLink.href = lastBlobUrl;
+                downloadLink.download = currentBaseName + "-pages-removed.pdf";
+
+                const removedSorted = Array.from(pagesToRemove).sort((a, b) => a - b);
+                const summaryEl = document.getElementById("resultSummary");
+                summaryEl.innerHTML = "";
+
+                const line1 = document.createElement("div");
+                line1.textContent = "Removed pages: " + removedSorted.join(", ");
+                const line2 = document.createElement("div");
+                line2.textContent = "Remaining pages: " + keepIndices.length + " of " + totalPagesCount + (reverseToggle && reverseToggle.checked ? " (Reversed)" : "");
+                const line3 = document.createElement("div");
+                line3.textContent = "Size: " + formatBytes(originalFileSize) + " → " + formatBytes(blob.size);
+
+                summaryEl.appendChild(line1);
+                summaryEl.appendChild(line2);
+                summaryEl.appendChild(line3);
+
+                document.getElementById("result").style.display = "block";
+                setProgress(100, true);
+                setTimeout(() => setProgress(0, false), 400);
+                notifyIframeHeight();
+            } catch (err) {
+                setProgress(0, false);
+                alert("Failed to rebuild PDF. Please try another file.");
+            } finally {
+                isBusy = false;
+                btn.disabled = false;
+                btn.textContent = "Delete Selected Pages & Download";
+            }
+        };
+
+        function notifyIframeHeight() {
+            if (window.self !== window.top && typeof window.__sendHeightToParent === "function") {
+                setTimeout(window.__sendHeightToParent, 60);
+            }
+        }
+
+        window.shareToPlatform = function(platform) {
+            var url = encodeURIComponent(window.location.href);
+            var title = encodeURIComponent(document.title + " - Remove unwanted PDF pages online for free:");
+            var shareUrl = "";
+
+            switch(platform) {
+                case 'whatsapp':
+                    shareUrl = "https://api.whatsapp.com/send?text=" + title + "%20" + url;
+                    break;
+                case 'facebook':
+                    shareUrl = "https://www.facebook.com/sharer/sharer.php?u=" + url;
+                    break;
+                case 'twitter':
+                    shareUrl = "https://twitter.com/intent/tweet?text=" + title + "&url=" + url;
+                    break;
+                case 'telegram':
+                    shareUrl = "https://t.me/share/url?url=" + url + "&text=" + title;
+                    break;
+                case 'linkedin':
+                    shareUrl = "https://www.linkedin.com/sharing/share-offsite/?url=" + url;
+                    break;
+            }
+
+            if (shareUrl) {
+                window.open(shareUrl, '_blank', 'noopener,noreferrer,width=600,height=450');
+            }
+        };
+
+        window.copyPageLink = function(buttonElement) {
+            navigator.clipboard.writeText(window.location.href).then(function() {
+                var originalText = buttonElement.innerText;
+                buttonElement.innerText = "Copied! ✓";
+                setTimeout(function() {
+                    buttonElement.innerText = originalText;
+                }, 2000);
+            }).catch(function() {
+                alert("Could not copy link. Please copy the URL from browser address bar.");
+            });
+        };
+
+        // Automatic embed code box generator
+        var target = document.getElementById("auto-embed-generator");
+        if (target) {
+            var currentUrl = window.location.href.split('?')[0];
+            var domainUrl = window.location.origin;
+            var basePath = window.location.href.substring(0, window.location.href.lastIndexOf('/') + 1);
+            var brandName = "Delete PDF Pages — The AI Hub Tools";
+
+            var embedSnippet = '<div class="tool-embed-box" data-tool-url="' + currentUrl + '" data-height="540px" data-brand-name="' + brandName + '" data-brand-url="' + domainUrl + '"></div>\n' +
+                               '<script src="' + basePath + 'iframe.js" defer><\/script>';
+
+            target.innerHTML =
+                '<div style="margin-top: 25px; padding: 14px; border: 1px dashed #cbd5e1; border-radius: 8px; background: #f8fafc; font-family: inherit; text-align: left;">' +
+                  '<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">' +
+                    '<strong style="font-size: 13px; color: #334155;">💻 Embed this tool on your website:</strong>' +
+                    '<button id="autoCopyBtn" style="padding: 6px 12px; background: #3182ce; color: #fff; border: none; border-radius: 6px; cursor: pointer; font-size: 12px; font-weight: 600; transition: 0.2s;">Copy Embed Code</button>' +
+                  '</div>' +
+                  '<textarea id="autoEmbedText" readonly style="width: 100%; height: 65px; font-size: 12px; font-family: monospace; padding: 8px; border: 1px solid #cbd5e1; border-radius: 6px; resize: none; background: #fff; box-sizing: border-box; color: #475569;">' +
+                    embedSnippet +
+                  '</textarea>' +
+                '</div>';
+
+            document.getElementById("autoCopyBtn").addEventListener("click", function() {
+                var textArea = document.getElementById("autoEmbedText");
+                textArea.select();
+                textArea.setSelectionRange(0, 99999);
+                navigator.clipboard.writeText(textArea.value);
+
+                var btn = this;
+                btn.innerText = "Copied! ✓";
+                btn.style.background = "#38a169";
+
+                setTimeout(function() {
+                    btn.innerText = "Copy Embed Code";
+                    btn.style.background = "#3182ce";
+                }, 2200);
+            });
+        }
+    })();
+</script>
+
+<!-- Related PDF & Utility Tools Section -->
+<div class="container" style="margin-top: 30px; margin-bottom: 30px;">
+  <div style="background: #ffffff; border: 1px solid #cbd5e1; border-radius: 12px; padding: 22px;">
+    <h3 style="font-size: 16px; font-weight: 700; margin-bottom: 14px; color: #0f172a;">
+      📄 Related PDF & Utility Tools:
+    </h3>
+    <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+      <a href="merge-pdf.html" style="padding: 8px 14px; background: rgba(147, 51, 234, 0.08); color: #9333ea; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600;">📎 Merge PDF</a>
+      <a href="split-pdf.html" style="padding: 8px 14px; background: rgba(147, 51, 234, 0.08); color: #9333ea; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600;">✂ Split PDF</a>
+      <a href="rotate-pdf.html" style="padding: 8px 14px; background: rgba(147, 51, 234, 0.08); color: #9333ea; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600;">🔄 Rotate PDF</a>
+      <a href="../index.html" style="padding: 8px 14px; background: #9333ea; color: #ffffff; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600;">← All Tools</a>
+      <a href="https://api.whatsapp.com/send?text=" onclick="this.href='https://api.whatsapp.com/send?text=' + encodeURIComponent('Check out this useful tool: ' + document.title + ' - ' + window.location.href);" target="_blank" style="padding: 8px 14px; background: #25D366; color: #ffffff; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600; display: inline-flex; align-items: center; gap: 6px;">💬 Share on WhatsApp</a>
+    </div>
+  </div>
+</div>
+
+<!-- All Pre-existing Scripts Preserved (Adjusted for pdf-tools subfolder) -->
+<script src="../translator.js"></script>
+<script src="../share-buttons.js"></script>
+<script src="../schema.js"></script>
+<script src="https://theaihub-tools.github.io/all-tools/tool-embed.js" defer></script>
+<script src="https://theaihub-tools.github.io/all-tools/coffee.js" defer></script>
+<script src="https://theaihub-tools.github.io/all-tools/trust-badge.js" defer></script>
+
+</body>
+</html>
