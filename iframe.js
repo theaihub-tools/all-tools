@@ -149,16 +149,22 @@
     }
   }, false);
 
-  if (doc.readyState === "loading") {
-    doc.addEventListener("DOMContentLoaded", mountSecureEmbeds);
-  } else {
-    mountSecureEmbeds();
+  function startObserver() {
+    if (win.MutationObserver && doc.body) {
+      var observer = new MutationObserver(function () {
+        mountSecureEmbeds();
+      });
+      observer.observe(doc.body, { childList: true, subtree: true });
+    }
   }
 
-  if (win.MutationObserver) {
-    var observer = new MutationObserver(function () {
+  if (doc.readyState === "loading") {
+    doc.addEventListener("DOMContentLoaded", function () {
       mountSecureEmbeds();
+      startObserver();
     });
-    observer.observe(doc.body, { childList: true, subtree: true });
+  } else {
+    mountSecureEmbeds();
+    startObserver();
   }
 })(window, document);
