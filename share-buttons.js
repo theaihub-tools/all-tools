@@ -2,11 +2,11 @@
     // 1. Get current page details
     var currentUrl = encodeURIComponent(window.location.href);
     var rawUrl = window.location.href;
-    var currentTitle = encodeURIComponent(document.title || "The AI Hub Tools");
+    var currentTitle = encodeURIComponent(document.title || "Panchal Tools");
     
     // Check if the current page has a specific og:image, otherwise fallback to main brand logo
     var metaImageTag = document.querySelector('meta[property="og:image"]');
-    var shareImage = metaImageTag ? metaImageTag.getAttribute('content') : "https://theaihub-tools.github.io/all-tools/1794114249737.png";
+    var shareImage = metaImageTag ? metaImageTag.getAttribute('content') : "https://panchaltools.com/all-tools/1794114249737.png";
     var encodedShareImage = encodeURIComponent(shareImage);
 
     // 2. Official SVG Icons & Color Config
