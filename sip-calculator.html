@@ -11,26 +11,26 @@
     </script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pro SIP Calculator Online — Tax-Adjusted, Step-Up & Wealth Engine</title>
+    <title>Pro SIP Calculator Online — Tax-Adjusted, Step-Up & Wealth Engine | Panchal Tools</title>
     <meta name="description" content="Calculate your Mutual Fund SIP returns, LTCG post-tax in-hand wealth, step-up increments, and download an official multi-page PDF wealth report. 100% Free & Secure.">
     <meta name="keywords" content="sip calculator, post tax sip calculator, ltcg tax sip, step up sip calculator, mutual fund return calculator, wealth calculator, investment growth schedule">
     
  <!-- Open Graph / Facebook / WhatsApp -->
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="The AI Hub Tools">
-<meta property="og:title" content="Pro SIP Calculator Online - Investment & Wealth Planner | The AI Hub Tools">
+<meta property="og:site_name" content="Panchal Tools">
+<meta property="og:title" content="Pro SIP Calculator Online - Investment & Wealth Planner | Panchal Tools">
 <meta property="og:description" content="Calculate your Mutual Fund SIP returns, LTCG past-tax in-hand wealth, step-up increments, and inflation-adjusted growth. Complete, secure, and client-side financial tool with PDF reports.">
-<meta property="og:url" content="https://theaihub-tools.github.io/all-tools/sip-calculator.html">
-<meta property="og:image" content="https://theaihub-tools.github.io/all-tools/sip-calculator-banner.jpg">
+<meta property="og:url" content="https://panchaltools.com/all-tools/sip-calculator.html">
+<meta property="og:image" content="https://panchaltools.com/all-tools/sip-calculator-banner.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 
 <!-- Twitter Meta -->
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:url" content="https://theaihub-tools.github.io/all-tools/sip-calculator.html">
-<meta name="twitter:title" content="Pro SIP Calculator Online | The AI Hub Tools">
+<meta name="twitter:url" content="https://panchaltools.com/all-tools/sip-calculator.html">
+<meta name="twitter:title" content="Pro SIP Calculator Online | Panchal Tools">
 <meta name="twitter:description" content="Detailed Mutual Fund & SIP investment planning on the go. Step-up wealth projection, tax adjustment, and PDF export instantly.">
-<meta name="twitter:image" content="https://theaihub-tools.github.io/all-tools/sip-calculator-banner.jpg">
+<meta name="twitter:image" content="https://panchaltools.com/all-tools/sip-calculator-banner.jpg">
 
 
     <!-- Zero-Cost Client-Side PDF Generation Engines -->
@@ -43,18 +43,18 @@
         "use strict";
 
         // 1. Anti-Theft Domain Lock (अगर कोई कोड डाउनलोड करके अपने सर्वर पर चलाएगा तो ब्लॉक होगा)
-        var allowedHosts = ["theaihub-tools.github.io", "localhost", "127.0.0.1"];
-        var currentHost = window.location.hostname;
+        var allowedHosts = ["panchaltools.com", "www.panchaltools.com", "theaihub-tools.github.io", "localhost", "127.0.0.1"];
+        var currentHost = (window.location.hostname || "").toLowerCase();
         var isAllowed = false;
         for (var i = 0; i < allowedHosts.length; i++) {
-          if (currentHost === allowedHosts[i] || currentHost.endsWith(".github.io")) {
+          if (currentHost === allowedHosts[i] || currentHost.endsWith("." + allowedHosts[i]) || currentHost.endsWith(".github.io")) {
             isAllowed = true;
             break;
           }
         }
         if (!isAllowed && window.location.protocol !== "file:") {
           document.documentElement.innerHTML = "<div style='text-align:center;padding:50px;font-family:sans-serif;'><h2>Unauthorized Mirror Detected</h2><p>Redirecting to official source...</p></div>";
-          window.location.href = "https://theaihub-tools.github.io/all-tools/sip-calculator.html";
+          window.location.href = "https://panchaltools.com/all-tools/sip-calculator.html";
         }
 
         // 2. Right-Click Prevention
@@ -589,8 +589,8 @@
 
     <!-- SEO Content Section -->
     <section class="content-section">
-        <h2>Professional Online SIP & Wealth Calculator — The AI Hub Tools</h2>
-        <p>A Systematic Investment Plan (SIP) combined with disciplined annual Step-Ups is one of the most powerful wealth-creation engines in mutual fund history. This tool by The AI Hub Tools empowers you to evaluate compound growth, calculate actual post-tax in-hand returns after 12.5% LTCG tax, observe inflation erosion, and download an official financial report.</p>
+        <h2>Professional Online SIP & Wealth Calculator — Panchal Tools</h2>
+        <p>A Systematic Investment Plan (SIP) combined with disciplined annual Step-Ups is one of the most powerful wealth-creation engines in mutual fund history. This tool by Panchal Tools empowers you to evaluate compound growth, calculate actual post-tax in-hand returns after 12.5% LTCG tax, observe inflation erosion, and download an official financial report.</p>
         
         <h3>Post-Budget LTCG Tax Rules for Mutual Funds</h3>
         <p>Under the latest tax regulations in India, equity mutual fund capital gains exceeding ₹1.25 Lakhs per financial year are subject to a flat <strong>12.5% Long-Term Capital Gains (LTCG) tax</strong>. Our tool accurately calculates your taxable gains above this exemption, giving you your exact net in-hand wealth corpus.</p>
@@ -631,7 +631,7 @@
 <!-- Real Verified Legal Footer Links -->
 <footer>
     <p style="margin: 0 0 10px 0; color: #555;">
-        &copy; 2026 <strong>The AI Hub Tools</strong>. All rights reserved.
+        &copy; 2026 <strong>Panchal Tools</strong>. All rights reserved.
     </p>
     <p style="margin: 0;">
         <a href="index.html" style="color: #007bff; text-decoration: none; margin: 0 8px;">Home</a> | 
@@ -890,7 +890,7 @@
         doc.setFont("helvetica", "normal");
         doc.setFontSize(9);
         doc.setTextColor(100, 116, 139);
-        doc.text("Generated by The AI Hub Tools (https://theaihub-tools.github.io/all-tools)", 14, 26);
+        doc.text("Generated by Panchal Tools (https://panchaltools.com/all-tools)", 14, 26);
         doc.text("Date of Computation: " + new Date().toLocaleDateString('en-IN'), 14, 31);
 
         // Summary Card
@@ -1004,7 +1004,7 @@
       var currentUrl = window.location.href.split('?')[0];
       var domainUrl = window.location.origin;
       var basePath = window.location.href.substring(0, window.location.href.lastIndexOf('/') + 1);
-      var brandName = "Pro SIP Calculator — The AI Hub Tools";
+      var brandName = "Pro SIP Calculator — Panchal Tools";
 
       var embedSnippet = '<div class="tool-embed-box" data-tool-url="' + currentUrl + '" data-height="720px" data-brand-name="' + brandName + '" data-brand-url="' + domainUrl + '"></div>\n' +
                          '<script src="' + basePath + 'iframe.js" defer><\/script>';
