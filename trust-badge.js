@@ -11,6 +11,8 @@
 
   // 2. Strict Domain Lock (Anti-Clone Protection)
   const ALLOWED_ORIGINS = Object.freeze([
+    "panchaltools.com",
+    "www.panchaltools.com",
     "theaihub-tools.github.io",
     "localhost",
     "127.0.0.1"
@@ -24,7 +26,7 @@
 
   if (!isOfficial) return;
 
-  const HOST_ID = "aihub-fortified-trust-host";
+  const HOST_ID = "panchaltools-fortified-trust-host";
   let healingScheduled = false;
   let uploadedBytes = 0;
 
