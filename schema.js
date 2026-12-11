@@ -1,6 +1,6 @@
 /**
  * Auto Schema Generator (SoftwareApplication + FAQPage)
- * The AI Hub Tools
+ * Panchal Tools
  */
 (function () {
   try {
