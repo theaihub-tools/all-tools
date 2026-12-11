@@ -1,4 +1,4 @@
-// translator.js - The AI Hub Tools
+// translator.js - Panchal Tools
 (function () {
   // 1. CSS स्टाइल जोड़ना
   var style = document.createElement('style');
@@ -32,6 +32,8 @@
         <option value="pa">ਪੰਜਾਬੀ (Punjabi)</option>
         <option value="kn">ಕನ್ನಡ (Kannada)</option>
         <option value="ml">മലയാളം (Malayalam)</option>
+        <option value="or">ଓଡ଼ିଆ (Odia)</option>
+        <option value="ne">नेपाली (Nepali)</option>
       </optgroup>
       <optgroup label="वैश्विक भाषाएँ (Global Languages)">
         <option value="es">Español (Spanish)</option>
@@ -43,6 +45,8 @@
         <option value="zh-CN">中文 (Simplified Chinese)</option>
         <option value="ja">日本語 (Japanese)</option>
         <option value="id">Bahasa Indonesia</option>
+        <option value="ko">한국어 (Korean)</option>
+        <option value="vi">Tiếng Việt (Vietnamese)</option>
       </optgroup>
     </select>
     <div id="google_translate_element" style="display:none !important;"></div>
@@ -56,7 +60,7 @@
   }
 
   // 3. भाषा पहचानना और कुकीज
-  var allowedLangs = ['en','hi','bn','mr','te','ta','gu','ur','pa','kn','ml','es','ar','pt','ru','fr','de','zh-CN','ja','id'];
+  var allowedLangs = ['en','hi','bn','mr','te','ta','gu','ur','pa','kn','ml','or','ne','es','ar','pt','ru','fr','de','zh-CN','ja','id','ko','vi'];
 
   function getCookie(name) {
     var v = document.cookie.match('(^|;) ?' + name + '=([^;]*)(;|$)');
