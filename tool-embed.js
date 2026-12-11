@@ -18,10 +18,10 @@
   var embedUID = urlParams.get("embed_uid");
 
   // 2. डोमेन और क्लोन प्रोटेक्शन
-  var allowedHosts = ["theaihub-tools.github.io", "localhost", "127.0.0.1"];
+  var allowedHosts = ["panchaltools.com", "www.panchaltools.com", "theaihub-tools.github.io", "localhost", "127.0.0.1"];
   var currentHost = win.location.hostname;
   if (currentHost && allowedHosts.indexOf(currentHost) === -1 && !currentHost.endsWith(".github.io")) {
-    doc.documentElement.innerHTML = "<div style='font-family:sans-serif;text-align:center;padding:50px;'><h2>Unauthorized Domain</h2><p>This tool is licensed exclusively for The AI Hub Tools.</p></div>";
+    doc.documentElement.innerHTML = "<div style='font-family:sans-serif;text-align:center;padding:50px;'><h2>Unauthorized Domain</h2><p>This tool is licensed exclusively for Panchal Tools.</p></div>";
     return;
   }
 
@@ -189,7 +189,7 @@
     var domainUrl = win.location.origin;
     var basePath = win.location.href.substring(0, win.location.href.lastIndexOf('/') + 1);
     var pageH1 = doc.querySelector("h1");
-    var brandName = (pageH1 ? pageH1.textContent.trim() : doc.title.split('|')[0].trim()) + " — The AI Hub Tools";
+    var brandName = (pageH1 ? pageH1.textContent.trim() : doc.title.split('|')[0].trim()) + " — Panchal Tools";
 
     var embedSnippet = '<div class="tool-embed-box" data-tool-url="' + currentUrl + '" data-height="540px" data-brand-name="' + brandName + '" data-brand-url="' + domainUrl + '"></div>\n' +
                        '<script src="' + basePath + 'iframe.js" defer><\/script>';
