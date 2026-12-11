@@ -10,8 +10,8 @@
   // 1. IMMUTABLE CONFIGURATION
   // =========================================================================
   const CONFIG = Object.freeze({
-    allowedDomains: Object.freeze(['theaihub-tools.github.io', 'theaihubtools.com', 'localhost', '127.0.0.1', '']),
-    brandName: 'The AI Hub Tools',
+    allowedDomains: Object.freeze(['panchaltools.com', 'www.panchaltools.com', 'theaihub-tools.github.io', 'theaihubtools.com', 'localhost', '127.0.0.1', '']),
+    brandName: 'Panchal Tools',
     buttonText: 'Buy Me a Coffee',
     modalTitle: '☕ Keep These Tools 100% Free & Ad-Free',
     modalSubtitle: 'Every tool here runs 100% locally in your browser with zero server uploads or tracking. If this saved your time, support our independent development!',
@@ -47,7 +47,7 @@
     try {
       const url = new URL(CONFIG.gumroadBaseUrl);
       const slug = (window.location.pathname.split('/').pop() || 'home').replace(/\.html$/i, '') || 'home';
-      url.searchParams.set('utm_source', 'theaihub_tools');
+      url.searchParams.set('utm_source', 'panchaltools');
       url.searchParams.set('utm_medium', 'tip_jar');
       url.searchParams.set('utm_campaign', slug);
       return url.toString();
