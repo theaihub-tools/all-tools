@@ -5,7 +5,7 @@
 (function (win, doc) {
   "use strict";
 
-  // 1. एंटी-टैम्परिंग और डुप्लीकेट लोडिंग लॉक
+  // 1. Anti-tampering and duplicate loading lock
   if (win.__WT_CHILD_SDK__) return;
   Object.defineProperty(win, "__WT_CHILD_SDK__", {
     value: true,
@@ -17,7 +17,7 @@
   var urlParams = new URLSearchParams(win.location.search);
   var embedUID = urlParams.get("embed_uid");
 
-  // 2. डोमेन और क्लोन प्रोटेक्शन
+  // 2. Domain and clone protection
   var allowedHosts = ["panchaltools.com", "www.panchaltools.com", "theaihub-tools.github.io", "localhost", "127.0.0.1"];
   var currentHost = win.location.hostname;
   if (currentHost && allowedHosts.indexOf(currentHost) === -1 && !currentHost.endsWith(".github.io")) {
@@ -25,7 +25,7 @@
     return;
   }
 
-  // 3. एडवांस कंटेंट और सोर्स कोड प्रोटेक्शन
+  // 3. Advanced content and source code protection
   doc.addEventListener("contextmenu", function (e) {
     if (e.target.closest("input, textarea, select, [contenteditable='true'], .allow-copy, pre, code, .output-box, .result-box")) return;
     e.preventDefault();
@@ -47,7 +47,7 @@
     }
   }, false);
 
-  // 4. यूनिवर्सल प्रोटेक्शन CSS (पुराना सब सुरक्षित + height: auto जोड़ा गया)
+  // 4. Universal protection CSS (preserved existing rules + height: auto)
   var style = doc.createElement("style");
   style.textContent =
     "* { box-sizing: border-box; -webkit-user-select: none; -moz-user-select: none; -ms-user-select: none; user-select: none; }" +
@@ -61,11 +61,11 @@
     "html.in-iframe-mode .hide-in-embed { display: none !important; }";
   (doc.head || doc.documentElement).appendChild(style);
 
-  // 5. iFrame हैंडशेक, SEO शील्ड और Auto-Resize इंजन
+  // 5. iFrame handshake, SEO shield, and Auto-Resize engine
   if (isIframe) {
     doc.documentElement.classList.add("in-iframe-mode");
 
-    // SEO शील्ड: iFrame में डुप्लीकेट कंटेंट इंडेक्सिंग रोकना
+    // SEO shield: prevent duplicate content indexing inside iframes
     var existingMeta = doc.querySelector("meta[name='robots']");
     if (existingMeta) {
       existingMeta.content = "noindex, follow";
@@ -76,7 +76,7 @@
       (doc.head || doc.documentElement).appendChild(metaRobots);
     }
 
-    // केवल बाहरी (External) लिंक्स को नए टैब में खोलें (इन-पेज # लिंक्स सुरक्षित रहेंगे)
+    // Open external links in a new tab (keep in-page # links untouched)
     doc.addEventListener("click", function (e) {
       var anchor = e.target.closest("a");
       if (anchor && anchor.href && anchor.href.indexOf("http") === 0 && anchor.hostname !== win.location.hostname) {
@@ -85,7 +85,7 @@
       }
     }, false);
 
-    // सटीक ऊंचाई मापने और पैरेंट (iframe.js) को भेजने का इंजन (पुराना + नया दोनों मिलाकर)
+    // Accurate height measurement and parent (iframe.js) reporting engine
     var lastSentHeight = 0;
     var resizeTimer = null;
 
@@ -119,7 +119,7 @@
       }, 40);
     };
 
-    // पैरेंट पेज को ऊपर स्क्रॉल करने के लिए ग्लोबल हेल्पर
+    // Global helper to scroll parent page to top
     win.wtScrollTop = function () {
       if (!embedUID) return;
       win.parent.postMessage({
@@ -129,12 +129,12 @@
     };
 
     function initChildEngine() {
-      // केवल पेज के मुख्य Header, Nav और Footer को छुपाएं
+      // Hide main page header, nav, and footer only
       doc.querySelectorAll("body > header, body > nav, body > footer, .navbar, .site-footer").forEach(function (el) {
         el.style.display = "none";
       });
 
-      // फालतू SEO/FAQ सेक्शन छुपाएं
+      // Hide extra SEO/FAQ sections
       doc.querySelectorAll("h2, h3, h4, strong, b").forEach(function (el) {
         if (/key features|how to use|frequently asked|faq|about this tool/i.test(el.textContent)) {
           var featureCard = el.closest(".card, section, div");
@@ -170,9 +170,9 @@
     win.addEventListener("resize", win.__sendHeightToParent);
   }
 
-  // 6. Universal Automatic Embed Code Box Generator (सभी टूल्स के लिए नया जोड़ा गया)
+  // 6. Universal Automatic Embed Code Box Generator
   function initAutoEmbedBox() {
-    if (isIframe) return; // iFrame में एम्बेड होने पर बॉक्स छुपा रहेगा
+    if (isIframe) return; // Keep hidden when embedded inside an iframe
 
     var target = doc.getElementById("auto-embed-generator");
     if (!target) {
@@ -183,7 +183,7 @@
       cardContainer.appendChild(target);
     }
 
-    if (target.innerHTML.trim() !== "") return; // डुप्लीकेट बॉक्स बनने से रोकें
+    if (target.innerHTML.trim() !== "") return; // Prevent duplicate boxes
 
     var currentUrl = win.location.href.split('?')[0];
     var domainUrl = win.location.origin;
