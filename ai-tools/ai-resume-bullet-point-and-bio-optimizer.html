@@ -20,18 +20,18 @@
 
     <!-- Open Graph / Social Sharing -->
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Free AI Resume Bullet Point &amp; Bio Optimizer Studio Pro | The AI Hub Tools" />
+    <meta property="og:title" content="Free AI Resume Bullet Point &amp; Bio Optimizer Studio Pro | PanchalTools" />
     <meta property="og:description" content="Upgrade resume bullets with XYZ/STAR impact, per-bullet action verb controls, move/metric actions, 3-style platform bios, live profile preview, and interactive ATS keyword injection free in your browser." />
-    <meta property="og:url" content="https://theaihub-tools.github.io/all-tools/ai-tools/ai-resume-bullet-point-and-bio-optimizer.html" />
-    <meta property="og:image" content="https://theaihub-tools.github.io/all-tools/ai-tools/ai-resume-bullet-point-and-bio-optimizer-banner.jpg" />
+    <meta property="og:url" content="https://panchaltools.com/ai-tools/ai-resume-bullet-point-and-bio-optimizer.html" />
+    <meta property="og:image" content="https://panchaltools.com/ai-tools/ai-resume-bullet-point-and-bio-optimizer-banner.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Free AI Resume Bullet Point &amp; Bio Optimizer Studio Pro | The AI Hub Tools" />
+    <meta name="twitter:title" content="Free AI Resume Bullet Point &amp; Bio Optimizer Studio Pro | PanchalTools" />
     <meta name="twitter:description" content="Upgrade resume bullets with XYZ/STAR impact, per-bullet action verb controls, move/metric actions, 3-style platform bios, live profile preview, and interactive ATS keyword injection free in your browser." />
-    <meta name="twitter:image" content="https://theaihub-tools.github.io/all-tools/ai-tools/ai-resume-bullet-point-and-bio-optimizer-banner.jpg" />
+    <meta name="twitter:image" content="https://panchaltools.com/ai-tools/ai-resume-bullet-point-and-bio-optimizer-banner.jpg" />
 
     <style>
         :root {
@@ -90,12 +90,12 @@
           user-select: auto !important;
         }
 
-        body { background: var(--bg-body); margin: 0; padding: 20px 10px; color: var(--text-body); transition: background 0.25s ease, color 0.25s ease; }
+        body { background: var(--bg-body); margin: 0; padding: 20px 10px; color: var(--text-body); overflow-anchor: none; }
         html.in-iframe-mode, html.in-iframe-mode body { padding: 8px !important; overflow: hidden !important; background: transparent !important; }
 
         .main-container { max-width: 850px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; }
 
-        .card { position: relative; background: var(--bg-card); max-width: 640px; width: 100%; padding: 24px; border-radius: 14px; box-shadow: var(--shadow-card); border: 1px solid var(--border-soft); text-align: center; margin-bottom: 30px; transition: background 0.25s ease; }
+        .card { position: relative; background: var(--bg-card); max-width: 640px; width: 100%; padding: 24px; border-radius: 14px; box-shadow: var(--shadow-card); border: 1px solid var(--border-soft); text-align: center; margin-bottom: 30px; contain: layout style; }
 
         .theme-toggle-btn {
             position: absolute;
@@ -112,7 +112,6 @@
             display: inline-flex;
             align-items: center;
             gap: 4px;
-            transition: 0.2s;
         }
         .theme-toggle-btn:hover { border-color: var(--accent); }
 
@@ -150,7 +149,6 @@
             font-weight: 600;
             color: var(--text-muted);
             cursor: pointer;
-            transition: 0.2s;
         }
         .mode-btn.active {
             background: var(--bg-card);
@@ -220,10 +218,10 @@
         }
         .seo-input-area:focus { border-color: var(--accent); }
 
-        button.btn-calc { width: 100%; background: var(--accent); color: white; border: none; border-radius: 8px; padding: 12px; font-size: 15px; font-weight: bold; cursor: pointer; transition: 0.2s; }
+        button.btn-calc { width: 100%; background: var(--accent); color: white; border: none; border-radius: 8px; padding: 12px; font-size: 15px; font-weight: bold; cursor: pointer; }
         button.btn-calc:hover { background: var(--accent-hover); }
 
-        #result { display: none; margin-top: 20px; padding: 16px; background: var(--bg-result); border: 1px solid var(--border-accent); border-radius: 10px; text-align: left; }
+        #result { display: none; margin-top: 20px; padding: 16px; background: var(--bg-result); border: 1px solid var(--border-accent); border-radius: 10px; text-align: left; contain: layout style; }
         .res-title { font-size: 13px; color: var(--accent); font-weight: bold; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px; }
 
         .studio-tabs {
@@ -241,7 +239,6 @@
             font-weight: 700;
             color: var(--text-body);
             cursor: pointer;
-            transition: 0.15s;
         }
         .tab-btn.active {
             background: var(--accent);
@@ -293,6 +290,7 @@
             border-radius: 8px;
             padding: 8px 10px;
             margin-bottom: 8px;
+            contain: layout style;
         }
         .bullet-item-top {
             display: flex;
@@ -377,6 +375,7 @@
             flex-wrap: wrap;
             gap: 5px;
             margin-top: 6px;
+            min-height: 26px;
         }
 
         .tool-pill {
@@ -388,7 +387,6 @@
             font-weight: 600;
             color: var(--text-body);
             cursor: pointer;
-            transition: 0.15s;
         }
         .tool-pill:hover { border-color: var(--accent); }
         .tool-pill.active { background: var(--accent); color: #ffffff; border-color: var(--accent); }
@@ -426,7 +424,6 @@
             font-size: 12px;
             font-weight: 700;
             color: #ffffff;
-            transition: 0.2s;
         }
         .btn-download:hover { background: #2f855a; }
         .btn-share-mini {
@@ -440,7 +437,6 @@
             font-size: 12px;
             font-weight: 600;
             color: var(--text-body);
-            transition: 0.2s;
         }
         .btn-share-mini:hover { background: var(--bg-subtle); }
 
@@ -487,9 +483,8 @@
             text-decoration: none;
             border: none;
             cursor: pointer;
-            transition: opacity 0.2s ease, transform 0.1s ease;
         }
-        .share-btn:hover { opacity: 0.9; transform: translateY(-1px); }
+        .share-btn:hover { opacity: 0.92; }
         .share-whatsapp { background-color: #25D366; }
         .share-facebook { background-color: #1877F2; }
         .share-twitter { background-color: #000000; }
@@ -722,8 +717,8 @@
 
     <!-- SEO Content Section -->
     <section class="content-section">
-        <h2>Free AI Resume Bullet Point and Bio Optimizer — The AI Hub Tools</h2>
-        <p>The free Online AI Resume Bullet Point and Bio Optimizer by The AI Hub Tools helps job seekers, freelancers, creators, and professionals rewrite rough experience lines or Hinglish/Hindi notes into action-driven XYZ/STAR resume bullets, craft platform-ready bios with live profile preview, check target keyword coverage, inject missing keywords in one click, and export clean text, JSON, or Markdown directly in their browser.</p>
+        <h2>Free AI Resume Bullet Point and Bio Optimizer — PanchalTools</h2>
+        <p>The free Online AI Resume Bullet Point and Bio Optimizer by PanchalTools helps job seekers, freelancers, creators, and professionals rewrite rough experience lines or Hinglish/Hindi notes into action-driven XYZ/STAR resume bullets, craft platform-ready bios with live profile preview, check target keyword coverage, inject missing keywords in one click, and export clean text, JSON, or Markdown directly in their browser.</p>
 
         <h3>How to Use This Tool</h3>
         <ol>
@@ -752,7 +747,7 @@
 
 <footer>
     <p style="margin: 0 0 10px 0;">
-        &copy; 2026 <strong>The AI Hub Tools</strong>. All rights reserved.
+        &copy; 2026 <strong>PanchalTools</strong>. All rights reserved.
     </p>
     <p style="margin: 0;">
         <a href="../index.html" style="color: #007bff; text-decoration: none; margin: 0 8px;">Home</a> |
@@ -776,16 +771,16 @@
         }
     } catch (e) {}
 
-    const allowedHosts = ['theaihub-tools.github.io', 'localhost', '127.0.0.1', ''];
+    const allowedHosts = ['panchaltools.com', 'www.panchaltools.com', 'theaihub-tools.github.io', 'localhost', '127.0.0.1', ''];
     const currentHost = window.location.hostname;
-    if (currentHost && !allowedHosts.includes(currentHost) && !currentHost.endsWith('.github.io')) {
-        window.location.replace('https://theaihub-tools.github.io/all-tools/ai-tools/ai-resume-bullet-point-and-bio-optimizer.html');
+    if (currentHost && !allowedHosts.includes(currentHost) && !currentHost.endsWith('.github.io') && !currentHost.endsWith('.panchaltools.com')) {
+        window.location.replace('https://panchaltools.com/ai-tools/ai-resume-bullet-point-and-bio-optimizer.html');
     }
 
     try {
         if (window.top !== window.self && !document.documentElement.classList.contains('in-iframe-mode')) {
             const parentHost = (document.referrer ? new URL(document.referrer).hostname : '');
-            if (parentHost && !allowedHosts.includes(parentHost) && !parentHost.endsWith('.github.io')) {
+            if (parentHost && !allowedHosts.includes(parentHost) && !parentHost.endsWith('.github.io') && !parentHost.endsWith('.panchaltools.com')) {
                 window.top.location = window.location.href;
             }
         }
@@ -847,6 +842,7 @@ function toggleTheme() {
     let lastGenTs = 0;
     let currentBullets = [];
     let currentLinkedInVariants = [];
+    let draftSaveTimer = null;
 
     const rawInput = document.getElementById('optRawInput');
     const nameInput = document.getElementById('optNameInput');
@@ -871,6 +867,18 @@ function toggleTheme() {
 
     function safeStr(val, maxLen) {
         return String(val == null ? '' : val).slice(0, maxLen || 2500);
+    }
+
+    function setTextIfChanged(el, nextVal) {
+        if (!el) return;
+        const s = String(nextVal);
+        if (el.textContent !== s) el.textContent = s;
+    }
+
+    function setValueIfChanged(el, nextVal) {
+        if (!el) return;
+        const s = String(nextVal);
+        if (el.value !== s) el.value = s;
     }
 
     function copyTextSafe(text, onDone) {
@@ -904,9 +912,9 @@ function toggleTheme() {
 
     window.setOptMode = function(mode, btn) {
         if (!['both', 'bullets', 'bios'].includes(mode)) return;
+        if (optMode === mode) return;
         optMode = mode;
-        document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
-        if (btn) btn.classList.add('active');
+        document.querySelectorAll('.mode-btn').forEach(b => b.classList.toggle('active', b === btn));
         rebuildOptMarkdown();
     };
 
@@ -924,19 +932,22 @@ function toggleTheme() {
     }
 
     window.saveOptDraftAuto = function() {
-        try {
-            localStorage.setItem(DRAFT_KEY, JSON.stringify({
-                raw: safeStr(rawInput.value, 2500),
-                personName: safeStr(nameInput.value, 70),
-                role: safeStr(roleInput.value, 90),
-                tone: safeStr(toneSelect.value, 30) || 'xyz',
-                keywords: safeStr(kwInput.value, 200),
-                exclude: safeStr(excludeInput.value, 200),
-                metric: safeStr(metricInput.value, 120),
-                platform: safeStr(platformSelect.value, 30) || 'linkedin',
-                verbDomain: safeStr(verbDomainSelect.value, 30) || 'all'
-            }));
-        } catch (e) {}
+        if (draftSaveTimer) clearTimeout(draftSaveTimer);
+        draftSaveTimer = setTimeout(() => {
+            try {
+                localStorage.setItem(DRAFT_KEY, JSON.stringify({
+                    raw: safeStr(rawInput.value, 2500),
+                    personName: safeStr(nameInput.value, 70),
+                    role: safeStr(roleInput.value, 90),
+                    tone: safeStr(toneSelect.value, 30) || 'xyz',
+                    keywords: safeStr(kwInput.value, 200),
+                    exclude: safeStr(excludeInput.value, 200),
+                    metric: safeStr(metricInput.value, 120),
+                    platform: safeStr(platformSelect.value, 30) || 'linkedin',
+                    verbDomain: safeStr(verbDomainSelect.value, 30) || 'all'
+                }));
+            } catch (e) {}
+        }, 120);
     };
 
     window.selectOptSlot = function(num) {
@@ -965,7 +976,7 @@ function toggleTheme() {
             }
             saveOptDraftAuto();
             const st = document.getElementById('optDraftStatus');
-            if (st) st.textContent = `📂 Loaded Slot ${num}`;
+            setTextIfChanged(st, `📂 Loaded Slot ${num}`);
         }
     };
 
@@ -984,7 +995,7 @@ function toggleTheme() {
         };
         setSlots(slots);
         const st = document.getElementById('optDraftStatus');
-        if (st) st.textContent = `💾 Saved Slot ${activeSlot}`;
+        setTextIfChanged(st, `💾 Saved Slot ${activeSlot}`);
     };
 
     fileInput.addEventListener('change', (e) => {
@@ -996,7 +1007,7 @@ function toggleTheme() {
             return;
         }
         const lbl = document.getElementById('optTextFileLabel');
-        if (lbl) lbl.textContent = `📄 ${safeStr(file.name, 70)}`;
+        setTextIfChanged(lbl, `📄 ${safeStr(file.name, 70)}`);
         const reader = new FileReader();
         reader.onload = (ev) => {
             const text = safeStr(ev.target && ev.target.result, 2500).trim();
@@ -1132,12 +1143,15 @@ function toggleTheme() {
         const pRole = safeStr(roleInput.value, 90).trim() || 'Target Role / Headline';
         const initials = pName.split(/\s+/).slice(0, 2).map(w => w.charAt(0).toUpperCase()).join('') || 'AI';
 
-        avatarEl.textContent = initials;
-        nameEl.textContent = pName;
-        headEl.textContent = outOneLinePitch.value || pRole;
-        bodyEl.textContent = (platformSelect.value === 'instagram' || platformSelect.value === 'x')
-            ? (outBioSocial.value || outBioLinkedIn.value || 'Bio preview...')
-            : (outBioLinkedIn.value || outBioSocial.value || 'Bio preview...');
+        setTextIfChanged(avatarEl, initials);
+        setTextIfChanged(nameEl, pName);
+        setTextIfChanged(headEl, outOneLinePitch.value || pRole);
+        setTextIfChanged(
+            bodyEl,
+            (platformSelect.value === 'instagram' || platformSelect.value === 'x')
+                ? (outBioSocial.value || outBioLinkedIn.value || 'Bio preview...')
+                : (outBioLinkedIn.value || outBioSocial.value || 'Bio preview...')
+        );
     }
 
     function refreshAuditAndPills(rawLines) {
@@ -1153,14 +1167,14 @@ function toggleTheme() {
         const weakCount = (rawLines || []).filter(l => WEAK_STARTERS.test(normalizeHinglishTokens(l))).length;
         const pct = kwList.length > 0 ? Math.round((matched.length / kwList.length) * 100) : 100;
 
-        outAuditReport.value = [
+        setValueIfChanged(outAuditReport, [
             `ATS Keyword Match Score: ${pct}% (${matched.length}/${kwList.length || 0} matched)`,
             `Matched Keywords: ${matched.length ? matched.join(', ') : 'None specified'}`,
             `Missing Keywords: ${missing.length ? missing.join(', ') : 'None'}`,
             `Weak / Hinglish Starters Upgraded: ${weakCount}`
-        ].join('\n');
+        ].join('\n'));
 
-        missingKwPillsStrip.innerHTML = '';
+        const frag = document.createDocumentFragment();
         missing.forEach(mKw => {
             const btn = document.createElement('button');
             btn.type = 'button';
@@ -1180,8 +1194,9 @@ function toggleTheme() {
                 rebuildOptMarkdown();
                 refreshAuditAndPills(rawLines);
             };
-            missingKwPillsStrip.appendChild(btn);
+            frag.appendChild(btn);
         });
+        missingKwPillsStrip.replaceChildren(frag);
     }
 
     window.addCustomBulletRow = function() {
@@ -1194,7 +1209,7 @@ function toggleTheme() {
 
     function renderBulletsList() {
         const verbs = getActiveVerbs();
-        bulletsListEl.innerHTML = '';
+        const frag = document.createDocumentFragment();
         currentBullets.forEach((bText, idx) => {
             const card = document.createElement('div');
             card.className = 'bullet-item-card';
@@ -1338,12 +1353,13 @@ function toggleTheme() {
             top.appendChild(rightGroup);
             card.appendChild(top);
             card.appendChild(ta);
-            bulletsListEl.appendChild(card);
+            frag.appendChild(card);
         });
+        bulletsListEl.replaceChildren(frag);
     }
 
     function renderLinkedInVariants() {
-        linkedInVariantsStrip.innerHTML = '';
+        const frag = document.createDocumentFragment();
         currentLinkedInVariants.forEach(item => {
             const btn = document.createElement('button');
             btn.type = 'button';
@@ -1355,8 +1371,9 @@ function toggleTheme() {
                 updateLiveBioPreview();
                 rebuildOptMarkdown();
             };
-            linkedInVariantsStrip.appendChild(btn);
+            frag.appendChild(btn);
         });
+        linkedInVariantsStrip.replaceChildren(frag);
     }
 
     function renderBioLengthPresets() {
@@ -1365,7 +1382,7 @@ function toggleTheme() {
             { label: 'X 160', max: 160 },
             { label: 'Punchy 110', max: 110 }
         ];
-        bioLengthPresetsStrip.innerHTML = '';
+        const frag = document.createDocumentFragment();
         limits.forEach(item => {
             const btn = document.createElement('button');
             btn.type = 'button';
@@ -1379,7 +1396,7 @@ function toggleTheme() {
                 updateLiveBioPreview();
                 rebuildOptMarkdown();
             };
-            bioLengthPresetsStrip.appendChild(btn);
+            frag.appendChild(btn);
         });
 
         const stackBtn = document.createElement('button');
@@ -1400,16 +1417,15 @@ function toggleTheme() {
             updateLiveBioPreview();
             rebuildOptMarkdown();
         };
-        bioLengthPresetsStrip.appendChild(stackBtn);
+        frag.appendChild(stackBtn);
+        bioLengthPresetsStrip.replaceChildren(frag);
     }
 
     window.switchOptTab = function(panelId, btn) {
         const panel = document.getElementById(panelId);
-        if (!panel) return;
-        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-        document.querySelectorAll('.studio-panel').forEach(p => p.classList.remove('active'));
-        if (btn) btn.classList.add('active');
-        panel.classList.add('active');
+        if (!panel || panel.classList.contains('active')) return;
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b === btn));
+        document.querySelectorAll('.studio-panel').forEach(p => p.classList.toggle('active', p === panel));
     };
 
     window.updateOptMetrics = function() {
@@ -1423,12 +1439,12 @@ function toggleTheme() {
         const hitCount = kwList.filter(k => combined.includes(k.toLowerCase())).length;
         const kwPct = kwList.length > 0 ? `${Math.round((hitCount / kwList.length) * 100)}%` : '100%';
 
-        document.getElementById('statBulletCount').textContent = String(validBullets.length);
-        document.getElementById('statKwMatchPct').textContent = kwPct;
-        document.getElementById('statMetricBullets').textContent = `${metricCount}/${validBullets.length}`;
-        document.getElementById('statSocialBioChars').textContent = String(socialLen);
-        document.getElementById('bioLinkedInLen').textContent = String(liLen);
-        document.getElementById('bioSocialLen').textContent = String(socialLen);
+        setTextIfChanged(document.getElementById('statBulletCount'), String(validBullets.length));
+        setTextIfChanged(document.getElementById('statKwMatchPct'), kwPct);
+        setTextIfChanged(document.getElementById('statMetricBullets'), `${metricCount}/${validBullets.length}`);
+        setTextIfChanged(document.getElementById('statSocialBioChars'), String(socialLen));
+        setTextIfChanged(document.getElementById('bioLinkedInLen'), String(liLen));
+        setTextIfChanged(document.getElementById('bioSocialLen'), String(socialLen));
     };
 
     window.rebuildOptMarkdown = function() {
@@ -1452,7 +1468,7 @@ function toggleTheme() {
             if (outBioLinkedIn.value) lines.push(`**LinkedIn Bio:** ${outBioLinkedIn.value}`);
         }
 
-        outOptMarkdown.value = lines.join('\n').trim();
+        setValueIfChanged(outOptMarkdown, lines.join('\n').trim());
     };
 
     window.optimizeBulletsAndBio = function() {
@@ -1488,9 +1504,9 @@ function toggleTheme() {
         const bios = buildBios(personName, roleText, sourceLines, tone, metricText, platform, kwList, excludedList);
         currentLinkedInVariants = bios.linkedInVariants;
 
-        outBioLinkedIn.value = optMode === 'bullets' ? '' : currentLinkedInVariants[0].val;
-        outBioSocial.value = optMode === 'bullets' ? '' : bios.socialBio;
-        outOneLinePitch.value = optMode === 'bullets' ? '' : bios.oneLinePitch;
+        setValueIfChanged(outBioLinkedIn, optMode === 'bullets' ? '' : currentLinkedInVariants[0].val);
+        setValueIfChanged(outBioSocial, optMode === 'bullets' ? '' : bios.socialBio);
+        setValueIfChanged(outOneLinePitch, optMode === 'bullets' ? '' : bios.oneLinePitch);
 
         renderBulletsList();
         renderLinkedInVariants();
@@ -1502,7 +1518,7 @@ function toggleTheme() {
         saveOptDraftAuto();
 
         const res = document.getElementById('result');
-        if (res) res.style.display = 'block';
+        if (res && res.style.display !== 'block') res.style.display = 'block';
     };
 
     window.copyField = function(id, btn) {
@@ -1572,7 +1588,7 @@ function toggleTheme() {
     window.downloadOptJson = function() {
         const detectedMetrics = currentBullets.filter(b => METRIC_REGEX.test(b));
         const payload = {
-            tool: 'The AI Hub Tools - AI Resume Bullet Point and Bio Optimizer Pro',
+            tool: 'PanchalTools - AI Resume Bullet Point and Bio Optimizer Pro',
             name: safeStr(nameInput.value, 70),
             role: safeStr(roleInput.value, 90),
             tone: safeStr(toneSelect.value, 30),
@@ -1604,11 +1620,11 @@ function toggleTheme() {
         currentBullets = [];
         currentLinkedInVariants = [];
         const fileLbl = document.getElementById('optTextFileLabel');
-        if (fileLbl) fileLbl.textContent = '📄 Optional: Load a .TXT or .MD draft to optimize';
-        bulletsListEl.innerHTML = '';
-        linkedInVariantsStrip.innerHTML = '';
-        bioLengthPresetsStrip.innerHTML = '';
-        missingKwPillsStrip.innerHTML = '';
+        setTextIfChanged(fileLbl, '📄 Optional: Load a .TXT or .MD draft to optimize');
+        bulletsListEl.replaceChildren();
+        linkedInVariantsStrip.replaceChildren();
+        bioLengthPresetsStrip.replaceChildren();
+        missingKwPillsStrip.replaceChildren();
         outBioLinkedIn.value = '';
         outBioSocial.value = '';
         outOneLinePitch.value = '';
@@ -1616,7 +1632,7 @@ function toggleTheme() {
         outOptMarkdown.value = '';
         updateOptMetrics();
         const res = document.getElementById('result');
-        if (res) res.style.display = 'none';
+        if (res && res.style.display !== 'none') res.style.display = 'none';
         saveOptDraftAuto();
     };
 
@@ -1699,8 +1715,8 @@ function toggleTheme() {
 
     var currentUrl = window.location.href.split('?')[0];
     var domainUrl = window.location.origin;
-    var rootPath = "https://theaihub-tools.github.io/all-tools/";
-    var brandName = "AI Resume Bullet Point & Bio Optimizer Pro — The AI Hub Tools";
+    var rootPath = "https://panchaltools.com/";
+    var brandName = "AI Resume Bullet Point & Bio Optimizer Pro — PanchalTools";
 
     var embedSnippet = '<div class="tool-embed-box" data-tool-url="' + currentUrl + '" data-height="680px" data-brand-name="' + brandName + '" data-brand-url="' + domainUrl + '"></div>\n' +
                        '<script src="' + rootPath + 'iframe.js" defer><\/script>';
@@ -1709,7 +1725,7 @@ function toggleTheme() {
       '<div style="margin-top: 25px; padding: 14px; border: 1px dashed var(--border-color); border-radius: 8px; background: var(--bg-subtle); font-family: inherit; text-align: left;">' +
         '<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">' +
           '<strong style="font-size: 13px; color: var(--text-main);">💻 Embed this tool on your website:</strong>' +
-          '<button type="button" id="autoCopyBtn" style="padding: 6px 12px; background: var(--accent); color: #fff; border: none; border-radius: 6px; cursor: pointer; font-size: 12px; font-weight: 600; transition: 0.2s;">Copy Embed Code</button>' +
+          '<button type="button" id="autoCopyBtn" style="padding: 6px 12px; background: var(--accent); color: #fff; border: none; border-radius: 6px; cursor: pointer; font-size: 12px; font-weight: 600;">Copy Embed Code</button>' +
         '</div>' +
         '<textarea id="autoEmbedText" readonly style="width: 100%; height: 65px; font-size: 12px; font-family: monospace; padding: 8px; border: 1px solid var(--border-color); border-radius: 6px; resize: none; background: var(--bg-card); box-sizing: border-box; color: var(--text-muted);">' +
           embedSnippet +
