@@ -20,18 +20,18 @@
 
     <!-- Open Graph / Social Sharing -->
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Free AI Colour Palette &amp; Brand Kit Generator Studio Pro | The AI Hub Tools" />
+    <meta property="og:title" content="Free AI Colour Palette &amp; Brand Kit Generator Studio Pro | PanchalTools" />
     <meta property="og:description" content="Create colour palettes, 50–950 scales, HEX/RGB/HSL/OKLCH tokens, WCAG contrast checks, vision simulation, font pairings, brand guidelines, and CSS/Tailwind/JSON/PNG kits free in your browser." />
-    <meta property="og:url" content="https://theaihub-tools.github.io/all-tools/ai-tools/ai-colour-palette-and-brand-kit-generator.html" />
-    <meta property="og:image" content="https://theaihub-tools.github.io/all-tools/ai-tools/ai-colour-palette-and-brand-kit-generator-banner.jpg" />
+    <meta property="og:url" content="https://panchaltools.com/all-tools/ai-tools/ai-colour-palette-and-brand-kit-generator.html" />
+    <meta property="og:image" content="https://panchaltools.com/all-tools/ai-tools/ai-colour-palette-and-brand-kit-generator-banner.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Free AI Colour Palette &amp; Brand Kit Generator Studio Pro | The AI Hub Tools" />
+    <meta name="twitter:title" content="Free AI Colour Palette &amp; Brand Kit Generator Studio Pro | PanchalTools" />
     <meta name="twitter:description" content="Create colour palettes, 50–950 scales, HEX/RGB/HSL/OKLCH tokens, WCAG contrast checks, vision simulation, font pairings, brand guidelines, and CSS/Tailwind/JSON/PNG kits free in your browser." />
-    <meta name="twitter:image" content="https://theaihub-tools.github.io/all-tools/ai-tools/ai-colour-palette-and-brand-kit-generator-banner.jpg" />
+    <meta name="twitter:image" content="https://panchaltools.com/all-tools/ai-tools/ai-colour-palette-and-brand-kit-generator-banner.jpg" />
 
     <style>
         :root {
@@ -619,7 +619,7 @@
 
         <div class="control-row">
             <input type="text" id="brandExcludeWords" class="mini-input" maxlength="200" placeholder="🚫 Exclude words/tones (comma-separated, optional)...">
-            <input type="text" id="brandWebsiteInput" class="mini-input" maxlength="220" placeholder="Brand URL (e.g. https://yourbrand.com)..." oninput="rebuildBrandCode(); updateBrandPreview();">
+            <input type="text" id="brandWebsiteInput" class="mini-input" maxlength="220" placeholder="Brand URL (e.g. https://panchaltools.com)..." oninput="rebuildBrandCode(); updateBrandPreview();">
         </div>
 
         <div class="slot-bar">
@@ -706,7 +706,7 @@
                 </div>
 
                 <div class="brand-preview-box" id="liveBrandPreviewCard">
-                    <div style="font-size:11px; font-weight:700; opacity:0.8; margin-bottom:4px;" id="previewBrandUrl">https://yourbrand.com</div>
+                    <div style="font-size:11px; font-weight:700; opacity:0.8; margin-bottom:4px;" id="previewBrandUrl">https://panchaltools.com</div>
                     <div style="font-size:19px; font-weight:800; margin-bottom:6px;" id="previewBrandTitle">Brand Name</div>
                     <div style="font-size:13px; font-weight:600; margin-bottom:8px;" id="previewBrandTagline">Your crisp brand tagline appears here</div>
                     <div style="font-size:12px; line-height:1.5; margin-bottom:12px;" id="previewBrandDesc">Brand voice and identity summary preview.</div>
@@ -806,8 +806,8 @@
 
     <!-- SEO Content Section -->
     <section class="content-section">
-        <h2>Free AI Colour Palette and Brand Kit Generator — The AI Hub Tools</h2>
-        <p>The free Online AI Colour Palette and Brand Kit Generator by The AI Hub Tools helps creators, founders, and designers build harmonious colour palettes, 50–950 tonal scales, custom-angle gradients, HEX/RGB/HSL/OKLCH tokens, WCAG contrast checks, colour-blindness simulations, brand taglines, typography pairings, live previews, and CSS/Tailwind/JSON/PNG brand kits directly in their browser.</p>
+        <h2>Free AI Colour Palette and Brand Kit Generator — PanchalTools</h2>
+        <p>The free Online AI Colour Palette and Brand Kit Generator by PanchalTools helps creators, founders, and designers build harmonious colour palettes, 50–950 tonal scales, custom-angle gradients, HEX/RGB/HSL/OKLCH tokens, WCAG contrast checks, colour-blindness simulations, brand taglines, typography pairings, live previews, and CSS/Tailwind/JSON/PNG brand kits directly in their browser.</p>
 
         <h3>How to Use This Tool</h3>
         <ol>
@@ -836,7 +836,7 @@
 
 <footer>
     <p style="margin: 0 0 10px 0;">
-        &copy; 2026 <strong>The AI Hub Tools</strong>. All rights reserved.
+        &copy; 2026 <strong>PanchalTools</strong>. All rights reserved.
     </p>
     <p style="margin: 0;">
         <a href="../index.html" style="color: #007bff; text-decoration: none; margin: 0 8px;">Home</a> |
@@ -860,16 +860,16 @@
         }
     } catch (e) {}
 
-    const allowedHosts = ['theaihub-tools.github.io', 'localhost', '127.0.0.1', ''];
+    const allowedHosts = ['panchaltools.com', 'www.panchaltools.com', 'theaihub-tools.github.io', 'localhost', '127.0.0.1', ''];
     const currentHost = window.location.hostname;
-    if (currentHost && !allowedHosts.includes(currentHost) && !currentHost.endsWith('.github.io')) {
-        window.location.replace('https://theaihub-tools.github.io/all-tools/ai-tools/ai-colour-palette-and-brand-kit-generator.html');
+    if (currentHost && !allowedHosts.includes(currentHost) && !currentHost.endsWith('.github.io') && !currentHost.endsWith('.panchaltools.com')) {
+        window.location.replace('https://panchaltools.com/all-tools/ai-tools/ai-colour-palette-and-brand-kit-generator.html');
     }
 
     try {
         if (window.top !== window.self && !document.documentElement.classList.contains('in-iframe-mode')) {
             const parentHost = (document.referrer ? new URL(document.referrer).hostname : '');
-            if (parentHost && !allowedHosts.includes(parentHost) && !parentHost.endsWith('.github.io')) {
+            if (parentHost && !allowedHosts.includes(parentHost) && !parentHost.endsWith('.github.io') && !parentHost.endsWith('.panchaltools.com')) {
                 window.top.location = window.location.href;
             }
         }
@@ -1737,7 +1737,7 @@ function toggleTheme() {
         titleEl.textContent = safeStr(nameInput.value, 80).trim() || 'Brand Name';
         tagEl.textContent = safeStr(outBrandTagline.value, 140) || 'Brand tagline preview';
         descEl.textContent = safeStr(outBrandGuidelines.value, 350) || 'Brand identity guidelines preview...';
-        urlEl.textContent = sanitizeHttpUrl(websiteInput.value) || 'https://yourbrand.com';
+        urlEl.textContent = sanitizeHttpUrl(websiteInput.value) || 'https://panchaltools.com';
         ctaEl.style.backgroundColor = accent;
         ctaEl.style.color = '#ffffff';
         secBtnEl.style.border = `1px solid ${primary}`;
@@ -1821,7 +1821,7 @@ function toggleTheme() {
         ctx.fillRect(0, 0, canvas.width, canvas.height);
 
         const brandTitle = safeStr(nameInput.value, 60).trim() || 'Brand Colour Palette';
-        const tagline = safeStr(outBrandTagline.value, 90).trim() || 'Generated with The AI Hub Tools';
+        const tagline = safeStr(outBrandTagline.value, 90).trim() || 'Generated with PanchalTools';
 
         ctx.fillStyle = '#f8fafc';
         ctx.font = 'bold 26px sans-serif';
@@ -1858,7 +1858,7 @@ function toggleTheme() {
 
         ctx.fillStyle = '#64748b';
         ctx.font = '12px sans-serif';
-        ctx.fillText('theaihub-tools.github.io/all-tools', 36, 400);
+        ctx.fillText('panchaltools.com/all-tools', 36, 400);
 
         const link = document.createElement('a');
         link.download = 'brand-colour-palette.png';
@@ -1980,7 +1980,7 @@ function toggleTheme() {
 
     window.downloadBrandJson = function() {
         const payload = {
-            tool: 'The AI Hub Tools - AI Colour Palette and Brand Kit Generator Pro',
+            tool: 'PanchalTools - AI Colour Palette and Brand Kit Generator Pro',
             brandName: safeStr(nameInput.value, 80),
             vibe: safeStr(vibeInput.value, 80),
             paletteHex: currentPalette.map(c => normalizeHex(c).toUpperCase()),
@@ -2111,8 +2111,8 @@ function toggleTheme() {
 
     var currentUrl = window.location.href.split('?')[0];
     var domainUrl = window.location.origin;
-    var rootPath = "https://theaihub-tools.github.io/all-tools/";
-    var brandName = "AI Colour Palette & Brand Kit Generator Pro — The AI Hub Tools";
+    var rootPath = "https://panchaltools.com/all-tools/";
+    var brandName = "AI Colour Palette & Brand Kit Generator Pro — PanchalTools";
 
     var embedSnippet = '<div class="tool-embed-box" data-tool-url="' + currentUrl + '" data-height="680px" data-brand-name="' + brandName + '" data-brand-url="' + domainUrl + '"></div>\n' +
                        '<script src="' + rootPath + 'iframe.js" defer><\/script>';
@@ -2170,9 +2170,9 @@ function toggleTheme() {
 </div>
 
 <!-- All 6 External Scripts Linked from Root Folder (Short Relative Paths) -->
-<script src="../translator.js"></script>
-<script src="../share-buttons.js"></script>
-<script src="../schema.js"></script>
+<script src="../translator.js" defer></script>
+<script src="../share-buttons.js" defer></script>
+<script src="../schema.js" defer></script>
 <script src="../tool-embed.js" defer></script>
 <script src="../coffee.js" defer></script>
 <script src="../trust-badge.js" defer></script>
