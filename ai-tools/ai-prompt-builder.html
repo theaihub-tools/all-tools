@@ -20,8 +20,8 @@
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Free AI Prompt Builder Pro (Image & Video) | The AI Hub Tools" />
     <meta property="og:description" content="Craft pro AI image and video prompts with camera motion, lighting, styles, aspect ratios & negative prompts — 100% free & private." />
-    <meta property="og:url" content="https://theaihub-tools.github.io/all-tools/ai-tools/ai-prompt-builder.html" />
-    <meta property="og:image" content="https://theaihub-tools.github.io/all-tools/ai-tools/ai-prompt-builder-banner.jpg" />
+    <meta property="og:url" content="https://panchaltools.com/ai-tools/ai-prompt-builder.html" />
+    <meta property="og:image" content="https://panchaltools.com/ai-tools/ai-prompt-builder-banner.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
 
@@ -29,7 +29,7 @@
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Free AI Prompt Builder Pro (Image & Video) | The AI Hub Tools" />
     <meta name="twitter:description" content="Craft pro AI image and video prompts with camera motion, lighting, styles, aspect ratios & negative prompts — 100% free & private." />
-    <meta name="twitter:image" content="https://theaihub-tools.github.io/all-tools/ai-tools/ai-prompt-builder-banner.jpg" />
+    <meta name="twitter:image" content="https://panchaltools.com/ai-tools/ai-prompt-builder-banner.jpg" />
 
     <style>
         :root {
@@ -483,12 +483,12 @@
             </div>
         </div>
 
-        <button class="btn-calc" onclick="buildPromptNow()">✨ Generate Master AI Prompt</button>
+        <button class="btn-calc" onclick="buildPromptNow(true)">✨ Generate Master AI Prompt</button>
 
         <div id="result">
             <div class="res-title">
                 <span id="resultHeaderLabel">✅ Master AI Prompt:</span>
-                <button type="button" class="tool-pill" onclick="buildPromptNow()">🔄 Shuffle Variation</button>
+                <button type="button" class="tool-pill" onclick="buildPromptNow(true)">🔄 Shuffle Variation</button>
             </div>
 
             <!-- 3 Instant Detail Depth Tabs -->
@@ -609,10 +609,10 @@
         if (btn) btn.textContent = '☀️ Light';
     }
 
-    const allowedHosts = ['theaihub-tools.github.io', 'localhost', '127.0.0.1', ''];
+    const allowedHosts = ['panchaltools.com', 'www.panchaltools.com', 'theaihub-tools.github.io', 'localhost', '127.0.0.1', ''];
     const currentHost = window.location.hostname;
     if (currentHost && !allowedHosts.includes(currentHost) && !currentHost.endsWith('.github.io')) {
-        window.location.replace('https://theaihub-tools.github.io/all-tools/ai-tools/ai-prompt-builder.html');
+        window.location.replace('https://panchaltools.com/ai-tools/ai-prompt-builder.html');
     }
 
     document.addEventListener('keydown', function(e) {
@@ -641,6 +641,8 @@ function toggleTheme() {
 (function() {
     let currentMediaMode = 'image'; // 'image' | 'video'
     let detailDepth = 'ultra';      // 'ultra' | 'balanced' | 'clean'
+    let activePolishIndex = 0;
+    let heightRafId = null;
 
     const polishSuffixes = Object.freeze([
         "intricate surface detail, balanced composition, high dynamic range",
@@ -674,6 +676,15 @@ function toggleTheme() {
         [/\broshni\b/gi, "light rays"]
     ]);
 
+    function syncParentHeightSmooth() {
+        if (window.self === window.top || typeof window.__sendHeightToParent !== "function") return;
+        if (heightRafId) cancelAnimationFrame(heightRafId);
+        heightRafId = requestAnimationFrame(() => {
+            heightRafId = null;
+            window.__sendHeightToParent();
+        });
+    }
+
     function enhanceSubject(rawText, useHinglishBoost) {
         let out = rawText.trim();
         if (!useHinglishBoost) return out;
@@ -684,6 +695,7 @@ function toggleTheme() {
     }
 
     window.setMediaMode = function(mode) {
+        if (currentMediaMode === mode) return;
         currentMediaMode = mode;
         document.getElementById('modeImageBtn').classList.toggle('active', mode === 'image');
         document.getElementById('modeVideoBtn').classList.toggle('active', mode === 'video');
@@ -692,6 +704,11 @@ function toggleTheme() {
         document.getElementById('resultHeaderLabel').textContent = (mode === 'image')
             ? '✅ Master AI Image Prompt:'
             : '✅ Master AI Video Prompt:';
+        if (document.getElementById('subjectInput').value.trim()) {
+            buildPromptNow(false);
+        } else {
+            syncParentHeightSmooth();
+        }
     };
 
     window.setDetailDepth = function(depth) {
@@ -700,14 +717,14 @@ function toggleTheme() {
         document.getElementById('depthBalancedBtn').classList.toggle('active', depth === 'balanced');
         document.getElementById('depthCleanBtn').classList.toggle('active', depth === 'clean');
         if (document.getElementById('subjectInput').value.trim()) {
-            buildPromptNow();
+            buildPromptNow(false);
         }
     };
 
     window.surpriseRandomPrompt = function() {
         const subj = document.getElementById('subjectInput');
         subj.value = randomIdeas[Math.floor(Math.random() * randomIdeas.length)];
-        buildPromptNow();
+        buildPromptNow(true);
     };
 
     window.applyPreset = function(key) {
@@ -731,11 +748,16 @@ function toggleTheme() {
             }
         } else if (key === 'drone') {
             subj.value = 'misty mountain valley and winding river at sunrise';
-            if (currentMediaMode === 'video') {
-                setMediaMode('video');
-                document.getElementById('vidMotion').value = 'sweeping aerial drone orbit shot, gradual elevation gain';
-                document.getElementById('vidAction').value = 'gentle wind moving hair and fabric, subtle ambient motion, natural pacing';
+            if (currentMediaMode !== 'video') {
+                currentMediaMode = 'video';
+                document.getElementById('modeImageBtn').classList.remove('active');
+                document.getElementById('modeVideoBtn').classList.add('active');
+                document.getElementById('imageAttrGrid').style.display = 'none';
+                document.getElementById('videoAttrGrid').style.display = 'grid';
+                document.getElementById('resultHeaderLabel').textContent = '✅ Master AI Video Prompt:';
             }
+            document.getElementById('vidMotion').value = 'sweeping aerial drone orbit shot, gradual elevation gain';
+            document.getElementById('vidAction').value = 'gentle wind moving hair and fabric, subtle ambient motion, natural pacing';
         } else if (key === '3d') {
             subj.value = 'cute stylized character collectible toy standing on a clean desk';
             if (currentMediaMode === 'image') {
@@ -743,7 +765,7 @@ function toggleTheme() {
                 document.getElementById('imgLighting').value = 'soft diffused studio key light, clean catchlights, balanced exposure';
             }
         }
-        buildPromptNow();
+        buildPromptNow(true);
     };
 
     window.updatePromptStats = function() {
@@ -754,7 +776,7 @@ function toggleTheme() {
         document.getElementById('promptScoreTag').textContent = `Prompt Quality: ${score}/100 (${score >= 92 ? 'Studio Ready' : 'Good'})`;
     };
 
-    window.buildPromptNow = function() {
+    window.buildPromptNow = function(rotatePolish = false) {
         const rawSubj = document.getElementById('subjectInput').value.trim();
         if (!rawSubj) {
             alert('Please enter a subject or pick a preset first!');
@@ -762,9 +784,13 @@ function toggleTheme() {
             return;
         }
 
+        if (rotatePolish) {
+            activePolishIndex = (activePolishIndex + 1) % polishSuffixes.length;
+        }
+
         const useBoost = document.getElementById('hinglishBoostChk').checked;
         const subj = enhanceSubject(rawSubj, useBoost);
-        const polish = polishSuffixes[Math.floor(Math.random() * polishSuffixes.length)];
+        const polish = polishSuffixes[activePolishIndex];
         const engine = document.getElementById('targetEngineSelect').value;
         const negVal = document.getElementById('negativeOutput').value.trim();
         let finalPrompt = '';
@@ -806,13 +832,18 @@ function toggleTheme() {
             }
         }
 
-        document.getElementById('promptOutput').value = finalPrompt.trim();
-        updatePromptStats();
-        document.getElementById('result').style.display = 'block';
-
-        if (window.self !== window.top && typeof window.__sendHeightToParent === "function") {
-            setTimeout(window.__sendHeightToParent, 60);
+        const outEl = document.getElementById('promptOutput');
+        const nextVal = finalPrompt.trim();
+        if (outEl.value !== nextVal) {
+            outEl.value = nextVal;
         }
+        updatePromptStats();
+
+        const resEl = document.getElementById('result');
+        if (resEl.style.display !== 'block') {
+            resEl.style.display = 'block';
+        }
+        syncParentHeightSmooth();
     };
 
     window.copyMasterPrompt = function(btn) {
@@ -859,6 +890,7 @@ function toggleTheme() {
         document.getElementById('subjectInput').value = '';
         document.getElementById('promptOutput').value = '';
         document.getElementById('result').style.display = 'none';
+        syncParentHeightSmooth();
     };
 })();
 </script>
@@ -909,8 +941,8 @@ function toggleTheme() {
       if (!target) return;
 
       var currentUrl = window.location.href.split('?')[0];
-      var domainUrl = window.location.origin;
-      var rootPath = "https://theaihub-tools.github.io/all-tools/";
+      var domainUrl = "https://panchaltools.com";
+      var rootPath = "https://panchaltools.com/";
       var brandName = "AI Prompt Builder Pro (Image & Video) — The AI Hub Tools";
 
       var embedSnippet = '<div class="tool-embed-box" data-tool-url="' + currentUrl + '" data-height="660px" data-brand-name="' + brandName + '" data-brand-url="' + domainUrl + '"></div>\n' +
