@@ -18,18 +18,18 @@
     
     <!-- Open Graph / Social Sharing -->
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Free AI Text Humanizer & Smart Formatter Pro | The AI Hub Tools" />
+    <meta property="og:title" content="Free AI Text Humanizer & Smart Formatter Pro | PanchalTools" />
     <meta property="og:description" content="Transform robotic AI drafts into natural human writing, strip ChatGPT markdown symbols, and boost readability — 100% free & private." />
-    <meta property="og:url" content="https://theaihub-tools.github.io/all-tools/ai-tools/ai-text-humanizer.html" />
-    <meta property="og:image" content="https://theaihub-tools.github.io/all-tools/ai-tools/ai-text-humanizer-banner.jpg" />
+    <meta property="og:url" content="https://panchaltools.com/ai-tools/ai-text-humanizer.html" />
+    <meta property="og:image" content="https://panchaltools.com/ai-tools/ai-text-humanizer-banner.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Free AI Text Humanizer & Smart Formatter Pro | The AI Hub Tools" />
+    <meta name="twitter:title" content="Free AI Text Humanizer & Smart Formatter Pro | PanchalTools" />
     <meta name="twitter:description" content="Transform robotic AI drafts into natural human writing, strip ChatGPT markdown symbols, and boost readability — 100% free & private." />
-    <meta name="twitter:image" content="https://theaihub-tools.github.io/all-tools/ai-tools/ai-text-humanizer-banner.jpg" />
+    <meta name="twitter:image" content="https://panchaltools.com/ai-tools/ai-text-humanizer-banner.jpg" />
 
     <style>
         :root {
@@ -84,12 +84,12 @@
           user-select: auto !important;
         }
 
-        body { background: var(--bg-body); margin: 0; padding: 20px 10px; color: var(--text-body); transition: background 0.25s ease, color 0.25s ease; }
+        body { background: var(--bg-body); margin: 0; padding: 20px 10px; color: var(--text-body); overflow-anchor: none; }
         html.in-iframe-mode, html.in-iframe-mode body { padding: 8px !important; overflow: hidden !important; background: transparent !important; }
 
         .main-container { max-width: 850px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; }
 
-        .card { position: relative; background: var(--bg-card); max-width: 660px; width: 100%; padding: 24px; border-radius: 14px; box-shadow: var(--shadow-card); border: 1px solid var(--border-soft); text-align: center; margin-bottom: 30px; transition: background 0.25s ease; }
+        .card { position: relative; background: var(--bg-card); max-width: 660px; width: 100%; padding: 24px; border-radius: 14px; box-shadow: var(--shadow-card); border: 1px solid var(--border-soft); text-align: center; margin-bottom: 30px; contain: layout style; }
 
         .theme-toggle-btn {
             position: absolute;
@@ -106,7 +106,6 @@
             display: inline-flex;
             align-items: center;
             gap: 4px;
-            transition: 0.2s;
         }
         .theme-toggle-btn:hover { border-color: var(--accent); }
 
@@ -135,7 +134,6 @@
             font-weight: 700;
             color: var(--text-muted);
             cursor: pointer;
-            transition: 0.2s;
         }
         .mode-btn.active {
             background: var(--bg-card);
@@ -176,7 +174,6 @@
             line-height: 1.65;
             resize: vertical;
             outline: none;
-            transition: 0.2s;
         }
         .text-editor:focus { border-color: var(--accent); background: var(--bg-card); }
 
@@ -198,7 +195,6 @@
             font-weight: 600;
             color: var(--text-body);
             cursor: pointer;
-            transition: 0.15s;
         }
         .tool-pill:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
         .tool-pill:disabled { opacity: 0.45; cursor: not-allowed; }
@@ -214,10 +210,10 @@
         }
         input[type="range"] { width: 90px; accent-color: var(--accent); cursor: pointer; }
 
-        button.btn-calc { width: 100%; background: var(--accent); color: white; border: none; border-radius: 8px; padding: 12px; font-size: 15px; font-weight: bold; cursor: pointer; transition: 0.2s; }
+        button.btn-calc { width: 100%; background: var(--accent); color: white; border: none; border-radius: 8px; padding: 12px; font-size: 15px; font-weight: bold; cursor: pointer; }
         button.btn-calc:hover { background: var(--accent-hover); }
 
-        #result { display: none; margin-top: 20px; padding: 16px; background: var(--bg-result); border: 1px solid var(--border-accent); border-radius: 10px; text-align: left; }
+        #result { display: none; margin-top: 20px; padding: 16px; background: var(--bg-result); border: 1px solid var(--border-accent); border-radius: 10px; text-align: left; contain: layout style; }
         .res-title { font-size: 13px; color: var(--accent); font-weight: bold; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px; }
 
         .output-editor {
@@ -249,6 +245,7 @@
             font-size: 14px;
             line-height: 1.7;
             white-space: pre-wrap;
+            overflow-anchor: none;
         }
         .hl-human {
             background: rgba(56, 161, 105, 0.22);
@@ -302,7 +299,6 @@
             font-size: 13px;
             font-weight: 700;
             color: #ffffff;
-            transition: 0.2s;
         }
         .btn-copy-primary:hover { background: #2f855a; }
         .btn-share-mini {
@@ -316,7 +312,6 @@
             font-size: 11px;
             font-weight: 700;
             color: var(--text-body);
-            transition: 0.2s;
         }
         .btn-share-mini:hover { background: var(--bg-subtle); }
 
@@ -363,9 +358,8 @@
             text-decoration: none;
             border: none;
             cursor: pointer;
-            transition: opacity 0.2s ease, transform 0.1s ease;
         }
-        .share-btn:hover { opacity: 0.9; transform: translateY(-1px); }
+        .share-btn:hover { opacity: 0.92; }
         .share-whatsapp { background-color: #25D366; }
         .share-facebook { background-color: #1877F2; }
         .share-twitter { background-color: #000000; }
@@ -509,8 +503,8 @@
 
     <!-- SEO Content Section -->
     <section class="content-section">
-        <h2>Free AI Text Humanizer & Smart Formatter Pro — The AI Hub Tools</h2>
-        <p>The free Online AI Text Humanizer & Smart Formatter Pro by The AI Hub Tools transforms stiff, repetitive AI-generated drafts from ChatGPT, Gemini, or Claude into authentic, natural-sounding human writing. It eliminates over 150 robotic filler phrases, converts passive constructions to active voice, introduces natural contractions, varies sentence burstiness, and strips messy Markdown symbols in one click—100% privately inside your browser.</p>
+        <h2>Free AI Text Humanizer & Smart Formatter Pro — PanchalTools</h2>
+        <p>The free Online AI Text Humanizer & Smart Formatter Pro by PanchalTools transforms stiff, repetitive AI-generated drafts from ChatGPT, Gemini, or Claude into authentic, natural-sounding human writing. It eliminates over 150 robotic filler phrases, converts passive constructions to active voice, introduces natural contractions, varies sentence burstiness, and strips messy Markdown symbols in one click—100% privately inside your browser.</p>
         
         <h3>How to Use This Tool</h3>
         <ol>
@@ -547,7 +541,7 @@
 
 <footer>
     <p style="margin: 0 0 10px 0;">
-        &copy; 2026 <strong>The AI Hub Tools</strong>. All rights reserved.
+        &copy; 2026 <strong>PanchalTools</strong>. All rights reserved.
     </p>
     <p style="margin: 0;">
         <a href="../index.html" style="color: #007bff; text-decoration: none; margin: 0 8px;">Home</a> | 
@@ -561,16 +555,18 @@
 <!-- Dark / Light Mode & Maximum Anti-Hack Defense Shield -->
 <script>
 (function(){
-    if (localStorage.getItem('aihub_theme') === 'dark') {
-        document.body.classList.add('dark-mode');
-        const btn = document.getElementById('themeToggleBtn');
-        if (btn) btn.textContent = '☀️ Light';
-    }
+    try {
+        if (localStorage.getItem('aihub_theme') === 'dark') {
+            document.body.classList.add('dark-mode');
+            const btn = document.getElementById('themeToggleBtn');
+            if (btn) btn.textContent = '☀️ Light';
+        }
+    } catch (e) {}
 
-    const allowedHosts = ['theaihub-tools.github.io', 'localhost', '127.0.0.1', ''];
+    const allowedHosts = ['panchaltools.com', 'www.panchaltools.com', 'theaihub-tools.github.io', 'localhost', '127.0.0.1', ''];
     const currentHost = window.location.hostname;
-    if (currentHost && !allowedHosts.includes(currentHost) && !currentHost.endsWith('.github.io')) {
-        window.location.replace('https://theaihub-tools.github.io/all-tools/ai-tools/ai-text-humanizer.html');
+    if (currentHost && !allowedHosts.includes(currentHost) && !currentHost.endsWith('.github.io') && !currentHost.endsWith('.panchaltools.com')) {
+        window.location.replace('https://panchaltools.com/ai-tools/ai-text-humanizer.html');
     }
 
     document.addEventListener('keydown', function(e) {
@@ -578,7 +574,7 @@
             e.key === 'F12' ||
             (e.ctrlKey && e.shiftKey && ['I', 'J', 'C', 'K'].includes(e.key.toUpperCase())) ||
             (e.ctrlKey && ['U', 'S'].includes(e.key.toUpperCase())) ||
-            (e.metaKey && e.altKey && ['I', 'J', 'U'].includes(e.key.toUpperCase()))
+            (e.metaKey && e.altKey && ['I', 'J', 'U', 'C'].includes(e.key.toUpperCase()))
         ) {
             e.preventDefault();
             return false;
@@ -589,8 +585,8 @@
 function toggleTheme() {
     const isDark = document.body.classList.toggle('dark-mode');
     const btn = document.getElementById('themeToggleBtn');
-    btn.textContent = isDark ? '☀️ Light' : '🌙 Dark';
-    localStorage.setItem('aihub_theme', isDark ? 'dark' : 'light');
+    if (btn) btn.textContent = isDark ? '☀️ Light' : '🌙 Dark';
+    try { localStorage.setItem('aihub_theme', isDark ? 'dark' : 'light'); } catch (e) {}
 }
 </script>
 
@@ -611,9 +607,26 @@ function toggleTheme() {
     const levelLabel = document.getElementById('levelLabel');
     const textFileInput = document.getElementById('textFileInput');
 
+    function setTextIfChanged(el, nextVal) {
+        if (!el) return;
+        const s = String(nextVal);
+        if (el.textContent !== s) el.textContent = s;
+    }
+
+    function setValueIfChanged(el, nextVal) {
+        if (!el) return;
+        const s = String(nextVal);
+        if (el.value !== s) el.value = s;
+    }
+
+    function setClassIfChanged(el, nextCls) {
+        if (!el) return;
+        if (el.className !== nextCls) el.className = nextCls;
+    }
+
     levelSlider.addEventListener('input', () => {
         const names = { '1': 'Light', '2': 'Balanced', '3': 'Deep' };
-        levelLabel.textContent = names[levelSlider.value] || 'Deep';
+        setTextIfChanged(levelLabel, names[levelSlider.value] || 'Deep');
     });
 
     textFileInput.addEventListener('change', (e) => {
@@ -621,7 +634,7 @@ function toggleTheme() {
         if (!file) return;
         const reader = new FileReader();
         reader.onload = (ev) => {
-            inputEl.value = ev.target.result || '';
+            setValueIfChanged(inputEl, ev.target.result || '');
             analyzeInputText();
         };
         reader.readAsText(file);
@@ -682,17 +695,17 @@ function toggleTheme() {
     ]);
 
     window.setToneMode = function(mode, btn) {
+        if (toneMode === mode) return;
         toneMode = mode;
-        btn.parentElement.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
+        btn.parentElement.querySelectorAll('.mode-btn').forEach(b => b.classList.toggle('active', b === btn));
     };
 
     window.analyzeInputText = function() {
         const text = inputEl.value.trim();
         const badge = document.getElementById('inputAiBadge');
         if (!text) {
-            badge.textContent = 'AI Pattern: Waiting...';
-            badge.className = 'score-badge';
+            setTextIfChanged(badge, 'AI Pattern: Waiting...');
+            setClassIfChanged(badge, 'score-badge');
             return;
         }
 
@@ -707,14 +720,14 @@ function toggleTheme() {
         const density = Math.min(99, Math.round((aiHits / Math.max(12, words)) * 420) + (aiHits > 0 ? 28 : 8));
 
         if (density >= 55) {
-            badge.textContent = `⚠️ High AI Pattern (${density}%)`;
-            badge.className = 'score-badge high-ai';
+            setTextIfChanged(badge, `⚠️ High AI Pattern (${density}%)`);
+            setClassIfChanged(badge, 'score-badge high-ai');
         } else if (density >= 28) {
-            badge.textContent = `🤖 Moderate AI (${density}%)`;
-            badge.className = 'score-badge med-ai';
+            setTextIfChanged(badge, `🤖 Moderate AI (${density}%)`);
+            setClassIfChanged(badge, 'score-badge med-ai');
         } else {
-            badge.textContent = `✅ Low AI / Natural (${density}%)`;
-            badge.className = 'score-badge human-ok';
+            setTextIfChanged(badge, `✅ Low AI / Natural (${density}%)`);
+            setClassIfChanged(badge, 'score-badge human-ok');
         }
     };
 
@@ -757,7 +770,7 @@ function toggleTheme() {
 
         if ('speechSynthesis' in window) window.speechSynthesis.cancel();
         isSpeaking = false;
-        document.getElementById('speakBtn').textContent = '🔊 Listen';
+        setTextIfChanged(document.getElementById('speakBtn'), '🔊 Listen');
 
         const level = parseInt(levelSlider.value, 10);
         let text = cleanRawMarkdown(raw);
@@ -809,18 +822,19 @@ function toggleTheme() {
         plainOutput = plainOutput.replace(/,\s*,/g, ',').replace(/\s+\./g, '.').replace(/\n{3,}/g, '\n\n').trim();
         lastDiffHtml = diffHtml.replace(/,\s*,/g, ',').replace(/\s+\./g, '.').trim();
 
-        outputEl.value = plainOutput;
+        setValueIfChanged(outputEl, plainOutput);
         diffBox.innerHTML = lastDiffHtml;
         outputEditedManually = false;
         undoStack = [];
         document.getElementById('undoOutBtn').disabled = true;
 
         const humanScore = Math.min(99, 90 + Math.min(9, upgradeCount + level * 2));
-        document.getElementById('outputHumanBadge').textContent = `${humanScore}% Human`;
-        document.getElementById('changesCountStat').textContent = upgradeCount;
+        setTextIfChanged(document.getElementById('outputHumanBadge'), `${humanScore}% Human`);
+        setTextIfChanged(document.getElementById('changesCountStat'), String(upgradeCount));
 
         updateOutputStats();
-        document.getElementById('result').style.display = 'block';
+        const resEl = document.getElementById('result');
+        if (resEl && resEl.style.display !== 'block') resEl.style.display = 'block';
 
         if (window.self !== window.top && typeof window.__sendHeightToParent === "function") {
             setTimeout(window.__sendHeightToParent, 60);
@@ -840,7 +854,7 @@ function toggleTheme() {
 
     window.undoOutputEdit = function() {
         if (undoStack.length === 0) return;
-        outputEl.value = undoStack.pop();
+        setValueIfChanged(outputEl, undoStack.pop());
         outputEditedManually = true;
         document.getElementById('undoOutBtn').disabled = undoStack.length === 0;
         updateOutputStats();
@@ -851,7 +865,7 @@ function toggleTheme() {
         const btn = document.getElementById('diffToggleBtn');
         if (showingDiff) {
             if (outputEditedManually) {
-                diffBox.textContent = outputEl.value;
+                setTextIfChanged(diffBox, outputEl.value);
             } else {
                 diffBox.innerHTML = lastDiffHtml;
             }
@@ -868,7 +882,7 @@ function toggleTheme() {
     window.stripMarkdownFormat = function() {
         pushUndo();
         if (showingDiff) toggleHighlightDiff();
-        outputEl.value = cleanRawMarkdown(outputEl.value);
+        setValueIfChanged(outputEl, cleanRawMarkdown(outputEl.value));
         outputEditedManually = true;
         updateOutputStats();
     };
@@ -883,7 +897,7 @@ function toggleTheme() {
         for (let i = 0; i < sentences.length; i += 2) {
             chunks.push(sentences.slice(i, i + 2).join(' ').trim());
         }
-        outputEl.value = chunks.join('\n\n');
+        setValueIfChanged(outputEl, chunks.join('\n\n'));
         outputEditedManually = true;
         updateOutputStats();
     };
@@ -891,12 +905,15 @@ function toggleTheme() {
     window.fixSpacingPunctuation = function() {
         pushUndo();
         if (showingDiff) toggleHighlightDiff();
-        outputEl.value = outputEl.value
-            .replace(/[ \t]+/g, ' ')
-            .replace(/\s+([.,!?;:])/g, '$1')
-            .replace(/([.,!?;:])([A-Za-z])/g, '$1 $2')
-            .replace(/(^\s*\w|[.!?]\s+\w)/g, c => c.toUpperCase())
-            .trim();
+        setValueIfChanged(
+            outputEl,
+            outputEl.value
+                .replace(/[ \t]+/g, ' ')
+                .replace(/\s+([.,!?;:])/g, '$1')
+                .replace(/([.,!?;:])([A-Za-z])/g, '$1 $2')
+                .replace(/(^\s*\w|[.!?]\s+\w)/g, c => c.toUpperCase())
+                .trim()
+        );
         outputEditedManually = true;
         updateOutputStats();
     };
@@ -905,7 +922,7 @@ function toggleTheme() {
         pushUndo();
         if (showingDiff) toggleHighlightDiff();
         const lines = outputEl.value.split('\n').map(l => l.trim()).filter(Boolean);
-        outputEl.value = lines.map(l => l.startsWith('•') ? l : `• ${l.replace(/^[-*]\s*/, '')}`).join('\n');
+        setValueIfChanged(outputEl, lines.map(l => l.startsWith('•') ? l : `• ${l.replace(/^[-*]\s*/, '')}`).join('\n'));
         outputEditedManually = true;
         updateOutputStats();
     };
@@ -916,21 +933,21 @@ function toggleTheme() {
         const sentences = text ? (text.match(/[.!?]+/g) || []).length || 1 : 0;
         const avgWordsPerSentence = words / Math.max(1, sentences);
 
-        document.getElementById('outWordsStat').textContent = words;
+        setTextIfChanged(document.getElementById('outWordsStat'), String(words));
         const readSec = Math.max(1, Math.round((words / 220) * 60));
-        document.getElementById('outReadTimeStat').textContent = readSec >= 60 ? `${Math.round(readSec / 60)}m` : `${readSec}s`;
+        setTextIfChanged(document.getElementById('outReadTimeStat'), readSec >= 60 ? `${Math.round(readSec / 60)}m` : `${readSec}s`);
 
         let grade = 'Easy';
         if (avgWordsPerSentence > 22) grade = 'Complex';
         else if (avgWordsPerSentence > 15) grade = 'Medium';
-        document.getElementById('gradeStat').textContent = words === 0 ? '-' : grade;
+        setTextIfChanged(document.getElementById('gradeStat'), words === 0 ? '-' : grade);
     };
 
     window.pasteFromClipboard = async function() {
         try {
             const clip = await navigator.clipboard.readText();
             if (clip) {
-                inputEl.value = clip;
+                setValueIfChanged(inputEl, clip);
                 analyzeInputText();
             }
         } catch (e) {
@@ -939,7 +956,10 @@ function toggleTheme() {
     };
 
     window.loadSampleAIText = function() {
-        inputEl.value = "In today's fast-paced digital landscape, it is crucial to delve into how artificial intelligence plays a vital role in modern content creation. Furthermore, businesses that utilize these comprehensive tools can seamlessly embark on a journey toward higher productivity. Moreover, it is worth noting that a robust strategy serves as a testament to long-term success. In conclusion, leveraging innovation is a true game-changer.";
+        setValueIfChanged(
+            inputEl,
+            "In today's fast-paced digital landscape, it is crucial to delve into how artificial intelligence plays a vital role in modern content creation. Furthermore, businesses that utilize these comprehensive tools can seamlessly embark on a journey toward higher productivity. Moreover, it is worth noting that a robust strategy serves as a testament to long-term success. In conclusion, leveraging innovation is a true game-changer."
+        );
         analyzeInputText();
     };
 
@@ -958,7 +978,7 @@ function toggleTheme() {
         if (isSpeaking) {
             window.speechSynthesis.cancel();
             isSpeaking = false;
-            btn.textContent = '🔊 Listen';
+            setTextIfChanged(btn, '🔊 Listen');
             return;
         }
         const text = outputEl.value.trim();
@@ -968,10 +988,10 @@ function toggleTheme() {
         utterance.lang = 'en-US';
         utterance.onend = () => {
             isSpeaking = false;
-            btn.textContent = '🔊 Listen';
+            setTextIfChanged(btn, '🔊 Listen');
         };
         isSpeaking = true;
-        btn.textContent = '⏹️ Stop';
+        setTextIfChanged(btn, '⏹️ Stop');
         window.speechSynthesis.speak(utterance);
     };
 
@@ -1015,7 +1035,8 @@ function toggleTheme() {
         outputEl.style.display = 'block';
         document.getElementById('diffToggleBtn').classList.remove('active');
         analyzeInputText();
-        document.getElementById('result').style.display = 'none';
+        const resEl = document.getElementById('result');
+        if (resEl && resEl.style.display !== 'none') resEl.style.display = 'none';
     };
 })();
 </script>
@@ -1067,8 +1088,8 @@ function toggleTheme() {
 
       var currentUrl = window.location.href.split('?')[0];
       var domainUrl = window.location.origin;
-      var rootPath = "https://theaihub-tools.github.io/all-tools/";
-      var brandName = "AI Text Humanizer & Formatter Pro — The AI Hub Tools";
+      var rootPath = "https://panchaltools.com/";
+      var brandName = "AI Text Humanizer & Formatter Pro — PanchalTools";
 
       var embedSnippet = '<div class="tool-embed-box" data-tool-url="' + currentUrl + '" data-height="660px" data-brand-name="' + brandName + '" data-brand-url="' + domainUrl + '"></div>\n' +
                          '<script src="' + rootPath + 'iframe.js" defer><\/script>';
@@ -1077,7 +1098,7 @@ function toggleTheme() {
         '<div style="margin-top: 25px; padding: 14px; border: 1px dashed var(--border-color); border-radius: 8px; background: var(--bg-subtle); font-family: inherit; text-align: left;">' +
           '<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">' +
             '<strong style="font-size: 13px; color: var(--text-main);">💻 Embed this tool on your website:</strong>' +
-            '<button id="autoCopyBtn" style="padding: 6px 12px; background: var(--accent); color: #fff; border: none; border-radius: 6px; cursor: pointer; font-size: 12px; font-weight: 600; transition: 0.2s;">Copy Embed Code</button>' +
+            '<button id="autoCopyBtn" style="padding: 6px 12px; background: var(--accent); color: #fff; border: none; border-radius: 6px; cursor: pointer; font-size: 12px; font-weight: 600;">Copy Embed Code</button>' +
           '</div>' +
           '<textarea id="autoEmbedText" readonly style="width: 100%; height: 65px; font-size: 12px; font-family: monospace; padding: 8px; border: 1px solid var(--border-color); border-radius: 6px; resize: none; background: var(--bg-card); box-sizing: border-box; color: var(--text-muted);">' + 
             embedSnippet + 
