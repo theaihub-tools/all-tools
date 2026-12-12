@@ -18,18 +18,18 @@
 
     <!-- Open Graph / Social Sharing -->
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Free AI Text to Speech Natural Voice Generator Pro Online | The AI Hub Tools" />
+    <meta property="og:title" content="Free AI Text to Speech Natural Voice Generator Pro Online | PanchalTools" />
     <meta property="og:description" content="Turn text into natural spoken voice with speed and pitch controls, long-text smart queue, multi-slot drafts, pause/resume, and Hindi & English voice options free in your browser." />
-    <meta property="og:url" content="https://theaihub-tools.github.io/all-tools/ai-tools/ai-text-to-speech.html" />
-    <meta property="og:image" content="https://theaihub-tools.github.io/all-tools/ai-tools/ai-text-to-speech-banner.jpg" />
+    <meta property="og:url" content="https://panchaltools.com/ai-tools/ai-text-to-speech.html" />
+    <meta property="og:image" content="https://panchaltools.com/ai-tools/ai-text-to-speech-banner.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Free AI Text to Speech Natural Voice Generator Online | The AI Hub Tools" />
+    <meta name="twitter:title" content="Free AI Text to Speech Natural Voice Generator Online | PanchalTools" />
     <meta name="twitter:description" content="Turn text into natural spoken voice with speed and pitch controls, pause/resume, and Hindi & English voice options free in your browser." />
-    <meta name="twitter:image" content="https://theaihub-tools.github.io/all-tools/ai-tools/ai-text-to-speech-banner.jpg" />
+    <meta name="twitter:image" content="https://panchaltools.com/ai-tools/ai-text-to-speech-banner.jpg" />
 
     <style>
         :root {
@@ -84,12 +84,12 @@
           user-select: auto !important;
         }
 
-        body { background: var(--bg-body); margin: 0; padding: 20px 10px; color: var(--text-body); transition: background 0.25s ease, color 0.25s ease; }
+        body { background: var(--bg-body); margin: 0; padding: 20px 10px; color: var(--text-body); overflow-anchor: none; }
         html.in-iframe-mode, html.in-iframe-mode body { padding: 8px !important; overflow: hidden !important; background: transparent !important; }
 
         .main-container { max-width: 850px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; }
 
-        .card { position: relative; background: var(--bg-card); max-width: 640px; width: 100%; padding: 24px; border-radius: 14px; box-shadow: var(--shadow-card); border: 1px solid var(--border-soft); text-align: center; margin-bottom: 30px; transition: background 0.25s ease; }
+        .card { position: relative; background: var(--bg-card); max-width: 640px; width: 100%; padding: 24px; border-radius: 14px; box-shadow: var(--shadow-card); border: 1px solid var(--border-soft); text-align: center; margin-bottom: 30px; contain: layout style; }
 
         .theme-toggle-btn {
             position: absolute;
@@ -106,7 +106,6 @@
             display: inline-flex;
             align-items: center;
             gap: 4px;
-            transition: 0.2s;
         }
         .theme-toggle-btn:hover { border-color: var(--accent); }
 
@@ -144,7 +143,6 @@
             font-weight: 600;
             color: var(--text-muted);
             cursor: pointer;
-            transition: 0.2s;
         }
         .mode-btn.active {
             background: var(--bg-card);
@@ -207,7 +205,7 @@
             gap: 8px;
             flex-wrap: wrap;
         }
-        button.btn-calc { flex: 2; min-width: 170px; background: var(--accent); color: white; border: none; border-radius: 8px; padding: 12px; font-size: 15px; font-weight: bold; cursor: pointer; transition: 0.2s; }
+        button.btn-calc { flex: 2; min-width: 170px; background: var(--accent); color: white; border: none; border-radius: 8px; padding: 12px; font-size: 15px; font-weight: bold; cursor: pointer; }
         button.btn-calc:hover { background: var(--accent-hover); }
         button.btn-calc.speaking { background: #dc2626; }
 
@@ -222,12 +220,11 @@
             font-size: 13px;
             font-weight: 700;
             cursor: pointer;
-            transition: 0.2s;
         }
         button.btn-secondary-ctrl:hover:not(:disabled) { background: #b45309; }
         button.btn-secondary-ctrl:disabled { background: #64748b; opacity: 0.6; cursor: not-allowed; }
 
-        #result { display: none; margin-top: 20px; padding: 16px; background: var(--bg-result); border: 1px solid var(--border-accent); border-radius: 10px; text-align: left; }
+        #result { display: none; margin-top: 20px; padding: 16px; background: var(--bg-result); border: 1px solid var(--border-accent); border-radius: 10px; text-align: left; contain: layout style; }
         .res-title { font-size: 13px; color: var(--accent); font-weight: bold; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px; }
 
         .status-banner {
@@ -256,7 +253,6 @@
             width: 0%;
             height: 100%;
             background: var(--accent);
-            transition: width 0.25s ease;
         }
 
         .tool-pill {
@@ -268,7 +264,6 @@
             font-weight: 600;
             color: var(--text-body);
             cursor: pointer;
-            transition: 0.15s;
         }
         .tool-pill:hover { border-color: var(--accent); }
         .tool-pill.active { background: var(--accent); color: #ffffff; border-color: var(--accent); }
@@ -306,7 +301,6 @@
             font-size: 13px;
             font-weight: 700;
             color: #ffffff;
-            transition: 0.2s;
         }
         .btn-download:hover { background: #2f855a; }
         .btn-share-mini {
@@ -320,7 +314,6 @@
             font-size: 12px;
             font-weight: 600;
             color: var(--text-body);
-            transition: 0.2s;
         }
         .btn-share-mini:hover { background: var(--bg-subtle); }
 
@@ -367,9 +360,8 @@
             text-decoration: none;
             border: none;
             cursor: pointer;
-            transition: opacity 0.2s ease, transform 0.1s ease;
         }
-        .share-btn:hover { opacity: 0.9; transform: translateY(-1px); }
+        .share-btn:hover { opacity: 0.92; }
         .share-whatsapp { background-color: #25D366; }
         .share-facebook { background-color: #1877F2; }
         .share-twitter { background-color: #000000; }
@@ -516,8 +508,8 @@
 
     <!-- SEO Content Section -->
     <section class="content-section">
-        <h2>Free AI Text to Speech Natural Voice Generator — The AI Hub Tools</h2>
-        <p>The free Online AI Text to Speech Natural Voice Generator by The AI Hub Tools converts written text into spoken audio directly inside your browser. Choose from available device/browser voices, organize multiple script drafts, add natural pauses, adjust speed and pitch, process long scripts smoothly in chunks, pause or resume anytime, and export your script as a .TXT file.</p>
+        <h2>Free AI Text to Speech Natural Voice Generator — PanchalTools</h2>
+        <p>The free Online AI Text to Speech Natural Voice Generator by PanchalTools converts written text into spoken audio directly inside your browser. Choose from available device/browser voices, organize multiple script drafts, add natural pauses, adjust speed and pitch, process long scripts smoothly in chunks, pause or resume anytime, and export your script as a .TXT file.</p>
 
         <h3>How to Use This Tool</h3>
         <ol>
@@ -546,7 +538,7 @@
 
 <footer>
     <p style="margin: 0 0 10px 0;">
-        &copy; 2026 <strong>The AI Hub Tools</strong>. All rights reserved.
+        &copy; 2026 <strong>PanchalTools</strong>. All rights reserved.
     </p>
     <p style="margin: 0;">
         <a href="../index.html" style="color: #007bff; text-decoration: none; margin: 0 8px;">Home</a> |
@@ -562,16 +554,18 @@
 (function(){
     'use strict';
 
-    if (localStorage.getItem('aihub_theme') === 'dark') {
-        document.body.classList.add('dark-mode');
-        const btn = document.getElementById('themeToggleBtn');
-        if (btn) btn.textContent = '☀️ Light';
-    }
+    try {
+        if (localStorage.getItem('aihub_theme') === 'dark') {
+            document.body.classList.add('dark-mode');
+            const btn = document.getElementById('themeToggleBtn');
+            if (btn) btn.textContent = '☀️ Light';
+        }
+    } catch (e) {}
 
-    const allowedHosts = ['theaihub-tools.github.io', 'localhost', '127.0.0.1', ''];
+    const allowedHosts = ['panchaltools.com', 'www.panchaltools.com', 'theaihub-tools.github.io', 'localhost', '127.0.0.1', ''];
     const currentHost = window.location.hostname;
-    if (currentHost && !allowedHosts.includes(currentHost) && !currentHost.endsWith('.github.io')) {
-        window.location.replace('https://theaihub-tools.github.io/all-tools/ai-tools/ai-text-to-speech.html');
+    if (currentHost && !allowedHosts.includes(currentHost) && !currentHost.endsWith('.github.io') && !currentHost.endsWith('.panchaltools.com')) {
+        window.location.replace('https://panchaltools.com/ai-tools/ai-text-to-speech.html');
     }
 
     document.addEventListener('keydown', function(e) {
@@ -598,8 +592,8 @@
 function toggleTheme() {
     const isDark = document.body.classList.toggle('dark-mode');
     const btn = document.getElementById('themeToggleBtn');
-    btn.textContent = isDark ? '☀️ Light' : '🌙 Dark';
-    localStorage.setItem('aihub_theme', isDark ? 'dark' : 'light');
+    if (btn) btn.textContent = isDark ? '☀️ Light' : '🌙 Dark';
+    try { localStorage.setItem('aihub_theme', isDark ? 'dark' : 'light'); } catch (e) {}
 }
 </script>
 
@@ -629,10 +623,22 @@ function toggleTheme() {
     const draftNoteText = document.getElementById('draftNoteText');
 
     const samples = {
-        english: "Welcome to The AI Hub Tools. Convert any text into clear, natural speech right in your browser with speed and pitch controls.",
-        hindi: "द एआई हब टूल्स में आपका स्वागत है। यहाँ आप अपने टेक्स्ट को स्पष्ट और स्वाभाविक आवाज़ में सुन सकते हैं।",
+        english: "Welcome to PanchalTools. Convert any text into clear, natural speech right in your browser with speed and pitch controls.",
+        hindi: "पंचल टूल्स में आपका स्वागत है। यहाँ आप अपने टेक्स्ट को स्पष्ट और स्वाभाविक आवाज़ में सुन सकते हैं।",
         story: "Every great creator starts with a simple idea. Speak your words clearly, keep your pace steady, and turn everyday thoughts into engaging stories."
     };
+
+    function setTextIfChanged(el, nextVal) {
+        if (!el) return;
+        const s = String(nextVal);
+        if (el.textContent !== s) el.textContent = s;
+    }
+
+    function setValueIfChanged(el, nextVal) {
+        if (!el) return;
+        const s = String(nextVal);
+        if (el.value !== s) el.value = s;
+    }
 
     function getSlotsStore() {
         try {
@@ -657,11 +663,11 @@ function toggleTheme() {
         });
         const store = getSlotsStore();
         if (store[slotNum] !== undefined) {
-            ttsInput.value = store[slotNum];
+            setValueIfChanged(ttsInput, store[slotNum]);
             updateTtsStats();
-            draftNoteText.textContent = `📂 Loaded Script ${slotNum}`;
+            setTextIfChanged(draftNoteText, `📂 Loaded Script ${slotNum}`);
         } else {
-            draftNoteText.textContent = `📝 Script ${slotNum} selected`;
+            setTextIfChanged(draftNoteText, `📝 Script ${slotNum} selected`);
         }
     };
 
@@ -669,7 +675,7 @@ function toggleTheme() {
         const store = getSlotsStore();
         store[activeScriptSlot] = ttsInput.value || '';
         setSlotsStore(store);
-        draftNoteText.textContent = `💾 Saved to Script ${activeScriptSlot}`;
+        setTextIfChanged(draftNoteText, `💾 Saved to Script ${activeScriptSlot}`);
     };
 
     function autoSelectMatchingVoice(langPrefix) {
@@ -709,32 +715,31 @@ function toggleTheme() {
     }
 
     window.cleanSpacingForSpeech = function() {
-        ttsInput.value = (ttsInput.value || '').replace(/[ \t]+/g, ' ').replace(/\n{3,}/g, '\n\n').trim();
+        setValueIfChanged(ttsInput, (ttsInput.value || '').replace(/[ \t]+/g, ' ').replace(/\n{3,}/g, '\n\n').trim());
         onTextChange();
     };
 
     window.stripEmojisForSpeech = function() {
-        ttsInput.value = (ttsInput.value || '').replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu, '').replace(/[ \t]{2,}/g, ' ').trim();
+        setValueIfChanged(ttsInput, (ttsInput.value || '').replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu, '').replace(/[ \t]{2,}/g, ' ').trim());
         onTextChange();
     };
 
     window.applyIntelligentPacing = function() {
         const txt = (ttsInput.value || '').replace(/\s+/g, ' ').trim();
         if (!txt) return;
-        ttsInput.value = txt.replace(/([,;])\s*/g, '$1 ');
+        setValueIfChanged(ttsInput, txt.replace(/([,;])\s*/g, '$1 '));
         onTextChange();
     };
 
     window.insertSpeechPause = function(token) {
         const cur = ttsInput.value || '';
-        ttsInput.value = cur ? (cur.trimEnd() + token) : token.trim();
+        setValueIfChanged(ttsInput, cur ? (cur.trimEnd() + token) : token.trim());
         onTextChange();
     };
 
     window.loadSampleText = function(key, btn) {
-        document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
-        if (btn) btn.classList.add('active');
-        ttsInput.value = samples[key] || samples.english;
+        document.querySelectorAll('.mode-btn').forEach(b => b.classList.toggle('active', b === btn));
+        setValueIfChanged(ttsInput, samples[key] || samples.english);
         if (key === 'hindi') autoSelectMatchingVoice('hi');
         else autoSelectMatchingVoice('en');
         onTextChange();
@@ -751,9 +756,13 @@ function toggleTheme() {
             ? voices.filter(v => v.name.toLowerCase().includes(query) || v.lang.toLowerCase().includes(query))
             : voices;
 
-        voiceSelect.innerHTML = '';
+        const frag = document.createDocumentFragment();
         if (!filtered.length) {
-            voiceSelect.innerHTML = '<option value="">Default System Voice</option>';
+            const opt = document.createElement('option');
+            opt.value = '';
+            opt.textContent = 'Default System Voice';
+            frag.appendChild(opt);
+            voiceSelect.replaceChildren(frag);
             return;
         }
 
@@ -763,8 +772,9 @@ function toggleTheme() {
             opt.value = String(realIndex);
             opt.textContent = `${v.name} (${v.lang})${v.default ? ' • Default' : ''}`;
             if (idx === 0) opt.selected = true;
-            voiceSelect.appendChild(opt);
+            frag.appendChild(opt);
         });
+        voiceSelect.replaceChildren(frag);
     };
 
     if (synth) {
@@ -785,10 +795,13 @@ function toggleTheme() {
         const estSec = Math.max(1, Math.round(baseSeconds / rate));
         const chunks = splitIntoChunks(text);
 
-        document.getElementById('ttsWords').textContent = String(words);
-        document.getElementById('ttsChars').textContent = String(chars);
-        document.getElementById('ttsEstTime').textContent = words === 0 ? '0s' : (estSec >= 60 ? Math.round(estSec / 60) + 'm ' + (estSec % 60) + 's' : estSec + 's');
-        document.getElementById('ttsChunks').textContent = String(chunks.length);
+        setTextIfChanged(document.getElementById('ttsWords'), String(words));
+        setTextIfChanged(document.getElementById('ttsChars'), String(chars));
+        setTextIfChanged(
+            document.getElementById('ttsEstTime'),
+            words === 0 ? '0s' : (estSec >= 60 ? Math.round(estSec / 60) + 'm ' + (estSec % 60) + 's' : estSec + 's')
+        );
+        setTextIfChanged(document.getElementById('ttsChunks'), String(chunks.length));
     };
 
     window.onTextChange = function() {
@@ -798,7 +811,7 @@ function toggleTheme() {
             const store = getSlotsStore();
             store[activeScriptSlot] = ttsInput.value || '';
             setSlotsStore(store);
-            draftNoteText.textContent = `💾 Auto-saved (Script ${activeScriptSlot})`;
+            setTextIfChanged(draftNoteText, `💾 Auto-saved (Script ${activeScriptSlot})`);
         } catch (e) {}
     };
 
@@ -806,13 +819,14 @@ function toggleTheme() {
         if (!isSpeakingQueue || currentChunkIdx >= speechChunks.length) {
             isSpeakingQueue = false;
             isPaused = false;
-            speakBtn.textContent = '🔊 Speak Text';
+            setTextIfChanged(speakBtn, '🔊 Speak Text');
             speakBtn.classList.remove('speaking');
             pauseBtn.disabled = true;
-            pauseBtn.textContent = '⏸ Pause';
+            setTextIfChanged(pauseBtn, '⏸ Pause');
             stopBtn.disabled = true;
-            speechProgressBar.style.width = speechChunks.length > 0 ? '100%' : '0%';
-            speechStatusText.textContent = '✅ Finished speaking';
+            const endPct = speechChunks.length > 0 ? '100%' : '0%';
+            if (speechProgressBar.style.width !== endPct) speechProgressBar.style.width = endPct;
+            setTextIfChanged(speechStatusText, '✅ Finished speaking');
             return;
         }
 
@@ -829,8 +843,8 @@ function toggleTheme() {
         utter.pitch = parseFloat(document.getElementById('pitchRange').value) || 1.0;
 
         const pct = Math.round(((currentChunkIdx + 1) / speechChunks.length) * 100);
-        speechProgressBar.style.width = pct + '%';
-        speechStatusText.textContent = `● Speaking part ${currentChunkIdx + 1} of ${speechChunks.length} (${pct}%)`;
+        if (speechProgressBar.style.width !== pct + '%') speechProgressBar.style.width = pct + '%';
+        setTextIfChanged(speechStatusText, `● Speaking part ${currentChunkIdx + 1} of ${speechChunks.length} (${pct}%)`);
 
         utter.onend = () => {
             if (!isSpeakingQueue || isPaused) return;
@@ -868,15 +882,16 @@ function toggleTheme() {
         isPaused = false;
         isSpeakingQueue = true;
 
-        document.getElementById('result').style.display = 'block';
+        const resEl = document.getElementById('result');
+        if (resEl && resEl.style.display !== 'block') resEl.style.display = 'block';
         updateTtsStats();
 
-        speakBtn.textContent = '🔊 Speaking...';
+        setTextIfChanged(speakBtn, '🔊 Speaking...');
         speakBtn.classList.add('speaking');
         pauseBtn.disabled = false;
-        pauseBtn.textContent = '⏸ Pause';
+        setTextIfChanged(pauseBtn, '⏸ Pause');
         stopBtn.disabled = false;
-        speechProgressBar.style.width = '5%';
+        if (speechProgressBar.style.width !== '5%') speechProgressBar.style.width = '5%';
 
         speakNextChunk();
     };
@@ -886,12 +901,12 @@ function toggleTheme() {
         if (!isPaused) {
             isPaused = true;
             try { synth.cancel(); } catch (e) {}
-            pauseBtn.textContent = '▶ Resume';
-            speechStatusText.textContent = `❚❚ Paused at part ${currentChunkIdx + 1} of ${speechChunks.length}`;
+            setTextIfChanged(pauseBtn, '▶ Resume');
+            setTextIfChanged(speechStatusText, `❚❚ Paused at part ${currentChunkIdx + 1} of ${speechChunks.length}`);
         } else {
             isPaused = false;
-            pauseBtn.textContent = '⏸ Pause';
-            speechStatusText.textContent = `● Resumed part ${currentChunkIdx + 1} of ${speechChunks.length}`;
+            setTextIfChanged(pauseBtn, '⏸ Pause');
+            setTextIfChanged(speechStatusText, `● Resumed part ${currentChunkIdx + 1} of ${speechChunks.length}`);
             speakNextChunk();
         }
     };
@@ -904,13 +919,13 @@ function toggleTheme() {
         if (synth) {
             try { synth.cancel(); } catch (e) {}
         }
-        speakBtn.textContent = '🔊 Speak Text';
+        setTextIfChanged(speakBtn, '🔊 Speak Text');
         speakBtn.classList.remove('speaking');
         pauseBtn.disabled = true;
-        pauseBtn.textContent = '⏸ Pause';
+        setTextIfChanged(pauseBtn, '⏸ Pause');
         stopBtn.disabled = true;
-        speechProgressBar.style.width = '0%';
-        speechStatusText.textContent = '⏹ Stopped';
+        if (speechProgressBar.style.width !== '0%') speechProgressBar.style.width = '0%';
+        setTextIfChanged(speechStatusText, '⏹ Stopped');
     };
 
     window.copyTtsText = function(btn) {
@@ -946,7 +961,8 @@ function toggleTheme() {
         const saved = localStorage.getItem(DRAFT_KEY);
         if (saved && saved.trim()) {
             ttsInput.value = saved;
-            document.getElementById('result').style.display = 'block';
+            const resEl = document.getElementById('result');
+            if (resEl && resEl.style.display !== 'block') resEl.style.display = 'block';
         } else {
             ttsInput.value = samples.english;
         }
@@ -1004,8 +1020,8 @@ function toggleTheme() {
 
       var currentUrl = window.location.href.split('?')[0];
       var domainUrl = window.location.origin;
-      var rootPath = "https://theaihub-tools.github.io/all-tools/";
-      var brandName = "AI Text to Speech Natural Voice Generator Pro — The AI Hub Tools";
+      var rootPath = "https://panchaltools.com/";
+      var brandName = "AI Text to Speech Natural Voice Generator Pro — PanchalTools";
 
       var embedSnippet = '<div class="tool-embed-box" data-tool-url="' + currentUrl + '" data-height="660px" data-brand-name="' + brandName + '" data-brand-url="' + domainUrl + '"></div>\n' +
                          '<script src="' + rootPath + 'iframe.js" defer><\/script>';
@@ -1014,7 +1030,7 @@ function toggleTheme() {
         '<div style="margin-top: 25px; padding: 14px; border: 1px dashed var(--border-color); border-radius: 8px; background: var(--bg-subtle); font-family: inherit; text-align: left;">' +
           '<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">' +
             '<strong style="font-size: 13px; color: var(--text-main);">💻 Embed this tool on your website:</strong>' +
-            '<button id="autoCopyBtn" style="padding: 6px 12px; background: var(--accent); color: #fff; border: none; border-radius: 6px; cursor: pointer; font-size: 12px; font-weight: 600; transition: 0.2s;">Copy Embed Code</button>' +
+            '<button id="autoCopyBtn" style="padding: 6px 12px; background: var(--accent); color: #fff; border: none; border-radius: 6px; cursor: pointer; font-size: 12px; font-weight: 600;">Copy Embed Code</button>' +
           '</div>' +
           '<textarea id="autoEmbedText" readonly style="width: 100%; height: 65px; font-size: 12px; font-family: monospace; padding: 8px; border: 1px solid var(--border-color); border-radius: 6px; resize: none; background: var(--bg-card); box-sizing: border-box; color: var(--text-muted);">' +
             embedSnippet +
