@@ -468,8 +468,8 @@
             <button type="button" class="mode-btn" id="modeUltra" onclick="setModelQuality('isnet', this)">💎 Ultra Precision (Hair/Detail)</button>
         </div>
 
-        <input type="file" id="imageInput" accept="image/png, image/jpeg, image/webp" style="display: none;">
-        <input type="file" id="bgImageInput" accept="image/png, image/jpeg, image/webp" style="display: none;">
+        <input type="file" id="imageInput" accept="image/*" style="display: none;">
+        <input type="file" id="bgImageInput" accept="image/*" style="display: none;">
         
         <div class="upload-box" id="dropZone" onclick="document.getElementById('imageInput').click()">
             <div class="upload-icon">🖼️</div>
@@ -766,7 +766,13 @@ function toggleTheme() {
 
 <!-- Client-side AI Background Removal & Pro Studio Engine -->
 <script type="module">
-    import { removeBackground } from 'https://cdn.jsdelivr.net/npm/@imgly/background-removal@1.4.5/+esm';
+    let removeBackgroundFn = null;
+    try {
+        const mod = await import('https://cdn.jsdelivr.net/npm/@imgly/background-removal@1.4.5/+esm');
+        removeBackgroundFn = mod && mod.removeBackground ? mod.removeBackground : null;
+    } catch (modErr) {
+        console.error('Background removal module load failed:', modErr);
+    }
 
     let selectedFile = null;
     let selectedModel = 'isnet_fp16';
@@ -796,6 +802,13 @@ function toggleTheme() {
     const uploadLabel = document.getElementById('uploadLabel');
     const outputCanvas = document.getElementById('outputCanvas');
     const brushCursor = document.getElementById('brushCursor');
+
+    function isSupportedImageFile(file) {
+        if (!file) return false;
+        const t = String(file.type || '').toLowerCase();
+        if (t.startsWith('image/')) return true;
+        return /\.(jpe?g|png|webp|gif|heic|heif|bmp|avif)$/i.test(String(file.name || ''));
+    }
 
     window.setModelQuality = function(model, btn) {
         selectedModel = model;
@@ -846,7 +859,7 @@ function toggleTheme() {
     });
 
     function handleFileSelect(file) {
-        if (!file.type.startsWith('image/')) {
+        if (!isSupportedImageFile(file)) {
             alert('Please upload a valid image file (JPG, PNG, or WEBP).');
             return;
         }
@@ -904,6 +917,11 @@ function toggleTheme() {
     window.processImage = async function() {
         if (!selectedFile) return;
 
+        if (!removeBackgroundFn) {
+            alert('AI model library could not be loaded. Please check your internet connection or refresh the page.');
+            return;
+        }
+
         const progressWrap = document.getElementById('progressWrap');
         const progressBar = document.getElementById('progressBar');
         const statusText = document.getElementById('statusText');
@@ -918,7 +936,7 @@ function toggleTheme() {
         const startTime = performance.now();
 
         try {
-            const blob = await removeBackground(selectedFile, {
+            const blob = await removeBackgroundFn(selectedFile, {
                 model: selectedModel,
                 progress: (key, current, total) => {
                     if (total > 0) {
