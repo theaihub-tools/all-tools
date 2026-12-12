@@ -20,18 +20,18 @@
 
     <!-- Open Graph / Social Sharing -->
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Free AI Regex &amp; SQL Query Builder Studio Ultra | The AI Hub Tools" />
+    <meta property="og:title" content="Free AI Regex &amp; SQL Query Builder Studio Ultra | PanchalTools" />
     <meta property="og:description" content="Build regular expressions with live match testing, capture groups, and multi-dialect SQL queries with ready JS/Python/PHP/SQL snippets free in your browser." />
-    <meta property="og:url" content="https://theaihub-tools.github.io/all-tools/ai-tools/ai-regex-and-sql-query-builder.html" />
-    <meta property="og:image" content="https://theaihub-tools.github.io/all-tools/ai-tools/ai-regex-and-sql-query-builder-banner.jpg" />
+    <meta property="og:url" content="https://panchaltools.com/ai-tools/ai-regex-and-sql-query-builder.html" />
+    <meta property="og:image" content="https://panchaltools.com/ai-tools/ai-regex-and-sql-query-builder-banner.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Free AI Regex &amp; SQL Query Builder Studio Ultra | The AI Hub Tools" />
+    <meta name="twitter:title" content="Free AI Regex &amp; SQL Query Builder Studio Ultra | PanchalTools" />
     <meta name="twitter:description" content="Build regular expressions with live match testing, capture groups, and multi-dialect SQL queries with ready JS/Python/PHP/SQL snippets free in your browser." />
-    <meta name="twitter:image" content="https://theaihub-tools.github.io/all-tools/ai-tools/ai-regex-and-sql-query-builder-banner.jpg" />
+    <meta name="twitter:image" content="https://panchaltools.com/ai-tools/ai-regex-and-sql-query-builder-banner.jpg" />
 
     <style>
         :root {
@@ -90,12 +90,12 @@
           user-select: auto !important;
         }
 
-        body { background: var(--bg-body); margin: 0; padding: 20px 10px; color: var(--text-body); transition: background 0.25s ease, color 0.25s ease; }
+        body { background: var(--bg-body); margin: 0; padding: 20px 10px; color: var(--text-body); overflow-anchor: none; }
         html.in-iframe-mode, html.in-iframe-mode body { padding: 8px !important; overflow: hidden !important; background: transparent !important; }
 
         .main-container { max-width: 850px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; }
 
-        .card { position: relative; background: var(--bg-card); max-width: 640px; width: 100%; padding: 24px; border-radius: 14px; box-shadow: var(--shadow-card); border: 1px solid var(--border-soft); text-align: center; margin-bottom: 30px; transition: background 0.25s ease; }
+        .card { position: relative; background: var(--bg-card); max-width: 640px; width: 100%; padding: 24px; border-radius: 14px; box-shadow: var(--shadow-card); border: 1px solid var(--border-soft); text-align: center; margin-bottom: 30px; contain: layout style; }
 
         .theme-toggle-btn {
             position: absolute;
@@ -112,7 +112,6 @@
             display: inline-flex;
             align-items: center;
             gap: 4px;
-            transition: 0.2s;
         }
         .theme-toggle-btn:hover { border-color: var(--accent); }
 
@@ -150,7 +149,6 @@
             font-weight: 600;
             color: var(--text-muted);
             cursor: pointer;
-            transition: 0.2s;
         }
         .mode-btn.active {
             background: var(--bg-card);
@@ -220,10 +218,10 @@
         }
         .seo-input-area:focus { border-color: var(--accent); }
 
-        button.btn-calc { width: 100%; background: var(--accent); color: white; border: none; border-radius: 8px; padding: 12px; font-size: 15px; font-weight: bold; cursor: pointer; transition: 0.2s; }
+        button.btn-calc { width: 100%; background: var(--accent); color: white; border: none; border-radius: 8px; padding: 12px; font-size: 15px; font-weight: bold; cursor: pointer; }
         button.btn-calc:hover { background: var(--accent-hover); }
 
-        #result { display: none; margin-top: 20px; padding: 16px; background: var(--bg-result); border: 1px solid var(--border-accent); border-radius: 10px; text-align: left; }
+        #result { display: none; margin-top: 20px; padding: 16px; background: var(--bg-result); border: 1px solid var(--border-accent); border-radius: 10px; text-align: left; contain: layout style; }
         .res-title { font-size: 13px; color: var(--accent); font-weight: bold; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px; }
 
         .studio-tabs {
@@ -241,7 +239,6 @@
             font-weight: 700;
             color: var(--text-body);
             cursor: pointer;
-            transition: 0.15s;
         }
         .tab-btn.active {
             background: var(--accent);
@@ -301,6 +298,7 @@
             white-space: pre-wrap;
             word-break: break-word;
             margin-top: 6px;
+            overflow-anchor: none;
         }
         .regex-hit {
             background: rgba(49, 130, 206, 0.25);
@@ -331,6 +329,7 @@
             flex-wrap: wrap;
             gap: 5px;
             margin-top: 6px;
+            min-height: 26px;
         }
 
         .tool-pill {
@@ -342,7 +341,6 @@
             font-weight: 600;
             color: var(--text-body);
             cursor: pointer;
-            transition: 0.15s;
         }
         .tool-pill:hover { border-color: var(--accent); }
         .tool-pill.active { background: var(--accent); color: #ffffff; border-color: var(--accent); }
@@ -380,7 +378,6 @@
             font-size: 12px;
             font-weight: 700;
             color: #ffffff;
-            transition: 0.2s;
         }
         .btn-download:hover { background: #2f855a; }
         .btn-share-mini {
@@ -394,7 +391,6 @@
             font-size: 12px;
             font-weight: 600;
             color: var(--text-body);
-            transition: 0.2s;
         }
         .btn-share-mini:hover { background: var(--bg-subtle); }
 
@@ -441,9 +437,8 @@
             text-decoration: none;
             border: none;
             cursor: pointer;
-            transition: opacity 0.2s ease, transform 0.1s ease;
         }
-        .share-btn:hover { opacity: 0.9; transform: translateY(-1px); }
+        .share-btn:hover { opacity: 0.92; }
         .share-whatsapp { background-color: #25D366; }
         .share-facebook { background-color: #1877F2; }
         .share-twitter { background-color: #000000; }
@@ -662,8 +657,8 @@
 
     <!-- SEO Content Section -->
     <section class="content-section">
-        <h2>Free AI Regex and SQL Query Builder — The AI Hub Tools</h2>
-        <p>The free Online AI Regex and SQL Query Builder by The AI Hub Tools helps developers, analysts, and students generate regular expressions from plain English, test live matches, inspect capture group values, and preview replacements safely in their browser, build multi-dialect SQL queries with joins, filters, and format/minify controls, and export ready-to-use SQL, JavaScript, Python, PHP, or JSON snippets.</p>
+        <h2>Free AI Regex and SQL Query Builder — PanchalTools</h2>
+        <p>The free Online AI Regex and SQL Query Builder by PanchalTools helps developers, analysts, and students generate regular expressions from plain English, test live matches, inspect capture group values, and preview replacements safely in their browser, build multi-dialect SQL queries with joins, filters, and format/minify controls, and export ready-to-use SQL, JavaScript, Python, PHP, or JSON snippets.</p>
 
         <h3>How to Use This Tool</h3>
         <ol>
@@ -692,7 +687,7 @@
 
 <footer>
     <p style="margin: 0 0 10px 0;">
-        &copy; 2026 <strong>The AI Hub Tools</strong>. All rights reserved.
+        &copy; 2026 <strong>PanchalTools</strong>. All rights reserved.
     </p>
     <p style="margin: 0;">
         <a href="../index.html" style="color: #007bff; text-decoration: none; margin: 0 8px;">Home</a> |
@@ -716,16 +711,16 @@
         }
     } catch (e) {}
 
-    const allowedHosts = ['theaihub-tools.github.io', 'localhost', '127.0.0.1', ''];
+    const allowedHosts = ['panchaltools.com', 'www.panchaltools.com', 'theaihub-tools.github.io', 'localhost', '127.0.0.1', ''];
     const currentHost = window.location.hostname;
-    if (currentHost && !allowedHosts.includes(currentHost) && !currentHost.endsWith('.github.io')) {
-        window.location.replace('https://theaihub-tools.github.io/all-tools/ai-tools/ai-regex-and-sql-query-builder.html');
+    if (currentHost && !allowedHosts.includes(currentHost) && !currentHost.endsWith('.github.io') && !currentHost.endsWith('.panchaltools.com')) {
+        window.location.replace('https://panchaltools.com/ai-tools/ai-regex-and-sql-query-builder.html');
     }
 
     try {
         if (window.top !== window.self && !document.documentElement.classList.contains('in-iframe-mode')) {
             const parentHost = (document.referrer ? new URL(document.referrer).hostname : '');
-            if (parentHost && !allowedHosts.includes(parentHost) && !parentHost.endsWith('.github.io')) {
+            if (parentHost && !allowedHosts.includes(parentHost) && !parentHost.endsWith('.github.io') && !parentHost.endsWith('.panchaltools.com')) {
                 window.top.location = window.location.href;
             }
         }
@@ -773,13 +768,13 @@ function toggleTheme() {
         {
             label: 'Email',
             pattern: '([a-zA-Z0-9._%+-]+)@([a-zA-Z0-9.-]+\\.[a-zA-Z]{2,})',
-            sample: 'Contact support@theaihub.io or sales.team@example.co.in for info.',
+            sample: 'Contact support@panchaltools.com or sales.team@example.co.in for info.',
             explain: 'Matches email addresses and captures local user (Group 1) and domain (Group 2).'
         },
         {
             label: 'URL',
             pattern: '(https?:\\/\\/[\\w.-]+(?:\\.[\\w\\.-]+)+)[\\w\\-._~:/?#[\\]@!$&\'()*+,;=.]*',
-            sample: 'Visit https://theaihub-tools.github.io/all-tools/ or http://example.com/guide?id=12',
+            sample: 'Visit https://panchaltools.com/all-tools/ or http://example.com/guide?id=12',
             explain: 'Matches HTTP/HTTPS URLs and captures the base origin in Group 1.'
         },
         {
@@ -825,6 +820,7 @@ function toggleTheme() {
     let lastGenTs = 0;
     let lastMatches = [];
     let lastCapturedGroups = [];
+    let draftSaveTimer = null;
 
     const promptInput = document.getElementById('builderPromptInput');
     const dialectSelect = document.getElementById('sqlDialectSelect');
@@ -851,6 +847,18 @@ function toggleTheme() {
 
     function safeStr(val, maxLen) {
         return String(val == null ? '' : val).slice(0, maxLen || 2000);
+    }
+
+    function setTextIfChanged(el, nextVal) {
+        if (!el) return;
+        const s = String(nextVal);
+        if (el.textContent !== s) el.textContent = s;
+    }
+
+    function setValueIfChanged(el, nextVal) {
+        if (!el) return;
+        const s = String(nextVal);
+        if (el.value !== s) el.value = s;
     }
 
     function copyTextSafe(text, onDone) {
@@ -880,9 +888,9 @@ function toggleTheme() {
 
     window.setBuilderMode = function(mode, btn) {
         if (!['both', 'regex', 'sql'].includes(mode)) return;
+        if (builderMode === mode) return;
         builderMode = mode;
-        document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
-        if (btn) btn.classList.add('active');
+        document.querySelectorAll('.mode-btn').forEach(b => b.classList.toggle('active', b === btn));
         rebuildCodeSnippets();
     };
 
@@ -900,17 +908,20 @@ function toggleTheme() {
     }
 
     window.saveBuilderDraftAuto = function() {
-        try {
-            localStorage.setItem(DRAFT_KEY, JSON.stringify({
-                prompt: safeStr(promptInput.value, 2000),
-                dialect: safeStr(dialectSelect.value, 30) || 'postgresql',
-                op: safeStr(opSelect.value, 20) || 'SELECT',
-                table: safeStr(tableInput.value, 80),
-                cols: safeStr(colsInput.value, 200),
-                flags: sanitizeFlags(flagsInput.value),
-                exclude: safeStr(excludeInput.value, 200)
-            }));
-        } catch (e) {}
+        if (draftSaveTimer) clearTimeout(draftSaveTimer);
+        draftSaveTimer = setTimeout(() => {
+            try {
+                localStorage.setItem(DRAFT_KEY, JSON.stringify({
+                    prompt: safeStr(promptInput.value, 2000),
+                    dialect: safeStr(dialectSelect.value, 30) || 'postgresql',
+                    op: safeStr(opSelect.value, 20) || 'SELECT',
+                    table: safeStr(tableInput.value, 80),
+                    cols: safeStr(colsInput.value, 200),
+                    flags: sanitizeFlags(flagsInput.value),
+                    exclude: safeStr(excludeInput.value, 200)
+                }));
+            } catch (e) {}
+        }, 120);
     };
 
     window.selectBuilderSlot = function(num) {
@@ -935,7 +946,7 @@ function toggleTheme() {
             excludeInput.value = safeStr(slots[num].exclude, 200);
             saveBuilderDraftAuto();
             const st = document.getElementById('bldDraftStatus');
-            if (st) st.textContent = `📂 Loaded Slot ${num}`;
+            setTextIfChanged(st, `📂 Loaded Slot ${num}`);
         }
     };
 
@@ -952,7 +963,7 @@ function toggleTheme() {
         };
         setSlots(slots);
         const st = document.getElementById('bldDraftStatus');
-        if (st) st.textContent = `💾 Saved Slot ${activeSlot}`;
+        setTextIfChanged(st, `💾 Saved Slot ${activeSlot}`);
     };
 
     fileInput.addEventListener('change', (e) => {
@@ -964,7 +975,7 @@ function toggleTheme() {
             return;
         }
         const lbl = document.getElementById('builderFileLabel');
-        if (lbl) lbl.textContent = `📄 ${safeStr(file.name, 70)}`;
+        setTextIfChanged(lbl, `📄 ${safeStr(file.name, 70)}`);
         const reader = new FileReader();
         reader.onload = (ev) => {
             const text = safeStr(ev.target && ev.target.result, MAX_SAMPLE_CHARS).trim();
@@ -1122,17 +1133,17 @@ function toggleTheme() {
         const patternStr = safeStr(outRegexPattern.value, MAX_PATTERN_CHARS);
         const sampleStr = safeStr(regexTestSampleInput.value, MAX_SAMPLE_CHARS);
         const flags = sanitizeFlags(flagsInput.value);
-        flagsInput.value = flags;
+        setValueIfChanged(flagsInput, flags);
 
         const statusBadge = document.getElementById('regexStatusBadge');
         const hitCounter = document.getElementById('liveMatchCount');
 
         if (!patternStr) {
-            if (statusBadge) statusBadge.textContent = 'Empty pattern';
-            if (hitCounter) hitCounter.textContent = '0';
-            regexHighlightPreview.textContent = sampleStr;
-            outRegexReplaced.value = sampleStr;
-            outCaptureGroupsBox.style.display = 'none';
+            setTextIfChanged(statusBadge, 'Empty pattern');
+            setTextIfChanged(hitCounter, '0');
+            setTextIfChanged(regexHighlightPreview, sampleStr);
+            setValueIfChanged(outRegexReplaced, sampleStr);
+            if (outCaptureGroupsBox.style.display !== 'none') outCaptureGroupsBox.style.display = 'none';
             lastMatches = [];
             lastCapturedGroups = [];
             updateBuilderMetrics();
@@ -1142,19 +1153,19 @@ function toggleTheme() {
         let rx;
         try {
             rx = new RegExp(patternStr, flags.includes('g') ? flags : flags + 'g');
-            if (statusBadge) statusBadge.textContent = `Valid /${patternStr}/${flags}`;
+            setTextIfChanged(statusBadge, `Valid /${patternStr}/${flags}`);
         } catch (err) {
-            if (statusBadge) statusBadge.textContent = `Invalid Regex: ${err.message}`;
-            if (hitCounter) hitCounter.textContent = '0';
-            regexHighlightPreview.textContent = sampleStr;
-            outCaptureGroupsBox.style.display = 'none';
+            setTextIfChanged(statusBadge, `Invalid Regex: ${err.message}`);
+            setTextIfChanged(hitCounter, '0');
+            setTextIfChanged(regexHighlightPreview, sampleStr);
+            if (outCaptureGroupsBox.style.display !== 'none') outCaptureGroupsBox.style.display = 'none';
             lastMatches = [];
             lastCapturedGroups = [];
             updateBuilderMetrics();
             return;
         }
 
-        regexHighlightPreview.innerHTML = '';
+        const frag = document.createDocumentFragment();
         lastMatches = [];
         lastCapturedGroups = [];
         let lastIdx = 0;
@@ -1179,44 +1190,46 @@ function toggleTheme() {
                 lastCapturedGroups.push(`Match #${lastMatches.length + 1} -> ${grpValues.join(' | ')}`);
             }
             if (match.index > lastIdx) {
-                regexHighlightPreview.appendChild(document.createTextNode(sampleStr.slice(lastIdx, match.index)));
+                frag.appendChild(document.createTextNode(sampleStr.slice(lastIdx, match.index)));
             }
             const mark = document.createElement('span');
             mark.className = 'regex-hit';
             mark.textContent = mText;
-            regexHighlightPreview.appendChild(mark);
+            frag.appendChild(mark);
             lastMatches.push(mText);
             lastIdx = match.index + mText.length;
         }
 
         if (lastIdx < sampleStr.length) {
-            regexHighlightPreview.appendChild(document.createTextNode(sampleStr.slice(lastIdx)));
+            frag.appendChild(document.createTextNode(sampleStr.slice(lastIdx)));
         }
+
+        regexHighlightPreview.replaceChildren(frag);
 
         if (lastCapturedGroups.length > 0) {
-            outCaptureGroupsBox.style.display = 'block';
-            outCaptureGroupsBox.value = `Capture Groups:\n${lastCapturedGroups.slice(0, 25).join('\n')}`;
+            if (outCaptureGroupsBox.style.display !== 'block') outCaptureGroupsBox.style.display = 'block';
+            setValueIfChanged(outCaptureGroupsBox, `Capture Groups:\n${lastCapturedGroups.slice(0, 25).join('\n')}`);
         } else {
-            outCaptureGroupsBox.style.display = 'none';
-            outCaptureGroupsBox.value = '';
+            if (outCaptureGroupsBox.style.display !== 'none') outCaptureGroupsBox.style.display = 'none';
+            setValueIfChanged(outCaptureGroupsBox, '');
         }
 
-        if (timedOut && statusBadge) {
-            statusBadge.textContent = `Guard stopped long scan (${lastMatches.length} hits)`;
+        if (timedOut) {
+            setTextIfChanged(statusBadge, `Guard stopped long scan (${lastMatches.length} hits)`);
         }
 
-        if (hitCounter) hitCounter.textContent = String(lastMatches.length);
+        setTextIfChanged(hitCounter, String(lastMatches.length));
 
         const repVal = safeStr(regexReplaceInput.value, 500);
         if (repVal !== '' && !timedOut) {
             try {
                 const repRx = new RegExp(patternStr, flags);
-                outRegexReplaced.value = sampleStr.replace(repRx, repVal);
+                setValueIfChanged(outRegexReplaced, sampleStr.replace(repRx, repVal));
             } catch (e) {
-                outRegexReplaced.value = sampleStr;
+                setValueIfChanged(outRegexReplaced, sampleStr);
             }
         } else {
-            outRegexReplaced.value = sampleStr;
+            setValueIfChanged(outRegexReplaced, sampleStr);
         }
 
         updateBuilderMetrics();
@@ -1229,7 +1242,7 @@ function toggleTheme() {
         keywords.forEach(kw => {
             sql = sql.replace(new RegExp(`\\s+${kw}\\b`, 'gi'), `\n${kw}`);
         });
-        outSqlQuery.value = sql;
+        setValueIfChanged(outSqlQuery, sql);
         updateBuilderMetrics();
         rebuildCodeSnippets();
     };
@@ -1237,12 +1250,13 @@ function toggleTheme() {
     window.minifySqlSingleLine = function() {
         const sql = String(outSqlQuery.value || '').replace(/\s+/g, ' ').trim();
         if (!sql) return;
-        outSqlQuery.value = sql;
+        setValueIfChanged(outSqlQuery, sql);
         updateBuilderMetrics();
         rebuildCodeSnippets();
     };
 
     function renderRegexTokenHelpers() {
+        if (regexTokenHelperStrip.childElementCount > 0) return;
         const tokens = [
             { label: '^ Start', tok: '^' },
             { label: '$ End', tok: '$' },
@@ -1251,7 +1265,7 @@ function toggleTheme() {
             { label: '\\s+ Space', tok: '\\s+' },
             { label: '(Group)', tok: '()' }
         ];
-        regexTokenHelperStrip.innerHTML = '';
+        const frag = document.createDocumentFragment();
         tokens.forEach(t => {
             const btn = document.createElement('button');
             btn.type = 'button';
@@ -1263,12 +1277,14 @@ function toggleTheme() {
                 runLiveRegexTester();
                 rebuildCodeSnippets();
             };
-            regexTokenHelperStrip.appendChild(btn);
+            frag.appendChild(btn);
         });
+        regexTokenHelperStrip.replaceChildren(frag);
     }
 
     function renderRegexPresets() {
-        regexPresetsStrip.innerHTML = '';
+        if (regexPresetsStrip.childElementCount > 0) return;
+        const frag = document.createDocumentFragment();
         REGEX_PRESETS.forEach(p => {
             const btn = document.createElement('button');
             btn.type = 'button';
@@ -1280,11 +1296,13 @@ function toggleTheme() {
                 runLiveRegexTester();
                 rebuildCodeSnippets();
             };
-            regexPresetsStrip.appendChild(btn);
+            frag.appendChild(btn);
         });
+        regexPresetsStrip.replaceChildren(frag);
     }
 
     function renderSqlClauses() {
+        if (sqlClausesStrip.childElementCount > 0) return;
         const clauses = [
             { label: '+ GROUP BY', snippet: '\nGROUP BY status' },
             { label: '+ LEFT JOIN', snippet: '\nLEFT JOIN users ON users.id = records.user_id' },
@@ -1294,7 +1312,7 @@ function toggleTheme() {
             { label: '⇅ ASC/DESC', transform: (s) => /\bDESC\b/i.test(s) ? s.replace(/\bDESC\b/i, 'ASC') : s.replace(/\bASC\b/i, 'DESC') },
             { label: '🔢 LIMIT 100', transform: (s) => /\bLIMIT\s+\d+/i.test(s) ? s.replace(/\bLIMIT\s+\d+/i, 'LIMIT 100') : s.replace(/\bSELECT\s+TOP\s+\d+/i, 'SELECT TOP 100') }
         ];
-        sqlClausesStrip.innerHTML = '';
+        const frag = document.createDocumentFragment();
         clauses.forEach(c => {
             const btn = document.createElement('button');
             btn.type = 'button';
@@ -1312,17 +1330,16 @@ function toggleTheme() {
                 updateBuilderMetrics();
                 rebuildCodeSnippets();
             };
-            sqlClausesStrip.appendChild(btn);
+            frag.appendChild(btn);
         });
+        sqlClausesStrip.replaceChildren(frag);
     }
 
     window.switchBuilderTab = function(panelId, btn) {
         const panel = document.getElementById(panelId);
-        if (!panel) return;
-        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-        document.querySelectorAll('.studio-panel').forEach(p => p.classList.remove('active'));
-        if (btn) btn.classList.add('active');
-        panel.classList.add('active');
+        if (!panel || panel.classList.contains('active')) return;
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b === btn));
+        document.querySelectorAll('.studio-panel').forEach(p => p.classList.toggle('active', p === panel));
     };
 
     window.updateBuilderMetrics = function() {
@@ -1333,14 +1350,19 @@ function toggleTheme() {
         const dShort = dMap[dialectSelect.value] || 'SQL';
 
         if (sqlSafetyBanner) {
-            sqlSafetyBanner.style.display = /^\s*(UPDATE|DELETE)\b/i.test(sqlText) ? 'block' : 'none';
+            const showWarn = /^\s*(UPDATE|DELETE)\b/i.test(sqlText);
+            const nextDisp = showWarn ? 'block' : 'none';
+            if (sqlSafetyBanner.style.display !== nextDisp) sqlSafetyBanner.style.display = nextDisp;
         }
 
-        document.getElementById('statMatchCount').textContent = String(lastMatches.length);
-        document.getElementById('statRegexLen').textContent = String(rxLen);
-        document.getElementById('statSqlLines').textContent = String(sqlLines);
-        document.getElementById('statDialectName').textContent = dShort;
-        document.getElementById('sqlDialectBadge').textContent = dialectSelect.options[dialectSelect.selectedIndex].text.replace('SQL Dialect: ', '');
+        setTextIfChanged(document.getElementById('statMatchCount'), String(lastMatches.length));
+        setTextIfChanged(document.getElementById('statRegexLen'), String(rxLen));
+        setTextIfChanged(document.getElementById('statSqlLines'), String(sqlLines));
+        setTextIfChanged(document.getElementById('statDialectName'), dShort);
+        setTextIfChanged(
+            document.getElementById('sqlDialectBadge'),
+            dialectSelect.options[dialectSelect.selectedIndex].text.replace('SQL Dialect: ', '')
+        );
     };
 
     window.rebuildCodeSnippets = function() {
@@ -1376,7 +1398,7 @@ function toggleTheme() {
                 `const rows = await db.query(${JSON.stringify(sql)}, []);`
             );
         }
-        outCodeSnippets.value = chunks.join('\n').trim();
+        setValueIfChanged(outCodeSnippets, chunks.join('\n').trim());
     };
 
     window.generateRegexAndSql = function() {
@@ -1398,22 +1420,22 @@ function toggleTheme() {
         const op = safeStr(opSelect.value, 20) || 'SELECT';
 
         const inferred = inferRegexFromPrompt(prompt || rawCols || 'email');
-        outRegexPattern.value = builderMode === 'sql' ? '' : inferred.pattern;
+        setValueIfChanged(outRegexPattern, builderMode === 'sql' ? '' : inferred.pattern);
         if (!regexTestSampleInput.value.trim()) {
-            regexTestSampleInput.value = inferred.sample;
+            setValueIfChanged(regexTestSampleInput, inferred.sample);
         }
 
         const sqlOut = builderMode === 'regex'
             ? ''
             : buildSqlFromPrompt(prompt || 'select records', dialect, op, rawTable, rawCols, excludedSet);
-        outSqlQuery.value = sqlOut;
+        setValueIfChanged(outSqlQuery, sqlOut);
 
         renderRegexTokenHelpers();
         renderRegexPresets();
         renderSqlClauses();
         runLiveRegexTester();
 
-        outBreakdownText.value = [
+        setValueIfChanged(outBreakdownText, [
             '=== REGEX EXPLANATION ===',
             `Pattern: /${inferred.pattern}/${sanitizeFlags(flagsInput.value)}`,
             `Purpose: ${inferred.explain}`,
@@ -1422,14 +1444,14 @@ function toggleTheme() {
             '=== SQL QUERY SUMMARY ===',
             `Dialect: ${dialect.toUpperCase()} | Operation: ${op}`,
             `Structure: Targets table "${sanitizeSqlIdent(rawTable, 'records')}" with safe filtering and ordering.`
-        ].join('\n');
+        ].join('\n'));
 
         rebuildCodeSnippets();
         updateBuilderMetrics();
         saveBuilderDraftAuto();
 
         const res = document.getElementById('result');
-        if (res) res.style.display = 'block';
+        if (res && res.style.display !== 'block') res.style.display = 'block';
     };
 
     window.copyField = function(id, btn) {
@@ -1497,7 +1519,7 @@ function toggleTheme() {
 
     window.downloadBuilderJson = function() {
         const payload = {
-            tool: 'The AI Hub Tools - AI Regex and SQL Query Builder Ultra',
+            tool: 'PanchalTools - AI Regex and SQL Query Builder Ultra',
             dialect: safeStr(dialectSelect.value, 30),
             operation: safeStr(opSelect.value, 20),
             regexPattern: outRegexPattern.value || '',
@@ -1527,11 +1549,11 @@ function toggleTheme() {
         lastMatches = [];
         lastCapturedGroups = [];
         const fileLbl = document.getElementById('builderFileLabel');
-        if (fileLbl) fileLbl.textContent = '📄 Optional: Load a .TXT, .SQL or .CSV sample to seed test/schema';
+        setTextIfChanged(fileLbl, '📄 Optional: Load a .TXT, .SQL or .CSV sample to seed test/schema');
         outRegexPattern.value = '';
         regexTestSampleInput.value = '';
-        regexHighlightPreview.textContent = 'Matches will highlight here...';
-        outCaptureGroupsBox.style.display = 'none';
+        setTextIfChanged(regexHighlightPreview, 'Matches will highlight here...');
+        if (outCaptureGroupsBox.style.display !== 'none') outCaptureGroupsBox.style.display = 'none';
         outCaptureGroupsBox.value = '';
         regexReplaceInput.value = '';
         outRegexReplaced.value = '';
@@ -1540,7 +1562,7 @@ function toggleTheme() {
         outCodeSnippets.value = '';
         updateBuilderMetrics();
         const res = document.getElementById('result');
-        if (res) res.style.display = 'none';
+        if (res && res.style.display !== 'none') res.style.display = 'none';
         saveBuilderDraftAuto();
     };
 
@@ -1619,8 +1641,8 @@ function toggleTheme() {
 
     var currentUrl = window.location.href.split('?')[0];
     var domainUrl = window.location.origin;
-    var rootPath = "https://theaihub-tools.github.io/all-tools/";
-    var brandName = "AI Regex & SQL Query Builder Pro — The AI Hub Tools";
+    var rootPath = "https://panchaltools.com/";
+    var brandName = "AI Regex & SQL Query Builder Pro — PanchalTools";
 
     var embedSnippet = '<div class="tool-embed-box" data-tool-url="' + currentUrl + '" data-height="680px" data-brand-name="' + brandName + '" data-brand-url="' + domainUrl + '"></div>\n' +
                        '<script src="' + rootPath + 'iframe.js" defer><\/script>';
@@ -1629,7 +1651,7 @@ function toggleTheme() {
       '<div style="margin-top: 25px; padding: 14px; border: 1px dashed var(--border-color); border-radius: 8px; background: var(--bg-subtle); font-family: inherit; text-align: left;">' +
         '<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">' +
           '<strong style="font-size: 13px; color: var(--text-main);">💻 Embed this tool on your website:</strong>' +
-          '<button type="button" id="autoCopyBtn" style="padding: 6px 12px; background: var(--accent); color: #fff; border: none; border-radius: 6px; cursor: pointer; font-size: 12px; font-weight: 600; transition: 0.2s;">Copy Embed Code</button>' +
+          '<button type="button" id="autoCopyBtn" style="padding: 6px 12px; background: var(--accent); color: #fff; border: none; border-radius: 6px; cursor: pointer; font-size: 12px; font-weight: 600;">Copy Embed Code</button>' +
         '</div>' +
         '<textarea id="autoEmbedText" readonly style="width: 100%; height: 65px; font-size: 12px; font-family: monospace; padding: 8px; border: 1px solid var(--border-color); border-radius: 6px; resize: none; background: var(--bg-card); box-sizing: border-box; color: var(--text-muted);">' +
           embedSnippet +
