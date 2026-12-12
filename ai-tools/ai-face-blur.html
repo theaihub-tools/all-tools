@@ -20,8 +20,8 @@
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Free AI Face Blur & Auto-Redaction Privacy Pro | The AI Hub Tools" />
     <meta property="og:description" content="Auto-detect and blur faces, phone numbers, emails & license plates with Gaussian blur, pixelate, or emoji — 100% private in browser." />
-    <meta property="og:url" content="https://theaihub-tools.github.io/all-tools/ai-tools/ai-face-blur.html" />
-    <meta property="og:image" content="https://theaihub-tools.github.io/all-tools/ai-tools/ai-face-blur-banner.jpg" />
+    <meta property="og:url" content="https://panchaltools.com/ai-tools/ai-face-blur.html" />
+    <meta property="og:image" content="https://panchaltools.com/ai-tools/ai-face-blur-banner.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
 
@@ -29,7 +29,7 @@
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Free AI Face Blur & Auto-Redaction Privacy Pro | The AI Hub Tools" />
     <meta name="twitter:description" content="Auto-detect and blur faces, phone numbers, emails & license plates with Gaussian blur, pixelate, or emoji — 100% private in browser." />
-    <meta name="twitter:image" content="https://theaihub-tools.github.io/all-tools/ai-tools/ai-face-blur-banner.jpg" />
+    <meta name="twitter:image" content="https://panchaltools.com/ai-tools/ai-face-blur-banner.jpg" />
 
     <!-- Tesseract.js for Intelligent Sensitive Text Auto-Redaction -->
     <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
@@ -199,6 +199,7 @@
             max-height: 420px;
             display: block;
             object-fit: contain;
+            will-change: contents;
         }
 
         /* Studio Control Box */
@@ -439,7 +440,7 @@
             <div class="studio-panel">
                 <div class="control-row" id="intensityRow">
                     <span class="control-label" id="intensityLabel">🌫️ Blur Strength:</span>
-                    <input type="range" id="censorStrength" min="6" max="55" value="28" oninput="renderPrivacyCanvas()">
+                    <input type="range" id="censorStrength" min="6" max="55" value="28" oninput="scheduleRenderPrivacyCanvas()">
                 </div>
 
                 <div class="control-row emoji-picker-row" id="emojiRow">
@@ -455,7 +456,7 @@
 
                 <div class="control-row">
                     <span class="control-label">📐 Coverage Area:</span>
-                    <input type="range" id="padScale" min="90" max="155" value="115" oninput="renderPrivacyCanvas()">
+                    <input type="range" id="padScale" min="90" max="155" value="115" oninput="scheduleRenderPrivacyCanvas()">
                 </div>
 
                 <div class="control-row">
@@ -592,10 +593,10 @@
         if (btn) btn.textContent = '☀️ Light';
     }
 
-    const allowedHosts = ['theaihub-tools.github.io', 'localhost', '127.0.0.1', ''];
+    const allowedHosts = ['panchaltools.com', 'www.panchaltools.com', 'theaihub-tools.github.io', 'localhost', '127.0.0.1', ''];
     const currentHost = window.location.hostname;
     if (currentHost && !allowedHosts.includes(currentHost) && !currentHost.endsWith('.github.io')) {
-        window.location.replace('https://theaihub-tools.github.io/all-tools/ai-tools/ai-face-blur.html');
+        window.location.replace('https://panchaltools.com/ai-tools/ai-face-blur.html');
     }
 
     document.addEventListener('keydown', function(e) {
@@ -645,6 +646,7 @@ function toggleTheme() {
     let activeDraftBox = null;
     let activeBrushStroke = null;
     let sizeCalcTimer = null;
+    let renderRafId = null;
 
     const imageInput = document.getElementById('imageInput');
     const dropZone = document.getElementById('dropZone');
@@ -756,7 +758,11 @@ function toggleTheme() {
         const reader = new FileReader();
         reader.onload = (ev) => {
             const img = new Image();
-            img.onload = () => { originalImageObj = img; };
+            img.onload = () => {
+                originalImageObj = img;
+                outputCanvas.width = img.width;
+                outputCanvas.height = img.height;
+            };
             img.src = ev.target.result;
         };
         reader.readAsDataURL(file);
@@ -962,15 +968,27 @@ function toggleTheme() {
         });
     }
 
+    // Smooth RAF-throttled render to prevent blink/re-render flicker on sliders & drawing
+    window.scheduleRenderPrivacyCanvas = function(showGuides = true) {
+        if (renderRafId) cancelAnimationFrame(renderRafId);
+        renderRafId = requestAnimationFrame(() => {
+            renderRafId = null;
+            renderPrivacyCanvas(showGuides);
+        });
+    };
+
     window.renderPrivacyCanvas = function(showGuides = true) {
         if (!originalImageObj) return;
         const w = originalImageObj.width;
         const h = originalImageObj.height;
-        outputCanvas.width = w;
-        outputCanvas.height = h;
-        const ctx = outputCanvas.getContext('2d');
 
-        ctx.clearRect(0, 0, w, h);
+        // Only resize canvas buffer when dimensions actually change (avoids browser blink/re-render)
+        if (outputCanvas.width !== w || outputCanvas.height !== h) {
+            outputCanvas.width = w;
+            outputCanvas.height = h;
+        }
+
+        const ctx = outputCanvas.getContext('2d');
         ctx.drawImage(originalImageObj, 0, 0);
 
         if (showingOriginal) return;
@@ -1057,7 +1075,7 @@ function toggleTheme() {
             isPointerActive = true;
             const radius = parseInt(document.getElementById('privacyBrushSize').value, 10) * (outputCanvas.width / 500);
             activeBrushStroke = { type: 'brush', points: [pt], radius: Math.max(8, radius) };
-            renderPrivacyCanvas();
+            scheduleRenderPrivacyCanvas();
         }
     }
 
@@ -1074,10 +1092,10 @@ function toggleTheme() {
                 w: Math.abs(pt.x - drawStart.x),
                 h: Math.abs(pt.y - drawStart.y)
             };
-            renderPrivacyCanvas();
+            scheduleRenderPrivacyCanvas();
         } else if (pointerTool === 'brush' && activeBrushStroke) {
             activeBrushStroke.points.push(pt);
-            renderPrivacyCanvas();
+            scheduleRenderPrivacyCanvas();
         }
     }
 
@@ -1140,7 +1158,7 @@ function toggleTheme() {
                 const kb = Math.round(blob.size / 1024);
                 document.getElementById('estFileSize').textContent = kb > 1024 ? (kb / 1024).toFixed(1) + ' MB' : kb + ' KB';
             }, format, 0.94);
-        }, 180);
+        }, 220);
     };
 
     window.copyImageClipboard = function(btn) {
@@ -1243,8 +1261,8 @@ function toggleTheme() {
       if (!target) return;
 
       var currentUrl = window.location.href.split('?')[0];
-      var domainUrl = window.location.origin;
-      var rootPath = "https://theaihub-tools.github.io/all-tools/";
+      var domainUrl = "https://panchaltools.com";
+      var rootPath = "https://panchaltools.com/";
       var brandName = "AI Face Blur & Privacy Protector — The AI Hub Tools";
 
       var embedSnippet = '<div class="tool-embed-box" data-tool-url="' + currentUrl + '" data-height="660px" data-brand-name="' + brandName + '" data-brand-url="' + domainUrl + '"></div>\n' +
