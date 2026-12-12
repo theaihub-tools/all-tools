@@ -18,18 +18,18 @@
 
     <!-- Open Graph / Social Sharing -->
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Free AI Audio / Voice to Text Converter Pro Online | The AI Hub Tools" />
+    <meta property="og:title" content="Free AI Audio / Voice to Text Converter Pro Online | PanchalTools" />
     <meta property="og:description" content="Transcribe live voice to text in 35+ languages, pause/resume recording, multi-slot auto-save drafts, find & replace, format notes, and export TXT/MD/JSON/WEBM free in your browser." />
-    <meta property="og:url" content="https://theaihub-tools.github.io/all-tools/ai-tools/ai-audio-to-text.html" />
-    <meta property="og:image" content="https://theaihub-tools.github.io/all-tools/ai-tools/ai-audio-to-text-banner.jpg" />
+    <meta property="og:url" content="https://panchaltools.com/all-tools/ai-tools/ai-audio-to-text.html" />
+    <meta property="og:image" content="https://panchaltools.com/all-tools/ai-tools/ai-audio-to-text-banner.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Free AI Audio / Voice to Text Converter Pro Online | The AI Hub Tools" />
+    <meta name="twitter:title" content="Free AI Audio / Voice to Text Converter Pro Online | PanchalTools" />
     <meta name="twitter:description" content="Transcribe live voice to text in 35+ languages, format notes, and export TXT/MD/JSON free in your browser." />
-    <meta name="twitter:image" content="https://theaihub-tools.github.io/all-tools/ai-tools/ai-audio-to-text-banner.jpg" />
+    <meta name="twitter:image" content="https://panchaltools.com/all-tools/ai-tools/ai-audio-to-text-banner.jpg" />
 
     <style>
         :root {
@@ -692,8 +692,8 @@
 
     <!-- SEO Content Section -->
     <section class="content-section">
-        <h2>Free AI Audio / Voice to Text Converter Pro — The AI Hub Tools</h2>
-        <p>The free Online AI Audio / Voice to Text Converter Pro by The AI Hub Tools helps users from any region turn spoken words into structured, clean notes across 35+ languages directly in their browser. Filter languages quickly, pause or resume recording anytime, switch between multiple saved note slots, record voice audio, find & replace words, format notes into bullets or numbered lists, and export with custom file names as .TXT, .MD, .JSON, or .WEBM.</p>
+        <h2>Free AI Audio / Voice to Text Converter Pro — PanchalTools</h2>
+        <p>The free Online AI Audio / Voice to Text Converter Pro by PanchalTools helps users from any region turn spoken words into structured, clean notes across 35+ languages directly in their browser. Filter languages quickly, pause or resume recording anytime, switch between multiple saved note slots, record voice audio, find & replace words, format notes into bullets or numbered lists, and export with custom file names as .TXT, .MD, .JSON, or .WEBM.</p>
 
         <h3>How to Use This Tool</h3>
         <ol>
@@ -722,7 +722,7 @@
 
 <footer>
     <p style="margin: 0 0 10px 0;">
-        &copy; 2026 <strong>The AI Hub Tools</strong>. All rights reserved.
+        &copy; 2026 <strong>PanchalTools</strong>. All rights reserved.
     </p>
     <p style="margin: 0;">
         <a href="../index.html" style="color: #007bff; text-decoration: none; margin: 0 8px;">Home</a> |
@@ -744,10 +744,10 @@
         if (btn) btn.textContent = '☀️ Light';
     }
 
-    const allowedHosts = ['theaihub-tools.github.io', 'localhost', '127.0.0.1', ''];
+    const allowedHosts = ['panchaltools.com', 'www.panchaltools.com', 'theaihub-tools.github.io', 'localhost', '127.0.0.1', ''];
     const currentHost = window.location.hostname;
-    if (currentHost && !allowedHosts.includes(currentHost) && !currentHost.endsWith('.github.io')) {
-        window.location.replace('https://theaihub-tools.github.io/all-tools/ai-tools/ai-audio-to-text.html');
+    if (currentHost && !allowedHosts.includes(currentHost) && !currentHost.endsWith('.github.io') && !currentHost.endsWith('.panchaltools.com')) {
+        window.location.replace('https://panchaltools.com/all-tools/ai-tools/ai-audio-to-text.html');
     }
 
     document.addEventListener('keydown', function(e) {
@@ -1370,7 +1370,7 @@ function toggleTheme() {
         if (!text.trim()) return;
         const baseName = sanitizeFileName(document.getElementById('exportFileNameInput').value);
         const payload = {
-            tool: "The AI Hub Tools - AI Audio / Voice to Text Pro",
+            tool: "PanchalTools - AI Audio / Voice to Text Pro",
             language: langSelect.value,
             durationSeconds: sessionSeconds,
             words: text.trim().split(/\s+/).length,
@@ -1449,8 +1449,8 @@ function toggleTheme() {
 
       var currentUrl = window.location.href.split('?')[0];
       var domainUrl = window.location.origin;
-      var rootPath = "https://theaihub-tools.github.io/all-tools/";
-      var brandName = "AI Audio / Voice to Text Pro — The AI Hub Tools";
+      var rootPath = "https://panchaltools.com/all-tools/";
+      var brandName = "AI Audio / Voice to Text Pro — PanchalTools";
 
       var embedSnippet = '<div class="tool-embed-box" data-tool-url="' + currentUrl + '" data-height="680px" data-brand-name="' + brandName + '" data-brand-url="' + domainUrl + '"></div>\n' +
                          '<script src="' + rootPath + 'iframe.js" defer><\/script>';
@@ -1500,9 +1500,9 @@ function toggleTheme() {
 </div>
 
 <!-- All 6 External Scripts Linked from Root Folder (Short Relative Paths) -->
-<script src="../translator.js"></script>
-<script src="../share-buttons.js"></script>
-<script src="../schema.js"></script>
+<script src="../translator.js" defer></script>
+<script src="../share-buttons.js" defer></script>
+<script src="../schema.js" defer></script>
 <script src="../tool-embed.js" defer></script>
 <script src="../coffee.js" defer></script>
 <script src="../trust-badge.js" defer></script>
