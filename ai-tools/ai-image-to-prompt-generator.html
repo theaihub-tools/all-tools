@@ -18,18 +18,18 @@
 
     <!-- Open Graph / Social Sharing -->
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Free AI Image to Prompt Generator Pro Online | The AI Hub Tools" />
+    <meta property="og:title" content="Free AI Image to Prompt Generator Pro Online | PanchalTools" />
     <meta property="og:description" content="Turn images into multi-engine AI art prompts (Midjourney, Flux, Leonardo, SDXL, DALL-E), color palettes, lighting notes, and negative prompts 100% free in your browser." />
-    <meta property="og:url" content="https://theaihub-tools.github.io/all-tools/ai-tools/ai-image-to-prompt-generator.html" />
-    <meta property="og:image" content="https://theaihub-tools.github.io/all-tools/ai-tools/ai-image-to-prompt-generator-banner.jpg" />
+    <meta property="og:url" content="https://panchaltools.com/ai-tools/ai-image-to-prompt-generator.html" />
+    <meta property="og:image" content="https://panchaltools.com/ai-tools/ai-image-to-prompt-generator-banner.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Free AI Image to Prompt Generator Pro Online | The AI Hub Tools" />
+    <meta name="twitter:title" content="Free AI Image to Prompt Generator Pro Online | PanchalTools" />
     <meta name="twitter:description" content="Turn images into multi-engine AI art prompts, color palettes, lighting notes, and negative prompts 100% free in your browser." />
-    <meta name="twitter:image" content="https://theaihub-tools.github.io/all-tools/ai-tools/ai-image-to-prompt-generator-banner.jpg" />
+    <meta name="twitter:image" content="https://panchaltools.com/ai-tools/ai-image-to-prompt-generator-banner.jpg" />
 
     <style>
         :root {
@@ -84,12 +84,12 @@
           user-select: auto !important;
         }
 
-        body { background: var(--bg-body); margin: 0; padding: 20px 10px; color: var(--text-body); transition: background 0.25s ease, color 0.25s ease; }
+        body { background: var(--bg-body); margin: 0; padding: 20px 10px; color: var(--text-body); overflow-anchor: none; }
         html.in-iframe-mode, html.in-iframe-mode body { padding: 8px !important; overflow: hidden !important; background: transparent !important; }
 
         .main-container { max-width: 850px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; }
 
-        .card { position: relative; background: var(--bg-card); max-width: 640px; width: 100%; padding: 24px; border-radius: 14px; box-shadow: var(--shadow-card); border: 1px solid var(--border-soft); text-align: center; margin-bottom: 30px; transition: background 0.25s ease; }
+        .card { position: relative; background: var(--bg-card); max-width: 640px; width: 100%; padding: 24px; border-radius: 14px; box-shadow: var(--shadow-card); border: 1px solid var(--border-soft); text-align: center; margin-bottom: 30px; contain: layout style; }
 
         /* Theme Toggle Button */
         .theme-toggle-btn {
@@ -107,7 +107,6 @@
             display: inline-flex;
             align-items: center;
             gap: 4px;
-            transition: 0.2s;
         }
         .theme-toggle-btn:hover { border-color: var(--accent); }
 
@@ -146,7 +145,6 @@
             font-weight: 600;
             color: var(--text-muted);
             cursor: pointer;
-            transition: 0.2s;
         }
         .mode-btn.active {
             background: var(--bg-card);
@@ -171,7 +169,6 @@
             font-size: 11px;
             font-weight: 700;
             cursor: pointer;
-            transition: 0.15s;
         }
         .engine-pill.active {
             background: var(--accent);
@@ -186,7 +183,6 @@
             padding: 24px 16px;
             background: var(--bg-subtle);
             cursor: pointer;
-            transition: 0.2s;
             margin-bottom: 15px;
         }
         .upload-box:hover, .upload-box.dragover {
@@ -219,12 +215,12 @@
             font-weight: 600;
         }
 
-        button.btn-calc { width: 100%; background: var(--accent); color: white; border: none; border-radius: 8px; padding: 12px; font-size: 15px; font-weight: bold; cursor: pointer; transition: 0.2s; }
+        button.btn-calc { width: 100%; background: var(--accent); color: white; border: none; border-radius: 8px; padding: 12px; font-size: 15px; font-weight: bold; cursor: pointer; }
         button.btn-calc:hover { background: var(--accent-hover); }
         button.btn-calc:disabled { background: #64748b; cursor: not-allowed; }
 
         /* Result Section */
-        #result { display: none; margin-top: 20px; padding: 16px; background: var(--bg-result); border: 1px solid var(--border-accent); border-radius: 10px; text-align: left; }
+        #result { display: none; margin-top: 20px; padding: 16px; background: var(--bg-result); border: 1px solid var(--border-accent); border-radius: 10px; text-align: left; contain: layout style; }
         .res-title { font-size: 13px; color: var(--accent); font-weight: bold; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px; }
 
         /* Studio Tabs (5 Tabs) */
@@ -245,7 +241,6 @@
             font-weight: 700;
             color: var(--text-body);
             cursor: pointer;
-            transition: 0.15s;
         }
         .tab-btn.active {
             background: var(--accent);
@@ -328,7 +323,6 @@
             height: 100%;
             width: 0%;
             background: var(--accent);
-            transition: width 0.25s ease;
         }
 
         /* Quick Booster Chips */
@@ -337,6 +331,7 @@
             display: flex;
             flex-wrap: wrap;
             gap: 5px;
+            min-height: 26px;
         }
         .booster-chip {
             padding: 4px 8px;
@@ -347,7 +342,6 @@
             font-size: 11px;
             font-weight: 600;
             cursor: pointer;
-            transition: 0.15s;
         }
         .booster-chip:hover { border-color: var(--accent); }
         .booster-chip.active {
@@ -362,6 +356,7 @@
             gap: 8px;
             flex-wrap: wrap;
             margin-top: 8px;
+            min-height: 30px;
         }
         .color-chip {
             display: inline-flex;
@@ -375,9 +370,8 @@
             border: 1px solid var(--border-color);
             color: var(--text-body);
             cursor: pointer;
-            transition: 0.15s;
         }
-        .color-chip:hover { border-color: var(--accent); transform: translateY(-1px); }
+        .color-chip:hover { border-color: var(--accent); }
         .color-dot {
             width: 12px;
             height: 12px;
@@ -418,9 +412,8 @@
             font-weight: 600;
             color: var(--text-body);
             cursor: pointer;
-            transition: 0.15s;
         }
-        .tool-pill:hover { opacity: 0.88; }
+        .tool-pill:hover { opacity: 0.92; }
         .tool-pill.active { background: var(--accent); color: #fff; border-color: var(--accent); }
 
         .pro-stats-grid {
@@ -456,7 +449,6 @@
             font-size: 13px;
             font-weight: 700;
             color: #ffffff;
-            transition: 0.2s;
         }
         .btn-download:hover { background: #2f855a; }
         .btn-share-mini {
@@ -470,7 +462,6 @@
             font-size: 12px;
             font-weight: 600;
             color: var(--text-body);
-            transition: 0.2s;
         }
         .btn-share-mini:hover { background: var(--bg-subtle); }
 
@@ -518,9 +509,8 @@
             text-decoration: none;
             border: none;
             cursor: pointer;
-            transition: opacity 0.2s ease, transform 0.1s ease;
         }
-        .share-btn:hover { opacity: 0.9; transform: translateY(-1px); }
+        .share-btn:hover { opacity: 0.92; }
         .share-whatsapp { background-color: #25D366; }
         .share-facebook { background-color: #1877F2; }
         .share-twitter { background-color: #000000; }
@@ -773,8 +763,8 @@
 
     <!-- SEO Content Section -->
     <section class="content-section">
-        <h2>Free AI Image to Prompt Generator Pro — The AI Hub Tools</h2>
-        <p>The free Online AI Image to Prompt Generator Pro by The AI Hub Tools helps creators, designers, and prompt engineers turn any reference image into structured, production-ready AI prompts directly inside the browser. Analyze dominant colors, color harmony, vertical lighting flow, composition focus, edge sharpness, dynamic contrast, and aspect ratio, format prompts for Midjourney v6, Leonardo.ai, Flux, Stable Diffusion XL, or DALL·E 3, and export as .TXT or .JSON without uploading images to external servers.</p>
+        <h2>Free AI Image to Prompt Generator Pro — PanchalTools</h2>
+        <p>The free Online AI Image to Prompt Generator Pro by PanchalTools helps creators, designers, and prompt engineers turn any reference image into structured, production-ready AI prompts directly inside the browser. Analyze dominant colors, color harmony, vertical lighting flow, composition focus, edge sharpness, dynamic contrast, and aspect ratio, format prompts for Midjourney v6, Leonardo.ai, Flux, Stable Diffusion XL, or DALL·E 3, and export as .TXT or .JSON without uploading images to external servers.</p>
 
         <h3>How to Use This Tool</h3>
         <ol>
@@ -811,7 +801,7 @@
 
 <footer>
     <p style="margin: 0 0 10px 0;">
-        &copy; 2026 <strong>The AI Hub Tools</strong>. All rights reserved.
+        &copy; 2026 <strong>PanchalTools</strong>. All rights reserved.
     </p>
     <p style="margin: 0;">
         <a href="../index.html" style="color: #007bff; text-decoration: none; margin: 0 8px;">Home</a> |
@@ -834,10 +824,10 @@
     }
 
     // Domain & Framing Protection
-    const allowedHosts = ['theaihub-tools.github.io', 'localhost', '127.0.0.1', ''];
+    const allowedHosts = ['panchaltools.com', 'www.panchaltools.com', 'theaihub-tools.github.io', 'localhost', '127.0.0.1', ''];
     const currentHost = window.location.hostname;
-    if (currentHost && !allowedHosts.includes(currentHost) && !currentHost.endsWith('.github.io')) {
-        window.location.replace('https://theaihub-tools.github.io/all-tools/ai-tools/ai-image-to-prompt-generator.html');
+    if (currentHost && !allowedHosts.includes(currentHost) && !currentHost.endsWith('.github.io') && !currentHost.endsWith('.panchaltools.com')) {
+        window.location.replace('https://panchaltools.com/ai-tools/ai-image-to-prompt-generator.html');
     }
 
     // Block DevTools / View-Source / Save Shortcuts
@@ -865,8 +855,8 @@
 function toggleTheme() {
     const isDark = document.body.classList.toggle('dark-mode');
     const btn = document.getElementById('themeToggleBtn');
-    btn.textContent = isDark ? '☀️ Light' : '🌙 Dark';
-    localStorage.setItem('aihub_theme', isDark ? 'dark' : 'light');
+    if (btn) btn.textContent = isDark ? '☀️ Light' : '🌙 Dark';
+    try { localStorage.setItem('aihub_theme', isDark ? 'dark' : 'light'); } catch (e) {}
 }
 </script>
 
@@ -932,20 +922,32 @@ function toggleTheme() {
         return String(str || '').replace(/[<>]/g, '').replace(/\s+/g, ' ').trim();
     }
 
+    function setTextIfChanged(el, nextVal) {
+        if (!el) return;
+        const s = String(nextVal);
+        if (el.textContent !== s) el.textContent = s;
+    }
+
+    function setValueIfChanged(el, nextVal) {
+        if (!el) return;
+        const s = String(nextVal);
+        if (el.value !== s) el.value = s;
+    }
+
     window.setPromptStyle = function(mode, btn) {
+        if (promptStyle === mode) return;
         promptStyle = mode;
-        document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
-        if (btn) btn.classList.add('active');
+        document.querySelectorAll('.mode-btn').forEach(b => b.classList.toggle('active', b === btn));
         if (document.getElementById('result').style.display === 'block') {
             buildPromptText();
         }
     };
 
     window.setTargetEngine = function(engine, btn) {
+        if (targetEngine === engine) return;
         targetEngine = engine;
-        document.querySelectorAll('.engine-pill').forEach(b => b.classList.remove('active'));
-        if (btn) btn.classList.add('active');
-        document.getElementById('activeEngineLabel').textContent = engineNames[engine] || 'Universal';
+        document.querySelectorAll('.engine-pill').forEach(b => b.classList.toggle('active', b === btn));
+        setTextIfChanged(document.getElementById('activeEngineLabel'), engineNames[engine] || 'Universal');
         if (document.getElementById('result').style.display === 'block') {
             buildPromptText();
         }
@@ -954,10 +956,10 @@ function toggleTheme() {
     window.toggleBooster = function(phrase, btn) {
         if (activeBoosters.has(phrase)) {
             activeBoosters.delete(phrase);
-            btn.classList.remove('active');
+            if (btn) btn.classList.remove('active');
         } else {
             activeBoosters.add(phrase);
-            btn.classList.add('active');
+            if (btn) btn.classList.add('active');
         }
         if (document.getElementById('result').style.display === 'block') {
             buildPromptText();
@@ -966,9 +968,8 @@ function toggleTheme() {
 
     window.applySubjectPreset = function(presetText, btn) {
         const subjEl = document.getElementById('subjectInput');
-        subjEl.value = presetText;
-        document.querySelectorAll('#customizeTab .booster-chip').forEach(c => c.classList.remove('active'));
-        if (btn) btn.classList.add('active');
+        setValueIfChanged(subjEl, presetText);
+        document.querySelectorAll('#customizeTab .booster-chip').forEach(c => c.classList.toggle('active', c === btn));
         if (document.getElementById('result').style.display === 'block') {
             buildPromptText();
         }
@@ -1031,17 +1032,18 @@ function toggleTheme() {
         selectedFile = file;
         const sizeKB = Math.round(file.size / 1024);
         const sizeLabel = sizeKB > 1024 ? (sizeKB / 1024).toFixed(2) + ' MB' : sizeKB + ' KB';
-        uploadLabel.textContent = `Selected: ${file.name || 'Pasted Image'}`;
+        setTextIfChanged(uploadLabel, `Selected: ${file.name || 'Pasted Image'}`);
         generateBtn.disabled = false;
-        document.getElementById('result').style.display = 'none';
+        const resEl = document.getElementById('result');
+        if (resEl && resEl.style.display !== 'none') resEl.style.display = 'none';
 
         const reader = new FileReader();
         reader.onload = (ev) => {
             previewThumb.onload = () => {
-                imgMetaLine.textContent = `${previewThumb.naturalWidth}×${previewThumb.naturalHeight} px • ${sizeLabel}`;
+                setTextIfChanged(imgMetaLine, `${previewThumb.naturalWidth}×${previewThumb.naturalHeight} px • ${sizeLabel}`);
             };
             previewThumb.src = ev.target.result;
-            previewThumbWrap.style.display = 'block';
+            if (previewThumbWrap.style.display !== 'block') previewThumbWrap.style.display = 'block';
         };
         reader.readAsDataURL(file);
     }
@@ -1319,34 +1321,44 @@ function toggleTheme() {
 
     function renderPaletteChips() {
         const container = document.getElementById('paletteContainer');
-        document.getElementById('harmonyBadge').textContent = imageAnalysis.harmonyLabel;
-        container.innerHTML = '';
+        setTextIfChanged(document.getElementById('harmonyBadge'), imageAnalysis.harmonyLabel);
+        const frag = document.createDocumentFragment();
         imageAnalysis.palette.forEach(item => {
             const chip = document.createElement('button');
             chip.type = 'button';
             chip.className = 'color-chip';
             chip.title = 'Click to copy ' + item.hex.toUpperCase();
-            chip.innerHTML = `<span class="color-dot" style="background:${item.hex};"></span>${item.name} (${item.hex.toUpperCase()})`;
+            const dot = document.createElement('span');
+            dot.className = 'color-dot';
+            dot.style.background = item.hex;
+            const txt = document.createElement('span');
+            txt.textContent = `${item.name} (${item.hex.toUpperCase()})`;
+            chip.appendChild(dot);
+            chip.appendChild(txt);
             chip.onclick = () => {
-                navigator.clipboard.writeText(item.hex.toUpperCase()).then(() => {
-                    const orig = chip.innerHTML;
-                    chip.innerHTML = `<span class="color-dot" style="background:${item.hex};"></span>Copied ${item.hex.toUpperCase()} ✓`;
-                    setTimeout(() => { chip.innerHTML = orig; }, 1400);
-                });
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(item.hex.toUpperCase()).then(() => {
+                        const origText = txt.textContent;
+                        txt.textContent = `Copied ${item.hex.toUpperCase()} ✓`;
+                        setTimeout(() => { txt.textContent = origText; }, 1400);
+                    });
+                }
             };
-            container.appendChild(chip);
+            frag.appendChild(chip);
         });
+        container.replaceChildren(frag);
     }
 
     window.updateLiveStats = function() {
         const text = document.getElementById('promptOutput').value || '';
         const words = text.trim().split(/\s+/).filter(Boolean).length;
         const estTokens = Math.round(words * 1.35);
-        document.getElementById('wordCountStat').textContent = `${words}w / ~${estTokens}t`;
+        setTextIfChanged(document.getElementById('wordCountStat'), `${words}w / ~${estTokens}t`);
 
         const strengthPct = Math.min(100, Math.max(12, Math.round((words / 42) * 100)));
-        document.getElementById('strengthScoreLabel').textContent = strengthPct + '%';
-        document.getElementById('strengthFill').style.width = strengthPct + '%';
+        setTextIfChanged(document.getElementById('strengthScoreLabel'), strengthPct + '%');
+        const fillEl = document.getElementById('strengthFill');
+        if (fillEl && fillEl.style.width !== strengthPct + '%') fillEl.style.width = strengthPct + '%';
     };
 
     window.buildPromptText = function() {
@@ -1410,9 +1422,11 @@ function toggleTheme() {
             finalPrompt = parts.join(', ');
         }
 
-        document.getElementById('promptOutput').value = finalPrompt;
-        document.getElementById('negativeOutput').value =
-            'blurry, low resolution, pixelated, jpeg artifacts, distorted anatomy, deformed hands, extra limbs, watermark, signature, text overlay, oversaturated, harsh noise, bad framing, cropped awkwardly';
+        setValueIfChanged(document.getElementById('promptOutput'), finalPrompt);
+        setValueIfChanged(
+            document.getElementById('negativeOutput'),
+            'blurry, low resolution, pixelated, jpeg artifacts, distorted anatomy, deformed hands, extra limbs, watermark, signature, text overlay, oversaturated, harsh noise, bad framing, cropped awkwardly'
+        );
 
         updateLiveStats();
     };
@@ -1428,20 +1442,21 @@ function toggleTheme() {
         const img = new Image();
         img.onload = () => {
             imageAnalysis = analyzeImageCanvas(img);
-            document.getElementById('imgRatioStat').textContent = imageAnalysis.ratioLabel;
-            document.getElementById('imgMoodStat').textContent = imageAnalysis.moodLabel;
-            document.getElementById('visionScoreStat').textContent = imageAnalysis.visionScore;
+            setTextIfChanged(document.getElementById('imgRatioStat'), imageAnalysis.ratioLabel);
+            setTextIfChanged(document.getElementById('imgMoodStat'), imageAnalysis.moodLabel);
+            setTextIfChanged(document.getElementById('visionScoreStat'), imageAnalysis.visionScore);
 
-            document.getElementById('visCompVal').textContent = imageAnalysis.compositionLabel;
-            document.getElementById('visDetailVal').textContent = imageAnalysis.detailLabel;
-            document.getElementById('visContrastVal').textContent = imageAnalysis.contrastLabel;
-            document.getElementById('visSatVal').textContent = imageAnalysis.saturationLabel;
-            document.getElementById('visVerticalVal').textContent = imageAnalysis.verticalFlowLabel;
-            document.getElementById('visHarmonyVal').textContent = imageAnalysis.harmonyLabel;
+            setTextIfChanged(document.getElementById('visCompVal'), imageAnalysis.compositionLabel);
+            setTextIfChanged(document.getElementById('visDetailVal'), imageAnalysis.detailLabel);
+            setTextIfChanged(document.getElementById('visContrastVal'), imageAnalysis.contrastLabel);
+            setTextIfChanged(document.getElementById('visSatVal'), imageAnalysis.saturationLabel);
+            setTextIfChanged(document.getElementById('visVerticalVal'), imageAnalysis.verticalFlowLabel);
+            setTextIfChanged(document.getElementById('visHarmonyVal'), imageAnalysis.harmonyLabel);
 
             renderPaletteChips();
             buildPromptText();
-            document.getElementById('result').style.display = 'block';
+            const resEl = document.getElementById('result');
+            if (resEl && resEl.style.display !== 'block') resEl.style.display = 'block';
 
             if (window.self !== window.top && typeof window.__sendHeightToParent === "function") {
                 setTimeout(window.__sendHeightToParent, 60);
@@ -1456,10 +1471,10 @@ function toggleTheme() {
     };
 
     window.switchPromptTab = function(tabId, btn) {
-        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-        document.querySelectorAll('.studio-panel').forEach(p => p.classList.remove('active'));
-        btn.classList.add('active');
-        document.getElementById(tabId).classList.add('active');
+        const panel = document.getElementById(tabId);
+        if (!panel || panel.classList.contains('active')) return;
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b === btn));
+        document.querySelectorAll('.studio-panel').forEach(p => p.classList.toggle('active', p === panel));
     };
 
     window.copyPromptText = function(btn) {
@@ -1514,7 +1529,7 @@ function toggleTheme() {
         if (!mainPrompt) return;
 
         const payload = {
-            generator: "The AI Hub Tools - Image to Prompt Pro",
+            generator: "PanchalTools - Image to Prompt Pro",
             engine: targetEngine,
             styleMode: promptStyle,
             prompt: mainPrompt,
@@ -1554,11 +1569,12 @@ function toggleTheme() {
         document.getElementById('extraTagsInput').value = '';
         document.getElementById('framingSelect').selectedIndex = 0;
         previewThumb.src = '';
-        imgMetaLine.textContent = '';
-        previewThumbWrap.style.display = 'none';
-        uploadLabel.textContent = 'Click to Upload or Drag & Drop Image';
+        setTextIfChanged(imgMetaLine, '');
+        if (previewThumbWrap.style.display !== 'none') previewThumbWrap.style.display = 'none';
+        setTextIfChanged(uploadLabel, 'Click to Upload or Drag & Drop Image');
         generateBtn.disabled = true;
-        document.getElementById('result').style.display = 'none';
+        const resEl = document.getElementById('result');
+        if (resEl && resEl.style.display !== 'none') resEl.style.display = 'none';
         updateLiveStats();
     };
 })();
@@ -1613,8 +1629,8 @@ function toggleTheme() {
 
       var currentUrl = window.location.href.split('?')[0];
       var domainUrl = window.location.origin;
-      var rootPath = "https://theaihub-tools.github.io/all-tools/";
-      var brandName = "AI Image to Prompt Generator Pro — The AI Hub Tools";
+      var rootPath = "https://panchaltools.com/";
+      var brandName = "AI Image to Prompt Generator Pro — PanchalTools";
 
       var embedSnippet = '<div class="tool-embed-box" data-tool-url="' + currentUrl + '" data-height="680px" data-brand-name="' + brandName + '" data-brand-url="' + domainUrl + '"></div>\n' +
                          '<script src="' + rootPath + 'iframe.js" defer><\/script>';
@@ -1623,7 +1639,7 @@ function toggleTheme() {
         '<div style="margin-top: 25px; padding: 14px; border: 1px dashed var(--border-color); border-radius: 8px; background: var(--bg-subtle); font-family: inherit; text-align: left;">' +
           '<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">' +
             '<strong style="font-size: 13px; color: var(--text-main);">💻 Embed this tool on your website:</strong>' +
-            '<button id="autoCopyBtn" style="padding: 6px 12px; background: var(--accent); color: #fff; border: none; border-radius: 6px; cursor: pointer; font-size: 12px; font-weight: 600; transition: 0.2s;">Copy Embed Code</button>' +
+            '<button id="autoCopyBtn" style="padding: 6px 12px; background: var(--accent); color: #fff; border: none; border-radius: 6px; cursor: pointer; font-size: 12px; font-weight: 600;">Copy Embed Code</button>' +
           '</div>' +
           '<textarea id="autoEmbedText" readonly style="width: 100%; height: 65px; font-size: 12px; font-family: monospace; padding: 8px; border: 1px solid var(--border-color); border-radius: 6px; resize: none; background: var(--bg-card); box-sizing: border-box; color: var(--text-muted);">' +
             embedSnippet +
