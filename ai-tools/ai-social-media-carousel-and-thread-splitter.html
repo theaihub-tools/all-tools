@@ -20,18 +20,18 @@
 
     <!-- Open Graph / Social Sharing -->
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Free AI Social Media Carousel &amp; Thread Splitter Studio Ultra | The AI Hub Tools" />
+    <meta property="og:title" content="Free AI Social Media Carousel &amp; Thread Splitter Studio Ultra | PanchalTools" />
     <meta property="og:description" content="Turn long-form text into high-retention social threads and carousel slides with live character counters, visual slide card preview, PNG export, hook/CTA/hashtag presets, and instant export free in your browser." />
-    <meta property="og:url" content="https://theaihub-tools.github.io/all-tools/ai-tools/ai-social-media-carousel-and-thread-splitter.html" />
-    <meta property="og:image" content="https://theaihub-tools.github.io/all-tools/ai-tools/ai-social-media-carousel-and-thread-splitter-banner.jpg" />
+    <meta property="og:url" content="https://panchaltools.com/ai-tools/ai-social-media-carousel-and-thread-splitter.html" />
+    <meta property="og:image" content="https://panchaltools.com/ai-tools/ai-social-media-carousel-and-thread-splitter-banner.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Free AI Social Media Carousel &amp; Thread Splitter Studio Ultra | The AI Hub Tools" />
+    <meta name="twitter:title" content="Free AI Social Media Carousel &amp; Thread Splitter Studio Ultra | PanchalTools" />
     <meta name="twitter:description" content="Turn long-form text into high-retention social threads and carousel slides with live character counters, visual slide card preview, PNG export, hook/CTA/hashtag presets, and instant export free in your browser." />
-    <meta name="twitter:image" content="https://theaihub-tools.github.io/all-tools/ai-tools/ai-social-media-carousel-and-thread-splitter-banner.jpg" />
+    <meta name="twitter:image" content="https://panchaltools.com/ai-tools/ai-social-media-carousel-and-thread-splitter-banner.jpg" />
 
     <style>
         :root {
@@ -90,12 +90,12 @@
           user-select: auto !important;
         }
 
-        body { background: var(--bg-body); margin: 0; padding: 20px 10px; color: var(--text-body); transition: background 0.25s ease, color 0.25s ease; }
+        body { background: var(--bg-body); margin: 0; padding: 20px 10px; color: var(--text-body); overflow-anchor: none; }
         html.in-iframe-mode, html.in-iframe-mode body { padding: 8px !important; overflow: hidden !important; background: transparent !important; }
 
         .main-container { max-width: 850px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; }
 
-        .card { position: relative; background: var(--bg-card); max-width: 640px; width: 100%; padding: 24px; border-radius: 14px; box-shadow: var(--shadow-card); border: 1px solid var(--border-soft); text-align: center; margin-bottom: 30px; transition: background 0.25s ease; }
+        .card { position: relative; background: var(--bg-card); max-width: 640px; width: 100%; padding: 24px; border-radius: 14px; box-shadow: var(--shadow-card); border: 1px solid var(--border-soft); text-align: center; margin-bottom: 30px; contain: layout style; }
 
         .theme-toggle-btn {
             position: absolute;
@@ -112,7 +112,6 @@
             display: inline-flex;
             align-items: center;
             gap: 4px;
-            transition: 0.2s;
         }
         .theme-toggle-btn:hover { border-color: var(--accent); }
 
@@ -150,7 +149,6 @@
             font-weight: 600;
             color: var(--text-muted);
             cursor: pointer;
-            transition: 0.2s;
         }
         .mode-btn.active {
             background: var(--bg-card);
@@ -220,10 +218,10 @@
         }
         .seo-input-area:focus { border-color: var(--accent); }
 
-        button.btn-calc { width: 100%; background: var(--accent); color: white; border: none; border-radius: 8px; padding: 12px; font-size: 15px; font-weight: bold; cursor: pointer; transition: 0.2s; }
+        button.btn-calc { width: 100%; background: var(--accent); color: white; border: none; border-radius: 8px; padding: 12px; font-size: 15px; font-weight: bold; cursor: pointer; }
         button.btn-calc:hover { background: var(--accent-hover); }
 
-        #result { display: none; margin-top: 20px; padding: 16px; background: var(--bg-result); border: 1px solid var(--border-accent); border-radius: 10px; text-align: left; }
+        #result { display: none; margin-top: 20px; padding: 16px; background: var(--bg-result); border: 1px solid var(--border-accent); border-radius: 10px; text-align: left; contain: layout style; }
         .res-title { font-size: 13px; color: var(--accent); font-weight: bold; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px; }
 
         .studio-tabs {
@@ -241,7 +239,6 @@
             font-weight: 700;
             color: var(--text-body);
             cursor: pointer;
-            transition: 0.15s;
         }
         .tab-btn.active {
             background: var(--accent);
@@ -293,6 +290,7 @@
             border-radius: 8px;
             padding: 8px 10px;
             margin-bottom: 8px;
+            contain: layout style;
         }
         .slide-card-top {
             display: flex;
@@ -397,6 +395,7 @@
             flex-wrap: wrap;
             gap: 5px;
             margin-top: 6px;
+            min-height: 26px;
         }
 
         .tool-pill {
@@ -408,7 +407,6 @@
             font-weight: 600;
             color: var(--text-body);
             cursor: pointer;
-            transition: 0.15s;
         }
         .tool-pill:hover { border-color: var(--accent); }
         .tool-pill.active { background: var(--accent); color: #ffffff; border-color: var(--accent); }
@@ -446,7 +444,6 @@
             font-size: 12px;
             font-weight: 700;
             color: #ffffff;
-            transition: 0.2s;
         }
         .btn-download:hover { background: #2f855a; }
         .btn-share-mini {
@@ -460,7 +457,6 @@
             font-size: 12px;
             font-weight: 600;
             color: var(--text-body);
-            transition: 0.2s;
         }
         .btn-share-mini:hover { background: var(--bg-subtle); }
 
@@ -507,9 +503,8 @@
             text-decoration: none;
             border: none;
             cursor: pointer;
-            transition: opacity 0.2s ease, transform 0.1s ease;
         }
-        .share-btn:hover { opacity: 0.9; transform: translateY(-1px); }
+        .share-btn:hover { opacity: 0.92; }
         .share-whatsapp { background-color: #25D366; }
         .share-facebook { background-color: #1877F2; }
         .share-twitter { background-color: #000000; }
@@ -674,7 +669,7 @@
                                 <button type="button" class="tool-pill" onclick="stepVisualSlide(-1)">← Prev</button>
                                 <button type="button" class="tool-pill" onclick="stepVisualSlide(1)">Next →</button>
                             </div>
-                            <span style="font-size:10px;opacity:0.8;">theaihub-tools.github.io</span>
+                            <span style="font-size:10px;opacity:0.8;">panchaltools.com</span>
                         </div>
                     </div>
                 </div>
@@ -754,8 +749,8 @@
 
     <!-- SEO Content Section -->
     <section class="content-section">
-        <h2>Free AI Social Media Carousel and Thread Splitter — The AI Hub Tools</h2>
-        <p>The free Online AI Social Media Carousel and Thread Splitter by The AI Hub Tools helps creators, marketers, and writers turn long-form articles, notes, or scripts into numbered X/Twitter/Threads posts and Instagram/LinkedIn carousel slides with custom character limits, live character counters, visual slide card previews, PNG slide downloads, hook/CTA/hashtag presets, slide editing controls, and instant export directly in their browser.</p>
+        <h2>Free AI Social Media Carousel and Thread Splitter — PanchalTools</h2>
+        <p>The free Online AI Social Media Carousel and Thread Splitter by PanchalTools helps creators, marketers, and writers turn long-form articles, notes, or scripts into numbered X/Twitter/Threads posts and Instagram/LinkedIn carousel slides with custom character limits, live character counters, visual slide card previews, PNG slide downloads, hook/CTA/hashtag presets, slide editing controls, and instant export directly in their browser.</p>
 
         <h3>How to Use This Tool</h3>
         <ol>
@@ -784,7 +779,7 @@
 
 <footer>
     <p style="margin: 0 0 10px 0;">
-        &copy; 2026 <strong>The AI Hub Tools</strong>. All rights reserved.
+        &copy; 2026 <strong>PanchalTools</strong>. All rights reserved.
     </p>
     <p style="margin: 0;">
         <a href="../index.html" style="color: #007bff; text-decoration: none; margin: 0 8px;">Home</a> |
@@ -808,16 +803,16 @@
         }
     } catch (e) {}
 
-    const allowedHosts = ['theaihub-tools.github.io', 'localhost', '127.0.0.1', ''];
+    const allowedHosts = ['panchaltools.com', 'www.panchaltools.com', 'theaihub-tools.github.io', 'localhost', '127.0.0.1', ''];
     const currentHost = window.location.hostname;
-    if (currentHost && !allowedHosts.includes(currentHost) && !currentHost.endsWith('.github.io')) {
-        window.location.replace('https://theaihub-tools.github.io/all-tools/ai-tools/ai-social-media-carousel-and-thread-splitter.html');
+    if (currentHost && !allowedHosts.includes(currentHost) && !currentHost.endsWith('.github.io') && !currentHost.endsWith('.panchaltools.com')) {
+        window.location.replace('https://panchaltools.com/ai-tools/ai-social-media-carousel-and-thread-splitter.html');
     }
 
     try {
         if (window.top !== window.self && !document.documentElement.classList.contains('in-iframe-mode')) {
             const parentHost = (document.referrer ? new URL(document.referrer).hostname : '');
-            if (parentHost && !allowedHosts.includes(parentHost) && !parentHost.endsWith('.github.io')) {
+            if (parentHost && !allowedHosts.includes(parentHost) && !parentHost.endsWith('.github.io') && !parentHost.endsWith('.panchaltools.com')) {
                 window.top.location = window.location.href;
             }
         }
@@ -869,6 +864,7 @@ function toggleTheme() {
     let currentSlides = [];
     let visualIdx = 0;
     let themeIdx = 0;
+    let draftSaveTimer = null;
 
     const sourceInput = document.getElementById('sourceContentInput');
     const limitSelect = document.getElementById('platformLimitSelect');
@@ -890,6 +886,18 @@ function toggleTheme() {
 
     function safeStr(val, maxLen) {
         return String(val == null ? '' : val).slice(0, maxLen || 6000);
+    }
+
+    function setTextIfChanged(el, nextVal) {
+        if (!el) return;
+        const s = String(nextVal);
+        if (el.textContent !== s) el.textContent = s;
+    }
+
+    function setValueIfChanged(el, nextVal) {
+        if (!el) return;
+        const s = String(nextVal);
+        if (el.value !== s) el.value = s;
     }
 
     function copyTextSafe(text, onDone) {
@@ -919,9 +927,9 @@ function toggleTheme() {
 
     window.setSplitMode = function(mode, btn) {
         if (!['both', 'thread', 'carousel'].includes(mode)) return;
+        if (splitMode === mode) return;
         splitMode = mode;
-        document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
-        if (btn) btn.classList.add('active');
+        document.querySelectorAll('.mode-btn').forEach(b => b.classList.toggle('active', b === btn));
         rebuildDeckAndMarkdown();
     };
 
@@ -955,19 +963,22 @@ function toggleTheme() {
     }
 
     window.saveSplitDraftAuto = function() {
-        try {
-            localStorage.setItem(DRAFT_KEY, JSON.stringify({
-                source: safeStr(sourceInput.value, 6000),
-                limit: safeStr(limitSelect.value, 10) || '280',
-                customLimit: String(getCharLimit()),
-                numStyle: safeStr(numSelect.value, 20) || '1n',
-                hookTopic: safeStr(hookTopicInput.value, 90),
-                cta: safeStr(ctaInput.value, 120),
-                hashtags: safeStr(hashtagsInput.value, 140),
-                strategy: safeStr(strategySelect.value, 20) || 'smart',
-                exclude: safeStr(excludeInput.value, 200)
-            }));
-        } catch (e) {}
+        if (draftSaveTimer) clearTimeout(draftSaveTimer);
+        draftSaveTimer = setTimeout(() => {
+            try {
+                localStorage.setItem(DRAFT_KEY, JSON.stringify({
+                    source: safeStr(sourceInput.value, 6000),
+                    limit: safeStr(limitSelect.value, 10) || '280',
+                    customLimit: String(getCharLimit()),
+                    numStyle: safeStr(numSelect.value, 20) || '1n',
+                    hookTopic: safeStr(hookTopicInput.value, 90),
+                    cta: safeStr(ctaInput.value, 120),
+                    hashtags: safeStr(hashtagsInput.value, 140),
+                    strategy: safeStr(strategySelect.value, 20) || 'smart',
+                    exclude: safeStr(excludeInput.value, 200)
+                }));
+            } catch (e) {}
+        }, 120);
     };
 
     window.selectSplitSlot = function(num) {
@@ -1000,7 +1011,7 @@ function toggleTheme() {
             saveSplitDraftAuto();
             recomputeLimitsAndBadges();
             const st = document.getElementById('splDraftStatus');
-            if (st) st.textContent = `📂 Loaded Slot ${num}`;
+            setTextIfChanged(st, `📂 Loaded Slot ${num}`);
         }
     };
 
@@ -1019,7 +1030,7 @@ function toggleTheme() {
         };
         setSlots(slots);
         const st = document.getElementById('splDraftStatus');
-        if (st) st.textContent = `💾 Saved Slot ${activeSlot}`;
+        setTextIfChanged(st, `💾 Saved Slot ${activeSlot}`);
     };
 
     fileInput.addEventListener('change', (e) => {
@@ -1031,7 +1042,7 @@ function toggleTheme() {
             return;
         }
         const lbl = document.getElementById('splitFileLabel');
-        if (lbl) lbl.textContent = `📄 ${safeStr(file.name, 70)}`;
+        setTextIfChanged(lbl, `📄 ${safeStr(file.name, 70)}`);
         const reader = new FileReader();
         reader.onload = (ev) => {
             const text = safeStr(ev.target && ev.target.result, 6000).trim();
@@ -1165,10 +1176,8 @@ function toggleTheme() {
 
     window.recomputeLimitsAndBadges = function() {
         const cap = getCharLimit();
-        const lbl = document.getElementById('resLimitLabel');
-        if (lbl) lbl.textContent = `${cap} chars max`;
-        const capStat = document.getElementById('statCharCap');
-        if (capStat) capStat.textContent = String(cap);
+        setTextIfChanged(document.getElementById('resLimitLabel'), `${cap} chars max`);
+        setTextIfChanged(document.getElementById('statCharCap'), String(cap));
         if (currentSlides.length) {
             renderSlidesList();
             updateVisualSlideStage();
@@ -1195,7 +1204,7 @@ function toggleTheme() {
             '#WebTools #TechTips'
         ];
 
-        hookPresetsStrip.innerHTML = '';
+        const hFrag = document.createDocumentFragment();
         hooks.forEach(h => {
             const cleanH = scrubExcluded(h, excludedList);
             const btn = document.createElement('button');
@@ -1212,10 +1221,11 @@ function toggleTheme() {
                 rebuildDeckAndMarkdown();
                 updateSplitMetrics();
             };
-            hookPresetsStrip.appendChild(btn);
+            hFrag.appendChild(btn);
         });
+        hookPresetsStrip.replaceChildren(hFrag);
 
-        ctaPresetsStrip.innerHTML = '';
+        const cFrag = document.createDocumentFragment();
         ctas.forEach(c => {
             const cleanC = scrubExcluded(c, excludedList);
             const btn = document.createElement('button');
@@ -1233,10 +1243,11 @@ function toggleTheme() {
                 rebuildDeckAndMarkdown();
                 updateSplitMetrics();
             };
-            ctaPresetsStrip.appendChild(btn);
+            cFrag.appendChild(btn);
         });
+        ctaPresetsStrip.replaceChildren(cFrag);
 
-        hashtagPresetsStrip.innerHTML = '';
+        const tFrag = document.createDocumentFragment();
         tagPacks.forEach(tp => {
             const cleanTp = scrubExcluded(tp, excludedList);
             const btn = document.createElement('button');
@@ -1247,8 +1258,9 @@ function toggleTheme() {
                 hashtagsInput.value = cleanTp;
                 appendHashtagsToLastSlide();
             };
-            hashtagPresetsStrip.appendChild(btn);
+            tFrag.appendChild(btn);
         });
+        hashtagPresetsStrip.replaceChildren(tFrag);
     }
 
     window.appendHashtagsToLastSlide = function() {
@@ -1319,19 +1331,20 @@ function toggleTheme() {
         if (!stage || !idxLbl || !chLbl || !bodyEl) return;
 
         const t = CARD_THEMES[themeIdx] || CARD_THEMES[0];
-        stage.className = 'visual-slide-stage' + (t.cls ? ' ' + t.cls : '');
+        const nextCls = 'visual-slide-stage' + (t.cls ? ' ' + t.cls : '');
+        if (stage.className !== nextCls) stage.className = nextCls;
 
         if (!currentSlides.length) {
-            idxLbl.textContent = 'Slide 0 / 0';
-            chLbl.textContent = '0 chars';
-            bodyEl.textContent = 'No slides available.';
+            setTextIfChanged(idxLbl, 'Slide 0 / 0');
+            setTextIfChanged(chLbl, '0 chars');
+            setTextIfChanged(bodyEl, 'No slides available.');
             return;
         }
         if (visualIdx >= currentSlides.length) visualIdx = 0;
         const activeTxt = currentSlides[visualIdx] || '';
-        idxLbl.textContent = `Slide ${visualIdx + 1} / ${currentSlides.length}`;
-        chLbl.textContent = `${activeTxt.length}/${getCharLimit()} chars`;
-        bodyEl.textContent = activeTxt;
+        setTextIfChanged(idxLbl, `Slide ${visualIdx + 1} / ${currentSlides.length}`);
+        setTextIfChanged(chLbl, `${activeTxt.length}/${getCharLimit()} chars`);
+        setTextIfChanged(bodyEl, activeTxt);
     }
 
     window.downloadActiveSlidePng = function() {
@@ -1384,7 +1397,7 @@ function toggleTheme() {
 
         ctx.fillStyle = 'rgba(255,255,255,0.7)';
         ctx.font = '24px sans-serif';
-        ctx.fillText('theaihub-tools.github.io/all-tools', 72, canvas.height - 64);
+        ctx.fillText('panchaltools.com', 72, canvas.height - 64);
 
         const link = document.createElement('a');
         link.download = `slide-${visualIdx + 1}.png`;
@@ -1394,7 +1407,7 @@ function toggleTheme() {
 
     function renderSlidesList() {
         const cap = getCharLimit();
-        slidesListEl.innerHTML = '';
+        const frag = document.createDocumentFragment();
 
         currentSlides.forEach((sText, idx) => {
             const card = document.createElement('div');
@@ -1413,8 +1426,9 @@ function toggleTheme() {
             function refreshBadge() {
                 const len = (ta.value || '').length;
                 const isOver = len > cap;
-                badge.className = 'slide-counter-badge' + (isOver ? ' over' : '');
-                badge.textContent = `${len}/${cap} chars`;
+                const nextCls = 'slide-counter-badge' + (isOver ? ' over' : '');
+                if (badge.className !== nextCls) badge.className = nextCls;
+                setTextIfChanged(badge, `${len}/${cap} chars`);
             }
 
             const right = document.createElement('div');
@@ -1557,17 +1571,16 @@ function toggleTheme() {
             top.appendChild(right);
             card.appendChild(top);
             card.appendChild(ta);
-            slidesListEl.appendChild(card);
+            frag.appendChild(card);
         });
+        slidesListEl.replaceChildren(frag);
     }
 
     window.switchSplitTab = function(panelId, btn) {
         const panel = document.getElementById(panelId);
-        if (!panel) return;
-        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-        document.querySelectorAll('.studio-panel').forEach(p => p.classList.remove('active'));
-        if (btn) btn.classList.add('active');
-        panel.classList.add('active');
+        if (!panel || panel.classList.contains('active')) return;
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b === btn));
+        document.querySelectorAll('.studio-panel').forEach(p => p.classList.toggle('active', p === panel));
     };
 
     window.updateSplitMetrics = function() {
@@ -1578,20 +1591,19 @@ function toggleTheme() {
 
         const allWords = valid.join(' ').trim().split(/\s+/).filter(Boolean).length;
         const estSeconds = Math.max(5, Math.round((allWords / 200) * 60));
-        const readLbl = document.getElementById('readTimeBadge');
-        if (readLbl) readLbl.textContent = `⏱️ ~${estSeconds}s read • ${allWords} words`;
+        setTextIfChanged(document.getElementById('readTimeBadge'), `⏱️ ~${estSeconds}s read • ${allWords} words`);
 
         const hookBadge = document.getElementById('hookStrengthBadge');
         if (hookBadge) {
             const firstCore = valid.length ? stripExistingNumbering(valid[0]) : '';
             const strong = firstCore.length >= 25 && (/[?!:—–-]/.test(firstCore) || /\b(how|why|stop|secret|mistake|guide|tip|rule)\b/i.test(firstCore));
-            hookBadge.textContent = strong ? '🎣 Hook Check: Strong Opening' : '🎣 Hook Check: Add Crisp Hook';
+            setTextIfChanged(hookBadge, strong ? '🎣 Hook Check: Strong Opening' : '🎣 Hook Check: Add Crisp Hook');
         }
 
-        document.getElementById('statSlideCount').textContent = String(valid.length);
-        document.getElementById('statMaxCharsUsed').textContent = String(maxChars);
-        document.getElementById('statOverLimitCount').textContent = String(overCount);
-        document.getElementById('statCharCap').textContent = String(cap);
+        setTextIfChanged(document.getElementById('statSlideCount'), String(valid.length));
+        setTextIfChanged(document.getElementById('statMaxCharsUsed'), String(maxChars));
+        setTextIfChanged(document.getElementById('statOverLimitCount'), String(overCount));
+        setTextIfChanged(document.getElementById('statCharCap'), String(cap));
     };
 
     window.rebuildDeckAndMarkdown = function() {
@@ -1619,8 +1631,8 @@ function toggleTheme() {
             }
         });
 
-        outCarouselDeckText.value = deckLines.join('\n').trim();
-        outSplitMarkdown.value = mdLines.join('\n').trim();
+        setValueIfChanged(outCarouselDeckText, deckLines.join('\n').trim());
+        setValueIfChanged(outSplitMarkdown, mdLines.join('\n').trim());
     };
 
     window.splitIntoSlidesAndThread = function() {
@@ -1672,7 +1684,7 @@ function toggleTheme() {
         saveSplitDraftAuto();
 
         const res = document.getElementById('result');
-        if (res) res.style.display = 'block';
+        if (res && res.style.display !== 'block') res.style.display = 'block';
     };
 
     window.copyField = function(id, btn) {
@@ -1735,7 +1747,7 @@ function toggleTheme() {
 
     window.downloadSplitJson = function() {
         const payload = {
-            tool: 'The AI Hub Tools - AI Social Media Carousel and Thread Splitter Ultra',
+            tool: 'PanchalTools - AI Social Media Carousel and Thread Splitter Ultra',
             charLimit: getCharLimit(),
             numberingStyle: safeStr(numSelect.value, 20),
             splitStrategy: safeStr(strategySelect.value, 20),
@@ -1764,16 +1776,16 @@ function toggleTheme() {
         currentSlides = [];
         visualIdx = 0;
         const fileLbl = document.getElementById('splitFileLabel');
-        if (fileLbl) fileLbl.textContent = '📄 Optional: Load a .TXT or .MD script/article to split';
-        slidesListEl.innerHTML = '';
-        hookPresetsStrip.innerHTML = '';
-        ctaPresetsStrip.innerHTML = '';
-        hashtagPresetsStrip.innerHTML = '';
+        setTextIfChanged(fileLbl, '📄 Optional: Load a .TXT or .MD script/article to split');
+        slidesListEl.replaceChildren();
+        hookPresetsStrip.replaceChildren();
+        ctaPresetsStrip.replaceChildren();
+        hashtagPresetsStrip.replaceChildren();
         outCarouselDeckText.value = '';
         outSplitMarkdown.value = '';
         updateSplitMetrics();
         const res = document.getElementById('result');
-        if (res) res.style.display = 'none';
+        if (res && res.style.display !== 'none') res.style.display = 'none';
         saveSplitDraftAuto();
     };
 
@@ -1860,8 +1872,8 @@ function toggleTheme() {
 
     var currentUrl = window.location.href.split('?')[0];
     var domainUrl = window.location.origin;
-    var rootPath = "https://theaihub-tools.github.io/all-tools/";
-    var brandName = "AI Social Media Carousel & Thread Splitter Ultra — The AI Hub Tools";
+    var rootPath = "https://panchaltools.com/";
+    var brandName = "AI Social Media Carousel & Thread Splitter Ultra — PanchalTools";
 
     var embedSnippet = '<div class="tool-embed-box" data-tool-url="' + currentUrl + '" data-height="680px" data-brand-name="' + brandName + '" data-brand-url="' + domainUrl + '"></div>\n' +
                        '<script src="' + rootPath + 'iframe.js" defer><\/script>';
@@ -1870,7 +1882,7 @@ function toggleTheme() {
       '<div style="margin-top: 25px; padding: 14px; border: 1px dashed var(--border-color); border-radius: 8px; background: var(--bg-subtle); font-family: inherit; text-align: left;">' +
         '<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">' +
           '<strong style="font-size: 13px; color: var(--text-main);">💻 Embed this tool on your website:</strong>' +
-          '<button type="button" id="autoCopyBtn" style="padding: 6px 12px; background: var(--accent); color: #fff; border: none; border-radius: 6px; cursor: pointer; font-size: 12px; font-weight: 600; transition: 0.2s;">Copy Embed Code</button>' +
+          '<button type="button" id="autoCopyBtn" style="padding: 6px 12px; background: var(--accent); color: #fff; border: none; border-radius: 6px; cursor: pointer; font-size: 12px; font-weight: 600;">Copy Embed Code</button>' +
         '</div>' +
         '<textarea id="autoEmbedText" readonly style="width: 100%; height: 65px; font-size: 12px; font-family: monospace; padding: 8px; border: 1px solid var(--border-color); border-radius: 6px; resize: none; background: var(--bg-card); box-sizing: border-box; color: var(--text-muted);">' +
           embedSnippet +
