@@ -18,18 +18,18 @@
 
     <!-- Open Graph / Social Sharing -->
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Free AI Alt Text and SEO Meta Tag Generator Pro Online | The AI Hub Tools" />
+    <meta property="og:title" content="Free AI Alt Text and SEO Meta Tag Generator Pro Online | PanchalTools" />
     <meta property="og:description" content="Create SEO meta titles, meta descriptions, descriptive image alt text, Open Graph tags, and HTML tags free in your browser." />
-    <meta property="og:url" content="https://theaihub-tools.github.io/all-tools/ai-tools/ai-alt-text-and-seo-meta-tag-generator.html" />
-    <meta property="og:image" content="https://theaihub-tools.github.io/all-tools/ai-tools/ai-alt-text-and-seo-meta-tag-generator-banner.jpg" />
+    <meta property="og:url" content="https://panchaltools.com/all-tools/ai-tools/ai-alt-text-and-seo-meta-tag-generator.html" />
+    <meta property="og:image" content="https://panchaltools.com/all-tools/ai-tools/ai-alt-text-and-seo-meta-tag-generator-banner.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Free AI Alt Text and SEO Meta Tag Generator Pro Online | The AI Hub Tools" />
+    <meta name="twitter:title" content="Free AI Alt Text and SEO Meta Tag Generator Pro Online | PanchalTools" />
     <meta name="twitter:description" content="Create SEO meta titles, meta descriptions, descriptive image alt text, Open Graph tags, and HTML tags free in your browser." />
-    <meta name="twitter:image" content="https://theaihub-tools.github.io/all-tools/ai-tools/ai-alt-text-and-seo-meta-tag-generator-banner.jpg" />
+    <meta name="twitter:image" content="https://panchaltools.com/all-tools/ai-tools/ai-alt-text-and-seo-meta-tag-generator-banner.jpg" />
 
     <style>
         :root {
@@ -503,7 +503,7 @@
 
         <div class="control-row">
             <input type="text" id="seoExcludeWords" class="mini-input" maxlength="200" placeholder="🚫 Exclude words (comma-separated, optional)...">
-            <input type="text" id="seoPageUrlInput" class="mini-input" maxlength="220" placeholder="Page URL (e.g. https://example.com/guide)..." oninput="rebuildHtmlSnippet(); updateSerpPreview();">
+            <input type="text" id="seoPageUrlInput" class="mini-input" maxlength="220" placeholder="Page URL (e.g. https://panchaltools.com/guide)..." oninput="rebuildHtmlSnippet(); updateSerpPreview();">
         </div>
 
         <div class="control-row">
@@ -575,7 +575,7 @@
             <div class="studio-panel" id="serpPanel">
                 <div class="serp-box">
                     <div style="font-size:11px; font-weight:700; color:var(--text-light); margin-bottom:6px;">🖥️ Google Desktop Search Preview</div>
-                    <div class="serp-url-line" id="serpPreviewUrl">https://example.com/page-slug</div>
+                    <div class="serp-url-line" id="serpPreviewUrl">https://panchaltools.com/page-slug</div>
                     <div class="serp-title-line" id="serpPreviewTitle">Page Title Preview</div>
                     <div class="serp-desc-line" id="serpPreviewDesc">Page meta description preview will appear here...</div>
                 </div>
@@ -657,8 +657,8 @@
 
     <!-- SEO Content Section -->
     <section class="content-section">
-        <h2>Free AI Alt Text and SEO Meta Tag Generator — The AI Hub Tools</h2>
-        <p>The free Online AI Alt Text and SEO Meta Tag Generator by The AI Hub Tools helps website owners, bloggers, and developers generate descriptive image alt text, SEO meta titles, meta descriptions, live Google SERP previews, keywords, Open Graph tags, and HTML tags directly inside their browser.</p>
+        <h2>Free AI Alt Text and SEO Meta Tag Generator — PanchalTools</h2>
+        <p>The free Online AI Alt Text and SEO Meta Tag Generator by PanchalTools helps website owners, bloggers, and developers generate descriptive image alt text, SEO meta titles, meta descriptions, live Google SERP previews, keywords, Open Graph tags, and HTML tags directly inside their browser.</p>
 
         <h3>How to Use This Tool</h3>
         <ol>
@@ -687,7 +687,7 @@
 
 <footer>
     <p style="margin: 0 0 10px 0;">
-        &copy; 2026 <strong>The AI Hub Tools</strong>. All rights reserved.
+        &copy; 2026 <strong>PanchalTools</strong>. All rights reserved.
     </p>
     <p style="margin: 0;">
         <a href="../index.html" style="color: #007bff; text-decoration: none; margin: 0 8px;">Home</a> |
@@ -709,10 +709,10 @@
         if (btn) btn.textContent = '☀️ Light';
     }
 
-    const allowedHosts = ['theaihub-tools.github.io', 'localhost', '127.0.0.1', ''];
+    const allowedHosts = ['panchaltools.com', 'www.panchaltools.com', 'theaihub-tools.github.io', 'localhost', '127.0.0.1', ''];
     const currentHost = window.location.hostname;
-    if (currentHost && !allowedHosts.includes(currentHost) && !currentHost.endsWith('.github.io')) {
-        window.location.replace('https://theaihub-tools.github.io/all-tools/ai-tools/ai-alt-text-and-seo-meta-tag-generator.html');
+    if (currentHost && !allowedHosts.includes(currentHost) && !currentHost.endsWith('.github.io') && !currentHost.endsWith('.panchaltools.com')) {
+        window.location.replace('https://panchaltools.com/all-tools/ai-tools/ai-alt-text-and-seo-meta-tag-generator.html');
     }
 
     document.addEventListener('keydown', function(e) {
@@ -1002,7 +1002,7 @@ function toggleTheme() {
     window.updateSerpPreview = function() {
         const slugVal = (outUrlSlug.value || '').trim() || 'page-overview';
         const customUrl = (pageUrlInput.value || '').trim();
-        const fullUrl = customUrl || `https://example.com/${slugVal}`;
+        const fullUrl = customUrl || `https://panchaltools.com/${slugVal}`;
         const rawT = (outMetaTitle.value || '').trim() || 'Page Title Preview';
         const rawD = (outMetaDesc.value || '').trim() || 'Meta description preview will appear here...';
 
@@ -1017,7 +1017,7 @@ function toggleTheme() {
         const descVal = escapeAttr(outMetaDesc.value || '');
         const kwVal = escapeAttr(outSeoKeywords.value || '');
         const slugVal = (outUrlSlug.value || '').trim() || 'page-overview';
-        const canonicalVal = escapeAttr((pageUrlInput.value || '').trim() || `https://example.com/${slugVal}`);
+        const canonicalVal = escapeAttr((pageUrlInput.value || '').trim() || `https://panchaltools.com/${slugVal}`);
         const srcVal = escapeAttr((imgSrcInput.value || '').trim() || 'image.jpg');
         const dimsAttr = loadedImgDims ? ` width="${loadedImgDims.w}" height="${loadedImgDims.h}"` : '';
 
@@ -1141,7 +1141,7 @@ function toggleTheme() {
 
     window.downloadSeoJson = function() {
         const payload = {
-            tool: 'The AI Hub Tools - AI Alt Text and SEO Meta Tag Generator Pro',
+            tool: 'PanchalTools - AI Alt Text and SEO Meta Tag Generator Pro',
             altText: outAltText.value || '',
             metaTitle: outMetaTitle.value || '',
             metaDescription: outMetaDesc.value || '',
@@ -1243,8 +1243,8 @@ function toggleTheme() {
 
       var currentUrl = window.location.href.split('?')[0];
       var domainUrl = window.location.origin;
-      var rootPath = "https://theaihub-tools.github.io/all-tools/";
-      var brandName = "AI Alt Text and SEO Meta Tag Generator Pro — The AI Hub Tools";
+      var rootPath = "https://panchaltools.com/all-tools/";
+      var brandName = "AI Alt Text and SEO Meta Tag Generator Pro — PanchalTools";
 
       var embedSnippet = '<div class="tool-embed-box" data-tool-url="' + currentUrl + '" data-height="680px" data-brand-name="' + brandName + '" data-brand-url="' + domainUrl + '"></div>\n' +
                          '<script src="' + rootPath + 'iframe.js" defer><\/script>';
@@ -1294,9 +1294,9 @@ function toggleTheme() {
 </div>
 
 <!-- All 6 External Scripts Linked from Root Folder (Short Relative Paths) -->
-<script src="../translator.js"></script>
-<script src="../share-buttons.js"></script>
-<script src="../schema.js"></script>
+<script src="../translator.js" defer></script>
+<script src="../share-buttons.js" defer></script>
+<script src="../schema.js" defer></script>
 <script src="../tool-embed.js" defer></script>
 <script src="../coffee.js" defer></script>
 <script src="../trust-badge.js" defer></script>
