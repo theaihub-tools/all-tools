@@ -18,18 +18,32 @@
 
     <!-- Open Graph / Social Sharing -->
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Free AI Watermark & Invisible Character Cleaner Pro Online | The AI Hub Tools" />
+    <meta property="og:title" content="Free AI Watermark & Invisible Character Cleaner Pro Online | PanchalTools" />
     <meta property="og:description" content="Inspect and strip hidden zero-width characters, invisible Unicode marks, tag blocks, and formatting artifacts from AI-generated text 100% free in your browser." />
-    <meta property="og:url" content="https://theaihub-tools.github.io/all-tools/ai-tools/ai-watermark-cleaner.html" />
-    <meta property="og:image" content="https://theaihub-tools.github.io/all-tools/ai-tools/ai-watermark-cleaner-banner.jpg" />
+    <meta property="og:url" content="https://panchaltools.com/ai-tools/ai-watermark-cleaner.html" />
+    <meta property="og:image" content="https://panchaltools.com/ai-tools/ai-watermark-cleaner-banner.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Free AI Watermark & Invisible Character Cleaner Pro Online | The AI Hub Tools" />
+    <meta name="twitter:title" content="Free AI Watermark & Invisible Character Cleaner Pro Online | PanchalTools" />
     <meta name="twitter:description" content="Inspect and strip hidden zero-width characters, invisible Unicode marks, tag blocks, and formatting artifacts from AI-generated text 100% free in your browser." />
-    <meta name="twitter:image" content="https://theaihub-tools.github.io/all-tools/ai-tools/ai-watermark-cleaner-banner.jpg" />
+    <meta name="twitter:image" content="https://panchaltools.com/ai-tools/ai-watermark-cleaner-banner.jpg" />
+
+    <!-- Early Theme & iFrame Mode Init (Prevents White Flash & Layout Blink) -->
+    <script>
+      (function() {
+        try {
+          if (localStorage.getItem('aihub_theme') === 'dark') {
+            document.documentElement.classList.add('dark-mode');
+          }
+          if (window.self !== window.top) {
+            document.documentElement.classList.add('in-iframe-mode');
+          }
+        } catch (e) {}
+      })();
+    </script>
 
     <style>
         :root {
@@ -50,6 +64,7 @@
             --shadow-card: 0 4px 15px rgba(0,0,0,0.08);
         }
 
+        html.dark-mode,
         body.dark-mode {
             --bg-body: #0b0f19;
             --bg-card: #131a2a;
@@ -585,8 +600,8 @@
 
     <!-- SEO Content Section -->
     <section class="content-section">
-        <h2>Free AI Watermark & Invisible Character Cleaner — The AI Hub Tools</h2>
-        <p>The free Online AI Watermark & Invisible Character Cleaner by The AI Hub Tools inspects text or text files for hidden zero-width characters, tag blocks, variation selectors, lookalike homoglyphs, non-breaking spaces, directional marks, and formatting artifacts often left behind when copying from AI tools, PDFs, or rich-text editors—and removes them cleanly in your browser.</p>
+        <h2>Free AI Watermark & Invisible Character Cleaner — PanchalTools</h2>
+        <p>The free Online AI Watermark & Invisible Character Cleaner by PanchalTools inspects text or text files for hidden zero-width characters, tag blocks, variation selectors, lookalike homoglyphs, non-breaking spaces, directional marks, and formatting artifacts often left behind when copying from AI tools, PDFs, or rich-text editors—and removes them cleanly in your browser.</p>
 
         <h3>How to Use This Tool</h3>
         <ol>
@@ -615,7 +630,7 @@
 
 <footer>
     <p style="margin: 0 0 10px 0;">
-        &copy; 2026 <strong>The AI Hub Tools</strong>. All rights reserved.
+        &copy; 2026 <strong>PanchalTools</strong>. All rights reserved.
     </p>
     <p style="margin: 0;">
         <a href="../index.html" style="color: #007bff; text-decoration: none; margin: 0 8px;">Home</a> |
@@ -632,15 +647,16 @@
     'use strict';
 
     if (localStorage.getItem('aihub_theme') === 'dark') {
+        document.documentElement.classList.add('dark-mode');
         document.body.classList.add('dark-mode');
         const btn = document.getElementById('themeToggleBtn');
         if (btn) btn.textContent = '☀️ Light';
     }
 
-    const allowedHosts = ['theaihub-tools.github.io', 'localhost', '127.0.0.1', ''];
+    const allowedHosts = ['panchaltools.com', 'www.panchaltools.com', 'theaihub-tools.github.io', 'localhost', '127.0.0.1', ''];
     const currentHost = window.location.hostname;
-    if (currentHost && !allowedHosts.includes(currentHost) && !currentHost.endsWith('.github.io')) {
-        window.location.replace('https://theaihub-tools.github.io/all-tools/ai-tools/ai-watermark-cleaner.html');
+    if (currentHost && !allowedHosts.includes(currentHost) && !currentHost.endsWith('.panchaltools.com') && !currentHost.endsWith('.github.io')) {
+        window.location.replace('https://panchaltools.com/ai-tools/ai-watermark-cleaner.html');
     }
 
     document.addEventListener('keydown', function(e) {
@@ -660,6 +676,7 @@
 
 function toggleTheme() {
     const isDark = document.body.classList.toggle('dark-mode');
+    document.documentElement.classList.toggle('dark-mode', isDark);
     const btn = document.getElementById('themeToggleBtn');
     btn.textContent = isDark ? '☀️ Light' : '🌙 Dark';
     localStorage.setItem('aihub_theme', isDark ? 'dark' : 'light');
@@ -977,7 +994,7 @@ function toggleTheme() {
         }
 
         lastAuditData = {
-            tool: "The AI Hub Tools - AI Watermark & Invisible Character Cleaner Pro",
+            tool: "PanchalTools - AI Watermark & Invisible Character Cleaner Pro",
             preset: currentPreset,
             beforeChars: raw.length,
             afterChars: cleaned.length,
@@ -1108,8 +1125,8 @@ function toggleTheme() {
 
       var currentUrl = window.location.href.split('?')[0];
       var domainUrl = window.location.origin;
-      var rootPath = "https://theaihub-tools.github.io/all-tools/";
-      var brandName = "AI Watermark & Invisible Character Cleaner Pro — The AI Hub Tools";
+      var rootPath = "https://panchaltools.com/";
+      var brandName = "AI Watermark & Invisible Character Cleaner Pro — PanchalTools";
 
       var embedSnippet = '<div class="tool-embed-box" data-tool-url="' + currentUrl + '" data-height="680px" data-brand-name="' + brandName + '" data-brand-url="' + domainUrl + '"></div>\n' +
                          '<script src="' + rootPath + 'iframe.js" defer><\/script>';
