@@ -18,18 +18,32 @@
     
     <!-- Open Graph / Social Sharing -->
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Free AI Video Script & Viral Hook Generator Pro | The AI Hub Tools" />
+    <meta property="og:title" content="Free AI Video Script & Viral Hook Generator Pro | PanchalTools" />
     <meta property="og:description" content="Generate 15 viral hooks, scene-by-scene B-roll video scripts & live teleprompter mode for Reels, Shorts & YouTube — 100% free & private." />
-    <meta property="og:url" content="https://theaihub-tools.github.io/all-tools/ai-tools/ai-video-script-generator.html" />
-    <meta property="og:image" content="https://theaihub-tools.github.io/all-tools/ai-tools/ai-video-script-generator-banner.jpg" />
+    <meta property="og:url" content="https://panchaltools.com/ai-tools/ai-video-script-generator.html" />
+    <meta property="og:image" content="https://panchaltools.com/ai-tools/ai-video-script-generator-banner.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Free AI Video Script & Viral Hook Generator Pro | The AI Hub Tools" />
+    <meta name="twitter:title" content="Free AI Video Script & Viral Hook Generator Pro | PanchalTools" />
     <meta name="twitter:description" content="Generate 15 viral hooks, scene-by-scene B-roll video scripts & live teleprompter mode for Reels, Shorts & YouTube — 100% free & private." />
-    <meta name="twitter:image" content="https://theaihub-tools.github.io/all-tools/ai-tools/ai-video-script-generator-banner.jpg" />
+    <meta name="twitter:image" content="https://panchaltools.com/ai-tools/ai-video-script-generator-banner.jpg" />
+
+    <!-- Early Theme & iFrame Mode Init (Prevents White Flash & Layout Blink) -->
+    <script>
+      (function() {
+        try {
+          if (localStorage.getItem('aihub_theme') === 'dark') {
+            document.documentElement.classList.add('dark-mode');
+          }
+          if (window.self !== window.top) {
+            document.documentElement.classList.add('in-iframe-mode');
+          }
+        } catch (e) {}
+      })();
+    </script>
 
     <style>
         :root {
@@ -50,6 +64,7 @@
             --shadow-card: 0 4px 15px rgba(0,0,0,0.08);
         }
 
+        html.dark-mode,
         body.dark-mode {
             --bg-body: #0b0f19;
             --bg-card: #131a2a;
@@ -182,6 +197,7 @@
             color: #2f855a;
             border: 1px solid rgba(56, 161, 105, 0.35);
         }
+        html.dark-mode .viral-badge,
         body.dark-mode .viral-badge { color: #68d391; }
 
         .hooks-drawer {
@@ -538,8 +554,8 @@
 
     <!-- SEO Content Section -->
     <section class="content-section">
-        <h2>Free AI Video Script & Viral Hook Generator Pro — The AI Hub Tools</h2>
-        <p>The free Online AI Video Script & Viral Hook Generator Pro by The AI Hub Tools helps content creators, YouTubers, and Instagram Reels creators write high-retention scripts in seconds. Choose your video format, language (English, Hinglish, or Hindi), and hook psychology to generate 15 scroll-stopping hooks, timestamped B-roll camera directions, spoken voiceover lines, captions, pinned comment CTAs, and a built-in teleprompter—100% free and private in your browser.</p>
+        <h2>Free AI Video Script & Viral Hook Generator Pro — PanchalTools</h2>
+        <p>The free Online AI Video Script & Viral Hook Generator Pro by PanchalTools helps content creators, YouTubers, and Instagram Reels creators write high-retention scripts in seconds. Choose your video format, language (English, Hinglish, or Hindi), and hook psychology to generate 15 scroll-stopping hooks, timestamped B-roll camera directions, spoken voiceover lines, captions, pinned comment CTAs, and a built-in teleprompter—100% free and private in your browser.</p>
         
         <h3>How to Use This Tool</h3>
         <ol>
@@ -576,7 +592,7 @@
 
 <footer>
     <p style="margin: 0 0 10px 0;">
-        &copy; 2026 <strong>The AI Hub Tools</strong>. All rights reserved.
+        &copy; 2026 <strong>PanchalTools</strong>. All rights reserved.
     </p>
     <p style="margin: 0;">
         <a href="../index.html" style="color: #007bff; text-decoration: none; margin: 0 8px;">Home</a> | 
@@ -591,15 +607,16 @@
 <script>
 (function(){
     if (localStorage.getItem('aihub_theme') === 'dark') {
+        document.documentElement.classList.add('dark-mode');
         document.body.classList.add('dark-mode');
         const btn = document.getElementById('themeToggleBtn');
         if (btn) btn.textContent = '☀️ Light';
     }
 
-    const allowedHosts = ['theaihub-tools.github.io', 'localhost', '127.0.0.1', ''];
+    const allowedHosts = ['panchaltools.com', 'www.panchaltools.com', 'theaihub-tools.github.io', 'localhost', '127.0.0.1', ''];
     const currentHost = window.location.hostname;
-    if (currentHost && !allowedHosts.includes(currentHost) && !currentHost.endsWith('.github.io')) {
-        window.location.replace('https://theaihub-tools.github.io/all-tools/ai-tools/ai-video-script-generator.html');
+    if (currentHost && !allowedHosts.includes(currentHost) && !currentHost.endsWith('.panchaltools.com') && !currentHost.endsWith('.github.io')) {
+        window.location.replace('https://panchaltools.com/ai-tools/ai-video-script-generator.html');
     }
 
     document.addEventListener('keydown', function(e) {
@@ -617,6 +634,7 @@
 
 function toggleTheme() {
     const isDark = document.body.classList.toggle('dark-mode');
+    document.documentElement.classList.toggle('dark-mode', isDark);
     const btn = document.getElementById('themeToggleBtn');
     btn.textContent = isDark ? '☀️ Light' : '🌙 Dark';
     localStorage.setItem('aihub_theme', isDark ? 'dark' : 'light');
@@ -1078,8 +1096,8 @@ function toggleTheme() {
 
       var currentUrl = window.location.href.split('?')[0];
       var domainUrl = window.location.origin;
-      var rootPath = "https://theaihub-tools.github.io/all-tools/";
-      var brandName = "AI Video Script & Hook Generator Pro — The AI Hub Tools";
+      var rootPath = "https://panchaltools.com/";
+      var brandName = "AI Video Script & Hook Generator Pro — PanchalTools";
 
       var embedSnippet = '<div class="tool-embed-box" data-tool-url="' + currentUrl + '" data-height="660px" data-brand-name="' + brandName + '" data-brand-url="' + domainUrl + '"></div>\n' +
                          '<script src="' + rootPath + 'iframe.js" defer><\/script>';
