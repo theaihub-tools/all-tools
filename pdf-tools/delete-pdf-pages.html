@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <!-- Strict Client-Side Content Security Policy -->
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self' https: data: blob:; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://unpkg.com https://cdnjs.cloudflare.com https://theaihub-tools.github.io; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; connect-src 'self' https://www.google-analytics.com https://analytics.google.com; frame-ancestors 'self' https://theaihub-tools.github.io;">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self' https: data: blob:; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://unpkg.com https://cdnjs.cloudflare.com https://panchaltools.com https://www.panchaltools.com https://theaihub-tools.github.io; worker-src 'self' blob: https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; connect-src 'self' https://www.google-analytics.com https://analytics.google.com; frame-ancestors 'self' https://panchaltools.com https://www.panchaltools.com https://theaihub-tools.github.io;">
 
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-MEQE82X4L0"></script>
@@ -18,81 +18,173 @@
     <title>Delete PDF Pages Online Free | Remove Unwanted Pages from PDF</title>
     <meta name="description" content="Delete or remove unwanted pages from a PDF file online for free. Select pages visually or use smart ranges, patterns, and instant client-side processing.">
     <meta name="keywords" content="delete pdf pages, remove pdf pages online, remove pages from pdf free, delete specific pages from pdf, pdf page remover">
+    <link rel="canonical" href="https://panchaltools.com/pdf-tools/delete-pdf-pages.html" />
 
     <!-- Open Graph / Social Sharing -->
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Delete PDF Pages Online Free | The AI Hub Tools" />
+    <meta property="og:title" content="Delete PDF Pages Online Free | PanchalTools" />
     <meta property="og:description" content="Remove unwanted pages from any PDF file quickly, smartly, and securely in your browser." />
-    <meta property="og:url" content="https://theaihub-tools.github.io/all-tools/pdf-tools/delete-pdf-pages.html" />
-    <meta property="og:image" content="https://theaihub-tools.github.io/all-tools/pdf-tools/delete-pdf-pages-banner.jpg" />
+    <meta property="og:url" content="https://panchaltools.com/pdf-tools/delete-pdf-pages.html" />
+    <meta property="og:image" content="https://panchaltools.com/pdf-tools/delete-pdf-pages-banner.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Delete PDF Pages Online Free | The AI Hub Tools" />
+    <meta name="twitter:title" content="Delete PDF Pages Online Free | PanchalTools" />
     <meta name="twitter:description" content="Remove unwanted pages from any PDF file quickly, smartly, and securely in your browser." />
-    <meta name="twitter:image" content="https://theaihub-tools.github.io/all-tools/pdf-tools/delete-pdf-pages-banner.jpg" />
+    <meta name="twitter:image" content="https://panchaltools.com/pdf-tools/delete-pdf-pages-banner.jpg" />
+
+    <!-- Early Theme & iFrame Mode Init (Prevents White Flash & Layout Blink) -->
+    <script>
+      (function() {
+        try {
+          if (localStorage.getItem('aihub_theme') === 'dark') {
+            document.documentElement.classList.add('dark-mode');
+          }
+          if (window.self !== window.top) {
+            document.documentElement.classList.add('in-iframe-mode');
+          }
+        } catch (e) {}
+      })();
+    </script>
 
     <!-- Client-Side PDF Engine & Renderer -->
     <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js" crossorigin="anonymous"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" crossorigin="anonymous"></script>
 
     <style>
+        :root {
+            --bg-body: #f0f2f5;
+            --bg-card: #ffffff;
+            --bg-subtle: #f8fafc;
+            --bg-result: #ebf8ff;
+            --bg-warn: #fffaf0;
+            --bg-del-tile: #fff5f5;
+            --bg-blank-tag: #fefcbf;
+            --border-warn: #fbd38d;
+            --text-warn: #9c4221;
+            --text-blank: #744210;
+            --text-main: #1a202c;
+            --text-body: #2d3748;
+            --text-muted: #4a5568;
+            --text-light: #718096;
+            --border-color: #cbd5e0;
+            --border-soft: #e2e8f0;
+            --border-accent: #bee3f8;
+            --accent: #3182ce;
+            --accent-hover: #2b6cb0;
+            --danger: #e53e3e;
+            --danger-text: #c53030;
+            --shadow-card: 0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        html.dark-mode,
+        body.dark-mode {
+            --bg-body: #0b0f19;
+            --bg-card: #131a2a;
+            --bg-subtle: #1b2438;
+            --bg-result: #17233b;
+            --bg-warn: #2b2113;
+            --bg-del-tile: #2c151b;
+            --bg-blank-tag: #3b2f10;
+            --border-warn: #744210;
+            --text-warn: #fbd38d;
+            --text-blank: #fef08a;
+            --text-main: #f1f5f9;
+            --text-body: #e2e8f0;
+            --text-muted: #94a3b8;
+            --text-light: #94a3b8;
+            --border-color: #2d3a54;
+            --border-soft: #243047;
+            --border-accent: #2b4570;
+            --accent: #3b82f6;
+            --accent-hover: #2563eb;
+            --danger: #f87171;
+            --danger-text: #fca5a5;
+            --shadow-card: 0 8px 25px rgba(0,0,0,0.45);
+        }
+
         * {
           box-sizing: border-box;
           font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-          -webkit-user-select: none;
-          -moz-user-select: none;
-          -ms-user-select: none;
-          user-select: none;
         }
 
-        input, textarea {
-          -webkit-user-select: auto !important;
-          -moz-user-select: auto !important;
-          user-select: auto !important;
-        }
-
-        body { background: #f0f2f5; margin: 0; padding: 20px 10px; color: #2d3748; }
+        body { background: var(--bg-body); margin: 0; padding: 20px 10px; color: var(--text-body); transition: background 0.2s ease, color 0.2s ease; }
         html.in-iframe-mode, html.in-iframe-mode body { padding: 8px !important; overflow: hidden !important; background: transparent !important; }
 
         .main-container { max-width: 850px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; }
 
-        .card { background: #ffffff; max-width: 640px; width: 100%; padding: 24px; border-radius: 14px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); text-align: center; margin-bottom: 30px; }
-        h1 { font-size: 22px; color: #1a202c; margin-top: 0; margin-bottom: 6px; }
-        p.subtitle { color: #4a5568; font-size: 13px; margin-top: 0; margin-bottom: 20px; }
+        .card { position: relative; background: var(--bg-card); max-width: 640px; width: 100%; padding: 24px; border-radius: 14px; box-shadow: var(--shadow-card); border: 1px solid var(--border-soft); text-align: center; margin-bottom: 30px; transition: background 0.2s ease; }
 
-        label { display: block; text-align: left; font-size: 13px; font-weight: bold; margin-bottom: 6px; color: #2d3748; }
+        .theme-toggle-btn {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            background: var(--bg-subtle);
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            border-radius: 20px;
+            padding: 5px 11px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            transition: 0.2s;
+        }
+        .theme-toggle-btn:hover { border-color: var(--accent); }
+
+        h1 { font-size: 22px; color: var(--text-main); margin-top: 4px; margin-bottom: 6px; padding-right: 76px; }
+        p.subtitle { color: var(--text-muted); font-size: 13px; margin-top: 0; margin-bottom: 20px; }
+
+        label { display: block; text-align: left; font-size: 13px; font-weight: bold; margin-bottom: 6px; color: var(--text-body); }
         input[type="file"], input[type="text"], input[type="number"] {
             width: 100%;
             padding: 11px 12px;
-            border: 1px solid #cbd5e0;
+            border: 1px solid var(--border-color);
             border-radius: 8px;
             font-size: 14px;
             margin-bottom: 14px;
             outline: none;
             transition: 0.2s;
-            background: #fff;
+            background: var(--bg-subtle);
+            color: var(--text-main);
         }
         input[type="file"]:focus, input[type="text"]:focus, input[type="number"]:focus {
-            border-color: #3182ce;
-            box-shadow: 0 0 0 3px rgba(49, 130, 206, 0.15);
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.16);
         }
 
         .drop-zone {
-            border: 2px dashed #90cdf4;
-            background: #f7fafc;
+            border: 2px dashed var(--border-color);
+            background: var(--bg-subtle);
             border-radius: 10px;
             padding: 12px;
             margin-bottom: 14px;
             font-size: 12px;
-            color: #4a5568;
-            transition: 0.2s;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: 0.18s;
         }
-        .drop-zone.drag-over {
-            border-color: #2b6cb0;
-            background: #ebf8ff;
+        .drop-zone:hover, .drop-zone.drag-over {
+            border-color: var(--accent);
+            background: var(--bg-result);
+            color: var(--text-main);
+        }
+
+        .warning-banner {
+            display: none;
+            margin-bottom: 12px;
+            padding: 9px 12px;
+            border-radius: 8px;
+            background: var(--bg-warn);
+            border: 1px solid var(--border-warn);
+            color: var(--text-warn);
+            font-size: 12px;
+            text-align: left;
+            font-weight: 600;
         }
 
         .smart-chips { display: flex; gap: 7px; margin-bottom: 12px; flex-wrap: wrap; }
@@ -100,28 +192,31 @@
             flex: 1;
             min-width: 95px;
             padding: 7px 9px;
-            border: 1px solid #cbd5e0;
-            background: #f8fafc;
+            border: 1px solid var(--border-color);
+            background: var(--bg-subtle);
             border-radius: 6px;
             cursor: pointer;
             font-size: 12px;
             font-weight: 600;
-            color: #2d3748;
+            color: var(--text-body);
             transition: 0.15s;
         }
-        .btn-mini:hover { background: #edf2f7; }
+        .btn-mini:hover:not(:disabled) { border-color: var(--accent); }
+        .btn-mini:disabled { opacity: 0.45; cursor: not-allowed; }
 
         .jump-bar {
             display: flex;
             gap: 8px;
             align-items: center;
             margin-bottom: 10px;
+            flex-wrap: wrap;
         }
         .jump-bar input[type="number"] {
             margin-bottom: 0;
             padding: 7px 10px;
             font-size: 13px;
             flex: 1;
+            min-width: 120px;
         }
 
         .extra-options-bar {
@@ -132,8 +227,8 @@
             gap: 10px;
             margin-bottom: 14px;
             padding: 10px 12px;
-            background: #f8fafc;
-            border: 1px solid #e2e8f0;
+            background: var(--bg-subtle);
+            border: 1px solid var(--border-soft);
             border-radius: 8px;
             font-size: 12px;
             text-align: left;
@@ -144,6 +239,7 @@
             align-items: center;
             gap: 6px;
             font-weight: 600;
+            color: var(--text-body);
             cursor: pointer;
         }
 
@@ -151,7 +247,7 @@
             display: none;
             width: 100%;
             height: 8px;
-            background: #e2e8f0;
+            background: var(--border-soft);
             border-radius: 999px;
             overflow: hidden;
             margin-bottom: 14px;
@@ -159,8 +255,8 @@
         .progress-bar {
             height: 100%;
             width: 0%;
-            background: #3182ce;
-            transition: width 0.2s ease;
+            background: var(--accent);
+            transition: width 0.18s ease;
         }
 
         #pagesPreviewArea {
@@ -168,9 +264,9 @@
             margin-top: 12px;
             margin-bottom: 16px;
             padding: 12px;
-            border: 1px solid #e2e8f0;
+            border: 1px solid var(--border-soft);
             border-radius: 10px;
-            background: #f8fafc;
+            background: var(--bg-subtle);
             text-align: left;
         }
 
@@ -184,21 +280,21 @@
         }
 
         .page-tile {
-            border: 2px solid #cbd5e0;
+            border: 2px solid var(--border-color);
             border-radius: 8px;
             padding: 6px;
-            background: #ffffff;
+            background: var(--bg-card);
             text-align: center;
             cursor: pointer;
             transition: 0.15s;
             position: relative;
         }
         .page-tile.selected-delete {
-            border-color: #e53e3e;
-            background: #fff5f5;
+            border-color: var(--danger);
+            background: var(--bg-del-tile);
         }
         .page-tile.highlighted-jump {
-            box-shadow: 0 0 0 3px rgba(49, 130, 206, 0.45);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.45);
         }
         .page-tile canvas {
             width: 100%;
@@ -206,20 +302,21 @@
             border-radius: 4px;
             display: block;
             margin-bottom: 6px;
+            background: #ffffff;
         }
         .page-tile-label {
             font-size: 11px;
             font-weight: 700;
-            color: #2d3748;
+            color: var(--text-body);
         }
         .page-tile.selected-delete .page-tile-label {
-            color: #c53030;
+            color: var(--danger-text);
         }
         .blank-tag {
             display: inline-block;
             font-size: 10px;
-            background: #fefcbf;
-            color: #744210;
+            background: var(--bg-blank-tag);
+            color: var(--text-blank);
             padding: 1px 5px;
             border-radius: 4px;
             margin-top: 3px;
@@ -228,7 +325,7 @@
 
         button.btn-calc {
             width: 100%;
-            background: #3182ce;
+            background: var(--accent);
             color: white;
             border: none;
             border-radius: 8px;
@@ -238,20 +335,20 @@
             cursor: pointer;
             transition: 0.2s;
         }
-        button.btn-calc:hover { background: #2b6cb0; }
-        button.btn-calc:disabled { background: #a0aec0; cursor: not-allowed; }
+        button.btn-calc:hover { background: var(--accent-hover); }
+        button.btn-calc:disabled { background: #64748b; cursor: not-allowed; }
 
         #result {
             display: none;
             margin-top: 20px;
             padding: 16px;
-            background: #ebf8ff;
-            border: 1px solid #bee3f8;
+            background: var(--bg-result);
+            border: 1px solid var(--border-accent);
             border-radius: 10px;
             text-align: left;
         }
-        .res-title { font-size: 14px; color: #2b6cb0; font-weight: bold; margin-bottom: 8px; }
-        .res-value { font-size: 14px; color: #2d3748; line-height: 1.6; }
+        .res-title { font-size: 14px; color: var(--accent); font-weight: bold; margin-bottom: 8px; }
+        .res-value { font-size: 14px; color: var(--text-body); line-height: 1.6; }
 
         .btn-download {
             display: inline-block;
@@ -266,27 +363,30 @@
         }
         .btn-download:hover { background: #276749; }
 
-        .seo-text { text-align: left; font-size: 12px; color: #718096; margin-top: 25px; border-top: 1px solid #edf2f7; padding-top: 15px; }
+        .seo-text { text-align: left; font-size: 12px; color: var(--text-light); margin-top: 25px; border-top: 1px solid var(--border-soft); padding-top: 15px; }
 
-        .content-section { width: 100%; padding: 24px; border-radius: 12px; background: #ffffff; border: 1px solid #e2e8f0; line-height: 1.7; box-shadow: 0 2px 8px rgba(0,0,0,0.04); margin-bottom: 30px; }
-        .content-section h2 { font-size: 1.3rem; margin-top: 0; color: #1a202c; }
-        .content-section h3 { font-size: 1.1rem; margin-top: 22px; color: #2b6cb0; }
+        .content-section { width: 100%; padding: 24px; border-radius: 12px; background: var(--bg-card); border: 1px solid var(--border-soft); line-height: 1.7; box-shadow: 0 2px 8px rgba(0,0,0,0.04); margin-bottom: 30px; }
+        .content-section h2 { font-size: 1.3rem; margin-top: 0; color: var(--text-main); }
+        .content-section h3 { font-size: 1.1rem; margin-top: 22px; color: var(--accent); }
         .content-section ol { padding-left: 20px; }
         .faq-item { margin-bottom: 15px; }
-        .faq-item strong { color: #2d3748; }
+        .faq-item strong { color: var(--text-main); }
 
-        footer { width: 100%; text-align: center; padding: 25px 15px; border-top: 1px solid #e0e0e0; background-color: #f8f9fa; font-family: Arial, sans-serif; font-size: 14px; line-height: 1.8; }
+        .related-box { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 12px; padding: 22px; }
+        .related-title { font-size: 16px; font-weight: 700; margin-bottom: 14px; color: var(--text-main); }
+
+        footer { width: 100%; text-align: center; padding: 25px 15px; border-top: 1px solid var(--border-soft); margin-top: 30px; background-color: var(--bg-subtle); color: var(--text-muted); font-family: Arial, sans-serif; font-size: 14px; line-height: 1.8; }
 
         /* Social Share Buttons Styles */
         .social-share-wrap {
             margin-top: 16px;
             padding-top: 14px;
-            border-top: 1px solid #edf2f7;
+            border-top: 1px solid var(--border-soft);
         }
         .social-share-title {
             font-size: 13px;
             font-weight: 700;
-            color: #4a5568;
+            color: var(--text-muted);
             margin-bottom: 10px;
             text-align: left;
         }
@@ -333,7 +433,7 @@
         }
         .in-iframe-mode .card {
           box-shadow: none !important;
-          border: 1px solid #e2e8f0 !important;
+          border: 1px solid var(--border-soft) !important;
           max-width: 100% !important;
           margin-bottom: 0 !important;
           padding: 16px !important;
@@ -352,26 +452,32 @@
 <div class="main-container" id="appRoot">
 
     <div class="card">
+        <button type="button" class="theme-toggle-btn" id="themeToggleBtn" onclick="toggleTheme()">🌙 Dark</button>
         <h1>Delete PDF Pages Online</h1>
         <p class="subtitle">Smart, fast & private browser tool to remove unwanted pages from any PDF</p>
 
         <label for="pdfFile">Select PDF File (Max 100 MB):</label>
         <input type="file" id="pdfFile" accept="application/pdf,.pdf">
-        <div class="drop-zone" id="pdfDropZone">Drag & drop a PDF file here or choose above</div>
+        <div class="drop-zone" id="pdfDropZone">Drag & drop a PDF file here or click to choose above</div>
 
-        <label for="pagesToDeleteInput">Smart Page Selector (e.g. 1, 3, 5-8, even, odd, first, last):</label>
+        <label for="pagesToDeleteInput">Smart Page Selector (e.g. 1, 3, 5-8, even, odd, first, last, blank):</label>
         <input type="text" id="pagesToDeleteInput" placeholder="Example: 2, 4-6 or even">
+
+        <div class="warning-banner" id="deleteWarningBanner"></div>
 
         <div class="extra-options-bar">
             <label>
                 <input type="checkbox" id="reverseOrderToggle"> Reverse remaining page order
             </label>
             <label>
-                <input type="checkbox" id="stampToolProducerToggle" checked> Tag producer (The AI Hub Tools)
+                <input type="checkbox" id="stampToolProducerToggle" checked> Tag producer (PanchalTools)
+            </label>
+            <label>
+                <input type="checkbox" id="allowOwnerLockedToggle"> Fallback owner-locked PDFs
             </label>
             <div style="display:flex; gap:6px;">
-                <button type="button" class="btn-mini" style="min-width:auto; padding:5px 8px;" onclick="undoSelection()">↩ Undo</button>
-                <button type="button" class="btn-mini" style="min-width:auto; padding:5px 8px;" onclick="redoSelection()">↪ Redo</button>
+                <button type="button" class="btn-mini" id="undoSelBtn" style="min-width:auto; padding:5px 8px;" onclick="undoSelection()" disabled>↩ Undo</button>
+                <button type="button" class="btn-mini" id="redoSelBtn" style="min-width:auto; padding:5px 8px;" onclick="redoSelection()" disabled>↪ Redo</button>
             </div>
         </div>
 
@@ -381,11 +487,11 @@
 
         <div id="pagesPreviewArea">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; flex-wrap:wrap; gap:6px;">
-                <span id="pdfStatusText" style="font-size:12px; font-weight:700; color:#2d3748;">Loaded pages:</span>
-                <span id="selectedCountBadge" style="font-size:12px; font-weight:700; color:#c53030;">0 selected to delete</span>
+                <span id="pdfStatusText" style="font-size:12px; font-weight:700; color:var(--text-main);">Loaded pages:</span>
+                <span id="selectedCountBadge" style="font-size:12px; font-weight:700; color:var(--danger-text);">0 selected to delete</span>
             </div>
             <div class="jump-bar">
-                <input type="number" id="jumpPageInput" min="1" placeholder="Jump to page #...">
+                <input type="number" id="jumpPageInput" min="1" placeholder="Jump to page #..." onkeydown="if(event.key==='Enter'){event.preventDefault();jumpAndTogglePage();}">
                 <button type="button" class="btn-mini" style="flex:0 0 auto;" onclick="jumpAndTogglePage()">Go & Toggle</button>
                 <button type="button" class="btn-mini" style="flex:0 0 auto;" onclick="keepOnlySelectedPages()">Keep Only Selected</button>
             </div>
@@ -417,7 +523,7 @@
                 <a href="#" class="share-btn share-twitter" onclick="shareToPlatform('twitter'); return false;">✖ Twitter / X</a>
                 <a href="#" class="share-btn share-telegram" onclick="shareToPlatform('telegram'); return false;">✈ Telegram</a>
                 <a href="#" class="share-btn share-linkedin" onclick="shareToPlatform('linkedin'); return false;">💼 LinkedIn</a>
-                <button class="share-btn share-copy" onclick="copyPageLink(this);">📋 Copy Link</button>
+                <button type="button" class="share-btn share-copy" onclick="copyPageLink(this);">📋 Copy Link</button>
             </div>
         </div>
 
@@ -437,8 +543,8 @@
 
     <!-- SEO Content Section -->
     <section class="content-section">
-        <h2>Delete / Remove PDF Pages Online — The AI Hub Tools</h2>
-        <p>The free Delete PDF Pages tool by The AI Hub Tools lets you remove blank, duplicate, or unwanted pages from any PDF document in seconds. With visual page thumbnails and smart selection rules, you can clean up PDFs for forms, study notes, or sharing directly in your browser.</p>
+        <h2>Delete / Remove PDF Pages Online — PanchalTools</h2>
+        <p>The free Delete PDF Pages tool by PanchalTools lets you remove blank, duplicate, or unwanted pages from any PDF document in seconds. With visual page thumbnails and smart selection rules, you can clean up PDFs for forms, study notes, or sharing directly in your browser.</p>
 
         <h3>How to Use This Tool</h3>
         <ol>
@@ -477,9 +583,9 @@
 
 </div>
 
-<footer style="text-align: center; padding: 25px 15px; border-top: 1px solid #e0e0e0; margin-top: 30px; background-color: #f8f9fa; font-family: Arial, sans-serif; font-size: 14px; line-height: 1.8;">
-    <p style="margin: 0 0 10px 0; color: #555;">
-        &copy; 2026 <strong>The AI Hub Tools</strong>. All rights reserved.
+<footer>
+    <p style="margin: 0 0 10px 0;">
+        &copy; 2026 <strong>PanchalTools</strong>. All rights reserved.
     </p>
     <p style="margin: 0;">
         <a href="../index.html" style="color: #007bff; text-decoration: none; margin: 0 8px;">Home</a> |
@@ -492,12 +598,30 @@
 
 <script>
     (function() {
-        // 1. Client-side anti-tamper & basic inspection friction (honest client-side hardening)
+        "use strict";
+
+        if (localStorage.getItem("aihub_theme") === "dark") {
+            document.documentElement.classList.add("dark-mode");
+            document.body.classList.add("dark-mode");
+            const btn = document.getElementById("themeToggleBtn");
+            if (btn) btn.textContent = "☀️ Light";
+        }
+
+        window.toggleTheme = function() {
+            const isDark = document.body.classList.toggle("dark-mode");
+            document.documentElement.classList.toggle("dark-mode", isDark);
+            const btn = document.getElementById("themeToggleBtn");
+            if (btn) btn.textContent = isDark ? "☀️ Light" : "🌙 Dark";
+            try {
+                localStorage.setItem("aihub_theme", isDark ? "dark" : "light");
+            } catch (e) {}
+        };
+
         if (window.self !== window.top) {
             try {
-                var parentHost = new URL(document.referrer).hostname;
-                var allowed = ["theaihub-tools.github.io", window.location.hostname];
-                if (!allowed.includes(parentHost)) {
+                var parentHost = document.referrer ? new URL(document.referrer).hostname : "";
+                var allowed = ["panchaltools.com", "www.panchaltools.com", "theaihub-tools.github.io", window.location.hostname];
+                if (parentHost && !allowed.includes(parentHost)) {
                     document.documentElement.innerHTML = "<p style='font-family:sans-serif;padding:16px;'>Embedding is restricted to authorized domains.</p>";
                     return;
                 }
@@ -542,16 +666,37 @@
         let blankPagesSet = new Set();
         let lastBlobUrl = null;
         let isBusy = false;
+        let loadSessionId = 0;
         let pdfJsDocRef = null;
         let tileObserver = null;
 
         let undoStack = [];
         let redoStack = [];
 
+        function updateUndoRedoUi() {
+            const uBtn = document.getElementById("undoSelBtn");
+            const rBtn = document.getElementById("redoSelBtn");
+            if (uBtn) uBtn.disabled = undoStack.length === 0;
+            if (rBtn) rBtn.disabled = redoStack.length === 0;
+        }
+
+        function setWarningBanner(msg) {
+            const el = document.getElementById("deleteWarningBanner");
+            if (!el) return;
+            if (msg) {
+                el.textContent = msg;
+                el.style.display = "block";
+            } else {
+                el.textContent = "";
+                el.style.display = "none";
+            }
+        }
+
         function pushHistorySnapshot() {
             undoStack.push(Array.from(selectedDeleteSet).sort((a, b) => a - b));
             if (undoStack.length > 40) undoStack.shift();
             redoStack = [];
+            updateUndoRedoUi();
         }
 
         function undoSelection() {
@@ -562,6 +707,7 @@
             syncInputWithSelection();
             syncTilesWithSelection();
             updateSelectionUI();
+            updateUndoRedoUi();
         }
 
         function redoSelection() {
@@ -572,6 +718,7 @@
             syncInputWithSelection();
             syncTilesWithSelection();
             updateSelectionUI();
+            updateUndoRedoUi();
         }
 
         window.undoSelection = undoSelection;
@@ -600,18 +747,25 @@
             return cleaned || "document";
         }
 
-        function resetState() {
+        async function resetState() {
             selectedDeleteSet.clear();
             blankPagesSet.clear();
             undoStack = [];
             redoStack = [];
+            updateUndoRedoUi();
+            setWarningBanner("");
             totalPagesCount = 0;
             originalFileSize = 0;
-            pdfJsDocRef = null;
             if (tileObserver) {
                 tileObserver.disconnect();
                 tileObserver = null;
             }
+            if (pdfJsDocRef && typeof pdfJsDocRef.destroy === "function") {
+                try {
+                    await pdfJsDocRef.destroy();
+                } catch (e) {}
+            }
+            pdfJsDocRef = null;
             if (lastBlobUrl) {
                 URL.revokeObjectURL(lastBlobUrl);
                 lastBlobUrl = null;
@@ -619,6 +773,17 @@
             document.getElementById("pagesToDeleteInput").value = "";
             document.getElementById("result").style.display = "none";
             document.getElementById("pagesGrid").innerHTML = "";
+        }
+
+        async function loadPdfDocSafe(bytes, allowOwnerLocked) {
+            try {
+                return await PDFLib.PDFDocument.load(bytes, { ignoreEncryption: false });
+            } catch (err) {
+                if (allowOwnerLocked) {
+                    return await PDFLib.PDFDocument.load(bytes, { ignoreEncryption: true });
+                }
+                throw err;
+            }
         }
 
         document.addEventListener("DOMContentLoaded", function() {
@@ -631,6 +796,9 @@
             }
 
             if (dropZone && fileInput) {
+                dropZone.addEventListener("click", function() {
+                    fileInput.click();
+                });
                 ["dragenter", "dragover"].forEach(evtName => {
                     dropZone.addEventListener(evtName, function(e) {
                         e.preventDefault();
@@ -648,23 +816,32 @@
                 dropZone.addEventListener("drop", function(e) {
                     const files = e.dataTransfer && e.dataTransfer.files;
                     if (files && files.length > 0) {
-                        fileInput.files = files;
+                        try {
+                            const dt = new DataTransfer();
+                            dt.items.add(files[0]);
+                            fileInput.files = dt.files;
+                        } catch (err) {}
                         handlePdfUpload({ target: { files: files, value: "" } });
                     }
                 });
             }
 
             if (rangeInput) {
+                let lastCommittedValue = "";
                 rangeInput.addEventListener("input", function() {
                     if (!totalPagesCount) return;
-                    pushHistorySnapshot();
-                    selectedDeleteSet = parseSmartSelection(rangeInput.value, totalPagesCount);
+                    if (rangeInput.value !== lastCommittedValue) {
+                        pushHistorySnapshot();
+                        lastCommittedValue = rangeInput.value;
+                    }
+                    const parsed = parseSmartSelection(rangeInput.value, totalPagesCount);
+                    selectedDeleteSet = parsed.set;
+                    setWarningBanner(parsed.invalid.length ? ("Ignored invalid tokens: " + parsed.invalid.join(", ")) : "");
                     syncTilesWithSelection();
                     updateSelectionUI();
                 });
             }
 
-            // Runtime sanity self-check
             if (!document.getElementById("appRoot") || !window.PDFLib) {
                 console.warn("PDF engine or root element missing.");
             }
@@ -681,12 +858,16 @@
                 return;
             }
 
-            resetState();
+            const sessionId = ++loadSessionId;
+            await resetState();
+            if (sessionId !== loadSessionId) return;
+
             isBusy = true;
             setProgress(15, true);
 
             try {
                 const rawBuffer = await file.arrayBuffer();
+                if (sessionId !== loadSessionId) return;
                 const headerBytes = new Uint8Array(rawBuffer.slice(0, 5));
                 const signature = String.fromCharCode.apply(null, headerBytes);
                 if (signature !== "%PDF-") {
@@ -697,26 +878,41 @@
                 originalFileSize = file.size;
                 currentBaseName = sanitizeFileBaseName(file.name);
 
-                const pdfDoc = await PDFLib.PDFDocument.load(currentPdfBytes, { ignoreEncryption: false });
+                const allowOwnerLocked = !!(document.getElementById("allowOwnerLockedToggle") && document.getElementById("allowOwnerLockedToggle").checked);
+                const pdfDoc = await loadPdfDocSafe(currentPdfBytes, allowOwnerLocked);
+                if (sessionId !== loadSessionId) return;
                 totalPagesCount = pdfDoc.getPageCount();
+                if (!totalPagesCount) {
+                    throw new Error("Empty PDF");
+                }
                 setProgress(40, true);
 
                 document.getElementById("pdfStatusText").textContent =
-                    "Pages: " + totalPagesCount + " (" + formatBytes(originalFileSize) + ") | " + sanitizeFileBaseName(file.name) + ".pdf";
+                    "Pages: " + totalPagesCount + " (" + formatBytes(originalFileSize) + ") | " + currentBaseName + ".pdf";
                 document.getElementById("pagesPreviewArea").style.display = "block";
 
-                await renderThumbnailsFast(currentPdfBytes.slice(0));
+                await renderThumbnailsFast(currentPdfBytes.slice(0), sessionId);
+                if (sessionId !== loadSessionId) return;
+
                 setProgress(100, true);
-                setTimeout(() => setProgress(0, false), 400);
+                setTimeout(() => { if (sessionId === loadSessionId) setProgress(0, false); }, 400);
 
                 updateSelectionUI();
                 notifyIframeHeight();
             } catch (err) {
+                if (sessionId !== loadSessionId) return;
                 setProgress(0, false);
                 document.getElementById("pagesPreviewArea").style.display = "none";
-                alert("Could not open PDF. It may be password-protected, encrypted, or corrupted.");
+                const msg = String(err && err.message || "").toLowerCase();
+                if (msg.includes("encrypt") || msg.includes("password")) {
+                    alert("This PDF is password-protected or encrypted. Enable fallback if owner-locked, or unlock it first.");
+                } else {
+                    alert("Could not open PDF. It may be corrupted or not a valid PDF file.");
+                }
             } finally {
-                isBusy = false;
+                if (sessionId === loadSessionId) {
+                    isBusy = false;
+                }
             }
         }
 
@@ -744,17 +940,20 @@
             }
         }
 
-        async function renderSinglePageThumbnail(pageNum, tile) {
+        async function renderSinglePageThumbnail(pageNum, tile, sessionId) {
             if (!pdfJsDocRef || tile.dataset.rendered === "1") return;
+            if (sessionId !== undefined && sessionId !== loadSessionId) return;
             tile.dataset.rendered = "1";
             try {
                 const page = await pdfJsDocRef.getPage(pageNum);
+                if (sessionId !== undefined && sessionId !== loadSessionId) return;
                 const viewport = page.getViewport({ scale: 0.22 });
                 const canvas = document.createElement("canvas");
                 const ctx = canvas.getContext("2d");
                 canvas.width = Math.max(1, Math.floor(viewport.width));
                 canvas.height = Math.max(1, Math.floor(viewport.height));
                 await page.render({ canvasContext: ctx, viewport: viewport }).promise;
+                if (sessionId !== undefined && sessionId !== loadSessionId) return;
 
                 const placeholder = tile.querySelector(".thumb-placeholder");
                 if (placeholder) placeholder.replaceWith(canvas);
@@ -771,7 +970,7 @@
             } catch (e) {}
         }
 
-        async function renderThumbnailsFast(bytesCopy) {
+        async function renderThumbnailsFast(bytesCopy, sessionId) {
             const grid = document.getElementById("pagesGrid");
             grid.innerHTML = "";
 
@@ -782,7 +981,13 @@
                 return;
             }
 
-            pdfJsDocRef = await pdfjsLib.getDocument({ data: bytesCopy }).promise;
+            const doc = await pdfjsLib.getDocument({ data: bytesCopy }).promise;
+            if (sessionId !== loadSessionId) {
+                try { await doc.destroy(); } catch (e) {}
+                return;
+            }
+            pdfJsDocRef = doc;
+
             const eagerLimit = Math.min(pdfJsDocRef.numPages, 24);
             const tiles = new Array(pdfJsDocRef.numPages);
 
@@ -796,9 +1001,10 @@
             let completed = 0;
 
             async function worker() {
-                while (nextPage <= eagerLimit) {
+                while (nextPage <= eagerLimit && sessionId === loadSessionId) {
                     const pageNum = nextPage++;
-                    await renderSinglePageThumbnail(pageNum, tiles[pageNum - 1]);
+                    await renderSinglePageThumbnail(pageNum, tiles[pageNum - 1], sessionId);
+                    if (sessionId !== loadSessionId) return;
                     completed++;
                     setProgress(40 + Math.round((completed / Math.max(1, eagerLimit)) * 58), true);
                 }
@@ -810,12 +1016,12 @@
             }
             await Promise.all(workers);
 
-            if (pdfJsDocRef.numPages > eagerLimit && "IntersectionObserver" in window) {
+            if (sessionId === loadSessionId && pdfJsDocRef.numPages > eagerLimit && "IntersectionObserver" in window) {
                 tileObserver = new IntersectionObserver(function(entries) {
                     entries.forEach(function(entry) {
                         if (entry.isIntersecting) {
                             const pNum = Number(entry.target.dataset.page);
-                            renderSinglePageThumbnail(pNum, entry.target);
+                            renderSinglePageThumbnail(pNum, entry.target, sessionId);
                             tileObserver.unobserve(entry.target);
                         }
                     });
@@ -837,7 +1043,7 @@
             } else {
                 const ph = document.createElement("div");
                 ph.className = "thumb-placeholder";
-                ph.style.cssText = "height:90px;background:#edf2f7;border-radius:4px;margin-bottom:6px;display:flex;align-items:center;justify-content:center;font-size:10px;color:#718096;";
+                ph.style.cssText = "height:90px;background:var(--bg-subtle);border-radius:4px;margin-bottom:6px;display:flex;align-items:center;justify-content:center;font-size:10px;color:var(--text-light);";
                 ph.textContent = "#" + pageNum;
                 tile.appendChild(ph);
             }
@@ -861,6 +1067,7 @@
                 } else {
                     selectedDeleteSet.add(pageNum);
                 }
+                setWarningBanner("");
                 syncInputWithSelection();
                 syncTilesWithSelection();
                 updateSelectionUI();
@@ -879,7 +1086,7 @@
             }
             const tile = document.querySelector('.page-tile[data-page="' + pNum + '"]');
             if (tile) {
-                await renderSinglePageThumbnail(pNum, tile);
+                await renderSinglePageThumbnail(pNum, tile, loadSessionId);
                 tile.scrollIntoView({ behavior: "smooth", block: "center" });
                 tile.classList.add("highlighted-jump");
                 setTimeout(() => tile.classList.remove("highlighted-jump"), 1400);
@@ -904,6 +1111,7 @@
                 return;
             }
             selectedDeleteSet = nextDelete;
+            setWarningBanner("");
             syncInputWithSelection();
             syncTilesWithSelection();
             updateSelectionUI();
@@ -955,6 +1163,7 @@
             }
 
             selectedDeleteSet = nextSet;
+            setWarningBanner("");
             syncInputWithSelection();
             syncTilesWithSelection();
             updateSelectionUI();
@@ -962,7 +1171,8 @@
 
         function parseSmartSelection(inputStr, maxPages) {
             const result = new Set();
-            if (!inputStr || !inputStr.trim()) return result;
+            const invalid = [];
+            if (!inputStr || !inputStr.trim()) return { set: result, invalid };
 
             const tokens = inputStr.toLowerCase().split(",");
             for (const rawToken of tokens) {
@@ -981,19 +1191,25 @@
                     blankPagesSet.forEach(p => result.add(p));
                 } else if (token.includes("-")) {
                     const bounds = token.split("-").map(s => parseInt(s.trim(), 10));
-                    if (bounds.length === 2 && !isNaN(bounds[0]) && !isNaN(bounds[1])) {
-                        const start = Math.max(1, Math.min(bounds[0], bounds[1]));
-                        const end = Math.min(maxPages, Math.max(bounds[0], bounds[1]));
+                    if (bounds.length === 2 && !isNaN(bounds[0]) && !isNaN(bounds[1]) && bounds[0] >= 1 && bounds[0] <= maxPages && bounds[1] >= 1 && bounds[1] <= maxPages) {
+                        const start = Math.min(bounds[0], bounds[1]);
+                        const end = Math.max(bounds[0], bounds[1]);
                         for (let p = start; p <= end; p++) result.add(p);
+                    } else {
+                        invalid.push(token);
                     }
-                } else {
+                } else if (/^\d+$/.test(token)) {
                     const num = parseInt(token, 10);
                     if (!isNaN(num) && num >= 1 && num <= maxPages) {
                         result.add(num);
+                    } else {
+                        invalid.push(token);
                     }
+                } else {
+                    invalid.push(token);
                 }
             }
-            return result;
+            return { set: result, invalid };
         }
 
         function updateSelectionUI() {
@@ -1013,9 +1229,14 @@
             }
 
             const rangeText = document.getElementById("pagesToDeleteInput").value;
-            const pagesToRemove = rangeText.trim()
-                ? parseSmartSelection(rangeText, totalPagesCount)
-                : new Set(selectedDeleteSet);
+            let pagesToRemove;
+            if (rangeText.trim()) {
+                const parsed = parseSmartSelection(rangeText, totalPagesCount);
+                pagesToRemove = parsed.set;
+                setWarningBanner(parsed.invalid.length ? ("Ignored invalid tokens: " + parsed.invalid.join(", ")) : "");
+            } else {
+                pagesToRemove = new Set(selectedDeleteSet);
+            }
 
             if (pagesToRemove.size === 0) {
                 alert("Please select at least one page to delete!");
@@ -1034,7 +1255,8 @@
             setProgress(35, true);
 
             try {
-                const srcDoc = await PDFLib.PDFDocument.load(currentPdfBytes);
+                const allowOwnerLocked = !!(document.getElementById("allowOwnerLockedToggle") && document.getElementById("allowOwnerLockedToggle").checked);
+                const srcDoc = await loadPdfDocSafe(currentPdfBytes, allowOwnerLocked);
                 const newDoc = await PDFLib.PDFDocument.create();
 
                 const keepIndices = [];
@@ -1055,7 +1277,7 @@
 
                 const producerToggle = document.getElementById("stampToolProducerToggle");
                 if (producerToggle && producerToggle.checked) {
-                    newDoc.setProducer("The AI Hub Tools — Delete PDF Pages");
+                    newDoc.setProducer("PanchalTools — Delete PDF Pages");
                 }
 
                 const outBytes = await newDoc.save();
@@ -1077,7 +1299,7 @@
                 const line1 = document.createElement("div");
                 line1.textContent = "Removed pages: " + removedSorted.join(", ");
                 const line2 = document.createElement("div");
-                line2.textContent = "Remaining pages: " + keepIndices.length + " of " + totalPagesCount + (reverseToggle && reverseToggle.checked ? " (Reversed)" : "");
+                line2.textContent = "Remaining pages: " + keepIndices.length + " of " + totalPagesCount + (reverseToggle && reverseToggle.checked ? " (Reversed Order)" : "");
                 const line3 = document.createElement("div");
                 line3.textContent = "Size: " + formatBytes(originalFileSize) + " → " + formatBytes(blob.size);
 
@@ -1150,19 +1372,19 @@
         if (target) {
             var currentUrl = window.location.href.split('?')[0];
             var domainUrl = window.location.origin;
-            var basePath = window.location.href.substring(0, window.location.href.lastIndexOf('/') + 1);
-            var brandName = "Delete PDF Pages — The AI Hub Tools";
+            var rootPath = "https://panchaltools.com/";
+            var brandName = "Delete PDF Pages — PanchalTools";
 
             var embedSnippet = '<div class="tool-embed-box" data-tool-url="' + currentUrl + '" data-height="540px" data-brand-name="' + brandName + '" data-brand-url="' + domainUrl + '"></div>\n' +
-                               '<script src="' + basePath + 'iframe.js" defer><\/script>';
+                               '<script src="' + rootPath + 'iframe.js" defer><\/script>';
 
             target.innerHTML =
-                '<div style="margin-top: 25px; padding: 14px; border: 1px dashed #cbd5e1; border-radius: 8px; background: #f8fafc; font-family: inherit; text-align: left;">' +
+                '<div style="margin-top: 25px; padding: 14px; border: 1px dashed var(--border-color); border-radius: 8px; background: var(--bg-subtle); font-family: inherit; text-align: left;">' +
                   '<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">' +
-                    '<strong style="font-size: 13px; color: #334155;">💻 Embed this tool on your website:</strong>' +
-                    '<button id="autoCopyBtn" style="padding: 6px 12px; background: #3182ce; color: #fff; border: none; border-radius: 6px; cursor: pointer; font-size: 12px; font-weight: 600; transition: 0.2s;">Copy Embed Code</button>' +
+                    '<strong style="font-size: 13px; color: var(--text-main);">💻 Embed this tool on your website:</strong>' +
+                    '<button type="button" id="autoCopyBtn" style="padding: 6px 12px; background: var(--accent); color: #fff; border: none; border-radius: 6px; cursor: pointer; font-size: 12px; font-weight: 600; transition: 0.2s;">Copy Embed Code</button>' +
                   '</div>' +
-                  '<textarea id="autoEmbedText" readonly style="width: 100%; height: 65px; font-size: 12px; font-family: monospace; padding: 8px; border: 1px solid #cbd5e1; border-radius: 6px; resize: none; background: #fff; box-sizing: border-box; color: #475569;">' +
+                  '<textarea id="autoEmbedText" readonly style="width: 100%; height: 65px; font-size: 12px; font-family: monospace; padding: 8px; border: 1px solid var(--border-color); border-radius: 6px; resize: none; background: var(--bg-card); box-sizing: border-box; color: var(--text-muted);">' +
                     embedSnippet +
                   '</textarea>' +
                 '</div>';
@@ -1179,7 +1401,7 @@
 
                 setTimeout(function() {
                     btn.innerText = "Copy Embed Code";
-                    btn.style.background = "#3182ce";
+                    btn.style.background = "var(--accent)";
                 }, 2200);
             });
         }
@@ -1188,8 +1410,8 @@
 
 <!-- Related PDF & Utility Tools Section -->
 <div class="container" style="margin-top: 30px; margin-bottom: 30px;">
-  <div style="background: #ffffff; border: 1px solid #cbd5e1; border-radius: 12px; padding: 22px;">
-    <h3 style="font-size: 16px; font-weight: 700; margin-bottom: 14px; color: #0f172a;">
+  <div class="related-box">
+    <h3 class="related-title">
       📄 Related PDF & Utility Tools:
     </h3>
     <div style="display: flex; flex-wrap: wrap; gap: 10px;">
@@ -1202,13 +1424,13 @@
   </div>
 </div>
 
-<!-- All Pre-existing Scripts Preserved (Adjusted for pdf-tools subfolder) -->
+<!-- All 6 External Scripts Linked Consistently -->
 <script src="../translator.js"></script>
 <script src="../share-buttons.js"></script>
 <script src="../schema.js"></script>
-<script src="https://theaihub-tools.github.io/all-tools/tool-embed.js" defer></script>
-<script src="https://theaihub-tools.github.io/all-tools/coffee.js" defer></script>
-<script src="https://theaihub-tools.github.io/all-tools/trust-badge.js" defer></script>
+<script src="../tool-embed.js" defer></script>
+<script src="../coffee.js" defer></script>
+<script src="../trust-badge.js" defer></script>
 
 </body>
 </html>
