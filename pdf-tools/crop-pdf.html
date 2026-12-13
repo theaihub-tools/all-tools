@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <!-- Client-Side Content Security Policy -->
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self' https: data: blob:; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://unpkg.com https://cdnjs.cloudflare.com https://theaihub-tools.github.io; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; connect-src 'self' https://www.google-analytics.com https://analytics.google.com;">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self' https: data: blob:; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://unpkg.com https://cdnjs.cloudflare.com https://panchaltools.com https://www.panchaltools.com https://theaihub-tools.github.io; worker-src 'self' blob: https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; connect-src 'self' https://www.google-analytics.com https://analytics.google.com;">
 
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-MEQE82X4L0"></script>
@@ -18,81 +18,150 @@
     <title>Crop PDF Online Free | Trim PDF Margins & Pages in Browser</title>
     <meta name="description" content="Crop PDF pages and trim white margins online for free. Adjust Top, Bottom, Left, Right crop margins with live visual preview directly in your browser.">
     <meta name="keywords" content="crop pdf, crop pdf online free, trim pdf margins, cut pdf pages, pdf cropper tool">
+    <link rel="canonical" href="https://panchaltools.com/pdf-tools/crop-pdf.html" />
 
     <!-- Open Graph / Social Sharing -->
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Crop PDF Online Free | The AI Hub Tools" />
+    <meta property="og:title" content="Crop PDF Online Free | PanchalTools" />
     <meta property="og:description" content="Trim PDF margins and crop PDF pages visually and securely in your browser." />
-    <meta property="og:url" content="https://theaihub-tools.github.io/all-tools/pdf-tools/crop-pdf.html" />
-    <meta property="og:image" content="https://theaihub-tools.github.io/all-tools/pdf-tools/crop-pdf-banner.jpg" />
+    <meta property="og:url" content="https://panchaltools.com/pdf-tools/crop-pdf.html" />
+    <meta property="og:image" content="https://panchaltools.com/pdf-tools/crop-pdf-banner.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Crop PDF Online Free | The AI Hub Tools" />
+    <meta name="twitter:title" content="Crop PDF Online Free | PanchalTools" />
     <meta name="twitter:description" content="Trim PDF margins and crop PDF pages visually and securely in your browser." />
-    <meta name="twitter:image" content="https://theaihub-tools.github.io/all-tools/pdf-tools/crop-pdf-banner.jpg" />
+    <meta name="twitter:image" content="https://panchaltools.com/pdf-tools/crop-pdf-banner.jpg" />
+
+    <!-- Early Theme & iFrame Mode Init (Prevents White Flash & Layout Blink) -->
+    <script>
+      (function() {
+        try {
+          if (localStorage.getItem('aihub_theme') === 'dark') {
+            document.documentElement.classList.add('dark-mode');
+          }
+          if (window.self !== window.top) {
+            document.documentElement.classList.add('in-iframe-mode');
+          }
+        } catch (e) {}
+      })();
+    </script>
 
     <!-- Client-Side PDF Engine & Renderer -->
     <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js" crossorigin="anonymous"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" crossorigin="anonymous"></script>
 
     <style>
+        :root {
+            --bg-body: #f0f2f5;
+            --bg-card: #ffffff;
+            --bg-subtle: #f8fafc;
+            --bg-result: #ebf8ff;
+            --bg-warn: #fffaf0;
+            --border-warn: #fbd38d;
+            --text-warn: #9c4221;
+            --text-main: #1a202c;
+            --text-body: #2d3748;
+            --text-muted: #4a5568;
+            --text-light: #718096;
+            --border-color: #cbd5e0;
+            --border-soft: #e2e8f0;
+            --border-accent: #bee3f8;
+            --accent: #3182ce;
+            --accent-hover: #2b6cb0;
+            --shadow-card: 0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        html.dark-mode,
+        body.dark-mode {
+            --bg-body: #0b0f19;
+            --bg-card: #131a2a;
+            --bg-subtle: #1b2438;
+            --bg-result: #17233b;
+            --bg-warn: #2b2113;
+            --border-warn: #744210;
+            --text-warn: #fbd38d;
+            --text-main: #f1f5f9;
+            --text-body: #e2e8f0;
+            --text-muted: #94a3b8;
+            --text-light: #94a3b8;
+            --border-color: #2d3a54;
+            --border-soft: #243047;
+            --border-accent: #2b4570;
+            --accent: #3b82f6;
+            --accent-hover: #2563eb;
+            --shadow-card: 0 8px 25px rgba(0,0,0,0.45);
+        }
+
         * {
           box-sizing: border-box;
           font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-          -webkit-user-select: none;
-          -moz-user-select: none;
-          -ms-user-select: none;
-          user-select: none;
         }
 
-        input, textarea, select {
-          -webkit-user-select: auto !important;
-          -moz-user-select: auto !important;
-          user-select: auto !important;
-        }
-
-        body { background: #f0f2f5; margin: 0; padding: 20px 10px; color: #2d3748; }
+        body { background: var(--bg-body); margin: 0; padding: 20px 10px; color: var(--text-body); transition: background 0.2s ease, color 0.2s ease; }
         html.in-iframe-mode, html.in-iframe-mode body { padding: 8px !important; overflow: hidden !important; background: transparent !important; }
 
         .main-container { max-width: 850px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; }
 
-        .card { background: #ffffff; max-width: 640px; width: 100%; padding: 24px; border-radius: 14px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); text-align: center; margin-bottom: 30px; }
-        h1 { font-size: 22px; color: #1a202c; margin-top: 0; margin-bottom: 6px; }
-        p.subtitle { color: #4a5568; font-size: 13px; margin-top: 0; margin-bottom: 20px; }
+        .card { position: relative; background: var(--bg-card); max-width: 640px; width: 100%; padding: 24px; border-radius: 14px; box-shadow: var(--shadow-card); border: 1px solid var(--border-soft); text-align: center; margin-bottom: 30px; transition: background 0.2s ease; }
 
-        label { display: block; text-align: left; font-size: 13px; font-weight: bold; margin-bottom: 6px; color: #2d3748; }
+        .theme-toggle-btn {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            background: var(--bg-subtle);
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            border-radius: 20px;
+            padding: 5px 11px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            transition: 0.2s;
+        }
+        .theme-toggle-btn:hover { border-color: var(--accent); }
+
+        h1 { font-size: 22px; color: var(--text-main); margin-top: 4px; margin-bottom: 6px; padding-right: 76px; }
+        p.subtitle { color: var(--text-muted); font-size: 13px; margin-top: 0; margin-bottom: 20px; }
+
+        label { display: block; text-align: left; font-size: 13px; font-weight: bold; margin-bottom: 6px; color: var(--text-body); }
         input[type="file"], input[type="text"], input[type="number"], select {
             width: 100%;
             padding: 10px 12px;
-            border: 1px solid #cbd5e0;
+            border: 1px solid var(--border-color);
             border-radius: 8px;
             font-size: 14px;
             margin-bottom: 14px;
             outline: none;
             transition: 0.2s;
-            background: #fff;
+            background: var(--bg-subtle);
+            color: var(--text-main);
         }
         input:focus, select:focus {
-            border-color: #3182ce;
-            box-shadow: 0 0 0 3px rgba(49, 130, 206, 0.15);
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.16);
         }
 
         .drop-zone {
-            border: 2px dashed #90cdf4;
-            background: #f7fafc;
+            border: 2px dashed var(--border-color);
+            background: var(--bg-subtle);
             border-radius: 10px;
             padding: 12px;
             margin-bottom: 14px;
             font-size: 12px;
-            color: #4a5568;
-            transition: 0.2s;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: 0.18s;
         }
-        .drop-zone.drag-over {
-            border-color: #2b6cb0;
-            background: #ebf8ff;
+        .drop-zone:hover, .drop-zone.drag-over {
+            border-color: var(--accent);
+            background: var(--bg-result);
+            color: var(--text-main);
         }
 
         .grid-2 {
@@ -120,44 +189,45 @@
             flex: 1;
             min-width: 82px;
             padding: 6px 9px;
-            border: 1px solid #cbd5e0;
-            background: #f8fafc;
+            border: 1px solid var(--border-color);
+            background: var(--bg-subtle);
             border-radius: 6px;
             cursor: pointer;
             font-size: 12px;
             font-weight: 600;
-            color: #2d3748;
+            color: var(--text-body);
             transition: 0.15s;
         }
-        .btn-mini:hover:not(:disabled) { background: #edf2f7; }
+        .btn-mini:hover:not(:disabled) { border-color: var(--accent); }
         .btn-mini:disabled { opacity: 0.45; cursor: not-allowed; }
 
         .warning-banner {
             display: none;
             margin-bottom: 12px;
-            padding: 8px 12px;
+            padding: 9px 12px;
             border-radius: 8px;
-            background: #fffaf0;
-            border: 1px solid #fbd38d;
-            color: #9c4221;
+            background: var(--bg-warn);
+            border: 1px solid var(--border-warn);
+            color: var(--text-warn);
             font-size: 12px;
             text-align: left;
             font-weight: 600;
         }
 
         .extra-options-bar {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 10px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px 12px;
             margin-bottom: 14px;
             padding: 10px 12px;
-            background: #f8fafc;
-            border: 1px solid #e2e8f0;
+            background: var(--bg-subtle);
+            border: 1px solid var(--border-soft);
             border-radius: 8px;
             font-size: 12px;
             text-align: left;
+        }
+        @media (max-width: 540px) {
+            .extra-options-bar { grid-template-columns: 1fr; }
         }
         .extra-options-bar label {
             margin: 0;
@@ -165,6 +235,7 @@
             align-items: center;
             gap: 6px;
             font-weight: 600;
+            color: var(--text-body);
             cursor: pointer;
         }
 
@@ -172,7 +243,7 @@
             display: none;
             width: 100%;
             height: 8px;
-            background: #e2e8f0;
+            background: var(--border-soft);
             border-radius: 999px;
             overflow: hidden;
             margin-bottom: 14px;
@@ -180,23 +251,23 @@
         .progress-bar {
             height: 100%;
             width: 0%;
-            background: #3182ce;
-            transition: width 0.2s ease;
+            background: var(--accent);
+            transition: width 0.18s ease;
         }
 
         #livePreviewBox {
             display: none;
             margin-bottom: 16px;
             padding: 12px;
-            border: 1px solid #e2e8f0;
+            border: 1px solid var(--border-soft);
             border-radius: 10px;
-            background: #f8fafc;
+            background: var(--bg-subtle);
             text-align: center;
         }
         #livePreviewCanvas {
             max-width: 100%;
             max-height: 370px;
-            border: 1px solid #cbd5e0;
+            border: 1px solid var(--border-color);
             border-radius: 6px;
             background: #fff;
             touch-action: none;
@@ -205,7 +276,7 @@
 
         button.btn-calc {
             width: 100%;
-            background: #3182ce;
+            background: var(--accent);
             color: white;
             border: none;
             border-radius: 8px;
@@ -215,20 +286,20 @@
             cursor: pointer;
             transition: 0.2s;
         }
-        button.btn-calc:hover { background: #2b6cb0; }
-        button.btn-calc:disabled { background: #a0aec0; cursor: not-allowed; }
+        button.btn-calc:hover { background: var(--accent-hover); }
+        button.btn-calc:disabled { background: #64748b; cursor: not-allowed; }
 
         #result {
             display: none;
             margin-top: 20px;
             padding: 16px;
-            background: #ebf8ff;
-            border: 1px solid #bee3f8;
+            background: var(--bg-result);
+            border: 1px solid var(--border-accent);
             border-radius: 10px;
             text-align: left;
         }
-        .res-title { font-size: 14px; color: #2b6cb0; font-weight: bold; margin-bottom: 8px; }
-        .res-value { font-size: 14px; color: #2d3748; line-height: 1.6; }
+        .res-title { font-size: 14px; color: var(--accent); font-weight: bold; margin-bottom: 8px; }
+        .res-value { font-size: 14px; color: var(--text-body); line-height: 1.6; }
 
         .btn-download {
             display: inline-block;
@@ -243,27 +314,30 @@
         }
         .btn-download:hover { background: #276749; }
 
-        .seo-text { text-align: left; font-size: 12px; color: #718096; margin-top: 25px; border-top: 1px solid #edf2f7; padding-top: 15px; }
+        .seo-text { text-align: left; font-size: 12px; color: var(--text-light); margin-top: 25px; border-top: 1px solid var(--border-soft); padding-top: 15px; }
 
-        .content-section { width: 100%; padding: 24px; border-radius: 12px; background: #ffffff; border: 1px solid #e2e8f0; line-height: 1.7; box-shadow: 0 2px 8px rgba(0,0,0,0.04); margin-bottom: 30px; }
-        .content-section h2 { font-size: 1.3rem; margin-top: 0; color: #1a202c; }
-        .content-section h3 { font-size: 1.1rem; margin-top: 22px; color: #2b6cb0; }
+        .content-section { width: 100%; padding: 24px; border-radius: 12px; background: var(--bg-card); border: 1px solid var(--border-soft); line-height: 1.7; box-shadow: 0 2px 8px rgba(0,0,0,0.04); margin-bottom: 30px; }
+        .content-section h2 { font-size: 1.3rem; margin-top: 0; color: var(--text-main); }
+        .content-section h3 { font-size: 1.1rem; margin-top: 22px; color: var(--accent); }
         .content-section ol { padding-left: 20px; }
         .faq-item { margin-bottom: 15px; }
-        .faq-item strong { color: #2d3748; }
+        .faq-item strong { color: var(--text-main); }
 
-        footer { width: 100%; text-align: center; padding: 25px 15px; border-top: 1px solid #e0e0e0; background-color: #f8f9fa; font-family: Arial, sans-serif; font-size: 14px; line-height: 1.8; }
+        .related-box { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 12px; padding: 22px; }
+        .related-title { font-size: 16px; font-weight: 700; margin-bottom: 14px; color: var(--text-main); }
+
+        footer { width: 100%; text-align: center; padding: 25px 15px; border-top: 1px solid var(--border-soft); margin-top: 30px; background-color: var(--bg-subtle); color: var(--text-muted); font-family: Arial, sans-serif; font-size: 14px; line-height: 1.8; }
 
         /* Social Share Buttons Styles */
         .social-share-wrap {
             margin-top: 16px;
             padding-top: 14px;
-            border-top: 1px solid #edf2f7;
+            border-top: 1px solid var(--border-soft);
         }
         .social-share-title {
             font-size: 13px;
             font-weight: 700;
-            color: #4a5568;
+            color: var(--text-muted);
             margin-bottom: 10px;
             text-align: left;
         }
@@ -310,7 +384,7 @@
         }
         .in-iframe-mode .card {
           box-shadow: none !important;
-          border: 1px solid #e2e8f0 !important;
+          border: 1px solid var(--border-soft) !important;
           max-width: 100% !important;
           margin-bottom: 0 !important;
           padding: 16px !important;
@@ -329,12 +403,13 @@
 <div class="main-container" id="appRoot">
 
     <div class="card">
+        <button type="button" class="theme-toggle-btn" id="themeToggleBtn" onclick="toggleTheme()">🌙 Dark</button>
         <h1>Crop PDF Online</h1>
         <p class="subtitle">Trim white margins or crop custom areas on PDF pages—100% private in browser</p>
 
         <label for="pdfFile">Select PDF File (Max 100 MB):</label>
         <input type="file" id="pdfFile" accept="application/pdf,.pdf">
-        <div class="drop-zone" id="pdfDropZone">Drag & drop a PDF file here or choose above</div>
+        <div class="drop-zone" id="pdfDropZone">Drag & drop a PDF file here or click to choose above</div>
 
         <div class="grid-3">
             <div>
@@ -404,14 +479,14 @@
                 <input type="checkbox" id="preserveMetaToggle" checked> Preserve PDF metadata
             </label>
             <label>
-                <input type="checkbox" id="stampToolProducerToggle" checked> Tag producer (The AI Hub Tools)
+                <input type="checkbox" id="stampToolProducerToggle" checked> Tag producer (PanchalTools)
             </label>
             <label>
                 <input type="checkbox" id="allowOwnerLockedToggle"> Fallback owner-locked PDFs
             </label>
-            <div style="display:flex; gap:6px;">
-                <button type="button" class="btn-mini" style="min-width:auto; padding:5px 8px;" onclick="undoCrop()">↩ Undo</button>
-                <button type="button" class="btn-mini" style="min-width:auto; padding:5px 8px;" onclick="redoCrop()">↪ Redo</button>
+            <div style="grid-column: 1 / -1; display:flex; gap:6px; flex-wrap:wrap;">
+                <button type="button" class="btn-mini" id="undoCropBtn" style="flex:0 0 auto; min-width:auto; padding:5px 10px;" onclick="undoCrop()" disabled>↩ Undo</button>
+                <button type="button" class="btn-mini" id="redoCropBtn" style="flex:0 0 auto; min-width:auto; padding:5px 10px;" onclick="redoCrop()" disabled>↪ Redo</button>
             </div>
         </div>
 
@@ -421,14 +496,14 @@
 
         <div id="livePreviewBox">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; flex-wrap:wrap; gap:6px;">
-                <span id="previewPageInfo" style="font-size:12px; font-weight:700; color:#2d3748;">Live Crop Preview</span>
+                <span id="previewPageInfo" style="font-size:12px; font-weight:700; color:var(--text-main);">Live Crop Preview</span>
                 <div style="display:flex; gap:6px;">
                     <button type="button" class="btn-mini" style="flex:0 0 auto; min-width:auto;" id="prevPreviewBtn" onclick="stepPreviewPage(-1)">◀ Prev</button>
                     <button type="button" class="btn-mini" style="flex:0 0 auto; min-width:auto;" id="nextPreviewBtn" onclick="stepPreviewPage(1)">Next ▶</button>
                 </div>
             </div>
             <canvas id="livePreviewCanvas"></canvas>
-            <div style="font-size:11px; color:#718096; margin-top:6px;">Drag on preview canvas to draw crop region, or use trim inputs/presets. Red dashed box shows kept area.</div>
+            <div style="font-size:11px; color:var(--text-light); margin-top:6px;">Drag on preview canvas to draw crop region, or use trim inputs/presets. Red dashed box shows kept area.</div>
         </div>
 
         <button type="button" class="btn-calc" id="applyCropBtn" onclick="cropAndDownloadPdf()">Crop PDF & Download</button>
@@ -448,7 +523,7 @@
                 <a href="#" class="share-btn share-twitter" onclick="shareToPlatform('twitter'); return false;">✖ Twitter / X</a>
                 <a href="#" class="share-btn share-telegram" onclick="shareToPlatform('telegram'); return false;">✈ Telegram</a>
                 <a href="#" class="share-btn share-linkedin" onclick="shareToPlatform('linkedin'); return false;">💼 LinkedIn</a>
-                <button class="share-btn share-copy" onclick="copyPageLink(this);">📋 Copy Link</button>
+                <button type="button" class="share-btn share-copy" onclick="copyPageLink(this);">📋 Copy Link</button>
             </div>
         </div>
 
@@ -468,8 +543,8 @@
 
     <!-- SEO Content Section -->
     <section class="content-section">
-        <h2>Crop PDF Online — The AI Hub Tools</h2>
-        <p>The free Crop PDF tool by The AI Hub Tools lets you trim excess white margins, headers, footers, or unwanted borders from PDF pages in seconds. Ideal for formatting eBooks, study notes, shipping labels, and scanned documents directly in your browser.</p>
+        <h2>Crop PDF Online — PanchalTools</h2>
+        <p>The free Crop PDF tool by PanchalTools lets you trim excess white margins, headers, footers, or unwanted borders from PDF pages in seconds. Ideal for formatting eBooks, study notes, shipping labels, and scanned documents directly in your browser.</p>
 
         <h3>How to Use This Tool</h3>
         <ol>
@@ -508,9 +583,9 @@
 
 </div>
 
-<footer style="text-align: center; padding: 25px 15px; border-top: 1px solid #e0e0e0; margin-top: 30px; background-color: #f8f9fa; font-family: Arial, sans-serif; font-size: 14px; line-height: 1.8;">
-    <p style="margin: 0 0 10px 0; color: #555;">
-        &copy; 2026 <strong>The AI Hub Tools</strong>. All rights reserved.
+<footer>
+    <p style="margin: 0 0 10px 0;">
+        &copy; 2026 <strong>PanchalTools</strong>. All rights reserved.
     </p>
     <p style="margin: 0;">
         <a href="../index.html" style="color: #007bff; text-decoration: none; margin: 0 8px;">Home</a> |
@@ -523,16 +598,27 @@
 
 <script>
     (function() {
-        if (window.self !== window.top) {
-            try {
-                var parentHost = new URL(document.referrer).hostname;
-                var allowed = ["theaihub-tools.github.io", window.location.hostname];
-                if (!allowed.includes(parentHost)) {
-                    document.documentElement.innerHTML = "<p style='font-family:sans-serif;padding:16px;'>Embedding is restricted to authorized domains.</p>";
-                    return;
-                }
-            } catch (e) {}
+        "use strict";
+
+        if (localStorage.getItem("aihub_theme") === "dark") {
+            document.documentElement.classList.add("dark-mode");
+            document.body.classList.add("dark-mode");
+            const btn = document.getElementById("themeToggleBtn");
+            if (btn) btn.textContent = "☀️ Light";
         }
+
+        window.toggleTheme = function() {
+            const isDark = document.body.classList.toggle("dark-mode");
+            document.documentElement.classList.toggle("dark-mode", isDark);
+            const btn = document.getElementById("themeToggleBtn");
+            if (btn) btn.textContent = isDark ? "☀️ Light" : "🌙 Dark";
+            try {
+                localStorage.setItem("aihub_theme", isDark ? "dark" : "light");
+            } catch (e) {}
+            if (pdfJsDocRef && totalPagesCount) {
+                scheduleLivePreview();
+            }
+        };
 
         document.addEventListener("contextmenu", function(e) {
             var tag = e.target && e.target.tagName ? e.target.tagName.toLowerCase() : "";
@@ -576,9 +662,17 @@
         let previewDebounceTimer = null;
 
         let isDraggingCrop = false;
+        let dragMovedDuringGesture = false;
         let dragStartPt = { x: 0, y: 0 };
         let undoStack = [];
         let redoStack = [];
+
+        function updateUndoRedoButtons() {
+            const uBtn = document.getElementById("undoCropBtn");
+            const rBtn = document.getElementById("redoCropBtn");
+            if (uBtn) uBtn.disabled = undoStack.length === 0;
+            if (rBtn) rBtn.disabled = redoStack.length === 0;
+        }
 
         function snapshotCropValues() {
             return {
@@ -594,6 +688,7 @@
             undoStack.push(snapshotCropValues());
             if (undoStack.length > 40) undoStack.shift();
             redoStack = [];
+            updateUndoRedoButtons();
         }
 
         function applySnapshot(snap) {
@@ -602,6 +697,7 @@
             document.getElementById("cropBottomInput").value = snap.bottom;
             document.getElementById("cropLeftInput").value = snap.left;
             document.getElementById("cropRightInput").value = snap.right;
+            updateUndoRedoButtons();
             renderLivePreview();
         }
 
@@ -858,6 +954,9 @@
                     }
                 }
 
+                tempCanvas.width = 0;
+                tempCanvas.height = 0;
+
                 if (!foundInk) {
                     alert("No visible ink content found to auto-trim on this page.");
                     return;
@@ -952,7 +1051,7 @@
 
         function scheduleLivePreview() {
             clearTimeout(previewDebounceTimer);
-            previewDebounceTimer = setTimeout(renderLivePreview, 100);
+            previewDebounceTimer = setTimeout(renderLivePreview, 80);
         }
 
         window.stepPreviewPage = function(delta) {
@@ -976,6 +1075,20 @@
             };
         }
 
+        async function cleanupPreviousPdf() {
+            previewToken++;
+            if (pdfJsDocRef && typeof pdfJsDocRef.destroy === "function") {
+                try {
+                    await pdfJsDocRef.destroy();
+                } catch (e) {}
+            }
+            pdfJsDocRef = null;
+            if (lastBlobUrl) {
+                URL.revokeObjectURL(lastBlobUrl);
+                lastBlobUrl = null;
+            }
+        }
+
         document.addEventListener("DOMContentLoaded", function() {
             const fileInput = document.getElementById("pdfFile");
             const dropZone = document.getElementById("pdfDropZone");
@@ -986,6 +1099,9 @@
             }
 
             if (dropZone && fileInput) {
+                dropZone.addEventListener("click", function() {
+                    fileInput.click();
+                });
                 ["dragenter", "dragover"].forEach(evtName => {
                     dropZone.addEventListener(evtName, function(e) {
                         e.preventDefault();
@@ -1003,7 +1119,11 @@
                 dropZone.addEventListener("drop", function(e) {
                     const files = e.dataTransfer && e.dataTransfer.files;
                     if (files && files.length > 0) {
-                        fileInput.files = files;
+                        try {
+                            const dt = new DataTransfer();
+                            dt.items.add(files[0]);
+                            fileInput.files = dt.files;
+                        } catch (err) {}
                         handlePdfUpload({ target: { files: files, value: "" } });
                     }
                 });
@@ -1013,7 +1133,7 @@
                 const startDrag = function(e) {
                     if (!totalPagesCount || previewCanvas.width < 10) return;
                     isDraggingCrop = true;
-                    pushCropHistory();
+                    dragMovedDuringGesture = false;
                     dragStartPt = getCanvasRelativeCoords(previewCanvas, e);
                 };
 
@@ -1025,6 +1145,11 @@
                     const x2 = Math.max(dragStartPt.x, currPt.x);
                     const y2 = Math.max(dragStartPt.y, currPt.y);
                     if (x2 - x1 < 12 || y2 - y1 < 12) return;
+
+                    if (!dragMovedDuringGesture) {
+                        pushCropHistory();
+                        dragMovedDuringGesture = true;
+                    }
 
                     const unit = document.getElementById("cropUnitSelect").value;
                     const leftRatio = x1 / previewCanvas.width;
@@ -1049,6 +1174,7 @@
                 const endDrag = function() {
                     if (isDraggingCrop) {
                         isDraggingCrop = false;
+                        dragMovedDuringGesture = false;
                         renderLivePreview();
                     }
                 };
@@ -1120,10 +1246,8 @@
             setWarningBanner("");
             undoStack = [];
             redoStack = [];
-            if (lastBlobUrl) {
-                URL.revokeObjectURL(lastBlobUrl);
-                lastBlobUrl = null;
-            }
+            updateUndoRedoButtons();
+            await cleanupPreviousPdf();
 
             try {
                 const rawBuffer = await file.arrayBuffer();
@@ -1140,6 +1264,9 @@
                 const allowOwnerLocked = !!(document.getElementById("allowOwnerLockedToggle") && document.getElementById("allowOwnerLockedToggle").checked);
                 const pdfDoc = await loadPdfDocSafe(currentPdfBytes, allowOwnerLocked);
                 totalPagesCount = pdfDoc.getPageCount();
+                if (!totalPagesCount) {
+                    throw new Error("Empty PDF");
+                }
                 setProgress(55, true);
 
                 if (window.pdfjsLib) {
@@ -1153,8 +1280,15 @@
                 notifyIframeHeight();
             } catch (err) {
                 setProgress(0, false);
+                currentPdfBytes = null;
+                totalPagesCount = 0;
                 document.getElementById("livePreviewBox").style.display = "none";
-                alert("Could not open PDF. It may be password-protected, encrypted, or corrupted.");
+                const msg = String(err && err.message || "").toLowerCase();
+                if (msg.includes("encrypt") || msg.includes("password")) {
+                    alert("This PDF is password-protected or encrypted. Enable fallback if owner-locked, or unlock it first.");
+                } else {
+                    alert("Could not open PDF. It may be corrupted or not a valid PDF file.");
+                }
             } finally {
                 isBusy = false;
             }
@@ -1175,6 +1309,9 @@
 
             const rangeRaw = document.getElementById("pageRangeInput").value;
             const parsed = parsePageRangeSet(rangeRaw, totalPagesCount);
+            if (parsed.invalid.length > 0) {
+                setWarningBanner("Ignored invalid/out-of-range pages: " + parsed.invalid.join(", "));
+            }
             if (parsed.set.size === 0) {
                 alert("No valid pages selected to crop.");
                 return;
@@ -1184,7 +1321,7 @@
             const btn = document.getElementById("applyCropBtn");
             btn.disabled = true;
             btn.textContent = "Cropping PDF Pages...";
-            setProgress(35, true);
+            setProgress(25, true);
 
             try {
                 const allowOwnerLocked = !!(document.getElementById("allowOwnerLockedToggle") && document.getElementById("allowOwnerLockedToggle").checked);
@@ -1194,10 +1331,13 @@
 
                 let croppedCount = 0;
                 let sampleDimText = "";
+                const sortedPages = Array.from(parsed.set).sort((a, b) => a - b);
+                const totalPlanned = sortedPages.length;
 
-                parsed.set.forEach(pageNum => {
+                for (let i = 0; i < totalPlanned; i++) {
+                    const pageNum = sortedPages[i];
                     const page = pages[pageNum - 1];
-                    if (!page) return;
+                    if (!page) continue;
                     const inputs = getCropInputs(pageNum);
                     const baseBox = page.getCropBox() || page.getMediaBox();
                     const trim = computeTrimPts(baseBox.width, baseBox.height, inputs);
@@ -1213,13 +1353,16 @@
                             Math.round(trim.newWidth) + "×" + Math.round(trim.newHeight) + " pt";
                     }
                     croppedCount++;
-                });
+                    if (i % 15 === 0 || i === totalPlanned - 1) {
+                        setProgress(25 + Math.round(((i + 1) / Math.max(1, totalPlanned)) * 45), true);
+                    }
+                }
 
-                setProgress(75, true);
+                setProgress(78, true);
 
                 const producerToggle = document.getElementById("stampToolProducerToggle");
                 if (producerToggle && producerToggle.checked) {
-                    pdfDoc.setProducer("The AI Hub Tools — Crop PDF");
+                    pdfDoc.setProducer("PanchalTools — Crop PDF");
                 }
 
                 const preserveMetaToggle = document.getElementById("preserveMetaToggle");
@@ -1316,19 +1459,19 @@
         if (target) {
             var currentUrl = window.location.href.split('?')[0];
             var domainUrl = window.location.origin;
-            var basePath = window.location.href.substring(0, window.location.href.lastIndexOf('/') + 1);
-            var brandName = "Crop PDF — The AI Hub Tools";
+            var rootPath = "https://panchaltools.com/";
+            var brandName = "Crop PDF — PanchalTools";
 
             var embedSnippet = '<div class="tool-embed-box" data-tool-url="' + currentUrl + '" data-height="540px" data-auto-resize="true" data-brand-name="' + brandName + '" data-brand-url="' + domainUrl + '"></div>\n' +
-                               '<script src="' + basePath + 'iframe.js" defer><\/script>';
+                               '<script src="' + rootPath + 'iframe.js" defer><\/script>';
 
             target.innerHTML =
-                '<div style="margin-top: 25px; padding: 14px; border: 1px dashed #cbd5e1; border-radius: 8px; background: #f8fafc; font-family: inherit; text-align: left;">' +
+                '<div style="margin-top: 25px; padding: 14px; border: 1px dashed var(--border-color); border-radius: 8px; background: var(--bg-subtle); font-family: inherit; text-align: left;">' +
                   '<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">' +
-                    '<strong style="font-size: 13px; color: #334155;">💻 Embed this tool on your website:</strong>' +
-                    '<button id="autoCopyBtn" style="padding: 6px 12px; background: #3182ce; color: #fff; border: none; border-radius: 6px; cursor: pointer; font-size: 12px; font-weight: 600; transition: 0.2s;">Copy Embed Code</button>' +
+                    '<strong style="font-size: 13px; color: var(--text-main);">💻 Embed this tool on your website:</strong>' +
+                    '<button type="button" id="autoCopyBtn" style="padding: 6px 12px; background: var(--accent); color: #fff; border: none; border-radius: 6px; cursor: pointer; font-size: 12px; font-weight: 600; transition: 0.2s;">Copy Embed Code</button>' +
                   '</div>' +
-                  '<textarea id="autoEmbedText" readonly style="width: 100%; height: 65px; font-size: 12px; font-family: monospace; padding: 8px; border: 1px solid #cbd5e1; border-radius: 6px; resize: none; background: #fff; box-sizing: border-box; color: #475569;">' +
+                  '<textarea id="autoEmbedText" readonly style="width: 100%; height: 65px; font-size: 12px; font-family: monospace; padding: 8px; border: 1px solid var(--border-color); border-radius: 6px; resize: none; background: var(--bg-card); box-sizing: border-box; color: var(--text-muted);">' +
                     embedSnippet +
                   '</textarea>' +
                 '</div>';
@@ -1345,7 +1488,7 @@
 
                 setTimeout(function() {
                     btn.innerText = "Copy Embed Code";
-                    btn.style.background = "#3182ce";
+                    btn.style.background = "var(--accent)";
                 }, 2200);
             });
         }
@@ -1354,27 +1497,27 @@
 
 <!-- Related PDF & Utility Tools Section -->
 <div class="container" style="margin-top: 30px; margin-bottom: 30px;">
-  <div style="background: #ffffff; border: 1px solid #cbd5e1; border-radius: 12px; padding: 22px;">
-    <h3 style="font-size: 16px; font-weight: 700; margin-bottom: 14px; color: #0f172a;">
+  <div class="related-box">
+    <h3 class="related-title">
       📄 Related PDF & Utility Tools:
     </h3>
     <div style="display: flex; flex-wrap: wrap; gap: 10px;">
-      <a href="delete-pdf-pages.html" style="padding: 8px 14px; background: rgba(147, 51, 234, 0.08); color: #9333ea; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600;">🗑 Delete PDF Pages</a>
-      <a href="extract-pdf-pages.html" style="padding: 8px 14px; background: rgba(147, 51, 234, 0.08); color: #9333ea; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600;">📑 Extract PDF Pages</a>
-      <a href="add-page-numbers.html" style="padding: 8px 14px; background: rgba(147, 51, 234, 0.08); color: #9333ea; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600;">🔢 Add Page Numbers</a>
+      <a href="delete-pdf-pages.html" style="padding: 8px 14px; background: rgba(147, 51, 234, 0.12); color: #a855f7; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600;">🗑 Delete PDF Pages</a>
+      <a href="extract-pdf-pages.html" style="padding: 8px 14px; background: rgba(147, 51, 234, 0.12); color: #a855f7; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600;">📑 Extract PDF Pages</a>
+      <a href="add-page-numbers.html" style="padding: 8px 14px; background: rgba(147, 51, 234, 0.12); color: #a855f7; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600;">🔢 Add Page Numbers</a>
       <a href="../index.html" style="padding: 8px 14px; background: #9333ea; color: #ffffff; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600;">← All Tools</a>
       <a href="https://api.whatsapp.com/send?text=" onclick="this.href='https://api.whatsapp.com/send?text=' + encodeURIComponent('Check out this useful tool: ' + document.title + ' - ' + window.location.href);" target="_blank" style="padding: 8px 14px; background: #25D366; color: #ffffff; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600; display: inline-flex; align-items: center; gap: 6px;">💬 Share on WhatsApp</a>
     </div>
   </div>
 </div>
 
-<!-- All Pre-existing Scripts Preserved (Adjusted for pdf-tools subfolder) -->
+<!-- All 6 External Scripts Linked Consistently -->
 <script src="../translator.js"></script>
 <script src="../share-buttons.js"></script>
 <script src="../schema.js"></script>
-<script src="https://theaihub-tools.github.io/all-tools/tool-embed.js" defer></script>
-<script src="https://theaihub-tools.github.io/all-tools/coffee.js" defer></script>
-<script src="https://theaihub-tools.github.io/all-tools/trust-badge.js" defer></script>
+<script src="../tool-embed.js" defer></script>
+<script src="../coffee.js" defer></script>
+<script src="../trust-badge.js" defer></script>
 
 </body>
 </html>
