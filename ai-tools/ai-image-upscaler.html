@@ -18,18 +18,32 @@
     
     <!-- Open Graph / Social Sharing -->
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Free AI Image Upscaler Pro Online | The AI Hub Tools" />
+    <meta property="og:title" content="Free AI Image Upscaler Pro Online | PanchalTools" />
     <meta property="og:description" content="Upscale blurry photos up to 2x, 4x & 8x Ultra HD with Edge-Adaptive AI detail sharpening and smart denoise — 100% free." />
-    <meta property="og:url" content="https://theaihub-tools.github.io/all-tools/ai-tools/ai-image-upscaler.html" />
-    <meta property="og:image" content="https://theaihub-tools.github.io/all-tools/ai-tools/ai-image-upscaler-banner.jpg" />
+    <meta property="og:url" content="https://panchaltools.com/ai-tools/ai-image-upscaler.html" />
+    <meta property="og:image" content="https://panchaltools.com/ai-tools/ai-image-upscaler-banner.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Free AI Image Upscaler Pro Online | The AI Hub Tools" />
+    <meta name="twitter:title" content="Free AI Image Upscaler Pro Online | PanchalTools" />
     <meta name="twitter:description" content="Upscale blurry photos up to 2x, 4x & 8x Ultra HD with Edge-Adaptive AI detail sharpening and smart denoise — 100% free." />
-    <meta name="twitter:image" content="https://theaihub-tools.github.io/all-tools/ai-tools/ai-image-upscaler-banner.jpg" />
+    <meta name="twitter:image" content="https://panchaltools.com/ai-tools/ai-image-upscaler-banner.jpg" />
+
+    <!-- Early Theme & iFrame Mode Init (Prevents White Flash & Layout Blink) -->
+    <script>
+      (function() {
+        try {
+          if (localStorage.getItem('aihub_theme') === 'dark') {
+            document.documentElement.classList.add('dark-mode');
+          }
+          if (window.self !== window.top) {
+            document.documentElement.classList.add('in-iframe-mode');
+          }
+        } catch (e) {}
+      })();
+    </script>
 
     <style>
         :root {
@@ -50,6 +64,7 @@
             --shadow-card: 0 4px 15px rgba(0,0,0,0.08);
         }
 
+        html.dark-mode,
         body.dark-mode {
             --bg-body: #0b0f19;
             --bg-card: #131a2a;
@@ -193,6 +208,7 @@
             max-height: 420px;
             touch-action: pan-y;
         }
+        html.dark-mode .preview-wrapper,
         body.dark-mode .preview-wrapper {
             background-color: #1e293b;
             background-image: linear-gradient(45deg, #334155 25%, transparent 25%),
@@ -534,8 +550,8 @@
 
     <!-- SEO Content Section -->
     <section class="content-section">
-        <h2>Free AI Image Upscaler Pro — The AI Hub Tools</h2>
-        <p>The free Online AI Image Upscaler Pro by The AI Hub Tools increases image resolution up to 2x, 4x, and 8x while sharpening edges, reducing grain, and preserving transparent backgrounds—directly inside your browser. Whether you want to fix low-resolution social media downloads, sharpen product photos, upscale transparent logos or anime art, or restore old family pictures, this tool delivers crystal-clear HD downloads with zero watermarks.</p>
+        <h2>Free AI Image Upscaler Pro — PanchalTools</h2>
+        <p>The free Online AI Image Upscaler Pro by PanchalTools increases image resolution up to 2x, 4x, and 8x while sharpening edges, reducing grain, and preserving transparent backgrounds—directly inside your browser. Whether you want to fix low-resolution social media downloads, sharpen product photos, upscale transparent logos or anime art, or restore old family pictures, this tool delivers crystal-clear HD downloads with zero watermarks.</p>
         
         <h3>How to Use This Tool</h3>
         <ol>
@@ -572,7 +588,7 @@
 
 <footer>
     <p style="margin: 0 0 10px 0;">
-        &copy; 2026 <strong>The AI Hub Tools</strong>. All rights reserved.
+        &copy; 2026 <strong>PanchalTools</strong>. All rights reserved.
     </p>
     <p style="margin: 0;">
         <a href="../index.html" style="color: #007bff; text-decoration: none; margin: 0 8px;">Home</a> | 
@@ -587,16 +603,17 @@
 <script>
 (function(){
     if (localStorage.getItem('aihub_theme') === 'dark') {
+        document.documentElement.classList.add('dark-mode');
         document.body.classList.add('dark-mode');
         const btn = document.getElementById('themeToggleBtn');
         if (btn) btn.textContent = '☀️ Light';
     }
 
     // Strict Domain & Anti-Cloning Protection
-    const allowedHosts = ['theaihub-tools.github.io', 'localhost', '127.0.0.1', ''];
+    const allowedHosts = ['panchaltools.com', 'www.panchaltools.com', 'theaihub-tools.github.io', 'localhost', '127.0.0.1', ''];
     const currentHost = window.location.hostname;
-    if (currentHost && !allowedHosts.includes(currentHost) && !currentHost.endsWith('.github.io')) {
-        window.location.replace('https://theaihub-tools.github.io/all-tools/ai-tools/ai-image-upscaler.html');
+    if (currentHost && !allowedHosts.includes(currentHost) && !currentHost.endsWith('.panchaltools.com') && !currentHost.endsWith('.github.io')) {
+        window.location.replace('https://panchaltools.com/ai-tools/ai-image-upscaler.html');
     }
 
     // Block DevTools, Source View & Save Shortcuts
@@ -622,6 +639,7 @@
 
 function toggleTheme() {
     const isDark = document.body.classList.toggle('dark-mode');
+    document.documentElement.classList.toggle('dark-mode', isDark);
     const btn = document.getElementById('themeToggleBtn');
     btn.textContent = isDark ? '☀️ Light' : '🌙 Dark';
     localStorage.setItem('aihub_theme', isDark ? 'dark' : 'light');
@@ -1126,8 +1144,8 @@ function toggleTheme() {
 
       var currentUrl = window.location.href.split('?')[0];
       var domainUrl = window.location.origin;
-      var rootPath = "https://theaihub-tools.github.io/all-tools/";
-      var brandName = "AI Image Upscaler Pro — The AI Hub Tools";
+      var rootPath = "https://panchaltools.com/";
+      var brandName = "AI Image Upscaler Pro — PanchalTools";
 
       var embedSnippet = '<div class="tool-embed-box" data-tool-url="' + currentUrl + '" data-height="660px" data-brand-name="' + brandName + '" data-brand-url="' + domainUrl + '"></div>\n' +
                          '<script src="' + rootPath + 'iframe.js" defer><\/script>';
