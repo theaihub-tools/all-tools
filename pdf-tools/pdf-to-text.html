@@ -1,0 +1,1565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-MEQE82X4L0"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'G-MEQE82X4L0');
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <title>Free PDF to Text (TXT) Extractor Online | Extract Text from PDF Fast</title>
+    <meta name="description" content="Extract text from PDF files online for free in Pro God Mode. Layout-aware line & column reconstruction, custom page ranges/lists, odd/even filter, email/URL/number extractor, word frequency analyzer, visual preview & TXT/JSON export in your browser. 100% private client-side tool by Panchal Tools.">
+    <meta name="keywords" content="pdf to text extractor, pdf to txt online, extract text from pdf free, copy text from pdf, pdf text reader, batch pdf to text, panchal tools">
+    
+    <!-- Open Graph / Social Sharing -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Free PDF to Text (TXT) Extractor Online | Panchal Tools" />
+    <meta property="og:description" content="Extract clean text from PDF files with layout-aware line grouping, custom page lists, smart pattern extractors, word stats & TXT/JSON export in your browser. 100% free & private." />
+    <meta property="og:url" content="https://panchaltools.com/all-tools/pdf-tools/pdf-to-text.html" />
+    <meta property="og:image" content="https://panchaltools.com/all-tools/pdf-to-text-banner.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Free PDF to Text (TXT) Extractor Online | Panchal Tools" />
+    <meta name="twitter:description" content="Extract clean text from PDF files with layout-aware line grouping, custom page lists, smart pattern extractors, word stats & TXT/JSON export in your browser. 100% free & private." />
+    <meta name="twitter:image" content="https://panchaltools.com/all-tools/pdf-to-text-banner.jpg" />
+
+    <!-- PDF.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+
+    <style>
+        * { 
+          box-sizing: border-box; 
+          font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+          -webkit-user-select: none;
+          -moz-user-select: none;
+          -ms-user-select: none;
+          user-select: none;
+        }
+
+        input, textarea, select {
+          -webkit-user-select: auto !important;
+          -moz-user-select: auto !important;
+          user-select: auto !important;
+        }
+
+        body { background: #f0f2f5; margin: 0; padding: 20px 10px; color: #2d3748; }
+        html.in-iframe-mode, html.in-iframe-mode body { padding: 8px !important; overflow-x: hidden !important; background: transparent !important; }
+
+        .main-container { max-width: 980px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; }
+
+        .card { background: #ffffff; max-width: 880px; width: 100%; padding: 24px; border-radius: 14px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); text-align: center; margin-bottom: 30px; }
+        h1 { font-size: 22px; color: #1a202c; margin-top: 0; margin-bottom: 6px; }
+        .god-pill {
+            display: inline-block;
+            background: linear-gradient(135deg, #1e3a8a, #2563eb);
+            color: #ffffff;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 0.6px;
+            padding: 2px 8px;
+            border-radius: 999px;
+            vertical-align: middle;
+            margin-left: 6px;
+            text-transform: uppercase;
+        }
+        p.subtitle { color: #4a5568; font-size: 13px; margin-top: 0; margin-bottom: 18px; }
+
+        /* Non-blocking Toast Banner */
+        .toast-banner {
+            display: none;
+            margin-bottom: 14px;
+            padding: 10px 14px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            text-align: left;
+            border: 1px solid transparent;
+        }
+        .toast-banner.info { background: #ebf8ff; color: #2b6cb0; border-color: #bee3f8; }
+        .toast-banner.success { background: #f0fff4; color: #276749; border-color: #9ae6b4; }
+        .toast-banner.error { background: #fff5f5; color: #c53030; border-color: #feb2b2; }
+
+        /* Upload Zone */
+        .upload-box {
+            border: 2px dashed #3182ce;
+            background: #ebf8ff;
+            border-radius: 12px;
+            padding: 24px 16px;
+            cursor: pointer;
+            transition: 0.2s;
+            margin-bottom: 16px;
+        }
+        .upload-box:hover, .upload-box.dragover {
+            background: #bee3f8;
+            border-color: #2b6cb0;
+        }
+        .upload-icon { font-size: 32px; margin-bottom: 6px; }
+        .upload-title { font-size: 15px; font-weight: 700; color: #2b6cb0; }
+        .upload-sub { font-size: 12px; color: #4a5568; margin-top: 4px; }
+
+        /* Password Unlock Box */
+        .password-box {
+            display: none;
+            background: #fffaf0;
+            border: 1px solid #fbd38d;
+            border-radius: 10px;
+            padding: 14px;
+            margin-bottom: 16px;
+            text-align: left;
+        }
+        .password-row {
+            display: flex;
+            gap: 8px;
+            margin-top: 8px;
+        }
+        .password-row input {
+            flex: 1;
+            padding: 9px 12px;
+            border: 1px solid #cbd5e0;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        /* Extraction Options Panel */
+        .options-panel {
+            display: none;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 14px;
+            margin-bottom: 14px;
+            text-align: left;
+        }
+        .options-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+        }
+        @media (max-width: 640px) {
+            .options-grid { grid-template-columns: 1fr 1fr; }
+        }
+        @media (max-width: 420px) {
+            .options-grid { grid-template-columns: 1fr; }
+        }
+        .ctrl-group {
+            display: flex;
+            flex-direction: column;
+        }
+        .ctrl-group label {
+            font-size: 11px;
+            font-weight: 700;
+            color: #4a5568;
+            margin-bottom: 4px;
+            text-transform: uppercase;
+        }
+        .ctrl-group select, .ctrl-group input[type="text"], .ctrl-group input[type="number"] {
+            padding: 7px 10px;
+            border: 1px solid #cbd5e0;
+            border-radius: 7px;
+            font-size: 13px;
+            background: #ffffff;
+            color: #1a202c;
+            height: 35px;
+        }
+
+        .checkbox-strip {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-top: 12px;
+            padding-top: 10px;
+            border-top: 1px dashed #cbd5e0;
+            font-size: 12px;
+            color: #2d3748;
+        }
+        .checkbox-strip label {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        button.btn-calc {
+            width: 100%;
+            background: #3182ce;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 13px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        button.btn-calc:hover { background: #2b6cb0; }
+        button.btn-calc:disabled { background: #a0aec0; cursor: not-allowed; }
+
+        /* Output Section */
+        .output-wrap {
+            display: none;
+            margin-top: 18px;
+            text-align: left;
+        }
+        .stats-bar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            background: #ebf8ff;
+            border: 1px solid #bee3f8;
+            border-radius: 8px;
+            padding: 10px 12px;
+            margin-bottom: 10px;
+            font-size: 12px;
+            font-weight: 700;
+            color: #2b6cb0;
+        }
+        .search-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 10px;
+            align-items: center;
+        }
+        .search-bar input {
+            flex: 1;
+            min-width: 170px;
+            padding: 8px 11px;
+            border: 1px solid #cbd5e0;
+            border-radius: 7px;
+            font-size: 13px;
+        }
+
+        .post-clean-bar, .god-intel-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 10px;
+            padding: 8px 10px;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            align-items: center;
+        }
+        .god-intel-bar {
+            background: #f0f9ff;
+            border-color: #bae6fd;
+        }
+
+        .intel-drawer {
+            display: none;
+            margin-bottom: 10px;
+            padding: 10px 12px;
+            background: #ffffff;
+            border: 1px solid #cbd5e0;
+            border-radius: 8px;
+            font-size: 12px;
+        }
+        .intel-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 6px;
+        }
+        .intel-chip {
+            background: #edf2f7;
+            color: #1e293b;
+            padding: 3px 8px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        textarea#extractedTextOutput {
+            width: 100%;
+            min-height: 280px;
+            padding: 14px;
+            border: 1px solid #cbd5e0;
+            border-radius: 10px;
+            font-size: 13.5px;
+            line-height: 1.65;
+            color: #1a202c;
+            background: #ffffff;
+            resize: vertical;
+            outline: none;
+        }
+        textarea#extractedTextOutput:focus {
+            border-color: #3182ce;
+            box-shadow: 0 0 0 3px rgba(49, 130, 206, 0.14);
+        }
+
+        /* Per-Page Preview & Quick Copy Drawer */
+        .page-inspector-bar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            margin-top: 10px;
+            padding: 8px 12px;
+            background: #f1f5f9;
+            border-radius: 8px;
+            font-size: 12px;
+        }
+        .page-preview-box {
+            display: none;
+            margin-top: 10px;
+            padding: 10px;
+            background: #e2e8f0;
+            border-radius: 8px;
+            text-align: center;
+        }
+        #pageVisualCanvas {
+            max-width: 100%;
+            height: auto;
+            background: #ffffff;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.14);
+        }
+
+        .action-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 12px;
+        }
+        .btn-action {
+            flex: 1;
+            min-width: 145px;
+            padding: 11px 14px;
+            border-radius: 8px;
+            border: none;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            text-align: center;
+            text-decoration: none;
+            transition: 0.18s;
+        }
+        .btn-copy-txt { background: #3182ce; color: #ffffff; }
+        .btn-copy-txt:hover { background: #2b6cb0; }
+        .btn-dl-txt { background: #38a169; color: #ffffff; }
+        .btn-dl-txt:hover { background: #2f855a; }
+        .btn-dl-json { background: #4a5568; color: #ffffff; }
+        .btn-dl-json:hover { background: #2d3748; }
+
+        .mini-btn {
+            padding: 6px 10px;
+            font-size: 12px;
+            font-weight: 600;
+            border: 1px solid #cbd5e0;
+            background: #ffffff;
+            color: #2d3748;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: 0.15s;
+        }
+        .mini-btn:hover { background: #edf2f7; }
+        .mini-btn.accent {
+            border-color: #90cdf4;
+            color: #1e40af;
+            background: #eff6ff;
+        }
+
+        .seo-text { text-align: left; font-size: 12px; color: #718096; margin-top: 25px; border-top: 1px solid #edf2f7; padding-top: 15px; }
+
+        .content-section { width: 100%; padding: 24px; border-radius: 12px; background: #ffffff; border: 1px solid #e2e8f0; line-height: 1.7; box-shadow: 0 2px 8px rgba(0,0,0,0.04); margin-bottom: 30px; }
+        .content-section h2 { font-size: 1.3rem; margin-top: 0; color: #1a202c; }
+        .content-section h3 { font-size: 1.1rem; margin-top: 22px; color: #2b6cb0; }
+        .content-section ol { padding-left: 20px; }
+        .faq-item { margin-bottom: 15px; }
+        .faq-item strong { color: #2d3748; }
+
+        footer { width: 100%; text-align: center; padding: 25px 15px; border-top: 1px solid #e0e0e0; background-color: #f8f9fa; font-family: Arial, sans-serif; font-size: 14px; line-height: 1.8; }
+
+        /* Social Share Buttons Styles */
+        .social-share-wrap {
+            margin-top: 16px;
+            padding-top: 14px;
+            border-top: 1px solid #edf2f7;
+        }
+        .social-share-title {
+            font-size: 13px;
+            font-weight: 700;
+            color: #4a5568;
+            margin-bottom: 10px;
+            text-align: left;
+        }
+        .social-share-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .share-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 7px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            color: #ffffff;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            transition: opacity 0.2s ease, transform 0.1s ease;
+        }
+        .share-btn:hover {
+            opacity: 0.9;
+            transform: translateY(-1px);
+        }
+        .share-whatsapp { background-color: #25D366; }
+        .share-facebook { background-color: #1877F2; }
+        .share-twitter { background-color: #000000; }
+        .share-telegram { background-color: #229ED9; }
+        .share-linkedin { background-color: #0A66C2; }
+        .share-copy { background-color: #4B5563; }
+
+        /* === iFrame Clean Mode === */
+        .in-iframe-mode body {
+          background: transparent !important;
+          padding: 8px !important;
+          margin: 0 !important;
+        }
+        .in-iframe-mode .main-container {
+          max-width: 100% !important;
+          width: 100% !important;
+        }
+        .in-iframe-mode .card {
+          box-shadow: none !important;
+          border: 1px solid #e2e8f0 !important;
+          max-width: 100% !important;
+          margin-bottom: 0 !important;
+          padding: 16px !important;
+        }
+        .in-iframe-mode .content-section,
+        .in-iframe-mode footer,
+        .in-iframe-mode .container,
+        .in-iframe-mode .social-share-wrap,
+        .in-iframe-mode #auto-embed-generator {
+          display: none !important;
+        }
+    </style>
+</head>
+<body> 
+
+<div class="main-container">
+
+    <div class="card">
+        <h1>PDF to Text (TXT) Extractor <span class="god-pill">Pro God Mode</span></h1>
+        <p class="subtitle">Ultra-fast layout-aware PDF text engine with smart pattern extractors, word frequency intelligence, custom page lists, live preview & TXT/JSON export — 100% private</p>
+
+        <div class="toast-banner" id="toastBanner" role="status"></div>
+
+        <!-- Upload PDF Box -->
+        <div class="upload-box" id="dropZone" onclick="document.getElementById('pdfInput').click()">
+            <div class="upload-icon">📄➡️📝</div>
+            <div class="upload-title" id="uploadTitle">Click or Drag & Drop a PDF File Here</div>
+            <div class="upload-sub" id="uploadSub">Instant client-side extraction • Supports multi-page & password-protected PDFs • Zero server upload</div>
+            <input type="file" id="pdfInput" accept="application/pdf" style="display:none;">
+        </div>
+
+        <!-- Password Unlock Box -->
+        <div class="password-box" id="passwordBox">
+            <strong style="font-size:13px;color:#975a16;">🔒 This PDF is password-protected</strong>
+            <div style="font-size:12px;color:#744210;margin-top:2px;">Enter the document password to unlock and extract text locally:</div>
+            <div class="password-row">
+                <input type="password" id="pdfPasswordInput" placeholder="Enter PDF password">
+                <button type="button" class="mini-btn" onclick="unlockAndInspectPdf()">🔓 Unlock PDF</button>
+            </div>
+        </div>
+
+        <!-- Extraction Settings Panel -->
+        <div class="options-panel" id="optionsPanel">
+            <div class="options-grid">
+                <div class="ctrl-group">
+                    <label for="pageRangeMode">Pages to Extract</label>
+                    <select id="pageRangeMode" onchange="toggleCustomRangeInputs()">
+                        <option value="all" selected>All Pages</option>
+                        <option value="range">From–To Range</option>
+                        <option value="custom">Custom List (e.g. 1,3,5-8)</option>
+                        <option value="odd">Odd Pages Only</option>
+                        <option value="even">Even Pages Only</option>
+                        <option value="first">First Page Only</option>
+                        <option value="last">Last Page Only</option>
+                    </select>
+                </div>
+
+                <div class="ctrl-group" id="fromPageGroup" style="display:none;">
+                    <label for="fromPageNum">From Page</label>
+                    <input type="number" id="fromPageNum" min="1" value="1">
+                </div>
+
+                <div class="ctrl-group" id="toPageGroup" style="display:none;">
+                    <label for="toPageNum">To Page</label>
+                    <input type="number" id="toPageNum" min="1" value="1">
+                </div>
+
+                <div class="ctrl-group" id="customListGroup" style="display:none;">
+                    <label for="customPageListInput">Page Numbers / Ranges</label>
+                    <input type="text" id="customPageListInput" placeholder="e.g. 1, 2, 4-6">
+                </div>
+
+                <div class="ctrl-group">
+                    <label for="pageSeparatorMode">Page Separator</label>
+                    <select id="pageSeparatorMode">
+                        <option value="divider" selected>--- Page X --- Divider</option>
+                        <option value="blank2">Two Blank Lines</option>
+                        <option value="pagebreak">Form Feed (\f)</option>
+                        <option value="none">Continuous Flow</option>
+                    </select>
+                </div>
+
+                <div class="ctrl-group">
+                    <label for="lineEndingMode">Line Ending (TXT)</label>
+                    <select id="lineEndingMode">
+                        <option value="lf" selected>Unix / Standard (LF \n)</option>
+                        <option value="crlf">Windows (CRLF \r\n)</option>
+                    </select>
+                </div>
+
+                <div class="ctrl-group">
+                    <label for="outputTxtName">Output File Base Name</label>
+                    <input type="text" id="outputTxtName" value="extracted-text" placeholder="extracted-text">
+                </div>
+            </div>
+
+            <div class="checkbox-strip">
+                <label>
+                    <input type="checkbox" id="groupByLineCheck" checked>
+                    <span>Layout-Aware Line Grouping</span>
+                </label>
+                <label>
+                    <input type="checkbox" id="normalizeSpacesCheck" checked>
+                    <span>Clean Extra Blank Lines</span>
+                </label>
+                <label>
+                    <input type="checkbox" id="includePageHeadersCheck" checked>
+                    <span>Include Page Labels</span>
+                </label>
+            </div>
+
+            <button type="button" class="btn-calc" id="extractBtn" style="margin-top:14px;" onclick="extractTextFromPdf()">⚡ Extract Text Now</button>
+        </div>
+
+        <!-- Extracted Text Output -->
+        <div class="output-wrap" id="outputWrap">
+            <div class="stats-bar" id="extractedStatsBar">
+                <span id="statPagesExtracted">Pages: 0</span>
+                <span id="statWordsCount">Words: 0</span>
+                <span id="statCharsCount">Chars: 0</span>
+                <span id="statLinesCount">Lines: 0</span>
+                <span id="statReadTime">~0 min read</span>
+            </div>
+
+            <!-- Pro God Mode Intelligence Bar -->
+            <div class="god-intel-bar">
+                <strong style="font-size:11px;color:#1e40af;">⚡ God Mode Intel:</strong>
+                <button type="button" class="mini-btn accent" onclick="runSmartPatternScan('emails')">📧 Emails</button>
+                <button type="button" class="mini-btn accent" onclick="runSmartPatternScan('urls')">🔗 URLs</button>
+                <button type="button" class="mini-btn accent" onclick="runSmartPatternScan('numbers')">🔢 Numbers</button>
+                <button type="button" class="mini-btn accent" onclick="runTopKeywordsAnalysis()">📊 Top Keywords</button>
+            </div>
+
+            <div class="intel-drawer" id="intelDrawer">
+                <div style="display:flex;justify-content:space-between;align-items:center;">
+                    <strong id="intelDrawerTitle" style="color:#1e293b;">Extracted Intelligence</strong>
+                    <div style="display:flex;gap:6px;">
+                        <button type="button" class="mini-btn" onclick="copyIntelOutput()">📋 Copy</button>
+                        <button type="button" class="mini-btn" onclick="closeIntelDrawer()">✕</button>
+                    </div>
+                </div>
+                <div class="intel-chips" id="intelChipsContainer"></div>
+            </div>
+
+            <div class="search-bar">
+                <input type="text" id="searchInExtractedInput" placeholder="Search word or phrase in extracted text..." oninput="resetSearchCursor(); updateSearchMatchCount();">
+                <span id="searchMatchCount" style="font-size:12px;font-weight:700;color:#4a5568;">0 matches</span>
+                <button type="button" class="mini-btn" onclick="stepSearchMatch(-1)">◀ Prev</button>
+                <button type="button" class="mini-btn" onclick="stepSearchMatch(1)">Next ▶</button>
+            </div>
+
+            <!-- Post-Extraction Text Cleanup Tools -->
+            <div class="post-clean-bar">
+                <strong style="font-size:11px;color:#475569;">🧹 Clean Text:</strong>
+                <button type="button" class="mini-btn" onclick="dehyphenateLineBreaks()">Join Hyphenated Breaks</button>
+                <button type="button" class="mini-btn" onclick="trimEveryLine()">Trim Lines</button>
+                <button type="button" class="mini-btn" onclick="stripPageDividers()">Remove Page Dividers</button>
+                <button type="button" class="mini-btn" onclick="restoreRawExtractedText()">↩ Restore Original</button>
+            </div>
+
+            <textarea id="extractedTextOutput" placeholder="Extracted text will appear here..." oninput="recomputeStatsFromEditor()"></textarea>
+
+            <!-- Per-Page Preview & Quick Copy Bar -->
+            <div class="page-inspector-bar">
+                <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                    <strong style="color:#1e293b;">Page Inspector:</strong>
+                    <select id="inspectPageSelect" style="padding:4px 8px;border-radius:6px;border:1px solid #cbd5e0;font-size:12px;background:#fff;"></select>
+                    <button type="button" class="mini-btn" onclick="copySelectedPageOnly()">📋 Copy This Page</button>
+                    <button type="button" class="mini-btn" onclick="toggleVisualPagePreview()">👁 Visual Preview</button>
+                </div>
+            </div>
+
+            <div class="page-preview-box" id="pagePreviewBox">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+                    <strong style="font-size:12px;color:#1e293b;" id="visualPreviewTitle">Page Preview</strong>
+                    <button type="button" class="mini-btn" onclick="toggleVisualPagePreview(false)">✕ Close</button>
+                </div>
+                <canvas id="pageVisualCanvas"></canvas>
+            </div>
+
+            <div class="action-row">
+                <button type="button" class="btn-action btn-copy-txt" onclick="copyExtractedText()">📋 Copy All Text</button>
+                <button type="button" class="btn-action btn-dl-txt" onclick="downloadExtractedTxt()">⬇️ Download .TXT</button>
+                <button type="button" class="btn-action btn-dl-json" onclick="downloadExtractedJson()">📦 Export .JSON</button>
+            </div>
+        </div>
+
+        <!-- Comprehensive Social Share Buttons -->
+        <div class="social-share-wrap" id="socialShareSection">
+            <div class="social-share-title">🔗 Share this tool:</div>
+            <div class="social-share-buttons">
+                <a href="#" class="share-btn share-whatsapp" onclick="shareToPlatform('whatsapp'); return false;">💬 WhatsApp</a>
+                <a href="#" class="share-btn share-facebook" onclick="shareToPlatform('facebook'); return false;">📘 Facebook</a>
+                <a href="#" class="share-btn share-twitter" onclick="shareToPlatform('twitter'); return false;">✖ Twitter / X</a>
+                <a href="#" class="share-btn share-telegram" onclick="shareToPlatform('telegram'); return false;">✈ Telegram</a>
+                <a href="#" class="share-btn share-linkedin" onclick="shareToPlatform('linkedin'); return false;">💼 LinkedIn</a>
+                <button class="share-btn share-copy" onclick="copyPageLink(this);">📋 Copy Link</button>
+            </div>
+        </div>
+
+        <div class="seo-text">
+            <strong>Key Features:</strong>
+            <ul>
+                <li>Layout-aware line & column reconstruction with custom page ranges, lists (1,3,5-8), and odd/even filtering</li>
+                <li>God Mode Intel: instant extraction of emails, URLs, numbers & top keywords plus Prev/Next match navigation</li>
+                <li>Post-extraction text cleanup (de-hyphenate, trim lines, strip dividers), visual page preview & LF/CRLF TXT or JSON export</li>
+                <li>100% client-side execution — strict input sanitization & zero server upload</li>
+            </ul>
+        </div>
+
+        <!-- Automatic "Copy Embed Code" Box -->
+        <div id="auto-embed-generator"></div>
+    </div> 
+
+    <!-- SEO Content Section -->
+    <section class="content-section">
+        <h2>Online PDF to Text (TXT) Extractor — Panchal Tools</h2>
+        <p>The free PDF to Text (TXT) Extractor by Panchal Tools converts text-based PDF documents into clean, editable plain text directly inside your browser. With layout-aware line grouping, custom page lists/ranges, odd/even filters, smart pattern extractors, keyword analysis, visual preview, and TXT/JSON export, you can extract and analyze content quickly and privately.</p>
+        
+        <h3>How to Extract Text from a PDF Online</h3>
+        <ol>
+            <li><strong>Upload Your PDF:</strong> Click the upload box or drag and drop your PDF file (enter password if encrypted).</li>
+            <li><strong>Choose Pages & Formatting:</strong> Select all pages, a range, odd/even pages, or a custom page list, and pick your separator and line endings.</li>
+            <li><strong>Extract, Analyze & Export:</strong> Click "Extract Text Now", scan emails/URLs/keywords, clean lines if needed, and copy or download as <code>.txt</code> or <code>.json</code>.</li>
+        </ol>
+
+        <h3>Frequently Asked Questions (FAQs)</h3>
+        
+        <div class="faq-item">
+            <p><strong>1. Are my PDF files uploaded to any server?</strong><br>
+            No, never. All PDF parsing, pattern scanning, and text extraction run 100% locally inside your web browser.</p>
+        </div>
+
+        <div class="faq-item">
+            <p><strong>2. What does God Mode Intel do on extracted PDF text?</strong><br>
+            It scans the extracted text locally to list unique email addresses, URLs, numeric values, or top recurring keywords with one-click copy support.</p>
+        </div>
+
+        <div class="faq-item">
+            <p><strong>3. Can I extract only specific pages like 1, 3, and 5–8?</strong><br>
+            Yes! Choose "Custom List (e.g. 1,3,5-8)" or "Odd/Even Pages Only" in the Pages to Extract dropdown.</p>
+        </div>
+
+        <div class="faq-item">
+            <p><strong>4. Can I clean hyphenated line breaks or remove page dividers?</strong><br>
+            Yes! Use the Clean Text bar above the output box to join hyphenated line breaks, trim lines, strip page dividers, or restore the original extracted text.</p>
+        </div>
+
+        <div class="faq-item">
+            <p><strong>5. Is this PDF to Text Extractor completely free?</strong><br>
+            Yes, it is completely free on Panchal Tools with no watermarks or registration required.</p>
+        </div>
+    </section>
+
+</div>
+
+<footer style="text-align: center; padding: 25px 15px; border-top: 1px solid #e0e0e0; margin-top: 30px; background-color: #f8f9fa; font-family: Arial, sans-serif; font-size: 14px; line-height: 1.8;">
+    <p style="margin: 0 0 10px 0; color: #555;">
+        &copy; 2026 <strong>Panchal Tools</strong>. All rights reserved.
+    </p>
+    <p style="margin: 0;">
+        <a href="../index.html" style="color: #007bff; text-decoration: none; margin: 0 8px;">Home</a> | 
+        <a href="../about.html" style="color: #007bff; text-decoration: none; margin: 0 8px;">About Us</a> | 
+        <a href="../contact.html" style="color: #007bff; text-decoration: none; margin: 0 8px;">Contact Us</a> | 
+        <a href="../privacy-policy.html" style="color: #007bff; text-decoration: none; margin: 0 8px;">Privacy Policy</a> | 
+        <a href="../terms.html" style="color: #007bff; text-decoration: none; margin: 0 8px;">Terms & Conditions</a>
+    </p>
+</footer>
+
+<script>
+    (function() {
+        'use strict';
+
+        if (window.pdfjsLib) {
+            pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+        }
+
+        let currentPdfBytes = null;
+        let currentPdfPassword = null;
+        let totalPagesCount = 0;
+        let originalBaseName = 'extracted-text';
+        let lastPageTexts = [];
+        let rawExtractedSnapshot = '';
+        let lastObjectUrl = null;
+        let searchMatchIndices = [];
+        let searchCursor = -1;
+        let lastIntelPlainList = [];
+
+        const dropZone = document.getElementById('dropZone');
+        const pdfInput = document.getElementById('pdfInput');
+        const pwdInput = document.getElementById('pdfPasswordInput');
+
+        pwdInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                unlockAndInspectPdf();
+            }
+        });
+
+        dropZone.addEventListener('dragover', (e) => {
+            if (e.cancelable) e.preventDefault();
+            dropZone.classList.add('dragover');
+        });
+        dropZone.addEventListener('dragleave', () => dropZone.classList.remove('dragover'));
+        dropZone.addEventListener('drop', (e) => {
+            if (e.cancelable) e.preventDefault();
+            dropZone.classList.remove('dragover');
+            if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length) {
+                loadPdfForExtraction(e.dataTransfer.files[0], null);
+            }
+        });
+
+        pdfInput.addEventListener('change', (e) => {
+            if (e.target.files && e.target.files.length) {
+                loadPdfForExtraction(e.target.files[0], null);
+                pdfInput.value = '';
+            }
+        });
+
+        function showToast(msg, type = 'info') {
+            const banner = document.getElementById('toastBanner');
+            if (!banner) return;
+            banner.textContent = String(msg || '');
+            banner.className = `toast-banner ${type}`;
+            banner.style.display = 'block';
+            clearTimeout(showToast._t);
+            showToast._t = setTimeout(() => { banner.style.display = 'none'; }, 3800);
+        }
+
+        function sanitizeBaseName(name) {
+            const cleaned = String(name || 'extracted-text')
+                .replace(/\.(pdf|txt|json)$/i, '')
+                .replace(/[\\/:*?"<>|]/g, '_')
+                .replace(/\.\./g, '_')
+                .replace(/[^a-zA-Z0-9._-]/g, '_')
+                .replace(/^_+|_+$/g, '');
+            return cleaned || 'extracted-text';
+        }
+
+        function releasePreviousResources() {
+            if (lastObjectUrl) {
+                URL.revokeObjectURL(lastObjectUrl);
+                lastObjectUrl = null;
+            }
+            currentPdfBytes = null;
+            currentPdfPassword = null;
+            lastPageTexts = [];
+            rawExtractedSnapshot = '';
+            searchMatchIndices = [];
+            searchCursor = -1;
+            lastIntelPlainList = [];
+            document.getElementById('pagePreviewBox').style.display = 'none';
+            document.getElementById('intelDrawer').style.display = 'none';
+        }
+
+        async function unlockAndInspectPdf() {
+            const pwd = pwdInput.value;
+            if (!currentPdfBytes) return;
+            if (!pwd) {
+                showToast('Please enter the PDF password.', 'error');
+                return;
+            }
+            await openPdfBytes(currentPdfBytes, pwd);
+        }
+
+        async function loadPdfForExtraction(file, password) {
+            if (!file || (file.type !== 'application/pdf' && !file.name.toLowerCase().endsWith('.pdf'))) {
+                showToast('Please select a valid PDF file.', 'error');
+                return;
+            }
+            if (file.size === 0) {
+                showToast('Selected PDF file is empty (0 bytes).', 'error');
+                return;
+            }
+            if (file.size > 100 * 1024 * 1024) {
+                showToast('Large PDF (>100 MB) detected — processing locally with chunked pacing.', 'info');
+            }
+
+            try {
+                releasePreviousResources();
+                const buf = await file.arrayBuffer();
+                currentPdfBytes = new Uint8Array(buf);
+                originalBaseName = sanitizeBaseName(file.name);
+                document.getElementById('outputTxtName').value = originalBaseName;
+                document.getElementById('uploadTitle').textContent = '📄 ' + file.name;
+                document.getElementById('uploadSub').textContent = `${(file.size / 1024).toFixed(1)} KB • Inspecting document...`;
+                await openPdfBytes(currentPdfBytes, password);
+            } catch (err) {
+                console.error(err);
+                showToast('Unable to read this PDF file.', 'error');
+            }
+        }
+
+        async function openPdfBytes(bytes, password) {
+            try {
+                const task = pdfjsLib.getDocument({
+                    data: bytes.slice(),
+                    password: password || undefined
+                });
+
+                task.onPassword = function(updateCallback, reason) {
+                    document.getElementById('passwordBox').style.display = 'block';
+                    if (reason === pdfjsLib.PasswordResponses.INCORRECT_PASSWORD) {
+                        showToast('Incorrect password. Please try again.', 'error');
+                    } else {
+                        showToast('Password required to unlock this PDF.', 'info');
+                    }
+                };
+
+                const doc = await task.promise;
+                if (!doc || doc.numPages < 1) {
+                    showToast('This PDF contains 0 pages.', 'error');
+                    return;
+                }
+
+                currentPdfPassword = password || null;
+                totalPagesCount = doc.numPages;
+                document.getElementById('passwordBox').style.display = 'none';
+                pwdInput.value = '';
+
+                const fromInp = document.getElementById('fromPageNum');
+                const toInp = document.getElementById('toPageNum');
+                fromInp.min = '1';
+                fromInp.max = String(totalPagesCount);
+                fromInp.value = '1';
+                toInp.min = '1';
+                toInp.max = String(totalPagesCount);
+                toInp.value = String(totalPagesCount);
+
+                document.getElementById('uploadSub').textContent = `${totalPagesCount} Page(s) • Ready to extract`;
+                document.getElementById('optionsPanel').style.display = 'block';
+                document.getElementById('outputWrap').style.display = 'none';
+                notifyIframeHeight();
+            } catch (err) {
+                if (err && err.name === 'PasswordException') {
+                    document.getElementById('passwordBox').style.display = 'block';
+                    showToast('Password-protected PDF. Enter password to unlock.', 'info');
+                    return;
+                }
+                console.error(err);
+                showToast('Failed to open PDF. File may be corrupted.', 'error');
+            }
+        }
+
+        function toggleCustomRangeInputs() {
+            const mode = document.getElementById('pageRangeMode').value;
+            const showRange = mode === 'range';
+            const showList = mode === 'custom';
+            document.getElementById('fromPageGroup').style.display = showRange ? 'flex' : 'none';
+            document.getElementById('toPageGroup').style.display = showRange ? 'flex' : 'none';
+            document.getElementById('customListGroup').style.display = showList ? 'flex' : 'none';
+        }
+
+        function parseCustomPageList(rawStr, maxPages) {
+            const set = new Set();
+            const parts = String(rawStr || '').split(',');
+            for (const part of parts) {
+                const token = part.trim();
+                if (!token) continue;
+                const rangeMatch = token.match(/^(\d+)\s*-\s*(\d+)$/);
+                if (rangeMatch) {
+                    let a = parseInt(rangeMatch[1], 10);
+                    let b = parseInt(rangeMatch[2], 10);
+                    if (isNaN(a) || isNaN(b)) continue;
+                    a = Math.max(1, Math.min(maxPages, a));
+                    b = Math.max(1, Math.min(maxPages, b));
+                    const start = Math.min(a, b);
+                    const end = Math.max(a, b);
+                    for (let p = start; p <= end; p++) set.add(p);
+                } else if (/^\d+$/.test(token)) {
+                    const num = parseInt(token, 10);
+                    if (num >= 1 && num <= maxPages) set.add(num);
+                }
+            }
+            return Array.from(set).sort((x, y) => x - y);
+        }
+
+        function getTargetPageNumbers() {
+            if (!totalPagesCount) return [];
+            const mode = document.getElementById('pageRangeMode').value;
+
+            if (mode === 'first') return [1];
+            if (mode === 'last') return [totalPagesCount];
+            if (mode === 'odd') {
+                const odds = [];
+                for (let p = 1; p <= totalPagesCount; p += 2) odds.push(p);
+                return odds;
+            }
+            if (mode === 'even') {
+                const evens = [];
+                for (let p = 2; p <= totalPagesCount; p += 2) evens.push(p);
+                return evens;
+            }
+            if (mode === 'custom') {
+                const rawList = document.getElementById('customPageListInput').value;
+                const parsed = parseCustomPageList(rawList, totalPagesCount);
+                return parsed.length ? parsed : [1];
+            }
+            if (mode === 'range') {
+                let start = parseInt(document.getElementById('fromPageNum').value, 10);
+                let end = parseInt(document.getElementById('toPageNum').value, 10);
+                if (isNaN(start)) start = 1;
+                if (isNaN(end)) end = totalPagesCount;
+                start = Math.max(1, Math.min(totalPagesCount, start));
+                end = Math.max(1, Math.min(totalPagesCount, end));
+                if (start > end) {
+                    const tmp = start;
+                    start = end;
+                    end = tmp;
+                }
+                document.getElementById('fromPageNum').value = String(start);
+                document.getElementById('toPageNum').value = String(end);
+                const arr = [];
+                for (let p = start; p <= end; p++) arr.push(p);
+                return arr;
+            }
+
+            const all = [];
+            for (let p = 1; p <= totalPagesCount; p++) all.push(p);
+            return all;
+        }
+
+        function reconstructPageText(textContent, groupByLine) {
+            const items = (textContent.items || []).filter(it => typeof it.str === 'string' && it.str.length > 0);
+            if (!items.length) return '';
+
+            if (!groupByLine) {
+                return items.map(it => it.str).join(' ').replace(/[ \t]+/g, ' ').trim();
+            }
+
+            const mapped = items.map(it => {
+                const tr = it.transform || [1, 0, 0, 1, 0, 0];
+                return {
+                    str: it.str,
+                    x: tr[4] || 0,
+                    y: tr[5] || 0,
+                    h: Math.abs(tr[3] || it.height || 10)
+                };
+            });
+
+            mapped.sort((a, b) => {
+                const yDiff = b.y - a.y;
+                if (Math.abs(yDiff) > Math.max(3, Math.min(a.h, b.h) * 0.45)) {
+                    return yDiff;
+                }
+                return a.x - b.x;
+            });
+
+            const lines = [];
+            let currentLine = [];
+            let currentY = mapped[0].y;
+            let currentH = mapped[0].h;
+
+            for (const item of mapped) {
+                const tol = Math.max(3.5, Math.min(currentH, item.h) * 0.5);
+                if (Math.abs(item.y - currentY) <= tol) {
+                    currentLine.push(item);
+                } else {
+                    lines.push({ y: currentY, h: currentH, items: currentLine });
+                    currentLine = [item];
+                    currentY = item.y;
+                    currentH = item.h;
+                }
+            }
+            if (currentLine.length) {
+                lines.push({ y: currentY, h: currentH, items: currentLine });
+            }
+
+            const outputLines = [];
+            for (let i = 0; i < lines.length; i++) {
+                const line = lines[i];
+                line.items.sort((a, b) => a.x - b.x);
+
+                let lineStr = '';
+                let prevRight = null;
+                for (const tok of line.items) {
+                    if (prevRight !== null) {
+                        const gapX = tok.x - prevRight;
+                        if (gapX > Math.max(28, tok.h * 2.6)) {
+                            lineStr += '    ';
+                        } else if (gapX > Math.max(2, tok.h * 0.22) && !lineStr.endsWith(' ') && !tok.str.startsWith(' ')) {
+                            lineStr += ' ';
+                        }
+                    }
+                    lineStr += tok.str;
+                    prevRight = tok.x + tok.str.length * (tok.h * 0.42);
+                }
+                outputLines.push(lineStr.replace(/[ \t]{5,}/g, '    ').trim());
+
+                if (i < lines.length - 1) {
+                    const gap = Math.abs(line.y - lines[i + 1].y);
+                    if (gap > Math.max(14, line.h * 1.85)) {
+                        outputLines.push('');
+                    }
+                }
+            }
+
+            return outputLines.join('\n').trim();
+        }
+
+        function populatePageInspectorSelect() {
+            const sel = document.getElementById('inspectPageSelect');
+            sel.innerHTML = '';
+            lastPageTexts.forEach(pt => {
+                const opt = document.createElement('option');
+                opt.value = String(pt.page);
+                opt.textContent = `Page ${pt.page} (${pt.words} words)`;
+                sel.appendChild(opt);
+            });
+        }
+
+        async function extractTextFromPdf() {
+            if (!currentPdfBytes || !totalPagesCount) {
+                showToast('Please upload a PDF file first.', 'error');
+                return;
+            }
+
+            const targetPages = getTargetPageNumbers();
+            if (!targetPages.length) {
+                showToast('No pages selected to extract.', 'error');
+                return;
+            }
+
+            const btn = document.getElementById('extractBtn');
+            btn.disabled = true;
+            btn.textContent = '⏳ Extracting Text...';
+
+            try {
+                const doc = await pdfjsLib.getDocument({
+                    data: currentPdfBytes.slice(),
+                    password: currentPdfPassword || undefined
+                }).promise;
+
+                const groupByLine = document.getElementById('groupByLineCheck').checked;
+                const cleanBlanks = document.getElementById('normalizeSpacesCheck').checked;
+                const includeHeaders = document.getElementById('includePageHeadersCheck').checked;
+                const sepMode = document.getElementById('pageSeparatorMode').value;
+
+                lastPageTexts = [];
+                const combinedParts = [];
+
+                for (let i = 0; i < targetPages.length; i++) {
+                    const pNum = targetPages[i];
+                    const page = await doc.getPage(pNum);
+                    const content = await page.getTextContent();
+                    let pText = reconstructPageText(content, groupByLine);
+
+                    if (cleanBlanks && pText) {
+                        pText = pText.replace(/\n{3,}/g, '\n\n');
+                    }
+
+                    const wCount = pText.trim() ? pText.trim().split(/\s+/).filter(Boolean).length : 0;
+                    lastPageTexts.push({ page: pNum, text: pText, words: wCount });
+
+                    const header = includeHeaders ? `--- Page ${pNum} ---\n` : '';
+                    const body = pText || '[No selectable text on this page]';
+                    combinedParts.push(header + body);
+
+                    if (i < targetPages.length - 1) {
+                        if (sepMode === 'divider') combinedParts.push('\n\n----------------------------------------\n\n');
+                        else if (sepMode === 'blank2') combinedParts.push('\n\n\n');
+                        else if (sepMode === 'pagebreak') combinedParts.push('\n\f\n');
+                        else combinedParts.push('\n\n');
+                    }
+
+                    if ((i + 1) % 15 === 0) {
+                        btn.textContent = `⏳ Extracting (${i + 1}/${targetPages.length} pages)...`;
+                        await new Promise(r => setTimeout(r, 0));
+                    }
+                }
+
+                const finalText = combinedParts.join('');
+                rawExtractedSnapshot = finalText;
+                document.getElementById('extractedTextOutput').value = finalText;
+                document.getElementById('outputWrap').style.display = 'block';
+
+                populatePageInspectorSelect();
+                recomputeStatsFromEditor();
+                resetSearchCursor();
+                updateSearchMatchCount();
+
+                const nonEmptyCount = lastPageTexts.filter(x => x.text.trim().length > 0).length;
+                if (nonEmptyCount === 0) {
+                    showToast('No selectable text found (PDF may be scanned image-based).', 'info');
+                } else {
+                    showToast(`Extracted text from ${targetPages.length} page(s) in God Mode.`, 'success');
+                }
+                notifyIframeHeight();
+            } catch (err) {
+                console.error(err);
+                showToast('Error extracting text from this PDF.', 'error');
+            } finally {
+                btn.disabled = false;
+                btn.textContent = '⚡ Extract Text Now';
+            }
+        }
+
+        function recomputeStatsFromEditor() {
+            const text = document.getElementById('extractedTextOutput').value || '';
+            const trimmed = text.trim();
+            const words = trimmed ? trimmed.split(/\s+/).filter(Boolean).length : 0;
+            const chars = text.length;
+            const lines = text ? text.split(/\r?\n/).length : 0;
+            const mins = Math.max(1, Math.ceil(words / 200));
+
+            document.getElementById('statPagesExtracted').textContent = `Pages: ${lastPageTexts.length}`;
+            document.getElementById('statWordsCount').textContent = `Words: ${words.toLocaleString('en-US')}`;
+            document.getElementById('statCharsCount').textContent = `Chars: ${chars.toLocaleString('en-US')}`;
+            document.getElementById('statLinesCount').textContent = `Lines: ${lines.toLocaleString('en-US')}`;
+            document.getElementById('statReadTime').textContent = `~${mins} min read`;
+        }
+
+        // God Mode Intelligence Functions
+        function renderIntelChips(title, itemsArray) {
+            const drawer = document.getElementById('intelDrawer');
+            const titleEl = document.getElementById('intelDrawerTitle');
+            const box = document.getElementById('intelChipsContainer');
+
+            lastIntelPlainList = itemsArray.slice();
+            titleEl.textContent = `${title} (${itemsArray.length})`;
+            box.innerHTML = '';
+
+            if (!itemsArray.length) {
+                const emptySpan = document.createElement('span');
+                emptySpan.className = 'intel-chip';
+                emptySpan.textContent = 'No items found';
+                box.appendChild(emptySpan);
+            } else {
+                itemsArray.slice(0, 40).forEach(val => {
+                    const chip = document.createElement('span');
+                    chip.className = 'intel-chip';
+                    chip.textContent = String(val);
+                    box.appendChild(chip);
+                });
+            }
+
+            drawer.style.display = 'block';
+            notifyIframeHeight();
+        }
+
+        function runSmartPatternScan(kind) {
+            const text = document.getElementById('extractedTextOutput').value || '';
+            if (!text.trim()) {
+                showToast('Extract text first to run pattern scan.', 'error');
+                return;
+            }
+
+            if (kind === 'emails') {
+                const matches = text.match(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g) || [];
+                renderIntelChips('Unique Email Addresses', Array.from(new Set(matches)));
+            } else if (kind === 'urls') {
+                const matches = text.match(/https?:\/\/[^\s)>"']+/gi) || [];
+                renderIntelChips('Unique URLs / Links', Array.from(new Set(matches)));
+            } else if (kind === 'numbers') {
+                const matches = text.match(/\b\d[\d,./-]*\b/g) || [];
+                renderIntelChips('Extracted Numbers / Codes', Array.from(new Set(matches)));
+            }
+        }
+
+        function runTopKeywordsAnalysis() {
+            const text = document.getElementById('extractedTextOutput').value || '';
+            if (!text.trim()) {
+                showToast('Extract text first to analyze keywords.', 'error');
+                return;
+            }
+            const stop = new Set(['the', 'and', 'for', 'with', 'that', 'this', 'from', 'are', 'was', 'were', 'been', 'have', 'has', 'had', 'not', 'but', 'into', 'page']);
+            const freqMap = new Map();
+            const tokens = text.toLowerCase().match(/[a-z0-9\u0900-\u097F]{3,}/g) || [];
+
+            for (const tok of tokens) {
+                if (stop.has(tok)) continue;
+                freqMap.set(tok, (freqMap.get(tok) || 0) + 1);
+            }
+
+            const sorted = Array.from(freqMap.entries())
+                .sort((a, b) => b[1] - a[1])
+                .slice(0, 12)
+                .map(([w, c]) => `${w} (${c})`);
+
+            renderIntelChips('Top Recurring Keywords', sorted);
+        }
+
+        function copyIntelOutput() {
+            if (!lastIntelPlainList.length) return;
+            navigator.clipboard.writeText(lastIntelPlainList.join('\n')).then(() => {
+                showToast('Copied intelligence list to clipboard! ✓', 'success');
+            });
+        }
+
+        function closeIntelDrawer() {
+            document.getElementById('intelDrawer').style.display = 'none';
+            notifyIframeHeight();
+        }
+
+        // Post-extraction cleanup helpers
+        function dehyphenateLineBreaks() {
+            const ta = document.getElementById('extractedTextOutput');
+            if (!ta.value) return;
+            ta.value = ta.value.replace(/([A-Za-z])-\s*\n\s*([A-Za-z])/g, '$1$2');
+            recomputeStatsFromEditor();
+            showToast('Joined hyphenated line breaks.', 'success');
+        }
+
+        function trimEveryLine() {
+            const ta = document.getElementById('extractedTextOutput');
+            if (!ta.value) return;
+            ta.value = ta.value.split('\n').map(l => l.trim()).join('\n');
+            recomputeStatsFromEditor();
+            showToast('Trimmed leading and trailing spaces on all lines.', 'success');
+        }
+
+        function stripPageDividers() {
+            const ta = document.getElementById('extractedTextOutput');
+            if (!ta.value) return;
+            ta.value = ta.value
+                .replace(/^-{3,}\s*Page\s+\d+\s*-{3,}\s*$/gm, '')
+                .replace(/^-{10,}\s*$/gm, '')
+                .replace(/\n{3,}/g, '\n\n')
+                .trim();
+            recomputeStatsFromEditor();
+            showToast('Removed page headers and divider lines.', 'success');
+        }
+
+        function restoreRawExtractedText() {
+            if (!rawExtractedSnapshot) return;
+            document.getElementById('extractedTextOutput').value = rawExtractedSnapshot;
+            recomputeStatsFromEditor();
+            showToast('Restored original extracted text.', 'info');
+        }
+
+        // Search match locator with Prev/Next navigation
+        function resetSearchCursor() {
+            searchMatchIndices = [];
+            searchCursor = -1;
+        }
+
+        function computeSearchMatches() {
+            const query = document.getElementById('searchInExtractedInput').value;
+            const text = document.getElementById('extractedTextOutput').value;
+            const indices = [];
+            if (!query || !text) return indices;
+
+            const lowerText = text.toLowerCase();
+            const lowerQ = query.toLowerCase();
+            let pos = 0;
+            while (pos <= lowerText.length - lowerQ.length) {
+                const found = lowerText.indexOf(lowerQ, pos);
+                if (found === -1) break;
+                indices.push(found);
+                pos = found + Math.max(1, lowerQ.length);
+            }
+            return indices;
+        }
+
+        function updateSearchMatchCount() {
+            searchMatchIndices = computeSearchMatches();
+            const cnt = searchMatchIndices.length;
+            const activeLabel = (cnt > 0 && searchCursor >= 0) ? ` (${searchCursor + 1}/${cnt})` : '';
+            document.getElementById('searchMatchCount').textContent = `${cnt} match(es)${activeLabel}`;
+        }
+
+        function stepSearchMatch(dir) {
+            searchMatchIndices = computeSearchMatches();
+            if (!searchMatchIndices.length) {
+                showToast('No matching text found.', 'info');
+                return;
+            }
+            if (searchCursor < 0) {
+                searchCursor = 0;
+            } else {
+                searchCursor = (searchCursor + dir + searchMatchIndices.length) % searchMatchIndices.length;
+            }
+
+            const qLen = document.getElementById('searchInExtractedInput').value.length;
+            const startIdx = searchMatchIndices[searchCursor];
+            const ta = document.getElementById('extractedTextOutput');
+            ta.focus();
+            ta.setSelectionRange(startIdx, startIdx + qLen);
+            updateSearchMatchCount();
+        }
+
+        function copySelectedPageOnly() {
+            const pNum = parseInt(document.getElementById('inspectPageSelect').value, 10);
+            const found = lastPageTexts.find(x => x.page === pNum);
+            if (!found) return;
+            navigator.clipboard.writeText(found.text || '').then(() => {
+                showToast(`Copied Page ${pNum} text to clipboard! ✓`, 'success');
+            });
+        }
+
+        async function toggleVisualPagePreview(forceState) {
+            const box = document.getElementById('pagePreviewBox');
+            const show = typeof forceState === 'boolean' ? forceState : (box.style.display !== 'block');
+            if (!show) {
+                box.style.display = 'none';
+                notifyIframeHeight();
+                return;
+            }
+            const pNum = parseInt(document.getElementById('inspectPageSelect').value, 10) || 1;
+            if (!currentPdfBytes || !window.pdfjsLib) return;
+
+            try {
+                const doc = await pdfjsLib.getDocument({
+                    data: currentPdfBytes.slice(),
+                    password: currentPdfPassword || undefined
+                }).promise;
+                const page = await doc.getPage(pNum);
+                const vp = page.getViewport({ scale: 0.72 });
+                const canvas = document.getElementById('pageVisualCanvas');
+                const ctx = canvas.getContext('2d');
+                canvas.width = Math.round(vp.width);
+                canvas.height = Math.round(vp.height);
+                await page.render({ canvasContext: ctx, viewport: vp }).promise;
+
+                document.getElementById('visualPreviewTitle').textContent = `${originalBaseName}.pdf — Page ${pNum}`;
+                box.style.display = 'block';
+                notifyIframeHeight();
+            } catch (err) {
+                console.error(err);
+                showToast('Unable to render visual page preview.', 'error');
+            }
+        }
+
+        function copyExtractedText() {
+            const text = document.getElementById('extractedTextOutput').value;
+            if (!text) {
+                showToast('Nothing to copy yet.', 'error');
+                return;
+            }
+            navigator.clipboard.writeText(text).then(() => {
+                showToast('Extracted text copied to clipboard! ✓', 'success');
+            }).catch(() => {
+                showToast('Clipboard copy failed. Select text and press Ctrl+C.', 'error');
+            });
+        }
+
+        function triggerBlobDownload(blob, filename) {
+            if (lastObjectUrl) URL.revokeObjectURL(lastObjectUrl);
+            const url = URL.createObjectURL(blob);
+            lastObjectUrl = url;
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = filename;
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+        }
+
+        function downloadExtractedTxt() {
+            let text = document.getElementById('extractedTextOutput').value;
+            if (!text) {
+                showToast('Extract text first before downloading.', 'error');
+                return;
+            }
+            const eolMode = document.getElementById('lineEndingMode').value;
+            text = text.replace(/\r\n/g, '\n');
+            if (eolMode === 'crlf') {
+                text = text.replace(/\n/g, '\r\n');
+            }
+
+            const baseName = sanitizeBaseName(document.getElementById('outputTxtName').value || originalBaseName);
+            const blob = new Blob(['\uFEFF' + text], { type: 'text/plain;charset=utf-8' });
+            triggerBlobDownload(blob, `${baseName}.txt`);
+            showToast(`Downloaded ${baseName}.txt`, 'success');
+        }
+
+        function downloadExtractedJson() {
+            if (!lastPageTexts.length) {
+                showToast('Extract text first before exporting JSON.', 'error');
+                return;
+            }
+            const currentEditorText = document.getElementById('extractedTextOutput').value;
+            const baseName = sanitizeBaseName(document.getElementById('outputTxtName').value || originalBaseName);
+            const payload = {
+                sourceFile: originalBaseName + '.pdf',
+                totalPdfPages: totalPagesCount,
+                extractedPageCount: lastPageTexts.length,
+                extractedAt: new Date().toISOString(),
+                combinedText: currentEditorText,
+                pages: lastPageTexts
+            };
+            const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+            triggerBlobDownload(blob, `${baseName}.json`);
+            showToast(`Downloaded ${baseName}.json`, 'success');
+        }
+
+        function notifyIframeHeight() {
+            if (window.self !== window.top && typeof window.__sendHeightToParent === "function") {
+                setTimeout(window.__sendHeightToParent, 60);
+            }
+        }
+
+        window.unlockAndInspectPdf = unlockAndInspectPdf;
+        window.toggleCustomRangeInputs = toggleCustomRangeInputs;
+        window.extractTextFromPdf = extractTextFromPdf;
+        window.recomputeStatsFromEditor = recomputeStatsFromEditor;
+        window.runSmartPatternScan = runSmartPatternScan;
+        window.runTopKeywordsAnalysis = runTopKeywordsAnalysis;
+        window.copyIntelOutput = copyIntelOutput;
+        window.closeIntelDrawer = closeIntelDrawer;
+        window.dehyphenateLineBreaks = dehyphenateLineBreaks;
+        window.trimEveryLine = trimEveryLine;
+        window.stripPageDividers = stripPageDividers;
+        window.restoreRawExtractedText = restoreRawExtractedText;
+        window.resetSearchCursor = resetSearchCursor;
+        window.updateSearchMatchCount = updateSearchMatchCount;
+        window.stepSearchMatch = stepSearchMatch;
+        window.copySelectedPageOnly = copySelectedPageOnly;
+        window.toggleVisualPagePreview = toggleVisualPagePreview;
+        window.copyExtractedText = copyExtractedText;
+        window.downloadExtractedTxt = downloadExtractedTxt;
+        window.downloadExtractedJson = downloadExtractedJson;
+
+        window.shareToPlatform = function(platform) {
+            var url = encodeURIComponent(window.location.href);
+            var title = encodeURIComponent(document.title + " - Extract text from PDF online for free:");
+            var shareUrl = "";
+
+            switch(platform) {
+                case 'whatsapp':
+                    shareUrl = "https://api.whatsapp.com/send?text=" + title + "%20" + url;
+                    break;
+                case 'facebook':
+                    shareUrl = "https://www.facebook.com/sharer/sharer.php?u=" + url;
+                    break;
+                case 'twitter':
+                    shareUrl = "https://twitter.com/intent/tweet?text=" + title + "&url=" + url;
+                    break;
+                case 'telegram':
+                    shareUrl = "https://t.me/share/url?url=" + url + "&text=" + title;
+                    break;
+                case 'linkedin':
+                    shareUrl = "https://www.linkedin.com/sharing/share-offsite/?url=" + url;
+                    break;
+            }
+
+            if (shareUrl) {
+                window.open(shareUrl, '_blank', 'noopener,noreferrer,width=600,height=450');
+            }
+        };
+
+        window.copyPageLink = function(buttonElement) {
+            navigator.clipboard.writeText(window.location.href).then(function() {
+                var originalText = buttonElement.innerText;
+                buttonElement.innerText = "Copied! ✓";
+                setTimeout(function() {
+                    buttonElement.innerText = originalText;
+                }, 2000);
+            }).catch(function() {
+                showToast("Could not copy link. Copy it from the address bar.", 'error');
+            });
+        };
+
+        // Automatic embed code box generator with safe URL escaping
+        (function() {
+          var target = document.getElementById("auto-embed-generator");
+          if (!target) return;
+
+          var safeHref = window.location.href.split('?')[0].replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+          var domainUrl = window.location.origin.replace(/"/g, '&quot;');
+          var basePath = safeHref.substring(0, safeHref.lastIndexOf('/') + 1);
+          var brandName = "PDF to Text (TXT) Extractor — Panchal Tools";
+
+          var embedSnippet = '<div class="tool-embed-box" data-tool-url="' + safeHref + '" data-height="640px" data-brand-name="' + brandName + '" data-brand-url="' + domainUrl + '"></div>\n' +
+                             '<script src="' + basePath + '../iframe.js" defer><\/script>';
+
+          target.innerHTML = 
+            '<div style="margin-top: 25px; padding: 14px; border: 1px dashed #cbd5e1; border-radius: 8px; background: #f8fafc; font-family: inherit; text-align: left;">' +
+              '<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">' +
+                '<strong style="font-size: 13px; color: #334155;">💻 Embed this tool on your website:</strong>' +
+                '<button id="autoCopyBtn" style="padding: 6px 12px; background: #3182ce; color: #fff; border: none; border-radius: 6px; cursor: pointer; font-size: 12px; font-weight: 600; transition: 0.2s;">Copy Embed Code</button>' +
+              '</div>' +
+              '<textarea id="autoEmbedText" readonly style="width: 100%; height: 65px; font-size: 12px; font-family: monospace; padding: 8px; border: 1px solid #cbd5e1; border-radius: 6px; resize: none; background: #fff; box-sizing: border-box; color: #475569;">' + 
+                embedSnippet + 
+              '</textarea>' +
+            '</div>';
+
+          document.getElementById("autoCopyBtn").addEventListener("click", function() {
+            var textArea = document.getElementById("autoEmbedText");
+            textArea.select();
+            textArea.setSelectionRange(0, 99999);
+            navigator.clipboard.writeText(textArea.value);
+
+            var btn = this;
+            btn.innerText = "Copied! ✓";
+            btn.style.background = "#38a169";
+
+            setTimeout(function() {
+              btn.innerText = "Copy Embed Code";
+              btn.style.background = "#3182ce";
+            }, 2200);
+          });
+        })();
+    })();
+</script>
+
+<!-- Related PDF Tools Section -->
+<div class="container" style="margin-top: 30px; margin-bottom: 30px; max-width: 980px; width: 100%;">
+  <div style="background: #ffffff; border: 1px solid #cbd5e1; border-radius: 12px; padding: 22px;">
+    <h3 style="font-size: 16px; font-weight: 700; margin-bottom: 14px; color: #0f172a;">
+      📄 Related PDF Tools:
+    </h3>
+    <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+      <a href="merge-pdf.html" style="padding: 8px 14px; background: rgba(49, 130, 206, 0.08); color: #3182ce; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600;">📑 Merge PDF</a>
+      <a href="split-pdf.html" style="padding: 8px 14px; background: rgba(49, 130, 206, 0.08); color: #3182ce; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600;">✂️ Split PDF</a>
+      <a href="pdf-page-counter.html" style="padding: 8px 14px; background: rgba(49, 130, 206, 0.08); color: #3182ce; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600;">🔢 PDF Page Counter</a>
+      <a href="text-to-pdf.html" style="padding: 8px 14px; background: rgba(49, 130, 206, 0.08); color: #3182ce; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600;">📝 Text to PDF</a>
+      <a href="../index.html" style="padding: 8px 14px; background: #3182ce; color: #ffffff; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600;">← All Tools</a> 
+      <a href="https://api.whatsapp.com/send?text=" onclick="this.href='https://api.whatsapp.com/send?text=' + encodeURIComponent('Check out this useful tool: ' + document.title + ' - ' + window.location.href);" target="_blank" style="padding: 8px 14px; background: #25D366; color: #ffffff; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600; display: inline-flex; align-items: center; gap: 6px;">💬 Share on WhatsApp</a>
+    </div>
+  </div>
+</div>
+
+<!-- All Pre-existing Scripts Preserved -->
+<script src="translator.js"></script>
+<script src="share-buttons.js"></script>
+<script src="schema.js"></script> 
+<script src="tool-embed.js" defer></script>
+<script src="coffee.js" defer></script>
+<script src="trust-badge.js" defer></script>
+
+   
+</body>
+</html>
