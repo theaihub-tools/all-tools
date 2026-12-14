@@ -93,11 +93,11 @@
             --shadow: 0 4px 12px rgba(0,0,0,0.3);
         }
 
-        *, *::before, *::after { 
-            box-sizing: border-box; 
+        *, *::before, *::after {
+            box-sizing: border-box;
             margin: 0;
             padding: 0;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         }
 
         html, body {
@@ -109,18 +109,18 @@
             transition: background 0.25s ease, color 0.25s ease;
         }
 
-        body { 
+        body {
             padding: 20px 12px;
             display: flex;
             flex-direction: column;
             align-items: center;
         }
 
-        .container { 
-            max-width: 720px; 
-            width: 100%; 
+        .container {
+            max-width: 720px;
+            width: 100%;
             margin: 0 auto;
-            text-align: center; 
+            text-align: center;
             position: relative;
         }
 
@@ -130,6 +130,8 @@
             justify-content: space-between;
             align-items: center;
             margin-bottom: 12px;
+            gap: 8px;
+            flex-wrap: wrap;
         }
 
         .theme-toggle {
@@ -152,43 +154,43 @@
             border-color: var(--accent-color);
             transform: translateY(-1px);
         }
-        
-        .header { 
-            margin-bottom: 20px; 
+
+        .header {
+            margin-bottom: 20px;
             padding: 5px 0;
         }
 
-        .badge { 
-            display: inline-block; 
-            background: var(--badge-bg); 
-            color: var(--accent-color); 
-            font-size: 12px; 
-            font-weight: bold; 
-            padding: 6px 14px; 
-            border-radius: 20px; 
-            border: 1px solid var(--badge-border); 
+        .badge {
+            display: inline-block;
+            background: var(--badge-bg);
+            color: var(--accent-color);
+            font-size: 12px;
+            font-weight: bold;
+            padding: 6px 14px;
+            border-radius: 20px;
+            border: 1px solid var(--badge-border);
         }
 
-        h1 { 
-            font-size: 26px; 
-            color: var(--text-primary); 
-            margin: 0 0 8px 0; 
+        h1 {
+            font-size: 26px;
+            color: var(--text-primary);
+            margin: 0 0 8px 0;
             word-wrap: break-word;
         }
 
-        p.subtitle { 
-            color: var(--text-secondary); 
-            font-size: 14px; 
+        p.subtitle {
+            color: var(--text-secondary);
+            font-size: 14px;
             line-height: 1.5;
-            margin: 0 auto; 
-            max-width: 500px;
+            margin: 0 auto;
+            max-width: 540px;
         }
 
         /* Search Box with Clear Button */
         .search-wrapper {
             position: relative;
-            max-width: 520px;
-            margin: 0 auto 14px auto;
+            max-width: 540px;
+            margin: 0 auto 12px auto;
             width: 100%;
         }
 
@@ -238,6 +240,163 @@
             opacity: 0.7;
         }
 
+        .shortcut-hint {
+            font-size: 11.5px;
+            color: var(--text-muted);
+            margin-bottom: 14px;
+        }
+
+        .shortcut-hint kbd {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 5px;
+            padding: 1px 6px;
+            font-size: 11px;
+            color: var(--text-secondary);
+        }
+
+        /* Quick Picks & Recently Used Bar */
+        .quick-picks-box {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 12px 14px;
+            margin-bottom: 16px;
+            text-align: left;
+            box-shadow: var(--shadow);
+        }
+
+        .quick-picks-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+            gap: 8px;
+        }
+
+        .quick-picks-title {
+            font-size: 12.5px;
+            font-weight: 700;
+            color: var(--text-secondary);
+        }
+
+        .quick-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+        }
+
+        .quick-pill {
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-primary);
+            background: var(--bg-color);
+            border: 1px solid var(--border-color);
+            border-radius: 999px;
+            padding: 5px 11px;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            transition: border-color 0.2s, transform 0.2s;
+        }
+
+        .quick-pill:hover {
+            border-color: var(--accent-color);
+            transform: translateY(-1px);
+        }
+
+        /* Category Folder Suite Cards */
+        .folders-section {
+            margin-top: 8px;
+            margin-bottom: 18px;
+            text-align: left;
+        }
+
+        .folders-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .folders-title {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--text-secondary);
+        }
+
+        .folder-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 12px;
+            width: 100%;
+        }
+
+        .folder-card {
+            background: var(--card-bg);
+            border: 1.5px solid var(--border-color);
+            border-radius: 12px;
+            padding: 14px;
+            cursor: pointer;
+            box-shadow: var(--shadow);
+            transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            text-align: left;
+            width: 100%;
+            color: inherit;
+        }
+
+        .folder-card:hover {
+            transform: translateY(-2px);
+            border-color: var(--accent-color);
+            box-shadow: 0 6px 16px rgba(0,0,0,0.09);
+        }
+
+        .folder-card.active {
+            border-color: var(--accent-color);
+            box-shadow: 0 6px 16px rgba(49, 130, 206, 0.16);
+        }
+
+        .folder-top {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 6px;
+        }
+
+        .folder-icon {
+            font-size: 22px;
+        }
+
+        .folder-count {
+            font-size: 11.5px;
+            font-weight: 700;
+            background: var(--badge-bg);
+            color: var(--accent-color);
+            border: 1px solid var(--badge-border);
+            padding: 3px 9px;
+            border-radius: 999px;
+        }
+
+        .folder-name {
+            font-size: 14.5px;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 4px;
+        }
+
+        .folder-sub {
+            font-size: 12px;
+            color: var(--text-muted);
+            line-height: 1.35;
+        }
+
         /* Category Filter Pills */
         .category-bar {
             display: flex;
@@ -270,66 +429,92 @@
             border-color: #3182ce;
         }
 
-        .tools-grid { 
-            display: grid; 
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); 
-            gap: 15px; 
+        .active-view-banner {
+            display: none;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 10px 14px;
+            margin-bottom: 12px;
+            font-size: 13px;
+            box-shadow: var(--shadow);
+            gap: 10px;
+        }
+
+        .show-all-btn {
+            background: var(--badge-bg);
+            color: var(--accent-color);
+            border: 1px solid var(--badge-border);
+            border-radius: 8px;
+            padding: 5px 10px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 15px;
             width: 100%;
             margin-top: 10px;
         }
-        
-        .tool-card { 
-            background: var(--card-bg); 
-            border-radius: 12px; 
-            padding: 18px; 
-            text-decoration: none; 
-            color: inherit; 
-            box-shadow: var(--shadow); 
-            border: 1px solid var(--border-color); 
-            transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s; 
-            display: flex; 
-            flex-direction: column; 
-            align-items: flex-start; 
-            text-align: left; 
+
+        .tool-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 18px;
+            text-decoration: none;
+            color: inherit;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-color);
+            transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            text-align: left;
             width: 100%;
         }
 
-        .tool-card:hover { 
-            transform: translateY(-3px); 
-            box-shadow: 0 8px 20px rgba(0,0,0,0.12); 
-            border-color: var(--accent-color); 
+        .tool-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+            border-color: var(--accent-color);
         }
 
-        .tool-icon { 
-            font-size: 28px; 
-            margin-bottom: 10px; 
+        .tool-icon {
+            font-size: 28px;
+            margin-bottom: 10px;
         }
 
-        .tool-title { 
-            font-size: 16px; 
-            font-weight: bold; 
-            color: var(--text-primary); 
-            margin-bottom: 6px; 
+        .tool-title {
+            font-size: 16px;
+            font-weight: bold;
+            color: var(--text-primary);
+            margin-bottom: 6px;
         }
 
-        .tool-desc { 
-            font-size: 13px; 
-            color: var(--text-muted); 
-            line-height: 1.4; 
-            margin-bottom: 14px; 
-            flex-grow: 1; 
-        }
-        
-        .tool-link-text { 
-            font-size: 13px; 
-            font-weight: bold; 
-            color: var(--accent-color); 
-            display: inline-flex; 
-            align-items: center; 
+        .tool-desc {
+            font-size: 13px;
+            color: var(--text-muted);
+            line-height: 1.4;
+            margin-bottom: 14px;
+            flex-grow: 1;
         }
 
-        .tool-card:hover .tool-link-text { 
-            text-decoration: underline; 
+        .tool-link-text {
+            font-size: 13px;
+            font-weight: bold;
+            color: var(--accent-color);
+            display: inline-flex;
+            align-items: center;
+        }
+
+        .tool-card:hover .tool-link-text {
+            text-decoration: underline;
         }
 
         .no-results {
@@ -366,23 +551,23 @@
             line-height: 1.6;
         }
 
-        footer { 
-            text-align: center; 
-            padding: 22px 12px; 
-            border-top: 1px solid var(--border-color); 
-            margin-top: 25px; 
-            background-color: var(--footer-bg); 
-            font-size: 13px; 
-            line-height: 1.8; 
+        footer {
+            text-align: center;
+            padding: 22px 12px;
+            border-top: 1px solid var(--border-color);
+            margin-top: 25px;
+            background-color: var(--footer-bg);
+            font-size: 13px;
+            line-height: 1.8;
             border-radius: 12px;
             width: 100%;
             color: var(--text-secondary);
         }
 
         /* Widgets hard constrain & Dark Mode compatibility */
-        .skiptranslate, 
-        .goog-te-banner-frame, 
-        #google_translate_element, 
+        .skiptranslate,
+        .goog-te-banner-frame,
+        #google_translate_element,
         .share-buttons-container {
             max-width: 100% !important;
             overflow: hidden !important;
@@ -399,6 +584,9 @@
         @media (max-width: 600px) {
             body {
                 padding: 15px 10px;
+            }
+            .folder-grid {
+                grid-template-columns: 1fr !important;
             }
             .tools-grid {
                 grid-template-columns: 1fr !important;
@@ -440,15 +628,83 @@
         <button type="button" id="clearSearch" class="clear-search" aria-label="Clear search">✕</button>
         <span class="search-icon">🔍</span>
     </div>
+    <div class="shortcut-hint">Tip: Press <kbd>/</kbd> to search, <kbd>Esc</kbd> to reset filters</div>
+
+    <!-- Quick Picks & Recently Used -->
+    <section class="quick-picks-box" id="quickPicksBox" aria-label="Quick Access Tools">
+        <div class="quick-picks-head">
+            <span class="quick-picks-title" id="quickPicksTitle">⚡ Popular Quick Picks</span>
+        </div>
+        <div class="quick-pills" id="quickPills"></div>
+    </section>
+
+    <!-- Category Folder Suite Cards -->
+    <section class="folders-section" aria-label="Tool Categories">
+        <div class="folders-header">
+            <span class="folders-title">📁 Tool Categories (Click a folder to open its tools)</span>
+        </div>
+        <div class="folder-grid" id="folderGrid">
+            <button type="button" class="folder-card" data-category="ai">
+                <div class="folder-top">
+                    <span class="folder-icon">🤖</span>
+                    <span class="folder-count" data-count-for="ai">0 Tools</span>
+                </div>
+                <div class="folder-name">AI Tools Suite</div>
+                <div class="folder-sub">OCR, background/face blur, upscaler, prompts &amp; creator AI utilities</div>
+            </button>
+
+            <button type="button" class="folder-card" data-category="image">
+                <div class="folder-top">
+                    <span class="folder-icon">🖼️</span>
+                    <span class="folder-count" data-count-for="image">0 Tools</span>
+                </div>
+                <div class="folder-name">Image &amp; Design Suite</div>
+                <div class="folder-sub">Resizer, QR code, SVG to PNG, EXIF remover &amp; color/CSS tools</div>
+            </button>
+
+            <button type="button" class="folder-card" data-category="developer">
+                <div class="folder-top">
+                    <span class="folder-icon">🛠️</span>
+                    <span class="folder-count" data-count-for="developer">0 Tools</span>
+                </div>
+                <div class="folder-name">Developer &amp; Security</div>
+                <div class="folder-sub">JSON, Base64, Regex, Hash, Diff, URL encoder &amp; passwords</div>
+            </button>
+
+            <button type="button" class="folder-card" data-category="text">
+                <div class="folder-top">
+                    <span class="folder-icon">📝</span>
+                    <span class="folder-count" data-count-for="text">0 Tools</span>
+                </div>
+                <div class="folder-name">Text &amp; Prompt Suite</div>
+                <div class="folder-sub">Word/case counter, voice typing, fonts &amp; prompt enhancer</div>
+            </button>
+
+            <button type="button" class="folder-card" data-category="calculator">
+                <div class="folder-top">
+                    <span class="folder-icon">📊</span>
+                    <span class="folder-count" data-count-for="calculator">0 Tools</span>
+                </div>
+                <div class="folder-name">Calculators Suite</div>
+                <div class="folder-sub">SIP mutual fund, age, days/date &amp; unit converters</div>
+            </button>
+        </div>
+    </section>
 
     <!-- Category Filter Buttons -->
     <div class="category-bar" id="categoryBar">
-        <button class="cat-btn active" data-category="all" id="allCatBtn">All (42)</button>
-        <button class="cat-btn" data-category="ai">🤖 AI Tools</button>
-        <button class="cat-btn" data-category="image">🖼️ Image &amp; Design</button>
-        <button class="cat-btn" data-category="text">📝 Text &amp; AI</button>
-        <button class="cat-btn" data-category="calculator">📊 Calculators</button>
-        <button class="cat-btn" data-category="developer">🛠️ Developer &amp; Security</button>
+        <button type="button" class="cat-btn active" data-category="all" id="allCatBtn">All (42)</button>
+        <button type="button" class="cat-btn" data-category="ai">🤖 AI Tools</button>
+        <button type="button" class="cat-btn" data-category="image">🖼️ Image &amp; Design</button>
+        <button type="button" class="cat-btn" data-category="text">📝 Text &amp; AI</button>
+        <button type="button" class="cat-btn" data-category="calculator">📊 Calculators</button>
+        <button type="button" class="cat-btn" data-category="developer">🛠️ Developer &amp; Security</button>
+    </div>
+
+    <!-- Active Folder / Filter Status Bar -->
+    <div class="active-view-banner" id="activeViewBanner">
+        <span id="activeViewText">Showing category tools</span>
+        <button type="button" class="show-all-btn" id="showAllBtn">Show All Tools</button>
     </div>
 
     <div class="tools-grid" id="toolsGrid">
@@ -490,8 +746,8 @@
             <div class="tool-title">Strong Password Generator</div>
             <div class="tool-desc">Create highly secure, randomized passwords for all your online accounts.</div>
             <span class="tool-link-text">Open Tool →</span>
-        </a>    
-      
+        </a>
+
         <!-- Tool 6: Unit Converter -->
         <a href="unit-converter.html" class="tool-card" data-category="calculator">
             <div class="tool-icon">⚖️</div>
@@ -610,7 +866,7 @@
             <div class="tool-title">Color Picker &amp; Palette Generator</div>
             <div class="tool-desc">Pick colors, use screen eyedropper, test WCAG contrast, and build palettes.</div>
             <span class="tool-link-text">Open Tool →</span>
-        </a> 
+        </a>
 
         <!-- Tool 21: SIP Calculator -->
         <a href="sip-calculator.html" class="tool-card" data-category="calculator">
@@ -807,108 +1063,368 @@
             &copy; 2026 <strong>Panchal Tools</strong>. All rights reserved.
         </p>
         <p style="margin: 0;">
-            <a href="index.html" style="color: var(--accent-color); text-decoration: none; margin: 0 8px;">Home</a> | 
-            <a href="about.html" style="color: var(--accent-color); text-decoration: none; margin: 0 8px;">About Us</a> | 
-            <a href="contact.html" style="color: var(--accent-color); text-decoration: none; margin: 0 8px;">Contact Us</a> | 
-            <a href="privacy-policy.html" style="color: var(--accent-color); text-decoration: none; margin: 0 8px;">Privacy Policy</a> | 
+            <a href="index.html" style="color: var(--accent-color); text-decoration: none; margin: 0 8px;">Home</a> |
+            <a href="about.html" style="color: var(--accent-color); text-decoration: none; margin: 0 8px;">About Us</a> |
+            <a href="contact.html" style="color: var(--accent-color); text-decoration: none; margin: 0 8px;">Contact Us</a> |
+            <a href="privacy-policy.html" style="color: var(--accent-color); text-decoration: none; margin: 0 8px;">Privacy Policy</a> |
             <a href="terms.html" style="color: var(--accent-color); text-decoration: none; margin: 0 8px;">Terms &amp; Conditions</a>
         </p>
     </footer>
 </div>
 
-<!-- Search, Category Filter, Auto-Count & Dark Mode Script -->
+<!-- Smart Search, Folder Suite, Quick Picks, Shortcuts, Auto-Count & Dark Mode Script -->
 <script>
     (function() {
-        // 1. Dark Mode Toggle Sync
-        const themeToggle = document.getElementById('themeToggle');
-        const themeIcon = document.getElementById('themeIcon');
-        const themeText = document.getElementById('themeText');
+        const PANCHAL_CONFIG = {
+            primaryBaseUrl: 'https://panchaltools.com/all-tools/',
+            recentStorageKey: 'panchal_recent_tools_v1',
+            defaultQuickHrefs: [
+                'resizer.html',
+                'qr-generator.html',
+                'sip-calculator.html',
+                'ai-tools/ai-ocr.html',
+                'json-formatter.html'
+            ]
+        };
+        window.PANCHAL_TOOLS_CONFIG = PANCHAL_CONFIG;
 
-        function applyTheme(isDark) {
-            if (isDark) {
-                document.body.classList.add('dark-mode');
-                themeIcon.textContent = '☀️';
-                themeText.textContent = 'Light Mode';
-            } else {
-                document.body.classList.remove('dark-mode');
-                themeIcon.textContent = '🌙';
-                themeText.textContent = 'Dark Mode';
-            }
-        }
+        try {
+            // 1. Dark Mode Toggle Sync
+            const themeToggle = document.getElementById('themeToggle');
+            const themeIcon = document.getElementById('themeIcon');
+            const themeText = document.getElementById('themeText');
 
-        // Sync button text with current dark-mode state
-        applyTheme(document.body.classList.contains('dark-mode'));
-
-        themeToggle.addEventListener('click', () => {
-            const isDark = !document.body.classList.contains('dark-mode');
-            applyTheme(isDark);
-            localStorage.setItem('aihub_theme', isDark ? 'dark' : 'light');
-        });
-
-        // 2. Live Search, Auto-Count, URL Query (?q=) & Category Filter
-        const searchInput = document.getElementById('toolSearch');
-        const clearSearchBtn = document.getElementById('clearSearch');
-        const catButtons = document.querySelectorAll('.cat-btn');
-        const allCatBtn = document.getElementById('allCatBtn');
-        const toolCards = document.querySelectorAll('.tool-card');
-        const noResults = document.getElementById('noResults');
-
-        // Auto-update total tool count dynamically
-        const totalTools = toolCards.length;
-        allCatBtn.textContent = `All (${totalTools})`;
-        searchInput.placeholder = `Search ${totalTools} tools (e.g., Image, QR, SIP, JSON, Prompt)...`;
-
-        let currentCategory = 'all';
-
-        function filterTools() {
-            const rawValue = searchInput.value;
-            const query = rawValue.toLowerCase().trim();
-            clearSearchBtn.style.display = rawValue.length > 0 ? 'block' : 'none';
-
-            let visibleCount = 0;
-
-            toolCards.forEach(card => {
-                const title = card.querySelector('.tool-title').textContent.toLowerCase();
-                const desc = card.querySelector('.tool-desc').textContent.toLowerCase();
-                const category = card.getAttribute('data-category');
-
-                const matchesCategory = (currentCategory === 'all' || category === currentCategory);
-                const matchesSearch = (title.includes(query) || desc.includes(query));
-
-                if (matchesCategory && matchesSearch) {
-                    card.style.display = 'flex';
-                    visibleCount++;
+            function applyTheme(isDark) {
+                if (isDark) {
+                    document.body.classList.add('dark-mode');
+                    if (themeIcon) themeIcon.textContent = '☀️';
+                    if (themeText) themeText.textContent = 'Light Mode';
                 } else {
-                    card.style.display = 'none';
+                    document.body.classList.remove('dark-mode');
+                    if (themeIcon) themeIcon.textContent = '🌙';
+                    if (themeText) themeText.textContent = 'Dark Mode';
+                }
+            }
+
+            applyTheme(document.body.classList.contains('dark-mode'));
+
+            if (themeToggle) {
+                themeToggle.addEventListener('click', () => {
+                    const isDark = !document.body.classList.contains('dark-mode');
+                    applyTheme(isDark);
+                    try {
+                        localStorage.setItem('aihub_theme', isDark ? 'dark' : 'light');
+                    } catch (e) {}
+                });
+            }
+
+            // 2. DOM References
+            const searchInput = document.getElementById('toolSearch');
+            const clearSearchBtn = document.getElementById('clearSearch');
+            const catButtons = document.querySelectorAll('.cat-btn');
+            const folderCards = document.querySelectorAll('.folder-card');
+            const folderCountBadges = document.querySelectorAll('.folder-count');
+            const allCatBtn = document.getElementById('allCatBtn');
+            const toolCards = Array.from(document.querySelectorAll('.tool-card'));
+            const toolsGrid = document.getElementById('toolsGrid');
+            const noResults = document.getElementById('noResults');
+            const activeViewBanner = document.getElementById('activeViewBanner');
+            const activeViewText = document.getElementById('activeViewText');
+            const showAllBtn = document.getElementById('showAllBtn');
+            const quickPillsEl = document.getElementById('quickPills');
+            const quickPicksTitleEl = document.getElementById('quickPicksTitle');
+
+            const categoryLabels = {
+                all: 'All Tools',
+                ai: 'AI Tools Suite',
+                image: 'Image & Design Suite',
+                developer: 'Developer & Security',
+                text: 'Text & Prompt Suite',
+                calculator: 'Calculators Suite'
+            };
+
+            const toolMapByHref = new Map();
+            toolCards.forEach((card, idx) => {
+                card.dataset.originalIndex = String(idx);
+                const href = card.getAttribute('href') || '';
+                if (href) {
+                    toolMapByHref.set(href, card);
+                }
+                card.addEventListener('click', () => {
+                    saveRecentTool(href);
+                });
+            });
+
+            function getRecentHrefs() {
+                try {
+                    const raw = localStorage.getItem(PANCHAL_CONFIG.recentStorageKey);
+                    const parsed = raw ? JSON.parse(raw) : [];
+                    return Array.isArray(parsed) ? parsed.filter(h => toolMapByHref.has(h)) : [];
+                } catch (e) {
+                    return [];
+                }
+            }
+
+            function saveRecentTool(href) {
+                if (!href || !toolMapByHref.has(href)) return;
+                try {
+                    const current = getRecentHrefs().filter(item => item !== href);
+                    current.unshift(href);
+                    localStorage.setItem(PANCHAL_CONFIG.recentStorageKey, JSON.stringify(current.slice(0, 5)));
+                } catch (e) {}
+            }
+
+            function renderQuickPicks() {
+                if (!quickPillsEl) return;
+                const recent = getRecentHrefs();
+                const useRecent = recent.length > 0;
+                if (quickPicksTitleEl) {
+                    quickPicksTitleEl.textContent = useRecent ? '🕒 Recently Used Tools' : '⚡ Popular Quick Picks';
+                }
+
+                const targetHrefs = useRecent ? recent : PANCHAL_CONFIG.defaultQuickHrefs;
+                quickPillsEl.innerHTML = '';
+
+                targetHrefs.forEach(href => {
+                    const card = toolMapByHref.get(href);
+                    if (!card) return;
+                    const icon = (card.querySelector('.tool-icon')?.textContent || '🔧').trim();
+                    const title = (card.querySelector('.tool-title')?.textContent || 'Tool').trim();
+
+                    const pill = document.createElement('a');
+                    pill.href = href;
+                    pill.className = 'quick-pill';
+                    pill.innerHTML = `<span>${icon}</span><span>${title}</span>`;
+                    pill.addEventListener('click', () => saveRecentTool(href));
+                    quickPillsEl.appendChild(pill);
+                });
+            }
+
+            renderQuickPicks();
+
+            function syncCounts() {
+                const counts = {};
+                toolCards.forEach(card => {
+                    const cat = (card.getAttribute('data-category') || 'other').trim();
+                    counts[cat] = (counts[cat] || 0) + 1;
+                });
+
+                const totalTools = toolCards.length;
+                if (allCatBtn) {
+                    allCatBtn.textContent = `All (${totalTools})`;
+                }
+                if (searchInput) {
+                    searchInput.placeholder = `Search ${totalTools} tools (e.g., Image, QR, SIP, JSON, Prompt)...`;
+                }
+
+                folderCountBadges.forEach(badge => {
+                    const targetCat = badge.getAttribute('data-count-for');
+                    const n = counts[targetCat] || 0;
+                    badge.textContent = `${n} ${n === 1 ? 'Tool' : 'Tools'}`;
+                });
+            }
+
+            syncCounts();
+
+            let currentCategory = 'all';
+            let filterRafId = null;
+
+            function scoreMatch(title, desc, query) {
+                if (!query) return 1;
+                if (title === query) return 100;
+                if (title.startsWith(query)) return 80;
+                if (title.includes(query)) return 60;
+                if (desc.includes(query)) return 30;
+                return 0;
+            }
+
+            function syncUrlState() {
+                try {
+                    const params = new URLSearchParams(window.location.search);
+                    if (currentCategory && currentCategory !== 'all') {
+                        params.set('category', currentCategory);
+                    } else {
+                        params.delete('category');
+                    }
+                    const q = searchInput ? searchInput.value.trim() : '';
+                    if (q) {
+                        params.set('q', q);
+                    } else {
+                        params.delete('q');
+                    }
+                    const nextQuery = params.toString();
+                    const nextUrl = window.location.pathname + (nextQuery ? `?${nextQuery}` : '');
+                    window.history.replaceState(null, '', nextUrl);
+                } catch (e) {}
+            }
+
+            function runFilterNow() {
+                const rawValue = searchInput ? searchInput.value : '';
+                const query = rawValue.toLowerCase().trim();
+                if (clearSearchBtn) {
+                    clearSearchBtn.style.display = rawValue.length > 0 ? 'block' : 'none';
+                }
+
+                const matched = [];
+                const hidden = [];
+
+                toolCards.forEach(card => {
+                    const titleEl = card.querySelector('.tool-title');
+                    const descEl = card.querySelector('.tool-desc');
+                    const title = titleEl ? titleEl.textContent.toLowerCase() : '';
+                    const desc = descEl ? descEl.textContent.toLowerCase() : '';
+                    const category = (card.getAttribute('data-category') || '').trim();
+
+                    const matchesCategory = (currentCategory === 'all' || category === currentCategory);
+                    const rank = matchesCategory ? scoreMatch(title, desc, query) : 0;
+
+                    if (matchesCategory && rank > 0) {
+                        card.style.display = 'flex';
+                        matched.push({ card, rank, idx: Number(card.dataset.originalIndex || 0) });
+                    } else {
+                        card.style.display = 'none';
+                        hidden.push(card);
+                    }
+                });
+
+                if (query) {
+                    matched.sort((a, b) => (b.rank - a.rank) || (a.idx - b.idx));
+                } else {
+                    matched.sort((a, b) => a.idx - b.idx);
+                }
+
+                if (toolsGrid) {
+                    const frag = document.createDocumentFragment();
+                    matched.forEach(item => frag.appendChild(item.card));
+                    hidden.forEach(card => frag.appendChild(card));
+                    toolsGrid.appendChild(frag);
+                }
+
+                const visibleCount = matched.length;
+
+                if (activeViewBanner && activeViewText) {
+                    if (currentCategory !== 'all' || query.length > 0) {
+                        const label = categoryLabels[currentCategory] || currentCategory;
+                        const searchPart = query ? ` matching "${rawValue.trim()}"` : '';
+                        activeViewText.textContent = `${label}${searchPart} (${visibleCount} found)`;
+                        activeViewBanner.style.display = 'flex';
+                    } else {
+                        activeViewBanner.style.display = 'none';
+                    }
+                }
+
+                if (noResults) {
+                    noResults.style.display = visibleCount === 0 ? 'block' : 'none';
+                }
+
+                syncUrlState();
+            }
+
+            function scheduleFilter() {
+                if (filterRafId) {
+                    cancelAnimationFrame(filterRafId);
+                }
+                filterRafId = requestAnimationFrame(runFilterNow);
+            }
+
+            function setCategory(cat, scrollToGrid) {
+                currentCategory = cat || 'all';
+
+                catButtons.forEach(btn => {
+                    btn.classList.toggle('active', btn.getAttribute('data-category') === currentCategory);
+                });
+
+                folderCards.forEach(card => {
+                    card.classList.toggle('active', card.getAttribute('data-category') === currentCategory);
+                });
+
+                runFilterNow();
+
+                if (scrollToGrid && toolsGrid) {
+                    toolsGrid.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                }
+            }
+
+            if (searchInput) {
+                searchInput.addEventListener('input', scheduleFilter);
+            }
+
+            if (clearSearchBtn) {
+                clearSearchBtn.addEventListener('click', () => {
+                    if (searchInput) {
+                        searchInput.value = '';
+                        runFilterNow();
+                        searchInput.focus();
+                    }
+                });
+            }
+
+            folderCards.forEach(card => {
+                card.addEventListener('click', () => {
+                    const cat = card.getAttribute('data-category');
+                    if (currentCategory === cat) {
+                        setCategory('all', false);
+                    } else {
+                        setCategory(cat, true);
+                    }
+                });
+            });
+
+            catButtons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    setCategory(btn.getAttribute('data-category'), false);
+                });
+            });
+
+            if (showAllBtn) {
+                showAllBtn.addEventListener('click', () => {
+                    if (searchInput) {
+                        searchInput.value = '';
+                    }
+                    setCategory('all', false);
+                });
+            }
+
+            // Keyboard Shortcuts: '/' focuses search, 'Escape' resets filters
+            document.addEventListener('keydown', (e) => {
+                const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
+                const isTyping = (tag === 'input' || tag === 'textarea' || (e.target && e.target.isContentEditable));
+
+                if (e.key === '/' && !isTyping && searchInput) {
+                    e.preventDefault();
+                    searchInput.focus();
+                } else if (e.key === 'Escape') {
+                    const hadQuery = Boolean(searchInput && searchInput.value.trim());
+                    const hadCat = currentCategory !== 'all';
+                    if (hadQuery || hadCat) {
+                        if (searchInput) searchInput.value = '';
+                        setCategory('all', false);
+                        if (searchInput) searchInput.blur();
+                    }
                 }
             });
 
-            noResults.style.display = visibleCount === 0 ? 'block' : 'none';
-        }
+            // Initial URL params (?category= & ?q=)
+            const urlParams = new URLSearchParams(window.location.search);
+            const initialCategory = urlParams.get('category');
+            if (initialCategory && categoryLabels[initialCategory]) {
+                currentCategory = initialCategory;
+                catButtons.forEach(btn => {
+                    btn.classList.toggle('active', btn.getAttribute('data-category') === currentCategory);
+                });
+                folderCards.forEach(card => {
+                    card.classList.toggle('active', card.getAttribute('data-category') === currentCategory);
+                });
+            }
 
-        searchInput.addEventListener('input', filterTools);
+            const initialQuery = urlParams.get('q');
+            if (initialQuery && searchInput) {
+                searchInput.value = initialQuery;
+            }
 
-        clearSearchBtn.addEventListener('click', () => {
-            searchInput.value = '';
-            filterTools();
-            searchInput.focus();
-        });
-
-        catButtons.forEach(btn => {
-            btn.addEventListener('click', () => {
-                catButtons.forEach(b => b.classList.remove('active'));
-                btn.classList.add('active');
-                currentCategory = btn.getAttribute('data-category');
-                filterTools();
-            });
-        });
-
-        // Support direct URL search query e.g. ?q=sip
-        const urlParams = new URLSearchParams(window.location.search);
-        const initialQuery = urlParams.get('q');
-        if (initialQuery) {
-            searchInput.value = initialQuery;
-            filterTools();
+            runFilterNow();
+        } catch (err) {
+            console.error('PanchalTools hub init guard:', err);
         }
     })();
 </script>
@@ -918,6 +1434,10 @@
 
 <!-- Social Share Buttons Widget -->
 <script src="share-buttons.js"></script>
+<script src="schema.js"></script>
+<script src="tool-embed.js" defer></script>
+<script src="coffee.js" defer></script>
+<script src="trust-badge.js" defer></script>
 
 </body>
 </html>
