@@ -1,0 +1,1718 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-MEQE82X4L0"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'G-MEQE82X4L0');
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <title>Free Text (TXT) to PDF Converter Online | Convert Plain Text & Unicode to PDF</title>
+    <meta name="description" content="Convert plain text or .txt files to formatted PDF online for free. Supports Hindi/Unicode & English, smart formatting, live page preview, line numbers, watermarks, page breaks & batch conversion. 100% private client-side tool by Panchal Tools.">
+    <meta name="keywords" content="text to pdf converter, txt to pdf online, convert text to pdf free, unicode text to pdf, hindi text to pdf, batch txt to pdf, panchal tools">
+    
+    <!-- Open Graph / Social Sharing -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Free Text (TXT) to PDF Converter Online | Panchal Tools" />
+    <meta property="og:description" content="Convert plain text or .txt files into clean, multi-page PDF documents with Unicode support, live preview, watermarks & page numbers instantly in your browser." />
+    <meta property="og:url" content="https://panchaltools.com/all-tools/pdf-tools/text-to-pdf.html" />
+    <meta property="og:image" content="https://panchaltools.com/all-tools/text-to-pdf-banner.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Free Text (TXT) to PDF Converter Online | Panchal Tools" />
+    <meta name="twitter:description" content="Convert plain text or .txt files into clean, multi-page PDF documents with Unicode support, live preview, watermarks & page numbers instantly in your browser." />
+    <meta name="twitter:image" content="https://panchaltools.com/all-tools/text-to-pdf-banner.jpg" />
+
+    <!-- PDF-Lib -->
+    <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+
+    <style>
+        * { 
+          box-sizing: border-box; 
+          font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+          -webkit-user-select: none;
+          -moz-user-select: none;
+          -ms-user-select: none;
+          user-select: none;
+        }
+
+        input, textarea, select {
+          -webkit-user-select: auto !important;
+          -moz-user-select: auto !important;
+          user-select: auto !important;
+        }
+
+        body { background: #f0f2f5; margin: 0; padding: 20px 10px; color: #2d3748; }
+        html.in-iframe-mode, html.in-iframe-mode body { padding: 8px !important; overflow-x: hidden !important; background: transparent !important; }
+
+        .main-container { max-width: 940px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; }
+
+        .card { background: #ffffff; max-width: 840px; width: 100%; padding: 24px; border-radius: 14px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); text-align: center; margin-bottom: 30px; }
+        h1 { font-size: 22px; color: #1a202c; margin-top: 0; margin-bottom: 6px; }
+        p.subtitle { color: #4a5568; font-size: 13px; margin-top: 0; margin-bottom: 18px; }
+
+        /* Non-blocking Toast Banner */
+        .toast-banner {
+            display: none;
+            margin-bottom: 14px;
+            padding: 10px 14px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            text-align: left;
+            border: 1px solid transparent;
+        }
+        .toast-banner.info { background: #ebf8ff; color: #2b6cb0; border-color: #bee3f8; }
+        .toast-banner.success { background: #f0fff4; color: #276749; border-color: #9ae6b4; }
+        .toast-banner.error { background: #fff5f5; color: #c53030; border-color: #feb2b2; }
+
+        /* Upload & Paste Workspace */
+        .upload-box {
+            border: 2px dashed #3182ce;
+            background: #ebf8ff;
+            border-radius: 12px;
+            padding: 18px 14px;
+            cursor: pointer;
+            transition: 0.2s;
+            margin-bottom: 14px;
+        }
+        .upload-box:hover, .upload-box.dragover {
+            background: #bee3f8;
+            border-color: #2b6cb0;
+        }
+        .upload-title { font-size: 14px; font-weight: 700; color: #2b6cb0; }
+        .upload-sub { font-size: 12px; color: #4a5568; margin-top: 3px; }
+
+        .editor-header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 8px;
+            text-align: left;
+        }
+        .editor-stats {
+            font-size: 12px;
+            color: #4a5568;
+            font-weight: 600;
+        }
+        .mini-btn {
+            padding: 5px 10px;
+            font-size: 12px;
+            font-weight: 600;
+            border: 1px solid #cbd5e0;
+            background: #ffffff;
+            color: #2d3748;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: 0.15s;
+        }
+        .mini-btn:hover:not(:disabled) { background: #edf2f7; }
+        .mini-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+        .mini-btn.primary-outline {
+            border-color: #90cdf4;
+            color: #2b6cb0;
+            background: #ebf8ff;
+        }
+        .mini-btn.danger-outline {
+            border-color: #feb2b2;
+            color: #c53030;
+            background: #fff5f5;
+        }
+
+        /* Find & Replace Bar */
+        .find-replace-bar {
+            display: none;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 8px;
+            padding: 8px 10px;
+            background: #f1f5f9;
+            border-radius: 8px;
+            align-items: center;
+        }
+        .find-replace-bar input {
+            padding: 6px 9px;
+            border: 1px solid #cbd5e0;
+            border-radius: 6px;
+            font-size: 12px;
+            background: #fff;
+            flex: 1;
+            min-width: 120px;
+        }
+
+        textarea#textInputArea {
+            width: 100%;
+            min-height: 220px;
+            padding: 14px;
+            border: 1px solid #cbd5e0;
+            border-radius: 10px;
+            font-size: 14px;
+            line-height: 1.6;
+            color: #1a202c;
+            background: #ffffff;
+            resize: vertical;
+            outline: none;
+            transition: 0.2s;
+        }
+        textarea#textInputArea:focus {
+            border-color: #3182ce;
+            box-shadow: 0 0 0 3px rgba(49, 130, 206, 0.14);
+        }
+
+        /* Batch File Chips */
+        .batch-bar {
+            display: none;
+            text-align: left;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 8px 12px;
+            margin-top: 10px;
+        }
+        .batch-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 6px;
+        }
+        .batch-chip-wrap {
+            display: inline-flex;
+            align-items: center;
+            border: 1px solid #cbd5e0;
+            border-radius: 16px;
+            background: #ffffff;
+            overflow: hidden;
+        }
+        .batch-chip-wrap.active {
+            border-color: #3182ce;
+            background: #3182ce;
+        }
+        .batch-chip-btn {
+            padding: 4px 8px 4px 10px;
+            font-size: 11px;
+            font-weight: 600;
+            border: none;
+            background: transparent;
+            color: #2d3748;
+            cursor: pointer;
+        }
+        .batch-chip-wrap.active .batch-chip-btn { color: #ffffff; }
+        .batch-chip-rm {
+            padding: 4px 7px;
+            font-size: 10px;
+            font-weight: 700;
+            border: none;
+            background: transparent;
+            color: #718096;
+            cursor: pointer;
+        }
+        .batch-chip-wrap.active .batch-chip-rm { color: #ebf8ff; }
+
+        /* Formatting Controls Grid */
+        .settings-panel {
+            margin-top: 16px;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 14px;
+            text-align: left;
+        }
+        .settings-title {
+            font-size: 13px;
+            font-weight: 700;
+            color: #1a202c;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+        .settings-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+        }
+        @media (max-width: 640px) {
+            .settings-grid { grid-template-columns: 1fr 1fr; }
+        }
+        @media (max-width: 420px) {
+            .settings-grid { grid-template-columns: 1fr; }
+        }
+        .ctrl-group {
+            display: flex;
+            flex-direction: column;
+        }
+        .ctrl-group label {
+            font-size: 11px;
+            font-weight: 700;
+            color: #4a5568;
+            margin-bottom: 4px;
+            text-transform: uppercase;
+        }
+        .ctrl-group select, .ctrl-group input[type="text"], .ctrl-group input[type="color"] {
+            padding: 8px 10px;
+            border: 1px solid #cbd5e0;
+            border-radius: 7px;
+            font-size: 13px;
+            background: #ffffff;
+            color: #1a202c;
+            height: 36px;
+        }
+        .ctrl-group input[type="color"] {
+            padding: 2px 4px;
+            cursor: pointer;
+        }
+
+        .checkbox-strip {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-top: 12px;
+            padding-top: 10px;
+            border-top: 1px dashed #cbd5e0;
+            font-size: 12px;
+            color: #2d3748;
+        }
+        .checkbox-strip label {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        /* Live Visual Page Preview Drawer */
+        .preview-box {
+            display: none;
+            margin-top: 14px;
+            padding: 12px;
+            background: #e2e8f0;
+            border: 1px solid #cbd5e0;
+            border-radius: 10px;
+            text-align: center;
+        }
+        .preview-toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #ffffff;
+            padding: 6px 10px;
+            border-radius: 7px;
+            margin-bottom: 10px;
+            font-size: 12px;
+        }
+        #livePdfPreviewCanvas {
+            max-width: 100%;
+            height: auto;
+            background: #ffffff;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.14);
+        }
+
+        .btn-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 16px;
+        }
+        button.btn-calc {
+            flex: 1;
+            min-width: 220px;
+            background: #3182ce;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 13px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        button.btn-calc:hover { background: #2b6cb0; }
+        button.btn-calc:disabled { background: #a0aec0; cursor: not-allowed; }
+
+        button.btn-secondary {
+            background: #4a5568;
+            color: #ffffff;
+            border: none;
+            border-radius: 8px;
+            padding: 13px 16px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        button.btn-secondary:hover { background: #2d3748; }
+
+        #result {
+            display: none;
+            margin-top: 18px;
+            padding: 16px;
+            background: #ebf8ff;
+            border: 1px solid #bee3f8;
+            border-radius: 10px;
+            text-align: left;
+        }
+        .res-title { font-size: 14px; color: #2b6cb0; font-weight: bold; margin-bottom: 6px; }
+        .res-value { font-size: 13px; color: #2d3748; line-height: 1.5; }
+
+        .btn-download {
+            display: inline-block;
+            width: 100%;
+            text-align: center;
+            background: #38a169;
+            color: #ffffff;
+            text-decoration: none;
+            padding: 12px;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 15px;
+            margin-top: 10px;
+            transition: 0.2s;
+        }
+        .btn-download:hover { background: #2f855a; }
+
+        .seo-text { text-align: left; font-size: 12px; color: #718096; margin-top: 25px; border-top: 1px solid #edf2f7; padding-top: 15px; }
+
+        .content-section { width: 100%; padding: 24px; border-radius: 12px; background: #ffffff; border: 1px solid #e2e8f0; line-height: 1.7; box-shadow: 0 2px 8px rgba(0,0,0,0.04); margin-bottom: 30px; }
+        .content-section h2 { font-size: 1.3rem; margin-top: 0; color: #1a202c; }
+        .content-section h3 { font-size: 1.1rem; margin-top: 22px; color: #2b6cb0; }
+        .content-section ol { padding-left: 20px; }
+        .faq-item { margin-bottom: 15px; }
+        .faq-item strong { color: #2d3748; }
+
+        footer { width: 100%; text-align: center; padding: 25px 15px; border-top: 1px solid #e0e0e0; background-color: #f8f9fa; font-family: Arial, sans-serif; font-size: 14px; line-height: 1.8; }
+
+        /* Social Share Buttons Styles */
+        .social-share-wrap {
+            margin-top: 16px;
+            padding-top: 14px;
+            border-top: 1px solid #edf2f7;
+        }
+        .social-share-title {
+            font-size: 13px;
+            font-weight: 700;
+            color: #4a5568;
+            margin-bottom: 10px;
+            text-align: left;
+        }
+        .social-share-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .share-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 7px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            color: #ffffff;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            transition: opacity 0.2s ease, transform 0.1s ease;
+        }
+        .share-btn:hover {
+            opacity: 0.9;
+            transform: translateY(-1px);
+        }
+        .share-whatsapp { background-color: #25D366; }
+        .share-facebook { background-color: #1877F2; }
+        .share-twitter { background-color: #000000; }
+        .share-telegram { background-color: #229ED9; }
+        .share-linkedin { background-color: #0A66C2; }
+        .share-copy { background-color: #4B5563; }
+
+        /* === iFrame Clean Mode === */
+        .in-iframe-mode body {
+          background: transparent !important;
+          padding: 8px !important;
+          margin: 0 !important;
+        }
+        .in-iframe-mode .main-container {
+          max-width: 100% !important;
+          width: 100% !important;
+        }
+        .in-iframe-mode .card {
+          box-shadow: none !important;
+          border: 1px solid #e2e8f0 !important;
+          max-width: 100% !important;
+          margin-bottom: 0 !important;
+          padding: 16px !important;
+        }
+        .in-iframe-mode .content-section,
+        .in-iframe-mode footer,
+        .in-iframe-mode .container,
+        .in-iframe-mode .social-share-wrap,
+        .in-iframe-mode #auto-embed-generator {
+          display: none !important;
+        }
+    </style>
+</head>
+<body> 
+
+<div class="main-container">
+
+    <div class="card">
+        <h1>Text (TXT) to PDF Converter</h1>
+        <p class="subtitle">Convert plain text, notes, code, or .txt files (English & Hindi/Unicode) with live page preview, line numbers, watermarks & page breaks — 100% private</p>
+
+        <div class="toast-banner" id="toastBanner" role="status"></div>
+
+        <!-- Upload .TXT File Box -->
+        <div class="upload-box" id="dropZone" onclick="document.getElementById('txtFileInput').click()">
+            <div class="upload-title">📂 Click or Drag & Drop .TXT / .LOG / .CSV / .MD File(s) Here</div>
+            <div class="upload-sub">Or type / paste your text directly in the editor box below • Zero server upload</div>
+            <input type="file" id="txtFileInput" accept=".txt,.text,.log,.md,.csv,text/plain" multiple style="display:none;">
+        </div>
+
+        <!-- Loaded Files Batch Strip -->
+        <div class="batch-bar" id="batchBar">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;">
+                <strong style="font-size:12px;color:#1e293b;">📚 Loaded Text Files (<span id="loadedFilesCount">0</span>):</strong>
+                <button type="button" class="mini-btn primary-outline" onclick="mergeAllLoadedFilesIntoEditor()">🔗 Merge All into Editor</button>
+            </div>
+            <div class="batch-chips" id="batchChips"></div>
+        </div>
+
+        <!-- Text Editor Header & Actions -->
+        <div class="editor-header" style="margin-top:12px;">
+            <div class="editor-stats" id="liveTextStats">0 Words • 0 Chars • 1 Line • ~1 Min Read • ~1 Page</div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                <button type="button" class="mini-btn" id="undoTextBtn" onclick="undoTextSnapshot()" disabled title="Undo last text edit">↩ Undo</button>
+                <button type="button" class="mini-btn" onclick="toggleFindReplaceBar()">🔍 Find & Replace</button>
+                <button type="button" class="mini-btn" onclick="pasteFromClipboard()">📋 Paste</button>
+                <button type="button" class="mini-btn" onclick="cleanExtraBlankLines()">🧹 Clean Spaces</button>
+                <button type="button" class="mini-btn" onclick="insertSampleText()">✨ Sample</button>
+                <button type="button" class="mini-btn danger-outline" onclick="clearTextEditor()">🗑️ Clear</button>
+            </div>
+        </div>
+
+        <!-- Find & Replace Bar -->
+        <div class="find-replace-bar" id="findReplaceBar">
+            <input type="text" id="findTextInput" placeholder="Find text...">
+            <input type="text" id="replaceTextInput" placeholder="Replace with...">
+            <button type="button" class="mini-btn primary-outline" onclick="replaceAllInEditor()">Replace All</button>
+            <button type="button" class="mini-btn" onclick="toggleFindReplaceBar(false)">✕</button>
+        </div>
+
+        <textarea id="textInputArea" placeholder="Type or paste your text here... Tip: Use ---PAGEBREAK--- on a new line to force a page break, or === Title === for a section header." oninput="handleEditorInput()"></textarea>
+
+        <!-- PDF Layout & Typography Settings -->
+        <div class="settings-panel">
+            <div class="settings-title">
+                <span>⚙️ PDF Page & Typography Settings</span>
+                <button type="button" class="mini-btn primary-outline" onclick="toggleLivePagePreview()">👁 Live Page Preview</button>
+            </div>
+            <div class="settings-grid">
+                <div class="ctrl-group">
+                    <label for="pageSizeSelect">Page Size</label>
+                    <select id="pageSizeSelect" onchange="onSettingsChanged()">
+                        <option value="A4" selected>A4 (210 × 297 mm)</option>
+                        <option value="Letter">Letter (8.5 × 11 in)</option>
+                        <option value="Legal">Legal (8.5 × 14 in)</option>
+                        <option value="A5">A5 (148 × 210 mm)</option>
+                    </select>
+                </div>
+
+                <div class="ctrl-group">
+                    <label for="orientationSelect">Orientation</label>
+                    <select id="orientationSelect" onchange="onSettingsChanged()">
+                        <option value="portrait" selected>Portrait (Vertical)</option>
+                        <option value="landscape">Landscape (Horizontal)</option>
+                    </select>
+                </div>
+
+                <div class="ctrl-group">
+                    <label for="fontFamilySelect">Font Style</label>
+                    <select id="fontFamilySelect" onchange="onSettingsChanged()">
+                        <option value="Helvetica" selected>Helvetica / Sans-Serif</option>
+                        <option value="TimesRoman">Times Roman / Serif</option>
+                        <option value="Courier">Courier / Monospace (Code)</option>
+                        <option value="UnicodeAuto">Unicode / Hindi Smart Render</option>
+                    </select>
+                </div>
+
+                <div class="ctrl-group">
+                    <label for="fontSizeSelect">Font Size</label>
+                    <select id="fontSizeSelect" onchange="onSettingsChanged()">
+                        <option value="9">9 pt (Compact)</option>
+                        <option value="10">10 pt (Small)</option>
+                        <option value="11">11 pt (Standard)</option>
+                        <option value="12" selected>12 pt (Readable)</option>
+                        <option value="14">14 pt (Large)</option>
+                        <option value="16">16 pt (Extra Large)</option>
+                    </select>
+                </div>
+
+                <div class="ctrl-group">
+                    <label for="lineHeightSelect">Line Spacing</label>
+                    <select id="lineHeightSelect" onchange="onSettingsChanged()">
+                        <option value="1.2">Tight (1.2x)</option>
+                        <option value="1.45" selected>Normal (1.45x)</option>
+                        <option value="1.75">Relaxed (1.75x)</option>
+                        <option value="2.0">Double (2.0x)</option>
+                    </select>
+                </div>
+
+                <div class="ctrl-group">
+                    <label for="marginSelect">Page Margins</label>
+                    <select id="marginSelect" onchange="onSettingsChanged()">
+                        <option value="28">Narrow (10 mm)</option>
+                        <option value="45" selected>Normal (16 mm)</option>
+                        <option value="65">Wide (23 mm)</option>
+                    </select>
+                </div>
+
+                <div class="ctrl-group">
+                    <label for="textAlignSelect">Text Alignment</label>
+                    <select id="textAlignSelect" onchange="onSettingsChanged()">
+                        <option value="left" selected>Left Aligned</option>
+                        <option value="center">Center Aligned</option>
+                        <option value="right">Right Aligned</option>
+                    </select>
+                </div>
+
+                <div class="ctrl-group">
+                    <label for="textColorInput">Text Color</label>
+                    <input type="color" id="textColorInput" value="#1a202c" onchange="onSettingsChanged()">
+                </div>
+
+                <div class="ctrl-group">
+                    <label for="bgColorInput">Page Background</label>
+                    <input type="color" id="bgColorInput" value="#ffffff" onchange="onSettingsChanged()">
+                </div>
+
+                <div class="ctrl-group">
+                    <label for="headerTitleInput">Header Title (Optional)</label>
+                    <input type="text" id="headerTitleInput" placeholder="e.g. Notes / Document Title" oninput="onSettingsChanged()">
+                </div>
+
+                <div class="ctrl-group">
+                    <label for="watermarkInput">Watermark Text (Optional)</label>
+                    <input type="text" id="watermarkInput" placeholder="e.g. DRAFT / CONFIDENTIAL" oninput="onSettingsChanged()">
+                </div>
+
+                <div class="ctrl-group">
+                    <label for="outputFileNameInput">Output PDF File Name</label>
+                    <input type="text" id="outputFileNameInput" value="text-document" placeholder="text-document">
+                </div>
+            </div>
+
+            <div class="checkbox-strip">
+                <label>
+                    <input type="checkbox" id="addPageNumbersCheck" checked onchange="onSettingsChanged()">
+                    <span>Page Numbers (Page X of Y)</span>
+                </label>
+                <label>
+                    <input type="checkbox" id="addDateFooterCheck" onchange="onSettingsChanged()">
+                    <span>Date Stamp in Footer</span>
+                </label>
+                <label>
+                    <input type="checkbox" id="addPageBorderCheck" onchange="onSettingsChanged()">
+                    <span>Subtle Page Border</span>
+                </label>
+                <label>
+                    <input type="checkbox" id="addLineNumbersCheck" onchange="onSettingsChanged()">
+                    <span>Line Numbers</span>
+                </label>
+                <label>
+                    <input type="checkbox" id="expandTabsCheck" checked onchange="onSettingsChanged()">
+                    <span>Expand Tabs (4 Spaces)</span>
+                </label>
+            </div>
+        </div>
+
+        <!-- Live Visual Page Preview -->
+        <div class="preview-box" id="previewBox">
+            <div class="preview-toolbar">
+                <div style="display:flex;align-items:center;gap:6px;">
+                    <button type="button" class="mini-btn" id="prevPreviewBtn" onclick="stepPreviewPage(-1)">◀ Prev</button>
+                    <strong id="previewPageCounter">Page 1 of 1</strong>
+                    <button type="button" class="mini-btn" id="nextPreviewBtn" onclick="stepPreviewPage(1)">Next ▶</button>
+                </div>
+                <button type="button" class="mini-btn" onclick="toggleLivePagePreview(false)">✕ Hide Preview</button>
+            </div>
+            <canvas id="livePdfPreviewCanvas"></canvas>
+        </div>
+
+        <div class="btn-row">
+            <button type="button" class="btn-calc" id="convertBtn" onclick="convertTextToPdf()">📄 Convert Text to PDF Now</button>
+            <button type="button" class="btn-secondary" id="batchConvertBtn" onclick="convertAllLoadedFilesToPdf()" style="display:none;">⚡ Convert All Loaded .TXT Files</button>
+        </div>
+
+        <!-- Output Result -->
+        <div id="result">
+            <div class="res-title">✅ PDF Generated Successfully!</div>
+            <div class="res-value" id="pdfResultSummary">Your text has been converted into a multi-page PDF document.</div>
+            <div id="downloadLinksWrap"></div>
+        </div>
+
+        <!-- Comprehensive Social Share Buttons -->
+        <div class="social-share-wrap" id="socialShareSection">
+            <div class="social-share-title">🔗 Share this tool:</div>
+            <div class="social-share-buttons">
+                <a href="#" class="share-btn share-whatsapp" onclick="shareToPlatform('whatsapp'); return false;">💬 WhatsApp</a>
+                <a href="#" class="share-btn share-facebook" onclick="shareToPlatform('facebook'); return false;">📘 Facebook</a>
+                <a href="#" class="share-btn share-twitter" onclick="shareToPlatform('twitter'); return false;">✖ Twitter / X</a>
+                <a href="#" class="share-btn share-telegram" onclick="shareToPlatform('telegram'); return false;">✈ Telegram</a>
+                <a href="#" class="share-btn share-linkedin" onclick="shareToPlatform('linkedin'); return false;">💼 LinkedIn</a>
+                <button class="share-btn share-copy" onclick="copyPageLink(this);">📋 Copy Link</button>
+            </div>
+        </div>
+
+        <div class="seo-text">
+            <strong>Key Features:</strong>
+            <ul>
+                <li>Live multi-page visual preview before export with manual <code>---PAGEBREAK---</code> support</li>
+                <li>Automatic smart Unicode/Hindi rendering alongside crisp vector English typography</li>
+                <li>Optional diagonal watermarks, line numbers, tab expansion, headers & page numbering</li>
+                <li>100% client-side execution — strict filename sanitization, safe DOM handling & zero server upload</li>
+            </ul>
+        </div>
+
+        <!-- Automatic "Copy Embed Code" Box -->
+        <div id="auto-embed-generator"></div>
+    </div> 
+
+    <!-- SEO Content Section -->
+    <section class="content-section">
+        <h2>Online Text (TXT) to PDF Converter — Panchal Tools</h2>
+        <p>The free Text (TXT) to PDF Converter by Panchal Tools converts plain text, study notes, scripts, logs, and <code>.txt</code> files into neatly formatted, multi-page PDF documents directly inside your web browser—supporting both fast vector Latin typography and Unicode/Hindi text rendering, live page preview, watermarks, and batch conversion.</p>
+        
+        <h3>How to Convert Text to PDF Online</h3>
+        <ol>
+            <li><strong>Type, Paste, or Upload .TXT:</strong> Enter or paste your text in the editor box, or drag and drop one or more text files.</li>
+            <li><strong>Customize Layout & Preview:</strong> Choose paper size, orientation, margins, font, colors, watermark, or line numbers, and inspect the live preview.</li>
+            <li><strong>Convert & Download:</strong> Click "Convert Text to PDF Now" (or batch convert all loaded files) and download your PDF immediately.</li>
+        </ol>
+
+        <h3>Frequently Asked Questions (FAQs)</h3>
+        
+        <div class="faq-item">
+            <p><strong>1. Does this converter support Hindi or non-English Unicode text?</strong><br>
+            Yes! When Hindi, Devanagari, or other non-Latin characters are detected (or when Unicode Smart Render is chosen), the tool renders crisp text pages automatically.</p>
+        </div>
+
+        <div class="faq-item">
+            <p><strong>2. How can I force a manual page break in my text?</strong><br>
+            Simply put <code>---PAGEBREAK---</code> on its own line wherever you want a new page to start.</p>
+        </div>
+
+        <div class="faq-item">
+            <p><strong>3. Is my text uploaded to any server?</strong><br>
+            No. Everything runs 100% locally inside your web browser with zero server uploads.</p>
+        </div>
+
+        <div class="faq-item">
+            <p><strong>4. Can I add a watermark or line numbers?</strong><br>
+            Yes! Enter watermark text in the settings panel or check "Line Numbers" for code, notes, and logs.</p>
+        </div>
+
+        <div class="faq-item">
+            <p><strong>5. Is this Text to PDF converter completely free?</strong><br>
+            Yes, it is completely free on Panchal Tools with no watermarks or registration required.</p>
+        </div>
+    </section>
+
+</div>
+
+<footer style="text-align: center; padding: 25px 15px; border-top: 1px solid #e0e0e0; margin-top: 30px; background-color: #f8f9fa; font-family: Arial, sans-serif; font-size: 14px; line-height: 1.8;">
+    <p style="margin: 0 0 10px 0; color: #555;">
+        &copy; 2026 <strong>Panchal Tools</strong>. All rights reserved.
+    </p>
+    <p style="margin: 0;">
+        <a href="../index.html" style="color: #007bff; text-decoration: none; margin: 0 8px;">Home</a> | 
+        <a href="../about.html" style="color: #007bff; text-decoration: none; margin: 0 8px;">About Us</a> | 
+        <a href="../contact.html" style="color: #007bff; text-decoration: none; margin: 0 8px;">Contact Us</a> | 
+        <a href="../privacy-policy.html" style="color: #007bff; text-decoration: none; margin: 0 8px;">Privacy Policy</a> | 
+        <a href="../terms.html" style="color: #007bff; text-decoration: none; margin: 0 8px;">Terms & Conditions</a>
+    </p>
+</footer>
+
+<script>
+    (function() {
+        let loadedTextFiles = [];
+        let activeFileIdx = -1;
+        let generatedBlobUrls = [];
+        let undoHistory = [];
+        let previewPageNum = 1;
+        let previewVisible = false;
+        let lastPreviewCanvases = [];
+
+        const dropZone = document.getElementById('dropZone');
+        const txtFileInput = document.getElementById('txtFileInput');
+        const textArea = document.getElementById('textInputArea');
+
+        dropZone.addEventListener('dragover', (e) => {
+            if (e.cancelable) e.preventDefault();
+            dropZone.classList.add('dragover');
+        });
+        dropZone.addEventListener('dragleave', () => dropZone.classList.remove('dragover'));
+        dropZone.addEventListener('drop', (e) => {
+            if (e.cancelable) e.preventDefault();
+            dropZone.classList.remove('dragover');
+            if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length) {
+                handleTextFilesUpload(Array.from(e.dataTransfer.files));
+            }
+        });
+
+        txtFileInput.addEventListener('change', (e) => {
+            if (e.target.files && e.target.files.length) {
+                handleTextFilesUpload(Array.from(e.target.files));
+                txtFileInput.value = '';
+            }
+        });
+
+        function showToast(msg, type = 'info') {
+            const banner = document.getElementById('toastBanner');
+            if (!banner) return;
+            banner.textContent = msg;
+            banner.className = `toast-banner ${type}`;
+            banner.style.display = 'block';
+            clearTimeout(showToast._t);
+            showToast._t = setTimeout(() => { banner.style.display = 'none'; }, 3800);
+        }
+
+        function sanitizeFileName(rawName, fallback = 'text-document') {
+            const cleaned = String(rawName || '')
+                .replace(/\.pdf$/i, '')
+                .replace(/[\\/:*?"<>|]/g, '_')
+                .replace(/\.\./g, '_')
+                .replace(/[^a-zA-Z0-9._-]/g, '_')
+                .replace(/^_+|_+$/g, '');
+            return cleaned || fallback;
+        }
+
+        function sanitizeHexColor(hex, fallback) {
+            return /^#[0-9a-fA-F]{6}$/.test(String(hex || '')) ? hex : fallback;
+        }
+
+        function pushUndoSnapshot(prevVal) {
+            if (typeof prevVal !== 'string') return;
+            if (undoHistory.length && undoHistory[undoHistory.length - 1] === prevVal) return;
+            undoHistory.push(prevVal);
+            if (undoHistory.length > 25) undoHistory.shift();
+            document.getElementById('undoTextBtn').disabled = false;
+        }
+
+        function undoTextSnapshot() {
+            if (!undoHistory.length) return;
+            const prev = undoHistory.pop();
+            textArea.value = prev;
+            document.getElementById('undoTextBtn').disabled = undoHistory.length === 0;
+            onSettingsChanged();
+            showToast('Reverted to previous text state.', 'info');
+        }
+
+        function handleEditorInput() {
+            updateLiveStats();
+            if (previewVisible) {
+                clearTimeout(handleEditorInput._pt);
+                handleEditorInput._pt = setTimeout(renderLivePreviewPages, 250);
+            }
+        }
+
+        function onSettingsChanged() {
+            updateLiveStats();
+            if (previewVisible) {
+                clearTimeout(onSettingsChanged._pt);
+                onSettingsChanged._pt = setTimeout(renderLivePreviewPages, 200);
+            }
+        }
+
+        async function handleTextFilesUpload(files) {
+            let added = 0;
+            for (const file of files) {
+                try {
+                    if (file.size > 25 * 1024 * 1024) {
+                        showToast(`Skipped "${file.name}" (exceeds 25 MB browser limit).`, 'error');
+                        continue;
+                    }
+                    let rawText = await file.text();
+                    rawText = rawText.replace(/^\uFEFF/, '').replace(/\r\n/g, '\n');
+                    const baseName = sanitizeFileName(file.name.replace(/\.[^/.]+$/, ''), 'document');
+                    loadedTextFiles.push({
+                        name: file.name,
+                        baseName,
+                        content: rawText
+                    });
+                    added++;
+                } catch (err) {
+                    console.error(err);
+                    showToast(`Could not read file "${file.name}".`, 'error');
+                }
+            }
+
+            if (added > 0) {
+                pushUndoSnapshot(textArea.value);
+                activeFileIdx = loadedTextFiles.length - 1;
+                const activeDoc = loadedTextFiles[activeFileIdx];
+                textArea.value = activeDoc.content;
+                document.getElementById('outputFileNameInput').value = activeDoc.baseName;
+                renderBatchFilesBar();
+                onSettingsChanged();
+                showToast(`Loaded ${added} text file(s).`, 'success');
+            }
+        }
+
+        function renderBatchFilesBar() {
+            const bar = document.getElementById('batchBar');
+            const chips = document.getElementById('batchChips');
+            const batchBtn = document.getElementById('batchConvertBtn');
+
+            document.getElementById('loadedFilesCount').textContent = String(loadedTextFiles.length);
+            bar.style.display = loadedTextFiles.length > 0 ? 'block' : 'none';
+            batchBtn.style.display = loadedTextFiles.length > 1 ? 'inline-block' : 'none';
+
+            chips.innerHTML = '';
+            loadedTextFiles.forEach((f, idx) => {
+                const wrap = document.createElement('div');
+                wrap.className = 'batch-chip-wrap' + (idx === activeFileIdx ? ' active' : '');
+
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'batch-chip-btn';
+                btn.textContent = `${idx + 1}. ${f.name}`;
+                btn.onclick = () => {
+                    if (activeFileIdx >= 0 && loadedTextFiles[activeFileIdx]) {
+                        loadedTextFiles[activeFileIdx].content = textArea.value;
+                    }
+                    activeFileIdx = idx;
+                    textArea.value = f.content;
+                    document.getElementById('outputFileNameInput').value = f.baseName;
+                    renderBatchFilesBar();
+                    onSettingsChanged();
+                };
+
+                const rm = document.createElement('button');
+                rm.type = 'button';
+                rm.className = 'batch-chip-rm';
+                rm.title = 'Remove file';
+                rm.textContent = '✕';
+                rm.onclick = (e) => {
+                    e.stopPropagation();
+                    loadedTextFiles.splice(idx, 1);
+                    if (!loadedTextFiles.length) {
+                        activeFileIdx = -1;
+                    } else if (activeFileIdx >= loadedTextFiles.length) {
+                        activeFileIdx = loadedTextFiles.length - 1;
+                        textArea.value = loadedTextFiles[activeFileIdx].content;
+                    }
+                    renderBatchFilesBar();
+                    onSettingsChanged();
+                };
+
+                wrap.appendChild(btn);
+                wrap.appendChild(rm);
+                chips.appendChild(wrap);
+            });
+        }
+
+        function mergeAllLoadedFilesIntoEditor() {
+            if (!loadedTextFiles.length) return;
+            pushUndoSnapshot(textArea.value);
+            const merged = loadedTextFiles
+                .map(f => `=== ${f.name} ===\n\n${f.content.trim()}`)
+                .join('\n\n---PAGEBREAK---\n\n');
+            textArea.value = merged;
+            document.getElementById('outputFileNameInput').value = 'merged-text-documents';
+            onSettingsChanged();
+            showToast(`Merged ${loadedTextFiles.length} files with page breaks.`, 'success');
+        }
+
+        function toggleFindReplaceBar(forceState) {
+            const bar = document.getElementById('findReplaceBar');
+            const show = typeof forceState === 'boolean' ? forceState : (bar.style.display !== 'flex');
+            bar.style.display = show ? 'flex' : 'none';
+            if (show) document.getElementById('findTextInput').focus();
+        }
+
+        function replaceAllInEditor() {
+            const findVal = document.getElementById('findTextInput').value;
+            const repVal = document.getElementById('replaceTextInput').value;
+            if (!findVal) {
+                showToast('Enter text to find.', 'error');
+                return;
+            }
+            pushUndoSnapshot(textArea.value);
+            const parts = textArea.value.split(findVal);
+            const count = parts.length - 1;
+            if (count === 0) {
+                showToast('No matching text found.', 'info');
+                return;
+            }
+            textArea.value = parts.join(repVal);
+            onSettingsChanged();
+            showToast(`Replaced ${count} occurrence(s).`, 'success');
+        }
+
+        async function pasteFromClipboard() {
+            try {
+                const clip = await navigator.clipboard.readText();
+                if (!clip) {
+                    showToast('Clipboard is empty.', 'info');
+                    return;
+                }
+                pushUndoSnapshot(textArea.value);
+                textArea.value = textArea.value ? (textArea.value + '\n' + clip) : clip;
+                onSettingsChanged();
+                showToast('Pasted text from clipboard.', 'success');
+            } catch (e) {
+                showToast('Clipboard blocked by browser. Use Ctrl+V / Paste directly.', 'error');
+            }
+        }
+
+        function cleanExtraBlankLines() {
+            if (!textArea.value) return;
+            pushUndoSnapshot(textArea.value);
+            textArea.value = textArea.value
+                .replace(/\r\n/g, '\n')
+                .replace(/[ \t]+\n/g, '\n')
+                .replace(/\n{3,}/g, '\n\n')
+                .trim();
+            onSettingsChanged();
+            showToast('Cleaned extra blank lines and trailing spaces.', 'success');
+        }
+
+        function insertSampleText() {
+            pushUndoSnapshot(textArea.value);
+            const sample = [
+                '=== DOCUMENT OVERVIEW ===',
+                'Date: ' + new Date().toLocaleDateString('en-GB'),
+                '',
+                'This document was converted locally inside your browser using Panchal Tools.',
+                '- Supports multi-page layout with A4, Letter, Legal & A5 sizes',
+                '- Supports English vector text as well as Hindi/Unicode smart rendering',
+                '- Supports optional watermarks, line numbers, headers & page breaks',
+                '',
+                '---PAGEBREAK---',
+                '=== SECTION 2: NOTES ===',
+                'Everything runs privately on your device with zero server uploads.'
+            ].join('\n');
+            textArea.value = sample;
+            if (!document.getElementById('headerTitleInput').value.trim()) {
+                document.getElementById('headerTitleInput').value = 'Panchal Tools — Text to PDF';
+            }
+            onSettingsChanged();
+        }
+
+        function clearTextEditor() {
+            pushUndoSnapshot(textArea.value);
+            textArea.value = '';
+            loadedTextFiles = [];
+            activeFileIdx = -1;
+            renderBatchFilesBar();
+            document.getElementById('result').style.display = 'none';
+            onSettingsChanged();
+        }
+
+        function getPageDimensionsPt(sizeKey, orientation) {
+            const map = {
+                A4: [595.28, 841.89],
+                Letter: [612.0, 792.0],
+                Legal: [612.0, 1008.0],
+                A5: [419.53, 595.28]
+            };
+            let [w, h] = map[sizeKey] || map.A4;
+            if (orientation === 'landscape') {
+                [w, h] = [h, w];
+            }
+            return { width: w, height: h };
+        }
+
+        function updateLiveStats() {
+            const text = textArea.value || '';
+            const trimmed = text.trim();
+            const words = trimmed ? trimmed.split(/\s+/).filter(Boolean).length : 0;
+            const chars = text.length;
+            const lines = text ? text.split(/\r?\n/).length : 1;
+            const readMins = Math.max(1, Math.ceil(words / 200));
+
+            const sizeKey = document.getElementById('pageSizeSelect').value;
+            const orient = document.getElementById('orientationSelect').value;
+            const fontSize = parseFloat(document.getElementById('fontSizeSelect').value) || 12;
+            const lineHeightMult = parseFloat(document.getElementById('lineHeightSelect').value) || 1.45;
+            const margin = parseFloat(document.getElementById('marginSelect').value) || 45;
+
+            const { width, height } = getPageDimensionsPt(sizeKey, orient);
+            const usableW = Math.max(100, width - margin * 2);
+            const usableH = Math.max(100, height - margin * 2 - 36);
+            const approxCharsPerLine = Math.max(15, Math.floor(usableW / (fontSize * 0.54)));
+            const linesPerPage = Math.max(5, Math.floor(usableH / (fontSize * lineHeightMult)));
+
+            let estTotalLines = 0;
+            text.split(/\r?\n/).forEach(l => {
+                if (l.trim() === '---PAGEBREAK---') {
+                    estTotalLines += linesPerPage;
+                } else {
+                    estTotalLines += Math.max(1, Math.ceil(l.length / approxCharsPerLine));
+                }
+            });
+            const estPages = Math.max(1, Math.ceil(estTotalLines / linesPerPage));
+
+            document.getElementById('liveTextStats').textContent =
+                `${words.toLocaleString('en-US')} Words • ${chars.toLocaleString('en-US')} Chars • ${lines.toLocaleString('en-US')} Lines • ~${readMins} Min Read • ~${estPages} Page(s)`;
+        }
+
+        function hexToRgbNormalized(hex) {
+            const safeHex = sanitizeHexColor(hex, '#1a202c').replace('#', '');
+            const num = parseInt(safeHex, 16);
+            return {
+                r: ((num >> 16) & 255) / 255,
+                g: ((num >> 8) & 255) / 255,
+                b: (num & 255) / 255
+            };
+        }
+
+        function hasNonWinAnsiChars(str) {
+            return /[^\x09\x0A\x0D\x20-\x7E\xA0-\xFF]/.test(str);
+        }
+
+        // Intelligent line preparation with tab expansion, line numbers & explicit page breaks
+        function prepareStructuredLines(rawText, opts, maxWidth, measureFn) {
+            let normalized = rawText.replace(/\r\n/g, '\n');
+            if (opts.expandTabs) {
+                normalized = normalized.replace(/\t/g, '    ');
+            }
+
+            const rawLines = normalized.split('\n');
+            const pagesChunks = [[]];
+            let lineCounter = 0;
+
+            for (const rawLine of rawLines) {
+                if (rawLine.trim() === '---PAGEBREAK---') {
+                    pagesChunks.push([]);
+                    continue;
+                }
+                lineCounter++;
+                const prefix = opts.addLineNumbers ? `${String(lineCounter).padStart(3, ' ')} | ` : '';
+                const fullLine = prefix + rawLine;
+
+                if (fullLine.length === 0) {
+                    pagesChunks[pagesChunks.length - 1].push('');
+                    continue;
+                }
+
+                const tokens = fullLine.split(/(\s+)/);
+                let currentLine = '';
+                const targetBucket = pagesChunks[pagesChunks.length - 1];
+
+                for (const token of tokens) {
+                    if (!token) continue;
+                    const candidate = currentLine + token;
+                    if (measureFn(candidate) <= maxWidth) {
+                        currentLine = candidate;
+                    } else {
+                        if (currentLine.trim().length > 0) {
+                            targetBucket.push(currentLine.replace(/\s+$/, ''));
+                            currentLine = token.replace(/^\s+/, '');
+                        } else {
+                            currentLine = token;
+                        }
+                        while (currentLine.length > 1 && measureFn(currentLine) > maxWidth) {
+                            let cut = currentLine.length - 1;
+                            while (cut > 1 && measureFn(currentLine.slice(0, cut)) > maxWidth) {
+                                cut--;
+                            }
+                            targetBucket.push(currentLine.slice(0, cut));
+                            currentLine = currentLine.slice(cut);
+                        }
+                    }
+                }
+                targetBucket.push(currentLine.replace(/\s+$/, ''));
+            }
+
+            // Paginate each chunk according to linesPerPage
+            const finalPages = [];
+            for (const chunk of pagesChunks) {
+                if (!chunk.length) {
+                    finalPages.push([]);
+                    continue;
+                }
+                for (let i = 0; i < chunk.length; i += opts.linesPerPage) {
+                    finalPages.push(chunk.slice(i, i + opts.linesPerPage));
+                }
+            }
+            return finalPages.length ? finalPages : [[]];
+        }
+
+        function computeLayoutMetrics(opts) {
+            const { width: pageW, height: pageH } = getPageDimensionsPt(opts.pageSize, opts.orientation);
+            const margin = opts.margin;
+            const fontSize = opts.fontSize;
+            const lineHeight = fontSize * opts.lineHeight;
+            const topOffset = opts.headerTitle ? margin + 22 : margin;
+            const bottomOffset = (opts.addPageNumbers || opts.addDateFooter) ? margin + 20 : margin;
+            const usableW = Math.max(80, pageW - margin * 2);
+            const usableH = Math.max(60, pageH - topOffset - bottomOffset);
+            const linesPerPage = Math.max(1, Math.floor(usableH / lineHeight));
+            return { pageW, pageH, margin, fontSize, lineHeight, topOffset, bottomOffset, usableW, linesPerPage };
+        }
+
+        async function buildVectorPdfBytes(textContent, opts) {
+            const { PDFDocument, StandardFonts, rgb, degrees } = PDFLib;
+            const pdfDoc = await PDFDocument.create();
+            pdfDoc.setCreator('Panchal Tools Text to PDF Converter');
+            pdfDoc.setProducer('Panchal Tools Client Engine');
+            if (opts.headerTitle) pdfDoc.setTitle(opts.headerTitle);
+
+            const fontMap = {
+                Helvetica: StandardFonts.Helvetica,
+                TimesRoman: StandardFonts.TimesRoman,
+                Courier: StandardFonts.Courier
+            };
+            const chosenFont = await pdfDoc.embedFont(fontMap[opts.fontFamily] || StandardFonts.Helvetica);
+            const boldFont = await pdfDoc.embedFont(StandardFonts.HelveticaBold);
+
+            const m = computeLayoutMetrics(opts);
+            const pagesLines = prepareStructuredLines(
+                textContent,
+                { ...opts, linesPerPage: m.linesPerPage },
+                m.usableW,
+                (s) => chosenFont.widthOfTextAtSize(s, m.fontSize)
+            );
+
+            const totalPages = pagesLines.length;
+            const txtRgb = hexToRgbNormalized(opts.textColor);
+            const bgRgb = hexToRgbNormalized(opts.bgColor);
+            const textColorObj = rgb(txtRgb.r, txtRgb.g, txtRgb.b);
+            const bgColorObj = rgb(bgRgb.r, bgRgb.g, bgRgb.b);
+            const mutedColorObj = rgb(0.45, 0.5, 0.56);
+            const watermarkColorObj = rgb(0.75, 0.78, 0.82);
+            const todayStr = new Date().toLocaleDateString('en-GB');
+
+            for (let p = 0; p < totalPages; p++) {
+                const page = pdfDoc.addPage([m.pageW, m.pageH]);
+
+                if (opts.bgColor.toLowerCase() !== '#ffffff') {
+                    page.drawRectangle({ x: 0, y: 0, width: m.pageW, height: m.pageH, color: bgColorObj });
+                }
+
+                if (opts.watermarkText) {
+                    page.drawText(opts.watermarkText, {
+                        x: m.pageW * 0.22,
+                        y: m.pageH * 0.42,
+                        size: Math.min(44, Math.max(22, m.pageW * 0.065)),
+                        font: boldFont,
+                        color: watermarkColorObj,
+                        opacity: 0.25,
+                        rotate: degrees(32)
+                    });
+                }
+
+                if (opts.addPageBorder) {
+                    page.drawRectangle({
+                        x: m.margin * 0.65,
+                        y: m.margin * 0.65,
+                        width: m.pageW - m.margin * 1.3,
+                        height: m.pageH - m.margin * 1.3,
+                        borderColor: rgb(0.75, 0.8, 0.86),
+                        borderWidth: 0.8
+                    });
+                }
+
+                if (opts.headerTitle) {
+                    page.drawText(opts.headerTitle, {
+                        x: m.margin,
+                        y: m.pageH - m.margin - 6,
+                        size: 10,
+                        font: boldFont,
+                        color: mutedColorObj
+                    });
+                    page.drawLine({
+                        start: { x: m.margin, y: m.pageH - m.margin - 12 },
+                        end: { x: m.pageW - m.margin, y: m.pageH - m.margin - 12 },
+                        thickness: 0.6,
+                        color: rgb(0.82, 0.85, 0.9)
+                    });
+                }
+
+                let cursorY = m.pageH - m.topOffset - m.fontSize;
+                for (const line of pagesLines[p]) {
+                    if (line.length > 0) {
+                        const lineW = chosenFont.widthOfTextAtSize(line, m.fontSize);
+                        let drawX = m.margin;
+                        if (opts.textAlign === 'center') {
+                            drawX = m.margin + Math.max(0, (m.usableW - lineW) / 2);
+                        } else if (opts.textAlign === 'right') {
+                            drawX = m.margin + Math.max(0, m.usableW - lineW);
+                        }
+                        page.drawText(line, {
+                            x: drawX,
+                            y: cursorY,
+                            size: m.fontSize,
+                            font: chosenFont,
+                            color: textColorObj
+                        });
+                    }
+                    cursorY -= m.lineHeight;
+                }
+
+                if (opts.addDateFooter) {
+                    page.drawText(todayStr, {
+                        x: m.margin,
+                        y: m.margin * 0.8,
+                        size: 9,
+                        font: chosenFont,
+                        color: mutedColorObj
+                    });
+                }
+                if (opts.addPageNumbers) {
+                    const label = `Page ${p + 1} of ${totalPages}`;
+                    const lblW = chosenFont.widthOfTextAtSize(label, 9);
+                    page.drawText(label, {
+                        x: m.pageW - m.margin - lblW,
+                        y: m.margin * 0.8,
+                        size: 9,
+                        font: chosenFont,
+                        color: mutedColorObj
+                    });
+                }
+            }
+
+            const bytes = await pdfDoc.save();
+            return { bytes, totalPages, mode: 'Vector PDF' };
+        }
+
+        function renderPageToCanvas(pageLines, pageIndex, totalPages, opts, targetCanvas, scaleFactor = 1.5) {
+            const m = computeLayoutMetrics(opts);
+            const cssFontFamily = opts.fontFamily === 'TimesRoman'
+                ? 'Georgia, "Noto Serif Devanagari", serif'
+                : (opts.fontFamily === 'Courier'
+                    ? '"Courier New", monospace'
+                    : '"Segoe UI", "Noto Sans Devanagari", Arial, sans-serif');
+            const todayStr = new Date().toLocaleDateString('en-GB');
+
+            targetCanvas.width = Math.round(m.pageW * scaleFactor);
+            targetCanvas.height = Math.round(m.pageH * scaleFactor);
+            const ctx = targetCanvas.getContext('2d');
+            ctx.setTransform(scaleFactor, 0, 0, scaleFactor, 0, 0);
+
+            ctx.fillStyle = opts.bgColor || '#ffffff';
+            ctx.fillRect(0, 0, m.pageW, m.pageH);
+
+            if (opts.watermarkText) {
+                ctx.save();
+                ctx.globalAlpha = 0.14;
+                ctx.fillStyle = '#64748b';
+                ctx.font = `bold ${Math.min(44, Math.max(22, m.pageW * 0.065))}px ${cssFontFamily}`;
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.translate(m.pageW / 2, m.pageH / 2);
+                ctx.rotate(-32 * Math.PI / 180);
+                ctx.fillText(opts.watermarkText, 0, 0);
+                ctx.restore();
+            }
+
+            if (opts.addPageBorder) {
+                ctx.strokeStyle = '#cbd5e1';
+                ctx.lineWidth = 1;
+                ctx.strokeRect(m.margin * 0.65, m.margin * 0.65, m.pageW - m.margin * 1.3, m.pageH - m.margin * 1.3);
+            }
+
+            if (opts.headerTitle) {
+                ctx.fillStyle = '#64748b';
+                ctx.font = `bold 10px ${cssFontFamily}`;
+                ctx.textAlign = 'left';
+                ctx.textBaseline = 'alphabetic';
+                ctx.fillText(opts.headerTitle, m.margin, m.margin + 6);
+                ctx.strokeStyle = '#cbd5e1';
+                ctx.lineWidth = 0.7;
+                ctx.beginPath();
+                ctx.moveTo(m.margin, m.margin + 12);
+                ctx.lineTo(m.pageW - m.margin, m.margin + 12);
+                ctx.stroke();
+            }
+
+            ctx.fillStyle = opts.textColor || '#1a202c';
+            ctx.font = `${m.fontSize}px ${cssFontFamily}`;
+            ctx.textBaseline = 'top';
+
+            let cursorY = m.topOffset;
+            for (const line of pageLines) {
+                if (line.length > 0) {
+                    if (opts.textAlign === 'center') {
+                        ctx.textAlign = 'center';
+                        ctx.fillText(line, m.pageW / 2, cursorY);
+                    } else if (opts.textAlign === 'right') {
+                        ctx.textAlign = 'right';
+                        ctx.fillText(line, m.pageW - m.margin, cursorY);
+                    } else {
+                        ctx.textAlign = 'left';
+                        ctx.fillText(line, m.margin, cursorY);
+                    }
+                }
+                cursorY += m.lineHeight;
+            }
+
+            ctx.fillStyle = '#64748b';
+            ctx.font = `9px ${cssFontFamily}`;
+            ctx.textBaseline = 'bottom';
+            if (opts.addDateFooter) {
+                ctx.textAlign = 'left';
+                ctx.fillText(todayStr, m.margin, m.pageH - m.margin * 0.6);
+            }
+            if (opts.addPageNumbers) {
+                ctx.textAlign = 'right';
+                ctx.fillText(`Page ${pageIndex + 1} of ${totalPages}`, m.pageW - m.margin, m.pageH - m.margin * 0.6);
+            }
+        }
+
+        async function buildUnicodePdfBytes(textContent, opts) {
+            const { PDFDocument } = PDFLib;
+            const pdfDoc = await PDFDocument.create();
+            pdfDoc.setCreator('Panchal Tools Unicode Text to PDF');
+            if (opts.headerTitle) pdfDoc.setTitle(opts.headerTitle);
+
+            const m = computeLayoutMetrics(opts);
+            const cssFontFamily = opts.fontFamily === 'TimesRoman'
+                ? 'Georgia, "Noto Serif Devanagari", serif'
+                : (opts.fontFamily === 'Courier'
+                    ? '"Courier New", monospace'
+                    : '"Segoe UI", "Noto Sans Devanagari", Arial, sans-serif');
+
+            const measureCanvas = document.createElement('canvas');
+            const measureCtx = measureCanvas.getContext('2d');
+            measureCtx.font = `${m.fontSize}px ${cssFontFamily}`;
+
+            const pagesLines = prepareStructuredLines(
+                textContent,
+                { ...opts, linesPerPage: m.linesPerPage },
+                m.usableW,
+                (s) => measureCtx.measureText(s).width
+            );
+
+            const totalPages = pagesLines.length;
+            const scale = totalPages > 40 ? 1.5 : 2.0;
+
+            for (let p = 0; p < totalPages; p++) {
+                const c = document.createElement('canvas');
+                renderPageToCanvas(pagesLines[p], p, totalPages, opts, c, scale);
+                const pngDataUrl = c.toDataURL('image/png');
+                const pngImg = await pdfDoc.embedPng(pngDataUrl);
+                const page = pdfDoc.addPage([m.pageW, m.pageH]);
+                page.drawImage(pngImg, { x: 0, y: 0, width: m.pageW, height: m.pageH });
+                c.width = 1;
+                c.height = 1;
+            }
+
+            const bytes = await pdfDoc.save();
+            return { bytes, totalPages, mode: 'Unicode Smart PDF' };
+        }
+
+        function readConverterOptions() {
+            return {
+                pageSize: document.getElementById('pageSizeSelect').value,
+                orientation: document.getElementById('orientationSelect').value,
+                fontFamily: document.getElementById('fontFamilySelect').value,
+                fontSize: parseFloat(document.getElementById('fontSizeSelect').value) || 12,
+                lineHeight: parseFloat(document.getElementById('lineHeightSelect').value) || 1.45,
+                margin: parseFloat(document.getElementById('marginSelect').value) || 45,
+                textAlign: document.getElementById('textAlignSelect').value,
+                textColor: sanitizeHexColor(document.getElementById('textColorInput').value, '#1a202c'),
+                bgColor: sanitizeHexColor(document.getElementById('bgColorInput').value, '#ffffff'),
+                headerTitle: document.getElementById('headerTitleInput').value.trim(),
+                watermarkText: document.getElementById('watermarkInput').value.trim(),
+                addPageNumbers: document.getElementById('addPageNumbersCheck').checked,
+                addDateFooter: document.getElementById('addDateFooterCheck').checked,
+                addPageBorder: document.getElementById('addPageBorderCheck').checked,
+                addLineNumbers: document.getElementById('addLineNumbersCheck').checked,
+                expandTabs: document.getElementById('expandTabsCheck').checked
+            };
+        }
+
+        function toggleLivePagePreview(forceState) {
+            const box = document.getElementById('previewBox');
+            previewVisible = typeof forceState === 'boolean' ? forceState : !previewVisible;
+            box.style.display = previewVisible ? 'block' : 'none';
+            if (previewVisible) {
+                previewPageNum = 1;
+                renderLivePreviewPages();
+            }
+            notifyIframeHeight();
+        }
+
+        function renderLivePreviewPages() {
+            const opts = readConverterOptions();
+            const m = computeLayoutMetrics(opts);
+            const raw = textArea.value || '';
+
+            const measureCanvas = document.createElement('canvas');
+            const measureCtx = measureCanvas.getContext('2d');
+            measureCtx.font = `${m.fontSize}px "Segoe UI", "Noto Sans Devanagari", Arial, sans-serif`;
+
+            lastPreviewCanvases = prepareStructuredLines(
+                raw,
+                { ...opts, linesPerPage: m.linesPerPage },
+                m.usableW,
+                (s) => measureCtx.measureText(s).width
+            );
+
+            const total = Math.max(1, lastPreviewCanvases.length);
+            previewPageNum = Math.max(1, Math.min(total, previewPageNum));
+            const canvas = document.getElementById('livePdfPreviewCanvas');
+            renderPageToCanvas(lastPreviewCanvases[previewPageNum - 1] || [], previewPageNum - 1, total, opts, canvas, 1.15);
+
+            document.getElementById('previewPageCounter').textContent = `Page ${previewPageNum} of ${total}`;
+            document.getElementById('prevPreviewBtn').disabled = previewPageNum <= 1;
+            document.getElementById('nextPreviewBtn').disabled = previewPageNum >= total;
+        }
+
+        function stepPreviewPage(delta) {
+            const next = previewPageNum + delta;
+            if (next >= 1 && next <= Math.max(1, lastPreviewCanvases.length)) {
+                previewPageNum = next;
+                renderLivePreviewPages();
+            }
+        }
+
+        async function convertSingleTextToPdfResult(text, opts) {
+            const useUnicode = opts.fontFamily === 'UnicodeAuto' || hasNonWinAnsiChars(text) || hasNonWinAnsiChars(opts.headerTitle) || hasNonWinAnsiChars(opts.watermarkText);
+            if (useUnicode) {
+                return await buildUnicodePdfBytes(text, opts);
+            }
+            return await buildVectorPdfBytes(text, opts);
+        }
+
+        function revokeOldUrls() {
+            generatedBlobUrls.forEach(u => URL.revokeObjectURL(u));
+            generatedBlobUrls = [];
+        }
+
+        async function convertTextToPdf() {
+            const rawText = textArea.value;
+            if (!rawText || !rawText.trim()) {
+                showToast('Please enter or upload some text before converting to PDF.', 'error');
+                return;
+            }
+
+            const btn = document.getElementById('convertBtn');
+            btn.disabled = true;
+            btn.textContent = '⏳ Generating PDF...';
+            revokeOldUrls();
+
+            try {
+                const opts = readConverterOptions();
+                const safeName = sanitizeFileName(document.getElementById('outputFileNameInput').value, 'text-document');
+
+                const res = await convertSingleTextToPdfResult(rawText, opts);
+                const blob = new Blob([res.bytes], { type: 'application/pdf' });
+                const url = URL.createObjectURL(blob);
+                generatedBlobUrls.push(url);
+
+                const wrap = document.getElementById('downloadLinksWrap');
+                wrap.innerHTML = '';
+                const a = document.createElement('a');
+                a.className = 'btn-download';
+                a.href = url;
+                a.download = `${safeName}.pdf`;
+                a.textContent = `⬇️ Download ${safeName}.pdf (${(blob.size / 1024).toFixed(1)} KB)`;
+                wrap.appendChild(a);
+
+                document.getElementById('pdfResultSummary').textContent =
+                    `Created ${res.totalPages} page(s) in ${opts.pageSize} (${opts.orientation}) using ${res.mode}.`;
+                document.getElementById('result').style.display = 'block';
+                showToast('PDF created successfully!', 'success');
+                notifyIframeHeight();
+            } catch (err) {
+                console.error(err);
+                showToast('Error generating PDF from text. Please try again.', 'error');
+            } finally {
+                btn.disabled = false;
+                btn.textContent = '📄 Convert Text to PDF Now';
+            }
+        }
+
+        async function convertAllLoadedFilesToPdf() {
+            if (!loadedTextFiles.length) return;
+            const btn = document.getElementById('batchConvertBtn');
+            btn.disabled = true;
+            btn.textContent = '⏳ Converting All...';
+            revokeOldUrls();
+
+            try {
+                const opts = readConverterOptions();
+                const wrap = document.getElementById('downloadLinksWrap');
+                wrap.innerHTML = '';
+                let totalPagesAll = 0;
+
+                for (const f of loadedTextFiles) {
+                    const content = f.content && f.content.trim() ? f.content : ' ';
+                    const res = await convertSingleTextToPdfResult(content, opts);
+                    totalPagesAll += res.totalPages;
+
+                    const blob = new Blob([res.bytes], { type: 'application/pdf' });
+                    const url = URL.createObjectURL(blob);
+                    generatedBlobUrls.push(url);
+
+                    const a = document.createElement('a');
+                    a.className = 'btn-download';
+                    a.href = url;
+                    a.download = `${f.baseName}.pdf`;
+                    a.textContent = `⬇️ Download ${f.baseName}.pdf (${res.totalPages} pages • ${(blob.size / 1024).toFixed(1)} KB)`;
+                    wrap.appendChild(a);
+                }
+
+                document.getElementById('pdfResultSummary').textContent =
+                    `Batch converted ${loadedTextFiles.length} file(s) (${totalPagesAll} total pages).`;
+                document.getElementById('result').style.display = 'block';
+                showToast(`Converted ${loadedTextFiles.length} files to PDF.`, 'success');
+                notifyIframeHeight();
+            } catch (err) {
+                console.error(err);
+                showToast('Error during batch text-to-PDF conversion.', 'error');
+            } finally {
+                btn.disabled = false;
+                btn.textContent = '⚡ Convert All Loaded .TXT Files';
+            }
+        }
+
+        function notifyIframeHeight() {
+            if (window.self !== window.top && typeof window.__sendHeightToParent === "function") {
+                setTimeout(window.__sendHeightToParent, 60);
+            }
+        }
+
+        window.shareToPlatform = function(platform) {
+            var url = encodeURIComponent(window.location.href);
+            var title = encodeURIComponent(document.title + " - Convert text to PDF online for free:");
+            var shareUrl = "";
+
+            switch(platform) {
+                case 'whatsapp':
+                    shareUrl = "https://api.whatsapp.com/send?text=" + title + "%20" + url;
+                    break;
+                case 'facebook':
+                    shareUrl = "https://www.facebook.com/sharer/sharer.php?u=" + url;
+                    break;
+                case 'twitter':
+                    shareUrl = "https://twitter.com/intent/tweet?text=" + title + "&url=" + url;
+                    break;
+                case 'telegram':
+                    shareUrl = "https://t.me/share/url?url=" + url + "&text=" + title;
+                    break;
+                case 'linkedin':
+                    shareUrl = "https://www.linkedin.com/sharing/share-offsite/?url=" + url;
+                    break;
+            }
+
+            if (shareUrl) {
+                window.open(shareUrl, '_blank', 'noopener,noreferrer,width=600,height=450');
+            }
+        };
+
+        window.copyPageLink = function(buttonElement) {
+            navigator.clipboard.writeText(window.location.href).then(function() {
+                var originalText = buttonElement.innerText;
+                buttonElement.innerText = "Copied! ✓";
+                setTimeout(function() {
+                    buttonElement.innerText = originalText;
+                }, 2000);
+            }).catch(function() {
+                showToast("Could not copy link. Copy it from the address bar.", 'error');
+            });
+        };
+
+        // Expose safe handlers needed by inline attributes
+        window.undoTextSnapshot = undoTextSnapshot;
+        window.toggleFindReplaceBar = toggleFindReplaceBar;
+        window.replaceAllInEditor = replaceAllInEditor;
+        window.pasteFromClipboard = pasteFromClipboard;
+        window.cleanExtraBlankLines = cleanExtraBlankLines;
+        window.insertSampleText = insertSampleText;
+        window.clearTextEditor = clearTextEditor;
+        window.mergeAllLoadedFilesIntoEditor = mergeAllLoadedFilesIntoEditor;
+        window.handleEditorInput = handleEditorInput;
+        window.onSettingsChanged = onSettingsChanged;
+        window.toggleLivePagePreview = toggleLivePagePreview;
+        window.stepPreviewPage = stepPreviewPage;
+        window.convertTextToPdf = convertTextToPdf;
+        window.convertAllLoadedFilesToPdf = convertAllLoadedFilesToPdf;
+
+        // Automatic embed code box generator with safe URL escaping
+        (function() {
+          var target = document.getElementById("auto-embed-generator");
+          if (!target) return;
+
+          var safeHref = window.location.href.split('?')[0].replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+          var domainUrl = window.location.origin.replace(/"/g, '&quot;');
+          var basePath = safeHref.substring(0, safeHref.lastIndexOf('/') + 1);
+          var brandName = "Text (TXT) to PDF Converter — Panchal Tools";
+
+          var embedSnippet = '<div class="tool-embed-box" data-tool-url="' + safeHref + '" data-height="640px" data-brand-name="' + brandName + '" data-brand-url="' + domainUrl + '"></div>\n' +
+                             '<script src="' + basePath + '../iframe.js" defer><\/script>';
+
+          target.innerHTML = 
+            '<div style="margin-top: 25px; padding: 14px; border: 1px dashed #cbd5e1; border-radius: 8px; background: #f8fafc; font-family: inherit; text-align: left;">' +
+              '<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">' +
+                '<strong style="font-size: 13px; color: #334155;">💻 Embed this tool on your website:</strong>' +
+                '<button id="autoCopyBtn" style="padding: 6px 12px; background: #3182ce; color: #fff; border: none; border-radius: 6px; cursor: pointer; font-size: 12px; font-weight: 600; transition: 0.2s;">Copy Embed Code</button>' +
+              '</div>' +
+              '<textarea id="autoEmbedText" readonly style="width: 100%; height: 65px; font-size: 12px; font-family: monospace; padding: 8px; border: 1px solid #cbd5e1; border-radius: 6px; resize: none; background: #fff; box-sizing: border-box; color: #475569;">' + 
+                embedSnippet + 
+              '</textarea>' +
+            '</div>';
+
+          document.getElementById("autoCopyBtn").addEventListener("click", function() {
+            var textArea = document.getElementById("autoEmbedText");
+            textArea.select();
+            textArea.setSelectionRange(0, 99999);
+            navigator.clipboard.writeText(textArea.value);
+
+            var btn = this;
+            btn.innerText = "Copied! ✓";
+            btn.style.background = "#38a169";
+
+            setTimeout(function() {
+              btn.innerText = "Copy Embed Code";
+              btn.style.background = "#3182ce";
+            }, 2200);
+          });
+        })();
+    })();
+</script>
+
+<!-- Related PDF Tools Section -->
+<div class="container" style="margin-top: 30px; margin-bottom: 30px; max-width: 940px; width: 100%;">
+  <div style="background: #ffffff; border: 1px solid #cbd5e1; border-radius: 12px; padding: 22px;">
+    <h3 style="font-size: 16px; font-weight: 700; margin-bottom: 14px; color: #0f172a;">
+      📄 Related PDF Tools:
+    </h3>
+    <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+      <a href="merge-pdf.html" style="padding: 8px 14px; background: rgba(49, 130, 206, 0.08); color: #3182ce; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600;">📑 Merge PDF</a>
+      <a href="split-pdf.html" style="padding: 8px 14px; background: rgba(49, 130, 206, 0.08); color: #3182ce; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600;">✂️ Split PDF</a>
+      <a href="pdf-page-counter.html" style="padding: 8px 14px; background: rgba(49, 130, 206, 0.08); color: #3182ce; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600;">🔢 PDF Page Counter</a>
+      <a href="e-sign-pdf.html" style="padding: 8px 14px; background: rgba(49, 130, 206, 0.08); color: #3182ce; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600;">✍️ e-Sign PDF</a>
+      <a href="../index.html" style="padding: 8px 14px; background: #3182ce; color: #ffffff; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600;">← All Tools</a> 
+      <a href="https://api.whatsapp.com/send?text=" onclick="this.href='https://api.whatsapp.com/send?text=' + encodeURIComponent('Check out this useful tool: ' + document.title + ' - ' + window.location.href);" target="_blank" style="padding: 8px 14px; background: #25D366; color: #ffffff; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600; display: inline-flex; align-items: center; gap: 6px;">💬 Share on WhatsApp</a>
+    </div>
+  </div>
+</div>
+
+<!-- All Pre-existing Scripts Preserved -->
+<script src="translator.js"></script>
+<script src="share-buttons.js"></script>
+<script src="schema.js"></script> 
+<script src="tool-embed.js" defer></script>
+<script src="coffee.js" defer></script>
+<script src="trust-badge.js" defer></script>
+
+   
+</body>
+</html>
