@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <!-- Client-Side Content Security Policy -->
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self' https: data: blob:; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://unpkg.com https://cdnjs.cloudflare.com https://theaihub-tools.github.io; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; connect-src 'self' https://www.google-analytics.com https://analytics.google.com;">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self' https: data: blob:; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://unpkg.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://panchaltools.com https://theaihub-tools.github.io; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; connect-src 'self' https://www.google-analytics.com https://analytics.google.com https://region1.google-analytics.com https://unpkg.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://panchaltools.com https://theaihub-tools.github.io; worker-src 'self' blob:;">
 
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-MEQE82X4L0"></script>
@@ -15,28 +15,52 @@
 
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Rearrange PDF Pages Online Free | Reorder Pages in PDF</title>
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <title>Rearrange PDF Pages Online Free | Reorder Pages in PDF — PanchalTools</title>
     <meta name="description" content="Rearrange or reorder PDF pages online for free. Move pages up, down, reverse order, or enter custom page sequence and download instantly in your browser.">
     <meta name="keywords" content="rearrange pdf pages, reorder pdf pages online, change pdf page order, move pages in pdf free, pdf page sorter">
 
     <!-- Open Graph / Social Sharing -->
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Rearrange PDF Pages Online Free | The AI Hub Tools" />
+    <meta property="og:title" content="Rearrange PDF Pages Online Free | PanchalTools" />
     <meta property="og:description" content="Change PDF page order quickly, smartly, and securely in your browser." />
-    <meta property="og:url" content="https://theaihub-tools.github.io/all-tools/pdf-tools/reorder-pdf-pages.html" />
-    <meta property="og:image" content="https://theaihub-tools.github.io/all-tools/pdf-tools/reorder-pdf-pages-banner.jpg" />
+    <meta property="og:url" content="https://panchaltools.com/pdf-tools/reorder-pdf-pages.html" />
+    <meta property="og:image" content="https://panchaltools.com/pdf-tools/reorder-pdf-pages-banner.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Rearrange PDF Pages Online Free | The AI Hub Tools" />
+    <meta name="twitter:title" content="Rearrange PDF Pages Online Free | PanchalTools" />
     <meta name="twitter:description" content="Change PDF page order quickly, smartly, and securely in your browser." />
-    <meta name="twitter:image" content="https://theaihub-tools.github.io/all-tools/pdf-tools/reorder-pdf-pages-banner.jpg" />
+    <meta name="twitter:image" content="https://panchaltools.com/pdf-tools/reorder-pdf-pages-banner.jpg" />
 
-    <!-- Client-Side PDF Engine & Renderer -->
-    <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js" crossorigin="anonymous"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" crossorigin="anonymous"></script>
+    <!-- Client-Side PDF Engine & Renderer with Multi-CDN Fallback -->
+    <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js" crossorigin="anonymous" onerror="loadPdfLibFallback()"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" crossorigin="anonymous" onerror="loadPdfJsFallback()"></script>
+    <script>
+      function loadPdfLibFallback() {
+        if (window.PDFLib) return;
+        var s = document.createElement("script");
+        s.src = "https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js";
+        s.crossOrigin = "anonymous";
+        document.head.appendChild(s);
+      }
+      function loadPdfJsFallback() {
+        if (window.pdfjsLib) return;
+        var s = document.createElement("script");
+        s.src = "https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js";
+        s.crossOrigin = "anonymous";
+        s.onload = function() {
+          if (window.pdfjsLib && window.pdfjsLib.GlobalWorkerOptions) {
+            window.pdfjsLib.GlobalWorkerOptions.workerSrc =
+              "https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js";
+          }
+        };
+        document.head.appendChild(s);
+      }
+    </script>
 
     <style>
         * {
@@ -108,6 +132,19 @@
             font-weight: 600;
         }
 
+        .info-banner {
+            display: none;
+            margin-bottom: 12px;
+            padding: 8px 12px;
+            border-radius: 8px;
+            background: #e6fffa;
+            border: 1px solid #81e6d9;
+            color: #234e52;
+            font-size: 12px;
+            text-align: left;
+            font-weight: 600;
+        }
+
         .smart-chips { display: flex; gap: 7px; margin-bottom: 12px; flex-wrap: wrap; }
         .btn-mini {
             flex: 1;
@@ -122,7 +159,8 @@
             color: #2d3748;
             transition: 0.15s;
         }
-        .btn-mini:hover { background: #edf2f7; }
+        .btn-mini:hover:not(:disabled) { background: #edf2f7; }
+        .btn-mini:disabled { opacity: 0.45; cursor: not-allowed; }
 
         .jump-bar {
             display: flex;
@@ -276,8 +314,13 @@
             border-radius: 6px;
         }
 
+        .action-btns-row {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
         button.btn-calc {
-            width: 100%;
+            flex: 1;
             background: #3182ce;
             color: white;
             border: none;
@@ -288,8 +331,20 @@
             cursor: pointer;
             transition: 0.2s;
         }
-        button.btn-calc:hover { background: #2b6cb0; }
+        button.btn-calc:hover:not(:disabled) { background: #2b6cb0; }
         button.btn-calc:disabled { background: #a0aec0; cursor: not-allowed; }
+
+        button.btn-clear-all {
+            background: #edf2f7;
+            color: #2d3748;
+            border: 1px solid #cbd5e0;
+            border-radius: 8px;
+            padding: 12px 14px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        button.btn-clear-all:hover { background: #e2e8f0; }
 
         #result {
             display: none;
@@ -403,20 +458,21 @@
 
     <div class="card">
         <h1>Rearrange PDF Pages Online</h1>
-        <p class="subtitle">Reorder PDF pages visually or by custom sequence—100% private in browser</p>
+        <p class="subtitle">Reorder PDF pages visually or by custom sequence—100% private in browser on PanchalTools</p>
 
         <label for="pdfFile">Select PDF File (Max 100 MB):</label>
         <input type="file" id="pdfFile" accept="application/pdf,.pdf">
-        <div class="drop-zone" id="pdfDropZone">Drag & drop a PDF file here or choose above</div>
+        <div class="drop-zone" id="pdfDropZone">Drag &amp; drop a PDF file here or choose above</div>
 
-        <label for="pageOrderInput">Custom Page Sequence (e.g. 3, 1, 2, 4-6):</label>
+        <label for="pageOrderInput">Custom Page Sequence (e.g. 3, 1, 2, 4-6 or 5-3):</label>
         <input type="text" id="pageOrderInput" placeholder="Leave blank to use visual order or type e.g. 3, 1, 2">
 
+        <div class="info-banner" id="statusInfoBanner"></div>
         <div class="warning-banner" id="sequenceWarningBanner"></div>
 
         <div class="extra-options-bar">
             <label>
-                <input type="checkbox" id="stampToolProducerToggle" checked> Tag producer (The AI Hub Tools)
+                <input type="checkbox" id="stampToolProducerToggle" checked> Tag producer (PanchalTools)
             </label>
             <label>
                 <input type="checkbox" id="preserveMetaToggle" checked> Preserve PDF metadata
@@ -425,8 +481,8 @@
                 <input type="checkbox" id="dedupeSequenceToggle"> Remove duplicate page numbers
             </label>
             <div style="display:flex; gap:6px;">
-                <button type="button" class="btn-mini" style="min-width:auto; padding:5px 8px;" onclick="undoOrder()">↩ Undo</button>
-                <button type="button" class="btn-mini" style="min-width:auto; padding:5px 8px;" onclick="redoOrder()">↪ Redo</button>
+                <button type="button" id="undoBtn" class="btn-mini" style="min-width:auto; padding:5px 8px;" onclick="undoOrder()" disabled>↩ Undo</button>
+                <button type="button" id="redoBtn" class="btn-mini" style="min-width:auto; padding:5px 8px;" onclick="redoOrder()" disabled>↪ Redo</button>
             </div>
         </div>
 
@@ -442,7 +498,7 @@
             <div class="jump-bar">
                 <input type="number" id="jumpSlotInput" min="1" placeholder="Jump to slot #...">
                 <button type="button" class="btn-mini" style="flex:0 0 auto;" onclick="jumpToSlot()">Go to Slot</button>
-                <button type="button" class="btn-mini" style="flex:0 0 auto;" onclick="applyOrderPreset('swap-ends')">Swap 1st & Last</button>
+                <button type="button" class="btn-mini" style="flex:0 0 auto;" onclick="applyOrderPreset('swap-ends')">Swap 1st &amp; Last</button>
             </div>
             <div class="smart-chips">
                 <button type="button" class="btn-mini" onclick="applyOrderPreset('reset')">Reset (1..N)</button>
@@ -455,7 +511,10 @@
             <div id="pagesGrid" class="pages-grid"></div>
         </div>
 
-        <button type="button" class="btn-calc" id="saveOrderBtn" onclick="saveReorderedPdf()">Save Reordered PDF & Download</button>
+        <div class="action-btns-row">
+            <button type="button" class="btn-calc" id="saveOrderBtn" onclick="saveReorderedPdf()">Save Reordered PDF &amp; Download</button>
+            <button type="button" class="btn-clear-all" onclick="clearToolCompletely()" title="Reset Tool">↺ Reset</button>
+        </div>
 
         <div id="result">
             <div class="res-title">PDF Reordered Successfully:</div>
@@ -481,7 +540,7 @@
             <ul>
                 <li>Parallel fast thumbnail rendering + viewport lazy loading + zoom preview modal</li>
                 <li>Move to start/end, left/right, drag cards, or type custom ranges like <code>3, 1, 2, 4-6</code></li>
-                <li>Quick presets: Reset, Reverse, Swap Ends, Odd/Even ordering, metadata keep & duplicate cleanup</li>
+                <li>Quick presets: Reset, Reverse, Swap Ends, Odd/Even ordering, metadata keep &amp; duplicate cleanup</li>
                 <li>100% browser-based processing—your PDF never uploads to any server</li>
             </ul>
         </div>
@@ -492,14 +551,14 @@
 
     <!-- SEO Content Section -->
     <section class="content-section">
-        <h2>Rearrange / Reorder PDF Pages Online — The AI Hub Tools</h2>
-        <p>The free Rearrange PDF Pages tool by The AI Hub Tools lets you change the sequence of pages in any PDF document in seconds. Reorder scanned sheets, move cover or appendix pages, or reverse page order directly inside your browser.</p>
+        <h2>Rearrange / Reorder PDF Pages Online — PanchalTools</h2>
+        <p>The free Rearrange PDF Pages tool by PanchalTools lets you change the sequence of pages in any PDF document in seconds. Reorder scanned sheets, move cover or appendix pages, or reverse page order directly inside your browser.</p>
 
         <h3>How to Use This Tool</h3>
         <ol>
             <li><strong>Upload Your PDF:</strong> Select or drag and drop your PDF file (up to 100 MB).</li>
             <li><strong>Arrange Pages:</strong> Use arrow/jump/zoom buttons on page cards, drag cards, pick a quick preset, or type a custom sequence like <code>2, 1, 3-5</code>.</li>
-            <li><strong>Download New PDF:</strong> Click "Save Reordered PDF & Download" to get your updated file.</li>
+            <li><strong>Download New PDF:</strong> Click "Save Reordered PDF &amp; Download" to get your updated file.</li>
         </ol>
 
         <h3>Frequently Asked Questions (FAQs)</h3>
@@ -545,34 +604,20 @@
 
 <footer style="text-align: center; padding: 25px 15px; border-top: 1px solid #e0e0e0; margin-top: 30px; background-color: #f8f9fa; font-family: Arial, sans-serif; font-size: 14px; line-height: 1.8;">
     <p style="margin: 0 0 10px 0; color: #555;">
-        &copy; 2026 <strong>The AI Hub Tools</strong>. All rights reserved.
+        &copy; 2026 <strong>PanchalTools</strong>. All rights reserved.
     </p>
     <p style="margin: 0;">
         <a href="../index.html" style="color: #007bff; text-decoration: none; margin: 0 8px;">Home</a> |
         <a href="../about.html" style="color: #007bff; text-decoration: none; margin: 0 8px;">About Us</a> |
         <a href="../contact.html" style="color: #007bff; text-decoration: none; margin: 0 8px;">Contact Us</a> |
         <a href="../privacy-policy.html" style="color: #007bff; text-decoration: none; margin: 0 8px;">Privacy Policy</a> |
-        <a href="../terms.html" style="color: #007bff; text-decoration: none; margin: 0 8px;">Terms & Conditions</a>
+        <a href="../terms.html" style="color: #007bff; text-decoration: none; margin: 0 8px;">Terms &amp; Conditions</a>
     </p>
 </footer>
 
 <script>
     (function() {
-        document.addEventListener("contextmenu", function(e) {
-            var tag = e.target && e.target.tagName ? e.target.tagName.toLowerCase() : "";
-            if (tag !== "input" && tag !== "textarea") {
-                e.preventDefault();
-            }
-        });
-
         document.addEventListener("keydown", function(e) {
-            if (
-                e.key === "F12" ||
-                (e.ctrlKey && e.shiftKey && ["I", "J", "C", "i", "j", "c"].includes(e.key)) ||
-                (e.ctrlKey && ["U", "u", "S", "s"].includes(e.key))
-            ) {
-                e.preventDefault();
-            }
             if (e.ctrlKey && !e.shiftKey && e.key.toLowerCase() === "z") {
                 e.preventDefault();
                 undoOrder();
@@ -586,8 +631,8 @@
             }
         });
 
-        if (window.pdfjsLib) {
-            pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+        if (window.pdfjsLib && window.pdfjsLib.GlobalWorkerOptions) {
+            window.pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
         }
 
         const MAX_FILE_BYTES = 100 * 1024 * 1024;
@@ -610,16 +655,25 @@
         let undoStack = [];
         let redoStack = [];
 
+        function updateHistoryButtons() {
+            const uBtn = document.getElementById("undoBtn");
+            const rBtn = document.getElementById("redoBtn");
+            if (uBtn) uBtn.disabled = undoStack.length === 0;
+            if (rBtn) rBtn.disabled = redoStack.length === 0;
+        }
+
         function pushOrderHistory() {
             undoStack.push(pageOrderList.slice());
             if (undoStack.length > 50) undoStack.shift();
             redoStack = [];
+            updateHistoryButtons();
         }
 
         function undoOrder() {
             if (!undoStack.length) return;
             redoStack.push(pageOrderList.slice());
             pageOrderList = undoStack.pop();
+            updateHistoryButtons();
             clearWarningBanner();
             syncOrderInput();
             renderOrderGrid(false);
@@ -629,6 +683,7 @@
             if (!redoStack.length) return;
             undoStack.push(pageOrderList.slice());
             pageOrderList = redoStack.pop();
+            updateHistoryButtons();
             clearWarningBanner();
             syncOrderInput();
             renderOrderGrid(false);
@@ -636,6 +691,19 @@
 
         window.undoOrder = undoOrder;
         window.redoOrder = redoOrder;
+
+        function setInfoBanner(msg) {
+            const el = document.getElementById("statusInfoBanner");
+            if (!el) return;
+            if (msg) {
+                el.textContent = msg;
+                el.style.display = "block";
+            } else {
+                el.textContent = "";
+                el.style.display = "none";
+            }
+            notifyIframeHeight();
+        }
 
         function setWarningBanner(msg) {
             const el = document.getElementById("sequenceWarningBanner");
@@ -647,10 +715,18 @@
                 el.textContent = "";
                 el.style.display = "none";
             }
+            notifyIframeHeight();
         }
 
         function clearWarningBanner() {
             setWarningBanner("");
+        }
+
+        function releaseCanvasEl(canvas) {
+            if (canvas && typeof canvas.width === "number" && typeof canvas.height === "number") {
+                canvas.width = 0;
+                canvas.height = 0;
+            }
         }
 
         function cacheCanvasBounded(pageNum, canvas) {
@@ -658,6 +734,8 @@
                 canvasCache.delete(pageNum);
             } else if (canvasCache.size >= MAX_CACHED_CANVASES) {
                 const oldestKey = canvasCache.keys().next().value;
+                const oldCanvas = canvasCache.get(oldestKey);
+                releaseCanvasEl(oldCanvas);
                 canvasCache.delete(oldestKey);
             }
             canvasCache.set(pageNum, canvas);
@@ -686,17 +764,33 @@
             return cleaned || "document";
         }
 
+        function safeClipboardWrite(text, onOk, onErr) {
+            if (!text) return;
+            if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+                navigator.clipboard.writeText(text).then(function() {
+                    if (typeof onOk === "function") onOk();
+                }).catch(function() {
+                    if (typeof onErr === "function") onErr();
+                });
+            } else if (typeof onErr === "function") {
+                onErr();
+            }
+        }
+
         function resetState() {
             renderToken++;
             pageOrderList = [];
+            canvasCache.forEach(function(c) { releaseCanvasEl(c); });
             canvasCache.clear();
             failedPagesSet.clear();
             undoStack = [];
             redoStack = [];
+            updateHistoryButtons();
             totalPagesCount = 0;
             originalFileSize = 0;
             pdfJsDocRef = null;
             clearWarningBanner();
+            setInfoBanner("");
             if (tileObserver) {
                 tileObserver.disconnect();
                 tileObserver = null;
@@ -709,6 +803,20 @@
             document.getElementById("result").style.display = "none";
             document.getElementById("pagesGrid").innerHTML = "";
         }
+
+        window.clearToolCompletely = function() {
+            resetState();
+            currentPdfBytes = null;
+            currentBaseName = "document";
+            var fileInput = document.getElementById("pdfFile");
+            if (fileInput) fileInput.value = "";
+            var jumpInput = document.getElementById("jumpSlotInput");
+            if (jumpInput) jumpInput.value = "";
+            document.getElementById("pagesPreviewArea").style.display = "none";
+            setProgress(0, false);
+            setInfoBanner("Tool reset cleanly. Ready for a new PDF.");
+            setTimeout(function() { setInfoBanner(""); }, 1800);
+        };
 
         document.addEventListener("DOMContentLoaded", function() {
             const fileInput = document.getElementById("pdfFile");
@@ -738,57 +846,78 @@
                 dropZone.addEventListener("drop", function(e) {
                     const files = e.dataTransfer && e.dataTransfer.files;
                     if (files && files.length > 0) {
-                        fileInput.files = files;
+                        const dropped = files[0];
+                        const isPdf = dropped.type === "application/pdf" || /\.pdf$/i.test(dropped.name || "");
+                        if (!isPdf) {
+                            setWarningBanner("Please drop a valid .pdf file.");
+                            return;
+                        }
+                        try {
+                            fileInput.files = files;
+                        } catch (_) {}
                         handlePdfUpload({ target: { files: files, value: "" } });
                     }
                 });
             }
 
             if (orderInput) {
-                const applyManualSequence = function() {
+                const applyManualSequence = function(fromEnter) {
                     if (!totalPagesCount) return;
-                    const parsedResult = parseSequence(orderInput.value, totalPagesCount, dedupeToggle && dedupeToggle.checked);
+                    const trimmed = orderInput.value.trim();
+                    if (!trimmed) {
+                        clearWarningBanner();
+                        return;
+                    }
+                    const parsedResult = parseSequence(trimmed, totalPagesCount, dedupeToggle && dedupeToggle.checked);
                     if (parsedResult.invalidTokens.length > 0) {
                         setWarningBanner("Ignored invalid/out-of-range items: " + parsedResult.invalidTokens.join(", "));
                     } else {
                         clearWarningBanner();
                     }
                     if (parsedResult.pages.length > 0) {
-                        pushOrderHistory();
-                        pageOrderList = parsedResult.pages;
-                        renderOrderGrid(false);
+                        const sameOrder = parsedResult.pages.length === pageOrderList.length &&
+                            parsedResult.pages.every(function(v, i) { return v === pageOrderList[i]; });
+                        if (!sameOrder) {
+                            pushOrderHistory();
+                            pageOrderList = parsedResult.pages;
+                            renderOrderGrid(false);
+                        } else if (fromEnter) {
+                            setInfoBanner("Sequence matches current order (" + pageOrderList.length + " pages).");
+                        }
                     }
                 };
 
                 orderInput.addEventListener("input", function() {
                     clearTimeout(inputSyncTimer);
-                    inputSyncTimer = setTimeout(applyManualSequence, 250);
+                    inputSyncTimer = setTimeout(function() { applyManualSequence(false); }, 250);
                 });
 
                 orderInput.addEventListener("keydown", function(e) {
                     if (e.key === "Enter") {
                         e.preventDefault();
                         clearTimeout(inputSyncTimer);
-                        applyManualSequence();
+                        applyManualSequence(true);
                     }
                 });
 
-                orderInput.addEventListener("change", applyManualSequence);
+                orderInput.addEventListener("change", function() {
+                    clearTimeout(inputSyncTimer);
+                    applyManualSequence(false);
+                });
             }
 
             if (dedupeToggle) {
                 dedupeToggle.addEventListener("change", function() {
                     if (dedupeToggle.checked && pageOrderList.length > 0) {
-                        pushOrderHistory();
-                        pageOrderList = Array.from(new Set(pageOrderList));
-                        syncOrderInput();
-                        renderOrderGrid(false);
+                        const deduped = Array.from(new Set(pageOrderList));
+                        if (deduped.length !== pageOrderList.length) {
+                            pushOrderHistory();
+                            pageOrderList = deduped;
+                            syncOrderInput();
+                            renderOrderGrid(false);
+                        }
                     }
                 });
-            }
-
-            if (!document.getElementById("appRoot") || !window.PDFLib) {
-                console.warn("PDF engine or root element missing.");
             }
         });
 
@@ -797,9 +926,14 @@
             const file = event.target.files && event.target.files[0];
             if (!file) return;
 
-            if (file.size > MAX_FILE_BYTES) {
-                alert("File size exceeds 100 MB browser limit. Please choose a smaller PDF.");
-                event.target.value = "";
+            if (file.size <= 0 || file.size > MAX_FILE_BYTES) {
+                setWarningBanner("File size invalid or exceeds 100 MB browser limit.");
+                if (event.target) event.target.value = "";
+                return;
+            }
+
+            if (!window.PDFLib || !window.PDFLib.PDFDocument) {
+                setWarningBanner("PDF engine still loading. Please wait a second and try again.");
                 return;
             }
 
@@ -827,6 +961,7 @@
 
                 totalPagesCount = pdfDoc.getPageCount();
                 pageOrderList = Array.from({ length: totalPagesCount }, (_, idx) => idx + 1);
+                updateHistoryButtons();
                 syncOrderInput();
 
                 setProgress(40, true);
@@ -834,8 +969,8 @@
                     "Pages: " + totalPagesCount + " (" + formatBytes(originalFileSize) + ") | " + currentBaseName + ".pdf";
                 document.getElementById("pagesPreviewArea").style.display = "block";
 
-                if (window.pdfjsLib) {
-                    pdfJsDocRef = await pdfjsLib.getDocument({ data: currentPdfBytes.slice(0) }).promise;
+                if (window.pdfjsLib && typeof window.pdfjsLib.getDocument === "function") {
+                    pdfJsDocRef = await window.pdfjsLib.getDocument({ data: currentPdfBytes.slice(0) }).promise;
                 }
                 if (myToken !== renderToken) return;
 
@@ -844,11 +979,17 @@
 
                 setProgress(100, true);
                 setTimeout(() => setProgress(0, false), 400);
+                setInfoBanner("PDF loaded (" + totalPagesCount + " page(s) ready to reorder).");
                 notifyIframeHeight();
             } catch (err) {
                 setProgress(0, false);
                 document.getElementById("pagesPreviewArea").style.display = "none";
-                alert("Could not open PDF. It may be password-protected, encrypted, or corrupted.");
+                const m = String(err && err.message || "").toLowerCase();
+                if (m.indexOf("encrypt") !== -1 || m.indexOf("password") !== -1) {
+                    setWarningBanner("This PDF is password-protected or encrypted. Please unlock it first.");
+                } else {
+                    setWarningBanner("Could not open PDF. It may be corrupted or not a valid PDF file.");
+                }
             } finally {
                 isBusy = false;
             }
@@ -858,13 +999,18 @@
             if (canvasCache.has(pageNum)) {
                 const cachedCanvas = canvasCache.get(pageNum);
                 const ph = tile.querySelector(".thumb-placeholder");
-                if (ph) ph.replaceWith(cachedCanvas);
+                if (ph) {
+                    ph.replaceWith(cachedCanvas);
+                } else if (!tile.contains(cachedCanvas)) {
+                    tile.prepend(cachedCanvas);
+                }
                 return;
             }
             if (!pdfJsDocRef || tile.dataset.rendering === "1") return;
             tile.dataset.rendering = "1";
+            let page = null;
             try {
-                const page = await pdfJsDocRef.getPage(pageNum);
+                page = await pdfJsDocRef.getPage(pageNum);
                 const viewport = page.getViewport({ scale: 0.22 });
                 const canvas = document.createElement("canvas");
                 const ctx = canvas.getContext("2d");
@@ -879,6 +1025,11 @@
                 failedPagesSet.add(pageNum);
                 const ph = tile.querySelector(".thumb-placeholder");
                 if (ph) ph.textContent = "P" + pageNum + " (Err)";
+            } finally {
+                tile.dataset.rendering = "0";
+                if (page && typeof page.cleanup === "function") {
+                    page.cleanup();
+                }
             }
         }
 
@@ -893,8 +1044,9 @@
             holder.innerHTML = "<div style='padding:24px;font-size:13px;color:#4a5568;'>Rendering high-res preview...</div>";
             backdrop.style.display = "flex";
 
+            let page = null;
             try {
-                const page = await pdfJsDocRef.getPage(pageNum);
+                page = await pdfJsDocRef.getPage(pageNum);
                 const viewport = page.getViewport({ scale: 1.15 });
                 const canvas = document.createElement("canvas");
                 const ctx = canvas.getContext("2d");
@@ -905,6 +1057,10 @@
                 holder.appendChild(canvas);
             } catch (err) {
                 holder.innerHTML = "<div style='padding:20px;color:#c53030;font-size:13px;'>Unable to render zoom preview for page " + pageNum + ".</div>";
+            } finally {
+                if (page && typeof page.cleanup === "function") {
+                    page.cleanup();
+                }
             }
         };
 
@@ -1096,16 +1252,17 @@
             if (!pageOrderList.length) return;
             const slotNum = parseInt(document.getElementById("jumpSlotInput").value, 10);
             if (isNaN(slotNum) || slotNum < 1 || slotNum > pageOrderList.length) {
-                alert("Enter a valid slot between 1 and " + pageOrderList.length);
+                setWarningBanner("Enter a valid slot number between 1 and " + pageOrderList.length + ".");
                 return;
             }
+            clearWarningBanner();
             const idx = slotNum - 1;
             const tile = document.querySelector('.page-tile[data-index="' + idx + '"]');
             if (tile) {
                 await ensureThumbnail(pageOrderList[idx], tile);
                 tile.scrollIntoView({ behavior: "smooth", block: "center" });
                 tile.classList.add("jump-focus");
-                setTimeout(() => tile.classList.remove("jump-focus"), 1400);
+                setTimeout(() => tile.classList.remove("jump-focus"), 1500);
             }
         };
 
@@ -1135,13 +1292,19 @@
                     }
                 };
 
-                if (p.includes("-")) {
-                    const bounds = p.split("-").map(x => parseInt(x.trim(), 10));
-                    if (bounds.length === 2 && !isNaN(bounds[0]) && !isNaN(bounds[1]) && bounds[0] >= 1 && bounds[0] <= maxPages && bounds[1] >= 1 && bounds[1] <= maxPages) {
-                        if (bounds[0] <= bounds[1]) {
-                            for (let n = bounds[0]; n <= bounds[1]; n++) pushNum(n);
+                if (p.indexOf("-") !== -1) {
+                    const segs = p.split("-");
+                    if (segs.length === 2 && /^\d+$/.test(segs[0].trim()) && /^\d+$/.test(segs[1].trim())) {
+                        const a = parseInt(segs[0].trim(), 10);
+                        const b = parseInt(segs[1].trim(), 10);
+                        if (a >= 1 && a <= maxPages && b >= 1 && b <= maxPages) {
+                            if (a <= b) {
+                                for (let n = a; n <= b; n++) pushNum(n);
+                            } else {
+                                for (let n = a; n >= b; n--) pushNum(n);
+                            }
                         } else {
-                            for (let n = bounds[0]; n >= bounds[1]; n--) pushNum(n);
+                            invalidTokens.push(p);
                         }
                     } else {
                         invalidTokens.push(p);
@@ -1198,7 +1361,7 @@
         window.saveReorderedPdf = async function() {
             if (isBusy) return;
             if (!currentPdfBytes || !totalPagesCount) {
-                alert("Please select a PDF file first!");
+                setWarningBanner("Please select a PDF file first.");
                 return;
             }
 
@@ -1218,7 +1381,7 @@
             }
 
             if (!finalSequence.length) {
-                alert("Please provide a valid page order sequence.");
+                setWarningBanner("Please provide a valid page order sequence.");
                 return;
             }
 
@@ -1250,7 +1413,7 @@
 
                 const producerToggle = document.getElementById("stampToolProducerToggle");
                 if (producerToggle && producerToggle.checked) {
-                    newDoc.setProducer("The AI Hub Tools — Rearrange PDF Pages");
+                    newDoc.setProducer("PanchalTools — Rearrange PDF Pages");
                 }
 
                 const outBytes = await newDoc.save();
@@ -1279,10 +1442,11 @@
                 document.getElementById("result").style.display = "block";
                 setProgress(100, true);
                 setTimeout(() => setProgress(0, false), 400);
+                setInfoBanner("Done! Reordered PDF is ready to download.");
                 notifyIframeHeight();
             } catch (err) {
                 setProgress(0, false);
-                alert("Failed to generate reordered PDF. Please try another file.");
+                setWarningBanner("Failed to generate reordered PDF. Please try another file.");
             } finally {
                 isBusy = false;
                 btn.disabled = false;
@@ -1325,26 +1489,32 @@
         };
 
         window.copyPageLink = function(buttonElement) {
-            navigator.clipboard.writeText(window.location.href).then(function() {
-                var originalText = buttonElement.innerText;
-                buttonElement.innerText = "Copied! ✓";
-                setTimeout(function() {
-                    buttonElement.innerText = originalText;
-                }, 2000);
-            }).catch(function() {
-                alert("Could not copy link. Please copy the URL from browser address bar.");
-            });
+            safeClipboardWrite(
+                window.location.href,
+                function() {
+                    var originalText = buttonElement.innerText;
+                    buttonElement.innerText = "Copied! ✓";
+                    setTimeout(function() {
+                        buttonElement.innerText = originalText;
+                    }, 2000);
+                },
+                function() {
+                    setWarningBanner("Could not copy link. Please copy the URL from browser address bar.");
+                }
+            );
         };
 
         // Automatic embed code box generator
         var target = document.getElementById("auto-embed-generator");
         if (target) {
+            var cleanOrigin = (window.location.origin && window.location.origin !== "null")
+                ? window.location.origin
+                : "https://panchaltools.com";
             var currentUrl = window.location.href.split('?')[0];
-            var domainUrl = window.location.origin;
             var basePath = window.location.href.substring(0, window.location.href.lastIndexOf('/') + 1);
-            var brandName = "Rearrange PDF Pages — The AI Hub Tools";
+            var brandName = "Rearrange PDF Pages — PanchalTools";
 
-            var embedSnippet = '<div class="tool-embed-box" data-tool-url="' + currentUrl + '" data-height="540px" data-auto-resize="true" data-brand-name="' + brandName + '" data-brand-url="' + domainUrl + '"></div>\n' +
+            var embedSnippet = '<div class="tool-embed-box" data-tool-url="' + currentUrl + '" data-height="540px" data-auto-resize="true" data-brand-name="' + brandName + '" data-brand-url="' + cleanOrigin + '"></div>\n' +
                                '<script src="' + basePath + 'iframe.js" defer><\/script>';
 
             target.innerHTML =
@@ -1362,16 +1532,21 @@
                 var textArea = document.getElementById("autoEmbedText");
                 textArea.select();
                 textArea.setSelectionRange(0, 99999);
-                navigator.clipboard.writeText(textArea.value);
-
                 var btn = this;
-                btn.innerText = "Copied! ✓";
-                btn.style.background = "#38a169";
-
-                setTimeout(function() {
-                    btn.innerText = "Copy Embed Code";
-                    btn.style.background = "#3182ce";
-                }, 2200);
+                safeClipboardWrite(
+                    textArea.value,
+                    function() {
+                        btn.innerText = "Copied! ✓";
+                        btn.style.background = "#38a169";
+                        setTimeout(function() {
+                            btn.innerText = "Copy Embed Code";
+                            btn.style.background = "#3182ce";
+                        }, 2200);
+                    },
+                    function() {
+                        setWarningBanner("Could not copy embed code. Please copy it manually.");
+                    }
+                );
             });
         }
     })();
@@ -1381,7 +1556,7 @@
 <div class="container" style="margin-top: 30px; margin-bottom: 30px;">
   <div style="background: #ffffff; border: 1px solid #cbd5e1; border-radius: 12px; padding: 22px;">
     <h3 style="font-size: 16px; font-weight: 700; margin-bottom: 14px; color: #0f172a;">
-      📄 Related PDF & Utility Tools:
+      📄 Related PDF &amp; Utility Tools:
     </h3>
     <div style="display: flex; flex-wrap: wrap; gap: 10px;">
       <a href="delete-pdf-pages.html" style="padding: 8px 14px; background: rgba(147, 51, 234, 0.08); color: #9333ea; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600;">🗑 Delete PDF Pages</a>
