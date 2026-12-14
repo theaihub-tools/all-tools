@@ -14,24 +14,25 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-Content-Type-Options" content="nosniff">
     <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin">
-    <title>Free Merge PDF Online | Pro PDF Studio: TOC, 2-in-1, 4-in-1, Interleave & Watermark | The AI Hub Tools</title>
+    <link rel="canonical" href="https://panchaltools.com/pdf-tools/merge-pdf.html" />
+    <title>Free Merge PDF Online | Pro PDF Studio: TOC, 2-in-1, 4-in-1, Interleave & Watermark | PanchalTools</title>
     <meta name="description" content="Merge multiple PDF files into one single PDF document online for free. Fast, private, 100% client-side with custom/reverse page ranges, Interleave duplex merge, auto Table of Contents, 2-in-1 & 4-in-1 grid layouts, watermark, and live preview.">
-    <meta name="keywords" content="merge pdf, combine pdf online, free pdf merger, join pdf files, interleave pdf pages, pdf table of contents, 2 pages per sheet pdf, 4 pages per sheet pdf, watermark pdf">
+    <meta name="keywords" content="merge pdf, combine pdf online, free pdf merger, join pdf files, interleave pdf pages, pdf table of contents, 2 pages per sheet pdf, 4 pages per sheet pdf, watermark pdf, panchaltools">
     
     <!-- Open Graph / Social Sharing -->
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Pro Online Merge PDF Studio | The AI Hub Tools" />
+    <meta property="og:title" content="Pro Online Merge PDF Studio | PanchalTools" />
     <meta property="og:description" content="Combine multiple PDF files into one single PDF online for free with TOC, 2-in-1/4-in-1 grid, Interleave merge, watermark & live preview." />
-    <meta property="og:url" content="https://theaihub-tools.github.io/all-tools/pdf-tools/merge-pdf.html" />
-    <meta property="og:image" content="https://theaihub-tools.github.io/all-tools/age-calculator-banner.jpg" />
+    <meta property="og:url" content="https://panchaltools.com/pdf-tools/merge-pdf.html" />
+    <meta property="og:image" content="https://panchaltools.com/age-calculator-banner.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Pro Online Merge PDF Studio | The AI Hub Tools" />
+    <meta name="twitter:title" content="Pro Online Merge PDF Studio | PanchalTools" />
     <meta name="twitter:description" content="Combine multiple PDF files into one single PDF online for free with TOC, 2-in-1/4-in-1 grid, Interleave merge, watermark & live preview." />
-    <meta name="twitter:image" content="https://theaihub-tools.github.io/all-tools/age-calculator-banner.jpg" />
+    <meta name="twitter:image" content="https://panchaltools.com/age-calculator-banner.jpg" />
 
     <!-- JSON-LD Structured Data -->
     <script type="application/ld+json">
@@ -40,8 +41,8 @@
       "@graph": [
         {
           "@type": "WebApplication",
-          "name": "Merge PDF Online — The AI Hub Tools",
-          "url": "https://theaihub-tools.github.io/all-tools/pdf-tools/merge-pdf.html",
+          "name": "Merge PDF Online — PanchalTools",
+          "url": "https://panchaltools.com/pdf-tools/merge-pdf.html",
           "applicationCategory": "UtilitiesApplication",
           "operatingSystem": "Any",
           "offers": {
@@ -73,6 +74,39 @@
         }
       ]
     }
+    </script>
+
+    <!-- iFrame Detection & Auto-Height Sync (Prevents Blink / Layout Shift) -->
+    <script>
+      (function() {
+        try {
+          if (window.self !== window.top) {
+            document.documentElement.classList.add("in-iframe-mode");
+            var lastH = 0;
+            var sendH = function() {
+              var h = Math.max(
+                document.body ? document.body.scrollHeight : 0,
+                document.documentElement ? document.documentElement.scrollHeight : 0
+              );
+              if (h > 0 && Math.abs(h - lastH) > 2) {
+                lastH = h;
+                window.parent.postMessage({ type: "PANCHALTOOLS_EMBED_HEIGHT", height: h }, "*");
+              }
+            };
+            window.__sendHeightToParent = sendH;
+            window.addEventListener("load", sendH);
+            if (typeof ResizeObserver !== "undefined") {
+              var ro = new ResizeObserver(function() { requestAnimationFrame(sendH); });
+              document.addEventListener("DOMContentLoaded", function() {
+                if (document.body) ro.observe(document.body);
+                sendH();
+              });
+            } else {
+              setInterval(sendH, 400);
+            }
+          }
+        } catch (_) {}
+      })();
     </script>
 
     <!-- Client-side PDF Library with Primary + Fallback CDN Loader -->
@@ -127,10 +161,15 @@
           user-select: auto !important;
         }
 
+        a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, label:focus-visible {
+          outline: 2px solid #2b6cb0;
+          outline-offset: 2px;
+        }
+
         body { background: #f0f2f5; margin: 0; padding: 20px 10px; color: #2d3748; }
         html.in-iframe-mode, html.in-iframe-mode body { padding: 8px !important; overflow: hidden !important; background: transparent !important; }
 
-        .main-container { max-width: 850px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; }
+        .main-container { max-width: 850px; width: 100%; margin: 0 auto; display: flex; flex-direction: column; align-items: center; }
 
         .card { background: #ffffff; max-width: 570px; width: 100%; padding: 24px; border-radius: 14px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); text-align: center; margin-bottom: 30px; }
         h1 { font-size: 22px; color: #1a202c; margin-top: 0; margin-bottom: 6px; }
@@ -207,11 +246,12 @@
           border-radius: 8px;
           padding: 10px;
           font-size: 13px;
+          touch-action: pan-y;
         }
         .file-item.dragging { opacity: 0.5; border-style: dashed; border-color: #3182ce; }
         .file-item.blank-item { background: #fffbeb; border-color: #fde68a; }
         .file-top { display: flex; align-items: center; justify-content: space-between; gap: 5px; }
-        .drag-grip { cursor: grab; color: #718096; font-weight: bold; padding-right: 3px; }
+        .drag-grip { cursor: grab; color: #718096; font-weight: bold; padding-right: 3px; touch-action: none; }
         .file-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1; font-weight: 700; color: #1a202c; }
         .file-meta { font-size: 11px; color: #718096; margin-left: 5px; font-weight: normal; }
         .orient-tag {
@@ -258,6 +298,10 @@
           font-size: 12px;
           background: #fff;
         }
+        .range-inp.range-err {
+          border-color: #e53e3e;
+          background: #fff5f5;
+        }
         .rot-sel {
           padding: 6px 6px;
           border: 1px solid #cbd5e0;
@@ -267,6 +311,8 @@
           font-weight: 600;
         }
         .page-badge { font-size: 11px; font-weight: 700; color: #2b6cb0; }
+        .page-badge.badge-err { color: #c53030; }
+        .range-err-msg { width: 100%; font-size: 11px; color: #c53030; font-weight: 600; margin-top: 2px; }
 
         .extra-opts {
           display: none;
@@ -284,6 +330,7 @@
           background: #fff;
           color: #2d3748;
         }
+        .extra-opts select:disabled { opacity: 0.6; background: #edf2f7; }
 
         .out-row {
           display: none;
@@ -331,7 +378,8 @@
 
         .preview-wrap { display: none; margin-top: 14px; border: 1px solid #cbd5e0; border-radius: 8px; overflow: hidden; }
         .preview-head { display: flex; justify-content: space-between; align-items: center; padding: 7px 10px; background: #edf2f7; font-size: 12px; font-weight: 700; }
-        .preview-frame { width: 100%; height: 340px; border: none; display: block; background: #fff; }
+        .preview-frame { width: 100%; height: min(380px, 50dvh); border: none; display: block; background: #fff; }
+        .preview-note { font-size: 11px; color: #4a5568; padding: 6px 10px; background: #f8fafc; border-top: 1px solid #e2e8f0; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
 
         .share-actions {
             display: flex;
@@ -357,14 +405,16 @@
 
         .seo-text { text-align: left; font-size: 12px; color: #718096; margin-top: 25px; border-top: 1px solid #edf2f7; padding-top: 15px; }
 
-        .content-section { width: 100%; padding: 24px; border-radius: 12px; background: #ffffff; border: 1px solid #e2e8f0; line-height: 1.7; box-shadow: 0 2px 8px rgba(0,0,0,0.04); margin-bottom: 30px; }
+        .content-section { width: 100%; max-width: 850px; padding: 24px; border-radius: 12px; background: #ffffff; border: 1px solid #e2e8f0; line-height: 1.7; box-shadow: 0 2px 8px rgba(0,0,0,0.04); margin-bottom: 30px; }
         .content-section h2 { font-size: 1.3rem; margin-top: 0; color: #1a202c; }
         .content-section h3 { font-size: 1.1rem; margin-top: 22px; color: #2b6cb0; }
         .content-section ol { padding-left: 20px; }
         .faq-item { margin-bottom: 15px; }
         .faq-item strong { color: #2d3748; }
 
-        footer { width: 100%; text-align: center; padding: 25px 15px; border-top: 1px solid #e0e0e0; background-color: #f8f9fa; font-family: Arial, sans-serif; font-size: 14px; line-height: 1.8; }
+        .related-wrap-box { max-width: 850px; width: 100%; margin: 0 auto 30px auto; }
+
+        footer { width: 100%; max-width: 850px; margin: 30px auto 0 auto; text-align: center; padding: 25px 15px; border-top: 1px solid #e0e0e0; background-color: #f8f9fa; font-family: Arial, sans-serif; font-size: 14px; line-height: 1.8; }
 
         /* Social Share Buttons Styles */
         .social-share-wrap {
@@ -430,6 +480,7 @@
         .in-iframe-mode .content-section,
         .in-iframe-mode footer,
         .in-iframe-mode .container,
+        .in-iframe-mode .related-wrap-box,
         .in-iframe-mode .social-share-wrap,
         .in-iframe-mode #auto-embed-generator {
           display: none !important;
@@ -472,26 +523,26 @@
         <ul class="file-list" id="fileList"></ul>
 
         <div class="extra-opts" id="extraOpts">
-            <select id="pageSizeMode">
+            <select id="pageSizeMode" onchange="onOptionsChange()">
                 <option value="original">Layout: Original Page Sizes</option>
                 <option value="a4">Layout: Fit Uniform A4</option>
                 <option value="2up">Layout: 2-in-1 Side-by-Side A4</option>
                 <option value="4up">Layout: 4-in-1 Grid A4</option>
             </select>
-            <select id="stampMode">
+            <select id="stampMode" onchange="onOptionsChange()">
                 <option value="none">Page Numbers: None</option>
                 <option value="pageOfN">Bottom: Page 1 of N</option>
                 <option value="topRight">Top Right: Page 1 / N</option>
             </select>
-            <select id="tocMode">
+            <select id="tocMode" onchange="onOptionsChange()">
                 <option value="none">Index Page: None</option>
                 <option value="toc">Auto Table of Contents (Page 1)</option>
             </select>
-            <select id="borderMode">
+            <select id="borderMode" onchange="onOptionsChange()">
                 <option value="none">Page Border: None</option>
                 <option value="thin">Page Border: Thin Frame</option>
             </select>
-            <input type="text" id="watermarkText" maxlength="40" placeholder="Watermark text (e.g. DRAFT)">
+            <input type="text" id="watermarkText" maxlength="40" placeholder="Watermark text (e.g. DRAFT)" oninput="onOptionsChange()">
             <input type="text" id="metaTitle" maxlength="100" placeholder="PDF Title (optional)">
             <input type="text" id="metaAuthor" maxlength="80" placeholder="Author (optional)" style="grid-column: 1 / -1;">
         </div>
@@ -522,7 +573,7 @@
             <div class="res-value" id="mergeOutput"></div>
 
             <div class="share-actions">
-                <button type="button" class="btn-share-mini" onclick="copyMergeSummary()">📋 Copy Summary</button>
+                <button type="button" class="btn-share-mini" id="copySummaryBtn" onclick="copyMergeSummary()">📋 Copy Summary</button>
                 <button type="button" class="btn-share-mini" onclick="shareMergeWhatsApp()">💬 Share on WhatsApp</button>
                 <button type="button" class="btn-share-mini" id="sharePdfFileBtn" onclick="shareGeneratedPdfFile()" style="display:none;">📤 Share PDF File</button>
             </div>
@@ -533,7 +584,11 @@
                 <span>📄 Merged PDF Preview</span>
                 <button type="button" class="mini-btn del" onclick="closePreview()">Close ✕</button>
             </div>
-            <iframe class="preview-frame" id="previewFrame" title="Merged PDF Preview"></iframe>
+            <iframe class="preview-frame" id="previewFrame" title="Merged PDF Preview" sandbox="allow-scripts allow-same-origin"></iframe>
+            <div class="preview-note">
+                <span>On some mobile browsers, use Download or Share PDF File if embedded preview is blank.</span>
+                <a id="previewDirectLink" href="#" target="_blank" rel="noopener noreferrer" style="color:#2b6cb0; font-weight:700; text-decoration:none; white-space:nowrap;">Open Tab ↗</a>
+            </div>
         </div>
 
         <!-- Comprehensive Social Share Buttons -->
@@ -565,8 +620,8 @@
 
     <!-- SEO Content Section -->
     <section class="content-section">
-        <h2>Online Merge PDF Tool — The AI Hub Tools</h2>
-        <p>The free Online Merge PDF tool by The AI Hub Tools combines multiple PDF files into a single document directly inside your browser. Choose specific page ranges, interleave front/back scans, generate an automatic Table of Contents, place 2 or 4 pages per sheet, add watermarks or page numbers, preview your result, and download cleanly without uploading files to external servers.</p>
+        <h2>Online Merge PDF Tool — PanchalTools</h2>
+        <p>The free Online Merge PDF tool by PanchalTools combines multiple PDF files into a single document directly inside your browser. Choose specific page ranges, interleave front/back scans, generate an automatic Table of Contents, place 2 or 4 pages per sheet, add watermarks or page numbers, preview your result, and download cleanly without uploading files to external servers.</p>
         
         <h3>How to Use This Tool</h3>
         <ol>
@@ -594,15 +649,30 @@
 
         <div class="faq-item">
             <p><strong>4. Is this tool completely free to use?</strong><br>
-            Yes, this Merge PDF tool by The AI Hub Tools is free to use with no sign-up required.</p>
+            Yes, this Merge PDF tool by PanchalTools is free to use with no sign-up required.</p>
         </div>
     </section>
 
+    <!-- Related Calculator & Utility Tools Section -->
+    <div class="container related-wrap-box" style="margin-top: 0; margin-bottom: 30px;">
+      <div style="background: #ffffff; border: 1px solid #cbd5e1; border-radius: 12px; padding: 22px;">
+        <h3 style="font-size: 16px; font-weight: 700; margin-bottom: 14px; color: #0f172a;">
+          📄 Related PDF & Utility Tools:
+        </h3>
+        <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+          <a href="../word-counter.html" style="padding: 8px 14px; background: rgba(147, 51, 234, 0.08); color: #9333ea; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600;">📊 Word Counter</a>
+          <a href="../age-calculator.html" style="padding: 8px 14px; background: rgba(147, 51, 234, 0.08); color: #9333ea; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600;">🎂 Age Calculator</a>
+          <a href="../index.html" style="padding: 8px 14px; background: #9333ea; color: #ffffff; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600;">← All Tools</a> 
+          <a href="https://api.whatsapp.com/send?text=" id="relatedWaShare" onclick="this.href=buildShareTextUrl();" target="_blank" rel="noopener noreferrer" style="padding: 8px 14px; background: #25D366; color: #ffffff; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600; display: inline-flex; align-items: center; gap: 6px;">💬 Share on WhatsApp</a>
+        </div>
+      </div>
+    </div>
+
 </div>
 
-<footer style="text-align: center; padding: 25px 15px; border-top: 1px solid #e0e0e0; margin-top: 30px; background-color: #f8f9fa; font-family: Arial, sans-serif; font-size: 14px; line-height: 1.8;">
+<footer style="text-align: center; padding: 25px 15px; border-top: 1px solid #e0e0e0; background-color: #f8f9fa; font-family: Arial, sans-serif; font-size: 14px; line-height: 1.8;">
     <p style="margin: 0 0 10px 0; color: #555;">
-        &copy; 2026 <strong>The AI Hub Tools</strong>. All rights reserved.
+        &copy; 2026 <strong>PanchalTools</strong>. All rights reserved.
     </p>
     <p style="margin: 0;">
         <a href="../index.html" style="color: #007bff; text-decoration: none; margin: 0 8px;">Home</a> | 
@@ -617,7 +687,8 @@
     const LIMITS = Object.freeze({
         MAX_FILES: 25,
         MAX_FILE_SIZE: 35 * 1024 * 1024,
-        MAX_PAGES: 600
+        MAX_PAGES: 600,
+        MAX_TOTAL_BYTES: 350 * 1024 * 1024
     });
     const ROTATIONS = new Set([0, 90, 180, 270]);
 
@@ -626,10 +697,13 @@
     let cancelFlag = false;
     let interleaveMode = false;
     let previewUrl = null;
+    let lastDownloadUrl = null;
     let lastSummary = "";
     let lastGeneratedBlob = null;
     let lastGeneratedName = "merged-document.pdf";
     let dragSrcIdx = null;
+    let touchDragIdx = null;
+    let renderScheduled = false;
 
     function escapeHtml(str) {
         return String(str || "")
@@ -638,6 +712,14 @@
             .replace(/>/g, "&gt;")
             .replace(/"/g, "&quot;")
             .replace(/'/g, "&#39;");
+    }
+
+    function cleanMetaString(str, maxLen) {
+        return String(str || "")
+            .replace(/[\x00-\x1F\x7F]/g, " ")
+            .replace(/\s+/g, " ")
+            .trim()
+            .slice(0, maxLen);
     }
 
     function formatBytes(b) {
@@ -658,6 +740,18 @@
 
     function yieldUi() {
         return new Promise(r => setTimeout(r, 0));
+    }
+
+    function scheduleRender() {
+        if (renderScheduled) return;
+        renderScheduled = true;
+        requestAnimationFrame(() => {
+            renderScheduled = false;
+            renderItemsNow();
+            if (window.self !== window.top && typeof window.__sendHeightToParent === "function") {
+                window.__sendHeightToParent();
+            }
+        });
     }
 
     function setProgress(pct, label) {
@@ -684,17 +778,33 @@
         }
     }
 
+    function revokeBlobUrl(u) {
+        if (!u) return;
+        try { URL.revokeObjectURL(u); } catch (_) {}
+    }
+
     function closePreview() {
         document.getElementById("previewWrap").style.display = "none";
         document.getElementById("previewFrame").src = "about:blank";
-        if (previewUrl) { URL.revokeObjectURL(previewUrl); previewUrl = null; }
+        if (previewUrl) { revokeBlobUrl(previewUrl); previewUrl = null; }
+        if (window.self !== window.top && typeof window.__sendHeightToParent === "function") {
+            setTimeout(window.__sendHeightToParent, 50);
+        }
     }
 
     async function hasPdfHeader(file) {
         try {
-            const buf = await file.slice(0, 5).arrayBuffer();
-            return String.fromCharCode.apply(null, new Uint8Array(buf)) === "%PDF-";
+            const buf = await file.slice(0, 8).arrayBuffer();
+            const txt = String.fromCharCode.apply(null, new Uint8Array(buf));
+            return txt.indexOf("%PDF-") !== -1;
         } catch (_) { return false; }
+    }
+
+    function computeOrientation(w, h, extraRot) {
+        const r = ((extraRot || 0) % 360 + 360) % 360;
+        const ew = (r === 90 || r === 270) ? h : w;
+        const eh = (r === 90 || r === 270) ? w : h;
+        return ew > eh * 1.05 ? "Landscape" : "Portrait";
     }
 
     async function inspectPdf(file) {
@@ -703,7 +813,8 @@
             const buf = await file.arrayBuffer();
             const doc = await lib.PDFDocument.load(buf, { ignoreEncryption: false });
             const cnt = doc.getPageCount();
-            if (!cnt || cnt > LIMITS.MAX_PAGES) return null;
+            if (!cnt) return { status: "empty" };
+            if (cnt > LIMITS.MAX_PAGES) return { status: "over_pages", pageCount: cnt };
 
             let land = 0, port = 0;
             const dims = new Set();
@@ -718,36 +829,62 @@
             }
 
             return {
+                status: "ok",
                 pageCount: cnt,
                 orientation: land > port ? "Landscape" : "Portrait",
                 mixedSizes: dims.size > 1
             };
-        } catch (_) { return null; }
+        } catch (err) {
+            const msg = String((err && err.message) || "").toLowerCase();
+            if (msg.indexOf("encrypt") !== -1 || msg.indexOf("password") !== -1) {
+                return { status: "encrypted" };
+            }
+            return { status: "corrupt" };
+        }
     }
 
     function parseRange(str, total) {
         const raw = String(str || "").trim();
-        if (!raw) return { indices: Array.from({ length: total }, (_, i) => i) };
+        if (!raw) return { indices: Array.from({ length: total }, (_, i) => i), duplicates: 0 };
         const indices = [];
+        const seen = new Set();
+        let duplicates = 0;
+
         for (const part of raw.split(",")) {
             const tok = part.trim();
             if (!tok) continue;
             if (/^\d+$/.test(tok)) {
                 const n = parseInt(tok, 10);
                 if (n < 1 || n > total) return { error: "Page " + n + " out of 1-" + total };
-                indices.push(n - 1);
+                const idx = n - 1;
+                if (seen.has(idx)) duplicates++;
+                seen.add(idx);
+                indices.push(idx);
             } else if (/^(\d+)\s*-\s*(\d+)$/.test(tok)) {
                 const m = tok.match(/^(\d+)\s*-\s*(\d+)$/);
                 const a = parseInt(m[1], 10), b = parseInt(m[2], 10);
                 if (a < 1 || b < 1 || a > total || b > total) return { error: "Range " + tok + " out of 1-" + total };
-                if (a <= b) { for (let p = a; p <= b; p++) indices.push(p - 1); }
-                else { for (let p = a; p >= b; p--) indices.push(p - 1); }
+                if (a <= b) {
+                    for (let p = a; p <= b; p++) {
+                        const idx = p - 1;
+                        if (seen.has(idx)) duplicates++;
+                        seen.add(idx);
+                        indices.push(idx);
+                    }
+                } else {
+                    for (let p = a; p >= b; p--) {
+                        const idx = p - 1;
+                        if (seen.has(idx)) duplicates++;
+                        seen.add(idx);
+                        indices.push(idx);
+                    }
+                }
             } else {
                 return { error: "Invalid range '" + tok + "'" };
             }
         }
-        if (!indices.length) return { error: "No pages selected" };
-        return { indices };
+        if (!indices.length) return { error: "No valid pages selected" };
+        return { indices, duplicates };
     }
 
     function presetRange(type, count) {
@@ -767,19 +904,26 @@
 
     async function handleFiles(fileList) {
         if (!fileList || !fileList.length || isBusy) return;
-        let added = 0, dupes = 0, bad = 0;
+        let added = 0, dupes = 0, oversized = 0, encrypted = 0, invalid = 0, totalCapHit = 0;
+        let runningBytes = items.reduce((s, x) => s + (x.kind === "pdf" ? x.file.size : 0), 0);
 
         for (const f of Array.from(fileList)) {
             const pdfCnt = items.filter(x => x.kind === "pdf").length;
-            if (pdfCnt >= LIMITS.MAX_FILES) { bad++; continue; }
+            if (pdfCnt >= LIMITS.MAX_FILES) { invalid++; continue; }
             if (items.some(x => x.kind === "pdf" && x.file.name === f.name && x.file.size === f.size && x.file.lastModified === f.lastModified)) {
                 dupes++; continue;
             }
             const isPdf = f.type === "application/pdf" || f.name.toLowerCase().endsWith(".pdf");
-            if (!isPdf || f.size <= 0 || f.size > LIMITS.MAX_FILE_SIZE) { bad++; continue; }
-            if (!(await hasPdfHeader(f))) { bad++; continue; }
+            if (!isPdf || f.size <= 0) { invalid++; continue; }
+            if (f.size > LIMITS.MAX_FILE_SIZE) { oversized++; continue; }
+            if (runningBytes + f.size > LIMITS.MAX_TOTAL_BYTES) { totalCapHit++; continue; }
+            if (!(await hasPdfHeader(f))) { invalid++; continue; }
             const info = await inspectPdf(f);
-            if (!info) { bad++; continue; }
+            if (!info || info.status !== "ok") {
+                if (info && info.status === "encrypted") encrypted++;
+                else invalid++;
+                continue;
+            }
 
             items.push({
                 kind: "pdf",
@@ -790,15 +934,33 @@
                 rangeText: "",
                 rotation: 0
             });
+            runningBytes += f.size;
             added++;
             if (added % 3 === 0) await yieldUi();
         }
 
-        renderItems();
+        renderItemsNow();
         const notes = [];
         if (dupes) notes.push(dupes + " duplicate skipped");
-        if (bad) notes.push(bad + " invalid/encrypted/over-limit skipped");
+        if (oversized) notes.push(oversized + " over 35 MB skipped");
+        if (encrypted) notes.push(encrypted + " password-protected/encrypted skipped");
+        if (totalCapHit) notes.push(totalCapHit + " skipped (350 MB session limit)");
+        if (invalid) notes.push(invalid + " invalid/corrupt/over-limit skipped");
         if (notes.length) showResult("Notice", notes.join(" • "), added === 0);
+    }
+
+    function onOptionsChange() {
+        const tocSel = document.getElementById("tocMode");
+        if (tocSel) {
+            tocSel.disabled = interleaveMode;
+            if (interleaveMode && tocSel.value === "toc") {
+                tocSel.value = "none";
+            }
+        }
+        updateSmartNote();
+        if (window.self !== window.top && typeof window.__sendHeightToParent === "function") {
+            setTimeout(window.__sendHeightToParent, 40);
+        }
     }
 
     function toggleInterleave() {
@@ -807,6 +969,7 @@
         const btn = document.getElementById("interleaveBtn");
         btn.textContent = interleaveMode ? "🔀 Interleave: ON" : "🔀 Interleave: OFF";
         btn.classList.toggle("active", interleaveMode);
+        onOptionsChange();
     }
 
     function smartSortItems() {
@@ -817,13 +980,13 @@
             if (b.kind === "blank") return -1;
             return coll.compare(a.file.name, b.file.name);
         });
-        renderItems();
+        renderItemsNow();
     }
 
     function reverseItems() {
         if (isBusy || items.length < 2) return;
         items.reverse();
-        renderItems();
+        renderItemsNow();
     }
 
     function addDuplexBlanks() {
@@ -838,19 +1001,19 @@
             }
         }
         items = out;
-        renderItems();
+        renderItemsNow();
     }
 
     function addBlankPage() {
         if (isBusy) return;
         items.push({ kind: "blank" });
-        renderItems();
+        renderItemsNow();
     }
 
     function rotateAll(deg) {
         if (isBusy) return;
         items.forEach(it => { if (it.kind === "pdf") it.rotation = (it.rotation + deg) % 360; });
-        renderItems();
+        renderItemsNow();
     }
 
     function clearAllPdfs() {
@@ -861,10 +1024,12 @@
         ib.textContent = "🔀 Interleave: OFF";
         ib.classList.remove("active");
         lastGeneratedBlob = null;
+        if (lastDownloadUrl) { revokeBlobUrl(lastDownloadUrl); lastDownloadUrl = null; }
         setProgress(null);
         closePreview();
+        onOptionsChange();
         document.getElementById("result").style.display = "none";
-        renderItems();
+        renderItemsNow();
     }
 
     function cancelMerge() {
@@ -878,14 +1043,20 @@
         const pdfs = items.filter(x => x.kind === "pdf");
         if (!pdfs.length) { noteEl.style.display = "none"; return; }
 
-        const orients = new Set(pdfs.map(p => p.orientation));
+        const effOrients = new Set(pdfs.map(p => computeOrientation(p.orientation === "Landscape" ? 842 : 595, p.orientation === "Landscape" ? 595 : 842, p.rotation)));
         const anyMix = pdfs.some(p => p.mixedSizes);
         const oddCnt = pdfs.filter(p => p.pageCount % 2 === 1).length;
+        const uneqLengths = interleaveMode && pdfs.length >= 2 && new Set(pdfs.map(p => {
+            const pr = parseRange(p.rangeText, p.pageCount);
+            return pr.error ? p.pageCount : pr.indices.length;
+        })).size > 1;
         const msgs = [];
 
-        if (orients.size > 1 || anyMix) msgs.push("Mixed sizes/orientations detected — try <b>Fit Uniform A4</b>.");
-        if (pdfs.length === 2) msgs.push("2 PDFs loaded — use <b>Interleave</b> if combining front & back scans.");
+        if (effOrients.size > 1 || anyMix) msgs.push("Mixed sizes/orientations detected — try <b>Fit Uniform A4</b>.");
+        if (pdfs.length === 2 && !interleaveMode) msgs.push("2 PDFs loaded — use <b>Interleave</b> if combining front & back scans.");
         else if (pdfs.length > 2 && oddCnt > 0) msgs.push("<b>" + oddCnt + "</b> PDF(s) have odd page count — use <b>Duplex Blanks</b> if needed.");
+        if (uneqLengths) msgs.push("Interleave active with unequal page counts — shorter PDFs stop when their pages end.");
+        if (interleaveMode) msgs.push("Table of Contents is auto-paused while Interleave is ON.");
 
         if (msgs.length) {
             noteEl.innerHTML = "💡 " + msgs.join(" ");
@@ -898,13 +1069,13 @@
     function calcStats() {
         let exportPages = 0, rawBytes = 0, pdfCount = 0, hasErr = false;
         const perItem = items.map(it => {
-            if (it.kind === "blank") { exportPages += 1; return { count: 1, err: false }; }
+            if (it.kind === "blank") { exportPages += 1; return { count: 1, err: false, errMsg: "", dupes: 0 }; }
             pdfCount++;
             rawBytes += it.file.size;
             const pr = parseRange(it.rangeText, it.pageCount);
-            if (pr.error) { hasErr = true; return { count: 0, err: true }; }
+            if (pr.error) { hasErr = true; return { count: 0, err: true, errMsg: pr.error, dupes: 0 }; }
             exportPages += pr.indices.length;
-            return { count: pr.indices.length, err: false };
+            return { count: pr.indices.length, err: false, errMsg: "", dupes: pr.duplicates || 0 };
         });
         const origPages = items.reduce((s, x) => s + (x.kind === "pdf" ? x.pageCount : 0), 0);
         const selPdfPages = items.reduce((s, x, idx) => s + (x.kind === "pdf" ? (perItem[idx].err ? x.pageCount : perItem[idx].count) : 0), 0);
@@ -912,10 +1083,19 @@
         return { pdfCount, exportPages, estBytes, hasErr, perItem };
     }
 
-    function renderItems() {
+    function moveItem(fromIdx, toIdx) {
+        if (isBusy || fromIdx === null || toIdx === null || fromIdx === toIdx) return;
+        if (fromIdx < 0 || fromIdx >= items.length || toIdx < 0 || toIdx >= items.length) return;
+        const moved = items.splice(fromIdx, 1)[0];
+        items.splice(toIdx, 0, moved);
+        renderItemsNow();
+    }
+
+    function renderItemsNow() {
         const list = document.getElementById("fileList");
         list.innerHTML = "";
         updateSmartNote();
+        onOptionsChange();
         const st = calcStats();
 
         const hasItems = items.length > 0;
@@ -929,7 +1109,7 @@
         document.getElementById("sumPages").textContent = "Export Pages: " + st.exportPages;
         document.getElementById("sumSize").textContent = "Est. Size: ~" + formatBytes(st.estBytes);
 
-        const ready = !isBusy && !st.hasErr && st.exportPages >= 2 && st.pdfCount >= 1;
+        const ready = !isBusy && !st.hasErr && st.exportPages >= 1 && st.pdfCount >= 1;
         document.getElementById("mergeBtn").disabled = !ready;
         document.getElementById("previewBtn").disabled = !ready;
         document.getElementById("cancelBtn").style.display = isBusy ? "block" : "none";
@@ -937,6 +1117,7 @@
         items.forEach((it, idx) => {
             const li = document.createElement("li");
             li.className = "file-item" + (it.kind === "blank" ? " blank-item" : "");
+            li.dataset.idx = String(idx);
             li.draggable = !isBusy;
 
             li.addEventListener("dragstart", () => { if (!isBusy) { dragSrcIdx = idx; li.classList.add("dragging"); } });
@@ -945,10 +1126,9 @@
             li.addEventListener("drop", e => {
                 e.preventDefault();
                 if (isBusy || dragSrcIdx === null || dragSrcIdx === idx) return;
-                const moved = items.splice(dragSrcIdx, 1)[0];
-                items.splice(idx, 0, moved);
+                const sIdx = dragSrcIdx;
                 dragSrcIdx = null;
-                renderItems();
+                moveItem(sIdx, idx);
             });
 
             const top = document.createElement("div");
@@ -957,6 +1137,30 @@
             const grip = document.createElement("span");
             grip.className = "drag-grip";
             grip.textContent = "⋮⋮";
+            grip.title = "Drag to reorder";
+            grip.addEventListener("touchstart", e => {
+                if (isBusy || !e.touches || !e.touches.length) return;
+                touchDragIdx = idx;
+                li.classList.add("dragging");
+            }, { passive: true });
+            grip.addEventListener("touchmove", e => {
+                if (isBusy || touchDragIdx === null || !e.touches || !e.touches.length) return;
+                e.preventDefault();
+                const t = e.touches[0];
+                const elUnder = document.elementFromPoint(t.clientX, t.clientY);
+                const targetLi = elUnder && elUnder.closest ? elUnder.closest("li.file-item") : null;
+                if (targetLi && targetLi.dataset.idx !== undefined) {
+                    const targetIdx = parseInt(targetLi.dataset.idx, 10);
+                    if (!Number.isNaN(targetIdx) && targetIdx !== touchDragIdx) {
+                        moveItem(touchDragIdx, targetIdx);
+                        touchDragIdx = targetIdx;
+                    }
+                }
+            }, { passive: false });
+            grip.addEventListener("touchend", () => {
+                touchDragIdx = null;
+                li.classList.remove("dragging");
+            });
 
             const title = document.createElement("div");
             title.className = "file-name";
@@ -969,9 +1173,14 @@
                 meta.textContent = "(" + it.pageCount + "p • " + formatBytes(it.file.size) + ")";
                 title.appendChild(meta);
 
+                const effOrient = computeOrientation(
+                    it.orientation === "Landscape" ? 842 : 595,
+                    it.orientation === "Landscape" ? 595 : 842,
+                    it.rotation
+                );
                 const tag = document.createElement("span");
                 tag.className = "orient-tag";
-                tag.textContent = it.orientation;
+                tag.textContent = effOrient;
                 title.appendChild(tag);
             }
 
@@ -982,25 +1191,33 @@
             copyBtn.type = "button"; copyBtn.className = "mini-btn"; copyBtn.textContent = "+Copy";
             copyBtn.disabled = isBusy;
             copyBtn.onclick = () => {
-                const clone = it.kind === "blank" ? { kind: "blank" } : { ...it };
+                const clone = it.kind === "blank" ? { kind: "blank" } : {
+                    kind: it.kind,
+                    file: it.file,
+                    pageCount: it.pageCount,
+                    orientation: it.orientation,
+                    mixedSizes: it.mixedSizes,
+                    rangeText: it.rangeText,
+                    rotation: it.rotation
+                };
                 items.splice(idx + 1, 0, clone);
-                renderItems();
+                renderItemsNow();
             };
 
             const up = document.createElement("button");
             up.type = "button"; up.className = "mini-btn"; up.textContent = "↑";
             up.disabled = idx === 0 || isBusy;
-            up.onclick = () => { const t = items[idx]; items[idx] = items[idx - 1]; items[idx - 1] = t; renderItems(); };
+            up.onclick = () => moveItem(idx, idx - 1);
 
             const dn = document.createElement("button");
             dn.type = "button"; dn.className = "mini-btn"; dn.textContent = "↓";
             dn.disabled = idx === items.length - 1 || isBusy;
-            dn.onclick = () => { const t = items[idx]; items[idx] = items[idx + 1]; items[idx + 1] = t; renderItems(); };
+            dn.onclick = () => moveItem(idx, idx + 1);
 
             const del = document.createElement("button");
             del.type = "button"; del.className = "mini-btn del"; del.textContent = "✕";
             del.disabled = isBusy;
-            del.onclick = () => { items.splice(idx, 1); renderItems(); };
+            del.onclick = () => { items.splice(idx, 1); renderItemsNow(); };
 
             btns.append(copyBtn, up, dn, del);
             top.append(grip, title, btns);
@@ -1011,21 +1228,32 @@
                 opts.className = "file-opts";
 
                 const rInp = document.createElement("input");
-                rInp.type = "text"; rInp.className = "range-inp";
+                rInp.type = "text"; rInp.className = "range-inp" + (st.perItem[idx].err ? " range-err" : "");
                 rInp.placeholder = "Pages (e.g. 1-3, 5 or 4-1)";
                 rInp.value = it.rangeText; rInp.disabled = isBusy;
 
                 const badge = document.createElement("span");
-                badge.className = "page-badge";
+                badge.className = "page-badge" + (st.perItem[idx].err ? " badge-err" : "");
                 badge.textContent = st.perItem[idx].err ? "Err" : st.perItem[idx].count + "p";
+
+                const errHint = document.createElement("div");
+                errHint.className = "range-err-msg";
+                errHint.style.display = st.perItem[idx].err ? "block" : "none";
+                errHint.textContent = st.perItem[idx].errMsg || "";
 
                 rInp.addEventListener("input", e => {
                     it.rangeText = e.target.value;
                     const u = calcStats();
-                    badge.textContent = u.perItem[idx].err ? "Err" : u.perItem[idx].count + "p";
+                    const curInfo = u.perItem[idx];
+                    badge.textContent = curInfo.err ? "Err" : curInfo.count + "p";
+                    badge.classList.toggle("badge-err", curInfo.err);
+                    rInp.classList.toggle("range-err", curInfo.err);
+                    errHint.textContent = curInfo.errMsg || "";
+                    errHint.style.display = curInfo.err ? "block" : "none";
+
                     document.getElementById("sumPages").textContent = "Export Pages: " + u.exportPages;
                     document.getElementById("sumSize").textContent = "Est. Size: ~" + formatBytes(u.estBytes);
-                    const ok = !isBusy && !u.hasErr && u.exportPages >= 2 && u.pdfCount >= 1;
+                    const ok = !isBusy && !u.hasErr && u.exportPages >= 1 && u.pdfCount >= 1;
                     document.getElementById("mergeBtn").disabled = !ok;
                     document.getElementById("previewBtn").disabled = !ok;
                 });
@@ -1038,21 +1266,25 @@
                     if (it.rotation === d) o.selected = true;
                     rot.appendChild(o);
                 });
-                rot.onchange = e => { const v = parseInt(e.target.value, 10); it.rotation = ROTATIONS.has(v) ? v : 0; };
+                rot.onchange = e => {
+                    const v = parseInt(e.target.value, 10);
+                    it.rotation = ROTATIONS.has(v) ? v : 0;
+                    renderItemsNow();
+                };
 
                 const oddBtn = document.createElement("button");
                 oddBtn.type = "button"; oddBtn.className = "mini-btn"; oddBtn.textContent = "Odd";
-                oddBtn.onclick = () => { it.rangeText = presetRange("odd", it.pageCount); renderItems(); };
+                oddBtn.onclick = () => { it.rangeText = presetRange("odd", it.pageCount); renderItemsNow(); };
 
                 const evenBtn = document.createElement("button");
                 evenBtn.type = "button"; evenBtn.className = "mini-btn"; evenBtn.textContent = "Even";
-                evenBtn.onclick = () => { it.rangeText = presetRange("even", it.pageCount); renderItems(); };
+                evenBtn.onclick = () => { it.rangeText = presetRange("even", it.pageCount); renderItemsNow(); };
 
                 const allBtn = document.createElement("button");
                 allBtn.type = "button"; allBtn.className = "mini-btn"; allBtn.textContent = "All";
-                allBtn.onclick = () => { it.rangeText = ""; renderItems(); };
+                allBtn.onclick = () => { it.rangeText = ""; renderItemsNow(); };
 
-                opts.append(rInp, oddBtn, evenBtn, allBtn, badge, rot);
+                opts.append(rInp, oddBtn, evenBtn, allBtn, badge, rot, errHint);
                 li.appendChild(opts);
             }
 
@@ -1063,8 +1295,8 @@
     async function runMerge(isPreview) {
         if (isBusy) return;
         const st = calcStats();
-        if (st.hasErr || st.exportPages < 2) {
-            showResult("Check Selection", "Please check page ranges and ensure at least 2 pages are selected.", true);
+        if (st.hasErr || st.exportPages < 1) {
+            showResult("Check Selection", "Please check page ranges and ensure at least 1 page is selected.", true);
             return;
         }
 
@@ -1073,7 +1305,7 @@
         catch (_) { showResult("Library Error", "Failed to load PDF engine. Check internet connection.", true); return; }
 
         isBusy = true; cancelFlag = false;
-        renderItems();
+        renderItemsNow();
         setProgress(5, "Starting PDF engine...");
 
         try {
@@ -1081,11 +1313,13 @@
             const outPdf = await PDFDocument.create();
             const sizeMode = document.getElementById("pageSizeMode").value;
             const stampMode = document.getElementById("stampMode").value;
-            const tocMode = document.getElementById("tocMode").value;
+            const tocMode = interleaveMode ? "none" : document.getElementById("tocMode").value;
             const borderMode = document.getElementById("borderMode").value;
-            const wmRaw = (document.getElementById("watermarkText").value || "").trim().replace(/[^\x20-\x7E]/g, "");
-            const mTitle = (document.getElementById("metaTitle").value || "").trim();
-            const mAuthor = (document.getElementById("metaAuthor").value || "").trim();
+            const wmInputVal = (document.getElementById("watermarkText").value || "").trim();
+            const wmRaw = wmInputVal.replace(/[^\x20-\x7E]/g, "");
+            const wmSkippedNonAscii = wmInputVal.length > 0 && wmRaw.length === 0;
+            const mTitle = cleanMetaString(document.getElementById("metaTitle").value, 100);
+            const mAuthor = cleanMetaString(document.getElementById("metaAuthor").value, 80);
             if (mTitle) outPdf.setTitle(mTitle);
             if (mAuthor) outPdf.setAuthor(mAuthor);
 
@@ -1099,14 +1333,14 @@
 
             for (let i = 0; i < items.length; i++) {
                 if (cancelFlag) throw new Error("CANCELLED");
-                setProgress(10 + Math.round(((i + 0.5) / items.length) * 55), "Loading item " + (i + 1) + " of " + items.length + "...");
+                setProgress(10 + Math.round(((i + 0.5) / items.length) * 45), "Loading item " + (i + 1) + " of " + items.length + "...");
                 await yieldUi();
 
                 const it = items[i];
                 if (it.kind === "blank") {
                     const tmp = await PDFDocument.create();
                     const bp = tmp.addPage([A4_W, A4_H]);
-                    buckets.push([{ doc: tmp, page: bp }]);
+                    buckets.push({ doc: tmp, count: 1, pages: [bp] });
                     runningPage += 1;
                     continue;
                 }
@@ -1131,43 +1365,59 @@
                         pg.setRotation(degrees((cur + rot) % 360));
                     }
                     tmp.addPage(pg);
-                    pageObjs.push({ doc: tmp, page: pg });
+                    pageObjs.push(pg);
                 }
-                buckets.push(pageObjs);
+                buckets.push({ doc: tmp, count: pageObjs.length, pages: pageObjs });
             }
 
             if (cancelFlag) throw new Error("CANCELLED");
+            setProgress(60, "Arranging pages...");
+            await yieldUi();
 
             const stagePdf = await PDFDocument.create();
             if (interleaveMode && buckets.length >= 2) {
-                const maxLen = Math.max(...buckets.map(b => b.length));
+                const maxLen = Math.max(...buckets.map(b => b.count));
                 for (let pIdx = 0; pIdx < maxLen; pIdx++) {
+                    if (cancelFlag) throw new Error("CANCELLED");
                     for (let bIdx = 0; bIdx < buckets.length; bIdx++) {
-                        const entry = buckets[bIdx][pIdx];
-                        if (entry) {
-                            const [cp] = await stagePdf.copyPages(entry.doc, [pIdx]);
+                        if (pIdx < buckets[bIdx].count) {
+                            const [cp] = await stagePdf.copyPages(buckets[bIdx].doc, [pIdx]);
                             stagePdf.addPage(cp);
                         }
                     }
+                    if (pIdx % 10 === 0) await yieldUi();
                 }
             } else {
                 for (let bIdx = 0; bIdx < buckets.length; bIdx++) {
-                    const count = buckets[bIdx].length;
+                    if (cancelFlag) throw new Error("CANCELLED");
+                    const count = buckets[bIdx].count;
                     if (!count) continue;
                     const idxs = Array.from({ length: count }, (_, k) => k);
-                    const copied = await stagePdf.copyPages(buckets[bIdx][0].doc, idxs);
+                    const copied = await stagePdf.copyPages(buckets[bIdx].doc, idxs);
                     copied.forEach(p => stagePdf.addPage(p));
                 }
             }
 
-            if (tocMode === "toc" && !interleaveMode) {
-                const tocPage = outPdf.addPage([A4_W, A4_H]);
+            setProgress(72, "Building layout...");
+            await yieldUi();
+
+            const divFactor = sizeMode === "4up" ? 4 : (sizeMode === "2up" ? 2 : 1);
+            if (tocMode === "toc" && tocEntries.length > 0) {
+                let tocPage = outPdf.addPage([A4_W, A4_H]);
                 tocPage.drawText("Table of Contents", { x: 48, y: A4_H - 64, size: 20, font: boldFont, color: rgb(0.1, 0.14, 0.22) });
                 let yPos = A4_H - 102;
-                const divFactor = sizeMode === "4up" ? 4 : (sizeMode === "2up" ? 2 : 1);
-                tocEntries.slice(0, 28).forEach((entry, idx) => {
-                    const label = (idx + 1) + ". " + entry.title.slice(0, 52) + " (" + entry.count + "p)";
-                    const pgLabel = "Page " + Math.max(2, Math.ceil(entry.startPage / divFactor));
+                const contentStartSheet = (sizeMode === "2up" || sizeMode === "4up") ? 2 : 2;
+                tocEntries.forEach((entry, idx) => {
+                    if (yPos < 54) {
+                        tocPage = outPdf.addPage([A4_W, A4_H]);
+                        tocPage.drawText("Table of Contents (Cont.)", { x: 48, y: A4_H - 64, size: 16, font: boldFont, color: rgb(0.1, 0.14, 0.22) });
+                        yPos = A4_H - 102;
+                    }
+                    const relPage = Math.max(1, entry.startPage - 1);
+                    const sheetNum = contentStartSheet + Math.floor((relPage - 1) / divFactor);
+                    const rawLabel = (idx + 1) + ". " + entry.title + " (" + entry.count + "p)";
+                    const label = rawLabel.length > 54 ? rawLabel.slice(0, 51) + "..." : rawLabel;
+                    const pgLabel = "Page " + sheetNum;
                     tocPage.drawText(label, { x: 48, y: yPos, size: 11, font, color: rgb(0.2, 0.24, 0.3) });
                     tocPage.drawText(pgLabel, { x: A4_W - 105, y: yPos, size: 11, font: boldFont, color: rgb(0.17, 0.42, 0.69) });
                     yPos -= 23;
@@ -1180,9 +1430,10 @@
             if (sizeMode === "4up") {
                 const embedded = await outPdf.embedPdf(stagePdf, allIndices);
                 for (let k = 0; k < embedded.length; k += 4) {
+                    if (cancelFlag) throw new Error("CANCELLED");
                     const sheet = outPdf.addPage([A4_W, A4_H]);
                     const cellW = (A4_W - 36) / 2;
-                    const cellH = (A4_H - 36) / 2;
+                    const cellH = (A4_H - 42) / 2;
                     for (let s = 0; s < 4; s++) {
                         const ep = embedded[k + s];
                         if (!ep) continue;
@@ -1191,7 +1442,7 @@
                         const sc = Math.min(cellW / ep.width, cellH / ep.height);
                         const dw = ep.width * sc, dh = ep.height * sc;
                         const baseX = col === 0 ? 14 : 22 + cellW;
-                        const baseY = row === 0 ? A4_H - 14 - cellH : 14;
+                        const baseY = row === 0 ? A4_H - 14 - cellH : 22;
                         sheet.drawPage(ep, {
                             x: baseX + (cellW - dw) / 2,
                             y: baseY + (cellH - dh) / 2,
@@ -1199,35 +1450,44 @@
                             height: dh
                         });
                     }
+                    if (k % 12 === 0) await yieldUi();
                 }
             } else if (sizeMode === "2up") {
                 const L_W = A4_H, L_H = A4_W;
                 const embedded = await outPdf.embedPdf(stagePdf, allIndices);
                 for (let k = 0; k < embedded.length; k += 2) {
+                    if (cancelFlag) throw new Error("CANCELLED");
                     const sheet = outPdf.addPage([L_W, L_H]);
                     const halfW = (L_W - 36) / 2;
-                    const maxH = L_H - 36;
+                    const maxH = L_H - 44;
                     [embedded[k], embedded[k + 1]].forEach((ep, slot) => {
                         if (!ep) return;
                         const sc = Math.min(halfW / ep.width, maxH / ep.height);
                         const dw = ep.width * sc, dh = ep.height * sc;
                         const xOff = slot === 0 ? 14 + (halfW - dw) / 2 : 22 + halfW + (halfW - dw) / 2;
-                        const yOff = 18 + (maxH - dh) / 2;
+                        const yOff = 24 + (maxH - dh) / 2;
                         sheet.drawPage(ep, { x: xOff, y: yOff, width: dw, height: dh });
                     });
+                    if (k % 12 === 0) await yieldUi();
                 }
             } else if (sizeMode === "a4") {
                 const embedded = await outPdf.embedPdf(stagePdf, allIndices);
-                for (const ep of embedded) {
+                for (let i = 0; i < embedded.length; i++) {
+                    if (cancelFlag) throw new Error("CANCELLED");
+                    const ep = embedded[i];
                     const page = outPdf.addPage([A4_W, A4_H]);
                     const sc = Math.min(A4_W / ep.width, A4_H / ep.height);
                     const w = ep.width * sc, h = ep.height * sc;
                     page.drawPage(ep, { x: (A4_W - w) / 2, y: (A4_H - h) / 2, width: w, height: h });
+                    if (i % 15 === 0) await yieldUi();
                 }
             } else {
                 const copied = await outPdf.copyPages(stagePdf, allIndices);
                 copied.forEach(p => outPdf.addPage(p));
             }
+
+            setProgress(85, "Applying stamps & watermark...");
+            await yieldUi();
 
             const pages = outPdf.getPages();
             pages.forEach((p, idx) => {
@@ -1243,10 +1503,16 @@
                     });
                 }
                 if (wmRaw) {
-                    const wmSize = Math.max(24, Math.min(48, Math.round(width / 11)));
+                    const wmSize = Math.max(20, Math.min(48, Math.round(width / 12)));
+                    const tw = boldFont.widthOfTextAtSize(wmRaw, wmSize);
+                    const rad = (35 * Math.PI) / 180;
+                    const cx = width / 2;
+                    const cy = height / 2;
+                    const wx = cx - (tw / 2) * Math.cos(rad);
+                    const wy = cy - (tw / 2) * Math.sin(rad) - wmSize * 0.35;
                     p.drawText(wmRaw, {
-                        x: width * 0.22,
-                        y: height * 0.45,
+                        x: Math.max(12, wx),
+                        y: Math.max(12, wy),
                         size: wmSize,
                         font: boldFont,
                         color: rgb(0.75, 0.78, 0.82),
@@ -1257,7 +1523,7 @@
                 if (stampMode === "pageOfN") {
                     const txt = "Page " + (idx + 1) + " of " + pages.length;
                     const tw = font.widthOfTextAtSize(txt, 9);
-                    p.drawText(txt, { x: Math.max(12, (width - tw) / 2), y: 14, size: 9, font, color: rgb(0.35, 0.38, 0.44) });
+                    p.drawText(txt, { x: Math.max(12, (width - tw) / 2), y: 12, size: 9, font, color: rgb(0.35, 0.38, 0.44) });
                 } else if (stampMode === "topRight") {
                     const txt = "Page " + (idx + 1) + " / " + pages.length;
                     const tw = font.widthOfTextAtSize(txt, 9);
@@ -1281,18 +1547,28 @@
                 shareFileBtn.style.display = (navigator.canShare && navigator.share) ? "inline-block" : "none";
             }
 
+            const extraNote = wmSkippedNonAscii
+                ? "<br><span style='font-size:11px;color:#b45309;'>Note: Watermark supports ASCII characters only; non-ASCII characters were omitted.</span>"
+                : "";
+
             if (isPreview) {
                 closePreview();
                 previewUrl = url;
                 document.getElementById("previewFrame").src = url;
+                const pLink = document.getElementById("previewDirectLink");
+                if (pLink) pLink.href = url;
                 document.getElementById("previewWrap").style.display = "block";
-                showResult("Preview Ready ✓", "Pages: <strong>" + pages.length + "</strong> • Size: <strong>" + formatBytes(blob.size) + "</strong>", false);
+                showResult("Preview Ready ✓", "Pages: <strong>" + pages.length + "</strong> • Size: <strong>" + formatBytes(blob.size) + "</strong>" + extraNote, false);
             } else {
+                if (lastDownloadUrl) revokeBlobUrl(lastDownloadUrl);
+                lastDownloadUrl = url;
                 const a = document.createElement("a");
                 a.href = url; a.download = fileName; a.rel = "noopener noreferrer";
                 document.body.appendChild(a); a.click(); a.remove();
-                setTimeout(() => URL.revokeObjectURL(url), 4000);
-                showResult("Merged Successfully ✓", "Downloaded <strong>" + safeNameHtml + "</strong> (<strong>" + pages.length + "</strong> pages • <strong>" + formatBytes(blob.size) + "</strong>)", false);
+                setTimeout(() => {
+                    if (lastDownloadUrl === url) { revokeBlobUrl(url); lastDownloadUrl = null; }
+                }, 15000);
+                showResult("Merged Successfully ✓", "Downloaded <strong>" + safeNameHtml + "</strong> (<strong>" + pages.length + "</strong> pages • <strong>" + formatBytes(blob.size) + "</strong>)" + extraNote, false);
             }
             setProgress(100, "Done!");
         } catch (e) {
@@ -1300,7 +1576,7 @@
             showResult("Merge Failed", e && e.message === "CANCELLED" ? "Cancelled by user." : "Could not merge PDF (file may be encrypted, corrupted, or invalid).", true);
         } finally {
             isBusy = false; cancelFlag = false;
-            renderItems();
+            renderItemsNow();
         }
     }
 
@@ -1314,18 +1590,32 @@
         } catch (_) {}
     }
 
+    function setMiniBtnFeedback(btn, msg) {
+        if (!btn) return;
+        const orig = btn.dataset.origText || btn.textContent;
+        btn.dataset.origText = orig;
+        btn.textContent = msg;
+        setTimeout(() => { btn.textContent = orig; }, 1800);
+    }
+
     function copyMergeSummary() {
-        if (!lastSummary || !navigator.clipboard) return;
-        navigator.clipboard.writeText(lastSummary);
-        alert("Summary copied! ✓");
+        if (!lastSummary) return;
+        const btn = document.getElementById("copySummaryBtn");
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(lastSummary).then(() => setMiniBtnFeedback(btn, "Copied! ✓")).catch(() => setMiniBtnFeedback(btn, "Copy failed"));
+        }
+    }
+
+    function buildShareTextUrl() {
+        return "https://api.whatsapp.com/send?text=" + encodeURIComponent("Check out this useful tool: " + document.title + " - " + window.location.href);
     }
 
     function shareMergeWhatsApp() {
         if (!lastSummary) return;
-        window.open("https://api.whatsapp.com/send?text=" + encodeURIComponent(lastSummary), "_blank");
+        window.open("https://api.whatsapp.com/send?text=" + encodeURIComponent(lastSummary), "_blank", "noopener,noreferrer");
     }
 
-    // 1. Initial configuration
+    // 1. Initial configuration + Anti-tamper hardening
     document.addEventListener("DOMContentLoaded", function() {
         const inp = document.getElementById("pdfInput");
         const dz = document.getElementById("dropzone");
@@ -1335,6 +1625,31 @@
             ["dragleave", "drop"].forEach(ev => dz.addEventListener(ev, e => { e.preventDefault(); dz.classList.remove("dragover"); }));
             dz.addEventListener("drop", e => { if (e.dataTransfer && e.dataTransfer.files) handleFiles(e.dataTransfer.files); });
         }
+
+        document.addEventListener("contextmenu", function(e) {
+            const tag = e.target && e.target.tagName ? e.target.tagName.toLowerCase() : "";
+            if (tag !== "input" && tag !== "textarea" && tag !== "select") {
+                e.preventDefault();
+            }
+        });
+
+        document.addEventListener("keydown", function(e) {
+            const k = (e.key || "").toLowerCase();
+            if ((e.ctrlKey || e.metaKey) && e.shiftKey && (k === "i" || k === "j" || k === "c")) {
+                e.preventDefault();
+            }
+            if ((e.ctrlKey || e.metaKey) && k === "u") {
+                e.preventDefault();
+            }
+            if (e.key === "F12") {
+                e.preventDefault();
+            }
+        });
+
+        window.addEventListener("beforeunload", function() {
+            revokeBlobUrl(previewUrl);
+            revokeBlobUrl(lastDownloadUrl);
+        });
     });
 
     // 2. Social Sharing Functions
@@ -1367,15 +1682,19 @@
     }
 
     function copyPageLink(buttonElement) {
-        navigator.clipboard.writeText(window.location.href).then(function() {
-            var originalText = buttonElement.innerText;
-            buttonElement.innerText = "Copied! ✓";
-            setTimeout(function() {
-                buttonElement.innerText = originalText;
-            }, 2000);
-        }).catch(function() {
-            alert("Could not copy link. Please copy the URL from browser address bar.");
-        });
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(window.location.href).then(function() {
+                var originalText = buttonElement.innerText;
+                buttonElement.innerText = "Copied! ✓";
+                setTimeout(function() {
+                    buttonElement.innerText = originalText;
+                }, 2000);
+            }).catch(function() {
+                setMiniBtnFeedback(buttonElement, "Copy URL");
+            });
+        } else {
+            setMiniBtnFeedback(buttonElement, "Copy URL");
+        }
     }
 
     // 5. Automatic embed code box generator
@@ -1384,12 +1703,12 @@
       if (!target) return;
 
       var currentUrl = window.location.href.split('?')[0];
-      var domainUrl = window.location.origin;
-      var basePath = "https://theaihub-tools.github.io/all-tools/";
-      var brandName = "Merge PDF — The AI Hub Tools";
+      var domainUrl = window.location.origin || "https://panchaltools.com";
+      var basePath = "https://panchaltools.com/";
+      var brandName = "Merge PDF — PanchalTools";
 
       var embedSnippet = '<div class="tool-embed-box" data-tool-url="' + currentUrl + '" data-height="540px" data-brand-name="' + brandName + '" data-brand-url="' + domainUrl + '"></div>\n' +
-                         '<script src="' + basePath + 'iframe.js" defer><\/script>';
+                         '<script src="' + basePath + 'tool-embed.js" defer><\/script>';
 
       target.innerHTML = 
         '<div style="margin-top: 25px; padding: 14px; border: 1px dashed #cbd5e1; border-radius: 8px; background: #f8fafc; font-family: inherit; text-align: left;">' +
@@ -1406,7 +1725,9 @@
         var textArea = document.getElementById("autoEmbedText");
         textArea.select();
         textArea.setSelectionRange(0, 99999);
-        navigator.clipboard.writeText(textArea.value);
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(textArea.value);
+        }
 
         var btn = this;
         btn.innerText = "Copied! ✓";
@@ -1419,21 +1740,6 @@
       });
     })();
 </script>
-
-<!-- Related Calculator & Utility Tools Section -->
-<div class="container" style="margin-top: 30px; margin-bottom: 30px;">
-  <div style="background: #ffffff; border: 1px solid #cbd5e1; border-radius: 12px; padding: 22px;">
-    <h3 style="font-size: 16px; font-weight: 700; margin-bottom: 14px; color: #0f172a;">
-      📄 Related PDF & Utility Tools:
-    </h3>
-    <div style="display: flex; flex-wrap: wrap; gap: 10px;">
-      <a href="../word-counter.html" style="padding: 8px 14px; background: rgba(147, 51, 234, 0.08); color: #9333ea; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600;">📊 Word Counter</a>
-      <a href="../age-calculator.html" style="padding: 8px 14px; background: rgba(147, 51, 234, 0.08); color: #9333ea; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600;">🎂 Age Calculator</a>
-      <a href="../index.html" style="padding: 8px 14px; background: #9333ea; color: #ffffff; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600;">← All Tools</a> 
-      <a href="https://api.whatsapp.com/send?text=" onclick="this.href='https://api.whatsapp.com/send?text=' + encodeURIComponent('Check out this useful tool: ' + document.title + ' - ' + window.location.href);" target="_blank" style="padding: 8px 14px; background: #25D366; color: #ffffff; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600; display: inline-flex; align-items: center; gap: 6px;">💬 Share on WhatsApp</a>
-    </div>
-  </div>
-</div>
 
 <!-- All Pre-existing Scripts Preserved -->
 <script src="../translator.js"></script>
