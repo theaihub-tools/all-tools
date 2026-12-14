@@ -1,0 +1,1424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-MEQE82X4L0"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'G-MEQE82X4L0');
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <title>Free PDF Page Counter & Info Viewer Online | Inspect PDF Pages, Size & Properties</title>
+    <meta name="description" content="Count PDF pages, inspect page dimensions, orientation, rotation, visual page preview, page range calculator, duplicate check & batch PDF stats online for free. 100% private client-side tool by Panchal Tools.">
+    <meta name="keywords" content="pdf page counter, pdf info viewer, count pages in pdf, pdf page size checker, pdf properties viewer, batch pdf page count, panchal tools">
+    
+    <!-- Open Graph / Social Sharing -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Free PDF Page Counter & Info Viewer Online | Panchal Tools" />
+    <meta property="og:description" content="Count pages and inspect detailed PDF dimensions, previews, ranges, metadata, security & batch statistics instantly in your browser. 100% free & private." />
+    <meta property="og:url" content="https://panchaltools.com/all-tools/pdf-tools/pdf-page-counter.html" />
+    <meta property="og:image" content="https://panchaltools.com/all-tools/pdf-page-counter-banner.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Free PDF Page Counter & Info Viewer Online | Panchal Tools" />
+    <meta name="twitter:description" content="Count pages and inspect detailed PDF dimensions, previews, ranges, metadata, security & batch statistics instantly in your browser. 100% free & private." />
+    <meta name="twitter:image" content="https://panchaltools.com/all-tools/pdf-page-counter-banner.jpg" />
+
+    <!-- PDF.js & PDF-Lib -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+
+    <style>
+        * { 
+          box-sizing: border-box; 
+          font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+          -webkit-user-select: none;
+          -moz-user-select: none;
+          -ms-user-select: none;
+          user-select: none;
+        }
+
+        input, textarea, select {
+          -webkit-user-select: auto !important;
+          -moz-user-select: auto !important;
+          user-select: auto !important;
+        }
+
+        body { background: #f0f2f5; margin: 0; padding: 20px 10px; color: #2d3748; }
+        html.in-iframe-mode, html.in-iframe-mode body { padding: 8px !important; overflow-x: hidden !important; background: transparent !important; }
+
+        .main-container { max-width: 940px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; }
+
+        .card { background: #ffffff; max-width: 840px; width: 100%; padding: 24px; border-radius: 14px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); text-align: center; margin-bottom: 30px; }
+        h1 { font-size: 22px; color: #1a202c; margin-top: 0; margin-bottom: 6px; }
+        p.subtitle { color: #4a5568; font-size: 13px; margin-top: 0; margin-bottom: 18px; }
+
+        /* Non-blocking Toast Banner */
+        .toast-banner {
+            display: none;
+            margin-bottom: 14px;
+            padding: 10px 14px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            text-align: left;
+            border: 1px solid transparent;
+        }
+        .toast-banner.info { background: #ebf8ff; color: #2b6cb0; border-color: #bee3f8; }
+        .toast-banner.success { background: #f0fff4; color: #276749; border-color: #9ae6b4; }
+        .toast-banner.error { background: #fff5f5; color: #c53030; border-color: #feb2b2; }
+
+        /* Upload Zone */
+        .upload-box {
+            border: 2px dashed #3182ce;
+            background: #ebf8ff;
+            border-radius: 12px;
+            padding: 26px 16px;
+            cursor: pointer;
+            transition: 0.2s;
+            margin-bottom: 18px;
+        }
+        .upload-box:hover, .upload-box.dragover {
+            background: #bee3f8;
+            border-color: #2b6cb0;
+        }
+        .upload-icon { font-size: 34px; margin-bottom: 8px; }
+        .upload-title { font-size: 15px; font-weight: 700; color: #2b6cb0; }
+        .upload-sub { font-size: 12px; color: #4a5568; margin-top: 4px; }
+
+        /* Batch Aggregate KPI Cards */
+        .batch-kpi-wrap {
+            display: none;
+            margin-bottom: 16px;
+            text-align: left;
+        }
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+        }
+        @media (max-width: 640px) {
+            .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        .kpi-card {
+            background: #f8fafc;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            padding: 12px;
+            text-align: center;
+        }
+        .kpi-val {
+            font-size: 20px;
+            font-weight: 800;
+            color: #2b6cb0;
+        }
+        .kpi-lbl {
+            font-size: 11px;
+            font-weight: 700;
+            color: #64748b;
+            text-transform: uppercase;
+            margin-top: 3px;
+        }
+
+        /* Layout Analytics Strip */
+        .layout-stats-strip {
+            display: none;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 10px 14px;
+            margin-bottom: 14px;
+            font-size: 12px;
+            text-align: left;
+            color: #334155;
+        }
+
+        /* File Selector & Action Bar */
+        .toolbar-row {
+            display: none;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            background: #f1f5f9;
+            padding: 10px 12px;
+            border-radius: 8px;
+            margin-bottom: 14px;
+            text-align: left;
+        }
+        .toolbar-row select {
+            padding: 7px 10px;
+            border-radius: 6px;
+            border: 1px solid #cbd5e0;
+            font-size: 13px;
+            font-weight: 600;
+            background: #ffffff;
+            color: #1a202c;
+            max-width: 100%;
+        }
+        .mini-btn {
+            padding: 6px 10px;
+            font-size: 12px;
+            font-weight: 600;
+            border: 1px solid #cbd5e0;
+            background: #ffffff;
+            color: #2d3748;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: 0.15s;
+        }
+        .mini-btn:hover { background: #e2e8f0; }
+        .mini-btn.primary-outline {
+            border-color: #90cdf4;
+            color: #2b6cb0;
+            background: #ebf8ff;
+        }
+        .mini-btn.primary-outline:hover { background: #bee3f8; }
+        .mini-btn.danger-outline {
+            border-color: #feb2b2;
+            color: #c53030;
+            background: #fff5f5;
+        }
+
+        /* Detailed Inspector Panels */
+        .inspector-wrap {
+            display: none;
+            text-align: left;
+        }
+        .detail-card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 14px;
+            margin-bottom: 14px;
+        }
+        .detail-card-title {
+            font-size: 13px;
+            font-weight: 700;
+            color: #1a202c;
+            margin-bottom: 10px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 6px;
+        }
+        .info-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 12px;
+        }
+        .info-table th, .info-table td {
+            padding: 7px 8px;
+            border-bottom: 1px solid #edf2f7;
+            text-align: left;
+            vertical-align: top;
+        }
+        .info-table th {
+            width: 34%;
+            color: #4a5568;
+            font-weight: 700;
+            background: #f8fafc;
+        }
+        .info-table td {
+            color: #1a202c;
+            word-break: break-word;
+        }
+
+        /* Filter & Search Bar for Pages */
+        .filter-controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 10px;
+            align-items: center;
+        }
+        .filter-controls input, .filter-controls select {
+            padding: 6px 10px;
+            border: 1px solid #cbd5e0;
+            border-radius: 6px;
+            font-size: 12px;
+            background: #fff;
+        }
+        .filter-controls input { flex: 1; min-width: 150px; }
+
+        /* Range Calculator Strip */
+        .range-calc-box {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 8px 10px;
+            margin-bottom: 10px;
+            font-size: 12px;
+        }
+        .range-calc-box input[type="number"] {
+            width: 68px;
+            padding: 5px 8px;
+            border: 1px solid #cbd5e0;
+            border-radius: 6px;
+            font-size: 12px;
+        }
+
+        /* Per-Page Breakdown Matrix */
+        .pages-breakdown-list {
+            max-height: 270px;
+            overflow-y: auto;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+        }
+        .page-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 12px;
+            border-bottom: 1px solid #edf2f7;
+            font-size: 12px;
+            background: #ffffff;
+        }
+        .page-row:last-child { border-bottom: none; }
+        .page-row:nth-child(even) { background: #f8fafc; }
+        .badge-pill {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 700;
+            background: #ebf8ff;
+            color: #2b6cb0;
+        }
+        .badge-pill.rot {
+            background: #fefcbf;
+            color: #975a16;
+        }
+        .badge-pill.dup {
+            background: #fed7d7;
+            color: #9b2c2c;
+        }
+
+        /* Live Visual Page Preview Drawer */
+        .preview-drawer {
+            display: none;
+            margin-top: 12px;
+            padding: 12px;
+            background: #f1f5f9;
+            border: 1px solid #cbd5e0;
+            border-radius: 8px;
+            text-align: center;
+        }
+        #pagePreviewCanvas {
+            max-width: 100%;
+            height: auto;
+            border: 1px solid #cbd5e0;
+            background: #ffffff;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+        }
+
+        /* Batch Comparison Table */
+        .batch-table-wrap {
+            display: none;
+            overflow-x: auto;
+            margin-top: 14px;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+        }
+        table.batch-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 12px;
+            background: #ffffff;
+        }
+        table.batch-table th {
+            background: #f1f5f9;
+            color: #1e293b;
+            font-weight: 700;
+            padding: 9px 10px;
+            text-align: left;
+            border-bottom: 1px solid #cbd5e1;
+        }
+        table.batch-table td {
+            padding: 8px 10px;
+            border-bottom: 1px solid #e2e8f0;
+            color: #334155;
+        }
+
+        #result {
+            display: none;
+            margin-top: 16px;
+            padding: 14px;
+            background: #ebf8ff;
+            border: 1px solid #bee3f8;
+            border-radius: 10px;
+            text-align: left;
+            font-size: 13px;
+            color: #2b6cb0;
+            font-weight: 600;
+            white-space: pre-line;
+        }
+
+        .seo-text { text-align: left; font-size: 12px; color: #718096; margin-top: 25px; border-top: 1px solid #edf2f7; padding-top: 15px; }
+
+        .content-section { width: 100%; padding: 24px; border-radius: 12px; background: #ffffff; border: 1px solid #e2e8f0; line-height: 1.7; box-shadow: 0 2px 8px rgba(0,0,0,0.04); margin-bottom: 30px; }
+        .content-section h2 { font-size: 1.3rem; margin-top: 0; color: #1a202c; }
+        .content-section h3 { font-size: 1.1rem; margin-top: 22px; color: #2b6cb0; }
+        .content-section ol { padding-left: 20px; }
+        .faq-item { margin-bottom: 15px; }
+        .faq-item strong { color: #2d3748; }
+
+        footer { width: 100%; text-align: center; padding: 25px 15px; border-top: 1px solid #e0e0e0; background-color: #f8f9fa; font-family: Arial, sans-serif; font-size: 14px; line-height: 1.8; }
+
+        /* Social Share Buttons Styles */
+        .social-share-wrap {
+            margin-top: 16px;
+            padding-top: 14px;
+            border-top: 1px solid #edf2f7;
+        }
+        .social-share-title {
+            font-size: 13px;
+            font-weight: 700;
+            color: #4a5568;
+            margin-bottom: 10px;
+            text-align: left;
+        }
+        .social-share-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .share-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 7px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            color: #ffffff;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            transition: opacity 0.2s ease, transform 0.1s ease;
+        }
+        .share-btn:hover {
+            opacity: 0.9;
+            transform: translateY(-1px);
+        }
+        .share-whatsapp { background-color: #25D366; }
+        .share-facebook { background-color: #1877F2; }
+        .share-twitter { background-color: #000000; }
+        .share-telegram { background-color: #229ED9; }
+        .share-linkedin { background-color: #0A66C2; }
+        .share-copy { background-color: #4B5563; }
+
+        /* === iFrame Clean Mode === */
+        .in-iframe-mode body {
+          background: transparent !important;
+          padding: 8px !important;
+          margin: 0 !important;
+        }
+        .in-iframe-mode .main-container {
+          max-width: 100% !important;
+          width: 100% !important;
+        }
+        .in-iframe-mode .card {
+          box-shadow: none !important;
+          border: 1px solid #e2e8f0 !important;
+          max-width: 100% !important;
+          margin-bottom: 0 !important;
+          padding: 16px !important;
+        }
+        .in-iframe-mode .content-section,
+        .in-iframe-mode footer,
+        .in-iframe-mode .container,
+        .in-iframe-mode .social-share-wrap,
+        .in-iframe-mode #auto-embed-generator {
+          display: none !important;
+        }
+    </style>
+</head>
+<body> 
+
+<div class="main-container">
+
+    <div class="card">
+        <h1>PDF Page Counter & Info Viewer</h1>
+        <p class="subtitle">Instant page count, paper size detection, orientation & rotation breakdown, visual page preview, page-range calculator, duplicate detector & CSV/JSON export — 100% private</p>
+
+        <div class="toast-banner" id="toastBanner" role="status"></div>
+
+        <!-- Upload Box (Single or Multiple PDFs) -->
+        <div class="upload-box" id="dropZone" onclick="document.getElementById('pdfInput').click()">
+            <div class="upload-icon">🔢📄</div>
+            <div class="upload-title" id="uploadTitle">Click or Drag & Drop One or More PDF Files Here</div>
+            <div class="upload-sub" id="uploadSub">Instant client-side analysis • Batch page counter • Zero server upload</div>
+            <input type="file" id="pdfInput" accept="application/pdf" multiple style="display:none;">
+        </div>
+
+        <!-- Batch KPI Summary Cards -->
+        <div class="batch-kpi-wrap" id="batchKpiWrap">
+            <div class="kpi-grid">
+                <div class="kpi-card">
+                    <div class="kpi-val" id="kpiTotalFiles">0</div>
+                    <div class="kpi-lbl">PDF Files</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-val" id="kpiTotalPages">0</div>
+                    <div class="kpi-lbl">Total Pages</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-val" id="kpiTotalSize">0 KB</div>
+                    <div class="kpi-lbl">Combined Size</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-val" id="kpiAvgSizePerPage">-</div>
+                    <div class="kpi-lbl">Avg / Page</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- File Switcher & Export Toolbar -->
+        <div class="toolbar-row" id="toolbarRow">
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                <label for="fileSelector" style="font-size:12px;font-weight:700;color:#2d3748;">Inspect File:</label>
+                <select id="fileSelector" onchange="selectPdfIndex(parseInt(this.value, 10))"></select>
+                <button type="button" class="mini-btn danger-outline" id="removeCurrentFileBtn" onclick="removeSelectedFile()">Remove File</button>
+            </div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                <button type="button" class="mini-btn primary-outline" onclick="copySummaryText()">📋 Copy Summary</button>
+                <button type="button" class="mini-btn" onclick="copyFullDiagnosticReport()">📝 Full Report</button>
+                <button type="button" class="mini-btn" onclick="exportReportCsv()">📊 Export CSV</button>
+                <button type="button" class="mini-btn" onclick="exportReportJson()">📄 Export JSON</button>
+                <button type="button" class="mini-btn" onclick="clearAllFiles()">🗑️ Clear All</button>
+            </div>
+        </div>
+
+        <!-- Layout & Orientation Analytics Strip -->
+        <div class="layout-stats-strip" id="layoutStatsStrip"></div>
+
+        <!-- Detailed Single-File Info & Page Matrix -->
+        <div class="inspector-wrap" id="inspectorWrap">
+            <div class="detail-card">
+                <div class="detail-card-title">
+                    <span>📋 Document Properties, Metadata & Text Estimate</span>
+                    <span id="securityBadge" class="badge-pill">Unencrypted</span>
+                </div>
+                <table class="info-table" id="propsTable"></table>
+            </div>
+
+            <div class="detail-card">
+                <div class="detail-card-title">
+                    <span>📐 Page-by-Page Dimensions, Preview & Range Calculator</span>
+                    <span id="dominantSizeBadge" class="badge-pill">-</span>
+                </div>
+
+                <!-- Custom Page Range Calculator -->
+                <div class="range-calc-box">
+                    <strong>🧮 Page Range:</strong>
+                    <span>From</span>
+                    <input type="number" id="rangeFromInput" min="1" value="1">
+                    <span>To</span>
+                    <input type="number" id="rangeToInput" min="1" value="1">
+                    <button type="button" class="mini-btn primary-outline" onclick="calculatePageRangeStats()">Calculate Range</button>
+                    <span id="rangeCalcOutput" style="font-weight:600;color:#2b6cb0;"></span>
+                </div>
+
+                <!-- Search & Filter Controls -->
+                <div class="filter-controls">
+                    <input type="text" id="pageSearchInput" placeholder="Filter by page #, size (A4, Letter), or orientation..." oninput="filterAndRenderPages()">
+                    <select id="pageOrientFilter" onchange="filterAndRenderPages()">
+                        <option value="ALL">All Pages</option>
+                        <option value="Portrait">Portrait Only</option>
+                        <option value="Landscape">Landscape Only</option>
+                        <option value="Rotated">Rotated Only</option>
+                    </select>
+                </div>
+
+                <div class="pages-breakdown-list" id="pagesBreakdownList"></div>
+
+                <!-- Live Visual Preview Drawer -->
+                <div class="preview-drawer" id="previewDrawer">
+                    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+                        <strong style="font-size:12px;color:#1e293b;" id="previewCaption">Page Preview</strong>
+                        <button type="button" class="mini-btn" onclick="closePagePreview()">✕ Close Preview</button>
+                    </div>
+                    <canvas id="pagePreviewCanvas"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- Multi-File Batch Overview Table -->
+        <div class="batch-table-wrap" id="batchTableWrap">
+            <table class="batch-table">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>File Name</th>
+                        <th>Pages</th>
+                        <th>Primary Size</th>
+                        <th>File Size</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody id="batchTableBody"></tbody>
+            </table>
+        </div>
+
+        <div id="result"></div>
+
+        <!-- Comprehensive Social Share Buttons -->
+        <div class="social-share-wrap" id="socialShareSection">
+            <div class="social-share-title">🔗 Share this tool:</div>
+            <div class="social-share-buttons">
+                <a href="#" class="share-btn share-whatsapp" onclick="shareToPlatform('whatsapp'); return false;">💬 WhatsApp</a>
+                <a href="#" class="share-btn share-facebook" onclick="shareToPlatform('facebook'); return false;">📘 Facebook</a>
+                <a href="#" class="share-btn share-twitter" onclick="shareToPlatform('twitter'); return false;">✖ Twitter / X</a>
+                <a href="#" class="share-btn share-telegram" onclick="shareToPlatform('telegram'); return false;">✈ Telegram</a>
+                <a href="#" class="share-btn share-linkedin" onclick="shareToPlatform('linkedin'); return false;">💼 LinkedIn</a>
+                <button class="share-btn share-copy" onclick="copyPageLink(this);">📋 Copy Link</button>
+            </div>
+        </div>
+
+        <div class="seo-text">
+            <strong>Key Features:</strong>
+            <ul>
+                <li>Accurate batch & single-file PDF page counter with combined size and average size per page</li>
+                <li>Paper size detection (A4, Letter, Legal, A3, A5), orientation breakdown, rotation tags & live page preview</li>
+                <li>Page-range calculator, text/word density estimate, duplicate file detection & single-file removal</li>
+                <li>One-click summary copy, full diagnostic report, CSV & JSON export — 100% client-side privacy</li>
+            </ul>
+        </div>
+
+        <!-- Automatic "Copy Embed Code" Box -->
+        <div id="auto-embed-generator"></div>
+    </div> 
+
+    <!-- SEO Content Section -->
+    <section class="content-section">
+        <h2>Online PDF Page Counter & Info Viewer — Panchal Tools</h2>
+        <p>The free PDF Page Counter & Info Viewer by Panchal Tools lets you count pages across one or multiple PDF files and inspect detailed document specifications—including page sizes, portrait/landscape orientation, rotation angles, visual page previews, page-range stats, PDF version, encryption status, and metadata—directly in your browser.</p>
+        
+        <h3>How to Count PDF Pages & View Info</h3>
+        <ol>
+            <li><strong>Upload PDF File(s):</strong> Click the upload zone or drag and drop one or more PDF files.</li>
+            <li><strong>View Instant Totals:</strong> Check total pages, combined file size, layout breakdown, and average size per page.</li>
+            <li><strong>Preview Pages & Calculate Ranges:</strong> Click "Preview" on any page to view it visually, filter pages, or calculate a custom page range.</li>
+            <li><strong>Copy or Export Report:</strong> Copy a quick summary or full report, or export your batch analysis as CSV or JSON.</li>
+        </ol>
+
+        <h3>Frequently Asked Questions (FAQs)</h3>
+        
+        <div class="faq-item">
+            <p><strong>1. Are my PDF files uploaded to any server?</strong><br>
+            No. All page counting, dimension detection, text estimation, and preview rendering run 100% locally inside your web browser.</p>
+        </div>
+
+        <div class="faq-item">
+            <p><strong>2. Can I preview a specific page or check a page range?</strong><br>
+            Yes! Click the Preview button next to any page row to render that page visually, or enter a From/To range in the Page Range box to calculate page count and proportional size.</p>
+        </div>
+
+        <div class="faq-item">
+            <p><strong>3. Does it detect duplicate PDF files in a batch?</strong><br>
+            Yes! If the same PDF file name and byte size are loaded again in a batch, it flags it clearly so you can remove duplicates easily.</p>
+        </div>
+
+        <div class="faq-item">
+            <p><strong>4. Can I export the page count and document info?</strong><br>
+            Yes! Copy a short summary or full diagnostic report, or download structured CSV and JSON files.</p>
+        </div>
+
+        <div class="faq-item">
+            <p><strong>5. Is this PDF Page Counter & Info Viewer free?</strong><br>
+            Yes, it is completely free to use on Panchal Tools with no watermarks or sign-up required.</p>
+        </div>
+    </section>
+
+</div>
+
+<footer style="text-align: center; padding: 25px 15px; border-top: 1px solid #e0e0e0; margin-top: 30px; background-color: #f8f9fa; font-family: Arial, sans-serif; font-size: 14px; line-height: 1.8;">
+    <p style="margin: 0 0 10px 0; color: #555;">
+        &copy; 2026 <strong>Panchal Tools</strong>. All rights reserved.
+    </p>
+    <p style="margin: 0;">
+        <a href="../index.html" style="color: #007bff; text-decoration: none; margin: 0 8px;">Home</a> | 
+        <a href="../about.html" style="color: #007bff; text-decoration: none; margin: 0 8px;">About Us</a> | 
+        <a href="../contact.html" style="color: #007bff; text-decoration: none; margin: 0 8px;">Contact Us</a> | 
+        <a href="../privacy-policy.html" style="color: #007bff; text-decoration: none; margin: 0 8px;">Privacy Policy</a> | 
+        <a href="../terms.html" style="color: #007bff; text-decoration: none; margin: 0 8px;">Terms & Conditions</a>
+    </p>
+</footer>
+
+<script>
+    if (window.pdfjsLib) {
+        pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+    }
+
+    // Analyzed PDF records
+    let analyzedDocs = [];
+    let selectedIndex = -1;
+
+    const dropZone = document.getElementById('dropZone');
+    const pdfInput = document.getElementById('pdfInput');
+
+    dropZone.addEventListener('dragover', (e) => {
+        if (e.cancelable) e.preventDefault();
+        dropZone.classList.add('dragover');
+    });
+    dropZone.addEventListener('dragleave', () => dropZone.classList.remove('dragover'));
+    dropZone.addEventListener('drop', (e) => {
+        if (e.cancelable) e.preventDefault();
+        dropZone.classList.remove('dragover');
+        if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length) {
+            processFilesBatch(Array.from(e.dataTransfer.files));
+        }
+    });
+
+    pdfInput.addEventListener('change', (e) => {
+        if (e.target.files && e.target.files.length) {
+            processFilesBatch(Array.from(e.target.files));
+            pdfInput.value = '';
+        }
+    });
+
+    function showToast(msg, type = 'info') {
+        const el = document.getElementById('toastBanner');
+        if (!el) return;
+        el.textContent = msg;
+        el.className = `toast-banner ${type}`;
+        el.style.display = 'block';
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(() => { el.style.display = 'none'; }, 3800);
+    }
+
+    function formatBytes(bytes) {
+        if (!bytes || bytes <= 0) return '0 B';
+        if (bytes < 1024) return bytes + ' B';
+        if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
+        return (bytes / (1024 * 1024)).toFixed(2) + ' MB';
+    }
+
+    function detectPaperSizeName(wPt, hPt) {
+        const shortSide = Math.min(wPt, hPt);
+        const longSide = Math.max(wPt, hPt);
+        const tol = 10;
+
+        const standards = [
+            { name: 'A4', w: 595.28, h: 841.89 },
+            { name: 'Letter', w: 612.0, h: 792.0 },
+            { name: 'Legal', w: 612.0, h: 1008.0 },
+            { name: 'A3', w: 841.89, h: 1190.55 },
+            { name: 'A5', w: 419.53, h: 595.28 },
+            { name: 'Tabloid', w: 792.0, h: 1224.0 }
+        ];
+
+        for (const s of standards) {
+            if (Math.abs(shortSide - s.w) <= tol && Math.abs(longSide - s.h) <= tol) {
+                return s.name;
+            }
+        }
+        const wMm = (wPt * 0.352778).toFixed(0);
+        const hMm = (hPt * 0.352778).toFixed(0);
+        return `Custom (${wMm}×${hMm} mm)`;
+    }
+
+    function formatDateSafe(val) {
+        if (!val) return '-';
+        const d = val instanceof Date ? val : new Date(val);
+        if (isNaN(d.getTime())) return String(val);
+        return d.toLocaleString('en-GB');
+    }
+
+    function escapeHtml(str) {
+        return String(str ?? '')
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;');
+    }
+
+    async function estimateTextStats(bytes, pageCount) {
+        try {
+            if (!window.pdfjsLib || pageCount <= 0) return { words: 0, chars: 0, sampledPages: 0 };
+            const doc = await pdfjsLib.getDocument({ data: bytes.slice() }).promise;
+            const sampleLimit = Math.min(pageCount, 25); // Fast bounded sample for instant speed
+            let totalWords = 0;
+            let totalChars = 0;
+
+            for (let p = 1; p <= sampleLimit; p++) {
+                const page = await doc.getPage(p);
+                const content = await page.getTextContent();
+                const pageText = (content.items || []).map(it => it.str || '').join(' ').trim();
+                if (pageText) {
+                    totalChars += pageText.length;
+                    totalWords += pageText.split(/\s+/).filter(Boolean).length;
+                }
+            }
+
+            if (pageCount > sampleLimit) {
+                const factor = pageCount / sampleLimit;
+                return {
+                    words: Math.round(totalWords * factor),
+                    chars: Math.round(totalChars * factor),
+                    sampledPages: sampleLimit,
+                    estimated: true
+                };
+            }
+            return { words: totalWords, chars: totalChars, sampledPages: sampleLimit, estimated: false };
+        } catch (e) {
+            return { words: 0, chars: 0, sampledPages: 0, estimated: false };
+        }
+    }
+
+    async function inspectSinglePdfFile(file) {
+        const arrayBuffer = await file.arrayBuffer();
+        const bytes = new Uint8Array(arrayBuffer);
+        const { PDFDocument } = PDFLib;
+
+        let pdfDoc = null;
+        let isEncrypted = false;
+        let pageCount = 0;
+        let pdfVersion = 'PDF 1.x';
+        let meta = {
+            title: '-',
+            author: '-',
+            subject: '-',
+            keywords: '-',
+            creator: '-',
+            producer: '-',
+            created: '-',
+            modified: '-'
+        };
+        const pagesInfo = [];
+
+        try {
+            pdfDoc = await PDFDocument.load(bytes, { updateMetadata: false, ignoreEncryption: false });
+            pageCount = pdfDoc.getPageCount();
+            pdfVersion = 'PDF ' + (pdfDoc.context.header ? pdfDoc.context.header.toString().replace('PDF-', '') : '1.x');
+
+            meta = {
+                title: pdfDoc.getTitle() || '-',
+                author: pdfDoc.getAuthor() || '-',
+                subject: pdfDoc.getSubject() || '-',
+                keywords: pdfDoc.getKeywords() || '-',
+                creator: pdfDoc.getCreator() || '-',
+                producer: pdfDoc.getProducer() || '-',
+                created: formatDateSafe(pdfDoc.getCreationDate()),
+                modified: formatDateSafe(pdfDoc.getModificationDate())
+            };
+
+            const pages = pdfDoc.getPages();
+            for (let i = 0; i < pages.length; i++) {
+                const p = pages[i];
+                const { width, height } = p.getSize();
+                const rot = ((p.getRotation().angle || 0) % 360 + 360) % 360;
+                const effW = (rot === 90 || rot === 270) ? height : width;
+                const effH = (rot === 90 || rot === 270) ? width : height;
+                const orientation = effW >= effH ? 'Landscape' : 'Portrait';
+                const paperName = detectPaperSizeName(width, height);
+                const wIn = (width / 72).toFixed(2);
+                const hIn = (height / 72).toFixed(2);
+
+                pagesInfo.push({
+                    pageNum: i + 1,
+                    widthPt: width.toFixed(1),
+                    heightPt: height.toFixed(1),
+                    dimsIn: `${wIn}" × ${hIn}"`,
+                    paperName,
+                    orientation,
+                    rotation: rot
+                });
+            }
+        } catch (libErr) {
+            isEncrypted = true;
+            try {
+                const loadingTask = pdfjsLib.getDocument({ data: bytes.slice() });
+                const jsDoc = await loadingTask.promise;
+                pageCount = jsDoc.numPages;
+                for (let pNo = 1; pNo <= pageCount; pNo++) {
+                    const page = await jsDoc.getPage(pNo);
+                    const vp = page.getViewport({ scale: 1 });
+                    pagesInfo.push({
+                        pageNum: pNo,
+                        widthPt: vp.width.toFixed(1),
+                        heightPt: vp.height.toFixed(1),
+                        dimsIn: `${(vp.width / 72).toFixed(2)}" × ${(vp.height / 72).toFixed(2)}"`,
+                        paperName: detectPaperSizeName(vp.width, vp.height),
+                        orientation: vp.width >= vp.height ? 'Landscape' : 'Portrait',
+                        rotation: vp.rotation || 0
+                    });
+                }
+            } catch (jsErr) {
+                if (!(jsErr && jsErr.name === 'PasswordException')) {
+                    throw jsErr;
+                }
+            }
+        }
+
+        const freq = {};
+        let portraitCount = 0;
+        let landscapeCount = 0;
+        let rotatedCount = 0;
+
+        pagesInfo.forEach(p => {
+            freq[p.paperName] = (freq[p.paperName] || 0) + 1;
+            if (p.orientation === 'Landscape') landscapeCount++;
+            else portraitCount++;
+            if (p.rotation) rotatedCount++;
+        });
+
+        let primarySize = '-';
+        let maxCount = 0;
+        Object.keys(freq).forEach(k => {
+            if (freq[k] > maxCount) {
+                maxCount = freq[k];
+                primarySize = k;
+            }
+        });
+
+        const isDuplicate = analyzedDocs.some(d => d.fileName === file.name && d.sizeBytes === file.size);
+        const textStats = isEncrypted ? { words: 0, chars: 0, sampledPages: 0, estimated: false } : await estimateTextStats(bytes, pageCount);
+
+        return {
+            fileName: file.name,
+            sizeBytes: file.size,
+            bytesRef: bytes,
+            pageCount,
+            pdfVersion,
+            isEncrypted,
+            isDuplicate,
+            meta,
+            pagesInfo,
+            portraitCount,
+            landscapeCount,
+            rotatedCount,
+            textStats,
+            primarySize,
+            statusNote: isDuplicate ? 'Duplicate File' : (isEncrypted ? (pageCount > 0 ? 'Encrypted (Pages read)' : 'Password Locked') : 'OK')
+        };
+    }
+
+    async function processFilesBatch(files) {
+        const pdfFiles = files.filter(f => f.type === 'application/pdf' || f.name.toLowerCase().endsWith('.pdf'));
+        if (!pdfFiles.length) {
+            showToast('Please select valid PDF file(s).', 'error');
+            return;
+        }
+
+        let added = 0;
+        for (const f of pdfFiles) {
+            if (f.size === 0) {
+                showToast(`Skipped empty file: ${f.name}`, 'error');
+                continue;
+            }
+            try {
+                const record = await inspectSinglePdfFile(f);
+                analyzedDocs.push(record);
+                added++;
+            } catch (err) {
+                console.error(err);
+                showToast(`Could not inspect "${f.name}" (corrupted PDF).`, 'error');
+            }
+        }
+
+        if (added > 0) {
+            if (selectedIndex === -1) selectedIndex = 0;
+            renderAllViews();
+            showToast(`Analyzed ${added} PDF file(s) locally.`, 'success');
+            notifyIframeHeight();
+        }
+    }
+
+    function renderAllViews() {
+        const totalFiles = analyzedDocs.length;
+        const totalPages = analyzedDocs.reduce((sum, d) => sum + (d.pageCount || 0), 0);
+        const totalBytes = analyzedDocs.reduce((sum, d) => sum + (d.sizeBytes || 0), 0);
+        const avgPerPage = totalPages > 0 ? formatBytes(Math.round(totalBytes / totalPages)) : '-';
+
+        document.getElementById('kpiTotalFiles').textContent = String(totalFiles);
+        document.getElementById('kpiTotalPages').textContent = String(totalPages);
+        document.getElementById('kpiTotalSize').textContent = formatBytes(totalBytes);
+        document.getElementById('kpiAvgSizePerPage').textContent = avgPerPage;
+        document.getElementById('batchKpiWrap').style.display = totalFiles > 0 ? 'block' : 'none';
+
+        const selector = document.getElementById('fileSelector');
+        selector.innerHTML = '';
+        analyzedDocs.forEach((doc, idx) => {
+            const opt = document.createElement('option');
+            opt.value = String(idx);
+            opt.textContent = `${idx + 1}. ${doc.fileName} (${doc.pageCount} pages)${doc.isDuplicate ? ' [Dup]' : ''}`;
+            if (idx === selectedIndex) opt.selected = true;
+            selector.appendChild(opt);
+        });
+
+        document.getElementById('toolbarRow').style.display = totalFiles > 0 ? 'flex' : 'none';
+        renderSelectedDocumentDetails();
+        renderBatchComparisonTable();
+    }
+
+    function selectPdfIndex(idx) {
+        if (!analyzedDocs[idx]) return;
+        selectedIndex = idx;
+        closePagePreview();
+        renderSelectedDocumentDetails();
+        renderBatchComparisonTable();
+    }
+
+    function removeSelectedFile() {
+        if (selectedIndex < 0 || !analyzedDocs[selectedIndex]) return;
+        analyzedDocs[selectedIndex].bytesRef = null;
+        analyzedDocs.splice(selectedIndex, 1);
+        if (analyzedDocs.length === 0) {
+            clearAllFiles();
+            return;
+        }
+        selectedIndex = Math.min(selectedIndex, analyzedDocs.length - 1);
+        closePagePreview();
+        renderAllViews();
+        showToast('Removed selected PDF from workspace.', 'info');
+    }
+
+    function renderSelectedDocumentDetails() {
+        const doc = analyzedDocs[selectedIndex];
+        const wrap = document.getElementById('inspectorWrap');
+        const layoutStrip = document.getElementById('layoutStatsStrip');
+
+        if (!doc) {
+            wrap.style.display = 'none';
+            layoutStrip.style.display = 'none';
+            return;
+        }
+        wrap.style.display = 'block';
+        layoutStrip.style.display = 'block';
+
+        const prefix = doc.textStats && doc.textStats.estimated ? '~' : '';
+        layoutStrip.innerHTML = `
+            <strong>📐 Layout Breakdown:</strong>
+            Portrait: <strong>${doc.portraitCount}</strong> •
+            Landscape: <strong>${doc.landscapeCount}</strong> •
+            Rotated Pages: <strong>${doc.rotatedCount}</strong> •
+            Text Estimate: <strong>${prefix}${(doc.textStats ? doc.textStats.words : 0).toLocaleString('en-US')} words</strong>
+            ${doc.isDuplicate ? `<span class="badge-pill dup" style="margin-left:6px;">Duplicate Detected</span>` : ''}
+        `;
+
+        const secBadge = document.getElementById('securityBadge');
+        secBadge.textContent = doc.isEncrypted ? 'Encrypted / Protected' : 'Standard PDF';
+        secBadge.className = 'badge-pill' + (doc.isEncrypted ? ' rot' : '');
+
+        document.getElementById('dominantSizeBadge').textContent = `Primary: ${doc.primarySize}`;
+
+        const fromInp = document.getElementById('rangeFromInput');
+        const toInp = document.getElementById('rangeToInput');
+        fromInp.max = String(Math.max(1, doc.pageCount));
+        toInp.max = String(Math.max(1, doc.pageCount));
+        fromInp.value = '1';
+        toInp.value = String(Math.max(1, doc.pageCount));
+        document.getElementById('rangeCalcOutput').textContent = '';
+
+        const rows = [
+            ['File Name', doc.fileName],
+            ['Total Pages', `${doc.pageCount} page(s)`],
+            ['File Size', `${formatBytes(doc.sizeBytes)} (${doc.sizeBytes.toLocaleString('en-US')} bytes)`],
+            ['PDF Version', doc.pdfVersion],
+            ['Estimated Words / Chars', `${prefix}${(doc.textStats ? doc.textStats.words : 0).toLocaleString('en-US')} words / ${prefix}${(doc.textStats ? doc.textStats.chars : 0).toLocaleString('en-US')} chars`],
+            ['Title', doc.meta.title],
+            ['Author', doc.meta.author],
+            ['Subject', doc.meta.subject],
+            ['Keywords', doc.meta.keywords],
+            ['Creator App', doc.meta.creator],
+            ['PDF Producer', doc.meta.producer],
+            ['Creation Date', doc.meta.created],
+            ['Modification Date', doc.meta.modified]
+        ];
+
+        document.getElementById('propsTable').innerHTML = rows.map(([k, v]) => `
+            <tr>
+                <th>${escapeHtml(k)}</th>
+                <td>${escapeHtml(v)}</td>
+            </tr>
+        `).join('');
+
+        document.getElementById('pageSearchInput').value = '';
+        document.getElementById('pageOrientFilter').value = 'ALL';
+        filterAndRenderPages();
+    }
+
+    function calculatePageRangeStats() {
+        const doc = analyzedDocs[selectedIndex];
+        if (!doc || doc.pageCount < 1) return;
+
+        let fromP = parseInt(document.getElementById('rangeFromInput').value, 10) || 1;
+        let toP = parseInt(document.getElementById('rangeToInput').value, 10) || doc.pageCount;
+
+        fromP = Math.max(1, Math.min(doc.pageCount, fromP));
+        toP = Math.max(1, Math.min(doc.pageCount, toP));
+        if (fromP > toP) {
+            const tmp = fromP;
+            fromP = toP;
+            toP = tmp;
+        }
+
+        document.getElementById('rangeFromInput').value = String(fromP);
+        document.getElementById('rangeToInput').value = String(toP);
+
+        const countInRange = toP - fromP + 1;
+        const estBytes = Math.round((doc.sizeBytes / doc.pageCount) * countInRange);
+        document.getElementById('rangeCalcOutput').textContent =
+            `Pages ${fromP}–${toP}: ${countInRange} page(s) • ~${formatBytes(estBytes)}`;
+    }
+
+    function filterAndRenderPages() {
+        const doc = analyzedDocs[selectedIndex];
+        const listEl = document.getElementById('pagesBreakdownList');
+        if (!doc) return;
+
+        if (!doc.pagesInfo.length) {
+            listEl.innerHTML = `<div class="page-row"><span>Page dimensions unavailable (password-protected file).</span></div>`;
+            return;
+        }
+
+        const q = (document.getElementById('pageSearchInput').value || '').trim().toLowerCase();
+        const orientMode = document.getElementById('pageOrientFilter').value;
+
+        const filtered = doc.pagesInfo.filter(p => {
+            if (orientMode === 'Portrait' && p.orientation !== 'Portrait') return false;
+            if (orientMode === 'Landscape' && p.orientation !== 'Landscape') return false;
+            if (orientMode === 'Rotated' && !p.rotation) return false;
+
+            if (q) {
+                const hay = `page ${p.pageNum} ${p.paperName} ${p.orientation} ${p.dimsIn} ${p.rotation}`.toLowerCase();
+                if (!hay.includes(q)) return false;
+            }
+            return true;
+        });
+
+        if (!filtered.length) {
+            listEl.innerHTML = `<div class="page-row"><span>No pages match your current filter.</span></div>`;
+            return;
+        }
+
+        listEl.innerHTML = filtered.map(p => `
+            <div class="page-row">
+                <div>
+                    <strong>Page ${p.pageNum}</strong>
+                    <span style="color:#64748b;margin-left:8px;">${p.widthPt} × ${p.heightPt} pt (${escapeHtml(p.dimsIn)})</span>
+                </div>
+                <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+                    <span class="badge-pill">${escapeHtml(p.paperName)}</span>
+                    <span class="badge-pill">${escapeHtml(p.orientation)}</span>
+                    ${p.rotation ? `<span class="badge-pill rot">↻ ${p.rotation}°</span>` : ''}
+                    <button type="button" class="mini-btn" onclick="previewSinglePage(${p.pageNum})">👁 Preview</button>
+                </div>
+            </div>
+        `).join('');
+    }
+
+    async function previewSinglePage(pageNum) {
+        const doc = analyzedDocs[selectedIndex];
+        if (!doc || !doc.bytesRef || !window.pdfjsLib) {
+            showToast('Visual preview unavailable for this file.', 'error');
+            return;
+        }
+        try {
+            const jsDoc = await pdfjsLib.getDocument({ data: doc.bytesRef.slice() }).promise;
+            const page = await jsDoc.getPage(pageNum);
+            const vp = page.getViewport({ scale: 0.75 });
+            const canvas = document.getElementById('pagePreviewCanvas');
+            const ctx = canvas.getContext('2d');
+            canvas.width = Math.round(vp.width);
+            canvas.height = Math.round(vp.height);
+            await page.render({ canvasContext: ctx, viewport: vp }).promise;
+
+            document.getElementById('previewCaption').textContent = `${doc.fileName} — Page ${pageNum} of ${doc.pageCount}`;
+            document.getElementById('previewDrawer').style.display = 'block';
+            notifyIframeHeight();
+        } catch (err) {
+            console.error(err);
+            showToast('Could not render preview for this page.', 'error');
+        }
+    }
+
+    function closePagePreview() {
+        document.getElementById('previewDrawer').style.display = 'none';
+    }
+
+    function renderBatchComparisonTable() {
+        const wrap = document.getElementById('batchTableWrap');
+        const tbody = document.getElementById('batchTableBody');
+        if (analyzedDocs.length < 2) {
+            wrap.style.display = 'none';
+            return;
+        }
+        wrap.style.display = 'block';
+        tbody.innerHTML = analyzedDocs.map((doc, idx) => `
+            <tr style="cursor:pointer;${idx === selectedIndex ? 'background:#ebf8ff;font-weight:600;' : ''}" onclick="selectPdfIndex(${idx})">
+                <td>${idx + 1}</td>
+                <td>${escapeHtml(doc.fileName)}</td>
+                <td><strong>${doc.pageCount}</strong></td>
+                <td>${escapeHtml(doc.primarySize)}</td>
+                <td>${formatBytes(doc.sizeBytes)}</td>
+                <td>${escapeHtml(doc.statusNote)}</td>
+            </tr>
+        `).join('');
+    }
+
+    function clearAllFiles() {
+        analyzedDocs.forEach(d => { d.bytesRef = null; });
+        analyzedDocs = [];
+        selectedIndex = -1;
+        closePagePreview();
+        document.getElementById('batchKpiWrap').style.display = 'none';
+        document.getElementById('layoutStatsStrip').style.display = 'none';
+        document.getElementById('toolbarRow').style.display = 'none';
+        document.getElementById('inspectorWrap').style.display = 'none';
+        document.getElementById('batchTableWrap').style.display = 'none';
+        document.getElementById('result').style.display = 'none';
+        document.getElementById('uploadTitle').textContent = 'Click or Drag & Drop One or More PDF Files Here';
+        document.getElementById('uploadSub').textContent = 'Instant client-side analysis • Batch page counter • Zero server upload';
+        showToast('Workspace cleared and memory released.', 'info');
+    }
+
+    function buildSummaryString() {
+        const totalFiles = analyzedDocs.length;
+        const totalPages = analyzedDocs.reduce((s, d) => s + d.pageCount, 0);
+        const totalBytes = analyzedDocs.reduce((s, d) => s + d.sizeBytes, 0);
+        const doc = analyzedDocs[selectedIndex];
+
+        let text = `PDF Page Count Summary: ${totalFiles} file(s), ${totalPages} total pages, ${formatBytes(totalBytes)} combined.`;
+        if (doc) {
+            text += `\nActive File: ${doc.fileName} — ${doc.pageCount} page(s), ${doc.primarySize}, ${formatBytes(doc.sizeBytes)}.`;
+        }
+        return text;
+    }
+
+    function copySummaryText() {
+        if (!analyzedDocs.length) return;
+        const summary = buildSummaryString();
+        navigator.clipboard.writeText(summary).then(() => {
+            const res = document.getElementById('result');
+            res.textContent = '📋 Copied Summary:\n' + summary;
+            res.style.display = 'block';
+            showToast('Summary copied to clipboard.', 'success');
+        });
+    }
+
+    function copyFullDiagnosticReport() {
+        const doc = analyzedDocs[selectedIndex];
+        if (!doc) return;
+        const report = [
+            `File Name: ${doc.fileName}`,
+            `Total Pages: ${doc.pageCount}`,
+            `File Size: ${formatBytes(doc.sizeBytes)}`,
+            `PDF Version: ${doc.pdfVersion}`,
+            `Primary Size: ${doc.primarySize}`,
+            `Portrait / Landscape / Rotated: ${doc.portraitCount} / ${doc.landscapeCount} / ${doc.rotatedCount}`,
+            `Title: ${doc.meta.title}`,
+            `Author: ${doc.meta.author}`,
+            `Subject: ${doc.meta.subject}`
+        ].join('\n');
+
+        navigator.clipboard.writeText(report).then(() => {
+            const res = document.getElementById('result');
+            res.textContent = '📝 Full Diagnostic Report Copied:\n' + report;
+            res.style.display = 'block';
+            showToast('Full report copied to clipboard.', 'success');
+        });
+    }
+
+    function exportReportCsv() {
+        if (!analyzedDocs.length) return;
+        const headers = ['Index', 'File Name', 'Page Count', 'Primary Paper Size', 'Portrait', 'Landscape', 'Rotated', 'File Size (Bytes)', 'File Size (Readable)', 'PDF Version', 'Encrypted', 'Title', 'Author'];
+        const csvEscape = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
+
+        const lines = [headers.map(csvEscape).join(',')];
+        analyzedDocs.forEach((d, idx) => {
+            lines.push([
+                idx + 1,
+                d.fileName,
+                d.pageCount,
+                d.primarySize,
+                d.portraitCount,
+                d.landscapeCount,
+                d.rotatedCount,
+                d.sizeBytes,
+                formatBytes(d.sizeBytes),
+                d.pdfVersion,
+                d.isEncrypted ? 'Yes' : 'No',
+                d.meta.title,
+                d.meta.author
+            ].map(csvEscape).join(','));
+        });
+
+        const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'pdf-page-count-report.csv';
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 1200);
+        showToast('CSV report downloaded.', 'success');
+    }
+
+    function exportReportJson() {
+        if (!analyzedDocs.length) return;
+        const payload = {
+            generatedAt: new Date().toISOString(),
+            totalFiles: analyzedDocs.length,
+            totalPages: analyzedDocs.reduce((s, d) => s + d.pageCount, 0),
+            totalBytes: analyzedDocs.reduce((s, d) => s + d.sizeBytes, 0),
+            files: analyzedDocs.map(d => ({
+                fileName: d.fileName,
+                pageCount: d.pageCount,
+                sizeBytes: d.sizeBytes,
+                pdfVersion: d.pdfVersion,
+                isEncrypted: d.isEncrypted,
+                primarySize: d.primarySize,
+                portraitCount: d.portraitCount,
+                landscapeCount: d.landscapeCount,
+                rotatedCount: d.rotatedCount,
+                textStats: d.textStats,
+                metadata: d.meta,
+                pages: d.pagesInfo
+            }))
+        };
+
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'pdf-info-report.json';
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 1200);
+        showToast('JSON report downloaded.', 'success');
+    }
+
+    function notifyIframeHeight() {
+        if (window.self !== window.top && typeof window.__sendHeightToParent === "function") {
+            setTimeout(window.__sendHeightToParent, 60);
+        }
+    }
+
+    // Social Sharing Functions
+    function shareToPlatform(platform) {
+        var url = encodeURIComponent(window.location.href);
+        var title = encodeURIComponent(document.title + " - Count PDF pages & view info online for free:");
+        var shareUrl = "";
+
+        switch(platform) {
+            case 'whatsapp':
+                shareUrl = "https://api.whatsapp.com/send?text=" + title + "%20" + url;
+                break;
+            case 'facebook':
+                shareUrl = "https://www.facebook.com/sharer/sharer.php?u=" + url;
+                break;
+            case 'twitter':
+                shareUrl = "https://twitter.com/intent/tweet?text=" + title + "&url=" + url;
+                break;
+            case 'telegram':
+                shareUrl = "https://t.me/share/url?url=" + url + "&text=" + title;
+                break;
+            case 'linkedin':
+                shareUrl = "https://www.linkedin.com/sharing/share-offsite/?url=" + url;
+                break;
+        }
+
+        if (shareUrl) {
+            window.open(shareUrl, '_blank', 'noopener,noreferrer,width=600,height=450');
+        }
+    }
+
+    function copyPageLink(buttonElement) {
+        navigator.clipboard.writeText(window.location.href).then(function() {
+            var originalText = buttonElement.innerText;
+            buttonElement.innerText = "Copied! ✓";
+            setTimeout(function() {
+                buttonElement.innerText = originalText;
+            }, 2000);
+        }).catch(function() {
+            showToast("Could not copy link. Copy it from the address bar.", 'error');
+        });
+    }
+
+    // Automatic embed code box generator with safe URL escaping
+    (function() {
+      var target = document.getElementById("auto-embed-generator");
+      if (!target) return;
+
+      var safeHref = window.location.href.split('?')[0].replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      var domainUrl = window.location.origin.replace(/"/g, '&quot;');
+      var basePath = safeHref.substring(0, safeHref.lastIndexOf('/') + 1);
+      var brandName = "PDF Page Counter & Info Viewer — Panchal Tools";
+
+      var embedSnippet = '<div class="tool-embed-box" data-tool-url="' + safeHref + '" data-height="640px" data-brand-name="' + brandName + '" data-brand-url="' + domainUrl + '"></div>\n' +
+                         '<script src="' + basePath + '../iframe.js" defer><\/script>';
+
+      target.innerHTML = 
+        '<div style="margin-top: 25px; padding: 14px; border: 1px dashed #cbd5e1; border-radius: 8px; background: #f8fafc; font-family: inherit; text-align: left;">' +
+          '<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">' +
+            '<strong style="font-size: 13px; color: #334155;">💻 Embed this tool on your website:</strong>' +
+            '<button id="autoCopyBtn" style="padding: 6px 12px; background: #3182ce; color: #fff; border: none; border-radius: 6px; cursor: pointer; font-size: 12px; font-weight: 600; transition: 0.2s;">Copy Embed Code</button>' +
+          '</div>' +
+          '<textarea id="autoEmbedText" readonly style="width: 100%; height: 65px; font-size: 12px; font-family: monospace; padding: 8px; border: 1px solid #cbd5e1; border-radius: 6px; resize: none; background: #fff; box-sizing: border-box; color: #475569;">' + 
+            embedSnippet + 
+          '</textarea>' +
+        '</div>';
+
+      document.getElementById("autoCopyBtn").addEventListener("click", function() {
+        var textArea = document.getElementById("autoEmbedText");
+        textArea.select();
+        textArea.setSelectionRange(0, 99999);
+        navigator.clipboard.writeText(textArea.value);
+
+        var btn = this;
+        btn.innerText = "Copied! ✓";
+        btn.style.background = "#38a169";
+
+        setTimeout(function() {
+          btn.innerText = "Copy Embed Code";
+          btn.style.background = "#3182ce";
+        }, 2200);
+      });
+    })();
+</script>
+
+<!-- Related PDF Tools Section -->
+<div class="container" style="margin-top: 30px; margin-bottom: 30px; max-width: 940px; width: 100%;">
+  <div style="background: #ffffff; border: 1px solid #cbd5e1; border-radius: 12px; padding: 22px;">
+    <h3 style="font-size: 16px; font-weight: 700; margin-bottom: 14px; color: #0f172a;">
+      📄 Related PDF Tools:
+    </h3>
+    <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+      <a href="merge-pdf.html" style="padding: 8px 14px; background: rgba(49, 130, 206, 0.08); color: #3182ce; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600;">📑 Merge PDF</a>
+      <a href="split-pdf.html" style="padding: 8px 14px; background: rgba(49, 130, 206, 0.08); color: #3182ce; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600;">✂️ Split PDF</a>
+      <a href="edit-pdf-metadata.html" style="padding: 8px 14px; background: rgba(49, 130, 206, 0.08); color: #3182ce; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600;">📝 Edit PDF Metadata</a>
+      <a href="e-sign-pdf.html" style="padding: 8px 14px; background: rgba(49, 130, 206, 0.08); color: #3182ce; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600;">✍️ e-Sign PDF</a>
+      <a href="../index.html" style="padding: 8px 14px; background: #3182ce; color: #ffffff; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600;">← All Tools</a> 
+      <a href="https://api.whatsapp.com/send?text=" onclick="this.href='https://api.whatsapp.com/send?text=' + encodeURIComponent('Check out this useful tool: ' + document.title + ' - ' + window.location.href);" target="_blank" style="padding: 8px 14px; background: #25D366; color: #ffffff; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600; display: inline-flex; align-items: center; gap: 6px;">💬 Share on WhatsApp</a>
+    </div>
+  </div>
+</div>
+
+<!-- All Pre-existing Scripts Preserved -->
+<script src="translator.js"></script>
+<script src="share-buttons.js"></script>
+<script src="schema.js"></script> 
+<script src="tool-embed.js" defer></script>
+<script src="coffee.js" defer></script>
+<script src="trust-badge.js" defer></script>
+
+   
+</body>
+</html>
