@@ -64,86 +64,163 @@
 
     <style>
         :root {
-            --bg-color: #f0f2f5;
-            --card-bg: #ffffff;
-            --text-primary: #1a202c;
-            --text-secondary: #4a5568;
-            --text-muted: #718096;
-            --border-color: #edf2f7;
-            --accent-color: #3182ce;
-            --badge-bg: #ebf8ff;
-            --badge-border: #bee3f8;
+            --bg-color: #f4f6fb;
+            --bg-gradient: radial-gradient(circle at 12% 0%, rgba(59, 130, 246, 0.11), transparent 38%), radial-gradient(circle at 88% 8%, rgba(16, 185, 129, 0.08), transparent 36%);
+            --card-bg: rgba(255, 255, 255, 0.94);
+            --card-solid: #ffffff;
+            --text-primary: #0f172a;
+            --text-secondary: #334155;
+            --text-muted: #64748b;
+            --border-color: rgba(203, 213, 225, 0.72);
+            --accent-color: #2563eb;
+            --accent-2: #0ea5e9;
+            --badge-bg: rgba(37, 99, 235, 0.10);
+            --badge-border: rgba(37, 99, 235, 0.24);
             --input-bg: #ffffff;
-            --footer-bg: #f8f9fa;
-            --shadow: 0 3px 10px rgba(0,0,0,0.06);
+            --footer-bg: rgba(255, 255, 255, 0.85);
+            --shadow: 0 8px 24px -6px rgba(15, 23, 42, 0.07), 0 2px 6px -1px rgba(15, 23, 42, 0.04);
+            --shadow-hover: 0 16px 32px -8px rgba(37, 99, 235, 0.16), 0 4px 10px -2px rgba(15, 23, 42, 0.06);
         }
 
         body.dark-mode {
-            --bg-color: #0f172a;
-            --card-bg: #1e293b;
+            --bg-color: #090d16;
+            --bg-gradient: radial-gradient(circle at 15% 0%, rgba(59, 130, 246, 0.18), transparent 42%), radial-gradient(circle at 85% 10%, rgba(14, 165, 233, 0.12), transparent 38%);
+            --card-bg: rgba(17, 24, 39, 0.88);
+            --card-solid: #111827;
             --text-primary: #f8fafc;
             --text-secondary: #cbd5e1;
             --text-muted: #94a3b8;
-            --border-color: #334155;
+            --border-color: rgba(51, 65, 85, 0.75);
             --accent-color: #60a5fa;
-            --badge-bg: #1e3a8a;
-            --badge-border: #2563eb;
-            --input-bg: #1e293b;
-            --footer-bg: #1e293b;
-            --shadow: 0 4px 12px rgba(0,0,0,0.3);
+            --accent-2: #38bdf8;
+            --badge-bg: rgba(59, 130, 246, 0.16);
+            --badge-border: rgba(96, 165, 250, 0.32);
+            --input-bg: #111827;
+            --footer-bg: rgba(17, 24, 39, 0.85);
+            --shadow: 0 10px 26px -6px rgba(0, 0, 0, 0.45);
+            --shadow-hover: 0 18px 34px -8px rgba(59, 130, 246, 0.24);
         }
 
         *, *::before, *::after {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, sans-serif;
         }
 
         html, body {
             width: 100%;
             min-height: 100%;
             overflow-x: hidden !important;
-            background: var(--bg-color);
+            background-color: var(--bg-color);
+            background-image: var(--bg-gradient);
             color: var(--text-primary);
-            transition: background 0.25s ease, color 0.25s ease;
+            transition: background-color 0.25s ease, color 0.25s ease;
         }
 
         body {
-            padding: 20px 12px;
+            padding: 18px 14px 32px 14px;
             display: flex;
             flex-direction: column;
             align-items: center;
         }
 
         .container {
-            max-width: 720px;
+            max-width: 820px;
             width: 100%;
             margin: 0 auto;
             text-align: center;
             position: relative;
         }
 
-        /* Top Bar with Theme Toggle */
+        /* Modern Glass Navbar */
         .top-bar {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 12px;
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 10px 14px;
+            margin-bottom: 22px;
+            box-shadow: var(--shadow);
+            gap: 10px;
+        }
+
+        .brand-wrap {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .brand-logo-svg {
+            width: 36px;
+            height: 36px;
+            border-radius: 11px;
+            flex-shrink: 0;
+            box-shadow: 0 6px 14px rgba(37, 99, 235, 0.28);
+        }
+
+        .brand-text-group {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            line-height: 1.15;
+        }
+
+        .brand-name {
+            font-size: 16px;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            color: var(--text-primary);
+        }
+
+        .brand-tag {
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--accent-color);
+        }
+
+        .top-actions {
+            display: inline-flex;
+            align-items: center;
             gap: 8px;
-            flex-wrap: wrap;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            background: var(--badge-bg);
+            color: var(--accent-color);
+            font-size: 11.5px;
+            font-weight: 700;
+            padding: 6px 11px;
+            border-radius: 999px;
+            border: 1px solid var(--badge-border);
+        }
+
+        .badge-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #10b981;
+            box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.22);
         }
 
         .theme-toggle {
-            background: var(--card-bg);
+            background: var(--card-solid);
             color: var(--text-primary);
             border: 1px solid var(--border-color);
-            padding: 6px 12px;
-            border-radius: 20px;
-            font-size: 13px;
-            font-weight: 600;
+            padding: 7px 12px;
+            border-radius: 999px;
+            font-size: 12.5px;
+            font-weight: 700;
             cursor: pointer;
-            box-shadow: var(--shadow);
             display: inline-flex;
             align-items: center;
             gap: 6px;
@@ -155,113 +232,119 @@
             transform: translateY(-1px);
         }
 
+        /* Hero Header */
         .header {
             margin-bottom: 20px;
-            padding: 5px 0;
-        }
-
-        .badge {
-            display: inline-block;
-            background: var(--badge-bg);
-            color: var(--accent-color);
-            font-size: 12px;
-            font-weight: bold;
-            padding: 6px 14px;
-            border-radius: 20px;
-            border: 1px solid var(--badge-border);
+            padding: 0 4px;
         }
 
         h1 {
-            font-size: 26px;
+            font-size: 28px;
+            font-weight: 800;
+            letter-spacing: -0.03em;
             color: var(--text-primary);
-            margin: 0 0 8px 0;
-            word-wrap: break-word;
+            margin-bottom: 8px;
+            line-height: 1.2;
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #2563eb 0%, #0ea5e9 55%, #10b981 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
         }
 
         p.subtitle {
             color: var(--text-secondary);
-            font-size: 14px;
-            line-height: 1.5;
+            font-size: 14.5px;
+            line-height: 1.55;
             margin: 0 auto;
-            max-width: 540px;
+            max-width: 560px;
         }
 
-        /* Search Box with Clear Button */
+        /* Modern Spotlight Search */
         .search-wrapper {
             position: relative;
-            max-width: 540px;
-            margin: 0 auto 12px auto;
+            max-width: 600px;
+            margin: 0 auto 8px auto;
             width: 100%;
         }
 
         .search-input {
             width: 100%;
-            padding: 12px 68px 12px 16px;
-            border-radius: 12px;
+            padding: 14px 72px 14px 44px;
+            border-radius: 16px;
             border: 1.5px solid var(--border-color);
             background: var(--input-bg);
             color: var(--text-primary);
-            font-size: 14px;
+            font-size: 14.5px;
             box-shadow: var(--shadow);
             outline: none;
-            transition: border-color 0.2s;
+            transition: border-color 0.2s, box-shadow 0.2s;
         }
 
         .search-input:focus {
             border-color: var(--accent-color);
+            box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.14);
         }
 
-        .clear-search {
+        .search-icon-left {
             position: absolute;
-            right: 38px;
-            top: 50%;
-            transform: translateY(-50%);
-            background: transparent;
-            border: none;
-            color: var(--text-muted);
-            font-size: 15px;
-            font-weight: bold;
-            cursor: pointer;
-            padding: 4px 6px;
-            display: none;
-        }
-
-        .clear-search:hover {
-            color: var(--text-primary);
-        }
-
-        .search-icon {
-            position: absolute;
-            right: 14px;
+            left: 15px;
             top: 50%;
             transform: translateY(-50%);
             font-size: 16px;
             pointer-events: none;
-            opacity: 0.7;
+            opacity: 0.75;
         }
 
-        .shortcut-hint {
-            font-size: 11.5px;
-            color: var(--text-muted);
-            margin-bottom: 14px;
+        .clear-search {
+            position: absolute;
+            right: 42px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: var(--badge-bg);
+            border: none;
+            color: var(--accent-color);
+            font-size: 13px;
+            font-weight: 800;
+            cursor: pointer;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: none;
+            align-items: center;
+            justify-content: center;
         }
 
-        .shortcut-hint kbd {
-            background: var(--card-bg);
+        .kbd-badge {
+            position: absolute;
+            right: 13px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: var(--bg-color);
             border: 1px solid var(--border-color);
-            border-radius: 5px;
-            padding: 1px 6px;
+            color: var(--text-muted);
             font-size: 11px;
-            color: var(--text-secondary);
+            font-weight: 700;
+            padding: 2px 7px;
+            border-radius: 6px;
+            pointer-events: none;
         }
 
-        /* Quick Picks & Recently Used Bar */
+        .helper-guide {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-bottom: 18px;
+        }
+
+        /* Quick Picks Strip */
         .quick-picks-box {
             background: var(--card-bg);
             border: 1px solid var(--border-color);
-            border-radius: 12px;
+            border-radius: 16px;
             padding: 12px 14px;
-            margin-bottom: 16px;
+            margin-bottom: 20px;
             text-align: left;
             box-shadow: var(--shadow);
         }
@@ -270,14 +353,15 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 8px;
-            gap: 8px;
+            margin-bottom: 9px;
         }
 
         .quick-picks-title {
-            font-size: 12.5px;
-            font-weight: 700;
-            color: var(--text-secondary);
+            font-size: 12px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: var(--text-muted);
         }
 
         .quick-pills {
@@ -294,11 +378,11 @@
             background: var(--bg-color);
             border: 1px solid var(--border-color);
             border-radius: 999px;
-            padding: 5px 11px;
+            padding: 6px 12px;
             display: inline-flex;
             align-items: center;
-            gap: 5px;
-            transition: border-color 0.2s, transform 0.2s;
+            gap: 6px;
+            transition: border-color 0.2s, transform 0.2s, background 0.2s;
         }
 
         .quick-pill:hover {
@@ -306,10 +390,9 @@
             transform: translateY(-1px);
         }
 
-        /* Category Folder Suite Cards */
+        /* Modern Category Folder Cards (Home Hub View) */
         .folders-section {
-            margin-top: 8px;
-            margin-bottom: 18px;
+            margin-bottom: 20px;
             text-align: left;
         }
 
@@ -317,49 +400,65 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 10px;
-            gap: 8px;
-            flex-wrap: wrap;
+            margin-bottom: 12px;
+            padding: 0 2px;
         }
 
         .folders-title {
             font-size: 14px;
-            font-weight: 700;
-            color: var(--text-secondary);
+            font-weight: 800;
+            color: var(--text-primary);
+        }
+
+        .folders-step-hint {
+            font-size: 12px;
+            color: var(--text-muted);
         }
 
         .folder-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-            gap: 12px;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 14px;
             width: 100%;
         }
 
         .folder-card {
+            position: relative;
             background: var(--card-bg);
             border: 1.5px solid var(--border-color);
-            border-radius: 12px;
-            padding: 14px;
+            border-radius: 18px;
+            padding: 18px;
             cursor: pointer;
             box-shadow: var(--shadow);
-            transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+            transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
             display: flex;
             flex-direction: column;
             align-items: flex-start;
             text-align: left;
             width: 100%;
             color: inherit;
+            overflow: hidden;
+        }
+
+        .folder-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--folder-accent, linear-gradient(90deg, #2563eb, #0ea5e9));
+            opacity: 0.85;
         }
 
         .folder-card:hover {
-            transform: translateY(-2px);
+            transform: translateY(-3px);
             border-color: var(--accent-color);
-            box-shadow: 0 6px 16px rgba(0,0,0,0.09);
+            box-shadow: var(--shadow-hover);
         }
 
-        .folder-card.active {
-            border-color: var(--accent-color);
-            box-shadow: 0 6px 16px rgba(49, 130, 206, 0.16);
+        .folder-card:active {
+            transform: scale(0.99);
         }
 
         .folder-top {
@@ -367,53 +466,153 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 6px;
+            margin-bottom: 12px;
+            gap: 8px;
         }
 
-        .folder-icon {
-            font-size: 22px;
+        .folder-icon-box {
+            width: 46px;
+            height: 46px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 23px;
+            background: var(--folder-icon-bg, rgba(37, 99, 235, 0.12));
+            border: 1px solid var(--border-color);
+            flex-shrink: 0;
         }
 
         .folder-count {
             font-size: 11.5px;
-            font-weight: 700;
+            font-weight: 800;
             background: var(--badge-bg);
             color: var(--accent-color);
             border: 1px solid var(--badge-border);
-            padding: 3px 9px;
+            padding: 4px 10px;
             border-radius: 999px;
+            white-space: nowrap;
         }
 
         .folder-name {
-            font-size: 14.5px;
-            font-weight: 700;
+            font-size: 16px;
+            font-weight: 800;
             color: var(--text-primary);
-            margin-bottom: 4px;
+            margin-bottom: 5px;
+            letter-spacing: -0.01em;
         }
 
         .folder-sub {
-            font-size: 12px;
+            font-size: 12.5px;
             color: var(--text-muted);
-            line-height: 1.35;
+            line-height: 1.45;
+            margin-bottom: 12px;
+            flex-grow: 1;
         }
 
-        /* Category Filter Pills */
+        .folder-cta {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 12.5px;
+            font-weight: 700;
+            color: var(--accent-color);
+            padding-top: 10px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        /* Inside Folder View Header & Back Navigation */
+        .folder-inside-view {
+            display: none;
+            animation: fadeSlideIn 0.22s ease;
+        }
+
+        .folder-inside-view.open {
+            display: block;
+        }
+
+        @keyframes fadeSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(6px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .inside-topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--card-bg);
+            border: 1.5px solid var(--border-color);
+            border-radius: 16px;
+            padding: 12px 14px;
+            margin-bottom: 14px;
+            box-shadow: var(--shadow);
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .back-folders-btn {
+            background: linear-gradient(135deg, #2563eb, #0ea5e9);
+            color: #ffffff;
+            border: none;
+            border-radius: 11px;
+            padding: 9px 14px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+            transition: transform 0.18s;
+        }
+
+        .back-folders-btn:hover {
+            transform: translateY(-1px);
+        }
+
+        .inside-folder-meta {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            text-align: right;
+        }
+
+        .inside-folder-title {
+            font-size: 15px;
+            font-weight: 800;
+            color: var(--text-primary);
+        }
+
+        .inside-folder-count {
+            font-size: 12px;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        /* Quick Switcher Pills inside Folder View */
         .category-bar {
             display: flex;
             flex-wrap: wrap;
             justify-content: center;
-            gap: 8px;
-            margin-bottom: 18px;
+            gap: 7px;
+            margin-bottom: 16px;
         }
 
         .cat-btn {
             background: var(--card-bg);
             color: var(--text-secondary);
             border: 1px solid var(--border-color);
-            padding: 6px 14px;
-            border-radius: 20px;
-            font-size: 12.5px;
-            font-weight: 600;
+            padding: 7px 13px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 700;
             cursor: pointer;
             transition: all 0.2s;
         }
@@ -424,48 +623,22 @@
         }
 
         .cat-btn.active {
-            background: #3182ce;
+            background: var(--accent-color);
             color: #ffffff;
-            border-color: #3182ce;
+            border-color: var(--accent-color);
         }
 
-        .active-view-banner {
-            display: none;
-            justify-content: space-between;
-            align-items: center;
-            background: var(--card-bg);
-            border: 1px solid var(--border-color);
-            border-radius: 10px;
-            padding: 10px 14px;
-            margin-bottom: 12px;
-            font-size: 13px;
-            box-shadow: var(--shadow);
-            gap: 10px;
-        }
-
-        .show-all-btn {
-            background: var(--badge-bg);
-            color: var(--accent-color);
-            border: 1px solid var(--badge-border);
-            border-radius: 8px;
-            padding: 5px 10px;
-            font-size: 12px;
-            font-weight: 700;
-            cursor: pointer;
-            white-space: nowrap;
-        }
-
+        /* Tool Cards inside Folder */
         .tools-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 15px;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 14px;
             width: 100%;
-            margin-top: 10px;
         }
 
         .tool-card {
             background: var(--card-bg);
-            border-radius: 12px;
+            border-radius: 16px;
             padding: 18px;
             text-decoration: none;
             color: inherit;
@@ -481,36 +654,62 @@
 
         .tool-card:hover {
             transform: translateY(-3px);
-            box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+            box-shadow: var(--shadow-hover);
             border-color: var(--accent-color);
         }
 
+        .tool-card-top {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 11px;
+        }
+
         .tool-icon {
-            font-size: 28px;
-            margin-bottom: 10px;
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            background: var(--bg-color);
+            border: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+        }
+
+        .tool-free-pill {
+            font-size: 10.5px;
+            font-weight: 700;
+            color: #10b981;
+            background: rgba(16, 185, 129, 0.12);
+            padding: 3px 8px;
+            border-radius: 999px;
         }
 
         .tool-title {
-            font-size: 16px;
-            font-weight: bold;
+            font-size: 15.5px;
+            font-weight: 800;
             color: var(--text-primary);
             margin-bottom: 6px;
+            line-height: 1.3;
         }
 
         .tool-desc {
             font-size: 13px;
             color: var(--text-muted);
-            line-height: 1.4;
+            line-height: 1.45;
             margin-bottom: 14px;
             flex-grow: 1;
         }
 
         .tool-link-text {
             font-size: 13px;
-            font-weight: bold;
+            font-weight: 700;
             color: var(--accent-color);
             display: inline-flex;
             align-items: center;
+            gap: 4px;
         }
 
         .tool-card:hover .tool-link-text {
@@ -519,20 +718,21 @@
 
         .no-results {
             display: none;
-            padding: 30px 15px;
+            padding: 30px 16px;
             background: var(--card-bg);
-            border-radius: 12px;
+            border-radius: 16px;
             border: 1px solid var(--border-color);
             color: var(--text-muted);
             font-size: 14px;
             margin-top: 10px;
+            box-shadow: var(--shadow);
         }
 
         /* SEO Trust Box */
         .seo-box {
             background: var(--card-bg);
             border: 1px solid var(--border-color);
-            border-radius: 12px;
+            border-radius: 16px;
             padding: 18px;
             margin-top: 28px;
             text-align: left;
@@ -541,6 +741,7 @@
 
         .seo-box h2 {
             font-size: 16px;
+            font-weight: 800;
             color: var(--text-primary);
             margin-bottom: 8px;
         }
@@ -548,20 +749,21 @@
         .seo-box p {
             font-size: 13px;
             color: var(--text-muted);
-            line-height: 1.6;
+            line-height: 1.65;
         }
 
         footer {
             text-align: center;
-            padding: 22px 12px;
-            border-top: 1px solid var(--border-color);
-            margin-top: 25px;
+            padding: 22px 14px;
+            border: 1px solid var(--border-color);
+            margin-top: 22px;
             background-color: var(--footer-bg);
             font-size: 13px;
             line-height: 1.8;
-            border-radius: 12px;
+            border-radius: 16px;
             width: 100%;
             color: var(--text-secondary);
+            box-shadow: var(--shadow);
         }
 
         /* Widgets hard constrain & Dark Mode compatibility */
@@ -574,16 +776,19 @@
         }
 
         body.dark-mode #google_translate_element select {
-            background-color: var(--card-bg) !important;
+            background-color: var(--card-solid) !important;
             color: var(--text-primary) !important;
             border: 1px solid var(--border-color) !important;
-            border-radius: 6px;
-            padding: 4px;
+            border-radius: 8px;
+            padding: 5px;
         }
 
         @media (max-width: 600px) {
             body {
-                padding: 15px 10px;
+                padding: 12px 10px 28px 10px;
+            }
+            .badge {
+                display: none;
             }
             .folder-grid {
                 grid-template-columns: 1fr !important;
@@ -592,10 +797,14 @@
                 grid-template-columns: 1fr !important;
             }
             h1 {
-                font-size: 22px;
+                font-size: 23px;
             }
             p.subtitle {
-                font-size: 13px;
+                font-size: 13.5px;
+            }
+            .inside-folder-meta {
+                align-items: flex-start;
+                text-align: left;
             }
         }
     </style>
@@ -609,26 +818,48 @@
 </script>
 
 <div class="container">
-    <!-- Top Bar: Badge + Dark Mode Toggle -->
-    <div class="top-bar">
-        <span class="badge">100% Free &amp; Secure</span>
-        <button id="themeToggle" class="theme-toggle" aria-label="Toggle Dark Mode">
-            <span id="themeIcon">🌙</span> <span id="themeText">Dark Mode</span>
-        </button>
-    </div>
+    <!-- Modern Top Navbar with Custom SVG Logo -->
+    <nav class="top-bar" aria-label="Primary Header">
+        <a href="index.html" class="brand-wrap" id="brandHomeLink">
+            <svg class="brand-logo-svg" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <defs>
+                    <linearGradient id="ptGrad" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#2563EB"/>
+                        <stop offset="55%" stop-color="#0EA5E9"/>
+                        <stop offset="100%" stop-color="#10B981"/>
+                    </linearGradient>
+                </defs>
+                <rect width="48" height="48" rx="13" fill="url(#ptGrad)"/>
+                <path d="M15 34V14H24.5C28.6421 14 32 17.134 32 21C32 24.866 28.6421 28 24.5 28H19.5V34H15ZM19.5 24H24.2C26.133 24 27.6 22.7 27.6 21C27.6 19.3 26.133 18 24.2 18H19.5V24Z" fill="white"/>
+                <circle cx="34.5" cy="32.5" r="3.5" fill="#FDE047"/>
+            </svg>
+            <div class="brand-text-group">
+                <span class="brand-name">Panchal Tools</span>
+                <span class="brand-tag">Smart Web &amp; AI Suite</span>
+            </div>
+        </a>
+
+        <div class="top-actions">
+            <span class="badge"><span class="badge-dot"></span> 100% Free &amp; Private</span>
+            <button id="themeToggle" class="theme-toggle" aria-label="Toggle Dark Mode">
+                <span id="themeIcon">🌙</span> <span id="themeText">Dark</span>
+            </button>
+        </div>
+    </nav>
 
     <div class="header">
-        <h1>Panchal Tools</h1>
-        <p class="subtitle">Fast, free, and 100% client-side online tools for your everyday digital needs</p>
+        <h1>All Your Tools, <span class="gradient-text">Organized Like Apps</span></h1>
+        <p class="subtitle">Tap any folder below to open its tools, or search instantly across 42+ fast, browser-based utilities.</p>
     </div>
 
     <!-- Search Bar -->
     <div class="search-wrapper">
-        <input type="text" id="toolSearch" class="search-input" placeholder="Search tools (e.g., Image, QR, SIP, JSON, Age)..." autocomplete="off">
+        <span class="search-icon-left">🔍</span>
+        <input type="text" id="toolSearch" class="search-input" placeholder="Search 42 tools (e.g., Image, QR, SIP, JSON, OCR)..." autocomplete="off">
         <button type="button" id="clearSearch" class="clear-search" aria-label="Clear search">✕</button>
-        <span class="search-icon">🔍</span>
+        <span class="kbd-badge">/</span>
     </div>
-    <div class="shortcut-hint">Tip: Press <kbd>/</kbd> to search, <kbd>Esc</kbd> to reset filters</div>
+    <div class="helper-guide">1-Tap Folder Navigation • No Sign-up • Runs Locally in Your Browser</div>
 
     <!-- Quick Picks & Recently Used -->
     <section class="quick-picks-box" id="quickPicksBox" aria-label="Quick Access Tools">
@@ -638,417 +869,585 @@
         <div class="quick-pills" id="quickPills"></div>
     </section>
 
-    <!-- Category Folder Suite Cards -->
-    <section class="folders-section" aria-label="Tool Categories">
+    <!-- STEP 1 VIEW: Modern Category Folder Cards -->
+    <section class="folders-section" id="foldersHomeView" aria-label="Tool Category Folders">
         <div class="folders-header">
-            <span class="folders-title">📁 Tool Categories (Click a folder to open its tools)</span>
+            <span class="folders-title">Choose a Tool Folder</span>
+            <span class="folders-step-hint">Tap a card to open tools inside</span>
         </div>
+
         <div class="folder-grid" id="folderGrid">
-            <button type="button" class="folder-card" data-category="ai">
+            <button type="button" class="folder-card" data-category="ai" style="--folder-accent: linear-gradient(90deg, #6366f1, #8b5cf6); --folder-icon-bg: rgba(99, 102, 241, 0.12);">
                 <div class="folder-top">
-                    <span class="folder-icon">🤖</span>
-                    <span class="folder-count" data-count-for="ai">0 Tools</span>
+                    <div class="folder-icon-box">🤖</div>
+                    <span class="folder-count" data-count-for="ai">20 Tools</span>
                 </div>
                 <div class="folder-name">AI Tools Suite</div>
-                <div class="folder-sub">OCR, background/face blur, upscaler, prompts &amp; creator AI utilities</div>
+                <div class="folder-sub">AI OCR, background &amp; face blur, upscaler, prompts, humanizer &amp; creator tools</div>
+                <div class="folder-cta">
+                    <span>Open Folder</span>
+                    <span>→</span>
+                </div>
             </button>
 
-            <button type="button" class="folder-card" data-category="image">
+            <button type="button" class="folder-card" data-category="image" style="--folder-accent: linear-gradient(90deg, #ec4899, #f43f5e); --folder-icon-bg: rgba(236, 72, 153, 0.12);">
                 <div class="folder-top">
-                    <span class="folder-icon">🖼️</span>
-                    <span class="folder-count" data-count-for="image">0 Tools</span>
+                    <div class="folder-icon-box">🖼️</div>
+                    <span class="folder-count" data-count-for="image">6 Tools</span>
                 </div>
                 <div class="folder-name">Image &amp; Design Suite</div>
-                <div class="folder-sub">Resizer, QR code, SVG to PNG, EXIF remover &amp; color/CSS tools</div>
+                <div class="folder-sub">Image resizer, QR code generator, SVG to PNG, EXIF remover &amp; color/CSS tools</div>
+                <div class="folder-cta">
+                    <span>Open Folder</span>
+                    <span>→</span>
+                </div>
             </button>
 
-            <button type="button" class="folder-card" data-category="developer">
+            <button type="button" class="folder-card" data-category="developer" style="--folder-accent: linear-gradient(90deg, #0ea5e9, #2563eb); --folder-icon-bg: rgba(14, 165, 233, 0.12);">
                 <div class="folder-top">
-                    <span class="folder-icon">🛠️</span>
-                    <span class="folder-count" data-count-for="developer">0 Tools</span>
+                    <div class="folder-icon-box">🛠️</div>
+                    <span class="folder-count" data-count-for="developer">7 Tools</span>
                 </div>
                 <div class="folder-name">Developer &amp; Security</div>
-                <div class="folder-sub">JSON, Base64, Regex, Hash, Diff, URL encoder &amp; passwords</div>
+                <div class="folder-sub">JSON formatter, Base64, Regex tester, Hash, Diff checker &amp; password generator</div>
+                <div class="folder-cta">
+                    <span>Open Folder</span>
+                    <span>→</span>
+                </div>
             </button>
 
-            <button type="button" class="folder-card" data-category="text">
+            <button type="button" class="folder-card" data-category="text" style="--folder-accent: linear-gradient(90deg, #f59e0b, #ea580c); --folder-icon-bg: rgba(245, 158, 11, 0.12);">
                 <div class="folder-top">
-                    <span class="folder-icon">📝</span>
-                    <span class="folder-count" data-count-for="text">0 Tools</span>
+                    <div class="folder-icon-box">📝</div>
+                    <span class="folder-count" data-count-for="text">5 Tools</span>
                 </div>
                 <div class="folder-name">Text &amp; Prompt Suite</div>
-                <div class="folder-sub">Word/case counter, voice typing, fonts &amp; prompt enhancer</div>
+                <div class="folder-sub">Word counter, case converter, voice typing, stylish fonts &amp; prompt enhancer</div>
+                <div class="folder-cta">
+                    <span>Open Folder</span>
+                    <span>→</span>
+                </div>
             </button>
 
-            <button type="button" class="folder-card" data-category="calculator">
+            <button type="button" class="folder-card" data-category="calculator" style="--folder-accent: linear-gradient(90deg, #10b981, #059669); --folder-icon-bg: rgba(16, 185, 129, 0.12);">
                 <div class="folder-top">
-                    <span class="folder-icon">📊</span>
-                    <span class="folder-count" data-count-for="calculator">0 Tools</span>
+                    <div class="folder-icon-box">📊</div>
+                    <span class="folder-count" data-count-for="calculator">4 Tools</span>
                 </div>
                 <div class="folder-name">Calculators Suite</div>
-                <div class="folder-sub">SIP mutual fund, age, days/date &amp; unit converters</div>
+                <div class="folder-sub">SIP mutual fund calculator, age calculator, days/date &amp; unit converter</div>
+                <div class="folder-cta">
+                    <span>Open Folder</span>
+                    <span>→</span>
+                </div>
+            </button>
+
+            <button type="button" class="folder-card" data-category="all" style="--folder-accent: linear-gradient(90deg, #3b82f6, #10b981); --folder-icon-bg: rgba(59, 130, 246, 0.12);">
+                <div class="folder-top">
+                    <div class="folder-icon-box">🚀</div>
+                    <span class="folder-count" id="allFolderCount">42 Tools</span>
+                </div>
+                <div class="folder-name">Browse All Tools</div>
+                <div class="folder-sub">View every single utility and AI tool together in one complete list</div>
+                <div class="folder-cta">
+                    <span>View All</span>
+                    <span>→</span>
+                </div>
             </button>
         </div>
     </section>
 
-    <!-- Category Filter Buttons -->
-    <div class="category-bar" id="categoryBar">
-        <button type="button" class="cat-btn active" data-category="all" id="allCatBtn">All (42)</button>
-        <button type="button" class="cat-btn" data-category="ai">🤖 AI Tools</button>
-        <button type="button" class="cat-btn" data-category="image">🖼️ Image &amp; Design</button>
-        <button type="button" class="cat-btn" data-category="text">📝 Text &amp; AI</button>
-        <button type="button" class="cat-btn" data-category="calculator">📊 Calculators</button>
-        <button type="button" class="cat-btn" data-category="developer">🛠️ Developer &amp; Security</button>
-    </div>
+    <!-- STEP 2 VIEW: Inside Opened Folder / Search Results -->
+    <section class="folder-inside-view" id="folderInsideView" aria-label="Opened Folder Tools">
+        <div class="inside-topbar">
+            <button type="button" class="back-folders-btn" id="backToFoldersBtn">
+                <span>←</span> <span>Back to Folders</span>
+            </button>
+            <div class="inside-folder-meta">
+                <span class="inside-folder-title" id="insideFolderTitle">AI Tools Suite</span>
+                <span class="inside-folder-count" id="insideFolderCount">20 tools available</span>
+            </div>
+        </div>
 
-    <!-- Active Folder / Filter Status Bar -->
-    <div class="active-view-banner" id="activeViewBanner">
-        <span id="activeViewText">Showing category tools</span>
-        <button type="button" class="show-all-btn" id="showAllBtn">Show All Tools</button>
-    </div>
+        <!-- Quick Category Switcher inside Folder -->
+        <div class="category-bar" id="categoryBar">
+            <button type="button" class="cat-btn" data-category="all" id="allCatBtn">All (42)</button>
+            <button type="button" class="cat-btn" data-category="ai">🤖 AI Tools</button>
+            <button type="button" class="cat-btn" data-category="image">🖼️ Image &amp; Design</button>
+            <button type="button" class="cat-btn" data-category="developer">🛠️ Developer</button>
+            <button type="button" class="cat-btn" data-category="text">📝 Text</button>
+            <button type="button" class="cat-btn" data-category="calculator">📊 Calculators</button>
+        </div>
 
-    <div class="tools-grid" id="toolsGrid">
-        <!-- Tool 1: Image Resizer -->
-        <a href="resizer.html" class="tool-card" data-category="image">
-            <div class="tool-icon">🖼️</div>
-            <div class="tool-title">Image Resizer &amp; Compressor</div>
-            <div class="tool-desc">Compress image file sizes in KB and set custom pixel dimensions easily.</div>
-            <span class="tool-link-text">Open Tool →</span>
-        </a>
+        <div class="tools-grid" id="toolsGrid">
+            <!-- Tool 1: Image Resizer -->
+            <a href="resizer.html" class="tool-card" data-category="image">
+                <div class="tool-card-top">
+                    <div class="tool-icon">🖼️</div>
+                    <span class="tool-free-pill">FREE</span>
+                </div>
+                <div class="tool-title">Image Resizer &amp; Compressor</div>
+                <div class="tool-desc">Compress image file sizes in KB and set custom pixel dimensions easily.</div>
+                <span class="tool-link-text">Open Tool →</span>
+            </a>
 
-        <!-- Tool 2: QR Code Generator -->
-        <a href="qr-generator.html" class="tool-card" data-category="image">
-            <div class="tool-icon">📱</div>
-            <div class="tool-title">QR Code Generator</div>
-            <div class="tool-desc">Generate instant downloadable QR codes for links, text, and phone numbers.</div>
-            <span class="tool-link-text">Open Tool →</span>
-        </a>
+            <!-- Tool 2: QR Code Generator -->
+            <a href="qr-generator.html" class="tool-card" data-category="image">
+                <div class="tool-card-top">
+                    <div class="tool-icon">📱</div>
+                    <span class="tool-free-pill">FREE</span>
+                </div>
+                <div class="tool-title">QR Code Generator</div>
+                <div class="tool-desc">Generate instant downloadable QR codes for links, text, and phone numbers.</div>
+                <span class="tool-link-text">Open Tool →</span>
+            </a>
 
-        <!-- Tool 3: Age Calculator -->
-        <a href="age-calculator.html" class="tool-card" data-category="calculator">
-            <div class="tool-icon">🎂</div>
-            <div class="tool-title">Age Calculator</div>
-            <div class="tool-desc">Calculate exact age in years, months, and days from date of birth.</div>
-            <span class="tool-link-text">Open Tool →</span>
-        </a>
+            <!-- Tool 3: Age Calculator -->
+            <a href="age-calculator.html" class="tool-card" data-category="calculator">
+                <div class="tool-card-top">
+                    <div class="tool-icon">🎂</div>
+                    <span class="tool-free-pill">FREE</span>
+                </div>
+                <div class="tool-title">Age Calculator</div>
+                <div class="tool-desc">Calculate exact age in years, months, and days from date of birth.</div>
+                <span class="tool-link-text">Open Tool →</span>
+            </a>
 
-        <!-- Tool 4: Word & Character Counter -->
-        <a href="word-counter.html" class="tool-card" data-category="text">
-            <div class="tool-icon">📝</div>
-            <div class="tool-title">Word &amp; Character Counter</div>
-            <div class="tool-desc">Count words, characters, sentences, and reading time in real-time.</div>
-            <span class="tool-link-text">Open Tool →</span>
-        </a>
+            <!-- Tool 4: Word & Character Counter -->
+            <a href="word-counter.html" class="tool-card" data-category="text">
+                <div class="tool-card-top">
+                    <div class="tool-icon">📝</div>
+                    <span class="tool-free-pill">FREE</span>
+                </div>
+                <div class="tool-title">Word &amp; Character Counter</div>
+                <div class="tool-desc">Count words, characters, sentences, and reading time in real-time.</div>
+                <span class="tool-link-text">Open Tool →</span>
+            </a>
 
-        <!-- Tool 5: Password Generator -->
-        <a href="password-generator.html" class="tool-card" data-category="developer">
-            <div class="tool-icon">🔐</div>
-            <div class="tool-title">Strong Password Generator</div>
-            <div class="tool-desc">Create highly secure, randomized passwords for all your online accounts.</div>
-            <span class="tool-link-text">Open Tool →</span>
-        </a>
+            <!-- Tool 5: Password Generator -->
+            <a href="password-generator.html" class="tool-card" data-category="developer">
+                <div class="tool-card-top">
+                    <div class="tool-icon">🔐</div>
+                    <span class="tool-free-pill">FREE</span>
+                </div>
+                <div class="tool-title">Strong Password Generator</div>
+                <div class="tool-desc">Create highly secure, randomized passwords for all your online accounts.</div>
+                <span class="tool-link-text">Open Tool →</span>
+            </a>
 
-        <!-- Tool 6: Unit Converter -->
-        <a href="unit-converter.html" class="tool-card" data-category="calculator">
-            <div class="tool-icon">⚖️</div>
-            <div class="tool-title">Unit Converter</div>
-            <div class="tool-desc">Convert length, weight, temperature, and standard measurement units.</div>
-            <span class="tool-link-text">Open Tool →</span>
-        </a>
+            <!-- Tool 6: Unit Converter -->
+            <a href="unit-converter.html" class="tool-card" data-category="calculator">
+                <div class="tool-card-top">
+                    <div class="tool-icon">⚖️</div>
+                    <span class="tool-free-pill">FREE</span>
+                </div>
+                <div class="tool-title">Unit Converter</div>
+                <div class="tool-desc">Convert length, weight, temperature, and standard measurement units.</div>
+                <span class="tool-link-text">Open Tool →</span>
+            </a>
 
-        <!-- Tool 7: Days Calculator -->
-        <a href="days-calculator.html" class="tool-card" data-category="calculator">
-            <div class="tool-icon">📅</div>
-            <div class="tool-title">Days &amp; Date Calculator</div>
-            <div class="tool-desc">Calculate remaining days, weeks, and duration between two calendar dates.</div>
-            <span class="tool-link-text">Open Tool →</span>
-        </a>
+            <!-- Tool 7: Days Calculator -->
+            <a href="days-calculator.html" class="tool-card" data-category="calculator">
+                <div class="tool-card-top">
+                    <div class="tool-icon">📅</div>
+                    <span class="tool-free-pill">FREE</span>
+                </div>
+                <div class="tool-title">Days &amp; Date Calculator</div>
+                <div class="tool-desc">Calculate remaining days, weeks, and duration between two calendar dates.</div>
+                <span class="tool-link-text">Open Tool →</span>
+            </a>
 
-        <!-- Tool 8: Case Converter -->
-        <a href="case-word-counter.html" class="tool-card" data-category="text">
-            <div class="tool-icon">📝</div>
-            <div class="tool-title">Case Converter</div>
-            <div class="tool-desc">Convert text easily to UPPERCASE, lowercase, Title Case, and Sentence case.</div>
-            <span class="tool-link-text">Open Tool →</span>
-        </a>
+            <!-- Tool 8: Case Converter -->
+            <a href="case-word-counter.html" class="tool-card" data-category="text">
+                <div class="tool-card-top">
+                    <div class="tool-icon">📝</div>
+                    <span class="tool-free-pill">FREE</span>
+                </div>
+                <div class="tool-title">Case Converter</div>
+                <div class="tool-desc">Convert text easily to UPPERCASE, lowercase, Title Case, and Sentence case.</div>
+                <span class="tool-link-text">Open Tool →</span>
+            </a>
 
-        <!-- Tool 9: Stylish Font Generator -->
-        <a href="font-generator.html" class="tool-card" data-category="text">
-            <div class="tool-icon">✨</div>
-            <div class="tool-title">Stylish Font Generator</div>
-            <div class="tool-desc">Generate fancy Unicode fonts and symbols for social media bios and posts.</div>
-            <span class="tool-link-text">Open Tool →</span>
-        </a>
+            <!-- Tool 9: Stylish Font Generator -->
+            <a href="font-generator.html" class="tool-card" data-category="text">
+                <div class="tool-card-top">
+                    <div class="tool-icon">✨</div>
+                    <span class="tool-free-pill">FREE</span>
+                </div>
+                <div class="tool-title">Stylish Font Generator</div>
+                <div class="tool-desc">Generate fancy Unicode fonts and symbols for social media bios and posts.</div>
+                <span class="tool-link-text">Open Tool →</span>
+            </a>
 
-        <!-- Tool 10: Speech to Text -->
-        <a href="speech-to-text.html" class="tool-card" data-category="text">
-            <div class="tool-icon">🎙️</div>
-            <div class="tool-title">Speech to Text (Voice Typing)</div>
-            <div class="tool-desc">Speak into your microphone to convert voice into written text instantly.</div>
-            <span class="tool-link-text">Open Tool →</span>
-        </a>
+            <!-- Tool 10: Speech to Text -->
+            <a href="speech-to-text.html" class="tool-card" data-category="text">
+                <div class="tool-card-top">
+                    <div class="tool-icon">🎙️</div>
+                    <span class="tool-free-pill">FREE</span>
+                </div>
+                <div class="tool-title">Speech to Text (Voice Typing)</div>
+                <div class="tool-desc">Speak into your microphone to convert voice into written text instantly.</div>
+                <span class="tool-link-text">Open Tool →</span>
+            </a>
 
-        <!-- Tool 11: JSON Formatter & Validator -->
-        <a href="json-formatter.html" class="tool-card" data-category="developer">
-            <div class="tool-icon">🛠️</div>
-            <div class="tool-title">JSON Formatter &amp; Validator</div>
-            <div class="tool-desc">Format, validate, prettify, and minify raw JSON data effortlessly.</div>
-            <span class="tool-link-text">Open Tool →</span>
-        </a>
+            <!-- Tool 11: JSON Formatter & Validator -->
+            <a href="json-formatter.html" class="tool-card" data-category="developer">
+                <div class="tool-card-top">
+                    <div class="tool-icon">🛠️</div>
+                    <span class="tool-free-pill">FREE</span>
+                </div>
+                <div class="tool-title">JSON Formatter &amp; Validator</div>
+                <div class="tool-desc">Format, validate, prettify, and minify raw JSON data effortlessly.</div>
+                <span class="tool-link-text">Open Tool →</span>
+            </a>
 
-        <!-- Tool 12: Base64 Encoder / Decoder -->
-        <a href="base64-converter.html" class="tool-card" data-category="developer">
-            <div class="tool-icon">🔐</div>
-            <div class="tool-title">Base64 Encoder / Decoder</div>
-            <div class="tool-desc">Quickly encode text strings and files into Base64 format or decode them back.</div>
-            <span class="tool-link-text">Open Tool →</span>
-        </a>
+            <!-- Tool 12: Base64 Encoder / Decoder -->
+            <a href="base64-converter.html" class="tool-card" data-category="developer">
+                <div class="tool-card-top">
+                    <div class="tool-icon">🔐</div>
+                    <span class="tool-free-pill">FREE</span>
+                </div>
+                <div class="tool-title">Base64 Encoder / Decoder</div>
+                <div class="tool-desc">Quickly encode text strings and files into Base64 format or decode them back.</div>
+                <span class="tool-link-text">Open Tool →</span>
+            </a>
 
-        <!-- Tool 13: AI Image Prompt Enhancer -->
-        <a href="prompt-generator.html" class="tool-card" data-category="text">
-            <div class="tool-icon">🎨</div>
-            <div class="tool-title">AI Image Prompt Enhancer</div>
-            <div class="tool-desc">Upgrade simple concepts into 8K cinematic prompts for Midjourney and Flux.</div>
-            <span class="tool-link-text">Open Tool →</span>
-        </a>
+            <!-- Tool 13: AI Image Prompt Enhancer -->
+            <a href="prompt-generator.html" class="tool-card" data-category="text">
+                <div class="tool-card-top">
+                    <div class="tool-icon">🎨</div>
+                    <span class="tool-free-pill">FREE</span>
+                </div>
+                <div class="tool-title">AI Image Prompt Enhancer</div>
+                <div class="tool-desc">Upgrade simple concepts into 8K cinematic prompts for Midjourney and Flux.</div>
+                <span class="tool-link-text">Open Tool →</span>
+            </a>
 
-        <!-- Tool 14: Diff Checker (Text Compare) -->
-        <a href="diff-checker.html" class="tool-card" data-category="developer">
-            <div class="tool-icon">🔍</div>
-            <div class="tool-title">Diff Checker (Text Compare)</div>
-            <div class="tool-desc">Compare two pieces of text or source code side-by-side to find differences.</div>
-            <span class="tool-link-text">Open Tool →</span>
-        </a>
+            <!-- Tool 14: Diff Checker (Text Compare) -->
+            <a href="diff-checker.html" class="tool-card" data-category="developer">
+                <div class="tool-card-top">
+                    <div class="tool-icon">🔍</div>
+                    <span class="tool-free-pill">FREE</span>
+                </div>
+                <div class="tool-title">Diff Checker (Text Compare)</div>
+                <div class="tool-desc">Compare two pieces of text or source code side-by-side to find differences.</div>
+                <span class="tool-link-text">Open Tool →</span>
+            </a>
 
-        <!-- Tool 15: Regex Tester -->
-        <a href="regex-tester.html" class="tool-card" data-category="developer">
-            <div class="tool-icon">⚡</div>
-            <div class="tool-title">Regex Tester</div>
-            <div class="tool-desc">Test and validate regular expression patterns live with highlighted matches.</div>
-            <span class="tool-link-text">Open Tool →</span>
-        </a>
+            <!-- Tool 15: Regex Tester -->
+            <a href="regex-tester.html" class="tool-card" data-category="developer">
+                <div class="tool-card-top">
+                    <div class="tool-icon">⚡</div>
+                    <span class="tool-free-pill">FREE</span>
+                </div>
+                <div class="tool-title">Regex Tester</div>
+                <div class="tool-desc">Test and validate regular expression patterns live with highlighted matches.</div>
+                <span class="tool-link-text">Open Tool →</span>
+            </a>
 
-        <!-- Tool 16: Hash Generator -->
-        <a href="hash-generator.html" class="tool-card" data-category="developer">
-            <div class="tool-icon">🔒</div>
-            <div class="tool-title">Hash Generator (MD5, SHA)</div>
-            <div class="tool-desc">Generate secure cryptographic MD5, SHA-256, and SHA-512 hashes online.</div>
-            <span class="tool-link-text">Open Tool →</span>
-        </a>
+            <!-- Tool 16: Hash Generator -->
+            <a href="hash-generator.html" class="tool-card" data-category="developer">
+                <div class="tool-card-top">
+                    <div class="tool-icon">🔒</div>
+                    <span class="tool-free-pill">FREE</span>
+                </div>
+                <div class="tool-title">Hash Generator (MD5, SHA)</div>
+                <div class="tool-desc">Generate secure cryptographic MD5, SHA-256, and SHA-512 hashes online.</div>
+                <span class="tool-link-text">Open Tool →</span>
+            </a>
 
-        <!-- Tool 17: URL Encoder / Decoder -->
-        <a href="url-encoder-decoder.html" class="tool-card" data-category="developer">
-            <div class="tool-icon">🔗</div>
-            <div class="tool-title">URL Encoder / Decoder</div>
-            <div class="tool-desc">Encode special characters in URLs or decode percent-encoded query strings.</div>
-            <span class="tool-link-text">Open Tool →</span>
-        </a>
+            <!-- Tool 17: URL Encoder / Decoder -->
+            <a href="url-encoder-decoder.html" class="tool-card" data-category="developer">
+                <div class="tool-card-top">
+                    <div class="tool-icon">🔗</div>
+                    <span class="tool-free-pill">FREE</span>
+                </div>
+                <div class="tool-title">URL Encoder / Decoder</div>
+                <div class="tool-desc">Encode special characters in URLs or decode percent-encoded query strings.</div>
+                <span class="tool-link-text">Open Tool →</span>
+            </a>
 
-        <!-- Tool 18: EXIF Data Remover -->
-        <a href="exif-data-remover.html" class="tool-card" data-category="image">
-            <div class="tool-icon">🛡️</div>
-            <div class="tool-title">EXIF Data Remover</div>
-            <div class="tool-desc">Strip GPS location and camera metadata from photos to protect privacy.</div>
-            <span class="tool-link-text">Open Tool →</span>
-        </a>
+            <!-- Tool 18: EXIF Data Remover -->
+            <a href="exif-data-remover.html" class="tool-card" data-category="image">
+                <div class="tool-card-top">
+                    <div class="tool-icon">🛡️</div>
+                    <span class="tool-free-pill">FREE</span>
+                </div>
+                <div class="tool-title">EXIF Data Remover</div>
+                <div class="tool-desc">Strip GPS location and camera metadata from photos to protect privacy.</div>
+                <span class="tool-link-text">Open Tool →</span>
+            </a>
 
-        <!-- Tool 19: CSS Glassmorphism Generator -->
-        <a href="glassmorphism-generator.html" class="tool-card" data-category="image">
-            <div class="tool-icon">💎</div>
-            <div class="tool-title">CSS Glassmorphism Generator</div>
-            <div class="tool-desc">Create modern frosted glass UI components and copy ready-to-use CSS code.</div>
-            <span class="tool-link-text">Open Tool →</span>
-        </a>
+            <!-- Tool 19: CSS Glassmorphism Generator -->
+            <a href="glassmorphism-generator.html" class="tool-card" data-category="image">
+                <div class="tool-card-top">
+                    <div class="tool-icon">💎</div>
+                    <span class="tool-free-pill">FREE</span>
+                </div>
+                <div class="tool-title">CSS Glassmorphism Generator</div>
+                <div class="tool-desc">Create modern frosted glass UI components and copy ready-to-use CSS code.</div>
+                <span class="tool-link-text">Open Tool →</span>
+            </a>
 
-        <!-- Tool 20: Color Picker & Palette Generator -->
-        <a href="color-picker-palette.html" class="tool-card" data-category="image">
-            <div class="tool-icon">🎨</div>
-            <div class="tool-title">Color Picker &amp; Palette Generator</div>
-            <div class="tool-desc">Pick colors, use screen eyedropper, test WCAG contrast, and build palettes.</div>
-            <span class="tool-link-text">Open Tool →</span>
-        </a>
+            <!-- Tool 20: Color Picker & Palette Generator -->
+            <a href="color-picker-palette.html" class="tool-card" data-category="image">
+                <div class="tool-card-top">
+                    <div class="tool-icon">🎨</div>
+                    <span class="tool-free-pill">FREE</span>
+                </div>
+                <div class="tool-title">Color Picker &amp; Palette Generator</div>
+                <div class="tool-desc">Pick colors, use screen eyedropper, test WCAG contrast, and build palettes.</div>
+                <span class="tool-link-text">Open Tool →</span>
+            </a>
 
-        <!-- Tool 21: SIP Calculator -->
-        <a href="sip-calculator.html" class="tool-card" data-category="calculator">
-            <div class="tool-icon">📈</div>
-            <div class="tool-title">SIP Calculator</div>
-            <div class="tool-desc">Calculate mutual fund returns, Step-Up SIP growth &amp; LTCG tax</div>
-            <span class="tool-link-text">Open Tool →</span>
-        </a>
+            <!-- Tool 21: SIP Calculator -->
+            <a href="sip-calculator.html" class="tool-card" data-category="calculator">
+                <div class="tool-card-top">
+                    <div class="tool-icon">📈</div>
+                    <span class="tool-free-pill">FREE</span>
+                </div>
+                <div class="tool-title">SIP Calculator</div>
+                <div class="tool-desc">Calculate mutual fund returns, Step-Up SIP growth &amp; LTCG tax</div>
+                <span class="tool-link-text">Open Tool →</span>
+            </a>
 
-        <!-- Tool 22: SVG to PNG Converter -->
-        <a href="svg-to-png.html" class="tool-card" data-category="image">
-            <div class="tool-icon">🔄</div>
-            <div class="tool-title">SVG to PNG Converter</div>
-            <div class="tool-desc">Convert SVG vector files into high-resolution transparent PNG images instantly.</div>
-            <span class="tool-link-text">Open Tool →</span>
-        </a>
+            <!-- Tool 22: SVG to PNG Converter -->
+            <a href="svg-to-png.html" class="tool-card" data-category="image">
+                <div class="tool-card-top">
+                    <div class="tool-icon">🔄</div>
+                    <span class="tool-free-pill">FREE</span>
+                </div>
+                <div class="tool-title">SVG to PNG Converter</div>
+                <div class="tool-desc">Convert SVG vector files into high-resolution transparent PNG images instantly.</div>
+                <span class="tool-link-text">Open Tool →</span>
+            </a>
 
-        <!-- AI Tool 1: AI Alt Text & SEO Meta Tag Generator -->
-        <a href="ai-tools/ai-alt-text-and-seo-meta-tag-generator.html" class="tool-card" data-category="ai">
-            <div class="tool-icon">🏷️</div>
-            <div class="tool-title">AI Alt Text &amp; SEO Meta Tag Generator</div>
-            <div class="tool-desc">Generate SEO-friendly image alt text, meta titles, and meta descriptions.</div>
-            <span class="tool-link-text">Open Tool →</span>
-        </a>
+            <!-- AI Tool 1: AI Alt Text & SEO Meta Tag Generator -->
+            <a href="ai-tools/ai-alt-text-and-seo-meta-tag-generator.html" class="tool-card" data-category="ai">
+                <div class="tool-card-top">
+                    <div class="tool-icon">🏷️</div>
+                    <span class="tool-free-pill">AI TOOL</span>
+                </div>
+                <div class="tool-title">AI Alt Text &amp; SEO Meta Tag Generator</div>
+                <div class="tool-desc">Generate SEO-friendly image alt text, meta titles, and meta descriptions.</div>
+                <span class="tool-link-text">Open Tool →</span>
+            </a>
 
-        <!-- AI Tool 2: AI Audio to Text -->
-        <a href="ai-tools/ai-audio-to-text.html" class="tool-card" data-category="ai">
-            <div class="tool-icon">🎙️</div>
-            <div class="tool-title">AI Audio to Text</div>
-            <div class="tool-desc">Convert audio recordings and voice notes into clean editable text.</div>
-            <span class="tool-link-text">Open Tool →</span>
-        </a>
+            <!-- AI Tool 2: AI Audio to Text -->
+            <a href="ai-tools/ai-audio-to-text.html" class="tool-card" data-category="ai">
+                <div class="tool-card-top">
+                    <div class="tool-icon">🎙️</div>
+                    <span class="tool-free-pill">AI TOOL</span>
+                </div>
+                <div class="tool-title">AI Audio to Text</div>
+                <div class="tool-desc">Convert audio recordings and voice notes into clean editable text.</div>
+                <span class="tool-link-text">Open Tool →</span>
+            </a>
 
-        <!-- AI Tool 3: AI Background Remover -->
-        <a href="ai-tools/ai-background-remover.html" class="tool-card" data-category="ai">
-            <div class="tool-icon">✂️</div>
-            <div class="tool-title">AI Background Remover</div>
-            <div class="tool-desc">Remove or replace image backgrounds directly in your browser.</div>
-            <span class="tool-link-text">Open Tool →</span>
-        </a>
+            <!-- AI Tool 3: AI Background Remover -->
+            <a href="ai-tools/ai-background-remover.html" class="tool-card" data-category="ai">
+                <div class="tool-card-top">
+                    <div class="tool-icon">✂️</div>
+                    <span class="tool-free-pill">AI TOOL</span>
+                </div>
+                <div class="tool-title">AI Background Remover</div>
+                <div class="tool-desc">Remove or replace image backgrounds directly in your browser.</div>
+                <span class="tool-link-text">Open Tool →</span>
+            </a>
 
-        <!-- AI Tool 4: AI ChatGPT & Claude Conversation Exporter -->
-        <a href="ai-tools/ai-chatgpt-claude-conversation-exporter.html" class="tool-card" data-category="ai">
-            <div class="tool-icon">💬</div>
-            <div class="tool-title">AI ChatGPT &amp; Claude Conversation Exporter</div>
-            <div class="tool-desc">Format and export AI chat threads into clean text, JSON, or Markdown.</div>
-            <span class="tool-link-text">Open Tool →</span>
-        </a>
+            <!-- AI Tool 4: AI ChatGPT & Claude Conversation Exporter -->
+            <a href="ai-tools/ai-chatgpt-claude-conversation-exporter.html" class="tool-card" data-category="ai">
+                <div class="tool-card-top">
+                    <div class="tool-icon">💬</div>
+                    <span class="tool-free-pill">AI TOOL</span>
+                </div>
+                <div class="tool-title">AI ChatGPT &amp; Claude Conversation Exporter</div>
+                <div class="tool-desc">Format and export AI chat threads into clean text, JSON, or Markdown.</div>
+                <span class="tool-link-text">Open Tool →</span>
+            </a>
 
-        <!-- AI Tool 5: AI Colour Palette & Brand Kit Generator -->
-        <a href="ai-tools/ai-colour-palette-and-brand-kit-generator.html" class="tool-card" data-category="ai">
-            <div class="tool-icon">🎨</div>
-            <div class="tool-title">AI Colour Palette &amp; Brand Kit Generator</div>
-            <div class="tool-desc">Build harmonious color palettes, brand kits, and CSS variables fast.</div>
-            <span class="tool-link-text">Open Tool →</span>
-        </a>
+            <!-- AI Tool 5: AI Colour Palette & Brand Kit Generator -->
+            <a href="ai-tools/ai-colour-palette-and-brand-kit-generator.html" class="tool-card" data-category="ai">
+                <div class="tool-card-top">
+                    <div class="tool-icon">🎨</div>
+                    <span class="tool-free-pill">AI TOOL</span>
+                </div>
+                <div class="tool-title">AI Colour Palette &amp; Brand Kit Generator</div>
+                <div class="tool-desc">Build harmonious color palettes, brand kits, and CSS variables fast.</div>
+                <span class="tool-link-text">Open Tool →</span>
+            </a>
 
-        <!-- AI Tool 6: AI Face Blur -->
-        <a href="ai-tools/ai-face-blur.html" class="tool-card" data-category="ai">
-            <div class="tool-icon">🫣</div>
-            <div class="tool-title">AI Face Blur</div>
-            <div class="tool-desc">Blur faces and sensitive regions in photos quickly for privacy.</div>
-            <span class="tool-link-text">Open Tool →</span>
-        </a>
+            <!-- AI Tool 6: AI Face Blur -->
+            <a href="ai-tools/ai-face-blur.html" class="tool-card" data-category="ai">
+                <div class="tool-card-top">
+                    <div class="tool-icon">🫣</div>
+                    <span class="tool-free-pill">AI TOOL</span>
+                </div>
+                <div class="tool-title">AI Face Blur</div>
+                <div class="tool-desc">Blur faces and sensitive regions in photos quickly for privacy.</div>
+                <span class="tool-link-text">Open Tool →</span>
+            </a>
 
-        <!-- AI Tool 7: AI Image to Prompt Generator -->
-        <a href="ai-tools/ai-image-to-prompt-generator.html" class="tool-card" data-category="ai">
-            <div class="tool-icon">🖼️</div>
-            <div class="tool-title">AI Image to Prompt Generator</div>
-            <div class="tool-desc">Turn visual concepts and image details into structured AI prompts.</div>
-            <span class="tool-link-text">Open Tool →</span>
-        </a>
+            <!-- AI Tool 7: AI Image to Prompt Generator -->
+            <a href="ai-tools/ai-image-to-prompt-generator.html" class="tool-card" data-category="ai">
+                <div class="tool-card-top">
+                    <div class="tool-icon">🖼️</div>
+                    <span class="tool-free-pill">AI TOOL</span>
+                </div>
+                <div class="tool-title">AI Image to Prompt Generator</div>
+                <div class="tool-desc">Turn visual concepts and image details into structured AI prompts.</div>
+                <span class="tool-link-text">Open Tool →</span>
+            </a>
 
-        <!-- AI Tool 8: AI Image Upscaler -->
-        <a href="ai-tools/ai-image-upscaler.html" class="tool-card" data-category="ai">
-            <div class="tool-icon">🔍</div>
-            <div class="tool-title">AI Image Upscaler</div>
-            <div class="tool-desc">Upscale and sharpen images with smart resolution and detail controls.</div>
-            <span class="tool-link-text">Open Tool →</span>
-        </a>
+            <!-- AI Tool 8: AI Image Upscaler -->
+            <a href="ai-tools/ai-image-upscaler.html" class="tool-card" data-category="ai">
+                <div class="tool-card-top">
+                    <div class="tool-icon">🔍</div>
+                    <span class="tool-free-pill">AI TOOL</span>
+                </div>
+                <div class="tool-title">AI Image Upscaler</div>
+                <div class="tool-desc">Upscale and sharpen images with smart resolution and detail controls.</div>
+                <span class="tool-link-text">Open Tool →</span>
+            </a>
 
-        <!-- AI Tool 9: AI OCR -->
-        <a href="ai-tools/ai-ocr.html" class="tool-card" data-category="ai">
-            <div class="tool-icon">🔎</div>
-            <div class="tool-title">AI OCR</div>
-            <div class="tool-desc">Extract editable text from images, screenshots, and scanned documents.</div>
-            <span class="tool-link-text">Open Tool →</span>
-        </a>
+            <!-- AI Tool 9: AI OCR -->
+            <a href="ai-tools/ai-ocr.html" class="tool-card" data-category="ai">
+                <div class="tool-card-top">
+                    <div class="tool-icon">🔎</div>
+                    <span class="tool-free-pill">AI TOOL</span>
+                </div>
+                <div class="tool-title">AI OCR</div>
+                <div class="tool-desc">Extract editable text from images, screenshots, and scanned documents.</div>
+                <span class="tool-link-text">Open Tool →</span>
+            </a>
 
-        <!-- AI Tool 10: AI Prompt Builder -->
-        <a href="ai-tools/ai-prompt-builder.html" class="tool-card" data-category="ai">
-            <div class="tool-icon">🧠</div>
-            <div class="tool-title">AI Prompt Builder</div>
-            <div class="tool-desc">Craft detailed, structured prompts with role, context, and output rules.</div>
-            <span class="tool-link-text">Open Tool →</span>
-        </a>
+            <!-- AI Tool 10: AI Prompt Builder -->
+            <a href="ai-tools/ai-prompt-builder.html" class="tool-card" data-category="ai">
+                <div class="tool-card-top">
+                    <div class="tool-icon">🧠</div>
+                    <span class="tool-free-pill">AI TOOL</span>
+                </div>
+                <div class="tool-title">AI Prompt Builder</div>
+                <div class="tool-desc">Craft detailed, structured prompts with role, context, and output rules.</div>
+                <span class="tool-link-text">Open Tool →</span>
+            </a>
 
-        <!-- AI Tool 11: AI Prompt Library & Variable Replacer -->
-        <a href="ai-tools/ai-prompt-library-and-variable-replacer.html" class="tool-card" data-category="ai">
-            <div class="tool-icon">📚</div>
-            <div class="tool-title">AI Prompt Library &amp; Variable Replacer</div>
-            <div class="tool-desc">Replace {{variables}} dynamically, browse templates, and save prompts.</div>
-            <span class="tool-link-text">Open Tool →</span>
-        </a>
+            <!-- AI Tool 11: AI Prompt Library & Variable Replacer -->
+            <a href="ai-tools/ai-prompt-library-and-variable-replacer.html" class="tool-card" data-category="ai">
+                <div class="tool-card-top">
+                    <div class="tool-icon">📚</div>
+                    <span class="tool-free-pill">AI TOOL</span>
+                </div>
+                <div class="tool-title">AI Prompt Library &amp; Variable Replacer</div>
+                <div class="tool-desc">Replace {{variables}} dynamically, browse templates, and save prompts.</div>
+                <span class="tool-link-text">Open Tool →</span>
+            </a>
 
-        <!-- AI Tool 12: AI Regex & SQL Query Builder -->
-        <a href="ai-tools/ai-regex-and-sql-query-builder.html" class="tool-card" data-category="ai">
-            <div class="tool-icon">🗄️</div>
-            <div class="tool-title">AI Regex &amp; SQL Query Builder</div>
-            <div class="tool-desc">Build and test regular expressions live plus multi-dialect SQL queries.</div>
-            <span class="tool-link-text">Open Tool →</span>
-        </a>
+            <!-- AI Tool 12: AI Regex & SQL Query Builder -->
+            <a href="ai-tools/ai-regex-and-sql-query-builder.html" class="tool-card" data-category="ai">
+                <div class="tool-card-top">
+                    <div class="tool-icon">🗄️</div>
+                    <span class="tool-free-pill">AI TOOL</span>
+                </div>
+                <div class="tool-title">AI Regex &amp; SQL Query Builder</div>
+                <div class="tool-desc">Build and test regular expressions live plus multi-dialect SQL queries.</div>
+                <span class="tool-link-text">Open Tool →</span>
+            </a>
 
-        <!-- AI Tool 13: AI Resume Bullet Point & Bio Optimizer -->
-        <a href="ai-tools/ai-resume-bullet-point-and-bio-optimizer.html" class="tool-card" data-category="ai">
-            <div class="tool-icon">📄</div>
-            <div class="tool-title">AI Resume Bullet Point &amp; Bio Optimizer</div>
-            <div class="tool-desc">Upgrade resume lines with XYZ impact bullets, bios, and ATS keywords.</div>
-            <span class="tool-link-text">Open Tool →</span>
-        </a>
+            <!-- AI Tool 13: AI Resume Bullet Point & Bio Optimizer -->
+            <a href="ai-tools/ai-resume-bullet-point-and-bio-optimizer.html" class="tool-card" data-category="ai">
+                <div class="tool-card-top">
+                    <div class="tool-icon">📄</div>
+                    <span class="tool-free-pill">AI TOOL</span>
+                </div>
+                <div class="tool-title">AI Resume Bullet Point &amp; Bio Optimizer</div>
+                <div class="tool-desc">Upgrade resume lines with XYZ impact bullets, bios, and ATS keywords.</div>
+                <span class="tool-link-text">Open Tool →</span>
+            </a>
 
-        <!-- AI Tool 14: AI Social Media Carousel & Thread Splitter -->
-        <a href="ai-tools/ai-social-media-carousel-and-thread-splitter.html" class="tool-card" data-category="ai">
-            <div class="tool-icon">🎠</div>
-            <div class="tool-title">AI Social Media Carousel &amp; Thread Splitter</div>
-            <div class="tool-desc">Split long text into threads and carousel slides with PNG export.</div>
-            <span class="tool-link-text">Open Tool →</span>
-        </a>
+            <!-- AI Tool 14: AI Social Media Carousel & Thread Splitter -->
+            <a href="ai-tools/ai-social-media-carousel-and-thread-splitter.html" class="tool-card" data-category="ai">
+                <div class="tool-card-top">
+                    <div class="tool-icon">🎠</div>
+                    <span class="tool-free-pill">AI TOOL</span>
+                </div>
+                <div class="tool-title">AI Social Media Carousel &amp; Thread Splitter</div>
+                <div class="tool-desc">Split long text into threads and carousel slides with PNG export.</div>
+                <span class="tool-link-text">Open Tool →</span>
+            </a>
 
-        <!-- AI Tool 15: AI Text Humanizer -->
-        <a href="ai-tools/ai-text-humanizer.html" class="tool-card" data-category="ai">
-            <div class="tool-icon">✍️</div>
-            <div class="tool-title">AI Text Humanizer</div>
-            <div class="tool-desc">Rewrite stiff text into natural, smooth, human-sounding prose.</div>
-            <span class="tool-link-text">Open Tool →</span>
-        </a>
+            <!-- AI Tool 15: AI Text Humanizer -->
+            <a href="ai-tools/ai-text-humanizer.html" class="tool-card" data-category="ai">
+                <div class="tool-card-top">
+                    <div class="tool-icon">✍️</div>
+                    <span class="tool-free-pill">AI TOOL</span>
+                </div>
+                <div class="tool-title">AI Text Humanizer</div>
+                <div class="tool-desc">Rewrite stiff text into natural, smooth, human-sounding prose.</div>
+                <span class="tool-link-text">Open Tool →</span>
+            </a>
 
-        <!-- AI Tool 16: AI Text to Speech -->
-        <a href="ai-tools/ai-text-to-speech.html" class="tool-card" data-category="ai">
-            <div class="tool-icon">🔊</div>
-            <div class="tool-title">AI Text to Speech</div>
-            <div class="tool-desc">Convert written text into clear speech with voice and speed controls.</div>
-            <span class="tool-link-text">Open Tool →</span>
-        </a>
+            <!-- AI Tool 16: AI Text to Speech -->
+            <a href="ai-tools/ai-text-to-speech.html" class="tool-card" data-category="ai">
+                <div class="tool-card-top">
+                    <div class="tool-icon">🔊</div>
+                    <span class="tool-free-pill">AI TOOL</span>
+                </div>
+                <div class="tool-title">AI Text to Speech</div>
+                <div class="tool-desc">Convert written text into clear speech with voice and speed controls.</div>
+                <span class="tool-link-text">Open Tool →</span>
+            </a>
 
-        <!-- AI Tool 17: AI Token Cost Calculator -->
-        <a href="ai-tools/ai-token-cost-calculator.html" class="tool-card" data-category="ai">
-            <div class="tool-icon">🧮</div>
-            <div class="tool-title">AI Token Cost Calculator</div>
-            <div class="tool-desc">Estimate token counts and prompt/completion usage costs quickly.</div>
-            <span class="tool-link-text">Open Tool →</span>
-        </a>
+            <!-- AI Tool 17: AI Token Cost Calculator -->
+            <a href="ai-tools/ai-token-cost-calculator.html" class="tool-card" data-category="ai">
+                <div class="tool-card-top">
+                    <div class="tool-icon">🧮</div>
+                    <span class="tool-free-pill">AI TOOL</span>
+                </div>
+                <div class="tool-title">AI Token Cost Calculator</div>
+                <div class="tool-desc">Estimate token counts and prompt/completion usage costs quickly.</div>
+                <span class="tool-link-text">Open Tool →</span>
+            </a>
 
-        <!-- AI Tool 18: AI Video Script Generator -->
-        <a href="ai-tools/ai-video-script-generator.html" class="tool-card" data-category="ai">
-            <div class="tool-icon">🎬</div>
-            <div class="tool-title">AI Video Script Generator</div>
-            <div class="tool-desc">Structure hooks, scenes, voiceovers, and CTAs for videos and reels.</div>
-            <span class="tool-link-text">Open Tool →</span>
-        </a>
+            <!-- AI Tool 18: AI Video Script Generator -->
+            <a href="ai-tools/ai-video-script-generator.html" class="tool-card" data-category="ai">
+                <div class="tool-card-top">
+                    <div class="tool-icon">🎬</div>
+                    <span class="tool-free-pill">AI TOOL</span>
+                </div>
+                <div class="tool-title">AI Video Script Generator</div>
+                <div class="tool-desc">Structure hooks, scenes, voiceovers, and CTAs for videos and reels.</div>
+                <span class="tool-link-text">Open Tool →</span>
+            </a>
 
-        <!-- AI Tool 19: AI Watermark Cleaner -->
-        <a href="ai-tools/ai-watermark-cleaner.html" class="tool-card" data-category="ai">
-            <div class="tool-icon">🧹</div>
-            <div class="tool-title">AI Watermark Cleaner</div>
-            <div class="tool-desc">Clean up unwanted watermarks and marks from images smoothly.</div>
-            <span class="tool-link-text">Open Tool →</span>
-        </a>
+            <!-- AI Tool 19: AI Watermark Cleaner -->
+            <a href="ai-tools/ai-watermark-cleaner.html" class="tool-card" data-category="ai">
+                <div class="tool-card-top">
+                    <div class="tool-icon">🧹</div>
+                    <span class="tool-free-pill">AI TOOL</span>
+                </div>
+                <div class="tool-title">AI Watermark Cleaner</div>
+                <div class="tool-desc">Clean up unwanted watermarks and marks from images smoothly.</div>
+                <span class="tool-link-text">Open Tool →</span>
+            </a>
 
-        <!-- AI Tool 20: AI YouTube Title, Tag & Hashtag Generator -->
-        <a href="ai-tools/ai-youtube-title-tag-hashtag-generator.html" class="tool-card" data-category="ai">
-            <div class="tool-icon">📺</div>
-            <div class="tool-title">AI YouTube Title, Tag &amp; Hashtag Generator</div>
-            <div class="tool-desc">Generate clickable YouTube titles, SEO tags, and hashtags in seconds.</div>
-            <span class="tool-link-text">Open Tool →</span>
-        </a>
-    </div>
+            <!-- AI Tool 20: AI YouTube Title, Tag & Hashtag Generator -->
+            <a href="ai-tools/ai-youtube-title-tag-hashtag-generator.html" class="tool-card" data-category="ai">
+                <div class="tool-card-top">
+                    <div class="tool-icon">📺</div>
+                    <span class="tool-free-pill">AI TOOL</span>
+                </div>
+                <div class="tool-title">AI YouTube Title, Tag &amp; Hashtag Generator</div>
+                <div class="tool-desc">Generate clickable YouTube titles, SEO tags, and hashtags in seconds.</div>
+                <span class="tool-link-text">Open Tool →</span>
+            </a>
+        </div>
 
-    <!-- No Search Results Message -->
-    <div id="noResults" class="no-results">
-        No matching tools found. Try searching with another keyword!
-    </div>
+        <!-- No Search Results Message -->
+        <div id="noResults" class="no-results">
+            No matching tools found. Try searching with another keyword or tap <strong>Back to Folders</strong>!
+        </div>
+    </section>
 
     <!-- SEO & Privacy Info Section -->
     <section class="seo-box">
@@ -1072,7 +1471,7 @@
     </footer>
 </div>
 
-<!-- Smart Search, Folder Suite, Quick Picks, Shortcuts, Auto-Count & Dark Mode Script -->
+<!-- Smart Folder-Inside Navigation, Instant Search, Quick Picks, Shortcuts & Dark Mode Script -->
 <script>
     (function() {
         const PANCHAL_CONFIG = {
@@ -1098,11 +1497,11 @@
                 if (isDark) {
                     document.body.classList.add('dark-mode');
                     if (themeIcon) themeIcon.textContent = '☀️';
-                    if (themeText) themeText.textContent = 'Light Mode';
+                    if (themeText) themeText.textContent = 'Light';
                 } else {
                     document.body.classList.remove('dark-mode');
                     if (themeIcon) themeIcon.textContent = '🌙';
-                    if (themeText) themeText.textContent = 'Dark Mode';
+                    if (themeText) themeText.textContent = 'Dark';
                 }
             }
 
@@ -1121,26 +1520,30 @@
             // 2. DOM References
             const searchInput = document.getElementById('toolSearch');
             const clearSearchBtn = document.getElementById('clearSearch');
+            const foldersHomeView = document.getElementById('foldersHomeView');
+            const folderInsideView = document.getElementById('folderInsideView');
+            const backToFoldersBtn = document.getElementById('backToFoldersBtn');
+            const brandHomeLink = document.getElementById('brandHomeLink');
+            const insideFolderTitle = document.getElementById('insideFolderTitle');
+            const insideFolderCount = document.getElementById('insideFolderCount');
             const catButtons = document.querySelectorAll('.cat-btn');
             const folderCards = document.querySelectorAll('.folder-card');
             const folderCountBadges = document.querySelectorAll('.folder-count');
+            const allFolderCountEl = document.getElementById('allFolderCount');
             const allCatBtn = document.getElementById('allCatBtn');
             const toolCards = Array.from(document.querySelectorAll('.tool-card'));
             const toolsGrid = document.getElementById('toolsGrid');
             const noResults = document.getElementById('noResults');
-            const activeViewBanner = document.getElementById('activeViewBanner');
-            const activeViewText = document.getElementById('activeViewText');
-            const showAllBtn = document.getElementById('showAllBtn');
             const quickPillsEl = document.getElementById('quickPills');
             const quickPicksTitleEl = document.getElementById('quickPicksTitle');
 
             const categoryLabels = {
                 all: 'All Tools',
-                ai: 'AI Tools Suite',
-                image: 'Image & Design Suite',
-                developer: 'Developer & Security',
-                text: 'Text & Prompt Suite',
-                calculator: 'Calculators Suite'
+                ai: '🤖 AI Tools Suite',
+                image: '🖼️ Image & Design Suite',
+                developer: '🛠️ Developer & Security',
+                text: '📝 Text & Prompt Suite',
+                calculator: '📊 Calculators Suite'
             };
 
             const toolMapByHref = new Map();
@@ -1213,8 +1616,11 @@
                 if (allCatBtn) {
                     allCatBtn.textContent = `All (${totalTools})`;
                 }
+                if (allFolderCountEl) {
+                    allFolderCountEl.textContent = `${totalTools} Tools`;
+                }
                 if (searchInput) {
-                    searchInput.placeholder = `Search ${totalTools} tools (e.g., Image, QR, SIP, JSON, Prompt)...`;
+                    searchInput.placeholder = `Search ${totalTools} tools (e.g., Image, QR, SIP, JSON, OCR)...`;
                 }
 
                 folderCountBadges.forEach(badge => {
@@ -1226,7 +1632,8 @@
 
             syncCounts();
 
-            let currentCategory = 'all';
+            // State: null = Folder Home View; 'ai' | 'image' | 'developer' | 'text' | 'calculator' | 'all' = Inside Folder View
+            let activeFolder = null;
             let filterRafId = null;
 
             function scoreMatch(title, desc, query) {
@@ -1241,8 +1648,8 @@
             function syncUrlState() {
                 try {
                     const params = new URLSearchParams(window.location.search);
-                    if (currentCategory && currentCategory !== 'all') {
-                        params.set('category', currentCategory);
+                    if (activeFolder) {
+                        params.set('category', activeFolder);
                     } else {
                         params.delete('category');
                     }
@@ -1258,12 +1665,32 @@
                 } catch (e) {}
             }
 
-            function runFilterNow() {
+            function renderCurrentView(scrollTop) {
                 const rawValue = searchInput ? searchInput.value : '';
                 const query = rawValue.toLowerCase().trim();
+
                 if (clearSearchBtn) {
-                    clearSearchBtn.style.display = rawValue.length > 0 ? 'block' : 'none';
+                    clearSearchBtn.style.display = rawValue.length > 0 ? 'inline-flex' : 'none';
                 }
+
+                const isSearching = query.length > 0;
+                const showInside = Boolean(activeFolder) || isSearching;
+
+                if (!showInside) {
+                    if (foldersHomeView) foldersHomeView.style.display = 'block';
+                    if (folderInsideView) folderInsideView.classList.remove('open');
+                    syncUrlState();
+                    return;
+                }
+
+                if (foldersHomeView) foldersHomeView.style.display = 'none';
+                if (folderInsideView) folderInsideView.classList.add('open');
+
+                const effectiveCategory = activeFolder || 'all';
+
+                catButtons.forEach(btn => {
+                    btn.classList.toggle('active', btn.getAttribute('data-category') === effectiveCategory);
+                });
 
                 const matched = [];
                 const hidden = [];
@@ -1275,7 +1702,7 @@
                     const desc = descEl ? descEl.textContent.toLowerCase() : '';
                     const category = (card.getAttribute('data-category') || '').trim();
 
-                    const matchesCategory = (currentCategory === 'all' || category === currentCategory);
+                    const matchesCategory = (effectiveCategory === 'all' || category === effectiveCategory);
                     const rank = matchesCategory ? scoreMatch(title, desc, query) : 0;
 
                     if (matchesCategory && rank > 0) {
@@ -1302,15 +1729,16 @@
 
                 const visibleCount = matched.length;
 
-                if (activeViewBanner && activeViewText) {
-                    if (currentCategory !== 'all' || query.length > 0) {
-                        const label = categoryLabels[currentCategory] || currentCategory;
-                        const searchPart = query ? ` matching "${rawValue.trim()}"` : '';
-                        activeViewText.textContent = `${label}${searchPart} (${visibleCount} found)`;
-                        activeViewBanner.style.display = 'flex';
+                if (insideFolderTitle) {
+                    if (isSearching && !activeFolder) {
+                        insideFolderTitle.textContent = `🔍 Search Results for "${rawValue.trim()}"`;
                     } else {
-                        activeViewBanner.style.display = 'none';
+                        insideFolderTitle.textContent = categoryLabels[effectiveCategory] || 'Tools';
                     }
+                }
+
+                if (insideFolderCount) {
+                    insideFolderCount.textContent = `${visibleCount} ${visibleCount === 1 ? 'tool' : 'tools'} ready`;
                 }
 
                 if (noResults) {
@@ -1318,31 +1746,30 @@
                 }
 
                 syncUrlState();
+
+                if (scrollTop && folderInsideView) {
+                    folderInsideView.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                }
             }
 
             function scheduleFilter() {
                 if (filterRafId) {
                     cancelAnimationFrame(filterRafId);
                 }
-                filterRafId = requestAnimationFrame(runFilterNow);
+                filterRafId = requestAnimationFrame(() => renderCurrentView(false));
             }
 
-            function setCategory(cat, scrollToGrid) {
-                currentCategory = cat || 'all';
+            function openFolder(cat, scrollTop) {
+                activeFolder = cat || 'all';
+                renderCurrentView(scrollTop);
+            }
 
-                catButtons.forEach(btn => {
-                    btn.classList.toggle('active', btn.getAttribute('data-category') === currentCategory);
-                });
-
-                folderCards.forEach(card => {
-                    card.classList.toggle('active', card.getAttribute('data-category') === currentCategory);
-                });
-
-                runFilterNow();
-
-                if (scrollToGrid && toolsGrid) {
-                    toolsGrid.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            function closeToFolders() {
+                activeFolder = null;
+                if (searchInput) {
+                    searchInput.value = '';
                 }
+                renderCurrentView(false);
             }
 
             if (searchInput) {
@@ -1353,7 +1780,7 @@
                 clearSearchBtn.addEventListener('click', () => {
                     if (searchInput) {
                         searchInput.value = '';
-                        runFilterNow();
+                        renderCurrentView(false);
                         searchInput.focus();
                     }
                 });
@@ -1361,31 +1788,31 @@
 
             folderCards.forEach(card => {
                 card.addEventListener('click', () => {
-                    const cat = card.getAttribute('data-category');
-                    if (currentCategory === cat) {
-                        setCategory('all', false);
-                    } else {
-                        setCategory(cat, true);
-                    }
+                    const cat = card.getAttribute('data-category') || 'all';
+                    openFolder(cat, true);
                 });
             });
 
             catButtons.forEach(btn => {
                 btn.addEventListener('click', () => {
-                    setCategory(btn.getAttribute('data-category'), false);
+                    openFolder(btn.getAttribute('data-category') || 'all', false);
                 });
             });
 
-            if (showAllBtn) {
-                showAllBtn.addEventListener('click', () => {
-                    if (searchInput) {
-                        searchInput.value = '';
+            if (backToFoldersBtn) {
+                backToFoldersBtn.addEventListener('click', closeToFolders);
+            }
+
+            if (brandHomeLink) {
+                brandHomeLink.addEventListener('click', (e) => {
+                    if (activeFolder || (searchInput && searchInput.value.trim())) {
+                        e.preventDefault();
+                        closeToFolders();
                     }
-                    setCategory('all', false);
                 });
             }
 
-            // Keyboard Shortcuts: '/' focuses search, 'Escape' resets filters
+            // Keyboard Shortcuts: '/' focuses search, 'Escape' goes back to folders
             document.addEventListener('keydown', (e) => {
                 const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
                 const isTyping = (tag === 'input' || tag === 'textarea' || (e.target && e.target.isContentEditable));
@@ -1395,10 +1822,11 @@
                     searchInput.focus();
                 } else if (e.key === 'Escape') {
                     const hadQuery = Boolean(searchInput && searchInput.value.trim());
-                    const hadCat = currentCategory !== 'all';
-                    if (hadQuery || hadCat) {
+                    if (hadQuery) {
                         if (searchInput) searchInput.value = '';
-                        setCategory('all', false);
+                        renderCurrentView(false);
+                    } else if (activeFolder) {
+                        closeToFolders();
                         if (searchInput) searchInput.blur();
                     }
                 }
@@ -1408,13 +1836,7 @@
             const urlParams = new URLSearchParams(window.location.search);
             const initialCategory = urlParams.get('category');
             if (initialCategory && categoryLabels[initialCategory]) {
-                currentCategory = initialCategory;
-                catButtons.forEach(btn => {
-                    btn.classList.toggle('active', btn.getAttribute('data-category') === currentCategory);
-                });
-                folderCards.forEach(card => {
-                    card.classList.toggle('active', card.getAttribute('data-category') === currentCategory);
-                });
+                activeFolder = initialCategory;
             }
 
             const initialQuery = urlParams.get('q');
@@ -1422,7 +1844,7 @@
                 searchInput.value = initialQuery;
             }
 
-            runFilterNow();
+            renderCurrentView(false);
         } catch (err) {
             console.error('PanchalTools hub init guard:', err);
         }
@@ -1435,7 +1857,6 @@
 <!-- Social Share Buttons Widget -->
 <script src="share-buttons.js"></script>
 <script src="schema.js"></script>
-
 <script src="coffee.js" defer></script>
 <script src="trust-badge.js" defer></script>
 
