@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-MEQE82X4L0"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'G-MEQE82X4L0');
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Free Edit PDF Metadata Online | Change PDF Title, Author, Subject & Keywords</title>
+    <meta name="description" content="View and edit PDF metadata online for free. Update Title, Author, Subject, Keywords, Creator, Producer, and creation/modification dates in your browser. 100% private client-side tool by Panchal Tools.">
+    <meta name="keywords" content="edit pdf metadata, change pdf title, pdf author editor, pdf properties editor, modify pdf metadata online, free pdf metadata tool, panchal tools">
+    
+    <!-- Open Graph / Social Sharing -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Free Edit PDF Metadata Online | Panchal Tools" />
+    <meta property="og:description" content="Read, edit, and clean PDF document properties and metadata instantly in your browser. 100% free & private." />
+    <meta property="og:url" content="https://panchaltools.com/all-tools/pdf-tools/edit-pdf-metadata.html" />
+    <meta property="og:image" content="https://panchaltools.com/all-tools/edit-pdf-metadata-banner.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Free Edit PDF Metadata Online | Panchal Tools" />
+    <meta name="twitter:description" content="Read, edit, and clean PDF document properties and metadata instantly in your browser. 100% free & private." />
+    <meta name="twitter:image" content="https://panchaltools.com/all-tools/edit-pdf-metadata-banner.jpg" />
+
+    <!-- PDF-Lib -->
+    <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+
+    <style>
+        * { 
+          box-sizing: border-box; 
+          font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+          -webkit-user-select: none;
+          -moz-user-select: none;
+          -ms-user-select: none;
+          user-select: none;
+        }
+
+        input, textarea, select {
+          -webkit-user-select: auto !important;
+          -moz-user-select: auto !important;
+          user-select: auto !important;
+        }
+
+        body { background: #f0f2f5; margin: 0; padding: 20px 10px; color: #2d3748; }
+        html.in-iframe-mode, html.in-iframe-mode body { padding: 8px !important; overflow-x: hidden !important; background: transparent !important; }
+
+        .main-container { max-width: 880px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; }
+
+        .card { background: #ffffff; max-width: 780px; width: 100%; padding: 24px; border-radius: 14px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); text-align: center; margin-bottom: 30px; }
+        h1 { font-size: 22px; color: #1a202c; margin-top: 0; margin-bottom: 6px; }
+        p.subtitle { color: #4a5568; font-size: 13px; margin-top: 0; margin-bottom: 20px; }
+
+        /* Upload Zone */
+        .upload-box {
+            border: 2px dashed #3182ce;
+            background: #ebf8ff;
+            border-radius: 12px;
+            padding: 28px 16px;
+            cursor: pointer;
+            transition: 0.2s;
+            margin-bottom: 18px;
+        }
+        .upload-box:hover, .upload-box.dragover {
+            background: #bee3f8;
+            border-color: #2b6cb0;
+        }
+        .upload-icon { font-size: 34px; margin-bottom: 8px; }
+        .upload-title { font-size: 15px; font-weight: 700; color: #2b6cb0; }
+        .upload-sub { font-size: 12px; color: #4a5568; margin-top: 4px; }
+
+        /* Info Strip */
+        .doc-info-strip {
+            display: none;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 12px 14px;
+            margin-bottom: 16px;
+            text-align: left;
+        }
+        .doc-info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 10px;
+            margin-top: 8px;
+        }
+        .info-chip {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 8px 10px;
+        }
+        .info-chip-lbl {
+            font-size: 10px;
+            text-transform: uppercase;
+            color: #718096;
+            font-weight: 700;
+        }
+        .info-chip-val {
+            font-size: 13px;
+            font-weight: 700;
+            color: #1a202c;
+            margin-top: 2px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        /* Metadata Editor Form */
+        .meta-section {
+            display: none;
+            text-align: left;
+        }
+        .section-top {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+        .section-title {
+            font-size: 14px;
+            font-weight: 700;
+            color: #1a202c;
+        }
+        .action-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+        .mini-btn {
+            padding: 6px 10px;
+            font-size: 12px;
+            font-weight: 600;
+            border: 1px solid #cbd5e0;
+            background: #ffffff;
+            color: #2d3748;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: 0.15s;
+        }
+        .mini-btn:hover { background: #edf2f7; }
+        .mini-btn.danger-outline {
+            border-color: #feb2b2;
+            color: #c53030;
+            background: #fff5f5;
+        }
+        .mini-btn.danger-outline:hover { background: #fed7d7; }
+        .mini-btn.primary-outline {
+            border-color: #90cdf4;
+            color: #2b6cb0;
+            background: #ebf8ff;
+        }
+        .mini-btn.primary-outline:hover { background: #bee3f8; }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+        }
+        @media (max-width: 600px) {
+            .form-grid { grid-template-columns: 1fr; }
+        }
+        .field-group {
+            display: flex;
+            flex-direction: column;
+        }
+        .field-group.full-width {
+            grid-column: 1 / -1;
+        }
+        label {
+            font-size: 12px;
+            font-weight: 700;
+            color: #2d3748;
+            margin-bottom: 5px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        label span.hint {
+            font-weight: 400;
+            color: #718096;
+            font-size: 11px;
+        }
+        input[type="text"], input[type="datetime-local"], textarea {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #cbd5e0;
+            border-radius: 8px;
+            font-size: 14px;
+            color: #1a202c;
+            background: #ffffff;
+            outline: none;
+            transition: 0.2s;
+        }
+        input[type="text"]:focus, input[type="datetime-local"]:focus, textarea:focus {
+            border-color: #3182ce;
+            box-shadow: 0 0 0 3px rgba(49, 130, 206, 0.14);
+        }
+        textarea {
+            resize: vertical;
+            min-height: 68px;
+        }
+
+        .checkbox-strip {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-top: 14px;
+            padding: 10px 12px;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 12px;
+            color: #2d3748;
+        }
+        .checkbox-strip label {
+            margin: 0;
+            font-weight: 600;
+            gap: 6px;
+            cursor: pointer;
+            justify-content: flex-start;
+        }
+
+        button.btn-calc {
+            width: 100%;
+            background: #3182ce;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 13px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+            margin-top: 16px;
+        }
+        button.btn-calc:hover { background: #2b6cb0; }
+        button.btn-calc:disabled { background: #a0aec0; cursor: not-allowed; }
+
+        #result {
+            display: none;
+            margin-top: 18px;
+            padding: 16px;
+            background: #ebf8ff;
+            border: 1px solid #bee3f8;
+            border-radius: 10px;
+            text-align: left;
+        }
+        .res-title { font-size: 14px; color: #2b6cb0; font-weight: bold; margin-bottom: 6px; }
+        .res-value { font-size: 13px; color: #2d3748; line-height: 1.55; }
+
+        .meta-summary-box {
+            background: #ffffff;
+            border: 1px solid #bee3f8;
+            border-radius: 8px;
+            padding: 10px 12px;
+            margin-top: 10px;
+            font-size: 12px;
+            color: #334155;
+        }
+        .meta-summary-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 4px 0;
+            border-bottom: 1px dashed #e2e8f0;
+        }
+        .meta-summary-row:last-child { border-bottom: none; }
+
+        .btn-download {
+            display: inline-block;
+            width: 100%;
+            text-align: center;
+            background: #38a169;
+            color: #ffffff;
+            text-decoration: none;
+            padding: 12px;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 15px;
+            margin-top: 12px;
+            transition: 0.2s;
+        }
+        .btn-download:hover { background: #2f855a; }
+
+        .seo-text { text-align: left; font-size: 12px; color: #718096; margin-top: 25px; border-top: 1px solid #edf2f7; padding-top: 15px; }
+
+        .content-section { width: 100%; padding: 24px; border-radius: 12px; background: #ffffff; border: 1px solid #e2e8f0; line-height: 1.7; box-shadow: 0 2px 8px rgba(0,0,0,0.04); margin-bottom: 30px; }
+        .content-section h2 { font-size: 1.3rem; margin-top: 0; color: #1a202c; }
+        .content-section h3 { font-size: 1.1rem; margin-top: 22px; color: #2b6cb0; }
+        .content-section ol { padding-left: 20px; }
+        .faq-item { margin-bottom: 15px; }
+        .faq-item strong { color: #2d3748; }
+
+        footer { width: 100%; text-align: center; padding: 25px 15px; border-top: 1px solid #e0e0e0; background-color: #f8f9fa; font-family: Arial, sans-serif; font-size: 14px; line-height: 1.8; }
+
+        /* Social Share Buttons Styles */
+        .social-share-wrap {
+            margin-top: 16px;
+            padding-top: 14px;
+            border-top: 1px solid #edf2f7;
+        }
+        .social-share-title {
+            font-size: 13px;
+            font-weight: 700;
+            color: #4a5568;
+            margin-bottom: 10px;
+            text-align: left;
+        }
+        .social-share-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .share-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 7px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            color: #ffffff;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            transition: opacity 0.2s ease, transform 0.1s ease;
+        }
+        .share-btn:hover {
+            opacity: 0.9;
+            transform: translateY(-1px);
+        }
+        .share-whatsapp { background-color: #25D366; }
+        .share-facebook { background-color: #1877F2; }
+        .share-twitter { background-color: #000000; }
+        .share-telegram { background-color: #229ED9; }
+        .share-linkedin { background-color: #0A66C2; }
+        .share-copy { background-color: #4B5563; }
+
+        /* === iFrame Clean Mode === */
+        .in-iframe-mode body {
+          background: transparent !important;
+          padding: 8px !important;
+          margin: 0 !important;
+        }
+        .in-iframe-mode .main-container {
+          max-width: 100% !important;
+          width: 100% !important;
+        }
+        .in-iframe-mode .card {
+          box-shadow: none !important;
+          border: 1px solid #e2e8f0 !important;
+          max-width: 100% !important;
+          margin-bottom: 0 !important;
+          padding: 16px !important;
+        }
+        .in-iframe-mode .content-section,
+        .in-iframe-mode footer,
+        .in-iframe-mode .container,
+        .in-iframe-mode .social-share-wrap,
+        .in-iframe-mode #auto-embed-generator {
+          display: none !important;
+        }
+    </style>
+</head>
+<body> 
+
+<div class="main-container">
+
+    <div class="card">
+        <h1>Edit PDF Metadata Online</h1>
+        <p class="subtitle">Inspect, edit, or wipe PDF Title, Author, Subject, Keywords, Creator, Producer & dates — 100% private</p>
+
+        <!-- File Upload Box -->
+        <div class="upload-box" id="dropZone" onclick="document.getElementById('pdfInput').click()">
+            <div class="upload-icon">📝📄</div>
+            <div class="upload-title" id="uploadTitle">Click or Drag & Drop PDF File Here</div>
+            <div class="upload-sub" id="uploadSub">Instant local inspection • Zero server upload • Works offline</div>
+            <input type="file" id="pdfInput" accept="application/pdf" style="display:none;">
+        </div>
+
+        <!-- Document Quick Stats Strip -->
+        <div class="doc-info-strip" id="docInfoStrip">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+                <strong style="font-size:12px;color:#334155;">📊 Document Summary</strong>
+                <button type="button" class="mini-btn" onclick="document.getElementById('pdfInput').click()">Change File</button>
+            </div>
+            <div class="doc-info-grid">
+                <div class="info-chip">
+                    <div class="info-chip-lbl">Pages</div>
+                    <div class="info-chip-val" id="infoPages">-</div>
+                </div>
+                <div class="info-chip">
+                    <div class="info-chip-lbl">Original Size</div>
+                    <div class="info-chip-val" id="infoSize">-</div>
+                </div>
+                <div class="info-chip">
+                    <div class="info-chip-lbl">PDF Version</div>
+                    <div class="info-chip-val" id="infoVersion">-</div>
+                </div>
+                <div class="info-chip">
+                    <div class="info-chip-lbl">Metadata Fields</div>
+                    <div class="info-chip-val" id="infoFieldsCount">-</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Metadata Editor Form -->
+        <div class="meta-section" id="metaSection">
+            <div class="section-top">
+                <span class="section-title">Edit Document Properties</span>
+                <div class="action-pills">
+                    <button type="button" class="mini-btn primary-outline" onclick="smartFillFromFilename()">✨ Smart Fill from Filename</button>
+                    <button type="button" class="mini-btn" onclick="resetOriginalMetadata()">↩ Reset Original</button>
+                    <button type="button" class="mini-btn danger-outline" onclick="wipeAllMetadata()">🧹 Wipe All Metadata</button>
+                </div>
+            </div>
+
+            <div class="form-grid">
+                <div class="field-group">
+                    <label for="metaTitle">Title <span class="hint">Document headline</span></label>
+                    <input type="text" id="metaTitle" placeholder="Enter PDF Title">
+                </div>
+
+                <div class="field-group">
+                    <label for="metaAuthor">Author <span class="hint">Creator / Writer name</span></label>
+                    <input type="text" id="metaAuthor" placeholder="Enter Author Name">
+                </div>
+
+                <div class="field-group">
+                    <label for="metaSubject">Subject <span class="hint">Topic or summary</span></label>
+                    <input type="text" id="metaSubject" placeholder="Enter Subject">
+                </div>
+
+                <div class="field-group">
+                    <label for="metaKeywords">Keywords <span class="hint">Comma-separated tags</span></label>
+                    <input type="text" id="metaKeywords" placeholder="e.g. report, invoice, guide, panchal tools">
+                </div>
+
+                <div class="field-group">
+                    <label for="metaCreator">Creator <span class="hint">Authoring app / tool</span></label>
+                    <input type="text" id="metaCreator" placeholder="e.g. Panchal Tools PDF Suite">
+                </div>
+
+                <div class="field-group">
+                    <label for="metaProducer">Producer <span class="hint">PDF engine / converter</span></label>
+                    <input type="text" id="metaProducer" placeholder="e.g. Panchal Tools Client Engine">
+                </div>
+
+                <div class="field-group">
+                    <label for="metaCreationDate">Creation Date <span class="hint">Local date & time</span></label>
+                    <input type="datetime-local" id="metaCreationDate">
+                </div>
+
+                <div class="field-group">
+                    <label for="metaModDate">Modification Date <span class="hint">Last updated time</span></label>
+                    <input type="datetime-local" id="metaModDate">
+                </div>
+            </div>
+
+            <div class="checkbox-strip">
+                <label>
+                    <input type="checkbox" id="syncModDateNow" checked>
+                    <span>Auto-set Modification Date to Now on save</span>
+                </label>
+                <label>
+                    <input type="checkbox" id="cleanKeywordsSpaces" checked>
+                    <span>Clean extra spaces & commas in Keywords</span>
+                </label>
+            </div>
+
+            <button type="button" class="btn-calc" id="saveMetaBtn" onclick="saveUpdatedMetadataPDF()">💾 Save Metadata & Generate PDF</button>
+        </div>
+
+        <!-- Output Result -->
+        <div id="result">
+            <div class="res-title">✅ PDF Metadata Updated Successfully!</div>
+            <div class="res-value" id="metaResultDesc">Your updated PDF is ready to download.</div>
+            <div class="meta-summary-box" id="updatedMetaSummary"></div>
+            <a id="downloadMetaPdfBtn" class="btn-download" href="#" download="updated-metadata.pdf">⬇️ Download Updated PDF</a>
+        </div>
+
+        <!-- Comprehensive Social Share Buttons -->
+        <div class="social-share-wrap" id="socialShareSection">
+            <div class="social-share-title">🔗 Share this tool:</div>
+            <div class="social-share-buttons">
+                <a href="#" class="share-btn share-whatsapp" onclick="shareToPlatform('whatsapp'); return false;">💬 WhatsApp</a>
+                <a href="#" class="share-btn share-facebook" onclick="shareToPlatform('facebook'); return false;">📘 Facebook</a>
+                <a href="#" class="share-btn share-twitter" onclick="shareToPlatform('twitter'); return false;">✖ Twitter / X</a>
+                <a href="#" class="share-btn share-telegram" onclick="shareToPlatform('telegram'); return false;">✈ Telegram</a>
+                <a href="#" class="share-btn share-linkedin" onclick="shareToPlatform('linkedin'); return false;">💼 LinkedIn</a>
+                <button class="share-btn share-copy" onclick="copyPageLink(this);">📋 Copy Link</button>
+            </div>
+        </div>
+
+        <div class="seo-text">
+            <strong>Key Features:</strong>
+            <ul>
+                <li>Read and edit PDF Title, Author, Subject, Keywords, Creator, Producer, and Dates</li>
+                <li>One-click Wipe All Metadata to strip hidden author or software details for privacy</li>
+                <li>Smart Fill from Filename to auto-generate clean titles and tags</li>
+                <li>100% client-side execution — your PDF files stay strictly inside your browser</li>
+            </ul>
+        </div>
+
+        <!-- Automatic "Copy Embed Code" Box -->
+        <div id="auto-embed-generator"></div>
+    </div> 
+
+    <!-- SEO Content Section -->
+    <section class="content-section">
+        <h2>Online PDF Metadata Editor — Panchal Tools</h2>
+        <p>The free Edit PDF Metadata tool by Panchal Tools lets you inspect and update hidden document properties inside any PDF file—including Title, Author, Subject, Keywords, Creator, Producer, Creation Date, and Modification Date—directly in your browser with zero file uploads.</p>
+        
+        <h3>How to Edit PDF Metadata Online</h3>
+        <ol>
+            <li><strong>Upload Your PDF:</strong> Click the upload box or drag and drop your PDF file to read its existing metadata automatically.</li>
+            <li><strong>Edit or Clean Fields:</strong> Update the Title, Author, Subject, Keywords, or dates—or click "Wipe All Metadata" to remove hidden properties.</li>
+            <li><strong>Generate Updated PDF:</strong> Click "Save Metadata & Generate PDF" to embed your changes cleanly.</li>
+            <li><strong>Download File:</strong> Download the newly saved PDF file with your updated metadata intact.</li>
+        </ol>
+
+        <h3>Frequently Asked Questions (FAQs)</h3>
+        
+        <div class="faq-item">
+            <p><strong>1. What is PDF metadata?</strong><br>
+            PDF metadata is information stored inside a PDF file's document information dictionary, such as the Title, Author, Subject, Keywords, Creator application, Producer, and creation/modification timestamps.</p>
+        </div>
+
+        <div class="faq-item">
+            <p><strong>2. Is my PDF uploaded to any server when editing metadata?</strong><br>
+            No. All metadata reading and writing runs 100% locally inside your browser using client-side JavaScript. Your PDF never leaves your device.</p>
+        </div>
+
+        <div class="faq-item">
+            <p><strong>3. Why should I wipe or edit PDF metadata?</strong><br>
+            Editing metadata helps organize files with clear titles and search keywords, while wiping metadata protects privacy by removing hidden author names, usernames, or software traces before sharing a PDF.</p>
+        </div>
+
+        <div class="faq-item">
+            <p><strong>4. Does editing metadata alter the visible pages or text of my PDF?</strong><br>
+            No. Updating document metadata only modifies the PDF's property fields and leaves your pages, layout, images, and text untouched.</p>
+        </div>
+
+        <div class="faq-item">
+            <p><strong>5. Is this Edit PDF Metadata tool free?</strong><br>
+            Yes, it is completely free to use on Panchal Tools with no watermarks or registration required.</p>
+        </div>
+    </section>
+
+</div>
+
+<footer style="text-align: center; padding: 25px 15px; border-top: 1px solid #e0e0e0; margin-top: 30px; background-color: #f8f9fa; font-family: Arial, sans-serif; font-size: 14px; line-height: 1.8;">
+    <p style="margin: 0 0 10px 0; color: #555;">
+        &copy; 2026 <strong>Panchal Tools</strong>. All rights reserved.
+    </p>
+    <p style="margin: 0;">
+        <a href="../index.html" style="color: #007bff; text-decoration: none; margin: 0 8px;">Home</a> | 
+        <a href="../about.html" style="color: #007bff; text-decoration: none; margin: 0 8px;">About Us</a> | 
+        <a href="../contact.html" style="color: #007bff; text-decoration: none; margin: 0 8px;">Contact Us</a> | 
+        <a href="../privacy-policy.html" style="color: #007bff; text-decoration: none; margin: 0 8px;">Privacy Policy</a> | 
+        <a href="../terms.html" style="color: #007bff; text-decoration: none; margin: 0 8px;">Terms & Conditions</a>
+    </p>
+</footer>
+
+<script>
+    let currentPdfBytes = null;
+    let originalBaseName = 'document';
+    let originalMetaSnapshot = null;
+    let currentDownloadUrl = null;
+
+    const dropZone = document.getElementById('dropZone');
+    const pdfInput = document.getElementById('pdfInput');
+
+    dropZone.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        dropZone.classList.add('dragover');
+    });
+    dropZone.addEventListener('dragleave', () => dropZone.classList.remove('dragover'));
+    dropZone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        dropZone.classList.remove('dragover');
+        if (e.dataTransfer.files.length) {
+            loadPdfMetadata(e.dataTransfer.files[0]);
+        }
+    });
+
+    pdfInput.addEventListener('change', (e) => {
+        if (e.target.files.length) {
+            loadPdfMetadata(e.target.files[0]);
+        }
+    });
+
+    function toDatetimeLocalValue(dateObj) {
+        if (!(dateObj instanceof Date) || isNaN(dateObj.getTime())) return '';
+        const pad = (n) => String(n).padStart(2, '0');
+        return `${dateObj.getFullYear()}-${pad(dateObj.getMonth() + 1)}-${pad(dateObj.getDate())}T${pad(dateObj.getHours())}:${pad(dateObj.getMinutes())}`;
+    }
+
+    function formatBytes(bytes) {
+        if (!bytes && bytes !== 0) return '-';
+        if (bytes < 1024) return bytes + ' B';
+        if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
+        return (bytes / (1024 * 1024)).toFixed(2) + ' MB';
+    }
+
+    async function loadPdfMetadata(file) {
+        if (file.type !== 'application/pdf' && !file.name.toLowerCase().endsWith('.pdf')) {
+            alert('Please select a valid PDF file.');
+            return;
+        }
+
+        try {
+            const arrayBuffer = await file.arrayBuffer();
+            currentPdfBytes = new Uint8Array(arrayBuffer);
+            originalBaseName = file.name.replace(/\.pdf$/i, '');
+
+            const { PDFDocument } = PDFLib;
+            const pdfDoc = await PDFDocument.load(currentPdfBytes, { updateMetadata: false });
+
+            const title = pdfDoc.getTitle() || '';
+            const author = pdfDoc.getAuthor() || '';
+            const subject = pdfDoc.getSubject() || '';
+            const keywords = pdfDoc.getKeywords() || '';
+            const creator = pdfDoc.getCreator() || '';
+            const producer = pdfDoc.getProducer() || '';
+            const creationDate = pdfDoc.getCreationDate();
+            const modDate = pdfDoc.getModificationDate();
+
+            originalMetaSnapshot = {
+                title,
+                author,
+                subject,
+                keywords,
+                creator,
+                producer,
+                creationDate: creationDate ? toDatetimeLocalValue(creationDate) : '',
+                modDate: modDate ? toDatetimeLocalValue(modDate) : ''
+            };
+
+            populateFormFields(originalMetaSnapshot);
+
+            const populatedCount = [title, author, subject, keywords, creator, producer].filter(v => v && String(v).trim().length > 0).length;
+
+            document.getElementById('uploadTitle').textContent = '📄 ' + file.name;
+            document.getElementById('uploadSub').textContent = 'Metadata loaded • Ready to edit or clean';
+            document.getElementById('infoPages').textContent = String(pdfDoc.getPageCount());
+            document.getElementById('infoSize').textContent = formatBytes(file.size);
+            document.getElementById('infoVersion').textContent = 'PDF ' + (pdfDoc.context.header ? pdfDoc.context.header.toString().replace('PDF-', '') : '1.x');
+            document.getElementById('infoFieldsCount').textContent = `${populatedCount} / 6 set`;
+
+            document.getElementById('docInfoStrip').style.display = 'block';
+            document.getElementById('metaSection').style.display = 'block';
+            document.getElementById('result').style.display = 'none';
+
+            notifyIframeHeight();
+        } catch (err) {
+            console.error(err);
+            alert('Could not read metadata from this PDF. It may be encrypted or damaged.');
+        }
+    }
+
+    function populateFormFields(data) {
+        document.getElementById('metaTitle').value = data.title || '';
+        document.getElementById('metaAuthor').value = data.author || '';
+        document.getElementById('metaSubject').value = data.subject || '';
+        document.getElementById('metaKeywords').value = data.keywords || '';
+        document.getElementById('metaCreator').value = data.creator || '';
+        document.getElementById('metaProducer').value = data.producer || '';
+        document.getElementById('metaCreationDate').value = data.creationDate || '';
+        document.getElementById('metaModDate').value = data.modDate || '';
+    }
+
+    function resetOriginalMetadata() {
+        if (!originalMetaSnapshot) return;
+        populateFormFields(originalMetaSnapshot);
+    }
+
+    function wipeAllMetadata() {
+        populateFormFields({
+            title: '',
+            author: '',
+            subject: '',
+            keywords: '',
+            creator: '',
+            producer: '',
+            creationDate: '',
+            modDate: ''
+        });
+        document.getElementById('syncModDateNow').checked = false;
+    }
+
+    function smartFillFromFilename() {
+        if (!originalBaseName) return;
+        const cleanTitle = originalBaseName
+            .replace(/[-_]+/g, ' ')
+            .replace(/\s+/g, ' ')
+            .trim()
+            .replace(/\b\w/g, (ch) => ch.toUpperCase());
+
+        document.getElementById('metaTitle').value = cleanTitle;
+        if (!document.getElementById('metaKeywords').value.trim()) {
+            const words = cleanTitle.toLowerCase().split(/\s+/).filter(w => w.length > 2);
+            document.getElementById('metaKeywords').value = words.join(', ');
+        }
+        if (!document.getElementById('metaCreator').value.trim()) {
+            document.getElementById('metaCreator').value = 'Panchal Tools';
+        }
+    }
+
+    function escapeHtml(str) {
+        return String(str)
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;');
+    }
+
+    async function saveUpdatedMetadataPDF() {
+        if (!currentPdfBytes) {
+            alert('Please upload a PDF file first!');
+            return;
+        }
+
+        const btn = document.getElementById('saveMetaBtn');
+        btn.disabled = true;
+        btn.textContent = '⏳ Updating Metadata...';
+
+        try {
+            const { PDFDocument } = PDFLib;
+            const pdfDoc = await PDFDocument.load(currentPdfBytes, { updateMetadata: false });
+
+            const titleVal = document.getElementById('metaTitle').value.trim();
+            const authorVal = document.getElementById('metaAuthor').value.trim();
+            const subjectVal = document.getElementById('metaSubject').value.trim();
+            let keywordsVal = document.getElementById('metaKeywords').value.trim();
+            const creatorVal = document.getElementById('metaCreator').value.trim();
+            const producerVal = document.getElementById('metaProducer').value.trim();
+
+            if (document.getElementById('cleanKeywordsSpaces').checked && keywordsVal) {
+                keywordsVal = keywordsVal
+                    .split(',')
+                    .map(k => k.trim())
+                    .filter(Boolean)
+                    .join(', ');
+                document.getElementById('metaKeywords').value = keywordsVal;
+            }
+
+            // Set or clear fields cleanly
+            pdfDoc.setTitle(titleVal);
+            pdfDoc.setAuthor(authorVal);
+            pdfDoc.setSubject(subjectVal);
+            pdfDoc.setKeywords(keywordsVal ? keywordsVal.split(',').map(k => k.trim()).filter(Boolean) : []);
+            pdfDoc.setCreator(creatorVal);
+            pdfDoc.setProducer(producerVal);
+
+            const creationInput = document.getElementById('metaCreationDate').value;
+            if (creationInput) {
+                const cDate = new Date(creationInput);
+                if (!isNaN(cDate.getTime())) {
+                    pdfDoc.setCreationDate(cDate);
+                }
+            }
+
+            if (document.getElementById('syncModDateNow').checked) {
+                const nowDate = new Date();
+                pdfDoc.setModificationDate(nowDate);
+                document.getElementById('metaModDate').value = toDatetimeLocalValue(nowDate);
+            } else {
+                const modInput = document.getElementById('metaModDate').value;
+                if (modInput) {
+                    const mDate = new Date(modInput);
+                    if (!isNaN(mDate.getTime())) {
+                        pdfDoc.setModificationDate(mDate);
+                    }
+                }
+            }
+
+            const updatedBytes = await pdfDoc.save({ updateFieldAppearances: false });
+            const blob = new Blob([updatedBytes], { type: 'application/pdf' });
+
+            if (currentDownloadUrl) {
+                URL.revokeObjectURL(currentDownloadUrl);
+            }
+            currentDownloadUrl = URL.createObjectURL(blob);
+
+            const dlBtn = document.getElementById('downloadMetaPdfBtn');
+            dlBtn.href = currentDownloadUrl;
+            dlBtn.download = `${originalBaseName}-metadata.pdf`;
+
+            document.getElementById('metaResultDesc').textContent = `Saved PDF (${formatBytes(blob.size)}) with updated metadata fields.`;
+            document.getElementById('updatedMetaSummary').innerHTML = `
+                <div class="meta-summary-row"><strong>Title:</strong> <span>${escapeHtml(titleVal || '(Empty)')}</span></div>
+                <div class="meta-summary-row"><strong>Author:</strong> <span>${escapeHtml(authorVal || '(Empty)')}</span></div>
+                <div class="meta-summary-row"><strong>Subject:</strong> <span>${escapeHtml(subjectVal || '(Empty)')}</span></div>
+                <div class="meta-summary-row"><strong>Keywords:</strong> <span>${escapeHtml(keywordsVal || '(Empty)')}</span></div>
+                <div class="meta-summary-row"><strong>Creator / Producer:</strong> <span>${escapeHtml((creatorVal || '-') + ' / ' + (producerVal || '-'))}</span></div>
+            `;
+
+            document.getElementById('result').style.display = 'block';
+            notifyIframeHeight();
+        } catch (err) {
+            console.error(err);
+            alert('Error saving updated PDF metadata. Please try again.');
+        } finally {
+            btn.disabled = false;
+            btn.textContent = '💾 Save Metadata & Generate PDF';
+        }
+    }
+
+    function notifyIframeHeight() {
+        if (window.self !== window.top && typeof window.__sendHeightToParent === "function") {
+            setTimeout(window.__sendHeightToParent, 60);
+        }
+    }
+
+    // Social Sharing Functions
+    function shareToPlatform(platform) {
+        var url = encodeURIComponent(window.location.href);
+        var title = encodeURIComponent(document.title + " - Edit PDF metadata online for free:");
+        var shareUrl = "";
+
+        switch(platform) {
+            case 'whatsapp':
+                shareUrl = "https://api.whatsapp.com/send?text=" + title + "%20" + url;
+                break;
+            case 'facebook':
+                shareUrl = "https://www.facebook.com/sharer/sharer.php?u=" + url;
+                break;
+            case 'twitter':
+                shareUrl = "https://twitter.com/intent/tweet?text=" + title + "&url=" + url;
+                break;
+            case 'telegram':
+                shareUrl = "https://t.me/share/url?url=" + url + "&text=" + title;
+                break;
+            case 'linkedin':
+                shareUrl = "https://www.linkedin.com/sharing/share-offsite/?url=" + url;
+                break;
+        }
+
+        if (shareUrl) {
+            window.open(shareUrl, '_blank', 'noopener,noreferrer,width=600,height=450');
+        }
+    }
+
+    function copyPageLink(buttonElement) {
+        navigator.clipboard.writeText(window.location.href).then(function() {
+            var originalText = buttonElement.innerText;
+            buttonElement.innerText = "Copied! ✓";
+            setTimeout(function() {
+                buttonElement.innerText = originalText;
+            }, 2000);
+        }).catch(function() {
+            alert("Could not copy link. Please copy the URL from browser address bar.");
+        });
+    }
+
+    // Automatic embed code box generator
+    (function() {
+      var target = document.getElementById("auto-embed-generator");
+      if (!target) return;
+
+      var currentUrl = window.location.href.split('?')[0];
+      var domainUrl = window.location.origin;
+      var basePath = window.location.href.substring(0, window.location.href.lastIndexOf('/') + 1);
+      var brandName = "Edit PDF Metadata — Panchal Tools";
+
+      var embedSnippet = '<div class="tool-embed-box" data-tool-url="' + currentUrl + '" data-height="620px" data-brand-name="' + brandName + '" data-brand-url="' + domainUrl + '"></div>\n' +
+                         '<script src="' + basePath + '../iframe.js" defer><\/script>';
+
+      target.innerHTML = 
+        '<div style="margin-top: 25px; padding: 14px; border: 1px dashed #cbd5e1; border-radius: 8px; background: #f8fafc; font-family: inherit; text-align: left;">' +
+          '<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">' +
+            '<strong style="font-size: 13px; color: #334155;">💻 Embed this tool on your website:</strong>' +
+            '<button id="autoCopyBtn" style="padding: 6px 12px; background: #3182ce; color: #fff; border: none; border-radius: 6px; cursor: pointer; font-size: 12px; font-weight: 600; transition: 0.2s;">Copy Embed Code</button>' +
+          '</div>' +
+          '<textarea id="autoEmbedText" readonly style="width: 100%; height: 65px; font-size: 12px; font-family: monospace; padding: 8px; border: 1px solid #cbd5e1; border-radius: 6px; resize: none; background: #fff; box-sizing: border-box; color: #475569;">' + 
+            embedSnippet + 
+          '</textarea>' +
+        '</div>';
+
+      document.getElementById("autoCopyBtn").addEventListener("click", function() {
+        var textArea = document.getElementById("autoEmbedText");
+        textArea.select();
+        textArea.setSelectionRange(0, 99999);
+        navigator.clipboard.writeText(textArea.value);
+
+        var btn = this;
+        btn.innerText = "Copied! ✓";
+        btn.style.background = "#38a169";
+
+        setTimeout(function() {
+          btn.innerText = "Copy Embed Code";
+          btn.style.background = "#3182ce";
+        }, 2200);
+      });
+    })();
+</script>
+
+<!-- Related PDF Tools Section -->
+<div class="container" style="margin-top: 30px; margin-bottom: 30px; max-width: 880px; width: 100%;">
+  <div style="background: #ffffff; border: 1px solid #cbd5e1; border-radius: 12px; padding: 22px;">
+    <h3 style="font-size: 16px; font-weight: 700; margin-bottom: 14px; color: #0f172a;">
+      📄 Related PDF Tools:
+    </h3>
+    <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+      <a href="merge-pdf.html" style="padding: 8px 14px; background: rgba(49, 130, 206, 0.08); color: #3182ce; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600;">📑 Merge PDF</a>
+      <a href="split-pdf.html" style="padding: 8px 14px; background: rgba(49, 130, 206, 0.08); color: #3182ce; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600;">✂️ Split PDF</a>
+      <a href="compress-pdf.html" style="padding: 8px 14px; background: rgba(49, 130, 206, 0.08); color: #3182ce; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600;">🗜️ Compress PDF</a>
+      <a href="e-sign-pdf.html" style="padding: 8px 14px; background: rgba(49, 130, 206, 0.08); color: #3182ce; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600;">✍️ e-Sign PDF</a>
+      <a href="../index.html" style="padding: 8px 14px; background: #3182ce; color: #ffffff; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600;">← All Tools</a> 
+      <a href="https://api.whatsapp.com/send?text=" onclick="this.href='https://api.whatsapp.com/send?text=' + encodeURIComponent('Check out this useful tool: ' + document.title + ' - ' + window.location.href);" target="_blank" style="padding: 8px 14px; background: #25D366; color: #ffffff; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600; display: inline-flex; align-items: center; gap: 6px;">💬 Share on WhatsApp</a>
+    </div>
+  </div>
+</div>
+
+<!-- All Pre-existing Scripts Preserved -->
+<script src="translator.js"></script>
+<script src="share-buttons.js"></script>
+<script src="schema.js"></script> 
+<script src="tool-embed.js" defer></script>
+<script src="coffee.js" defer></script>
+<script src="trust-badge.js" defer></script>
+
+   
+</body>
+</html>
