@@ -1,1 +1,1756 @@
-....ghk
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-MEQE82X4L0"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'G-MEQE82X4L0');
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Free e-Sign PDF Online | Sign PDF Documents Fast & Securely</title>
+    <meta name="description" content="Sign PDF documents online for free. Draw smooth pressure-sensitive signatures, type cursive signatures, upload & auto-clean paper signatures, add date/stamp, and place multiple signatures across pages. 100% private client-side e-Sign PDF tool by Panchal Tools.">
+    <meta name="keywords" content="e-sign pdf, sign pdf online, free pdf signer, electronic signature pdf, add signature to pdf, draw signature on pdf, digital signature pdf online, add date stamp pdf, panchal tools">
+    
+    <!-- Open Graph / Social Sharing -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Free e-Sign PDF Online | Panchal Tools" />
+    <meta property="og:description" content="Draw, type, or upload your signature, add date stamps, and sign multi-page PDF files instantly in your browser. 100% free & private." />
+    <meta property="og:url" content="https://panchaltools.com/all-tools/pdf-tools/e-sign-pdf.html" />
+    <meta property="og:image" content="https://panchaltools.com/all-tools/e-sign-pdf-banner.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Free e-Sign PDF Online | Panchal Tools" />
+    <meta name="twitter:description" content="Draw, type, or upload your signature, add date stamps, and sign multi-page PDF files instantly in your browser. 100% free & private." />
+    <meta name="twitter:image" content="https://panchaltools.com/all-tools/e-sign-pdf-banner.jpg" />
+
+    <!-- Signature Cursive Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Allura&family=Caveat:wght@600&family=Dancing+Script:wght@600&family=Great+Vibes&family=Sacramento&display=swap" rel="stylesheet">
+
+    <!-- PDF.js & PDF-Lib -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+
+    <style>
+        * { 
+          box-sizing: border-box; 
+          font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+          -webkit-user-select: none;
+          -moz-user-select: none;
+          -ms-user-select: none;
+          user-select: none;
+        }
+
+        input, textarea, select {
+          -webkit-user-select: auto !important;
+          -moz-user-select: auto !important;
+          user-select: auto !important;
+        }
+
+        body { background: #f0f2f5; margin: 0; padding: 20px 10px; color: #2d3748; }
+        html.in-iframe-mode, html.in-iframe-mode body { padding: 8px !important; overflow-x: hidden !important; background: transparent !important; }
+
+        .main-container { max-width: 880px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; }
+
+        .card { background: #ffffff; max-width: 780px; width: 100%; padding: 24px; border-radius: 14px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); text-align: center; margin-bottom: 30px; }
+        h1 { font-size: 22px; color: #1a202c; margin-top: 0; margin-bottom: 6px; }
+        p.subtitle { color: #4a5568; font-size: 13px; margin-top: 0; margin-bottom: 20px; }
+
+        /* Upload Zone */
+        .upload-box {
+            border: 2px dashed #3182ce;
+            background: #ebf8ff;
+            border-radius: 12px;
+            padding: 28px 16px;
+            cursor: pointer;
+            transition: 0.2s;
+            margin-bottom: 18px;
+        }
+        .upload-box:hover, .upload-box.dragover {
+            background: #bee3f8;
+            border-color: #2b6cb0;
+        }
+        .upload-icon { font-size: 34px; margin-bottom: 8px; }
+        .upload-title { font-size: 15px; font-weight: 700; color: #2b6cb0; }
+        .upload-sub { font-size: 12px; color: #4a5568; margin-top: 4px; }
+
+        /* Signature Creator Section */
+        .sig-section {
+            display: none;
+            text-align: left;
+            margin-top: 15px;
+        }
+        .section-label {
+            font-size: 13px;
+            font-weight: 700;
+            color: #2d3748;
+            margin-bottom: 8px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 6px;
+        }
+        .sig-tabs {
+            display: flex;
+            gap: 6px;
+            margin-bottom: 12px;
+            background: #edf2f7;
+            padding: 4px;
+            border-radius: 8px;
+        }
+        .sig-tab {
+            flex: 1;
+            padding: 8px 6px;
+            border: none;
+            background: transparent;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 600;
+            color: #4a5568;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .sig-tab.active {
+            background: #ffffff;
+            color: #3182ce;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+        }
+
+        .sig-panel { display: none; }
+        .sig-panel.active { display: block; }
+
+        /* Draw Canvas */
+        .draw-wrap {
+            border: 1px solid #cbd5e0;
+            border-radius: 10px;
+            background: #ffffff;
+            overflow: hidden;
+            position: relative;
+        }
+        #sigPadCanvas {
+            width: 100%;
+            height: 160px;
+            display: block;
+            touch-action: none;
+            cursor: crosshair;
+            background-image: radial-gradient(#e2e8f0 1px, transparent 1px);
+            background-size: 16px 16px;
+        }
+        .sig-baseline {
+            position: absolute;
+            left: 24px;
+            right: 24px;
+            bottom: 48px;
+            border-bottom: 1px dashed #cbd5e0;
+            pointer-events: none;
+        }
+        .sig-baseline::before {
+            content: "✕";
+            position: absolute;
+            left: -14px;
+            bottom: -7px;
+            font-size: 11px;
+            color: #94a3b8;
+        }
+        .draw-controls {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 10px;
+            background: #f8fafc;
+            border-top: 1px solid #e2e8f0;
+        }
+        .color-dots { display: flex; gap: 8px; align-items: center; }
+        .color-dot {
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            border: 2px solid #fff;
+            box-shadow: 0 0 0 1px #cbd5e0;
+            cursor: pointer;
+        }
+        .color-dot.selected {
+            box-shadow: 0 0 0 2px #3182ce;
+            transform: scale(1.1);
+        }
+        .mini-btn {
+            padding: 5px 10px;
+            font-size: 12px;
+            font-weight: 600;
+            border: 1px solid #cbd5e0;
+            background: #ffffff;
+            color: #2d3748;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: 0.15s;
+        }
+        .mini-btn:hover:not(:disabled) { background: #edf2f7; }
+        .mini-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+        .mini-btn.primary-outline {
+            border-color: #3182ce;
+            color: #3182ce;
+            background: #ebf8ff;
+        }
+        .mini-btn.primary-outline:hover { background: #bee3f8; }
+
+        /* Type Signature */
+        .type-input {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #cbd5e0;
+            border-radius: 8px;
+            font-size: 15px;
+            margin-bottom: 10px;
+            outline: none;
+        }
+        .type-input:focus { border-color: #3182ce; }
+        .font-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+        @media (max-width: 540px) {
+            .font-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        .font-card {
+            border: 1px solid #cbd5e0;
+            border-radius: 8px;
+            padding: 10px 8px;
+            text-align: center;
+            font-size: 22px;
+            cursor: pointer;
+            background: #fff;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+        .font-card.selected {
+            border-color: #3182ce;
+            background: #ebf8ff;
+            box-shadow: 0 0 0 1px #3182ce;
+        }
+
+        /* Upload Signature Image */
+        .img-sig-box {
+            border: 1px dashed #cbd5e0;
+            border-radius: 8px;
+            padding: 16px;
+            text-align: center;
+            background: #f8fafc;
+        }
+        .slider-row {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 8px;
+            font-size: 12px;
+            color: #4a5568;
+        }
+        .checkbox-row {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 12px;
+            color: #4a5568;
+            margin-top: 10px;
+            cursor: pointer;
+        }
+
+        /* Quick Stamp & Text Bar */
+        .quick-add-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 12px;
+            padding: 10px;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            align-items: center;
+        }
+
+        /* PDF Workspace Preview & Placement */
+        .workspace-wrap {
+            margin-top: 16px;
+            border: 1px solid #cbd5e0;
+            border-radius: 10px;
+            background: #e2e8f0;
+            padding: 12px;
+        }
+        .page-toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            background: #ffffff;
+            padding: 8px 12px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            font-size: 13px;
+        }
+        .zoom-controls {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .pdf-stage-container {
+            width: 100%;
+            overflow: auto;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            max-height: 580px;
+            background: #cbd5e1;
+            border-radius: 6px;
+            padding: 10px;
+        }
+        .pdf-stage {
+            position: relative;
+            display: inline-block;
+            box-shadow: 0 4px 14px rgba(0,0,0,0.18);
+            background: #fff;
+            line-height: 0;
+        }
+        #pdfRenderCanvas {
+            display: block;
+            height: auto;
+        }
+
+        /* Smart Alignment Guides */
+        .guide-line-v, .guide-line-h {
+            position: absolute;
+            pointer-events: none;
+            display: none;
+            z-index: 25;
+        }
+        .guide-line-v {
+            top: 0; bottom: 0; width: 1px;
+            border-left: 1px dashed #e53e3e;
+        }
+        .guide-line-h {
+            left: 0; right: 0; height: 1px;
+            border-top: 1px dashed #e53e3e;
+        }
+
+        /* Multi-item Draggable & Resizable Overlay */
+        .placed-item {
+            position: absolute;
+            border: 2px dashed transparent;
+            cursor: move;
+            touch-action: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10;
+            transition: border-color 0.1s;
+        }
+        .placed-item:hover {
+            border-color: rgba(49, 130, 206, 0.55);
+        }
+        .placed-item.active-item {
+            border: 2px dashed #3182ce;
+            background: rgba(49, 130, 206, 0.07);
+            z-index: 20;
+        }
+        .placed-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            pointer-events: none;
+        }
+        .item-controls {
+            display: none;
+            position: absolute;
+            top: -26px;
+            right: -2px;
+            background: #3182ce;
+            border-radius: 5px;
+            padding: 2px 4px;
+            gap: 4px;
+            align-items: center;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+        }
+        .placed-item.active-item .item-controls {
+            display: flex;
+        }
+        .item-ctrl-btn {
+            background: transparent;
+            border: none;
+            color: #ffffff;
+            font-size: 11px;
+            font-weight: 700;
+            cursor: pointer;
+            padding: 1px 4px;
+            border-radius: 3px;
+            line-height: 1.2;
+        }
+        .item-ctrl-btn:hover { background: rgba(255,255,255,0.2); }
+        .item-ctrl-btn.del:hover { background: #e53e3e; }
+
+        .resize-handle {
+            display: none;
+            position: absolute;
+            right: -8px;
+            bottom: -8px;
+            width: 18px;
+            height: 18px;
+            background: #3182ce;
+            border: 2px solid #ffffff;
+            border-radius: 50%;
+            cursor: nwse-resize;
+            touch-action: none;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.3);
+        }
+        .placed-item.active-item .resize-handle {
+            display: block;
+        }
+
+        .options-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 12px;
+            align-items: center;
+            justify-content: space-between;
+            background: #f8fafc;
+            padding: 10px 12px;
+            border-radius: 8px;
+            border: 1px solid #e2e8f0;
+        }
+        .options-row select {
+            padding: 7px 10px;
+            border-radius: 6px;
+            border: 1px solid #cbd5e0;
+            font-size: 13px;
+            background: #fff;
+        }
+
+        button.btn-calc { width: 100%; background: #3182ce; color: white; border: none; border-radius: 8px; padding: 13px; font-size: 15px; font-weight: bold; cursor: pointer; transition: 0.2s; margin-top: 14px; }
+        button.btn-calc:hover { background: #2b6cb0; }
+        button.btn-calc:disabled { background: #a0aec0; cursor: not-allowed; }
+
+        #result { display: none; margin-top: 18px; padding: 16px; background: #ebf8ff; border: 1px solid #bee3f8; border-radius: 10px; text-align: left; }
+        .res-title { font-size: 14px; color: #2b6cb0; font-weight: bold; margin-bottom: 6px; }
+        .res-value { font-size: 13px; color: #2d3748; line-height: 1.5; }
+
+        .btn-download {
+            display: inline-block;
+            width: 100%;
+            text-align: center;
+            background: #38a169;
+            color: #ffffff;
+            text-decoration: none;
+            padding: 12px;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 15px;
+            margin-top: 10px;
+            transition: 0.2s;
+        }
+        .btn-download:hover { background: #2f855a; }
+
+        .seo-text { text-align: left; font-size: 12px; color: #718096; margin-top: 25px; border-top: 1px solid #edf2f7; padding-top: 15px; }
+
+        .content-section { width: 100%; padding: 24px; border-radius: 12px; background: #ffffff; border: 1px solid #e2e8f0; line-height: 1.7; box-shadow: 0 2px 8px rgba(0,0,0,0.04); margin-bottom: 30px; }
+        .content-section h2 { font-size: 1.3rem; margin-top: 0; color: #1a202c; }
+        .content-section h3 { font-size: 1.1rem; margin-top: 22px; color: #2b6cb0; }
+        .content-section ol { padding-left: 20px; }
+        .faq-item { margin-bottom: 15px; }
+        .faq-item strong { color: #2d3748; }
+
+        footer { width: 100%; text-align: center; padding: 25px 15px; border-top: 1px solid #e0e0e0; background-color: #f8f9fa; font-family: Arial, sans-serif; font-size: 14px; line-height: 1.8; }
+
+        /* Social Share Buttons Styles */
+        .social-share-wrap {
+            margin-top: 16px;
+            padding-top: 14px;
+            border-top: 1px solid #edf2f7;
+        }
+        .social-share-title {
+            font-size: 13px;
+            font-weight: 700;
+            color: #4a5568;
+            margin-bottom: 10px;
+            text-align: left;
+        }
+        .social-share-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .share-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 7px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            color: #ffffff;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            transition: opacity 0.2s ease, transform 0.1s ease;
+        }
+        .share-btn:hover {
+            opacity: 0.9;
+            transform: translateY(-1px);
+        }
+        .share-whatsapp { background-color: #25D366; }
+        .share-facebook { background-color: #1877F2; }
+        .share-twitter { background-color: #000000; }
+        .share-telegram { background-color: #229ED9; }
+        .share-linkedin { background-color: #0A66C2; }
+        .share-copy { background-color: #4B5563; }
+
+        /* === iFrame Clean Mode === */
+        .in-iframe-mode body {
+          background: transparent !important;
+          padding: 8px !important;
+          margin: 0 !important;
+        }
+        .in-iframe-mode .main-container {
+          max-width: 100% !important;
+          width: 100% !important;
+        }
+        .in-iframe-mode .card {
+          box-shadow: none !important;
+          border: 1px solid #e2e8f0 !important;
+          max-width: 100% !important;
+          margin-bottom: 0 !important;
+          padding: 16px !important;
+        }
+        .in-iframe-mode .content-section,
+        .in-iframe-mode footer,
+        .in-iframe-mode .container,
+        .in-iframe-mode .social-share-wrap,
+        .in-iframe-mode #auto-embed-generator {
+          display: none !important;
+        }
+    </style>
+</head>
+<body> 
+
+<div class="main-container">
+
+    <div class="card">
+        <h1>e-Sign PDF / Sign PDF Online</h1>
+        <p class="subtitle">Velocity-smoothed pen, 6 cursive fonts, smart background cleaner, date/text stamps & multi-page signing — 100% private</p>
+
+        <!-- File Upload Box -->
+        <div class="upload-box" id="dropZone" onclick="document.getElementById('pdfInput').click()">
+            <div class="upload-icon">✍️📄</div>
+            <div class="upload-title" id="uploadTitle">Click or Drag & Drop PDF File Here</div>
+            <div class="upload-sub" id="uploadSub">Instant local rendering • Zero server upload • Works offline</div>
+            <input type="file" id="pdfInput" accept="application/pdf" style="display:none;">
+        </div>
+
+        <!-- Editor & Signature Controls -->
+        <div class="sig-section" id="sigSection">
+            <div class="section-label">
+                <span>1. Create Your Signature</span>
+                <div style="display:flex;gap:6px;">
+                    <button type="button" class="mini-btn" id="saveSigStorageBtn" onclick="saveSignatureToDevice()" title="Save signature for future visits">💾 Save Sig</button>
+                    <button type="button" class="mini-btn" id="loadSigStorageBtn" onclick="loadSavedSignature()" style="display:none;" title="Load saved signature">📂 Load Saved</button>
+                    <button type="button" class="mini-btn" onclick="document.getElementById('pdfInput').click()">Change PDF</button>
+                </div>
+            </div>
+
+            <div class="sig-tabs">
+                <button type="button" class="sig-tab active" onclick="switchSigTab('draw', this)">✍️ Draw</button>
+                <button type="button" class="sig-tab" onclick="switchSigTab('type', this)">⌨️ Type</button>
+                <button type="button" class="sig-tab" onclick="switchSigTab('upload', this)">🖼️ Upload Image</button>
+            </div>
+
+            <!-- Tab 1: Draw Signature (Velocity-based smooth ink) -->
+            <div class="sig-panel active" id="panel-draw">
+                <div class="draw-wrap">
+                    <div class="sig-baseline"></div>
+                    <canvas id="sigPadCanvas"></canvas>
+                    <div class="draw-controls">
+                        <div class="color-dots">
+                            <span style="font-size:12px;font-weight:600;color:#4a5568;">Ink:</span>
+                            <div class="color-dot selected" style="background:#0f172a;" onclick="setInkColor('#0f172a', this)" title="Black"></div>
+                            <div class="color-dot" style="background:#1d4ed8;" onclick="setInkColor('#1d4ed8', this)" title="Royal Blue"></div>
+                            <div class="color-dot" style="background:#047857;" onclick="setInkColor('#047857', this)" title="Green"></div>
+                            <div class="color-dot" style="background:#dc2626;" onclick="setInkColor('#dc2626', this)" title="Red"></div>
+                            <select id="penWidth" style="padding:3px 6px;border-radius:5px;border:1px solid #cbd5e0;font-size:12px;">
+                                <option value="2">Fine</option>
+                                <option value="3.2" selected>Fountain</option>
+                                <option value="5">Bold</option>
+                            </select>
+                        </div>
+                        <div style="display:flex;gap:6px;">
+                            <button type="button" class="mini-btn" onclick="undoStroke()">↩ Undo</button>
+                            <button type="button" class="mini-btn" onclick="clearSigPad()">🗑️ Clear</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab 2: Type Signature -->
+            <div class="sig-panel" id="panel-type">
+                <input type="text" id="typedNameInput" class="type-input" placeholder="Type your full name (e.g. Dikshit Panchal)" value="Dikshit Panchal" oninput="updateTypedSignature()">
+                <div class="font-grid">
+                    <div class="font-card selected" style="font-family: 'Great Vibes', cursive;" onclick="selectSigFont('Great Vibes', this)">Dikshit Panchal</div>
+                    <div class="font-card" style="font-family: 'Dancing Script', cursive;" onclick="selectSigFont('Dancing Script', this)">Dikshit Panchal</div>
+                    <div class="font-card" style="font-family: 'Alex Brush', cursive;" onclick="selectSigFont('Alex Brush', this)">Dikshit Panchal</div>
+                    <div class="font-card" style="font-family: 'Allura', cursive;" onclick="selectSigFont('Allura', this)">Dikshit Panchal</div>
+                    <div class="font-card" style="font-family: 'Sacramento', cursive;" onclick="selectSigFont('Sacramento', this)">Dikshit Panchal</div>
+                    <div class="font-card" style="font-family: 'Caveat', cursive;" onclick="selectSigFont('Caveat', this)">Dikshit Panchal</div>
+                </div>
+                <div class="color-dots">
+                    <span style="font-size:12px;font-weight:600;color:#4a5568;">Ink Color:</span>
+                    <div class="color-dot selected" style="background:#0f172a;" onclick="setTypeColor('#0f172a', this)"></div>
+                    <div class="color-dot" style="background:#1d4ed8;" onclick="setTypeColor('#1d4ed8', this)"></div>
+                    <div class="color-dot" style="background:#047857;" onclick="setTypeColor('#047857', this)"></div>
+                    <div class="color-dot" style="background:#dc2626;" onclick="setTypeColor('#dc2626', this)"></div>
+                </div>
+            </div>
+
+            <!-- Tab 3: Upload Signature Image -->
+            <div class="sig-panel" id="panel-upload">
+                <div class="img-sig-box">
+                    <button type="button" class="mini-btn primary-outline" style="padding:8px 14px;font-size:13px;" onclick="document.getElementById('sigImgInput').click()">📁 Choose Signature Image (PNG/JPG/WebP)</button>
+                    <input type="file" id="sigImgInput" accept="image/png, image/jpeg, image/webp" style="display:none;">
+                    <div style="font-size:11px;color:#718096;margin-top:6px;">Upload a photo of your signature on white paper — smart contrast cleaner makes background transparent</div>
+                    <label class="checkbox-row" style="justify-content:center;">
+                        <input type="checkbox" id="removeWhiteBg" checked onchange="processUploadedSigImage()">
+                        <span>Smart Background Removal (Transparent PNG)</span>
+                    </label>
+                    <div class="slider-row" id="thresholdRow">
+                        <span>Sensitivity:</span>
+                        <input type="range" id="bgThreshold" min="150" max="245" value="205" oninput="processUploadedSigImage()">
+                        <span id="thresholdVal">205</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Stamp / Multi-Element Bar -->
+            <div class="quick-add-bar">
+                <span style="font-size:12px;font-weight:700;color:#334155;">⚡ Quick Add to Page:</span>
+                <button type="button" class="mini-btn primary-outline" onclick="addCurrentSignatureToPage()">+ Add Signature</button>
+                <button type="button" class="mini-btn" onclick="addTodayDateStamp()">📅 + Today's Date</button>
+                <button type="button" class="mini-btn" onclick="addCustomTextStamp()">🔤 + Custom Text</button>
+                <button type="button" class="mini-btn" onclick="addVerifiedSeal()">✅ + Verified Stamp</button>
+            </div>
+
+            <!-- Live PDF Placement Preview -->
+            <div class="workspace-wrap">
+                <div class="section-label" style="margin-bottom:8px;">
+                    <span>2. Position & Resize Elements on PDF</span>
+                    <span id="activePageBadgeCount" style="font-size:11px;background:#3182ce;color:#fff;padding:2px 8px;border-radius:10px;">1 item on this page</span>
+                </div>
+                <div class="page-toolbar">
+                    <div style="display:flex;align-items:center;gap:6px;">
+                        <button type="button" class="mini-btn" id="prevPageBtn" onclick="changePage(-1)">◀ Prev</button>
+                        <span id="pageIndicator" style="font-weight:700;color:#1a202c;">Page 1 of 1</span>
+                        <button type="button" class="mini-btn" id="nextPageBtn" onclick="changePage(1)">Next ▶</button>
+                    </div>
+                    <div class="zoom-controls">
+                        <button type="button" class="mini-btn" onclick="changeZoom(-0.15)" title="Zoom Out">➖</button>
+                        <span id="zoomLabel" style="font-size:12px;font-weight:600;min-width:42px;text-align:center;">100%</span>
+                        <button type="button" class="mini-btn" onclick="changeZoom(0.15)" title="Zoom In">➕</button>
+                    </div>
+                </div>
+
+                <div class="pdf-stage-container" id="stageContainer">
+                    <div class="pdf-stage" id="pdfStage">
+                        <canvas id="pdfRenderCanvas"></canvas>
+                        <div class="guide-line-v" id="centerGuideV"></div>
+                        <div class="guide-line-h" id="centerGuideH"></div>
+                        <div id="overlaysLayer"></div>
+                    </div>
+                </div>
+
+                <div class="options-row">
+                    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                        <label style="font-size:13px;font-weight:600;color:#2d3748;margin:0;">Apply Selected Signature To:</label>
+                        <select id="applyPagesMode">
+                            <option value="placed">Placed Pages Only (Custom per page)</option>
+                            <option value="all">All Pages (Clone active signature)</option>
+                            <option value="first">First Page Only</option>
+                            <option value="last">Last Page Only</option>
+                        </select>
+                    </div>
+                    <button type="button" class="mini-btn" onclick="clearCurrentPageItems()">Clear Page Items</button>
+                </div>
+            </div>
+
+            <button type="button" class="btn-calc" id="signPdfBtn" onclick="generateSignedPDF()">✍️ Sign & Generate High-Speed PDF</button>
+        </div>
+
+        <!-- Output Result -->
+        <div id="result">
+            <div class="res-title">✅ PDF Signed Successfully!</div>
+            <div class="res-value" id="signSummaryText">Your electronic signature has been embedded into the PDF document.</div>
+            <a id="downloadSignedBtn" class="btn-download" href="#" download="signed-document.pdf">⬇️ Download Signed PDF</a>
+        </div>
+
+        <!-- Comprehensive Social Share Buttons -->
+        <div class="social-share-wrap" id="socialShareSection">
+            <div class="social-share-title">🔗 Share this tool:</div>
+            <div class="social-share-buttons">
+                <a href="#" class="share-btn share-whatsapp" onclick="shareToPlatform('whatsapp'); return false;">💬 WhatsApp</a>
+                <a href="#" class="share-btn share-facebook" onclick="shareToPlatform('facebook'); return false;">📘 Facebook</a>
+                <a href="#" class="share-btn share-twitter" onclick="shareToPlatform('twitter'); return false;">✖ Twitter / X</a>
+                <a href="#" class="share-btn share-telegram" onclick="shareToPlatform('telegram'); return false;">✈ Telegram</a>
+                <a href="#" class="share-btn share-linkedin" onclick="shareToPlatform('linkedin'); return false;">💼 LinkedIn</a>
+                <button class="share-btn share-copy" onclick="copyPageLink(this);">📋 Copy Link</button>
+            </div>
+        </div>
+
+        <div class="seo-text">
+            <strong>Key Features:</strong>
+            <ul>
+                <li>Velocity-sensitive smooth fountain pen signature pad with auto-trimming & local save</li>
+                <li>Place multiple signatures, initials, date stamps, custom text, and verified seals across different pages</li>
+                <li>Smart center-snap alignment guides and keyboard arrow fine-tuning</li>
+                <li>100% client-side execution with page cache — zero server upload & instant generation</li>
+            </ul>
+        </div>
+
+        <!-- Automatic "Copy Embed Code" Box -->
+        <div id="auto-embed-generator"></div>
+    </div> 
+
+    <!-- SEO Content Section -->
+    <section class="content-section">
+        <h2>Online e-Sign PDF Tool — Panchal Tools</h2>
+        <p>The free Online e-Sign PDF tool by Panchal Tools allows you to sign contracts, agreements, application forms, invoices, and official PDF documents directly from your smartphone or computer without printing or scanning. Everything runs locally inside your browser for maximum speed and privacy.</p>
+        
+        <h3>How to Sign a PDF Online</h3>
+        <ol>
+            <li><strong>Upload Your PDF:</strong> Click the upload area or drag and drop the PDF file you want to sign.</li>
+            <li><strong>Create Your Signature:</strong> Draw your signature with natural fountain-pen smoothing, type your name in 6 realistic handwriting fonts, or upload a photo of your signature with automatic white-background removal.</li>
+            <li><strong>Add Signatures, Dates & Stamps:</strong> Drag and resize your signature anywhere on the page. Add extra signatures, today's date, or custom text on any page.</li>
+            <li><strong>Sign & Download:</strong> Click "Sign & Generate High-Speed PDF" and download your signed document immediately.</li>
+        </ol>
+
+        <h3>Frequently Asked Questions (FAQs)</h3>
+        
+        <div class="faq-item">
+            <p><strong>1. Are my PDF documents uploaded to any server?</strong><br>
+            No, never. All PDF rendering and signature embedding happen 100% locally inside your web browser using client-side JavaScript. Your private documents stay completely on your device.</p>
+        </div>
+
+        <div class="faq-item">
+            <p><strong>2. Can I sign multiple pages with different placements or add dates?</strong><br>
+            Yes! Every page remembers its own placed signatures, date stamps, and text elements independently, or you can apply one signature across all pages simultaneously.</p>
+        </div>
+
+        <div class="faq-item">
+            <p><strong>3. Can I save my signature for future documents?</strong><br>
+            Yes! Click the "Save Sig" button to store your signature locally in your browser's storage so you can reuse it with one click next time.</p>
+        </div>
+
+        <div class="faq-item">
+            <p><strong>4. Can I remove the white background from a photo of my signature?</strong><br>
+            Yes. Switch to the "Upload Image" tab, upload a photo of your signature on white paper, and adjust the sensitivity slider to make the background completely transparent.</p>
+        </div>
+
+        <div class="faq-item">
+            <p><strong>5. Is this e-Sign PDF tool completely free?</strong><br>
+            Yes, Panchal Tools provides this e-Sign PDF utility completely free with no watermarks, no page limits, and no account registration required.</p>
+        </div>
+    </section>
+
+</div>
+
+<footer style="text-align: center; padding: 25px 15px; border-top: 1px solid #e0e0e0; margin-top: 30px; background-color: #f8f9fa; font-family: Arial, sans-serif; font-size: 14px; line-height: 1.8;">
+    <p style="margin: 0 0 10px 0; color: #555;">
+        &copy; 2026 <strong>Panchal Tools</strong>. All rights reserved.
+    </p>
+    <p style="margin: 0;">
+        <a href="../index.html" style="color: #007bff; text-decoration: none; margin: 0 8px;">Home</a> | 
+        <a href="../about.html" style="color: #007bff; text-decoration: none; margin: 0 8px;">About Us</a> | 
+        <a href="../contact.html" style="color: #007bff; text-decoration: none; margin: 0 8px;">Contact Us</a> | 
+        <a href="../privacy-policy.html" style="color: #007bff; text-decoration: none; margin: 0 8px;">Privacy Policy</a> | 
+        <a href="../terms.html" style="color: #007bff; text-decoration: none; margin: 0 8px;">Terms & Conditions</a>
+    </p>
+</footer>
+
+<script>
+    // Configure PDF.js worker
+    if (window.pdfjsLib) {
+        pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+    }
+
+    // Core Application State
+    let pdfBytes = null;
+    let originalFileName = 'document';
+    let pdfJsDoc = null;
+    let pageCache = new Map(); // Instant page cache for zero-lag switching
+    let currentPageNum = 1;
+    let totalPagesCount = 1;
+    let zoomMultiplier = 1.0;
+
+    let currentTab = 'draw';
+    let inkColor = '#0f172a';
+    let typeColor = '#0f172a';
+    let selectedFont = 'Great Vibes';
+    let activeSignatureDataUrl = '';
+    let uploadedRawImage = null;
+
+    // Multi-Page Element Store: { [pageNumber]: [ { id, type, dataUrl, relX, relY, relW, relH } ] }
+    let pageElements = {};
+    let activeItemId = null;
+    let idCounter = 1;
+
+    // Check saved signature in localStorage
+    document.addEventListener('DOMContentLoaded', () => {
+        if (localStorage.getItem('panchal_saved_sig')) {
+            document.getElementById('loadSigStorageBtn').style.display = 'inline-block';
+        }
+    });
+
+    function saveSignatureToDevice() {
+        if (!activeSignatureDataUrl) return;
+        try {
+            localStorage.setItem('panchal_saved_sig', activeSignatureDataUrl);
+            document.getElementById('loadSigStorageBtn').style.display = 'inline-block';
+            const btn = document.getElementById('saveSigStorageBtn');
+            const orig = btn.textContent;
+            btn.textContent = 'Saved ✓';
+            setTimeout(() => btn.textContent = orig, 1500);
+        } catch (e) {
+            alert('Unable to save signature in browser storage.');
+        }
+    }
+
+    function loadSavedSignature() {
+        const saved = localStorage.getItem('panchal_saved_sig');
+        if (!saved) return;
+        activeSignatureDataUrl = saved;
+        updateActiveSignatureItemImage(saved);
+    }
+
+    // Velocity-Smoothed Drawing Pad
+    const sigCanvas = document.getElementById('sigPadCanvas');
+    const sigCtx = sigCanvas.getContext('2d');
+    let isDrawing = false;
+    let strokes = [];
+    let currentStroke = [];
+    let lastPoint = null;
+
+    function initSigPad() {
+        const rect = sigCanvas.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        sigCanvas.width = (rect.width || 620) * dpr;
+        sigCanvas.height = 160 * dpr;
+        sigCtx.scale(dpr, dpr);
+        sigCtx.lineCap = 'round';
+        sigCtx.lineJoin = 'round';
+        redrawStrokes();
+    }
+
+    function getCanvasPos(e) {
+        const rect = sigCanvas.getBoundingClientRect();
+        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+        return {
+            x: clientX - rect.left,
+            y: clientY - rect.top,
+            time: Date.now()
+        };
+    }
+
+    function startDraw(e) {
+        e.preventDefault();
+        isDrawing = true;
+        const pos = getCanvasPos(e);
+        const baseW = parseFloat(document.getElementById('penWidth').value) || 3.2;
+        pos.w = baseW;
+        lastPoint = pos;
+        currentStroke = { color: inkColor, baseW: baseW, points: [pos] };
+    }
+
+    function moveDraw(e) {
+        if (!isDrawing) return;
+        e.preventDefault();
+        const pos = getCanvasPos(e);
+        const dx = pos.x - lastPoint.x;
+        const dy = pos.y - lastPoint.y;
+        const dist = Math.hypot(dx, dy);
+        const dt = Math.max(1, pos.time - lastPoint.time);
+        const velocity = dist / dt;
+
+        // Subtle fountain-pen taper based on speed
+        const baseW = currentStroke.baseW;
+        const targetW = Math.max(baseW * 0.55, Math.min(baseW * 1.25, baseW * (1.15 - velocity * 0.18)));
+        pos.w = lastPoint.w * 0.7 + targetW * 0.3;
+
+        currentStroke.points.push(pos);
+        drawSegment(lastPoint, pos, currentStroke.color);
+        lastPoint = pos;
+    }
+
+    function endDraw() {
+        if (!isDrawing) return;
+        isDrawing = false;
+        if (currentStroke.points.length > 0) {
+            strokes.push(currentStroke);
+            currentStroke = [];
+            syncDrawToPreview();
+        }
+    }
+
+    function drawSegment(p1, p2, color) {
+        sigCtx.strokeStyle = color;
+        sigCtx.lineWidth = (p1.w + p2.w) / 2;
+        sigCtx.beginPath();
+        sigCtx.moveTo(p1.x, p1.y);
+        sigCtx.lineTo(p2.x, p2.y);
+        sigCtx.stroke();
+    }
+
+    function drawSingleStroke(stroke) {
+        const pts = stroke.points;
+        if (!pts.length) return;
+        if (pts.length === 1) {
+            sigCtx.fillStyle = stroke.color;
+            sigCtx.beginPath();
+            sigCtx.arc(pts[0].x, pts[0].y, pts[0].w / 2, 0, Math.PI * 2);
+            sigCtx.fill();
+            return;
+        }
+        for (let i = 1; i < pts.length; i++) {
+            drawSegment(pts[i - 1], pts[i], stroke.color);
+        }
+    }
+
+    function redrawStrokes() {
+        const rect = sigCanvas.getBoundingClientRect();
+        sigCtx.clearRect(0, 0, rect.width || 620, 160);
+        strokes.forEach(drawSingleStroke);
+    }
+
+    function undoStroke() {
+        strokes.pop();
+        redrawStrokes();
+        syncDrawToPreview();
+    }
+
+    function clearSigPad() {
+        strokes = [];
+        redrawStrokes();
+        syncDrawToPreview();
+    }
+
+    function setInkColor(color, el) {
+        inkColor = color;
+        el.parentElement.querySelectorAll('.color-dot').forEach(d => d.classList.remove('selected'));
+        el.classList.add('selected');
+        strokes.forEach(s => s.color = color);
+        redrawStrokes();
+        syncDrawToPreview();
+    }
+
+    function syncDrawToPreview() {
+        if (strokes.length === 0) {
+            activeSignatureDataUrl = createDefaultPlaceholderSig();
+        } else {
+            activeSignatureDataUrl = trimCanvas(sigCanvas);
+        }
+        updateActiveSignatureItemImage(activeSignatureDataUrl);
+    }
+
+    // Fast alpha bounding-box crop
+    function trimCanvas(c) {
+        const ctx = c.getContext('2d');
+        const w = c.width, h = c.height;
+        const imgData = ctx.getImageData(0, 0, w, h).data;
+        let minX = w, minY = h, maxX = 0, maxY = 0, found = false;
+
+        for (let y = 0; y < h; y += 2) {
+            for (let x = 0; x < w; x += 2) {
+                if (imgData[(y * w + x) * 4 + 3] > 10) {
+                    if (x < minX) minX = x;
+                    if (x > maxX) maxX = x;
+                    if (y < minY) minY = y;
+                    if (y > maxY) maxY = y;
+                    found = true;
+                }
+            }
+        }
+        if (!found) return createDefaultPlaceholderSig();
+        const pad = 14;
+        minX = Math.max(0, minX - pad);
+        minY = Math.max(0, minY - pad);
+        maxX = Math.min(w, maxX + pad);
+        maxY = Math.min(h, maxY + pad);
+
+        const trimW = Math.max(10, maxX - minX);
+        const trimH = Math.max(10, maxY - minY);
+        const temp = document.createElement('canvas');
+        temp.width = trimW;
+        temp.height = trimH;
+        temp.getContext('2d').drawImage(c, minX, minY, trimW, trimH, 0, 0, trimW, trimH);
+        return temp.toDataURL('image/png');
+    }
+
+    function createDefaultPlaceholderSig() {
+        const temp = document.createElement('canvas');
+        temp.width = 360;
+        temp.height = 120;
+        const ctx = temp.getContext('2d');
+        ctx.font = "italic 600 44px 'Great Vibes', cursive, sans-serif";
+        ctx.fillStyle = "#1d4ed8";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText("Your Signature", 180, 60);
+        return temp.toDataURL('image/png');
+    }
+
+    sigCanvas.addEventListener('mousedown', startDraw);
+    sigCanvas.addEventListener('mousemove', moveDraw);
+    window.addEventListener('mouseup', endDraw);
+    sigCanvas.addEventListener('touchstart', startDraw, { passive: false });
+    sigCanvas.addEventListener('touchmove', moveDraw, { passive: false });
+    window.addEventListener('touchend', endDraw);
+
+    // Tab Switching
+    function switchSigTab(tab, btn) {
+        currentTab = tab;
+        document.querySelectorAll('.sig-tab').forEach(t => t.classList.remove('active'));
+        btn.classList.add('active');
+        document.querySelectorAll('.sig-panel').forEach(p => p.classList.remove('active'));
+        document.getElementById('panel-' + tab).classList.add('active');
+
+        if (tab === 'draw') {
+            setTimeout(initSigPad, 20);
+            syncDrawToPreview();
+        } else if (tab === 'type') {
+            updateTypedSignature();
+        } else if (tab === 'upload') {
+            if (uploadedRawImage) processUploadedSigImage();
+        }
+    }
+
+    // Typed Signature Logic
+    function selectSigFont(fontName, el) {
+        selectedFont = fontName;
+        document.querySelectorAll('.font-card').forEach(c => c.classList.remove('selected'));
+        el.classList.add('selected');
+        updateTypedSignature();
+    }
+
+    function setTypeColor(color, el) {
+        typeColor = color;
+        el.parentElement.querySelectorAll('.color-dot').forEach(d => d.classList.remove('selected'));
+        el.classList.add('selected');
+        updateTypedSignature();
+    }
+
+    function updateTypedSignature() {
+        const text = document.getElementById('typedNameInput').value.trim() || 'Signature';
+        document.querySelectorAll('.font-card').forEach(c => {
+            c.textContent = text;
+            c.style.color = typeColor;
+        });
+
+        const temp = document.createElement('canvas');
+        const ctx = temp.getContext('2d');
+        ctx.font = `600 68px '${selectedFont}', cursive`;
+        const metrics = ctx.measureText(text);
+        temp.width = Math.max(240, Math.ceil(metrics.width + 60));
+        temp.height = 140;
+
+        ctx.font = `600 68px '${selectedFont}', cursive`;
+        ctx.fillStyle = typeColor;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(text, temp.width / 2, temp.height / 2);
+
+        activeSignatureDataUrl = temp.toDataURL('image/png');
+        updateActiveSignatureItemImage(activeSignatureDataUrl);
+    }
+
+    // Uploaded Signature Image Logic
+    document.getElementById('sigImgInput').addEventListener('change', function(e) {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function(ev) {
+            const img = new Image();
+            img.onload = function() {
+                uploadedRawImage = img;
+                processUploadedSigImage();
+            };
+            img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+    });
+
+    function processUploadedSigImage() {
+        const thresh = parseInt(document.getElementById('bgThreshold').value, 10) || 205;
+        document.getElementById('thresholdVal').textContent = thresh;
+        if (!uploadedRawImage) return;
+
+        const removeBg = document.getElementById('removeWhiteBg').checked;
+        // Cap max dimension for ultra-fast processing
+        const maxDim = 900;
+        let w = uploadedRawImage.width;
+        let h = uploadedRawImage.height;
+        if (w > maxDim || h > maxDim) {
+            const ratio = Math.min(maxDim / w, maxDim / h);
+            w = Math.round(w * ratio);
+            h = Math.round(h * ratio);
+        }
+
+        const temp = document.createElement('canvas');
+        temp.width = w;
+        temp.height = h;
+        const ctx = temp.getContext('2d');
+        ctx.drawImage(uploadedRawImage, 0, 0, w, h);
+
+        if (removeBg) {
+            const imgData = ctx.getImageData(0, 0, w, h);
+            const data = imgData.data;
+            for (let i = 0; i < data.length; i += 4) {
+                const r = data[i], g = data[i + 1], b = data[i + 2];
+                const luminance = 0.299 * r + 0.587 * g + 0.114 * b;
+                if (luminance > thresh) {
+                    data[i + 3] = 0;
+                } else if (luminance > thresh - 25) {
+                    // Smooth anti-aliased edge
+                    data[i + 3] = Math.round(((thresh - luminance) / 25) * 255);
+                }
+            }
+            ctx.putImageData(imgData, 0, 0);
+        }
+        activeSignatureDataUrl = trimCanvas(temp);
+        updateActiveSignatureItemImage(activeSignatureDataUrl);
+    }
+
+    // Quick Stamp Generators (Date, Custom Text, Verified Seal)
+    function createTextBadgeDataUrl(text, color = '#0f172a', border = false) {
+        const temp = document.createElement('canvas');
+        const ctx = temp.getContext('2d');
+        ctx.font = '700 32px "Segoe UI", Arial, sans-serif';
+        const metrics = ctx.measureText(text);
+        temp.width = Math.ceil(metrics.width + 44);
+        temp.height = 68;
+
+        if (border) {
+            ctx.strokeStyle = color;
+            ctx.lineWidth = 4;
+            ctx.strokeRect(4, 4, temp.width - 8, temp.height - 8);
+        }
+        ctx.font = '700 32px "Segoe UI", Arial, sans-serif';
+        ctx.fillStyle = color;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(text, temp.width / 2, temp.height / 2);
+        return temp.toDataURL('image/png');
+    }
+
+    function addCurrentSignatureToPage() {
+        if (!activeSignatureDataUrl) activeSignatureDataUrl = createDefaultPlaceholderSig();
+        addElementToCurrentPage('signature', activeSignatureDataUrl, 0.26, 0.10);
+    }
+
+    function addTodayDateStamp() {
+        const today = new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
+        const url = createTextBadgeDataUrl('Date: ' + today, '#0f172a', false);
+        addElementToCurrentPage('stamp', url, 0.24, 0.055);
+    }
+
+    function addCustomTextStamp() {
+        const txt = prompt('Enter text to place on PDF (e.g. Initials, Name, Place):', 'Approved');
+        if (!txt || !txt.trim()) return;
+        const url = createTextBadgeDataUrl(txt.trim(), '#1d4ed8', false);
+        addElementToCurrentPage('stamp', url, 0.22, 0.055);
+    }
+
+    function addVerifiedSeal() {
+        const today = new Date().toLocaleDateString('en-GB');
+        const url = createTextBadgeDataUrl('✔ DIGITALLY SIGNED • ' + today, '#047857', true);
+        addElementToCurrentPage('stamp', url, 0.34, 0.06);
+    }
+
+    function addElementToCurrentPage(type, dataUrl, relW, relH) {
+        if (!pageElements[currentPageNum]) pageElements[currentPageNum] = [];
+        const offset = (pageElements[currentPageNum].length % 5) * 0.03;
+        const newItem = {
+            id: 'item_' + (idCounter++),
+            type: type,
+            dataUrl: dataUrl,
+            relX: Math.min(0.65, 0.12 + offset),
+            relY: Math.min(0.80, 0.14 + offset),
+            relW: relW,
+            relH: relH
+        };
+        pageElements[currentPageNum].push(newItem);
+        activeItemId = newItem.id;
+        renderOverlaysForCurrentPage();
+    }
+
+    function updateActiveSignatureItemImage(newDataUrl) {
+        const items = pageElements[currentPageNum] || [];
+        let target = items.find(i => i.id === activeItemId && i.type === 'signature');
+        if (!target) {
+            target = items.find(i => i.type === 'signature');
+        }
+        if (target) {
+            target.dataUrl = newDataUrl;
+            const imgEl = document.querySelector(`[data-item-id="${target.id}"] img`);
+            if (imgEl) imgEl.src = newDataUrl;
+        }
+    }
+
+    function clearCurrentPageItems() {
+        pageElements[currentPageNum] = [];
+        activeItemId = null;
+        renderOverlaysForCurrentPage();
+    }
+
+    // PDF File Upload & Drag-Drop
+    const dropZone = document.getElementById('dropZone');
+    const pdfInput = document.getElementById('pdfInput');
+
+    dropZone.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        dropZone.classList.add('dragover');
+    });
+    dropZone.addEventListener('dragleave', () => dropZone.classList.remove('dragover'));
+    dropZone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        dropZone.classList.remove('dragover');
+        if (e.dataTransfer.files.length) {
+            handlePdfFile(e.dataTransfer.files[0]);
+        }
+    });
+
+    pdfInput.addEventListener('change', (e) => {
+        if (e.target.files.length) {
+            handlePdfFile(e.target.files[0]);
+        }
+    });
+
+    async function handlePdfFile(file) {
+        if (file.type !== 'application/pdf' && !file.name.toLowerCase().endsWith('.pdf')) {
+            alert('Please select a valid PDF file.');
+            return;
+        }
+        try {
+            const arrayBuffer = await file.arrayBuffer();
+            pdfBytes = new Uint8Array(arrayBuffer);
+            originalFileName = file.name.replace(/\.pdf$/i, '');
+            pdfJsDoc = await pdfjsLib.getDocument({ data: pdfBytes.slice() }).promise;
+            totalPagesCount = pdfJsDoc.numPages;
+            currentPageNum = 1;
+            pageCache.clear();
+            pageElements = {};
+
+            document.getElementById('uploadTitle').textContent = '📄 ' + file.name;
+            document.getElementById('uploadSub').textContent = `${totalPagesCount} Page(s) • ${(file.size / 1024).toFixed(1)} KB`;
+            document.getElementById('sigSection').style.display = 'block';
+            document.getElementById('result').style.display = 'none';
+
+            initSigPad();
+            if (!activeSignatureDataUrl) {
+                activeSignatureDataUrl = createDefaultPlaceholderSig();
+            }
+
+            // Place default initial signature box on Page 1
+            addElementToCurrentPage('signature', activeSignatureDataUrl, 0.28, 0.11);
+
+            await renderPdfPage(currentPageNum);
+            notifyIframeHeight();
+        } catch (err) {
+            console.error(err);
+            alert('Could not load this PDF. If it is password-protected, unlock it first.');
+        }
+    }
+
+    async function renderPdfPage(pageNum) {
+        if (!pdfJsDoc) return;
+        const canvas = document.getElementById('pdfRenderCanvas');
+        const ctx = canvas.getContext('2d');
+
+        const cacheKey = `${pageNum}_${zoomMultiplier.toFixed(2)}`;
+        if (pageCache.has(cacheKey)) {
+            const cached = pageCache.get(cacheKey);
+            canvas.width = cached.width;
+            canvas.height = cached.height;
+            ctx.drawImage(cached, 0, 0);
+        } else {
+            const page = await pdfJsDoc.getPage(pageNum);
+            const unscaledViewport = page.getViewport({ scale: 1 });
+            const baseContainerW = Math.min(680, document.getElementById('stageContainer').clientWidth - 24 || 600);
+            const scale = Math.max(0.7, (baseContainerW / unscaledViewport.width) * zoomMultiplier);
+            const viewport = page.getViewport({ scale: scale });
+
+            canvas.width = viewport.width;
+            canvas.height = viewport.height;
+
+            await page.render({ canvasContext: ctx, viewport: viewport }).promise;
+
+            // Save rendered page snapshot in memory for instant switching
+            const offscreen = document.createElement('canvas');
+            offscreen.width = canvas.width;
+            offscreen.height = canvas.height;
+            offscreen.getContext('2d').drawImage(canvas, 0, 0);
+            pageCache.set(cacheKey, offscreen);
+        }
+
+        document.getElementById('pageIndicator').textContent = `Page ${currentPageNum} of ${totalPagesCount}`;
+        document.getElementById('zoomLabel').textContent = Math.round(zoomMultiplier * 100) + '%';
+        document.getElementById('prevPageBtn').disabled = currentPageNum <= 1;
+        document.getElementById('nextPageBtn').disabled = currentPageNum >= totalPagesCount;
+
+        renderOverlaysForCurrentPage();
+    }
+
+    function changePage(delta) {
+        const target = currentPageNum + delta;
+        if (target >= 1 && target <= totalPagesCount) {
+            currentPageNum = target;
+            // Automatically ensure at least one signature placeholder if page has never been visited
+            if (!pageElements[currentPageNum]) {
+                pageElements[currentPageNum] = [];
+            }
+            renderPdfPage(currentPageNum);
+        }
+    }
+
+    function changeZoom(delta) {
+        const nextZoom = Math.max(0.7, Math.min(1.75, zoomMultiplier + delta));
+        if (nextZoom !== zoomMultiplier) {
+            zoomMultiplier = nextZoom;
+            renderPdfPage(currentPageNum);
+        }
+    }
+
+    // Render Interactive Overlays for Current Page
+    function renderOverlaysForCurrentPage() {
+        const layer = document.getElementById('overlaysLayer');
+        const canvas = document.getElementById('pdfRenderCanvas');
+        const stageW = canvas.width;
+        const stageH = canvas.height;
+
+        layer.innerHTML = '';
+        const items = pageElements[currentPageNum] || [];
+        document.getElementById('activePageBadgeCount').textContent = `${items.length} item(s) on this page`;
+
+        items.forEach((item) => {
+            const el = document.createElement('div');
+            el.className = 'placed-item' + (item.id === activeItemId ? ' active-item' : '');
+            el.dataset.itemId = item.id;
+            el.style.left = (item.relX * stageW) + 'px';
+            el.style.top = (item.relY * stageH) + 'px';
+            el.style.width = (item.relW * stageW) + 'px';
+            el.style.height = (item.relH * stageH) + 'px';
+
+            const controls = document.createElement('div');
+            controls.className = 'item-controls';
+
+            const dupBtn = document.createElement('button');
+            dupBtn.type = 'button';
+            dupBtn.className = 'item-ctrl-btn';
+            dupBtn.title = 'Duplicate';
+            dupBtn.textContent = '📋';
+            dupBtn.onclick = (e) => {
+                e.stopPropagation();
+                addElementToCurrentPage(item.type, item.dataUrl, item.relW, item.relH);
+            };
+
+            const delBtn = document.createElement('button');
+            delBtn.type = 'button';
+            delBtn.className = 'item-ctrl-btn del';
+            delBtn.title = 'Remove';
+            delBtn.textContent = '✕';
+            delBtn.onclick = (e) => {
+                e.stopPropagation();
+                pageElements[currentPageNum] = pageElements[currentPageNum].filter(x => x.id !== item.id);
+                if (activeItemId === item.id) activeItemId = null;
+                renderOverlaysForCurrentPage();
+            };
+
+            controls.appendChild(dupBtn);
+            controls.appendChild(delBtn);
+
+            const img = document.createElement('img');
+            img.src = item.dataUrl;
+            img.alt = 'Element';
+
+            const handle = document.createElement('div');
+            handle.className = 'resize-handle';
+
+            el.appendChild(controls);
+            el.appendChild(img);
+            el.appendChild(handle);
+            layer.appendChild(el);
+
+            attachOverlayInteractions(el, handle, item);
+        });
+    }
+
+    // Drag, Resize & Center-Snap Alignment Logic
+    let dragState = null;
+
+    function attachOverlayInteractions(el, handle, item) {
+        const startAction = (e, mode) => {
+            e.preventDefault();
+            e.stopPropagation();
+            activeItemId = item.id;
+            document.querySelectorAll('.placed-item').forEach(node => node.classList.remove('active-item'));
+            el.classList.add('active-item');
+
+            const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+            const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+            dragState = {
+                mode,
+                el,
+                item,
+                startX: clientX,
+                startY: clientY,
+                origLeft: el.offsetLeft,
+                origTop: el.offsetTop,
+                origW: el.offsetWidth,
+                origH: el.offsetHeight
+            };
+        };
+
+        el.addEventListener('mousedown', (e) => { if (e.target !== handle) startAction(e, 'move'); });
+        el.addEventListener('touchstart', (e) => { if (e.target !== handle) startAction(e, 'move'); }, { passive: false });
+        handle.addEventListener('mousedown', (e) => startAction(e, 'resize'));
+        handle.addEventListener('touchstart', (e) => startAction(e, 'resize'), { passive: false });
+    }
+
+    window.addEventListener('mousemove', handleGlobalDrag);
+    window.addEventListener('touchmove', handleGlobalDrag, { passive: false });
+    window.addEventListener('mouseup', stopGlobalDrag);
+    window.addEventListener('touchend', stopGlobalDrag);
+
+    function handleGlobalDrag(e) {
+        if (!dragState) return;
+        e.preventDefault();
+        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+        const dx = clientX - dragState.startX;
+        const dy = clientY - dragState.startY;
+
+        const canvas = document.getElementById('pdfRenderCanvas');
+        const stageW = canvas.width;
+        const stageH = canvas.height;
+        const guideV = document.getElementById('centerGuideV');
+        const guideH = document.getElementById('centerGuideH');
+
+        if (dragState.mode === 'move') {
+            let newLeft = Math.max(0, Math.min(stageW - dragState.el.offsetWidth, dragState.origLeft + dx));
+            let newTop = Math.max(0, Math.min(stageH - dragState.el.offsetHeight, dragState.origTop + dy));
+
+            // Smart Center Snap (within 6px)
+            const centerX = newLeft + dragState.el.offsetWidth / 2;
+            const centerY = newTop + dragState.el.offsetHeight / 2;
+            if (Math.abs(centerX - stageW / 2) < 6) {
+                newLeft = (stageW - dragState.el.offsetWidth) / 2;
+                guideV.style.left = (stageW / 2) + 'px';
+                guideV.style.display = 'block';
+            } else {
+                guideV.style.display = 'none';
+            }
+
+            if (Math.abs(centerY - stageH / 2) < 6) {
+                newTop = (stageH - dragState.el.offsetHeight) / 2;
+                guideH.style.top = (stageH / 2) + 'px';
+                guideH.style.display = 'block';
+            } else {
+                guideH.style.display = 'none';
+            }
+
+            dragState.el.style.left = newLeft + 'px';
+            dragState.el.style.top = newTop + 'px';
+            dragState.item.relX = newLeft / stageW;
+            dragState.item.relY = newTop / stageH;
+        } else if (dragState.mode === 'resize') {
+            let newW = Math.max(45, Math.min(stageW - dragState.origLeft, dragState.origW + dx));
+            let newH = Math.max(22, Math.min(stageH - dragState.origTop, dragState.origH + dy));
+            dragState.el.style.width = newW + 'px';
+            dragState.el.style.height = newH + 'px';
+            dragState.item.relW = newW / stageW;
+            dragState.item.relH = newH / stageH;
+        }
+    }
+
+    function stopGlobalDrag() {
+        if (!dragState) return;
+        dragState = null;
+        document.getElementById('centerGuideV').style.display = 'none';
+        document.getElementById('centerGuideH').style.display = 'none';
+    }
+
+    // Keyboard Arrow Fine-Tuning & Delete Shortcut
+    window.addEventListener('keydown', (e) => {
+        if (!activeItemId || document.activeElement.tagName === 'INPUT') return;
+        const items = pageElements[currentPageNum] || [];
+        const item = items.find(i => i.id === activeItemId);
+        if (!item) return;
+
+        const step = e.shiftKey ? 0.015 : 0.003;
+        if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Delete'].includes(e.key)) {
+            e.preventDefault();
+            if (e.key === 'ArrowLeft') item.relX = Math.max(0, item.relX - step);
+            if (e.key === 'ArrowRight') item.relX = Math.min(1 - item.relW, item.relX + step);
+            if (e.key === 'ArrowUp') item.relY = Math.max(0, item.relY - step);
+            if (e.key === 'ArrowDown') item.relY = Math.min(1 - item.relH, item.relY + step);
+            if (e.key === 'Delete') {
+                pageElements[currentPageNum] = items.filter(i => i.id !== activeItemId);
+                activeItemId = null;
+            }
+            renderOverlaysForCurrentPage();
+        }
+    });
+
+    // High-Speed Multi-Page PDF Signing Engine with Image Deduplication Cache
+    async function generateSignedPDF() {
+        if (!pdfBytes) {
+            alert('Please upload a PDF document first!');
+            return;
+        }
+
+        const btn = document.getElementById('signPdfBtn');
+        btn.disabled = true;
+        btn.textContent = '⚡ Signing PDF at High Speed...';
+
+        try {
+            const { PDFDocument } = PDFLib;
+            const pdfDoc = await PDFDocument.load(pdfBytes);
+            const pages = pdfDoc.getPages();
+            const mode = document.getElementById('applyPagesMode').value;
+
+            // Cache embedded PNGs by dataUrl so identical signatures/stamps aren't re-embedded multiple times
+            const embeddedPngCache = new Map();
+            async function getEmbeddedPng(dataUrl) {
+                if (embeddedPngCache.has(dataUrl)) return embeddedPngCache.get(dataUrl);
+                const embedded = await pdfDoc.embedPng(dataUrl);
+                embeddedPngCache.set(dataUrl, embedded);
+                return embedded;
+            }
+
+            // Build final map of elements per page index
+            const finalRenderMap = new Map();
+            pages.forEach((_, idx) => finalRenderMap.set(idx, []));
+
+            // Copy all custom placed elements per page
+            Object.keys(pageElements).forEach((pageNumStr) => {
+                const idx = parseInt(pageNumStr, 10) - 1;
+                if (finalRenderMap.has(idx)) {
+                    finalRenderMap.get(idx).push(...pageElements[pageNumStr]);
+                }
+            });
+
+            // Handle global cloning modes ('all', 'first', 'last')
+            const currentItems = pageElements[currentPageNum] || [];
+            const templateSig = currentItems.find(i => i.id === activeItemId) || currentItems[0] || {
+                dataUrl: activeSignatureDataUrl || createDefaultPlaceholderSig(),
+                relX: 0.60,
+                relY: 0.80,
+                relW: 0.28,
+                relH: 0.11
+            };
+
+            if (mode === 'all') {
+                pages.forEach((_, idx) => {
+                    if (idx !== currentPageNum - 1) {
+                        finalRenderMap.get(idx).push(templateSig);
+                    }
+                });
+            } else if (mode === 'first' && currentPageNum !== 1) {
+                finalRenderMap.get(0).push(templateSig);
+            } else if (mode === 'last' && currentPageNum !== pages.length) {
+                finalRenderMap.get(pages.length - 1).push(templateSig);
+            }
+
+            let totalStampedCount = 0;
+            let signedPagesCount = 0;
+
+            for (let idx = 0; idx < pages.length; idx++) {
+                const itemsToDraw = finalRenderMap.get(idx);
+                if (!itemsToDraw || itemsToDraw.length === 0) continue;
+
+                signedPagesCount++;
+                const page = pages[idx];
+                const { width: pdfW, height: pdfH } = page.getSize();
+
+                for (const item of itemsToDraw) {
+                    const pngImage = await getEmbeddedPng(item.dataUrl);
+                    const boxW = item.relW * pdfW;
+                    const boxH = item.relH * pdfH;
+                    const imgDims = pngImage.scaleToFit(boxW, boxH);
+
+                    const drawX = (item.relX * pdfW) + (boxW - imgDims.width) / 2;
+                    const drawY = pdfH - ((item.relY * pdfH) + boxH) + (boxH - imgDims.height) / 2;
+
+                    page.drawImage(pngImage, {
+                        x: drawX,
+                        y: drawY,
+                        width: imgDims.width,
+                        height: imgDims.height
+                    });
+                    totalStampedCount++;
+                }
+            }
+
+            if (totalStampedCount === 0) {
+                alert('Please place at least one signature or stamp on a page before generating.');
+                btn.disabled = false;
+                btn.textContent = '✍️ Sign & Generate High-Speed PDF';
+                return;
+            }
+
+            const signedPdfBytes = await pdfDoc.save();
+            const blob = new Blob([signedPdfBytes], { type: 'application/pdf' });
+            const downloadUrl = URL.createObjectURL(blob);
+
+            const dlBtn = document.getElementById('downloadSignedBtn');
+            dlBtn.href = downloadUrl;
+            dlBtn.download = `${originalFileName}-signed.pdf`;
+
+            document.getElementById('signSummaryText').textContent = `Embedded ${totalStampedCount} signature/stamp element(s) across ${signedPagesCount} page(s). File size: ${(blob.size / 1024).toFixed(1)} KB.`;
+            document.getElementById('result').style.display = 'block';
+            notifyIframeHeight();
+        } catch (err) {
+            console.error(err);
+            alert('Error signing PDF. Please ensure the PDF is not encrypted or corrupted.');
+        } finally {
+            btn.disabled = false;
+            btn.textContent = '✍️ Sign & Generate High-Speed PDF';
+        }
+    }
+
+    function notifyIframeHeight() {
+        if (window.self !== window.top && typeof window.__sendHeightToParent === "function") {
+            setTimeout(window.__sendHeightToParent, 60);
+        }
+    }
+
+    // Social Sharing Functions
+    function shareToPlatform(platform) {
+        var url = encodeURIComponent(window.location.href);
+        var title = encodeURIComponent(document.title + " - Sign PDF documents online for free:");
+        var shareUrl = "";
+
+        switch(platform) {
+            case 'whatsapp':
+                shareUrl = "https://api.whatsapp.com/send?text=" + title + "%20" + url;
+                break;
+            case 'facebook':
+                shareUrl = "https://www.facebook.com/sharer/sharer.php?u=" + url;
+                break;
+            case 'twitter':
+                shareUrl = "https://twitter.com/intent/tweet?text=" + title + "&url=" + url;
+                break;
+            case 'telegram':
+                shareUrl = "https://t.me/share/url?url=" + url + "&text=" + title;
+                break;
+            case 'linkedin':
+                shareUrl = "https://www.linkedin.com/sharing/share-offsite/?url=" + url;
+                break;
+        }
+
+        if (shareUrl) {
+            window.open(shareUrl, '_blank', 'noopener,noreferrer,width=600,height=450');
+        }
+    }
+
+    function copyPageLink(buttonElement) {
+        navigator.clipboard.writeText(window.location.href).then(function() {
+            var originalText = buttonElement.innerText;
+            buttonElement.innerText = "Copied! ✓";
+            setTimeout(function() {
+                buttonElement.innerText = originalText;
+            }, 2000);
+        }).catch(function() {
+            alert("Could not copy link. Please copy the URL from browser address bar.");
+        });
+    }
+
+    // Automatic embed code box generator
+    (function() {
+      var target = document.getElementById("auto-embed-generator");
+      if (!target) return;
+
+      var currentUrl = window.location.href.split('?')[0];
+      var domainUrl = window.location.origin;
+      var basePath = window.location.href.substring(0, window.location.href.lastIndexOf('/') + 1);
+      var brandName = "e-Sign PDF — Panchal Tools";
+
+      var embedSnippet = '<div class="tool-embed-box" data-tool-url="' + currentUrl + '" data-height="660px" data-brand-name="' + brandName + '" data-brand-url="' + domainUrl + '"></div>\n' +
+                         '<script src="' + basePath + '../iframe.js" defer><\/script>';
+
+      target.innerHTML = 
+        '<div style="margin-top: 25px; padding: 14px; border: 1px dashed #cbd5e1; border-radius: 8px; background: #f8fafc; font-family: inherit; text-align: left;">' +
+          '<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">' +
+            '<strong style="font-size: 13px; color: #334155;">💻 Embed this tool on your website:</strong>' +
+            '<button id="autoCopyBtn" style="padding: 6px 12px; background: #3182ce; color: #fff; border: none; border-radius: 6px; cursor: pointer; font-size: 12px; font-weight: 600; transition: 0.2s;">Copy Embed Code</button>' +
+          '</div>' +
+          '<textarea id="autoEmbedText" readonly style="width: 100%; height: 65px; font-size: 12px; font-family: monospace; padding: 8px; border: 1px solid #cbd5e1; border-radius: 6px; resize: none; background: #fff; box-sizing: border-box; color: #475569;">' + 
+            embedSnippet + 
+          '</textarea>' +
+        '</div>';
+
+      document.getElementById("autoCopyBtn").addEventListener("click", function() {
+        var textArea = document.getElementById("autoEmbedText");
+        textArea.select();
+        textArea.setSelectionRange(0, 99999);
+        navigator.clipboard.writeText(textArea.value);
+
+        var btn = this;
+        btn.innerText = "Copied! ✓";
+        btn.style.background = "#38a169";
+
+        setTimeout(function() {
+          btn.innerText = "Copy Embed Code";
+          btn.style.background = "#3182ce";
+        }, 2200);
+      });
+    })();
+</script>
+
+<!-- Related PDF Tools Section -->
+<div class="container" style="margin-top: 30px; margin-bottom: 30px; max-width: 880px; width: 100%;">
+  <div style="background: #ffffff; border: 1px solid #cbd5e1; border-radius: 12px; padding: 22px;">
+    <h3 style="font-size: 16px; font-weight: 700; margin-bottom: 14px; color: #0f172a;">
+      📄 Related PDF Tools:
+    </h3>
+    <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+      <a href="merge-pdf.html" style="padding: 8px 14px; background: rgba(49, 130, 206, 0.08); color: #3182ce; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600;">📑 Merge PDF</a>
+      <a href="split-pdf.html" style="padding: 8px 14px; background: rgba(49, 130, 206, 0.08); color: #3182ce; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600;">✂️ Split PDF</a>
+      <a href="compress-pdf.html" style="padding: 8px 14px; background: rgba(49, 130, 206, 0.08); color: #3182ce; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600;">🗜️ Compress PDF</a>
+      <a href="pdf-watermark.html" style="padding: 8px 14px; background: rgba(49, 130, 206, 0.08); color: #3182ce; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600;">💧 Watermark PDF</a>
+      <a href="../index.html" style="padding: 8px 14px; background: #3182ce; color: #ffffff; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600;">← All Tools</a> 
+      <a href="https://api.whatsapp.com/send?text=" onclick="this.href='https://api.whatsapp.com/send?text=' + encodeURIComponent('Check out this useful tool: ' + document.title + ' - ' + window.location.href);" target="_blank" style="padding: 8px 14px; background: #25D366; color: #ffffff; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600; display: inline-flex; align-items: center; gap: 6px;">💬 Share on WhatsApp</a>
+    </div>
+  </div>
+</div>
+
+<!-- All Pre-existing Scripts Preserved -->
+<script src="translator.js"></script>
+<script src="share-buttons.js"></script>
+<script src="schema.js"></script> 
+<script src="tool-embed.js" defer></script>
+<script src="coffee.js" defer></script>
+<script src="trust-badge.js" defer></script>
+
+   
+</body>
+</html>
