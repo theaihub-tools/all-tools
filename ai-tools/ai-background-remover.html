@@ -178,7 +178,7 @@
             position: relative;
             width: 100%;
             border-radius: 8px;
-            overflow: hidden;
+            overflow: auto;
             border: 1px solid var(--border-color);
             background-color: #ffffff;
             background-image: linear-gradient(45deg, #e2e8f0 25%, transparent 25%),
@@ -190,7 +190,7 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            max-height: 420px;
+            max-height: 440px;
             touch-action: none;
         }
         body.dark-mode .preview-wrapper {
@@ -451,33 +451,33 @@
         .in-iframe-mode #auto-embed-generator { display: none !important; }
     </style>
 </head>
-<body oncontextmenu="return false;"> 
+<body>
 
 <div id="brushCursor"></div>
 
 <div class="main-container">
 
     <div class="card">
-        <button type="button" class="theme-toggle-btn" id="themeToggleBtn" onclick="toggleTheme()">🌙 Dark</button>
+        <button type="button" class="theme-toggle-btn" id="themeToggleBtn" onclick="toggleTheme()" aria-label="Toggle Dark or Light Theme">🌙 Dark</button>
         <h1>AI Background Remover Pro</h1>
         <p class="subtitle">Studio Cutout, DSLR Blur, E-Commerce Sizes, Sticker Outline & Undo/Redo Brush — 100% Free</p>
 
         <!-- AI Model Precision Toggle -->
-        <div class="mode-selector">
+        <div class="mode-selector" role="group" aria-label="AI Precision Mode">
             <button type="button" class="mode-btn active" id="modeFast" onclick="setModelQuality('isnet_fp16', this)">⚡ Balanced HD (Fast)</button>
             <button type="button" class="mode-btn" id="modeUltra" onclick="setModelQuality('isnet', this)">💎 Ultra Precision (Hair/Detail)</button>
         </div>
 
-        <input type="file" id="imageInput" accept="image/*" style="display: none;">
-        <input type="file" id="bgImageInput" accept="image/*" style="display: none;">
+        <input type="file" id="imageInput" accept="image/*,.heic,.heif" style="display: none;">
+        <input type="file" id="bgImageInput" accept="image/*,.heic,.heif" style="display: none;">
         
-        <div class="upload-box" id="dropZone" onclick="document.getElementById('imageInput').click()">
+        <div class="upload-box" id="dropZone" role="button" tabindex="0" aria-label="Upload or Drag and Drop Image" onclick="document.getElementById('imageInput').click()">
             <div class="upload-icon">🖼️</div>
             <div class="upload-text" id="uploadLabel">Click to Upload or Drag & Drop Image</div>
-            <div class="upload-hint">Supports JPG, PNG, WEBP • Ctrl+V Paste Supported</div>
+            <div class="upload-hint">Supports JPG, PNG, WEBP, HEIC • Ctrl+V Paste Supported</div>
         </div>
 
-        <button class="btn-calc" id="removeBtn" onclick="processImage()" disabled>✨ Remove Background</button>
+        <button class="btn-calc" id="removeBtn" onclick="processImage()" disabled aria-label="Remove Background">✨ Remove Background</button>
 
         <div id="progressWrap">
             <div class="progress-label">
@@ -493,22 +493,22 @@
             <div class="res-title">
                 <span>✅ Cutout Ready:</span>
                 <div style="display: flex; gap: 4px; flex-wrap: wrap;">
-                    <button type="button" onclick="toggleZoom()" id="zoomBtn" class="tool-pill" title="Zoom Preview">🔍 1x</button>
-                    <button type="button" onclick="flipHorizontal()" class="tool-pill" title="Mirror Flip">↔️ Flip</button>
-                    <button type="button" onclick="autoCropTransparent()" class="tool-pill" title="Trim empty margins">✂️ Trim</button>
-                    <button type="button" onclick="toggleSplitCompare()" id="splitBtn" class="tool-pill" style="border-color: var(--accent); color: var(--accent);">🌗 Split Compare</button>
+                    <button type="button" onclick="toggleZoom()" id="zoomBtn" class="tool-pill" title="Zoom Preview" aria-label="Zoom Preview">🔍 1x</button>
+                    <button type="button" onclick="flipHorizontal()" class="tool-pill" title="Mirror Flip" aria-label="Mirror Flip Subject">↔️ Flip</button>
+                    <button type="button" onclick="autoCropTransparent()" class="tool-pill" title="Trim empty margins" aria-label="Trim Transparent Margins">✂️ Trim</button>
+                    <button type="button" onclick="toggleSplitCompare()" id="splitBtn" class="tool-pill" style="border-color: var(--accent); color: var(--accent);" aria-label="Toggle Split Before and After Compare">🌗 Split Compare</button>
                 </div>
             </div>
 
             <div class="preview-wrapper" id="previewWrapper">
                 <div class="canvas-zoom-box" id="zoomBox">
-                    <canvas id="outputCanvas"></canvas>
+                    <canvas id="outputCanvas" role="img" aria-label="AI Background Remover Output Canvas"></canvas>
                 </div>
             </div>
-            <input type="range" id="splitRange" min="0" max="100" value="50" oninput="renderCanvas()">
+            <input type="range" id="splitRange" min="0" max="100" value="50" oninput="renderCanvas()" aria-label="Split Comparison Position">
 
             <!-- Pro Studio 5-Tab Bar -->
-            <div class="studio-tabs">
+            <div class="studio-tabs" role="tablist" aria-label="Pro Studio Editing Tabs">
                 <button type="button" class="tab-btn active" onclick="switchStudioTab('bgTab', this)">🎨 Backdrop</button>
                 <button type="button" class="tab-btn" onclick="switchStudioTab('sizeTab', this)">📐 Sizes</button>
                 <button type="button" class="tab-btn" onclick="switchStudioTab('lightTab', this)">☀️ Relight</button>
@@ -521,26 +521,42 @@
                 <div class="control-row">
                     <span class="control-label">Solid / Gradient:</span>
                     <div class="swatches">
-                        <div class="swatch swatch-transparent active" title="Transparent" onclick="setBgMode('transparent', null, this)"></div>
+                        <div class="swatch swatch-transparent active" id="swatchTransparent" title="Transparent" onclick="setBgMode('transparent', null, this)"></div>
                         <div class="swatch" style="background: #ffffff;" title="Passport White" onclick="setBgMode('color', '#ffffff', this)"></div>
                         <div class="swatch" style="background: #000000;" title="Pitch Black" onclick="setBgMode('color', '#000000', this)"></div>
                         <div class="swatch" style="background: #1d4ed8;" title="ID Blue" onclick="setBgMode('color', '#1d4ed8', this)"></div>
                         <div class="swatch" style="background: #dc2626;" title="Studio Red" onclick="setBgMode('color', '#dc2626', this)"></div>
                         <div class="swatch" style="background: linear-gradient(135deg, #6366f1, #ec4899);" title="Neon Gradient" onclick="setBgMode('gradient', ['#6366f1', '#ec4899'], this)"></div>
                         <div class="swatch" style="background: linear-gradient(135deg, #0ea5e9, #10b981);" title="Ocean Gradient" onclick="setBgMode('gradient', ['#0ea5e9', '#10b981'], this)"></div>
-                        <input type="color" id="customColorPicker" value="#16a34a" title="Pick Custom Color" onchange="setBgMode('color', this.value, null)">
+                        <input type="color" id="customColorPicker" value="#16a34a" title="Pick Custom Solid Color" aria-label="Custom Solid Color" onchange="setBgMode('color', this.value, null)">
+                    </div>
+                </div>
+                <div class="control-row">
+                    <span class="control-label">Custom Gradient:</span>
+                    <div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap;">
+                        <input type="color" id="gradColor1" value="#6366f1" title="Gradient Start Color" aria-label="Gradient Start Color" onchange="applyCustomGradient()">
+                        <input type="color" id="gradColor2" value="#ec4899" title="Gradient End Color" aria-label="Gradient End Color" onchange="applyCustomGradient()">
+                        <button type="button" class="tool-pill" id="customGradBtn" onclick="applyCustomGradient()">Apply Gradient</button>
                     </div>
                 </div>
                 <div class="control-row">
                     <span class="control-label">Pro Backdrop:</span>
-                    <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+                    <div style="display: flex; gap: 6px; flex-wrap: wrap; align-items: center;">
                         <button type="button" class="tool-pill" id="blurBgBtn" onclick="setBgMode('blur', null, this)">📷 DSLR Blur BG</button>
-                        <button type="button" class="tool-pill" onclick="document.getElementById('bgImageInput').click()">🌄 Upload Custom BG</button>
+                        <button type="button" class="tool-pill" id="customBgBtn" onclick="document.getElementById('bgImageInput').click()">🌄 Upload Custom BG</button>
+                        <span id="customBgStatus" style="font-size: 11px; color: var(--accent); font-weight: 600;"></span>
                     </div>
                 </div>
                 <div class="control-row" id="blurSliderRow" style="display: none;">
                     <span class="control-label">Blur Intensity:</span>
-                    <input type="range" id="blurAmount" min="2" max="28" value="12" oninput="renderCanvas()">
+                    <input type="range" id="blurAmount" min="2" max="28" value="12" oninput="renderCanvas()" aria-label="Blur Intensity">
+                </div>
+                <div class="control-row" id="customBgControlsRow" style="display: none;">
+                    <span class="control-label">BG Blur & Opacity:</span>
+                    <div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap;">
+                        <input type="range" id="customBgBlur" min="0" max="20" value="0" oninput="renderCanvas()" title="Custom BG Blur" aria-label="Custom Background Blur" style="width: 85px;">
+                        <input type="range" id="customBgOpacity" min="10" max="100" value="100" oninput="renderCanvas()" title="Custom BG Opacity" aria-label="Custom Background Opacity" style="width: 85px;">
+                    </div>
                 </div>
             </div>
 
@@ -558,7 +574,15 @@
                 </div>
                 <div class="control-row">
                     <span class="control-label">Subject Scale:</span>
-                    <input type="range" id="subjectScale" min="50" max="130" value="100" oninput="renderCanvas()">
+                    <input type="range" id="subjectScale" min="50" max="130" value="100" oninput="renderCanvas()" aria-label="Subject Scale">
+                </div>
+                <div class="control-row">
+                    <span class="control-label">Move X / Y:</span>
+                    <div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap;">
+                        <input type="range" id="offsetXSlider" min="-100" max="100" value="0" oninput="renderCanvas()" title="Horizontal Position" aria-label="Horizontal Position" style="width: 80px;">
+                        <input type="range" id="offsetYSlider" min="-100" max="100" value="0" oninput="renderCanvas()" title="Vertical Position" aria-label="Vertical Position" style="width: 80px;">
+                        <button type="button" class="tool-pill" onclick="resetPosition()">↩️</button>
+                    </div>
                 </div>
             </div>
 
@@ -566,15 +590,15 @@
             <div class="studio-panel" id="lightTab">
                 <div class="control-row">
                     <span class="control-label">Brightness:</span>
-                    <input type="range" id="subjBrightness" min="60" max="150" value="100" oninput="renderCanvas()">
+                    <input type="range" id="subjBrightness" min="60" max="150" value="100" oninput="renderCanvas()" aria-label="Subject Brightness">
                 </div>
                 <div class="control-row">
                     <span class="control-label">Contrast:</span>
-                    <input type="range" id="subjContrast" min="60" max="150" value="100" oninput="renderCanvas()">
+                    <input type="range" id="subjContrast" min="60" max="150" value="100" oninput="renderCanvas()" aria-label="Subject Contrast">
                 </div>
                 <div class="control-row">
                     <span class="control-label">Saturation:</span>
-                    <input type="range" id="subjSaturation" min="0" max="180" value="100" oninput="renderCanvas()">
+                    <input type="range" id="subjSaturation" min="0" max="180" value="100" oninput="renderCanvas()" aria-label="Subject Saturation">
                     <button type="button" class="tool-pill" onclick="resetLighting()">↩️ Reset</button>
                 </div>
             </div>
@@ -584,17 +608,20 @@
                 <div class="control-row">
                     <span class="control-label">Sticker Outline:</span>
                     <div style="display: flex; align-items: center; gap: 6px;">
-                        <input type="color" id="outlineColor" value="#ffffff" onchange="renderCanvas()">
-                        <input type="range" id="outlineSize" min="0" max="22" value="0" oninput="renderCanvas()">
+                        <input type="color" id="outlineColor" value="#ffffff" onchange="renderCanvas()" aria-label="Sticker Outline Color">
+                        <input type="range" id="outlineSize" min="0" max="22" value="0" oninput="renderCanvas()" aria-label="Sticker Outline Thickness">
                     </div>
                 </div>
                 <div class="control-row">
                     <span class="control-label">Drop Shadow:</span>
-                    <input type="range" id="shadowBlur" min="0" max="35" value="0" oninput="renderCanvas()">
+                    <div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap;">
+                        <input type="range" id="shadowBlur" min="0" max="35" value="0" oninput="renderCanvas()" aria-label="Drop Shadow Blur" style="width: 85px;">
+                        <input type="range" id="shadowOpacity" min="10" max="100" value="55" oninput="renderCanvas()" title="Shadow Darkness" aria-label="Drop Shadow Darkness" style="width: 85px;">
+                    </div>
                 </div>
                 <div class="control-row">
                     <span class="control-label">Edge Feather:</span>
-                    <input type="range" id="edgeFeather" min="0" max="5" step="0.5" value="0" oninput="renderCanvas()">
+                    <input type="range" id="edgeFeather" min="0" max="5" step="0.5" value="0" oninput="renderCanvas()" aria-label="Edge Feather">
                 </div>
             </div>
 
@@ -606,13 +633,13 @@
                         <button type="button" class="tool-pill" id="brushOffBtn" onclick="setBrushMode('none', this)">✋ Off</button>
                         <button type="button" class="tool-pill" id="brushEraseBtn" onclick="setBrushMode('erase', this)">🧹 Erase</button>
                         <button type="button" class="tool-pill" id="brushRestoreBtn" onclick="setBrushMode('restore', this)">🪄 Restore</button>
-                        <button type="button" class="tool-pill" id="undoBtn" onclick="undoMask()" disabled title="Undo">↩️</button>
-                        <button type="button" class="tool-pill" id="redoBtn" onclick="redoMask()" disabled title="Redo">↪️</button>
+                        <button type="button" class="tool-pill" id="undoBtn" onclick="undoMask()" disabled title="Undo" aria-label="Undo Brush Edit">↩️</button>
+                        <button type="button" class="tool-pill" id="redoBtn" onclick="redoMask()" disabled title="Redo" aria-label="Redo Brush Edit">↪️</button>
                     </div>
                 </div>
                 <div class="control-row">
                     <span class="control-label">Brush Size:</span>
-                    <input type="range" id="brushSize" min="5" max="80" value="25">
+                    <input type="range" id="brushSize" min="5" max="80" value="25" aria-label="Brush Size">
                     <button type="button" class="tool-pill" onclick="resetMaskEdits()">Reset Mask</button>
                 </div>
             </div>
@@ -633,10 +660,15 @@
             </div>
 
             <div class="share-actions">
-                <select id="downloadFormat" class="format-select" title="Choose File Format">
+                <select id="downloadFormat" class="format-select" title="Choose File Format" aria-label="Export File Format" onchange="updateEstimatedSize()">
                     <option value="image/png">PNG (HD)</option>
                     <option value="image/jpeg">JPG</option>
                     <option value="image/webp">WEBP</option>
+                </select>
+                <select id="downloadQuality" class="format-select" title="Export Quality" aria-label="Export Quality" onchange="updateEstimatedSize()">
+                    <option value="0.95">95% Quality</option>
+                    <option value="0.85">85% Quality</option>
+                    <option value="0.72">72% Quality</option>
                 </select>
                 <button type="button" class="btn-download" onclick="downloadResult()">⬇️ Download</button>
                 <button type="button" class="btn-share-mini" onclick="copyImageClipboard(this)">📋 Copy</button>
@@ -653,16 +685,16 @@
                 <a href="#" class="share-btn share-twitter" onclick="shareToPlatform('twitter'); return false;">✖ Twitter / X</a>
                 <a href="#" class="share-btn share-telegram" onclick="shareToPlatform('telegram'); return false;">✈ Telegram</a>
                 <a href="#" class="share-btn share-linkedin" onclick="shareToPlatform('linkedin'); return false;">💼 LinkedIn</a>
-                <button class="share-btn share-copy" onclick="copyPageLink(this);">📋 Copy Link</button>
+                <button type="button" class="share-btn share-copy" onclick="copyPageLink(this);">📋 Copy Link</button>
             </div>
         </div>
 
         <div class="seo-text">
             <strong>Pro Studio Features:</strong>
             <ul>
-                <li>Dual AI Precision Modes + Pixel-Perfect Split-Screen Before/After Slider</li>
-                <li>E-Commerce & Social Presets (1:1 Product, 16:9 YouTube, 9:16 Reels, Passport)</li>
-                <li>Undo/Redo Magic Touch-Up Brush, Subject Relighting, DSLR Blur & Sticker Outline</li>
+                <li>Dual AI Precision Modes + HEIC/HEIF Auto-Convert + Split-Screen Before/After Compare</li>
+                <li>E-Commerce & Social Presets (1:1 Product, 16:9 YouTube, 9:16 Reels, Passport) + X/Y Positioning</li>
+                <li>Undo/Redo Magic Touch-Up Brush, Subject Relighting, DSLR Blur, Custom BG & Sticker Outline</li>
                 <li>Dark & Light Theme Support with 100% private client-side processing</li>
             </ul>
         </div>
@@ -680,7 +712,7 @@
         <ol>
             <li><strong>Upload or Paste Image:</strong> Click the upload area, drag & drop a file, or press <strong>Ctrl+V</strong> to paste an image directly from your clipboard.</li>
             <li><strong>Choose AI Precision & Process:</strong> Select Balanced HD or Ultra Precision and click "Remove Background".</li>
-            <li><strong>Edit in Pro Studio:</strong> Customize backdrops (Solid, Gradient, DSLR Blur, or Custom Photo), pick E-commerce/YouTube sizes, adjust lighting, add sticker outlines, or touch up edges with the Magic Brush.</li>
+            <li><strong>Edit in Pro Studio:</strong> Customize backdrops (Solid, Custom Gradient, DSLR Blur, or Custom Photo), pick E-commerce/YouTube sizes, adjust lighting, add sticker outlines, or touch up edges with the Magic Brush.</li>
             <li><strong>Download or Copy:</strong> Click "Copy" to paste directly into WhatsApp/Canva, or download in PNG, JPG, or WEBP format.</li>
         </ol>
 
@@ -737,18 +769,6 @@
         window.location.replace('https://panchaltools.com/all-tools/ai-tools/ai-background-remover.html');
     }
 
-    document.addEventListener('keydown', function(e) {
-        if (
-            e.key === 'F12' ||
-            (e.ctrlKey && e.shiftKey && ['I', 'J', 'C', 'K'].includes(e.key.toUpperCase())) ||
-            (e.ctrlKey && ['U', 'S'].includes(e.key.toUpperCase())) ||
-            (e.metaKey && e.altKey && ['I', 'J', 'U'].includes(e.key.toUpperCase()))
-        ) {
-            e.preventDefault();
-            return false;
-        }
-    });
-
     document.addEventListener('dragstart', function(e) {
         if (e.target.tagName === 'IMG' || e.target.tagName === 'CANVAS') {
             e.preventDefault();
@@ -767,11 +787,30 @@ function toggleTheme() {
 <!-- Client-side AI Background Removal & Pro Studio Engine -->
 <script type="module">
     let removeBackgroundFn = null;
+    let heic2anyFn = null;
+
+    const bgCdnUrls = [
+        'https://cdn.jsdelivr.net/npm/@imgly/background-removal@1.4.5/+esm',
+        'https://esm.sh/@imgly/background-removal@1.4.5'
+    ];
+
+    for (const url of bgCdnUrls) {
+        try {
+            const mod = await import(url);
+            if (mod && typeof mod.removeBackground === 'function') {
+                removeBackgroundFn = mod.removeBackground;
+                break;
+            }
+        } catch (modErr) {
+            console.warn('BG library CDN fallback check:', url, modErr);
+        }
+    }
+
     try {
-        const mod = await import('https://cdn.jsdelivr.net/npm/@imgly/background-removal@1.4.5/+esm');
-        removeBackgroundFn = mod && mod.removeBackground ? mod.removeBackground : null;
-    } catch (modErr) {
-        console.error('Background removal module load failed:', modErr);
+        const heicMod = await import('https://cdn.jsdelivr.net/npm/heic2any@0.0.4/+esm');
+        heic2anyFn = heicMod && typeof heicMod.default === 'function' ? heicMod.default : null;
+    } catch (heicErr) {
+        console.warn('heic2any not loaded:', heicErr);
     }
 
     let selectedFile = null;
@@ -788,6 +827,7 @@ function toggleTheme() {
     let isFlipped = false;
     let zoomLevel = 1;
     let splitActive = false;
+    let isDraggingSplitOnCanvas = false;
 
     let brushMode = 'none';
     let isDrawing = false;
@@ -802,12 +842,46 @@ function toggleTheme() {
     const uploadLabel = document.getElementById('uploadLabel');
     const outputCanvas = document.getElementById('outputCanvas');
     const brushCursor = document.getElementById('brushCursor');
+    const previewWrapper = document.getElementById('previewWrapper');
+
+    function isHeicFile(file) {
+        if (!file) return false;
+        const t = String(file.type || '').toLowerCase();
+        return t.includes('heic') || t.includes('heif') || /\.(heic|heif)$/i.test(String(file.name || ''));
+    }
 
     function isSupportedImageFile(file) {
         if (!file) return false;
         const t = String(file.type || '').toLowerCase();
         if (t.startsWith('image/')) return true;
         return /\.(jpe?g|png|webp|gif|heic|heif|bmp|avif)$/i.test(String(file.name || ''));
+    }
+
+    async function normalizeImageFile(file) {
+        if (!isHeicFile(file)) return file;
+        if (heic2anyFn) {
+            const convertedBlob = await heic2anyFn({ blob: file, toType: 'image/jpeg', quality: 0.92 });
+            const finalBlob = Array.isArray(convertedBlob) ? convertedBlob[0] : convertedBlob;
+            const cleanName = (file.name || 'camera-photo').replace(/\.(heic|heif)$/i, '.jpg');
+            return new File([finalBlob], cleanName, { type: 'image/jpeg' });
+        }
+        return file;
+    }
+
+    function loadImageElementFromFile(file) {
+        return new Promise((resolve, reject) => {
+            const url = URL.createObjectURL(file);
+            const img = new Image();
+            img.onload = () => {
+                URL.revokeObjectURL(url);
+                resolve(img);
+            };
+            img.onerror = (err) => {
+                URL.revokeObjectURL(url);
+                reject(err);
+            };
+            img.src = url;
+        });
     }
 
     window.setModelQuality = function(model, btn) {
@@ -820,18 +894,23 @@ function toggleTheme() {
         if (e.target.files && e.target.files[0]) handleFileSelect(e.target.files[0]);
     });
 
-    bgImageInput.addEventListener('change', (e) => {
+    bgImageInput.addEventListener('change', async (e) => {
         if (e.target.files && e.target.files[0]) {
-            const reader = new FileReader();
-            reader.onload = (ev) => {
-                const img = new Image();
-                img.onload = () => {
-                    customBgImageObj = img;
-                    setBgMode('image', null, null);
-                };
-                img.src = ev.target.result;
-            };
-            reader.readAsDataURL(e.target.files[0]);
+            try {
+                const rawBg = e.target.files[0];
+                if (!isSupportedImageFile(rawBg)) {
+                    alert('Please choose a valid image for custom background.');
+                    return;
+                }
+                const normalizedBg = await normalizeImageFile(rawBg);
+                customBgImageObj = await loadImageElementFromFile(normalizedBg);
+                document.getElementById('customBgStatus').textContent = `✓ ${normalizedBg.name || 'Custom BG'}`;
+                document.getElementById('customBgControlsRow').style.display = 'flex';
+                setBgMode('image', null, document.getElementById('customBgBtn'));
+            } catch (err) {
+                console.error(err);
+                alert('Could not load custom background image. Try JPG or PNG.');
+            }
         }
     });
 
@@ -855,26 +934,38 @@ function toggleTheme() {
     dropZone.addEventListener('drop', (e) => {
         e.preventDefault();
         dropZone.classList.remove('dragover');
-        if (e.dataTransfer.files && e.dataTransfer.files[0]) handleFileSelect(e.dataTransfer.files[0]);
+        if (e.dataTransfer.files && e.dataTransfer.files[0]) {
+            try {
+                const dt = new DataTransfer();
+                dt.items.add(e.dataTransfer.files[0]);
+                imageInput.files = dt.files;
+            } catch (_) {}
+            handleFileSelect(e.dataTransfer.files[0]);
+        }
     });
 
-    function handleFileSelect(file) {
+    async function handleFileSelect(file) {
         if (!isSupportedImageFile(file)) {
-            alert('Please upload a valid image file (JPG, PNG, or WEBP).');
+            alert('Please upload a valid image file (JPG, PNG, WEBP, or HEIC).');
             return;
         }
-        selectedFile = file;
-        uploadLabel.textContent = `Selected: ${file.name || 'Pasted Image'}`;
-        removeBtn.disabled = false;
+        removeBtn.disabled = true;
+        uploadLabel.textContent = `Preparing: ${file.name || 'Pasted Image'}...`;
         document.getElementById('result').style.display = 'none';
 
-        const reader = new FileReader();
-        reader.onload = (ev) => {
-            const img = new Image();
-            img.onload = () => { originalImageObj = img; };
-            img.src = ev.target.result;
-        };
-        reader.readAsDataURL(file);
+        try {
+            const processedFile = await normalizeImageFile(file);
+            originalImageObj = await loadImageElementFromFile(processedFile);
+            selectedFile = processedFile;
+            uploadLabel.textContent = `Selected: ${processedFile.name || 'Pasted Image'}`;
+            removeBtn.disabled = false;
+        } catch (err) {
+            console.error('Image load error:', err);
+            selectedFile = null;
+            originalImageObj = null;
+            uploadLabel.textContent = 'Click to Upload or Drag & Drop Image';
+            alert('This photo format could not be decoded in your browser. Please convert it to JPG or PNG and try again.');
+        }
     }
 
     function cloneCanvas(src) {
@@ -892,7 +983,7 @@ function toggleTheme() {
 
     function saveHistoryState() {
         if (!maskCanvas) return;
-        if (undoStack.length >= 15) undoStack.shift();
+        if (undoStack.length >= 10) undoStack.shift();
         undoStack.push(cloneCanvas(maskCanvas));
         redoStack = [];
         updateHistoryButtons();
@@ -929,9 +1020,9 @@ function toggleTheme() {
 
         removeBtn.disabled = true;
         progressWrap.style.display = 'block';
-        progressBar.style.width = '10%';
+        progressBar.style.width = '12%';
         statusText.textContent = 'Initializing AI Engine...';
-        percentText.textContent = '10%';
+        percentText.textContent = '12%';
 
         const startTime = performance.now();
 
@@ -943,7 +1034,7 @@ function toggleTheme() {
                         const pct = Math.min(95, Math.round((current / total) * 100));
                         progressBar.style.width = pct + '%';
                         percentText.textContent = pct + '%';
-                        statusText.textContent = key.includes('fetch') ? 'Downloading AI Weights...' : 'Removing Background...';
+                        statusText.textContent = key.includes('fetch') ? 'Downloading AI Weights...' : 'Extracting Subject Mask...';
                     }
                 }
             });
@@ -974,6 +1065,8 @@ function toggleTheme() {
             document.getElementById('zoomBox').style.transform = 'scale(1)';
             document.getElementById('zoomBtn').textContent = '🔍 1x';
             document.getElementById('subjectScale').value = 100;
+            document.getElementById('offsetXSlider').value = 0;
+            document.getElementById('offsetYSlider').value = 0;
             setBrushMode('none', document.getElementById('brushOffBtn'));
             renderCanvas();
 
@@ -1009,11 +1102,25 @@ function toggleTheme() {
             const h = Math.max(baseH, Math.round(baseW * (16 / 9)));
             return { w: Math.round(h * (9 / 16)), h: h };
         } else if (aspectRatioMode === 'passport') {
-            const h = Math.max(baseH, 600);
+            const h = Math.max(baseH, 450);
             return { w: Math.round(h * (3.5 / 4.5)), h: h };
         }
         return { w: baseW, h: baseH };
     }
+
+    window.updateEstimatedSize = function() {
+        if (!outputCanvas || !outputCanvas.width || !outputCanvas.height) return;
+        clearTimeout(sizeCalcTimer);
+        sizeCalcTimer = setTimeout(() => {
+            const format = document.getElementById('downloadFormat').value;
+            const quality = parseFloat(document.getElementById('downloadQuality').value) || 0.92;
+            outputCanvas.toBlob((blob) => {
+                if (!blob) return;
+                const kb = Math.round(blob.size / 1024);
+                document.getElementById('estFileSize').textContent = kb > 1024 ? (kb / 1024).toFixed(1) + ' MB' : kb + ' KB';
+            }, format, quality);
+        }, 180);
+    };
 
     window.renderCanvas = function() {
         if (!maskCanvas) return;
@@ -1047,23 +1154,33 @@ function toggleTheme() {
             ctx.drawImage(originalImageObj, (w - nw) / 2 - blurVal, (h - nh) / 2 - blurVal, nw + blurVal * 2, nh + blurVal * 2);
             ctx.restore();
         } else if (bgMode === 'image' && customBgImageObj) {
+            const bgBlurVal = parseInt(document.getElementById('customBgBlur').value, 10) || 0;
+            const bgOpVal = (parseInt(document.getElementById('customBgOpacity').value, 10) || 100) / 100;
             const scale = Math.max(w / customBgImageObj.width, h / customBgImageObj.height);
             const nw = customBgImageObj.width * scale;
             const nh = customBgImageObj.height * scale;
-            ctx.drawImage(customBgImageObj, (w - nw) / 2, (h - nh) / 2, nw, nh);
+            ctx.save();
+            ctx.globalAlpha = bgOpVal;
+            if (bgBlurVal > 0) ctx.filter = `blur(${bgBlurVal}px)`;
+            ctx.drawImage(customBgImageObj, (w - nw) / 2 - bgBlurVal, (h - nh) / 2 - bgBlurVal, nw + bgBlurVal * 2, nh + bgBlurVal * 2);
+            ctx.restore();
         }
 
         const subjScalePct = parseInt(document.getElementById('subjectScale').value, 10) / 100;
+        const moveXPct = (parseInt(document.getElementById('offsetXSlider').value, 10) || 0) / 100;
+        const moveYPct = (parseInt(document.getElementById('offsetYSlider').value, 10) || 0) / 100;
+
         const fitScale = Math.min(w / baseW, h / baseH) * subjScalePct;
         const drawW = baseW * fitScale;
         const drawH = baseH * fitScale;
-        const offsetX = (w - drawW) / 2;
-        const offsetY = (h - drawH) / 2;
+        const offsetX = (w - drawW) / 2 + moveXPct * (w * 0.35);
+        const offsetY = (h - drawH) / 2 + moveYPct * (h * 0.35);
 
         const feather = parseFloat(document.getElementById('edgeFeather').value);
         const outlineSize = parseInt(document.getElementById('outlineSize').value, 10);
         const outlineColor = document.getElementById('outlineColor').value;
         const shadowBlur = parseInt(document.getElementById('shadowBlur').value, 10);
+        const shadowAlpha = ((parseInt(document.getElementById('shadowOpacity').value, 10) || 55) / 100).toFixed(2);
         const bright = document.getElementById('subjBrightness').value;
         const contrast = document.getElementById('subjContrast').value;
         const sat = document.getElementById('subjSaturation').value;
@@ -1082,7 +1199,7 @@ function toggleTheme() {
             sCtx.fillStyle = outlineColor;
             sCtx.fillRect(0, 0, baseW, baseH);
 
-            const steps = 16;
+            const steps = Math.max(24, outlineSize * 2);
             for (let i = 0; i < steps; i++) {
                 const angle = (i * 2 * Math.PI) / steps;
                 const dx = Math.cos(angle) * outlineSize;
@@ -1092,7 +1209,7 @@ function toggleTheme() {
         }
 
         if (shadowBlur > 0) {
-            ctx.shadowColor = 'rgba(0, 0, 0, 0.55)';
+            ctx.shadowColor = `rgba(0, 0, 0, ${shadowAlpha})`;
             ctx.shadowBlur = shadowBlur;
             ctx.shadowOffsetX = 0;
             ctx.shadowOffsetY = Math.round(shadowBlur * 0.25);
@@ -1127,14 +1244,7 @@ function toggleTheme() {
             ctx.restore();
         }
 
-        clearTimeout(sizeCalcTimer);
-        sizeCalcTimer = setTimeout(() => {
-            outputCanvas.toBlob((blob) => {
-                if (!blob) return;
-                const kb = Math.round(blob.size / 1024);
-                document.getElementById('estFileSize').textContent = kb > 1024 ? (kb / 1024).toFixed(1) + ' MB' : kb + ' KB';
-            }, 'image/png');
-        }, 180);
+        updateEstimatedSize();
     };
 
     window.switchStudioTab = function(tabId, btn) {
@@ -1150,16 +1260,30 @@ function toggleTheme() {
         if (mode === 'gradient' && val) bgGradient = val;
         document.querySelectorAll('.swatch').forEach(s => s.classList.remove('active'));
         document.getElementById('blurBgBtn').classList.remove('active');
+        document.getElementById('customBgBtn').classList.remove('active');
+        document.getElementById('customGradBtn').classList.remove('active');
         document.getElementById('blurSliderRow').style.display = (mode === 'blur') ? 'flex' : 'none';
 
         if (el) el.classList.add('active');
         renderCanvas();
     };
 
+    window.applyCustomGradient = function() {
+        const c1 = document.getElementById('gradColor1').value;
+        const c2 = document.getElementById('gradColor2').value;
+        setBgMode('gradient', [c1, c2], document.getElementById('customGradBtn'));
+    };
+
     window.setAspectRatio = function(ratio, btn) {
         aspectRatioMode = ratio;
         document.querySelectorAll('#sizeTab .tool-pill').forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
+        renderCanvas();
+    };
+
+    window.resetPosition = function() {
+        document.getElementById('offsetXSlider').value = 0;
+        document.getElementById('offsetYSlider').value = 0;
         renderCanvas();
     };
 
@@ -1215,7 +1339,7 @@ function toggleTheme() {
         const clientX = e.touches ? e.touches[0].clientX : e.clientX;
         const clientY = e.touches ? e.touches[0].clientY : e.clientY;
         const rawSize = parseInt(document.getElementById('brushSize').value, 10);
-        const displaySize = Math.max(8, (rawSize * 2) * (rect.width / 500));
+        const displaySize = Math.max(8, (rawSize * 2) * (rect.width / 500) * zoomLevel);
 
         brushCursor.style.display = 'block';
         brushCursor.style.width = displaySize + 'px';
@@ -1237,11 +1361,13 @@ function toggleTheme() {
         const baseW = maskCanvas.width;
         const baseH = maskCanvas.height;
         const subjScalePct = parseInt(document.getElementById('subjectScale').value, 10) / 100;
+        const moveXPct = (parseInt(document.getElementById('offsetXSlider').value, 10) || 0) / 100;
+        const moveYPct = (parseInt(document.getElementById('offsetYSlider').value, 10) || 0) / 100;
         const fitScale = Math.min(outputCanvas.width / baseW, outputCanvas.height / baseH) * subjScalePct;
         const drawW = baseW * fitScale;
         const drawH = baseH * fitScale;
-        const offsetX = (outputCanvas.width - drawW) / 2;
-        const offsetY = (outputCanvas.height - drawH) / 2;
+        const offsetX = (outputCanvas.width - drawW) / 2 + moveXPct * (outputCanvas.width * 0.35);
+        const offsetY = (outputCanvas.height - drawH) / 2 + moveYPct * (outputCanvas.height * 0.35);
 
         let mx = (cx - offsetX) / fitScale;
         let my = (cy - offsetY) / fitScale;
@@ -1249,8 +1375,22 @@ function toggleTheme() {
         return { x: mx, y: my, scaleFactor: fitScale };
     }
 
+    function updateSplitFromPointer(e) {
+        const rect = outputCanvas.getBoundingClientRect();
+        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+        if (!rect.width) return;
+        const pct = Math.max(0, Math.min(100, Math.round(((clientX - rect.left) / rect.width) * 100)));
+        document.getElementById('splitRange').value = pct;
+        renderCanvas();
+    }
+
     function applyBrush(e) {
         updateBrushCursor(e);
+        if (splitActive && isDraggingSplitOnCanvas) {
+            e.preventDefault();
+            updateSplitFromPointer(e);
+            return;
+        }
         if (!isDrawing || brushMode === 'none' || !maskCanvas) return;
         e.preventDefault();
         const { x, y, scaleFactor } = getCanvasCoords(e);
@@ -1274,21 +1414,31 @@ function toggleTheme() {
     }
 
     outputCanvas.addEventListener('mousedown', (e) => {
+        if (splitActive && brushMode === 'none') {
+            isDraggingSplitOnCanvas = true;
+            updateSplitFromPointer(e);
+            return;
+        }
         if (brushMode !== 'none') saveHistoryState();
         isDrawing = true;
         applyBrush(e);
     });
     outputCanvas.addEventListener('mousemove', applyBrush);
     outputCanvas.addEventListener('mouseleave', () => { brushCursor.style.display = 'none'; });
-    window.addEventListener('mouseup', () => { isDrawing = false; });
+    window.addEventListener('mouseup', () => { isDrawing = false; isDraggingSplitOnCanvas = false; });
 
     outputCanvas.addEventListener('touchstart', (e) => {
+        if (splitActive && brushMode === 'none') {
+            isDraggingSplitOnCanvas = true;
+            updateSplitFromPointer(e);
+            return;
+        }
         if (brushMode !== 'none') saveHistoryState();
         isDrawing = true;
         applyBrush(e);
     }, { passive: false });
     outputCanvas.addEventListener('touchmove', applyBrush, { passive: false });
-    window.addEventListener('touchend', () => { isDrawing = false; brushCursor.style.display = 'none'; });
+    window.addEventListener('touchend', () => { isDrawing = false; isDraggingSplitOnCanvas = false; brushCursor.style.display = 'none'; });
 
     window.resetMaskEdits = function() {
         if (!initialCutoutCanvas || !maskCanvas) return;
@@ -1335,7 +1485,7 @@ function toggleTheme() {
         cropped.getContext('2d').drawImage(maskCanvas, minX, minY, cropW, cropH, 0, 0, cropW, cropH);
 
         maskCanvas = cropped;
-        initialCutoutCanvas = cloneCanvas(cropped);
+        if (!initialCutoutCanvas) initialCutoutCanvas = cloneCanvas(cropped);
         if (bgMode === 'blur' || bgMode === 'image') bgMode = 'transparent';
         renderCanvas();
     };
@@ -1362,6 +1512,7 @@ function toggleTheme() {
         if (wasSplit) { splitActive = false; renderCanvas(); }
 
         const format = document.getElementById('downloadFormat').value;
+        const quality = parseFloat(document.getElementById('downloadQuality').value) || 0.95;
         const ext = format.split('/')[1];
         const exportCanvas = document.createElement('canvas');
         exportCanvas.width = outputCanvas.width;
@@ -1379,7 +1530,7 @@ function toggleTheme() {
         const link = document.createElement('a');
         const baseName = selectedFile && selectedFile.name ? selectedFile.name.replace(/\.[^/.]+$/, "") : "ai-cutout";
         link.download = `${baseName}-no-bg.${ext}`;
-        link.href = exportCanvas.toDataURL(format, 0.95);
+        link.href = exportCanvas.toDataURL(format, quality);
         link.click();
     };
 
@@ -1391,6 +1542,8 @@ function toggleTheme() {
         redoStack = [];
         updateHistoryButtons();
         imageInput.value = '';
+        document.getElementById('customBgStatus').textContent = '';
+        document.getElementById('customBgControlsRow').style.display = 'none';
         uploadLabel.textContent = 'Click to Upload or Drag & Drop Image';
         removeBtn.disabled = true;
         document.getElementById('result').style.display = 'none';
