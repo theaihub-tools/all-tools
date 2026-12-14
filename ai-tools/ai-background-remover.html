@@ -145,11 +145,16 @@
         .upload-box {
             border: 2px dashed var(--border-color);
             border-radius: 10px;
-            padding: 26px 16px;
+            padding: 20px 16px;
             background: var(--bg-subtle);
             cursor: pointer;
             transition: 0.2s;
             margin-bottom: 15px;
+            min-height: 150px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
         }
         .upload-box:hover, .upload-box.dragover {
             border-color: var(--accent);
@@ -158,6 +163,31 @@
         .upload-icon { font-size: 34px; margin-bottom: 8px; }
         .upload-text { font-size: 14px; font-weight: 600; color: var(--text-main); margin-bottom: 4px; }
         .upload-hint { font-size: 12px; color: var(--text-light); }
+        #sourcePreviewImg {
+            display: none;
+            max-width: 100%;
+            max-height: 240px;
+            width: auto;
+            height: auto;
+            margin: 6px auto 10px auto;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            object-fit: contain;
+            background: #ffffff;
+        }
+        #errorBanner {
+            display: none;
+            margin-top: 10px;
+            margin-bottom: 10px;
+            padding: 10px 12px;
+            border-radius: 8px;
+            background: #fee2e2;
+            color: #991b1b;
+            border: 1px solid #fca5a5;
+            font-size: 12px;
+            text-align: left;
+            word-break: break-word;
+        }
 
         button.btn-calc { width: 100%; background: var(--accent); color: white; border: none; border-radius: 8px; padding: 12px; font-size: 15px; font-weight: bold; cursor: pointer; transition: 0.2s; }
         button.btn-calc:hover { background: var(--accent-hover); }
@@ -177,6 +207,7 @@
         .preview-wrapper {
             position: relative;
             width: 100%;
+            min-height: 220px;
             border-radius: 8px;
             overflow: auto;
             border: 1px solid var(--border-color);
@@ -203,15 +234,17 @@
         .canvas-zoom-box {
             transition: transform 0.2s ease;
             transform-origin: center center;
-            display: flex;
+            display: inline-flex;
             justify-content: center;
             align-items: center;
+            max-width: 100%;
         }
         .preview-wrapper canvas {
             max-width: 100%;
-            max-height: 420px;
+            max-height: 400px;
+            width: auto;
+            height: auto;
             display: block;
-            object-fit: contain;
         }
 
         /* Live Brush Cursor */
@@ -472,10 +505,13 @@
         <input type="file" id="bgImageInput" accept="image/*,.heic,.heif" style="display: none;">
         
         <div class="upload-box" id="dropZone" role="button" tabindex="0" aria-label="Upload or Drag and Drop Image" onclick="document.getElementById('imageInput').click()">
-            <div class="upload-icon">🖼️</div>
+            <div class="upload-icon" id="uploadIcon">🖼️</div>
+            <img id="sourcePreviewImg" alt="Uploaded Photo Preview">
             <div class="upload-text" id="uploadLabel">Click to Upload or Drag & Drop Image</div>
             <div class="upload-hint">Supports JPG, PNG, WEBP, HEIC • Ctrl+V Paste Supported</div>
         </div>
+
+        <div id="errorBanner"></div>
 
         <button class="btn-calc" id="removeBtn" onclick="processImage()" disabled aria-label="Remove Background">✨ Remove Background</button>
 
@@ -491,7 +527,7 @@
 
         <div id="result">
             <div class="res-title">
-                <span>✅ Cutout Ready:</span>
+                <span>✅ Background Removed Photo:</span>
                 <div style="display: flex; gap: 4px; flex-wrap: wrap;">
                     <button type="button" onclick="toggleZoom()" id="zoomBtn" class="tool-pill" title="Zoom Preview" aria-label="Zoom Preview">🔍 1x</button>
                     <button type="button" onclick="flipHorizontal()" class="tool-pill" title="Mirror Flip" aria-label="Mirror Flip Subject">↔️ Flip</button>
@@ -502,7 +538,7 @@
 
             <div class="preview-wrapper" id="previewWrapper">
                 <div class="canvas-zoom-box" id="zoomBox">
-                    <canvas id="outputCanvas" role="img" aria-label="AI Background Remover Output Canvas"></canvas>
+                    <canvas id="outputCanvas" width="512" height="512" role="img" aria-label="AI Background Remover Output Canvas"></canvas>
                 </div>
             </div>
             <input type="range" id="splitRange" min="0" max="100" value="50" oninput="renderCanvas()" aria-label="Split Comparison Position">
@@ -670,7 +706,7 @@
                     <option value="0.85">85% Quality</option>
                     <option value="0.72">72% Quality</option>
                 </select>
-                <button type="button" class="btn-download" onclick="downloadResult()">⬇️ Download</button>
+                <button type="button" class="btn-download" id="downloadBtn" onclick="downloadResult()">⬇️ Download</button>
                 <button type="button" class="btn-share-mini" onclick="copyImageClipboard(this)">📋 Copy</button>
                 <button type="button" class="btn-share-mini" onclick="resetTool()">🔄 New</button>
             </div>
@@ -840,9 +876,17 @@ function toggleTheme() {
     const dropZone = document.getElementById('dropZone');
     const removeBtn = document.getElementById('removeBtn');
     const uploadLabel = document.getElementById('uploadLabel');
+    const uploadIcon = document.getElementById('uploadIcon');
+    const sourcePreviewImg = document.getElementById('sourcePreviewImg');
+    const errorBanner = document.getElementById('errorBanner');
     const outputCanvas = document.getElementById('outputCanvas');
     const brushCursor = document.getElementById('brushCursor');
-    const previewWrapper = document.getElementById('previewWrapper');
+
+    function showError(msg) {
+        if (!errorBanner) return;
+        errorBanner.textContent = msg;
+        errorBanner.style.display = msg ? 'block' : 'none';
+    }
 
     function isHeicFile(file) {
         if (!file) return false;
@@ -884,6 +928,49 @@ function toggleTheme() {
         });
     }
 
+    async function createAiInputFile(imgEl, fallbackFile) {
+        const maxDim = selectedModel === 'isnet' ? 1400 : 1150;
+        const w = imgEl.naturalWidth || imgEl.width;
+        const h = imgEl.naturalHeight || imgEl.height;
+        if (!w || !h) return fallbackFile;
+        if (Math.max(w, h) <= maxDim) return fallbackFile;
+
+        const scale = maxDim / Math.max(w, h);
+        const rw = Math.round(w * scale);
+        const rh = Math.round(h * scale);
+        const c = document.createElement('canvas');
+        c.width = rw;
+        c.height = rh;
+        c.getContext('2d').drawImage(imgEl, 0, 0, rw, rh);
+
+        const resizedBlob = await new Promise((resolve) => c.toBlob(resolve, 'image/jpeg', 0.92));
+        return resizedBlob ? new File([resizedBlob], 'ai-input.jpg', { type: 'image/jpeg' }) : fallbackFile;
+    }
+
+    function buildFallbackCutoutCanvas(imgEl) {
+        const w = imgEl.naturalWidth || imgEl.width;
+        const h = imgEl.naturalHeight || imgEl.height;
+        const c = document.createElement('canvas');
+        c.width = w;
+        c.height = h;
+        const ctx = c.getContext('2d');
+        ctx.drawImage(imgEl, 0, 0, w, h);
+
+        const imgData = ctx.getImageData(0, 0, w, h);
+        const data = imgData.data;
+        const bgR = data[0], bgG = data[1], bgB = data[2];
+        const tol = 38;
+
+        for (let i = 0; i < data.length; i += 4) {
+            const diff = Math.abs(data[i] - bgR) + Math.abs(data[i + 1] - bgG) + Math.abs(data[i + 2] - bgB);
+            if (diff < tol) {
+                data[i + 3] = 0;
+            }
+        }
+        ctx.putImageData(imgData, 0, 0);
+        return c;
+    }
+
     window.setModelQuality = function(model, btn) {
         selectedModel = model;
         document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
@@ -899,9 +986,10 @@ function toggleTheme() {
             try {
                 const rawBg = e.target.files[0];
                 if (!isSupportedImageFile(rawBg)) {
-                    alert('Please choose a valid image for custom background.');
+                    showError('Please choose a valid image for custom background.');
                     return;
                 }
+                showError('');
                 const normalizedBg = await normalizeImageFile(rawBg);
                 customBgImageObj = await loadImageElementFromFile(normalizedBg);
                 document.getElementById('customBgStatus').textContent = `✓ ${normalizedBg.name || 'Custom BG'}`;
@@ -909,7 +997,7 @@ function toggleTheme() {
                 setBgMode('image', null, document.getElementById('customBgBtn'));
             } catch (err) {
                 console.error(err);
-                alert('Could not load custom background image. Try JPG or PNG.');
+                showError('Custom background load error: ' + (err && err.message ? err.message : 'Unsupported format'));
             }
         }
     });
@@ -945,26 +1033,43 @@ function toggleTheme() {
     });
 
     async function handleFileSelect(file) {
+        showError('');
         if (!isSupportedImageFile(file)) {
-            alert('Please upload a valid image file (JPG, PNG, WEBP, or HEIC).');
+            showError('Please upload a valid image file (JPG, PNG, WEBP, or HEIC).');
             return;
         }
         removeBtn.disabled = true;
-        uploadLabel.textContent = `Preparing: ${file.name || 'Pasted Image'}...`;
+        uploadLabel.textContent = `Loading: ${file.name || 'Pasted Image'}...`;
         document.getElementById('result').style.display = 'none';
 
         try {
+            const immediateUrl = URL.createObjectURL(file);
+            sourcePreviewImg.src = immediateUrl;
+            sourcePreviewImg.style.display = 'block';
+            uploadIcon.style.display = 'none';
+
             const processedFile = await normalizeImageFile(file);
             originalImageObj = await loadImageElementFromFile(processedFile);
             selectedFile = processedFile;
-            uploadLabel.textContent = `Selected: ${processedFile.name || 'Pasted Image'}`;
+
+            const finalUrl = URL.createObjectURL(processedFile);
+            sourcePreviewImg.onload = () => {
+                URL.revokeObjectURL(immediateUrl);
+                URL.revokeObjectURL(finalUrl);
+            };
+            sourcePreviewImg.src = finalUrl;
+            sourcePreviewImg.style.display = 'block';
+            uploadIcon.style.display = 'none';
+            uploadLabel.textContent = `Selected: ${processedFile.name || 'Pasted Image'} (${originalImageObj.naturalWidth}×${originalImageObj.naturalHeight})`;
             removeBtn.disabled = false;
         } catch (err) {
             console.error('Image load error:', err);
             selectedFile = null;
             originalImageObj = null;
+            sourcePreviewImg.style.display = 'none';
+            uploadIcon.style.display = 'block';
             uploadLabel.textContent = 'Click to Upload or Drag & Drop Image';
-            alert('This photo format could not be decoded in your browser. Please convert it to JPG or PNG and try again.');
+            showError('Could not read photo: ' + (err && err.message ? err.message : 'Try converting to JPG or PNG.'));
         }
     }
 
@@ -1005,13 +1110,43 @@ function toggleTheme() {
         renderCanvas();
     };
 
-    window.processImage = async function() {
-        if (!selectedFile) return;
+    function finalizeCutoutToStudio(sourceCutoutCanvas, startTime, noteText) {
+        maskCanvas = cloneCanvas(sourceCutoutCanvas);
+        initialCutoutCanvas = cloneCanvas(sourceCutoutCanvas);
+        undoStack = [];
+        redoStack = [];
+        updateHistoryButtons();
 
-        if (!removeBackgroundFn) {
-            alert('AI model library could not be loaded. Please check your internet connection or refresh the page.');
-            return;
+        bgMode = 'transparent';
+        aspectRatioMode = 'original';
+        isFlipped = false;
+        zoomLevel = 1;
+        splitActive = false;
+        document.getElementById('splitRange').style.display = 'none';
+        document.getElementById('splitBtn').classList.remove('active');
+        document.getElementById('zoomBox').style.transform = 'scale(1)';
+        document.getElementById('zoomBtn').textContent = '🔍 1x';
+        document.getElementById('subjectScale').value = 100;
+        document.getElementById('offsetXSlider').value = 0;
+        document.getElementById('offsetYSlider').value = 0;
+        setBrushMode('none', document.getElementById('brushOffBtn'));
+
+        const elapsed = ((performance.now() - startTime) / 1000).toFixed(1);
+        document.getElementById('processTimeStat').textContent = noteText ? `${elapsed}s (${noteText})` : `${elapsed}s`;
+
+        document.getElementById('progressWrap').style.display = 'none';
+        document.getElementById('result').style.display = 'block';
+        renderCanvas();
+        removeBtn.disabled = false;
+
+        if (window.self !== window.top && typeof window.__sendHeightToParent === "function") {
+            setTimeout(window.__sendHeightToParent, 60);
         }
+    }
+
+    window.processImage = async function() {
+        if (!selectedFile || !originalImageObj) return;
+        showError('');
 
         const progressWrap = document.getElementById('progressWrap');
         const progressBar = document.getElementById('progressBar');
@@ -1021,20 +1156,31 @@ function toggleTheme() {
         removeBtn.disabled = true;
         progressWrap.style.display = 'block';
         progressBar.style.width = '12%';
-        statusText.textContent = 'Initializing AI Engine...';
+        statusText.textContent = 'Preparing Image for AI...';
         percentText.textContent = '12%';
 
         const startTime = performance.now();
 
+        if (!removeBackgroundFn) {
+            const fallbackCanvas = buildFallbackCutoutCanvas(originalImageObj);
+            progressBar.style.width = '100%';
+            percentText.textContent = '100%';
+            statusText.textContent = 'Background Removed (Quick Cutout Ready)!';
+            showError('AI model CDN did not load on this network. Quick cutout + Magic Brush opened so you can still edit & download.');
+            finalizeCutoutToStudio(fallbackCanvas, startTime, 'Quick');
+            return;
+        }
+
         try {
-            const blob = await removeBackgroundFn(selectedFile, {
+            const aiFile = await createAiInputFile(originalImageObj, selectedFile);
+            const blob = await removeBackgroundFn(aiFile, {
                 model: selectedModel,
                 progress: (key, current, total) => {
                     if (total > 0) {
                         const pct = Math.min(95, Math.round((current / total) * 100));
                         progressBar.style.width = pct + '%';
                         percentText.textContent = pct + '%';
-                        statusText.textContent = key.includes('fetch') ? 'Downloading AI Weights...' : 'Extracting Subject Mask...';
+                        statusText.textContent = key.includes('fetch') ? 'Downloading AI Weights...' : 'Removing Background...';
                     }
                 }
             });
@@ -1044,50 +1190,21 @@ function toggleTheme() {
             statusText.textContent = 'Completed!';
 
             const bitmap = await createImageBitmap(blob);
+            const origW = originalImageObj.naturalWidth || originalImageObj.width;
+            const origH = originalImageObj.naturalHeight || originalImageObj.height;
 
-            maskCanvas = document.createElement('canvas');
-            maskCanvas.width = bitmap.width;
-            maskCanvas.height = bitmap.height;
-            maskCanvas.getContext('2d').drawImage(bitmap, 0, 0);
+            const fullMask = document.createElement('canvas');
+            fullMask.width = origW;
+            fullMask.height = origH;
+            fullMask.getContext('2d').drawImage(bitmap, 0, 0, origW, origH);
 
-            initialCutoutCanvas = cloneCanvas(maskCanvas);
-            undoStack = [];
-            redoStack = [];
-            updateHistoryButtons();
-
-            bgMode = 'transparent';
-            aspectRatioMode = 'original';
-            isFlipped = false;
-            zoomLevel = 1;
-            splitActive = false;
-            document.getElementById('splitRange').style.display = 'none';
-            document.getElementById('splitBtn').classList.remove('active');
-            document.getElementById('zoomBox').style.transform = 'scale(1)';
-            document.getElementById('zoomBtn').textContent = '🔍 1x';
-            document.getElementById('subjectScale').value = 100;
-            document.getElementById('offsetXSlider').value = 0;
-            document.getElementById('offsetYSlider').value = 0;
-            setBrushMode('none', document.getElementById('brushOffBtn'));
-            renderCanvas();
-
-            const elapsed = ((performance.now() - startTime) / 1000).toFixed(1);
-            document.getElementById('processTimeStat').textContent = `${elapsed}s`;
-
-            setTimeout(() => {
-                progressWrap.style.display = 'none';
-                document.getElementById('result').style.display = 'block';
-                removeBtn.disabled = false;
-
-                if (window.self !== window.top && typeof window.__sendHeightToParent === "function") {
-                    setTimeout(window.__sendHeightToParent, 60);
-                }
-            }, 300);
-
+            finalizeCutoutToStudio(fullMask, startTime, '');
         } catch (err) {
             console.error(err);
-            alert('Error processing image. Please try Balanced HD mode or a smaller image.');
-            progressWrap.style.display = 'none';
-            removeBtn.disabled = false;
+            const detail = err && err.message ? err.message : 'AI model failed on this device/network.';
+            const fallbackCanvas = buildFallbackCutoutCanvas(originalImageObj);
+            showError('AI Error: ' + detail + ' — Quick cutout + Brush enabled so you can still download.');
+            finalizeCutoutToStudio(fallbackCanvas, startTime, 'Quick');
         }
     };
 
@@ -1502,7 +1619,7 @@ function toggleTheme() {
                 btn.textContent = '✓ Copied';
                 setTimeout(() => { btn.textContent = orig; }, 2000);
             } catch (err) {
-                alert('Clipboard image copy not supported in this browser. Please click Download.');
+                showError('Clipboard image copy not supported in this browser. Please click Download.');
             }
         }, 'image/png');
     };
@@ -1536,12 +1653,17 @@ function toggleTheme() {
 
     window.resetTool = function() {
         selectedFile = null;
+        originalImageObj = null;
         maskCanvas = null;
         initialCutoutCanvas = null;
         undoStack = [];
         redoStack = [];
         updateHistoryButtons();
         imageInput.value = '';
+        sourcePreviewImg.src = '';
+        sourcePreviewImg.style.display = 'none';
+        uploadIcon.style.display = 'block';
+        showError('');
         document.getElementById('customBgStatus').textContent = '';
         document.getElementById('customBgControlsRow').style.display = 'none';
         uploadLabel.textContent = 'Click to Upload or Drag & Drop Image';
