@@ -14,24 +14,25 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-Content-Type-Options" content="nosniff">
     <meta name="referrer" content="strict-origin-when-cross-origin">
+    <link rel="canonical" href="https://panchaltools.com/pdf-tools/pdf-to-image.html">
     <title>Free PDF to Image Converter Online | Convert PDF Pages to JPG, PNG, WebP</title>
-    <meta name="description" content="Convert PDF pages to high-resolution JPG, PNG, or WebP images online for free. Choose page ranges, adjust quality and scale, and download individually or as ZIP.">
+    <meta name="description" content="Convert PDF pages to high-resolution JPG, PNG, or WebP images online for free. Choose page ranges, rotation, quality and scale, and download individually or as ZIP.">
     <meta name="keywords" content="pdf to image, pdf to jpg, pdf to png, pdf to webp, convert pdf pages to images online free, client side pdf to image">
 
     <!-- Open Graph / Social Sharing -->
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Free PDF to Image Converter | The AI Hub Tools" />
+    <meta property="og:title" content="Free PDF to Image Converter | PanchalTools" />
     <meta property="og:description" content="Convert PDF pages to JPG, PNG, or WebP images in your browser with full privacy." />
-    <meta property="og:url" content="https://theaihub-tools.github.io/all-tools/pdf-tools/pdf-to-image.html" />
-    <meta property="og:image" content="https://theaihub-tools.github.io/all-tools/pdf-to-image-banner.jpg" />
+    <meta property="og:url" content="https://panchaltools.com/pdf-tools/pdf-to-image.html" />
+    <meta property="og:image" content="https://panchaltools.com/pdf-to-image-banner.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Free PDF to Image Converter | The AI Hub Tools" />
+    <meta name="twitter:title" content="Free PDF to Image Converter | PanchalTools" />
     <meta name="twitter:description" content="Convert PDF pages to JPG, PNG, or WebP images in your browser with full privacy." />
-    <meta name="twitter:image" content="https://theaihub-tools.github.io/all-tools/pdf-to-image-banner.jpg" />
+    <meta name="twitter:image" content="https://panchaltools.com/pdf-to-image-banner.jpg" />
 
     <!-- Client-side PDF Rendering & ZIP Libraries -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" crossorigin="anonymous"></script>
@@ -41,39 +42,55 @@
         * {
           box-sizing: border-box;
           font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-          /* Prevent text selection theft */
           -webkit-user-select: none;
           -moz-user-select: none;
           -ms-user-select: none;
           user-select: none;
         }
 
-        /* Allow typing and selection in inputs */
-        input, textarea {
+        input, textarea, select {
           -webkit-user-select: auto !important;
           -moz-user-select: auto !important;
           user-select: auto !important;
         }
 
         body { background: #f0f2f5; margin: 0; padding: 20px 10px; color: #2d3748; }
-        html.in-iframe-mode, html.in-iframe-mode body { padding: 8px !important; overflow: hidden !important; background: transparent !important; }
 
         .main-container { max-width: 850px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; }
 
-        .card { background: #ffffff; max-width: 560px; width: 100%; padding: 24px; border-radius: 14px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); text-align: center; margin-bottom: 30px; }
+        .card { background: #ffffff; max-width: 580px; width: 100%; padding: 24px; border-radius: 14px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); text-align: center; margin-bottom: 30px; }
         h1 { font-size: 22px; color: #1a202c; margin-top: 0; margin-bottom: 6px; }
-        p.subtitle { color: #4a5568; font-size: 13px; margin-top: 0; margin-bottom: 20px; }
+        p.subtitle { color: #4a5568; font-size: 13px; margin-top: 0; margin-bottom: 18px; }
+
+        .drop-zone {
+            border: 2px dashed #90cdf4;
+            background: #f8fafc;
+            border-radius: 10px;
+            padding: 14px;
+            margin-bottom: 14px;
+            transition: 0.2s;
+        }
+        .drop-zone.drag-over {
+            border-color: #2b6cb0;
+            background: #ebf8ff;
+        }
+        .drop-zone-text {
+            font-size: 12px;
+            color: #4a5568;
+            margin-top: 6px;
+        }
 
         label { display: block; text-align: left; font-size: 13px; font-weight: bold; margin-bottom: 6px; color: #2d3748; }
         input[type="file"],
         input[type="text"],
+        input[type="password"],
         select {
             width: 100%;
-            padding: 11px 12px;
+            padding: 10px 12px;
             border: 1px solid #cbd5e0;
             border-radius: 8px;
             font-size: 14px;
-            margin-bottom: 14px;
+            margin-bottom: 12px;
             outline: none;
             transition: 0.2s;
             background: #ffffff;
@@ -81,6 +98,7 @@
         }
         input[type="file"]:focus,
         input[type="text"]:focus,
+        input[type="password"]:focus,
         select:focus {
             border-color: #3182ce;
             box-shadow: 0 0 0 3px rgba(49, 130, 206, 0.15);
@@ -107,13 +125,23 @@
             color: #334155;
         }
 
+        .password-box {
+            display: none;
+            background: #fffaf0;
+            border: 1px solid #fbd38d;
+            border-radius: 8px;
+            padding: 12px;
+            margin-bottom: 14px;
+            text-align: left;
+        }
+
         .helper-hint {
             display: block;
             text-align: left;
             font-size: 12px;
             color: #718096;
-            margin-top: -10px;
-            margin-bottom: 14px;
+            margin-top: -8px;
+            margin-bottom: 12px;
         }
 
         .format-note-box {
@@ -121,9 +149,9 @@
             background: #f8fafc;
             border: 1px solid #e2e8f0;
             border-radius: 7px;
-            padding: 7px 10px;
-            margin-top: -8px;
-            margin-bottom: 14px;
+            padding: 8px 10px;
+            margin-top: -6px;
+            margin-bottom: 12px;
             text-align: left;
             font-size: 12px;
             color: #475569;
@@ -194,6 +222,7 @@
             cursor: pointer;
         }
         .btn-download-zip:hover { background: #276749; }
+        .btn-download-zip:disabled { opacity: 0.65; cursor: not-allowed; }
 
         .images-output-grid {
             display: grid;
@@ -216,9 +245,10 @@
             width: 100%;
             height: 115px;
             object-fit: contain;
-            background: #f8fafc;
+            background: repeating-conic-gradient(#f1f5f9 0% 25%, #ffffff 0% 50%) 50% / 14px 14px;
             border-radius: 5px;
             border: 1px solid #edf2f7;
+            cursor: zoom-in;
         }
         .img-result-meta {
             font-size: 11px;
@@ -244,17 +274,63 @@
         }
         .btn-dl:hover { background: #1e4e8c; }
         .btn-open-mini {
-            display: inline-block;
             background: #edf2f7;
             color: #2d3748;
-            text-decoration: none;
             padding: 5px 7px;
             border-radius: 5px;
             font-size: 11px;
             font-weight: 600;
             border: 1px solid #cbd5e0;
+            cursor: pointer;
         }
         .btn-open-mini:hover { background: #e2e8f0; }
+
+        .preview-modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.85);
+            z-index: 9999;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+        .preview-modal.open { display: flex; }
+        .preview-modal-inner {
+            background: #ffffff;
+            border-radius: 10px;
+            max-width: 90vw;
+            max-height: 90vh;
+            padding: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .preview-modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            font-size: 13px;
+            font-weight: 700;
+        }
+        .preview-modal-img {
+            max-width: 82vw;
+            max-height: 74vh;
+            object-fit: contain;
+            background: #f8fafc;
+            border-radius: 6px;
+        }
+        .preview-close-btn {
+            background: #e53e3e;
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            padding: 5px 10px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+        }
 
         .share-actions {
             display: flex;
@@ -284,9 +360,8 @@
         .faq-item { margin-bottom: 15px; }
         .faq-item strong { color: #2d3748; }
 
-        footer { width: 100%; text-align: center; padding: 25px 15px; border-top: 1px solid #e0e0e0; background-color: #f8f9fa; font-family: Arial, sans-serif; font-size: 14px; line-height: 1.8; }
+        footer { width: 100%; text-align: center; padding: 25px 15px; margin-top: 30px; border-top: 1px solid #e0e0e0; background-color: #f8f9fa; font-family: Arial, sans-serif; font-size: 14px; line-height: 1.8; }
 
-        /* Social Share Buttons Styles */
         .social-share-wrap {
             margin-top: 16px;
             padding-top: 14px;
@@ -330,7 +405,8 @@
         .share-copy { background-color: #4B5563; }
 
         /* === iFrame Clean Mode (When embedded on external sites) === */
-        .in-iframe-mode body {
+        html.in-iframe-mode,
+        html.in-iframe-mode body {
           background: transparent !important;
           padding: 8px !important;
           margin: 0 !important;
@@ -364,15 +440,24 @@
         <h1>PDF to Image Converter</h1>
         <p class="subtitle">Convert PDF pages into crisp JPG, PNG, or WebP images right inside your browser</p>
 
-        <div id="statusBanner" class="status-banner"></div>
-        <div id="progressTrack" class="progress-track">
+        <div id="statusBanner" class="status-banner" role="alert" aria-live="polite"></div>
+        <div id="progressTrack" class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
             <div id="progressBarFill" class="progress-bar-fill"></div>
         </div>
 
-        <label for="pdfFile">Select a PDF File (Max 100 MB recommended):</label>
-        <input type="file" id="pdfFile" accept="application/pdf,.pdf" onchange="handlePdfSelect(event)">
+        <div id="dropZone" class="drop-zone">
+            <label for="pdfFile">Select or Drop a PDF File (Max 100 MB recommended):</label>
+            <input type="file" id="pdfFile" accept="application/pdf,.pdf" onchange="handlePdfSelect(event)">
+            <div class="drop-zone-text">Drag and drop a PDF file here, or click above to browse.</div>
+        </div>
 
         <div id="fileInfoBox" class="file-info-box"></div>
+
+        <div id="passwordBox" class="password-box">
+            <label for="pdfPassword">PDF Password Required:</label>
+            <input type="password" id="pdfPassword" placeholder="Enter document password">
+            <button type="button" class="btn-download-zip" onclick="retryPdfWithPassword()">Unlock & Load PDF</button>
+        </div>
 
         <div class="pro-grid-2">
             <div>
@@ -385,7 +470,7 @@
             </div>
             <div>
                 <label for="renderScale">Resolution / Scale:</label>
-                <select id="renderScale">
+                <select id="renderScale" onchange="updateLiveRangePreview()">
                     <option value="1">Standard (1x — Fast)</option>
                     <option value="1.5" selected>High HD (1.5x — Recommended)</option>
                     <option value="2">Ultra Crisp (2x — Print Ready)</option>
@@ -394,7 +479,14 @@
         </div>
 
         <div id="pngFormatNote" class="format-note-box">
-            <strong>PNG Note:</strong> PNG is lossless and does not use a lossy quality slider. For smaller image files, choose <strong>JPG</strong> or <strong>WebP</strong>.
+            <strong>PNG Note:</strong> PNG is lossless and does not use a lossy quality slider.
+            <div style="margin-top: 8px;">
+                <label for="pngBgMode" style="margin-bottom: 4px;">PNG Background:</label>
+                <select id="pngBgMode" style="margin-bottom: 0;">
+                    <option value="white" selected>Solid White (#ffffff — Best for text)</option>
+                    <option value="transparent">Transparent (Preserve alpha)</option>
+                </select>
+            </div>
         </div>
 
         <div class="pro-grid-2">
@@ -415,16 +507,15 @@
             </div>
         </div>
 
-        <div id="customRangeGroup" style="display: none;">
-            <label for="pageRanges">Page Numbers or Ranges:</label>
-            <input type="text" id="pageRanges" placeholder="Example: 1-3, 5, 8" oninput="updateLiveRangePreview()">
-            <span id="rangeLiveHint" class="helper-hint">Enter page numbers or ranges separated by commas (e.g., 1-2, 4).</span>
-        </div>
-
         <div class="pro-grid-2">
             <div>
-                <label for="customPrefix">Output File Name Prefix (Optional):</label>
-                <input type="text" id="customPrefix" maxlength="60" placeholder="Default: original PDF name">
+                <label for="pageRotation">Page Rotation:</label>
+                <select id="pageRotation">
+                    <option value="0" selected>0° (Original)</option>
+                    <option value="90">90° Clockwise</option>
+                    <option value="180">180° Upside Down</option>
+                    <option value="270">270° Counter-Clockwise</option>
+                </select>
             </div>
             <div>
                 <label for="namingStyle">Page Numbering Style:</label>
@@ -433,6 +524,17 @@
                     <option value="padded">Zero-Padded (page-01)</option>
                 </select>
             </div>
+        </div>
+
+        <div id="customRangeGroup" style="display: none;">
+            <label for="pageRanges">Page Numbers or Ranges:</label>
+            <input type="text" id="pageRanges" placeholder="Example: 1-3, 5, 8" oninput="updateLiveRangePreview()">
+            <span id="rangeLiveHint" class="helper-hint">Enter page numbers or ranges separated by commas (e.g., 1-2, 4).</span>
+        </div>
+
+        <div>
+            <label for="customPrefix">Output File Name Prefix (Optional):</label>
+            <input type="text" id="customPrefix" maxlength="60" placeholder="Default: original PDF name">
         </div>
 
         <div class="action-row-main">
@@ -451,8 +553,8 @@
             <div id="imagesOutputGrid" class="images-output-grid"></div>
 
             <div class="share-actions">
-                <button class="btn-share-mini" onclick="copyConvertSummary()">📋 Copy Summary</button>
-                <button class="btn-share-mini" onclick="shareResultWhatsApp()">💬 Share on WhatsApp</button>
+                <button type="button" class="btn-share-mini" onclick="copyConvertSummary()">📋 Copy Summary</button>
+                <button type="button" class="btn-share-mini" onclick="shareResultWhatsApp()">💬 Share on WhatsApp</button>
             </div>
         </div>
 
@@ -465,7 +567,7 @@
                 <a href="#" class="share-btn share-twitter" onclick="shareToPlatform('twitter'); return false;">✖ Twitter / X</a>
                 <a href="#" class="share-btn share-telegram" onclick="shareToPlatform('telegram'); return false;">✈ Telegram</a>
                 <a href="#" class="share-btn share-linkedin" onclick="shareToPlatform('linkedin'); return false;">💼 LinkedIn</a>
-                <button class="share-btn share-copy" onclick="copyPageLink(this);">📋 Copy Link</button>
+                <button type="button" class="share-btn share-copy" onclick="copyPageLink(this);">📋 Copy Link</button>
             </div>
         </div>
 
@@ -473,7 +575,7 @@
             <strong>Key Features:</strong>
             <ul>
                 <li>Convert PDF pages into JPG, PNG, or WebP images instantly</li>
-                <li>Adjustable resolution scale (1x, 1.5x, 2x) and custom page range support</li>
+                <li>Adjustable resolution scale (1x, 1.5x, 2x), rotation, and custom page range support</li>
                 <li>Download single images or bundle everything into a ZIP archive</li>
                 <li>100% browser-based processing — your PDF never leaves your device</li>
             </ul>
@@ -485,12 +587,12 @@
 
     <!-- SEO Content Section -->
     <section class="content-section">
-        <h2>Online PDF to Image Converter — The AI Hub Tools</h2>
-        <p>The free Online PDF to Image Converter by The AI Hub Tools renders PDF pages into clean JPG, PNG, or WebP images directly inside your web browser. Ideal for sharing slides, extracting diagrams, viewing pages on mobile, or converting documents without uploading them to external servers.</p>
+        <h2>Online PDF to Image Converter — PanchalTools</h2>
+        <p>The free Online PDF to Image Converter by PanchalTools renders PDF pages into clean JPG, PNG, or WebP images directly inside your web browser. Ideal for sharing slides, extracting diagrams, viewing pages on mobile, or converting documents without uploading them to external servers.</p>
 
         <h3>How to Use This Tool</h3>
         <ol>
-            <li><strong>Select a PDF File:</strong> Choose any PDF document from your device.</li>
+            <li><strong>Select a PDF File:</strong> Choose or drop any PDF document from your device.</li>
             <li><strong>Choose Format & Resolution:</strong> Pick JPG, PNG, or WebP and set your preferred scale (1x, 1.5x, or 2x).</li>
             <li><strong>Select Pages:</strong> Convert all pages or enter specific page numbers and ranges like <code>1-3, 6</code>.</li>
             <li><strong>Convert & Download:</strong> Click "Convert to Images" to preview and download individual images or a ZIP file.</li>
@@ -526,16 +628,27 @@
 
 </div>
 
-<footer style="text-align: center; padding: 25px 15px; border-top: 1px solid #e0e0e0; margin-top: 30px; background-color: #f8f9fa; font-family: Arial, sans-serif; font-size: 14px; line-height: 1.8;">
+<!-- Preview Modal -->
+<div id="previewModal" class="preview-modal" role="dialog" aria-modal="true" aria-label="Image Preview">
+    <div class="preview-modal-inner">
+        <div class="preview-modal-header">
+            <span id="previewModalTitle">Image Preview</span>
+            <button type="button" class="preview-close-btn" onclick="closePreviewModal()">✕ Close</button>
+        </div>
+        <img id="previewModalImg" class="preview-modal-img" alt="Full page preview">
+    </div>
+</div>
+
+<footer>
     <p style="margin: 0 0 10px 0; color: #555;">
-        &copy; 2026 <strong>The AI Hub Tools</strong>. All rights reserved.
+        &copy; 2026 <strong>PanchalTools</strong>. All rights reserved.
     </p>
     <p style="margin: 0;">
-        <a href="index.html" style="color: #007bff; text-decoration: none; margin: 0 8px;">Home</a> |
-        <a href="about.html" style="color: #007bff; text-decoration: none; margin: 0 8px;">About Us</a> |
-        <a href="contact.html" style="color: #007bff; text-decoration: none; margin: 0 8px;">Contact Us</a> |
-        <a href="privacy-policy.html" style="color: #007bff; text-decoration: none; margin: 0 8px;">Privacy Policy</a> |
-        <a href="terms.html" style="color: #007bff; text-decoration: none; margin: 0 8px;">Terms & Conditions</a>
+        <a href="https://panchaltools.com/index.html" style="color: #007bff; text-decoration: none; margin: 0 8px;">Home</a> |
+        <a href="https://panchaltools.com/about.html" style="color: #007bff; text-decoration: none; margin: 0 8px;">About Us</a> |
+        <a href="https://panchaltools.com/contact.html" style="color: #007bff; text-decoration: none; margin: 0 8px;">Contact Us</a> |
+        <a href="https://panchaltools.com/privacy-policy.html" style="color: #007bff; text-decoration: none; margin: 0 8px;">Privacy Policy</a> |
+        <a href="https://panchaltools.com/terms.html" style="color: #007bff; text-decoration: none; margin: 0 8px;">Terms & Conditions</a>
     </p>
 </footer>
 
@@ -545,8 +658,9 @@
             "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
     }
 
-    var MAX_FILE_BYTES = 100 * 1024 * 1024; // 100 MB safety cap
+    var MAX_FILE_BYTES = 100 * 1024 * 1024;
     var MAX_SAFE_PAGES = 1000;
+    var MAX_CANVAS_PIXELS = 16000000; // Safe guard for mobile canvas pixel limits
     var LARGE_BATCH_WARN_THRESHOLD = 40;
     var loadedPdfBytes = null;
     var cachedPdfDoc = null;
@@ -554,7 +668,10 @@
     var loadedPageCount = 0;
     var generatedBlobUrls = [];
     var generatedImagesQueue = [];
+    var lastZipBlobUrl = null;
     var lastConvertSummary = "";
+    var isConvertingActive = false;
+    var reusableCanvas = null;
 
     document.addEventListener("DOMContentLoaded", function() {
         var rangeInput = document.getElementById("pageRanges");
@@ -566,33 +683,92 @@
                 }
             });
         }
+        var pwdInput = document.getElementById("pdfPassword");
+        if (pwdInput) {
+            pwdInput.addEventListener("keydown", function(e) {
+                if (e.key === "Enter") {
+                    e.preventDefault();
+                    retryPdfWithPassword();
+                }
+            });
+        }
         document.addEventListener("keydown", function(e) {
             if ((e.ctrlKey || e.metaKey) && e.key === "Enter") {
                 e.preventDefault();
                 convertPdfToImages();
             } else if (e.key === "Escape") {
-                resetToolState();
+                var modal = document.getElementById("previewModal");
+                if (modal && modal.classList.contains("open")) {
+                    closePreviewModal();
+                } else {
+                    resetToolState();
+                }
             }
         });
+
+        setupDragAndDrop();
         window.addEventListener("beforeunload", cleanupBlobUrls);
         window.addEventListener("error", function() {
-            setProgress(0, false);
-            var btn = document.getElementById("convertBtn");
-            if (btn) {
-                btn.disabled = false;
-                btn.textContent = "Convert to Images";
+            if (isConvertingActive) {
+                isConvertingActive = false;
+                setProgress(0, false);
+                var btn = document.getElementById("convertBtn");
+                if (btn) {
+                    btn.disabled = false;
+                    btn.textContent = "Convert to Images";
+                }
             }
         });
+
+        if (!window.pdfjsLib) {
+            showStatus("PDF engine library failed to load. Check internet connection or ad-blocker.", "warn");
+        }
+
         toggleQualityVisibility();
         toggleRangeInput();
         verifyCoreDomIntegrity();
     });
 
+    function setupDragAndDrop() {
+        var dropZone = document.getElementById("dropZone");
+        var fileInput = document.getElementById("pdfFile");
+        if (!dropZone || !fileInput) return;
+
+        ["dragenter", "dragover"].forEach(function(evtName) {
+            dropZone.addEventListener(evtName, function(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                dropZone.classList.add("drag-over");
+            });
+        });
+
+        ["dragleave", "drop"].forEach(function(evtName) {
+            dropZone.addEventListener(evtName, function(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                dropZone.classList.remove("drag-over");
+            });
+        });
+
+        dropZone.addEventListener("drop", function(e) {
+            var dt = e.dataTransfer;
+            if (!dt || !dt.files || dt.files.length === 0) return;
+            try {
+                fileInput.files = dt.files;
+            } catch (err) {
+                // Fallback when DataTransfer assignment is restricted
+            }
+            handlePdfSelect({ target: { files: dt.files, value: "" } });
+        });
+    }
+
     function verifyCoreDomIntegrity() {
         var card = document.getElementById("mainToolCard");
         var btn = document.getElementById("convertBtn");
         var grid = document.getElementById("imagesOutputGrid");
-        if (!card || !btn || !grid) {
+        var banner = document.getElementById("statusBanner");
+        var resBox = document.getElementById("result");
+        if (!card || !btn || !grid || !banner || !resBox) {
             showStatus("Integrity check warning: Core tool elements missing.", "warn");
         }
     }
@@ -624,8 +800,10 @@
         var track = document.getElementById("progressTrack");
         var fill = document.getElementById("progressBarFill");
         if (!track || !fill) return;
+        var clamped = Math.max(0, Math.min(100, pct));
         track.style.display = visible ? "block" : "none";
-        fill.style.width = Math.max(0, Math.min(100, pct)) + "%";
+        track.setAttribute("aria-valuenow", String(clamped));
+        fill.style.width = clamped + "%";
     }
 
     function yieldToUi() {
@@ -769,13 +947,18 @@
 
     function cleanupBlobUrls() {
         for (var i = 0; i < generatedBlobUrls.length; i++) {
-            URL.revokeObjectURL(generatedBlobUrls[i]);
+            try { URL.revokeObjectURL(generatedBlobUrls[i]); } catch (e) {}
         }
         generatedBlobUrls = [];
         generatedImagesQueue = [];
+        if (lastZipBlobUrl) {
+            try { URL.revokeObjectURL(lastZipBlobUrl); } catch (e) {}
+            lastZipBlobUrl = null;
+        }
     }
 
     function resetToolState() {
+        closePreviewModal();
         cleanupBlobUrls();
         loadedPdfBytes = null;
         cachedPdfDoc = null;
@@ -784,6 +967,10 @@
         lastConvertSummary = "";
         var fileInput = document.getElementById("pdfFile");
         if (fileInput) fileInput.value = "";
+        var pwdInput = document.getElementById("pdfPassword");
+        if (pwdInput) pwdInput.value = "";
+        var pwdBox = document.getElementById("passwordBox");
+        if (pwdBox) pwdBox.style.display = "none";
         var prefixInput = document.getElementById("customPrefix");
         if (prefixInput) prefixInput.value = "";
         var rangeInput = document.getElementById("pageRanges");
@@ -797,11 +984,55 @@
         syncParentIframeHeight();
     }
 
+    async function loadPdfDocumentWithBytes(bytes, passwordVal) {
+        var opts = { data: bytes.slice(0) };
+        if (passwordVal) {
+            opts.password = passwordVal;
+        }
+        return await window.pdfjsLib.getDocument(opts).promise;
+    }
+
+    async function retryPdfWithPassword() {
+        var pwdInput = document.getElementById("pdfPassword");
+        var pwd = pwdInput ? pwdInput.value : "";
+        if (!loadedPdfBytes) {
+            showStatus("Please select a PDF file first.", "error");
+            return;
+        }
+        if (!pwd) {
+            showStatus("Please enter the PDF password.", "warn");
+            return;
+        }
+        try {
+            setProgress(65, true);
+            cachedPdfDoc = await loadPdfDocumentWithBytes(loadedPdfBytes, pwd);
+            loadedPageCount = cachedPdfDoc.numPages;
+            document.getElementById("passwordBox").style.display = "none";
+
+            var infoBox = document.getElementById("fileInfoBox");
+            var sizeKb = (loadedPdfBytes.byteLength / 1024).toFixed(1);
+            infoBox.innerHTML =
+                "<strong>File:</strong> " + escapeHtml(loadedPdfName) + ".pdf<br>" +
+                "<strong>Total Pages:</strong> " + loadedPageCount + " | <strong>Size:</strong> " + sizeKb + " KB";
+            infoBox.style.display = "block";
+            updateLiveRangePreview();
+            setProgress(100, true);
+            setTimeout(function() { setProgress(0, false); }, 500);
+            showStatus("Password accepted. PDF loaded (" + loadedPageCount + " page(s) ready).", "ok");
+            syncParentIframeHeight();
+        } catch (err) {
+            setProgress(0, false);
+            showStatus("Incorrect password or encrypted PDF could not be opened.", "error");
+        }
+    }
+
     async function handlePdfSelect(event) {
-        var file = event.target.files && event.target.files[0];
+        var file = event && event.target && event.target.files && event.target.files[0];
         var infoBox = document.getElementById("fileInfoBox");
+        var pwdBox = document.getElementById("passwordBox");
         cleanupBlobUrls();
         cachedPdfDoc = null;
+        if (pwdBox) pwdBox.style.display = "none";
         document.getElementById("result").style.display = "none";
         showStatus("", "");
         setProgress(0, false);
@@ -815,7 +1046,7 @@
         }
 
         if (file.size <= 0 || file.size > MAX_FILE_BYTES) {
-            event.target.value = "";
+            if (event.target) event.target.value = "";
             loadedPdfBytes = null;
             loadedPageCount = 0;
             infoBox.style.display = "none";
@@ -830,7 +1061,7 @@
         var bytes = new Uint8Array(buf);
 
         if (!hasPdfHeader(bytes)) {
-            event.target.value = "";
+            if (event.target) event.target.value = "";
             loadedPdfBytes = null;
             loadedPageCount = 0;
             infoBox.style.display = "none";
@@ -842,9 +1073,15 @@
 
         loadedPdfBytes = bytes;
 
+        if (!window.pdfjsLib) {
+            setProgress(0, false);
+            showStatus("PDF library not available right now.", "error");
+            return;
+        }
+
         try {
             setProgress(65, true);
-            cachedPdfDoc = await window.pdfjsLib.getDocument({ data: loadedPdfBytes.slice(0) }).promise;
+            cachedPdfDoc = await loadPdfDocumentWithBytes(loadedPdfBytes, "");
             loadedPageCount = cachedPdfDoc.numPages;
 
             if (loadedPageCount > MAX_SAFE_PAGES || loadedPageCount >= LARGE_BATCH_WARN_THRESHOLD) {
@@ -863,13 +1100,19 @@
             setTimeout(function() { setProgress(0, false); }, 500);
             syncParentIframeHeight();
         } catch (err) {
+            setProgress(0, false);
+            if (err && (err.name === "PasswordException" || String(err.message || "").toLowerCase().indexOf("password") !== -1)) {
+                if (pwdBox) pwdBox.style.display = "block";
+                showStatus("This PDF is password-protected. Enter the password below to unlock.", "warn");
+                syncParentIframeHeight();
+                return;
+            }
             loadedPdfBytes = null;
             cachedPdfDoc = null;
             loadedPageCount = 0;
             infoBox.style.display = "none";
             updateLiveRangePreview();
-            setProgress(0, false);
-            showStatus("Could not open PDF. It may be password-protected or corrupted.", "error");
+            showStatus("Could not open PDF. It may be corrupted or unsupported.", "error");
         }
     }
 
@@ -883,21 +1126,46 @@
         });
     }
 
+    function extensionFromMime(mime) {
+        if (!mime) return "jpg";
+        if (mime.indexOf("png") !== -1) return "png";
+        if (mime.indexOf("webp") !== -1) return "webp";
+        return "jpg";
+    }
+
+    function openPreviewModal(src, title) {
+        var modal = document.getElementById("previewModal");
+        var img = document.getElementById("previewModalImg");
+        var titleEl = document.getElementById("previewModalTitle");
+        if (!modal || !img) return;
+        img.src = src;
+        if (titleEl) titleEl.textContent = title || "Image Preview";
+        modal.classList.add("open");
+    }
+
+    function closePreviewModal() {
+        var modal = document.getElementById("previewModal");
+        var img = document.getElementById("previewModalImg");
+        if (modal) modal.classList.remove("open");
+        if (img) img.src = "";
+    }
+
     async function convertPdfToImages() {
         if (!loadedPdfBytes || loadedPageCount < 1) {
             showStatus("Please select a valid PDF file first.", "error");
             return;
         }
+        if (isConvertingActive) return;
 
         var btn = document.getElementById("convertBtn");
         var mimeType = document.getElementById("outputFormat").value;
         var scale = parseFloat(document.getElementById("renderScale").value) || 1.5;
         var quality = parseFloat(document.getElementById("imgQuality").value) || 0.88;
+        var rotation = parseInt(document.getElementById("pageRotation").value, 10) || 0;
+        var pngBgMode = document.getElementById("pngBgMode") ? document.getElementById("pngBgMode").value : "white";
         var selMode = document.getElementById("pageSelectionMode").value;
         var customPrefixRaw = document.getElementById("customPrefix").value.trim();
         var baseName = sanitizeFileBaseName(customPrefixRaw || loadedPdfName);
-
-        var ext = mimeType === "image/png" ? "png" : (mimeType === "image/webp" ? "webp" : "jpg");
         var targetIndices = [];
 
         if (selMode === "custom") {
@@ -923,37 +1191,59 @@
         if (zipBtn) zipBtn.style.display = "none";
 
         try {
+            isConvertingActive = true;
             btn.disabled = true;
             btn.textContent = "Converting...";
             setProgress(12, true);
-            showStatus("Rendering PDF pages into " + ext.toUpperCase() + " raster images...", "ok");
+            showStatus("Rendering PDF pages into raster images...", "ok");
 
-            var pdfDoc = cachedPdfDoc || await window.pdfjsLib.getDocument({ data: loadedPdfBytes.slice(0) }).promise;
+            var pwdInput = document.getElementById("pdfPassword");
+            var pwdVal = pwdInput ? pwdInput.value : "";
+            var pdfDoc = cachedPdfDoc || await loadPdfDocumentWithBytes(loadedPdfBytes, pwdVal);
             var totalOutBytes = 0;
+            var effectiveExt = extensionFromMime(mimeType);
+            var scaleAdjustedWarned = false;
+
+            if (!reusableCanvas) {
+                reusableCanvas = document.createElement("canvas");
+            }
 
             for (var i = 0; i < targetIndices.length; i++) {
                 var pageNum = targetIndices[i] + 1;
                 var page = await pdfDoc.getPage(pageNum);
-                var viewport = page.getViewport({ scale: scale });
+                var baseViewport = page.getViewport({ scale: 1, rotation: rotation });
+                var effectiveScale = scale;
+                var approxPixels = (baseViewport.width * effectiveScale) * (baseViewport.height * effectiveScale);
 
-                var canvas = document.createElement("canvas");
-                canvas.width = Math.max(1, Math.floor(viewport.width));
-                canvas.height = Math.max(1, Math.floor(viewport.height));
-                var ctx = canvas.getContext("2d");
+                if (approxPixels > MAX_CANVAS_PIXELS) {
+                    effectiveScale = Math.max(0.5, Math.sqrt(MAX_CANVAS_PIXELS / (baseViewport.width * baseViewport.height)));
+                    if (!scaleAdjustedWarned) {
+                        scaleAdjustedWarned = true;
+                        showStatus("High pixel size detected: auto-scaling page to protect browser memory.", "warn");
+                    }
+                }
 
-                if (mimeType !== "image/png") {
+                var viewport = page.getViewport({ scale: effectiveScale, rotation: rotation });
+                reusableCanvas.width = Math.max(1, Math.floor(viewport.width));
+                reusableCanvas.height = Math.max(1, Math.floor(viewport.height));
+                var ctx = reusableCanvas.getContext("2d");
+                ctx.clearRect(0, 0, reusableCanvas.width, reusableCanvas.height);
+
+                var fillWhite = (mimeType !== "image/png") || (pngBgMode === "white");
+                if (fillWhite) {
                     ctx.fillStyle = "#ffffff";
-                    ctx.fillRect(0, 0, canvas.width, canvas.height);
+                    ctx.fillRect(0, 0, reusableCanvas.width, reusableCanvas.height);
                 }
 
                 await page.render({ canvasContext: ctx, viewport: viewport }).promise;
-                var blob = await canvasToBlobAsync(canvas, mimeType, quality);
+                var blob = await canvasToBlobAsync(reusableCanvas, mimeType, quality);
                 if (!blob) continue;
 
+                effectiveExt = extensionFromMime(blob.type || mimeType);
                 totalOutBytes += blob.size;
                 var url = URL.createObjectURL(blob);
                 var numLabel = formatPageNumberLabel(pageNum, loadedPageCount);
-                var fileName = baseName + "-page-" + numLabel + "." + ext;
+                var fileName = baseName + "-page-" + numLabel + "." + effectiveExt;
                 var kbSize = (blob.size / 1024).toFixed(1);
 
                 generatedBlobUrls.push(url);
@@ -961,21 +1251,46 @@
 
                 var card = document.createElement("div");
                 card.className = "img-result-card";
-                card.innerHTML =
-                    '<img class="img-result-thumb" src="' + url + '" alt="Page ' + pageNum + '">' +
-                    '<div class="img-result-meta">' + escapeHtml(fileName) + '<br><span style="color:#64748b;">' + kbSize + ' KB</span></div>' +
-                    '<div class="card-btn-row">' +
-                        '<a class="btn-dl" href="' + url + '" download="' + escapeHtml(fileName) + '" rel="noopener noreferrer">⬇ Save</a>' +
-                        '<a class="btn-open-mini" href="' + url + '" target="_blank" rel="noopener noreferrer" title="Open in new tab">↗</a>' +
-                    '</div>';
-                gridEl.appendChild(card);
 
-                // Release canvas memory promptly
-                canvas.width = 0;
-                canvas.height = 0;
+                var thumb = document.createElement("img");
+                thumb.className = "img-result-thumb";
+                thumb.src = url;
+                thumb.alt = "Page " + pageNum;
+                thumb.addEventListener("click", (function(u, fn) {
+                    return function() { openPreviewModal(u, fn); };
+                })(url, fileName));
+
+                var meta = document.createElement("div");
+                meta.className = "img-result-meta";
+                meta.innerHTML = escapeHtml(fileName) + '<br><span style="color:#64748b;">' + kbSize + ' KB</span>';
+
+                var btnRow = document.createElement("div");
+                btnRow.className = "card-btn-row";
+                btnRow.innerHTML =
+                    '<a class="btn-dl" href="' + url + '" download="' + escapeHtml(fileName) + '" rel="noopener noreferrer">⬇ Save</a>';
+
+                var zoomBtn = document.createElement("button");
+                zoomBtn.type = "button";
+                zoomBtn.className = "btn-open-mini";
+                zoomBtn.title = "Preview image";
+                zoomBtn.textContent = "🔍";
+                zoomBtn.addEventListener("click", (function(u, fn) {
+                    return function() { openPreviewModal(u, fn); };
+                })(url, fileName));
+
+                btnRow.appendChild(zoomBtn);
+                card.appendChild(thumb);
+                card.appendChild(meta);
+                card.appendChild(btnRow);
+                gridEl.appendChild(card);
 
                 setProgress(15 + Math.round(((i + 1) / targetIndices.length) * 80), true);
                 await yieldToUi();
+            }
+
+            if (reusableCanvas) {
+                reusableCanvas.width = 1;
+                reusableCanvas.height = 1;
             }
 
             if (generatedImagesQueue.length > 1 && zipBtn) {
@@ -987,8 +1302,8 @@
                 : (totalOutBytes / 1024).toFixed(1) + " KB";
 
             document.getElementById("convertSummary").innerHTML =
-                "Converted <strong>" + generatedImagesQueue.length + "</strong> page(s) to <strong>" + ext.toUpperCase() + "</strong> (Total: <strong>" + totalMbOrKb + "</strong>).";
-            lastConvertSummary = "Converted " + generatedImagesQueue.length + " PDF page(s) to " + ext.toUpperCase() + " using The AI Hub Tools: " + window.location.href;
+                "Converted <strong>" + generatedImagesQueue.length + "</strong> page(s) to <strong>" + effectiveExt.toUpperCase() + "</strong> (Total: <strong>" + totalMbOrKb + "</strong>).";
+            lastConvertSummary = "Converted " + generatedImagesQueue.length + " PDF page(s) to " + effectiveExt.toUpperCase() + " using PanchalTools: " + window.location.href;
             document.getElementById("result").style.display = "block";
             setProgress(100, true);
             showStatus("Done! Your converted images are ready.", "ok");
@@ -998,6 +1313,7 @@
             setProgress(0, false);
             showStatus("Error converting PDF pages. File may be encrypted, damaged, or exceeding device memory.", "error");
         } finally {
+            isConvertingActive = false;
             btn.disabled = false;
             btn.textContent = "Convert to Images";
         }
@@ -1011,6 +1327,10 @@
                 zipBtn.disabled = true;
                 zipBtn.textContent = "Zipping...";
             }
+            if (lastZipBlobUrl) {
+                try { URL.revokeObjectURL(lastZipBlobUrl); } catch (e) {}
+                lastZipBlobUrl = null;
+            }
             var zip = new window.JSZip();
             for (var i = 0; i < generatedImagesQueue.length; i++) {
                 var item = generatedImagesQueue[i];
@@ -1018,7 +1338,7 @@
             }
             var zipBlob = await zip.generateAsync({ type: "blob" });
             var zipUrl = URL.createObjectURL(zipBlob);
-            generatedBlobUrls.push(zipUrl);
+            lastZipBlobUrl = zipUrl;
 
             var customPrefixRaw = document.getElementById("customPrefix").value.trim();
             var zipName = sanitizeFileBaseName(customPrefixRaw || loadedPdfName) + "-images.zip";
@@ -1042,8 +1362,15 @@
 
     function copyConvertSummary() {
         if (!lastConvertSummary) return;
-        navigator.clipboard.writeText(lastConvertSummary);
-        showStatus("Summary copied to clipboard.", "ok");
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(lastConvertSummary).then(function() {
+                showStatus("Summary copied to clipboard.", "ok");
+            }).catch(function() {
+                showStatus("Could not copy summary automatically.", "warn");
+            });
+        } else {
+            showStatus("Clipboard API not available in this browser.", "warn");
+        }
     }
 
     function shareResultWhatsApp() {
@@ -1051,7 +1378,6 @@
         window.open("https://api.whatsapp.com/send?text=" + encodeURIComponent(lastConvertSummary), "_blank", "noopener,noreferrer");
     }
 
-    // Social Sharing Functions
     function shareToPlatform(platform) {
         var url = encodeURIComponent(window.location.href);
         var title = encodeURIComponent(document.title + " - Convert PDF pages to JPG, PNG, WebP online:");
@@ -1081,6 +1407,10 @@
     }
 
     function copyPageLink(buttonElement) {
+        if (!navigator.clipboard || !navigator.clipboard.writeText) {
+            showStatus("Could not copy link. Please copy the URL from browser address bar.", "warn");
+            return;
+        }
         navigator.clipboard.writeText(window.location.href).then(function() {
             var originalText = buttonElement.innerText;
             buttonElement.innerText = "Copied! ✓";
@@ -1092,15 +1422,14 @@
         });
     }
 
-    // Automatic embed code box generator
     (function() {
       var target = document.getElementById("auto-embed-generator");
       if (!target) return;
 
       var currentUrl = window.location.href.split('?')[0];
-      var domainUrl = window.location.origin;
-      var basePath = window.location.href.substring(0, window.location.href.lastIndexOf('/') + 1);
-      var brandName = "PDF to Image Converter — The AI Hub Tools";
+      var domainUrl = "https://panchaltools.com";
+      var basePath = "https://panchaltools.com/pdf-tools/";
+      var brandName = "PDF to Image Converter — PanchalTools";
 
       var embedSnippet = '<div class="tool-embed-box" data-tool-url="' + currentUrl + '" data-height="580px" data-brand-name="' + brandName + '" data-brand-url="' + domainUrl + '"></div>\n' +
                          '<script src="' + basePath + 'iframe.js" defer><\/script>';
@@ -1109,27 +1438,34 @@
         '<div style="margin-top: 25px; padding: 14px; border: 1px dashed #cbd5e1; border-radius: 8px; background: #f8fafc; font-family: inherit; text-align: left;">' +
           '<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">' +
             '<strong style="font-size: 13px; color: #334155;">💻 Embed this tool on your website:</strong>' +
-            '<button id="autoCopyBtn" style="padding: 6px 12px; background: #3182ce; color: #fff; border: none; border-radius: 6px; cursor: pointer; font-size: 12px; font-weight: 600; transition: 0.2s;">Copy Embed Code</button>' +
+            '<button type="button" id="autoCopyBtn" style="padding: 6px 12px; background: #3182ce; color: #fff; border: none; border-radius: 6px; cursor: pointer; font-size: 12px; font-weight: 600; transition: 0.2s;">Copy Embed Code</button>' +
           '</div>' +
-          '<textarea id="autoEmbedText" readonly style="width: 100%; height: 65px; font-size: 12px; font-family: monospace; padding: 8px; border: 1px solid #cbd5e1; border-radius: 6px; resize: none; background: #fff; box-sizing: border-box; color: #475569;">' +
-            embedSnippet +
-          '</textarea>' +
+          '<textarea id="autoEmbedText" readonly style="width: 100%; height: 65px; font-size: 12px; font-family: monospace; padding: 8px; border: 1px solid #cbd5e1; border-radius: 6px; resize: none; background: #fff; box-sizing: border-box; color: #475569;"></textarea>' +
         '</div>';
+
+      var embedArea = document.getElementById("autoEmbedText");
+      if (embedArea) {
+        embedArea.value = embedSnippet;
+      }
 
       document.getElementById("autoCopyBtn").addEventListener("click", function() {
         var textArea = document.getElementById("autoEmbedText");
+        if (!textArea) return;
         textArea.select();
         textArea.setSelectionRange(0, 99999);
-        navigator.clipboard.writeText(textArea.value);
-
         var btn = this;
-        btn.innerText = "Copied! ✓";
-        btn.style.background = "#38a169";
-
-        setTimeout(function() {
-          btn.innerText = "Copy Embed Code";
-          btn.style.background = "#3182ce";
-        }, 2200);
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(textArea.value).then(function() {
+            btn.innerText = "Copied! ✓";
+            btn.style.background = "#38a169";
+            setTimeout(function() {
+              btn.innerText = "Copy Embed Code";
+              btn.style.background = "#3182ce";
+            }, 2200);
+          }).catch(function() {
+            showStatus("Could not copy embed code.", "warn");
+          });
+        }
       });
     })();
 </script>
@@ -1141,11 +1477,11 @@
       🔢 Related Calculator & Utility Tools:
     </h3>
     <div style="display: flex; flex-wrap: wrap; gap: 10px;">
-      <a href="merge-pdf.html" style="padding: 8px 14px; background: rgba(147, 51, 234, 0.08); color: #9333ea; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600;">📎 Merge PDF</a>
-      <a href="split-pdf.html" style="padding: 8px 14px; background: rgba(147, 51, 234, 0.08); color: #9333ea; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600;">✂️ Split PDF</a>
-      <a href="img-to-pdf.html" style="padding: 8px 14px; background: rgba(147, 51, 234, 0.08); color: #9333ea; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600;">🖼️ Image to PDF</a>
-      <a href="../index.html" style="padding: 8px 14px; background: #9333ea; color: #ffffff; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600;">← All Tools</a>
-      <a href="https://api.whatsapp.com/send?text=" onclick="this.href='https://api.whatsapp.com/send?text=' + encodeURIComponent('Check out this useful tool: ' + document.title + ' - ' + window.location.href);" target="_blank" style="padding: 8px 14px; background: #25D366; color: #ffffff; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600; display: inline-flex; align-items: center; gap: 6px;">💬 Share on WhatsApp</a>
+      <a href="https://panchaltools.com/pdf-tools/merge-pdf.html" style="padding: 8px 14px; background: rgba(147, 51, 234, 0.08); color: #9333ea; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600;">📎 Merge PDF</a>
+      <a href="https://panchaltools.com/pdf-tools/split-pdf.html" style="padding: 8px 14px; background: rgba(147, 51, 234, 0.08); color: #9333ea; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600;">✂️ Split PDF</a>
+      <a href="https://panchaltools.com/pdf-tools/img-to-pdf.html" style="padding: 8px 14px; background: rgba(147, 51, 234, 0.08); color: #9333ea; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600;">🖼️ Image to PDF</a>
+      <a href="https://panchaltools.com/index.html" style="padding: 8px 14px; background: #9333ea; color: #ffffff; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600;">← All Tools</a>
+      <a href="https://api.whatsapp.com/send?text=" onclick="this.href='https://api.whatsapp.com/send?text=' + encodeURIComponent('Check out this useful tool: ' + document.title + ' - ' + window.location.href);" target="_blank" rel="noopener noreferrer" style="padding: 8px 14px; background: #25D366; color: #ffffff; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600; display: inline-flex; align-items: center; gap: 6px;">💬 Share on WhatsApp</a>
     </div>
   </div>
 </div>
@@ -1154,9 +1490,9 @@
 <script src="translator.js"></script>
 <script src="share-buttons.js"></script>
 <script src="schema.js"></script>
-<script src="https://theaihub-tools.github.io/all-tools/tool-embed.js" defer></script>
-<script src="https://theaihub-tools.github.io/all-tools/coffee.js" defer></script>
-<script src="https://theaihub-tools.github.io/all-tools/trust-badge.js" defer></script>
+<script src="https://panchaltools.com/all-tools/tool-embed.js" defer></script>
+<script src="https://panchaltools.com/all-tools/coffee.js" defer></script>
+<script src="https://panchaltools.com/all-tools/trust-badge.js" defer></script>
 
 </body>
 </html>
