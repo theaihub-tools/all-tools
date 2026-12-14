@@ -1,0 +1,1852 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-MEQE82X4L0"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'G-MEQE82X4L0');
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta http-equiv="X-Frame-Options" content="SAMEORIGIN">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <title>Free Markdown to PDF Converter Online | Convert .MD to Formatted PDF</title>
+    <meta name="description" content="Convert Markdown (.md) notes, READMEs, task lists, tables, and code blocks into formatted PDF documents online for free. Smart TOC generator, live split preview, themes, watermarks, headers, page numbers, find/replace & undo in your browser. Client-side tool by Panchal Tools.">
+    <meta name="keywords" content="markdown to pdf converter, md to pdf online, convert readme to pdf, markdown pdf generator, github markdown to pdf, panchal tools">
+    
+    <!-- Open Graph / Social Sharing -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Free Markdown to PDF Converter Online | Panchal Tools" />
+    <meta property="og:description" content="Convert Markdown (.md) into clean, paginated PDFs with smart TOC, live split preview, code block formatting, tables, themes & page numbers in your browser." />
+    <meta property="og:url" content="https://panchaltools.com/all-tools/pdf-tools/markdown-to-pdf.html" />
+    <meta property="og:image" content="https://panchaltools.com/all-tools/markdown-to-pdf-banner.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Free Markdown to PDF Converter Online | Panchal Tools" />
+    <meta name="twitter:description" content="Convert Markdown (.md) into clean, paginated PDFs with smart TOC, live split preview, code block formatting, tables, themes & page numbers in your browser." />
+    <meta name="twitter:image" content="https://panchaltools.com/all-tools/markdown-to-pdf-banner.jpg" />
+
+    <!-- Marked.js (Markdown Parser) & PDF-Lib -->
+    <script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+
+    <style>
+        * { 
+          box-sizing: border-box; 
+          font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+          -webkit-user-select: none;
+          -moz-user-select: none;
+          -ms-user-select: none;
+          user-select: none;
+        }
+
+        input, textarea, select {
+          -webkit-user-select: auto !important;
+          -moz-user-select: auto !important;
+          user-select: auto !important;
+        }
+
+        body { background: #f0f2f5; margin: 0; padding: 20px 10px; color: #2d3748; }
+        html.in-iframe-mode, html.in-iframe-mode body { padding: 8px !important; overflow-x: hidden !important; background: transparent !important; }
+
+        .main-container { max-width: 1020px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; }
+
+        .card { background: #ffffff; max-width: 920px; width: 100%; padding: 24px; border-radius: 14px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); text-align: center; margin-bottom: 30px; }
+        h1 { font-size: 22px; color: #1a202c; margin-top: 0; margin-bottom: 6px; }
+        .pro-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #0f172a, #2563eb);
+            color: #ffffff;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 0.6px;
+            padding: 2px 8px;
+            border-radius: 999px;
+            vertical-align: middle;
+            margin-left: 6px;
+            text-transform: uppercase;
+        }
+        p.subtitle { color: #4a5568; font-size: 13px; margin-top: 0; margin-bottom: 18px; }
+
+        /* Non-blocking Toast Banner */
+        .toast-banner {
+            display: none;
+            margin-bottom: 14px;
+            padding: 10px 14px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            text-align: left;
+            border: 1px solid transparent;
+        }
+        .toast-banner.info { background: #ebf8ff; color: #2b6cb0; border-color: #bee3f8; }
+        .toast-banner.success { background: #f0fff4; color: #276749; border-color: #9ae6b4; }
+        .toast-banner.error { background: #fff5f5; color: #c53030; border-color: #feb2b2; }
+
+        /* Upload .MD Zone */
+        .upload-box {
+            border: 2px dashed #3182ce;
+            background: #ebf8ff;
+            border-radius: 12px;
+            padding: 18px 14px;
+            cursor: pointer;
+            transition: 0.2s;
+            margin-bottom: 14px;
+        }
+        .upload-box:hover, .upload-box.dragover {
+            background: #bee3f8;
+            border-color: #2b6cb0;
+        }
+        .upload-title { font-size: 14px; font-weight: 700; color: #2b6cb0; }
+        .upload-sub { font-size: 12px; color: #4a5568; margin-top: 3px; }
+
+        /* Smart Document Intelligence Bar */
+        .intel-strip {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            background: #f8fafc;
+            border: 1px solid #cbd5e0;
+            border-radius: 8px;
+            padding: 8px 12px;
+            margin-bottom: 8px;
+            font-size: 12px;
+            text-align: left;
+        }
+        .outline-drawer {
+            display: none;
+            background: #ffffff;
+            border: 1px solid #cbd5e0;
+            border-radius: 8px;
+            padding: 10px 12px;
+            margin-bottom: 10px;
+            text-align: left;
+            font-size: 12px;
+        }
+        .outline-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 6px;
+        }
+        .outline-chip {
+            padding: 4px 8px;
+            border-radius: 6px;
+            background: #eff6ff;
+            border: 1px solid #bfdbfe;
+            color: #1e40af;
+            font-size: 11px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .outline-chip:hover { background: #dbeafe; }
+
+        /* Markdown Quick Syntax Toolbar */
+        .md-syntax-bar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 6px;
+            background: #f1f5f9;
+            padding: 8px 10px;
+            border-radius: 8px;
+            margin-bottom: 8px;
+        }
+        .syntax-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px;
+        }
+        .mini-btn {
+            padding: 5px 9px;
+            font-size: 12px;
+            font-weight: 600;
+            border: 1px solid #cbd5e0;
+            background: #ffffff;
+            color: #2d3748;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: 0.15s;
+        }
+        .mini-btn:hover:not(:disabled) { background: #e2e8f0; }
+        .mini-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+        .mini-btn.primary-outline {
+            border-color: #90cdf4;
+            color: #2b6cb0;
+            background: #ebf8ff;
+        }
+        .mini-btn.danger-outline {
+            border-color: #feb2b2;
+            color: #c53030;
+            background: #fff5f5;
+        }
+
+        /* Find & Replace Bar */
+        .find-replace-bar {
+            display: none;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 8px;
+            padding: 8px 10px;
+            background: #f8fafc;
+            border: 1px solid #cbd5e0;
+            border-radius: 8px;
+            align-items: center;
+        }
+        .find-replace-bar input {
+            padding: 6px 9px;
+            border: 1px solid #cbd5e0;
+            border-radius: 6px;
+            font-size: 12px;
+            background: #ffffff;
+            flex: 1;
+            min-width: 120px;
+        }
+
+        /* Split Editor & Sandboxed Preview */
+        .split-workspace {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            text-align: left;
+        }
+        @media (max-width: 720px) {
+            .split-workspace { grid-template-columns: 1fr; }
+        }
+        .pane-box {
+            display: flex;
+            flex-direction: column;
+            border: 1px solid #cbd5e0;
+            border-radius: 10px;
+            overflow: hidden;
+            background: #ffffff;
+        }
+        .pane-header {
+            background: #f8fafc;
+            border-bottom: 1px solid #e2e8f0;
+            padding: 7px 12px;
+            font-size: 12px;
+            font-weight: 700;
+            color: #334155;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        textarea#markdownSourceInput {
+            width: 100%;
+            height: 330px;
+            padding: 12px;
+            border: none;
+            font-size: 13px;
+            font-family: Consolas, Monaco, 'Courier New', monospace;
+            line-height: 1.55;
+            color: #1a202c;
+            background: #ffffff;
+            resize: vertical;
+            outline: none;
+        }
+        #mdSandboxPreview {
+            width: 100%;
+            height: 330px;
+            border: none;
+            display: block;
+            background: #ffffff;
+        }
+
+        /* PDF Styling & Document Controls */
+        .settings-panel {
+            margin-top: 14px;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 14px;
+            text-align: left;
+        }
+        .settings-title {
+            font-size: 13px;
+            font-weight: 700;
+            color: #1a202c;
+            margin-bottom: 10px;
+        }
+        .settings-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+        }
+        @media (max-width: 640px) {
+            .settings-grid { grid-template-columns: 1fr 1fr; }
+        }
+        @media (max-width: 420px) {
+            .settings-grid { grid-template-columns: 1fr; }
+        }
+        .ctrl-group {
+            display: flex;
+            flex-direction: column;
+        }
+        .ctrl-group label {
+            font-size: 11px;
+            font-weight: 700;
+            color: #4a5568;
+            margin-bottom: 4px;
+            text-transform: uppercase;
+        }
+        .ctrl-group select, .ctrl-group input[type="text"] {
+            padding: 7px 10px;
+            border: 1px solid #cbd5e0;
+            border-radius: 7px;
+            font-size: 13px;
+            background: #ffffff;
+            color: #1a202c;
+            height: 35px;
+        }
+
+        .checkbox-strip {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-top: 12px;
+            padding-top: 10px;
+            border-top: 1px dashed #cbd5e0;
+            font-size: 12px;
+            color: #2d3748;
+        }
+        .checkbox-strip label {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .btn-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 16px;
+        }
+        button.btn-calc {
+            flex: 1.5;
+            min-width: 210px;
+            background: #3182ce;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 13px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        button.btn-calc:hover { background: #2b6cb0; }
+        button.btn-calc:disabled { background: #a0aec0; cursor: not-allowed; }
+
+        button.btn-secondary {
+            background: #4a5568;
+            color: #ffffff;
+            border: none;
+            border-radius: 8px;
+            padding: 13px 14px;
+            font-size: 13px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        button.btn-secondary:hover { background: #2d3748; }
+
+        #result {
+            display: none;
+            margin-top: 18px;
+            padding: 16px;
+            background: #ebf8ff;
+            border: 1px solid #bee3f8;
+            border-radius: 10px;
+            text-align: left;
+        }
+        .res-title { font-size: 14px; color: #2b6cb0; font-weight: bold; margin-bottom: 6px; }
+        .res-value { font-size: 13px; color: #2d3748; line-height: 1.5; }
+
+        .btn-download {
+            display: inline-block;
+            width: 100%;
+            text-align: center;
+            background: #38a169;
+            color: #ffffff;
+            text-decoration: none;
+            padding: 12px;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 15px;
+            margin-top: 10px;
+            transition: 0.2s;
+        }
+        .btn-download:hover { background: #2f855a; }
+
+        .seo-text { text-align: left; font-size: 12px; color: #718096; margin-top: 25px; border-top: 1px solid #edf2f7; padding-top: 15px; }
+
+        .content-section { width: 100%; padding: 24px; border-radius: 12px; background: #ffffff; border: 1px solid #e2e8f0; line-height: 1.7; box-shadow: 0 2px 8px rgba(0,0,0,0.04); margin-bottom: 30px; }
+        .content-section h2 { font-size: 1.3rem; margin-top: 0; color: #1a202c; }
+        .content-section h3 { font-size: 1.1rem; margin-top: 22px; color: #2b6cb0; }
+        .content-section ol { padding-left: 20px; }
+        .faq-item { margin-bottom: 15px; }
+        .faq-item strong { color: #2d3748; }
+
+        footer { width: 100%; text-align: center; padding: 25px 15px; border-top: 1px solid #e0e0e0; background-color: #f8f9fa; font-family: Arial, sans-serif; font-size: 14px; line-height: 1.8; }
+
+        /* Social Share Buttons Styles */
+        .social-share-wrap {
+            margin-top: 16px;
+            padding-top: 14px;
+            border-top: 1px solid #edf2f7;
+        }
+        .social-share-title {
+            font-size: 13px;
+            font-weight: 700;
+            color: #4a5568;
+            margin-bottom: 10px;
+            text-align: left;
+        }
+        .social-share-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .share-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 7px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            color: #ffffff;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            transition: opacity 0.2s ease, transform 0.1s ease;
+        }
+        .share-btn:hover {
+            opacity: 0.9;
+            transform: translateY(-1px);
+        }
+        .share-whatsapp { background-color: #25D366; }
+        .share-facebook { background-color: #1877F2; }
+        .share-twitter { background-color: #000000; }
+        .share-telegram { background-color: #229ED9; }
+        .share-linkedin { background-color: #0A66C2; }
+        .share-copy { background-color: #4B5563; }
+
+        /* === iFrame Clean Mode === */
+        .in-iframe-mode body {
+          background: transparent !important;
+          padding: 8px !important;
+          margin: 0 !important;
+        }
+        .in-iframe-mode .main-container {
+          max-width: 100% !important;
+          width: 100% !important;
+        }
+        .in-iframe-mode .card {
+          box-shadow: none !important;
+          border: 1px solid #e2e8f0 !important;
+          max-width: 100% !important;
+          margin-bottom: 0 !important;
+          padding: 16px !important;
+        }
+        .in-iframe-mode .content-section,
+        .in-iframe-mode footer,
+        .in-iframe-mode .container,
+        .in-iframe-mode .social-share-wrap,
+        .in-iframe-mode #auto-embed-generator {
+          display: none !important;
+        }
+    </style>
+</head>
+<body> 
+
+<div class="main-container">
+
+    <div class="card">
+        <h1>Markdown to PDF Converter <span class="pro-badge">Super Fast &amp; Intelligent</span></h1>
+        <p class="subtitle">Convert Markdown (.md) files, READMEs, task lists, tables, code blocks &amp; notes into formatted PDFs with smart outline &amp; live split preview — runs locally in your browser</p>
+
+        <div class="toast-banner" id="toastBanner" role="status"></div>
+
+        <!-- Upload .MD File Zone -->
+        <div class="upload-box" id="dropZone" onclick="document.getElementById('mdFileInput').click()">
+            <div class="upload-title">📝 Click or Drag &amp; Drop a Markdown (.MD / .MARKDOWN / .TXT) File Here</div>
+            <div class="upload-sub">Or write &amp; preview Markdown live in the split editor below • Zero server upload</div>
+            <input type="file" id="mdFileInput" accept=".md,.markdown,.mdown,.mkd,.txt,text/markdown,text/plain" style="display:none;">
+        </div>
+
+        <!-- Smart Intelligence & Document Outline Strip -->
+        <div class="intel-strip">
+            <div id="docStructureSummary"><strong>🧠 Smart Structure:</strong> Ready to analyze headings, blocks &amp; script type</div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                <button type="button" class="mini-btn primary-outline" onclick="toggleOutlineDrawer()">📑 Headings Outline</button>
+                <button type="button" class="mini-btn" onclick="injectGeneratedToc()">+ Insert TOC</button>
+                <button type="button" class="mini-btn" onclick="autoFormatMarkdownSpacing()">✨ Smart Polish</button>
+            </div>
+        </div>
+
+        <div class="outline-drawer" id="outlineDrawer">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+                <strong>Document Headings Map (Click to Jump)</strong>
+                <button type="button" class="mini-btn" onclick="toggleOutlineDrawer(false)">✕</button>
+            </div>
+            <div class="outline-list" id="outlineChipsContainer"></div>
+        </div>
+
+        <!-- Quick Markdown Formatting Toolbar -->
+        <div class="md-syntax-bar">
+            <div class="syntax-group">
+                <button type="button" class="mini-btn" onclick="insertMdSnippet('# ', '')">H1</button>
+                <button type="button" class="mini-btn" onclick="insertMdSnippet('## ', '')">H2</button>
+                <button type="button" class="mini-btn" onclick="insertMdSnippet('**', '**')">Bold</button>
+                <button type="button" class="mini-btn" onclick="insertMdSnippet('*', '*')">Italic</button>
+                <button type="button" class="mini-btn" onclick="insertMdSnippet('`', '`')">Code</button>
+                <button type="button" class="mini-btn" onclick="insertMdSnippet('\n```\n', '\n```\n')">Code Block</button>
+                <button type="button" class="mini-btn" onclick="insertMdSnippet('\n- ', '')">List</button>
+                <button type="button" class="mini-btn" onclick="insertMdSnippet('\n- [ ] ', '')">Task</button>
+                <button type="button" class="mini-btn" onclick="insertMdSnippet('\n> ', '')">Quote</button>
+                <button type="button" class="mini-btn" onclick="insertMdTable()">Table</button>
+            </div>
+            <div class="syntax-group">
+                <button type="button" class="mini-btn" id="undoMdBtn" onclick="undoMarkdownEdit()" disabled title="Undo last change">↩ Undo</button>
+                <button type="button" class="mini-btn" onclick="toggleFindReplaceBar()">🔍 Find</button>
+                <button type="button" class="mini-btn primary-outline" onclick="loadSampleMarkdown()">✨ Sample README</button>
+                <button type="button" class="mini-btn danger-outline" onclick="clearMarkdownEditor()">🗑️ Clear</button>
+            </div>
+        </div>
+
+        <!-- Find & Replace Bar -->
+        <div class="find-replace-bar" id="findReplaceBar">
+            <input type="text" id="mdFindInput" placeholder="Find in Markdown...">
+            <input type="text" id="mdReplaceInput" placeholder="Replace with...">
+            <button type="button" class="mini-btn primary-outline" onclick="replaceAllMarkdown()">Replace All</button>
+            <button type="button" class="mini-btn" onclick="toggleFindReplaceBar(false)">✕</button>
+        </div>
+
+        <!-- Split Markdown Editor & Live Sandboxed Preview -->
+        <div class="split-workspace">
+            <div class="pane-box">
+                <div class="pane-header">
+                    <span>✍️ Markdown Source</span>
+                    <span id="mdWordStats" style="font-weight:600;color:#64748b;">0 words • 0 chars • ~1m</span>
+                </div>
+                <textarea id="markdownSourceInput" placeholder="# Write or paste Markdown here... Tip: Use ---PAGEBREAK--- on a new line to start a fresh PDF page." oninput="onMarkdownChanged()"></textarea>
+            </div>
+
+            <div class="pane-box">
+                <div class="pane-header">
+                    <span>👁️ Live Rendered Preview</span>
+                    <span id="themeBadgeLabel" style="font-weight:600;color:#2563eb;">Clean GitHub Theme</span>
+                </div>
+                <iframe id="mdSandboxPreview" sandbox="" title="Live Markdown Preview"></iframe>
+            </div>
+        </div>
+
+        <!-- Document & PDF Export Settings -->
+        <div class="settings-panel">
+            <div class="settings-title">⚙️ PDF Page, Typography &amp; Theme Settings</div>
+            <div class="settings-grid">
+                <div class="ctrl-group">
+                    <label for="themeSelect">Document Theme</label>
+                    <select id="themeSelect" onchange="onMarkdownChanged()">
+                        <option value="github" selected>Clean GitHub Docs</option>
+                        <option value="academic">Academic / Serif Report</option>
+                        <option value="minimal">Compact Technical Spec</option>
+                    </select>
+                </div>
+
+                <div class="ctrl-group">
+                    <label for="pageSizeSelect">Page Size</label>
+                    <select id="pageSizeSelect">
+                        <option value="A4" selected>A4 (210 × 297 mm)</option>
+                        <option value="Letter">Letter (8.5 × 11 in)</option>
+                        <option value="Legal">Legal (8.5 × 14 in)</option>
+                        <option value="A5">A5 (148 × 210 mm)</option>
+                    </select>
+                </div>
+
+                <div class="ctrl-group">
+                    <label for="orientationSelect">Orientation</label>
+                    <select id="orientationSelect">
+                        <option value="portrait" selected>Portrait (Vertical)</option>
+                        <option value="landscape">Landscape (Horizontal)</option>
+                    </select>
+                </div>
+
+                <div class="ctrl-group">
+                    <label for="marginSelect">Page Margins</label>
+                    <select id="marginSelect">
+                        <option value="28">Narrow (10 mm)</option>
+                        <option value="44" selected>Normal (15.5 mm)</option>
+                        <option value="62">Wide (22 mm)</option>
+                    </select>
+                </div>
+
+                <div class="ctrl-group">
+                    <label for="headerTitleInput">Header Title (Optional)</label>
+                    <input type="text" id="headerTitleInput" placeholder="e.g. Project Documentation">
+                </div>
+
+                <div class="ctrl-group">
+                    <label for="watermarkInput">Watermark (Optional)</label>
+                    <input type="text" id="watermarkInput" placeholder="e.g. DRAFT / INTERNAL">
+                </div>
+
+                <div class="ctrl-group">
+                    <label for="outputNameInput">Output PDF File Name</label>
+                    <input type="text" id="outputNameInput" value="markdown-document" placeholder="markdown-document">
+                </div>
+            </div>
+
+            <div class="checkbox-strip">
+                <label>
+                    <input type="checkbox" id="pageNumbersCheck" checked>
+                    <span>Page Numbers (Page X of Y)</span>
+                </label>
+                <label>
+                    <input type="checkbox" id="footerDateCheck">
+                    <span>Footer Date Stamp</span>
+                </label>
+                <label>
+                    <input type="checkbox" id="codeLineNumbersCheck">
+                    <span>Code Line Numbers</span>
+                </label>
+                <label>
+                    <input type="checkbox" id="gfmBreaksCheck" checked onchange="onMarkdownChanged()">
+                    <span>GitHub Line Breaks (GFM)</span>
+                </label>
+            </div>
+        </div>
+
+        <div class="btn-row">
+            <button type="button" class="btn-calc" id="convertMdBtn" onclick="convertMarkdownToPdf()">📄 Convert Markdown to PDF</button>
+            <button type="button" class="btn-secondary" onclick="downloadMarkdownSourceFile()">💾 Save .MD</button>
+            <button type="button" class="btn-secondary" onclick="copyRenderedHtml()">📋 Copy HTML</button>
+            <button type="button" class="btn-secondary" onclick="downloadCleanHtmlFile()">⬇️ Save .HTML</button>
+        </div>
+
+        <!-- Output Result -->
+        <div id="result">
+            <div class="res-title">✅ Markdown PDF Generated Successfully!</div>
+            <div class="res-value" id="mdResultDesc">Your Markdown document has been converted into a formatted PDF.</div>
+            <a id="downloadMdPdfBtn" class="btn-download" href="#" download="markdown-document.pdf">⬇️ Download PDF Document</a>
+        </div>
+
+        <!-- Comprehensive Social Share Buttons -->
+        <div class="social-share-wrap" id="socialShareSection">
+            <div class="social-share-title">🔗 Share this tool:</div>
+            <div class="social-share-buttons">
+                <a href="#" class="share-btn share-whatsapp" onclick="shareToPlatform('whatsapp'); return false;">💬 WhatsApp</a>
+                <a href="#" class="share-btn share-facebook" onclick="shareToPlatform('facebook'); return false;">📘 Facebook</a>
+                <a href="#" class="share-btn share-twitter" onclick="shareToPlatform('twitter'); return false;">✖ Twitter / X</a>
+                <a href="#" class="share-btn share-telegram" onclick="shareToPlatform('telegram'); return false;">✈ Telegram</a>
+                <a href="#" class="share-btn share-linkedin" onclick="shareToPlatform('linkedin'); return false;">💼 LinkedIn</a>
+                <button class="share-btn share-copy" onclick="copyPageLink(this);">📋 Copy Link</button>
+            </div>
+        </div>
+
+        <div class="seo-text">
+            <strong>Key Features:</strong>
+            <ul>
+                <li>Smart document outline &amp; automatic Table of Contents generator + one-click Markdown spacing polish</li>
+                <li>Live side-by-side Markdown editor and sandboxed preview with undo history, find/replace &amp; syntax helpers</li>
+                <li>Supports headings, task checklists, tables, blockquotes, fenced code blocks, <code>---PAGEBREAK---</code> &amp; Unicode/Hindi text</li>
+                <li>Client-side execution — strict XSS sanitization, safe filename cleaning &amp; zero server file upload</li>
+            </ul>
+        </div>
+
+        <!-- Automatic "Copy Embed Code" Box -->
+        <div id="auto-embed-generator"></div>
+    </div> 
+
+    <!-- SEO Content Section -->
+    <section class="content-section">
+        <h2>Online Markdown to PDF Converter — Panchal Tools</h2>
+        <p>The free Markdown to PDF Converter by Panchal Tools transforms <code>.md</code> files, README documentation, technical notes, task lists, and formatted articles into multi-page PDF documents directly in your browser. Preview your formatted document live while editing and export a clean PDF with custom themes, margins, headers, and page numbers.</p>
+        
+        <h3>How to Convert Markdown to PDF Online</h3>
+        <ol>
+            <li><strong>Upload or Write Markdown:</strong> Drag and drop a <code>.md</code> file or type/paste Markdown in the left editor pane.</li>
+            <li><strong>Check Live Preview &amp; Customize:</strong> Inspect the live rendered preview on the right, then pick your theme, page size, margins, header, or watermark.</li>
+            <li><strong>Generate &amp; Download PDF:</strong> Click "Convert Markdown to PDF" and download your paginated PDF document immediately.</li>
+        </ol>
+
+        <h3>Frequently Asked Questions (FAQs)</h3>
+        
+        <div class="faq-item">
+            <p><strong>1. Are my Markdown files uploaded to any server?</strong><br>
+            No. Markdown parsing, sanitization, and PDF generation happen locally inside your web browser.</p>
+        </div>
+
+        <div class="faq-item">
+            <p><strong>2. Does it support task lists, tables, and code blocks?</strong><br>
+            Yes! Headings, bold/italic text, task checkboxes, ordered/unordered lists, blockquotes, tables, and fenced code blocks are parsed and formatted cleanly.</p>
+        </div>
+
+        <div class="faq-item">
+            <p><strong>3. Can I force a manual page break inside Markdown?</strong><br>
+            Yes! Put <code>---PAGEBREAK---</code> on its own line wherever you want a new PDF page to start.</p>
+        </div>
+
+        <div class="faq-item">
+            <p><strong>4. Does it work with Hindi or other Unicode scripts in Markdown?</strong><br>
+            Yes! When non-Latin Unicode characters (such as Devanagari/Hindi) appear in your Markdown, the converter automatically renders crisp Unicode PDF pages.</p>
+        </div>
+
+        <div class="faq-item">
+            <p><strong>5. Is this Markdown to PDF Converter free?</strong><br>
+            Yes, it is free to use on Panchal Tools with no watermarks or registration required.</p>
+        </div>
+    </section>
+
+</div>
+
+<footer style="text-align: center; padding: 25px 15px; border-top: 1px solid #e0e0e0; margin-top: 30px; background-color: #f8f9fa; font-family: Arial, sans-serif; font-size: 14px; line-height: 1.8;">
+    <p style="margin: 0 0 10px 0; color: #555;">
+        &copy; 2026 <strong>Panchal Tools</strong>. All rights reserved.
+    </p>
+    <p style="margin: 0;">
+        <a href="../index.html" style="color: #007bff; text-decoration: none; margin: 0 8px;">Home</a> | 
+        <a href="../about.html" style="color: #007bff; text-decoration: none; margin: 0 8px;">About Us</a> | 
+        <a href="../contact.html" style="color: #007bff; text-decoration: none; margin: 0 8px;">Contact Us</a> | 
+        <a href="../privacy-policy.html" style="color: #007bff; text-decoration: none; margin: 0 8px;">Privacy Policy</a> | 
+        <a href="../terms.html" style="color: #007bff; text-decoration: none; margin: 0 8px;">Terms &amp; Conditions</a>
+    </p>
+</footer>
+
+<script>
+    (function() {
+        'use strict';
+
+        let lastBlobUrl = null;
+        let previewDebounce = null;
+        let mdUndoStack = [];
+        let cachedSanitizedHtml = '';
+        let cachedHtmlSourceKey = '';
+
+        const dropZone = document.getElementById('dropZone');
+        const mdFileInput = document.getElementById('mdFileInput');
+        const mdInput = document.getElementById('markdownSourceInput');
+        const previewFrame = document.getElementById('mdSandboxPreview');
+
+        dropZone.addEventListener('dragover', (e) => {
+            if (e.cancelable) e.preventDefault();
+            dropZone.classList.add('dragover');
+        });
+        dropZone.addEventListener('dragleave', () => dropZone.classList.remove('dragover'));
+        dropZone.addEventListener('drop', (e) => {
+            if (e.cancelable) e.preventDefault();
+            dropZone.classList.remove('dragover');
+            if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length) {
+                loadMarkdownFile(e.dataTransfer.files[0]);
+            }
+        });
+
+        mdFileInput.addEventListener('change', (e) => {
+            if (e.target.files && e.target.files.length) {
+                loadMarkdownFile(e.target.files[0]);
+                mdFileInput.value = '';
+            }
+        });
+
+        function showToast(msg, type = 'info') {
+            const el = document.getElementById('toastBanner');
+            if (!el) return;
+            el.textContent = String(msg || '');
+            el.className = `toast-banner ${type}`;
+            el.style.display = 'block';
+            clearTimeout(showToast._t);
+            showToast._t = setTimeout(() => { el.style.display = 'none'; }, 3800);
+        }
+
+        function sanitizeFileName(rawName, fallback = 'markdown-document') {
+            const cleaned = String(rawName || '')
+                .replace(/\.(pdf|md|markdown|html|txt)$/i, '')
+                .replace(/[\\/:*?"<>|]/g, '_')
+                .replace(/\.\./g, '_')
+                .replace(/[^a-zA-Z0-9._-]/g, '_')
+                .replace(/^_+|_+$/g, '');
+            return cleaned || fallback;
+        }
+
+        function pushUndoState(prev) {
+            if (typeof prev !== 'string') return;
+            if (mdUndoStack.length && mdUndoStack[mdUndoStack.length - 1] === prev) return;
+            mdUndoStack.push(prev);
+            if (mdUndoStack.length > 30) mdUndoStack.shift();
+            document.getElementById('undoMdBtn').disabled = false;
+        }
+
+        function undoMarkdownEdit() {
+            if (!mdUndoStack.length) return;
+            mdInput.value = mdUndoStack.pop();
+            document.getElementById('undoMdBtn').disabled = mdUndoStack.length === 0;
+            onMarkdownChanged();
+            showToast('Reverted last Markdown change.', 'info');
+        }
+
+        function toggleFindReplaceBar(forceState) {
+            const bar = document.getElementById('findReplaceBar');
+            const show = typeof forceState === 'boolean' ? forceState : (bar.style.display !== 'flex');
+            bar.style.display = show ? 'flex' : 'none';
+            if (show) document.getElementById('mdFindInput').focus();
+        }
+
+        function replaceAllMarkdown() {
+            const findQ = document.getElementById('mdFindInput').value;
+            const repQ = document.getElementById('mdReplaceInput').value;
+            if (!findQ) {
+                showToast('Enter text to find.', 'error');
+                return;
+            }
+            const parts = mdInput.value.split(findQ);
+            const count = parts.length - 1;
+            if (count === 0) {
+                showToast('No matches found.', 'info');
+                return;
+            }
+            pushUndoState(mdInput.value);
+            mdInput.value = parts.join(repQ);
+            onMarkdownChanged();
+            showToast(`Replaced ${count} match(es).`, 'success');
+        }
+
+        function extractHeadingsList(rawMd) {
+            const lines = String(rawMd || '').replace(/\r\n/g, '\n').split('\n');
+            const headings = [];
+            let inFence = false;
+            lines.forEach((line, idx) => {
+                if (/^\s*```/.test(line)) {
+                    inFence = !inFence;
+                    return;
+                }
+                if (inFence) return;
+                const m = line.match(/^(#{1,6})\s+(.+?)\s*$/);
+                if (m) {
+                    headings.push({
+                        level: m[1].length,
+                        title: m[2].replace(/[#*`]/g, '').trim(),
+                        lineIndex: idx
+                    });
+                }
+            });
+            return headings;
+        }
+
+        function toggleOutlineDrawer(forceState) {
+            const drawer = document.getElementById('outlineDrawer');
+            const show = typeof forceState === 'boolean' ? forceState : (drawer.style.display !== 'block');
+            drawer.style.display = show ? 'block' : 'none';
+            if (show) renderHeadingsOutlineChips();
+            notifyIframeHeight();
+        }
+
+        function renderHeadingsOutlineChips() {
+            const headings = extractHeadingsList(mdInput.value);
+            const container = document.getElementById('outlineChipsContainer');
+            container.innerHTML = '';
+
+            if (!headings.length) {
+                const span = document.createElement('span');
+                span.className = 'outline-chip';
+                span.textContent = 'No # headings found yet';
+                container.appendChild(span);
+                return;
+            }
+
+            headings.forEach(h => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'outline-chip';
+                btn.textContent = `${'  '.repeat(Math.max(0, h.level - 1))}H${h.level}: ${h.title}`;
+                btn.onclick = () => jumpToEditorLine(h.lineIndex);
+                container.appendChild(btn);
+            });
+        }
+
+        function jumpToEditorLine(lineIdx) {
+            const lines = mdInput.value.split('\n');
+            let pos = 0;
+            for (let i = 0; i < Math.min(lineIdx, lines.length); i++) {
+                pos += lines[i].length + 1;
+            }
+            mdInput.focus();
+            mdInput.setSelectionRange(pos, pos);
+        }
+
+        function injectGeneratedToc() {
+            const headings = extractHeadingsList(mdInput.value);
+            if (!headings.length) {
+                showToast('Add headings (#, ##, ###) first to generate a Table of Contents.', 'info');
+                return;
+            }
+            const tocLines = ['## Table of Contents', ''];
+            headings.forEach(h => {
+                const indent = '  '.repeat(Math.max(0, h.level - 1));
+                tocLines.push(`${indent}- ${h.title}`);
+            });
+            tocLines.push('', '---', '');
+
+            pushUndoState(mdInput.value);
+            mdInput.value = tocLines.join('\n') + mdInput.value;
+            onMarkdownChanged();
+            showToast(`Inserted TOC with ${headings.length} heading(s).`, 'success');
+        }
+
+        function autoFormatMarkdownSpacing() {
+            const raw = mdInput.value || '';
+            if (!raw.trim()) return;
+            pushUndoState(raw);
+            let polished = raw
+                .replace(/\r\n/g, '\n')
+                .replace(/[ \t]+\n/g, '\n')
+                .replace(/([^\n])\n(#{1,6}\s+)/g, '$1\n\n$2')
+                .replace(/\n{3,}/g, '\n\n')
+                .trim();
+            mdInput.value = polished;
+            onMarkdownChanged();
+            showToast('Polished Markdown heading spacing & blank lines.', 'success');
+        }
+
+        async function loadMarkdownFile(file) {
+            if (!file) return;
+            if (file.size > 15 * 1024 * 1024) {
+                showToast('Markdown file exceeds 15 MB client limit.', 'error');
+                return;
+            }
+            try {
+                const text = await file.text();
+                pushUndoState(mdInput.value);
+                mdInput.value = text.replace(/^\uFEFF/, '');
+                document.getElementById('outputNameInput').value = sanitizeFileName(file.name, 'markdown-document');
+                onMarkdownChanged();
+                showToast(`Loaded "${file.name}" into editor.`, 'success');
+            } catch (err) {
+                console.error(err);
+                showToast('Could not read Markdown file.', 'error');
+            }
+        }
+
+        function insertMdSnippet(before, after) {
+            pushUndoState(mdInput.value);
+            const start = mdInput.selectionStart || 0;
+            const end = mdInput.selectionEnd || 0;
+            const val = mdInput.value;
+            const selected = val.slice(start, end) || 'text';
+            mdInput.value = val.slice(0, start) + before + selected + after + val.slice(end);
+            mdInput.focus();
+            mdInput.setSelectionRange(start + before.length, start + before.length + selected.length);
+            onMarkdownChanged();
+        }
+
+        function insertMdTable() {
+            pushUndoState(mdInput.value);
+            const tableTpl = '\n| Column 1 | Column 2 | Column 3 |\n| --- | --- | --- |\n| Item A | Value 1 | Notes |\n| Item B | Value 2 | Notes |\n';
+            const pos = mdInput.selectionStart || mdInput.value.length;
+            mdInput.value = mdInput.value.slice(0, pos) + tableTpl + mdInput.value.slice(pos);
+            mdInput.focus();
+            onMarkdownChanged();
+        }
+
+        function loadSampleMarkdown() {
+            pushUndoState(mdInput.value);
+            mdInput.value = [
+                '# Project Architecture & Release Notes',
+                '',
+                'Welcome to **Panchal Tools Markdown Studio**. Convert READMEs, technical specifications, and study notes directly into clean PDF documents inside your browser.',
+                '',
+                '## Checklist',
+                '- [x] Sandboxed live preview enabled',
+                '- [x] Multi-page PDF export with page numbers',
+                '- [ ] Final document review completed',
+                '',
+                '## Sample Table',
+                '| Feature | Status | Notes |',
+                '| --- | --- | --- |',
+                '| Live Split Preview | Active | Sandboxed HTML rendering |',
+                '| Page Numbering | Active | Automatic Page X of Y footer |',
+                '| Watermark Overlay | Optional | Configurable diagonal text |',
+                '',
+                '## Code Example',
+                '```javascript',
+                'function greet(name) {',
+                '  return `Hello, ${name}!`;',
+                '}',
+                '```',
+                '',
+                '> Tip: Use `---PAGEBREAK---` on its own line to start a new page.'
+            ].join('\n');
+            if (!document.getElementById('headerTitleInput').value.trim()) {
+                document.getElementById('headerTitleInput').value = 'Project Documentation';
+            }
+            onMarkdownChanged();
+        }
+
+        function clearMarkdownEditor() {
+            pushUndoState(mdInput.value);
+            mdInput.value = '';
+            cachedSanitizedHtml = '';
+            cachedHtmlSourceKey = '';
+            document.getElementById('result').style.display = 'none';
+            onMarkdownChanged();
+        }
+
+        // Fast cached Markdown-to-sanitized-HTML parser
+        function parseAndSanitizeMarkdown(mdText) {
+            const raw = String(mdText || '').replace(/\r\n/g, '\n');
+            const gfmBreaks = document.getElementById('gfmBreaksCheck').checked;
+            const cacheKey = `${gfmBreaks ? '1' : '0'}::${raw}`;
+            if (cacheKey === cachedHtmlSourceKey && cachedSanitizedHtml) {
+                return cachedSanitizedHtml;
+            }
+
+            const prepared = raw.replace(/^\s*---PAGEBREAK---\s*$/gm, '\n<div data-pdf-pagebreak="1"></div>\n');
+
+            let rawHtml = '';
+            if (window.marked && typeof window.marked.parse === 'function') {
+                rawHtml = window.marked.parse(prepared, { gfm: true, breaks: gfmBreaks });
+            } else {
+                rawHtml = prepared
+                    .replace(/&/g, '&amp;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;')
+                    .replace(/\n/g, '<br>');
+            }
+
+            const parser = new DOMParser();
+            const doc = parser.parseFromString(rawHtml, 'text/html');
+            const blocked = ['script', 'style', 'iframe', 'object', 'embed', 'form', 'input', 'button', 'link', 'meta'];
+            blocked.forEach(tag => doc.querySelectorAll(tag).forEach(n => n.remove()));
+
+            doc.querySelectorAll('*').forEach(el => {
+                Array.from(el.attributes).forEach(attr => {
+                    const name = attr.name.toLowerCase();
+                    const val = String(attr.value || '').trim().toLowerCase();
+                    if (attr.name === 'data-pdf-pagebreak') return;
+                    if (name.startsWith('on') || ((name === 'href' || name === 'src') && val.startsWith('javascript:'))) {
+                        el.removeAttribute(attr.name);
+                    }
+                });
+            });
+
+            cachedHtmlSourceKey = cacheKey;
+            cachedSanitizedHtml = doc.body ? doc.body.innerHTML : '';
+            return cachedSanitizedHtml;
+        }
+
+        function onMarkdownChanged() {
+            const raw = mdInput.value || '';
+            const trimmed = raw.trim();
+            const words = trimmed ? trimmed.split(/\s+/).filter(Boolean).length : 0;
+            const mins = Math.max(1, Math.ceil(words / 200));
+            document.getElementById('mdWordStats').textContent =
+                `${words.toLocaleString('en-US')} words • ${raw.length.toLocaleString('en-US')} chars • ~${mins}m`;
+
+            const headings = extractHeadingsList(raw);
+            const hasUnicode = /[^\x09\x0A\x0D\x20-\x7E\xA0-\xFF]/.test(raw);
+            document.getElementById('docStructureSummary').innerHTML =
+                `<strong>🧠 Smart Structure:</strong> ${headings.length} heading(s) • ${hasUnicode ? 'Unicode/Indic Mode' : 'Vector Latin Mode'}`;
+
+            if (document.getElementById('outlineDrawer').style.display === 'block') {
+                renderHeadingsOutlineChips();
+            }
+
+            const theme = document.getElementById('themeSelect').value;
+            const themeLabels = {
+                github: 'Clean GitHub Theme',
+                academic: 'Academic Serif Theme',
+                minimal: 'Compact Technical Theme'
+            };
+            document.getElementById('themeBadgeLabel').textContent = themeLabels[theme] || 'Clean GitHub Theme';
+
+            clearTimeout(previewDebounce);
+            previewDebounce = setTimeout(renderSandboxMarkdownPreview, 140);
+        }
+
+        function renderSandboxMarkdownPreview() {
+            const safeHtml = parseAndSanitizeMarkdown(mdInput.value);
+            const theme = document.getElementById('themeSelect').value;
+
+            const fontCss = theme === 'academic'
+                ? 'Georgia, "Times New Roman", serif; font-size: 15px; line-height: 1.7;'
+                : (theme === 'minimal'
+                    ? '"Segoe UI", Arial, sans-serif; font-size: 13px; line-height: 1.48;'
+                    : '-apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; font-size: 14px; line-height: 1.6;');
+
+            previewFrame.srcdoc = `<!DOCTYPE html><html><head><meta charset="UTF-8"><style>
+                body { margin: 0; padding: 16px; color: #1f2937; background: #ffffff; font-family: ${fontCss}; word-wrap: break-word; }
+                h1 { font-size: 1.55em; border-bottom: 1px solid #e5e7eb; padding-bottom: 6px; margin-top: 0.4em; }
+                h2 { font-size: 1.28em; border-bottom: 1px solid #f1f5f9; padding-bottom: 4px; margin-top: 1em; }
+                h3 { font-size: 1.1em; margin-top: 0.9em; }
+                code { background: #f1f5f9; padding: 2px 5px; border-radius: 4px; font-family: Consolas, monospace; font-size: 0.9em; }
+                pre { background: #f8fafc; border: 1px solid #e2e8f0; padding: 10px; border-radius: 6px; overflow-x: auto; }
+                pre code { background: transparent; padding: 0; }
+                blockquote { margin: 10px 0; padding: 6px 12px; border-left: 3px solid #3182ce; background: #f8fafc; color: #475569; }
+                table { border-collapse: collapse; width: 100%; margin: 10px 0; }
+                th, td { border: 1px solid #cbd5e1; padding: 6px 9px; text-align: left; font-size: 0.92em; }
+                th { background: #f1f5f9; font-weight: 700; }
+                [data-pdf-pagebreak] { border-top: 2px dashed #94a3b8; margin: 16px 0; }
+            </style></head><body>${safeHtml || '<p style="color:#94a3b8;">Live Markdown preview appears here...</p>'}</body></html>`;
+        }
+
+        function triggerBlobSave(blob, filename) {
+            if (lastBlobUrl) URL.revokeObjectURL(lastBlobUrl);
+            const url = URL.createObjectURL(blob);
+            lastBlobUrl = url;
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = filename;
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            return url;
+        }
+
+        function downloadMarkdownSourceFile() {
+            const raw = mdInput.value || '';
+            if (!raw.trim()) {
+                showToast('Editor is empty.', 'error');
+                return;
+            }
+            const base = sanitizeFileName(document.getElementById('outputNameInput').value, 'markdown-document');
+            const blob = new Blob(['\uFEFF' + raw], { type: 'text/markdown;charset=utf-8' });
+            triggerBlobSave(blob, `${base}.md`);
+            showToast(`Saved ${base}.md`, 'success');
+        }
+
+        function copyRenderedHtml() {
+            const safeHtml = parseAndSanitizeMarkdown(mdInput.value);
+            if (!safeHtml.trim()) {
+                showToast('Write or load Markdown first.', 'error');
+                return;
+            }
+            navigator.clipboard.writeText(safeHtml).then(() => {
+                showToast('Sanitized HTML copied to clipboard!', 'success');
+            }).catch(() => {
+                showToast('Clipboard copy blocked by browser.', 'error');
+            });
+        }
+
+        function downloadCleanHtmlFile() {
+            const safeHtml = parseAndSanitizeMarkdown(mdInput.value);
+            if (!safeHtml.trim()) {
+                showToast('Write or load Markdown first.', 'error');
+                return;
+            }
+            const base = sanitizeFileName(document.getElementById('outputNameInput').value, 'markdown-document');
+            const docOut = `<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><title>${base}</title></head><body>${safeHtml}</body></html>`;
+            const blob = new Blob([docOut], { type: 'text/html;charset=utf-8' });
+            triggerBlobSave(blob, `${base}.html`);
+            showToast(`Downloaded ${base}.html`, 'success');
+        }
+
+        function extractInlineSegments(element, inheritedStyle) {
+            const segments = [];
+            for (const child of element.childNodes) {
+                if (child.nodeType === Node.TEXT_NODE) {
+                    const txt = child.textContent.replace(/\s+/g, ' ');
+                    if (txt && txt.trim().length > 0) {
+                        segments.push({ text: txt, ...inheritedStyle });
+                    }
+                } else if (child.nodeType === Node.ELEMENT_NODE) {
+                    const tag = child.tagName.toLowerCase();
+                    const nextStyle = { ...inheritedStyle };
+                    if (tag === 'strong' || tag === 'b') nextStyle.bold = true;
+                    if (tag === 'em' || tag === 'i') nextStyle.italic = true;
+                    if (tag === 'code') nextStyle.code = true;
+
+                    if (tag === 'a') {
+                        const href = (child.getAttribute('href') || '').trim();
+                        const label = child.textContent.replace(/\s+/g, ' ').trim();
+                        const combined = (href && !href.startsWith('#') && !href.startsWith('javascript:'))
+                            ? `${label} (${href})`
+                            : label;
+                        if (combined) segments.push({ text: combined, ...nextStyle });
+                    } else if (tag === 'img') {
+                        const alt = (child.getAttribute('alt') || 'Image').trim();
+                        segments.push({ text: `[Image: ${alt}]`, ...nextStyle });
+                    } else {
+                        segments.push(...extractInlineSegments(child, nextStyle));
+                    }
+                }
+            }
+            return segments;
+        }
+
+        function extractMarkdownBlocks(safeHtml) {
+            const parser = new DOMParser();
+            const doc = parser.parseFromString(safeHtml, 'text/html');
+            const blocks = [];
+
+            function walk(node) {
+                if (node.nodeType === Node.TEXT_NODE) {
+                    const txt = node.textContent.replace(/\s+/g, ' ').trim();
+                    if (txt) blocks.push({ kind: 'paragraph', segments: [{ text: txt, bold: false, italic: false, code: false }] });
+                    return;
+                }
+                if (node.nodeType !== Node.ELEMENT_NODE) return;
+                const tag = node.tagName.toLowerCase();
+
+                if (node.hasAttribute && node.hasAttribute('data-pdf-pagebreak')) {
+                    blocks.push({ kind: 'pagebreak' });
+                    return;
+                }
+
+                if (/^h[1-6]$/.test(tag)) {
+                    const txt = node.textContent.replace(/\s+/g, ' ').trim();
+                    if (txt) blocks.push({ kind: 'heading', level: parseInt(tag[1], 10), text: txt });
+                    return;
+                }
+                if (tag === 'pre') {
+                    const codeLines = node.textContent.replace(/\r\n/g, '\n').split('\n');
+                    blocks.push({ kind: 'codeblock', lines: codeLines });
+                    return;
+                }
+                if (tag === 'blockquote') {
+                    const segs = extractInlineSegments(node, { bold: false, italic: true, code: false });
+                    if (segs.length) blocks.push({ kind: 'quote', segments: segs });
+                    return;
+                }
+                if (tag === 'li') {
+                    const chk = node.querySelector('input[type="checkbox"]');
+                    let prefix = '• ';
+                    if (chk) {
+                        prefix = chk.checked ? '[✓] ' : '[ ] ';
+                    } else if (node.parentElement && node.parentElement.tagName.toLowerCase() === 'ol') {
+                        const siblings = Array.from(node.parentElement.children).filter(c => c.tagName.toLowerCase() === 'li');
+                        prefix = `${siblings.indexOf(node) + 1}. `;
+                    }
+                    const segs = extractInlineSegments(node, { bold: false, italic: false, code: false });
+                    segs.unshift({ text: prefix, bold: true, italic: false, code: false });
+                    blocks.push({ kind: 'list', segments: segs });
+                    return;
+                }
+                if (tag === 'table') {
+                    const rows = Array.from(node.querySelectorAll('tr')).map(tr =>
+                        Array.from(tr.querySelectorAll('th, td')).map(cell => cell.textContent.replace(/\s+/g, ' ').trim()).join(' | ')
+                    ).filter(Boolean);
+                    if (rows.length) blocks.push({ kind: 'table', rows });
+                    return;
+                }
+                if (tag === 'hr') {
+                    blocks.push({ kind: 'hr' });
+                    return;
+                }
+                if (tag === 'p') {
+                    const segs = extractInlineSegments(node, { bold: false, italic: false, code: false });
+                    if (segs.length) blocks.push({ kind: 'paragraph', segments: segs });
+                    return;
+                }
+
+                Array.from(node.childNodes).forEach(walk);
+            }
+
+            walk(doc.body);
+            return blocks;
+        }
+
+        function wrapStyledSegments(segments, maxW, getFontForSeg, fontSize) {
+            const styledTokens = [];
+            for (const seg of segments) {
+                const fnt = getFontForSeg(seg);
+                const words = String(seg.text || '').split(/(\s+)/);
+                for (const w of words) {
+                    if (!w) continue;
+                    styledTokens.push({
+                        text: w,
+                        bold: !!seg.bold,
+                        italic: !!seg.italic,
+                        code: !!seg.code,
+                        width: fnt.widthOfTextAtSize(w, fontSize)
+                    });
+                }
+            }
+
+            const lines = [];
+            let curTokens = [];
+            let curW = 0;
+
+            for (const tok of styledTokens) {
+                if (curW + tok.width <= maxW || curTokens.length === 0) {
+                    curTokens.push(tok);
+                    curW += tok.width;
+                } else {
+                    while (curTokens.length && /^\s+$/.test(curTokens[curTokens.length - 1].text)) {
+                        curTokens.pop();
+                    }
+                    if (curTokens.length) lines.push(curTokens);
+                    if (/^\s+$/.test(tok.text)) {
+                        curTokens = [];
+                        curW = 0;
+                    } else {
+                        curTokens = [tok];
+                        curW = tok.width;
+                    }
+                }
+            }
+            while (curTokens.length && /^\s+$/.test(curTokens[curTokens.length - 1].text)) {
+                curTokens.pop();
+            }
+            if (curTokens.length) lines.push(curTokens);
+            return lines;
+        }
+
+        function wrapPlainText(text, maxW, measureFn) {
+            const words = String(text || '').split(/\s+/).filter(Boolean);
+            if (!words.length) return [];
+            const lines = [];
+            let cur = '';
+            for (const w of words) {
+                const cand = cur ? (cur + ' ' + w) : w;
+                if (measureFn(cand) <= maxW) {
+                    cur = cand;
+                } else {
+                    if (cur) lines.push(cur);
+                    cur = w;
+                    while (measureFn(cur) > maxW && cur.length > 1) {
+                        let cut = cur.length - 1;
+                        while (cut > 1 && measureFn(cur.slice(0, cut)) > maxW) cut--;
+                        lines.push(cur.slice(0, cut));
+                        cur = cur.slice(cut);
+                    }
+                }
+            }
+            if (cur) lines.push(cur);
+            return lines;
+        }
+
+        function getPageDimsPt(sizeKey, orientation) {
+            const map = {
+                A4: [595.28, 841.89],
+                Letter: [612.0, 792.0],
+                Legal: [612.0, 1008.0],
+                A5: [419.53, 595.28]
+            };
+            let [w, h] = map[sizeKey] || map.A4;
+            if (orientation === 'landscape') [w, h] = [h, w];
+            return { width: w, height: h };
+        }
+
+        function needsUnicodeCanvas(blocks, headerTxt, watermarkTxt) {
+            const sample = blocks.map(b => {
+                if (b.text) return b.text;
+                if (b.segments) return b.segments.map(s => s.text).join(' ');
+                if (b.lines) return b.lines.join(' ');
+                if (b.rows) return b.rows.join(' ');
+                return '';
+            }).join(' ') + ' ' + headerTxt + ' ' + watermarkTxt;
+            return /[^\x09\x0A\x0D\x20-\x7E\xA0-\xFF]/.test(sample);
+        }
+
+        function paginateItems(items, usableH) {
+            const pages = [[]];
+            let usedY = 0;
+            for (const it of items) {
+                if (it.forceBreak) {
+                    if (pages[pages.length - 1].length > 0) {
+                        pages.push([]);
+                        usedY = 0;
+                    }
+                    continue;
+                }
+                const need = it.spacer ? it.spacer : it.gap;
+                if (usedY + need > usableH && pages[pages.length - 1].length > 0) {
+                    pages.push([]);
+                    usedY = 0;
+                }
+                pages[pages.length - 1].push(it);
+                usedY += need;
+            }
+            return pages;
+        }
+
+        async function buildMarkdownPdf(blocks, opts) {
+            const { PDFDocument, StandardFonts, rgb, degrees } = PDFLib;
+            const pdfDoc = await PDFDocument.create();
+            pdfDoc.setCreator('Panchal Tools Markdown to PDF Converter');
+            pdfDoc.setProducer('Panchal Tools Client Engine');
+            if (opts.headerTitle) pdfDoc.setTitle(opts.headerTitle);
+
+            const { width: pageW, height: pageH } = getPageDimsPt(opts.pageSize, opts.orientation);
+            const margin = opts.margin;
+            const usableW = Math.max(100, pageW - margin * 2);
+            const topInset = opts.headerTitle ? margin + 22 : margin;
+            const bottomInset = (opts.pageNumbers || opts.footerDate) ? margin + 20 : margin;
+            const usableH = Math.max(80, pageH - topInset - bottomInset);
+            const todayStr = new Date().toLocaleDateString('en-GB');
+
+            const baseSize = opts.theme === 'minimal' ? 10 : (opts.theme === 'academic' ? 11.5 : 11);
+            const useUnicode = needsUnicodeCanvas(blocks, opts.headerTitle, opts.watermarkText);
+
+            if (!useUnicode) {
+                const isSerif = opts.theme === 'academic';
+                const bodyFont = await pdfDoc.embedFont(isSerif ? StandardFonts.TimesRoman : StandardFonts.Helvetica);
+                const boldFont = await pdfDoc.embedFont(isSerif ? StandardFonts.TimesRomanBold : StandardFonts.HelveticaBold);
+                const italicFont = await pdfDoc.embedFont(isSerif ? StandardFonts.TimesRomanItalic : StandardFonts.HelveticaOblique);
+                const boldItalicFont = await pdfDoc.embedFont(isSerif ? StandardFonts.TimesRomanBoldItalic : StandardFonts.HelveticaBoldOblique);
+                const monoFont = await pdfDoc.embedFont(StandardFonts.Courier);
+
+                const pickFont = (seg) => {
+                    if (seg.code) return monoFont;
+                    if (seg.bold && seg.italic) return boldItalicFont;
+                    if (seg.bold) return boldFont;
+                    if (seg.italic) return italicFont;
+                    return bodyFont;
+                };
+
+                const items = [];
+                for (const b of blocks) {
+                    if (b.kind === 'pagebreak') {
+                        items.push({ forceBreak: true });
+                    } else if (b.kind === 'heading') {
+                        const hSize = b.level === 1 ? 17.5 : (b.level === 2 ? 14.5 : 12.5);
+                        items.push({ spacer: 6 });
+                        wrapPlainText(b.text, usableW, s => boldFont.widthOfTextAtSize(s, hSize))
+                            .forEach(l => items.push({ plainText: l, font: boldFont, size: hSize, color: rgb(0.06, 0.09, 0.16), gap: hSize * 1.45 }));
+                        if (b.level <= 2) items.push({ rule: true, gap: 6 });
+                        else items.push({ spacer: 4 });
+                    } else if (b.kind === 'codeblock') {
+                        const cSize = 9.5;
+                        items.push({ spacer: 4 });
+                        b.lines.forEach((rawCodeLine, idx) => {
+                            const numPrefix = opts.codeLineNumbers ? `${String(idx + 1).padStart(2, ' ')}  ` : '';
+                            const safeCode = numPrefix + rawCodeLine.replace(/\t/g, '  ');
+                            if (!safeCode.trim()) {
+                                items.push({ plainText: ' ', font: monoFont, size: cSize, color: rgb(0.15, 0.2, 0.28), gap: cSize * 1.38, codeBg: true });
+                            } else {
+                                wrapPlainText(safeCode, usableW - 14, s => monoFont.widthOfTextAtSize(s, cSize))
+                                    .forEach(l => items.push({ plainText: l, font: monoFont, size: cSize, color: rgb(0.15, 0.2, 0.28), gap: cSize * 1.38, codeBg: true }));
+                            }
+                        });
+                        items.push({ spacer: 5 });
+                    } else if (b.kind === 'quote') {
+                        const wrapped = wrapStyledSegments(b.segments, usableW - 16, pickFont, baseSize);
+                        wrapped.forEach(toks => items.push({ tokens: toks, size: baseSize, color: rgb(0.32, 0.38, 0.46), gap: baseSize * 1.45, indent: 12 }));
+                        items.push({ spacer: 4 });
+                    } else if (b.kind === 'list') {
+                        const wrapped = wrapStyledSegments(b.segments, usableW - 10, pickFont, baseSize);
+                        wrapped.forEach(toks => items.push({ tokens: toks, size: baseSize, color: rgb(0.12, 0.16, 0.23), gap: baseSize * 1.45, indent: 8 }));
+                        items.push({ spacer: 2 });
+                    } else if (b.kind === 'table') {
+                        const tSize = 9.5;
+                        items.push({ spacer: 4 });
+                        b.rows.forEach((r, idx) => {
+                            const fnt = idx === 0 ? boldFont : bodyFont;
+                            wrapPlainText(r, usableW - 10, s => fnt.widthOfTextAtSize(s, tSize))
+                                .forEach(l => items.push({ plainText: l, font: fnt, size: tSize, color: rgb(0.12, 0.16, 0.22), gap: tSize * 1.45, codeBg: idx === 0 }));
+                        });
+                        items.push({ spacer: 5 });
+                    } else if (b.kind === 'hr') {
+                        items.push({ rule: true, gap: 10 });
+                    } else {
+                        const wrapped = wrapStyledSegments(b.segments, usableW, pickFont, baseSize);
+                        wrapped.forEach(toks => items.push({ tokens: toks, size: baseSize, color: rgb(0.12, 0.16, 0.23), gap: baseSize * 1.48 }));
+                        items.push({ spacer: 4 });
+                    }
+                }
+
+                const pages = paginateItems(items, usableH);
+                const totalPages = pages.length;
+
+                for (let p = 0; p < totalPages; p++) {
+                    const page = pdfDoc.addPage([pageW, pageH]);
+
+                    if (opts.watermarkText) {
+                        page.drawText(opts.watermarkText, {
+                            x: pageW * 0.22,
+                            y: pageH * 0.42,
+                            size: Math.min(42, Math.max(22, pageW * 0.065)),
+                            font: boldFont,
+                            color: rgb(0.75, 0.78, 0.82),
+                            opacity: 0.24,
+                            rotate: degrees(32)
+                        });
+                    }
+
+                    if (opts.headerTitle) {
+                        page.drawText(opts.headerTitle, {
+                            x: margin,
+                            y: pageH - margin - 6,
+                            size: 9.5,
+                            font: boldFont,
+                            color: rgb(0.42, 0.47, 0.54)
+                        });
+                        page.drawLine({
+                            start: { x: margin, y: pageH - margin - 12 },
+                            end: { x: pageW - margin, y: pageH - margin - 12 },
+                            thickness: 0.6,
+                            color: rgb(0.82, 0.85, 0.9)
+                        });
+                    }
+
+                    let curY = pageH - topInset;
+                    for (const it of pages[p]) {
+                        if (it.spacer) {
+                            curY -= it.spacer;
+                            continue;
+                        }
+                        if (it.rule) {
+                            page.drawLine({
+                                start: { x: margin, y: curY - 2 },
+                                end: { x: pageW - margin, y: curY - 2 },
+                                thickness: 0.6,
+                                color: rgb(0.82, 0.85, 0.9)
+                            });
+                            curY -= it.gap;
+                            continue;
+                        }
+                        if (it.codeBg) {
+                            page.drawRectangle({
+                                x: margin,
+                                y: curY - it.gap + 2,
+                                width: usableW,
+                                height: it.gap,
+                                color: rgb(0.95, 0.96, 0.98)
+                            });
+                        }
+                        curY -= it.gap * 0.78;
+
+                        if (it.tokens) {
+                            let runX = margin + (it.indent || 0);
+                            for (const tok of it.tokens) {
+                                const fnt = pickFont(tok);
+                                page.drawText(tok.text, {
+                                    x: runX,
+                                    y: curY,
+                                    size: it.size,
+                                    font: fnt,
+                                    color: tok.code ? rgb(0.15, 0.25, 0.45) : it.color
+                                });
+                                runX += tok.width;
+                            }
+                        } else if (typeof it.plainText === 'string') {
+                            page.drawText(it.plainText, {
+                                x: margin + (it.indent || (it.codeBg ? 6 : 0)),
+                                y: curY,
+                                size: it.size,
+                                font: it.font,
+                                color: it.color
+                            });
+                        }
+                        curY -= it.gap * 0.22;
+                    }
+
+                    if (opts.footerDate) {
+                        page.drawText(todayStr, { x: margin, y: margin * 0.8, size: 8.5, font: bodyFont, color: rgb(0.45, 0.5, 0.56) });
+                    }
+                    if (opts.pageNumbers) {
+                        const lbl = `Page ${p + 1} of ${totalPages}`;
+                        const wLbl = bodyFont.widthOfTextAtSize(lbl, 8.5);
+                        page.drawText(lbl, { x: pageW - margin - wLbl, y: margin * 0.8, size: 8.5, font: bodyFont, color: rgb(0.45, 0.5, 0.56) });
+                    }
+                }
+
+                const bytes = await pdfDoc.save();
+                return { bytes, totalPages };
+            }
+
+            // High-DPI Unicode / Hindi Smart Rendering Path
+            const mCanvas = document.createElement('canvas');
+            const mCtx = mCanvas.getContext('2d');
+            const cssFont = opts.theme === 'academic'
+                ? 'Georgia, "Noto Serif Devanagari", serif'
+                : '"Segoe UI", "Noto Sans Devanagari", Arial, sans-serif';
+
+            const items = [];
+            for (const b of blocks) {
+                if (b.kind === 'pagebreak') {
+                    items.push({ forceBreak: true });
+                } else if (b.kind === 'heading') {
+                    const hSize = b.level === 1 ? 17.5 : (b.level === 2 ? 14.5 : 12.5);
+                    mCtx.font = `bold ${hSize}px ${cssFont}`;
+                    items.push({ spacer: 6 });
+                    wrapPlainText(b.text, usableW, s => mCtx.measureText(s).width)
+                        .forEach(l => items.push({ text: l, bold: true, size: hSize, gap: hSize * 1.45 }));
+                    items.push({ spacer: 4 });
+                } else {
+                    const txt = b.text || (b.segments ? b.segments.map(s => s.text).join('') : (b.lines ? b.lines.join(' ') : (b.rows ? b.rows.join(' | ') : '')));
+                    mCtx.font = `${baseSize}px ${cssFont}`;
+                    wrapPlainText(txt, usableW, s => mCtx.measureText(s).width)
+                        .forEach(l => items.push({ text: l, bold: false, size: baseSize, gap: baseSize * 1.48 }));
+                    items.push({ spacer: 4 });
+                }
+            }
+
+            const pages = paginateItems(items, usableH);
+            const totalPages = pages.length;
+            const scale = totalPages > 35 ? 1.45 : 1.75;
+
+            for (let p = 0; p < totalPages; p++) {
+                const c = document.createElement('canvas');
+                c.width = Math.round(pageW * scale);
+                c.height = Math.round(pageH * scale);
+                const ctx = c.getContext('2d');
+                ctx.setTransform(scale, 0, 0, scale, 0, 0);
+                ctx.fillStyle = '#ffffff';
+                ctx.fillRect(0, 0, pageW, pageH);
+
+                if (opts.watermarkText) {
+                    ctx.save();
+                    ctx.globalAlpha = 0.13;
+                    ctx.fillStyle = '#64748b';
+                    ctx.font = `bold 36px ${cssFont}`;
+                    ctx.textAlign = 'center';
+                    ctx.textBaseline = 'middle';
+                    ctx.translate(pageW / 2, pageH / 2);
+                    ctx.rotate(-32 * Math.PI / 180);
+                    ctx.fillText(opts.watermarkText, 0, 0);
+                    ctx.restore();
+                }
+
+                if (opts.headerTitle) {
+                    ctx.fillStyle = '#64748b';
+                    ctx.font = `bold 9.5px ${cssFont}`;
+                    ctx.fillText(opts.headerTitle, margin, margin + 6);
+                }
+
+                let curY = topInset;
+                ctx.textBaseline = 'top';
+                for (const it of pages[p]) {
+                    if (it.spacer) {
+                        curY += it.spacer;
+                        continue;
+                    }
+                    ctx.fillStyle = '#1e293b';
+                    ctx.font = `${it.bold ? 'bold ' : ''}${it.size}px ${cssFont}`;
+                    ctx.fillText(it.text, margin, curY);
+                    curY += it.gap;
+                }
+
+                ctx.fillStyle = '#64748b';
+                ctx.font = `8.5px ${cssFont}`;
+                ctx.textBaseline = 'bottom';
+                if (opts.footerDate) {
+                    ctx.textAlign = 'left';
+                    ctx.fillText(todayStr, margin, pageH - margin * 0.65);
+                }
+                if (opts.pageNumbers) {
+                    ctx.textAlign = 'right';
+                    ctx.fillText(`Page ${p + 1} of ${totalPages}`, pageW - margin, pageH - margin * 0.65);
+                }
+
+                const pngImg = await pdfDoc.embedPng(c.toDataURL('image/png'));
+                const page = pdfDoc.addPage([pageW, pageH]);
+                page.drawImage(pngImg, { x: 0, y: 0, width: pageW, height: pageH });
+                c.width = 1;
+                c.height = 1;
+
+                if ((p + 1) % 10 === 0) {
+                    await new Promise(r => setTimeout(r, 0));
+                }
+            }
+
+            const bytes = await pdfDoc.save();
+            return { bytes, totalPages };
+        }
+
+        async function convertMarkdownToPdf() {
+            const rawMd = mdInput.value || '';
+            if (!rawMd.trim()) {
+                showToast('Please write or upload Markdown content first.', 'error');
+                return;
+            }
+
+            const btn = document.getElementById('convertMdBtn');
+            btn.disabled = true;
+            btn.textContent = '⚡ Generating PDF...';
+
+            try {
+                const safeHtml = parseAndSanitizeMarkdown(rawMd);
+                const blocks = extractMarkdownBlocks(safeHtml);
+                if (!blocks.length) {
+                    showToast('No renderable content found in Markdown.', 'error');
+                    return;
+                }
+
+                const opts = {
+                    theme: document.getElementById('themeSelect').value,
+                    pageSize: document.getElementById('pageSizeSelect').value,
+                    orientation: document.getElementById('orientationSelect').value,
+                    margin: parseFloat(document.getElementById('marginSelect').value) || 44,
+                    headerTitle: document.getElementById('headerTitleInput').value.trim(),
+                    watermarkText: document.getElementById('watermarkInput').value.trim(),
+                    pageNumbers: document.getElementById('pageNumbersCheck').checked,
+                    footerDate: document.getElementById('footerDateCheck').checked,
+                    codeLineNumbers: document.getElementById('codeLineNumbersCheck').checked
+                };
+
+                const safeBase = sanitizeFileName(document.getElementById('outputNameInput').value, 'markdown-document');
+                const res = await buildMarkdownPdf(blocks, opts);
+
+                const blob = new Blob([res.bytes], { type: 'application/pdf' });
+                if (lastBlobUrl) URL.revokeObjectURL(lastBlobUrl);
+                lastBlobUrl = URL.createObjectURL(blob);
+
+                const dlBtn = document.getElementById('downloadMdPdfBtn');
+                dlBtn.href = lastBlobUrl;
+                dlBtn.download = `${safeBase}.pdf`;
+                dlBtn.textContent = `⬇️ Download ${safeBase}.pdf (${(blob.size / 1024).toFixed(1)} KB)`;
+
+                document.getElementById('mdResultDesc').textContent =
+                    `Generated ${res.totalPages} page(s) in ${opts.pageSize} (${opts.orientation}).`;
+                document.getElementById('result').style.display = 'block';
+                showToast('Markdown PDF generated!', 'success');
+                notifyIframeHeight();
+            } catch (err) {
+                console.error(err);
+                showToast('Error converting Markdown to PDF.', 'error');
+            } finally {
+                btn.disabled = false;
+                btn.textContent = '📄 Convert Markdown to PDF';
+            }
+        }
+
+        function notifyIframeHeight() {
+            if (window.self !== window.top && typeof window.__sendHeightToParent === "function") {
+                setTimeout(window.__sendHeightToParent, 60);
+            }
+        }
+
+        window.toggleOutlineDrawer = toggleOutlineDrawer;
+        window.injectGeneratedToc = injectGeneratedToc;
+        window.autoFormatMarkdownSpacing = autoFormatMarkdownSpacing;
+        window.insertMdSnippet = insertMdSnippet;
+        window.insertMdTable = insertMdTable;
+        window.loadSampleMarkdown = loadSampleMarkdown;
+        window.clearMarkdownEditor = clearMarkdownEditor;
+        window.undoMarkdownEdit = undoMarkdownEdit;
+        window.toggleFindReplaceBar = toggleFindReplaceBar;
+        window.replaceAllMarkdown = replaceAllMarkdown;
+        window.onMarkdownChanged = onMarkdownChanged;
+        window.downloadMarkdownSourceFile = downloadMarkdownSourceFile;
+        window.copyRenderedHtml = copyRenderedHtml;
+        window.downloadCleanHtmlFile = downloadCleanHtmlFile;
+        window.convertMarkdownToPdf = convertMarkdownToPdf;
+
+        window.shareToPlatform = function(platform) {
+            var url = encodeURIComponent(window.location.href);
+            var title = encodeURIComponent(document.title + " - Convert Markdown to PDF online for free:");
+            var shareUrl = "";
+
+            switch(platform) {
+                case 'whatsapp':
+                    shareUrl = "[https://api.whatsapp.com/send?text=](https://api.whatsapp.com/send?text=)" + title + "%20" + url;
+                    break;
+                case 'facebook':
+                    shareUrl = "[https://www.facebook.com/sharer/sharer.php?u=](https://www.facebook.com/sharer/sharer.php?u=)" + url;
+                    break;
+                case 'twitter':
+                    shareUrl = "[https://twitter.com/intent/tweet?text=](https://twitter.com/intent/tweet?text=)" + title + "&url=" + url;
+                    break;
+                case 'telegram':
+                    shareUrl = "[https://t.me/share/url?url=](https://t.me/share/url?url=)" + url + "&text=" + title;
+                    break;
+                case 'linkedin':
+                    shareUrl = "[https://www.linkedin.com/sharing/share-offsite/?url=](https://www.linkedin.com/sharing/share-offsite/?url=)" + url;
+                    break;
+            }
+
+            if (shareUrl) {
+                window.open(shareUrl, '_blank', 'noopener,noreferrer,width=600,height=450');
+            }
+        };
+
+        window.copyPageLink = function(buttonElement) {
+            navigator.clipboard.writeText(window.location.href).then(function() {
+                var originalText = buttonElement.innerText;
+                buttonElement.innerText = "Copied! ✓";
+                setTimeout(function() {
+                    buttonElement.innerText = originalText;
+                }, 2000);
+            }).catch(function() {
+                showToast("Could not copy link. Copy it from the address bar.", 'error');
+            });
+        };
+
+        onMarkdownChanged();
+
+        // Automatic embed code box generator with safe URL escaping
+        (function() {
+          var target = document.getElementById("auto-embed-generator");
+          if (!target) return;
+
+          var safeHref = window.location.href.split('?')[0].replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+          var domainUrl = window.location.origin.replace(/"/g, '&quot;');
+          var basePath = safeHref.substring(0, safeHref.lastIndexOf('/') + 1);
+          var brandName = "Markdown to PDF Converter — Panchal Tools";
+
+          var embedSnippet = '<div class="tool-embed-box" data-tool-url="' + safeHref + '" data-height="660px" data-brand-name="' + brandName + '" data-brand-url="' + domainUrl + '"></div>\n' +
+                             '<script src="' + basePath + '../iframe.js" defer><\/script>';
+
+          target.innerHTML = 
+            '<div style="margin-top: 25px; padding: 14px; border: 1px dashed #cbd5e1; border-radius: 8px; background: #f8fafc; font-family: inherit; text-align: left;">' +
+              '<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">' +
+                '<strong style="font-size: 13px; color: #334155;">💻 Embed this tool on your website:</strong>' +
+                '<button id="autoCopyBtn" style="padding: 6px 12px; background: #3182ce; color: #fff; border: none; border-radius: 6px; cursor: pointer; font-size: 12px; font-weight: 600; transition: 0.2s;">Copy Embed Code</button>' +
+              '</div>' +
+              '<textarea id="autoEmbedText" readonly style="width: 100%; height: 65px; font-size: 12px; font-family: monospace; padding: 8px; border: 1px solid #cbd5e1; border-radius: 6px; resize: none; background: #fff; box-sizing: border-box; color: #475569;">' + 
+                embedSnippet + 
+              '</textarea>' +
+            '</div>';
+
+          document.getElementById("autoCopyBtn").addEventListener("click", function() {
+            var textArea = document.getElementById("autoEmbedText");
+            textArea.select();
+            textArea.setSelectionRange(0, 99999);
+            navigator.clipboard.writeText(textArea.value);
+
+            var btn = this;
+            btn.innerText = "Copied! ✓";
+            btn.style.background = "#38a169";
+
+            setTimeout(function() {
+              btn.innerText = "Copy Embed Code";
+              btn.style.background = "#3182ce";
+            }, 2200);
+          });
+        })();
+    })();
+</script>
+
+<!-- Related PDF Tools Section -->
+<div class="container" style="margin-top: 30px; margin-bottom: 30px; max-width: 1020px; width: 100%;">
+  <div style="background: #ffffff; border: 1px solid #cbd5e1; border-radius: 12px; padding: 22px;">
+    <h3 style="font-size: 16px; font-weight: 700; margin-bottom: 14px; color: #0f172a;">
+      📄 Related PDF Tools:
+    </h3>
+    <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+      <a href="merge-pdf.html" style="padding: 8px 14px; background: rgba(49, 130, 206, 0.08); color: #3182ce; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600;">📑 Merge PDF</a>
+      <a href="split-pdf.html" style="padding: 8px 14px; background: rgba(49, 130, 206, 0.08); color: #3182ce; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600;">✂️ Split PDF</a>
+      <a href="text-to-pdf.html" style="padding: 8px 14px; background: rgba(49, 130, 206, 0.08); color: #3182ce; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600;">📝 Text to PDF</a>
+      <a href="webpage-to-pdf-converter.html" style="padding: 8px 14px; background: rgba(49, 130, 206, 0.08); color: #3182ce; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600;">🌐 Webpage to PDF</a>
+      <a href="../index.html" style="padding: 8px 14px; background: #3182ce; color: #ffffff; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600;">← All Tools</a> 
+      <a href="[https://api.whatsapp.com/send?text=](https://api.whatsapp.com/send?text=)" onclick="this.href='[https://api.whatsapp.com/send?text=](https://api.whatsapp.com/send?text=)' + encodeURIComponent('Check out this useful tool: ' + document.title + ' - ' + window.location.href);" target="_blank" style="padding: 8px 14px; background: #25D366; color: #ffffff; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600; display: inline-flex; align-items: center; gap: 6px;">💬 Share on WhatsApp</a>
+    </div>
+  </div>
+</div>
+
+<!-- All Pre-existing Scripts Preserved -->
+<script src="translator.js"></script>
+<script src="share-buttons.js"></script>
+<script src="schema.js"></script> 
+<script src="tool-embed.js" defer></script>
+<script src="coffee.js" defer></script>
+<script src="trust-badge.js" defer></script>
+
+   
+</body>
+</html>
