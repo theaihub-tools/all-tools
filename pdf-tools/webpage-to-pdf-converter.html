@@ -1,0 +1,1410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-MEQE82X4L0"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'G-MEQE82X4L0');
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta http-equiv="X-Frame-Options" content="SAMEORIGIN">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <title>Free Webpage to PDF Converter Online | Convert HTML & Web Pages to PDF</title>
+    <meta name="description" content="Convert HTML markup, saved webpages, or pasted page content into clean multi-page PDF documents online for free. Smart content cleaner, reader/print mode, custom page sizes, margins, headers/footers, watermarks & instant PDF export in your browser. 100% private client-side tool by Panchal Tools.">
+    <meta name="keywords" content="webpage to pdf converter, html to pdf online, convert webpage to pdf free, save html as pdf, print webpage to pdf, panchal tools">
+    
+    <!-- Open Graph / Social Sharing -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Free Webpage to PDF Converter Online | Panchal Tools" />
+    <meta property="og:description" content="Convert HTML or saved webpages into crisp PDF documents with smart noise removal, reader mode, custom margins, headers & watermarks in your browser." />
+    <meta property="og:url" content="https://panchaltools.com/all-tools/pdf-tools/webpage-to-pdf-converter.html" />
+    <meta property="og:image" content="https://panchaltools.com/all-tools/webpage-to-pdf-converter-banner.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Free Webpage to PDF Converter Online | Panchal Tools" />
+    <meta name="twitter:description" content="Convert HTML or saved webpages into crisp PDF documents with smart noise removal, reader mode, custom margins, headers & watermarks in your browser." />
+    <meta name="twitter:image" content="https://panchaltools.com/all-tools/webpage-to-pdf-converter-banner.jpg" />
+
+    <!-- PDF-Lib -->
+    <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+
+    <style>
+        * { 
+          box-sizing: border-box; 
+          font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+          -webkit-user-select: none;
+          -moz-user-select: none;
+          -ms-user-select: none;
+          user-select: none;
+        }
+
+        input, textarea, select {
+          -webkit-user-select: auto !important;
+          -moz-user-select: auto !important;
+          user-select: auto !important;
+        }
+
+        body { background: #f0f2f5; margin: 0; padding: 20px 10px; color: #2d3748; }
+        html.in-iframe-mode, html.in-iframe-mode body { padding: 8px !important; overflow-x: hidden !important; background: transparent !important; }
+
+        .main-container { max-width: 980px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; }
+
+        .card { background: #ffffff; max-width: 880px; width: 100%; padding: 24px; border-radius: 14px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); text-align: center; margin-bottom: 30px; }
+        h1 { font-size: 22px; color: #1a202c; margin-top: 0; margin-bottom: 6px; }
+        .ultra-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #0f172a, #2563eb);
+            color: #ffffff;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 0.6px;
+            padding: 2px 8px;
+            border-radius: 999px;
+            vertical-align: middle;
+            margin-left: 6px;
+            text-transform: uppercase;
+        }
+        p.subtitle { color: #4a5568; font-size: 13px; margin-top: 0; margin-bottom: 18px; }
+
+        /* Non-blocking Toast Banner */
+        .toast-banner {
+            display: none;
+            margin-bottom: 14px;
+            padding: 10px 14px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            text-align: left;
+            border: 1px solid transparent;
+        }
+        .toast-banner.info { background: #ebf8ff; color: #2b6cb0; border-color: #bee3f8; }
+        .toast-banner.success { background: #f0fff4; color: #276749; border-color: #9ae6b4; }
+        .toast-banner.error { background: #fff5f5; color: #c53030; border-color: #feb2b2; }
+
+        /* Input Mode Tabs */
+        .mode-tabs {
+            display: flex;
+            gap: 6px;
+            margin-bottom: 12px;
+            background: #edf2f7;
+            padding: 4px;
+            border-radius: 8px;
+        }
+        .mode-tab {
+            flex: 1;
+            padding: 8px 6px;
+            border: none;
+            background: transparent;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 600;
+            color: #4a5568;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .mode-tab.active {
+            background: #ffffff;
+            color: #2563eb;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+        }
+
+        .mode-panel { display: none; text-align: left; }
+        .mode-panel.active { display: block; }
+
+        /* Upload HTML / MHTML / SVG Box */
+        .upload-box {
+            border: 2px dashed #3182ce;
+            background: #ebf8ff;
+            border-radius: 12px;
+            padding: 20px 14px;
+            cursor: pointer;
+            transition: 0.2s;
+            margin-bottom: 12px;
+            text-align: center;
+        }
+        .upload-box:hover, .upload-box.dragover {
+            background: #bee3f8;
+            border-color: #2b6cb0;
+        }
+        .upload-title { font-size: 14px; font-weight: 700; color: #2b6cb0; }
+        .upload-sub { font-size: 12px; color: #4a5568; margin-top: 3px; }
+
+        textarea#htmlSourceInput {
+            width: 100%;
+            min-height: 200px;
+            padding: 12px;
+            border: 1px solid #cbd5e0;
+            border-radius: 10px;
+            font-size: 13px;
+            font-family: Consolas, Monaco, 'Courier New', monospace;
+            line-height: 1.5;
+            color: #1a202c;
+            background: #ffffff;
+            resize: vertical;
+            outline: none;
+        }
+        textarea#htmlSourceInput:focus {
+            border-color: #3182ce;
+            box-shadow: 0 0 0 3px rgba(49, 130, 206, 0.14);
+        }
+
+        .url-fetch-box {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 14px;
+            font-size: 12.5px;
+            color: #334155;
+            line-height: 1.6;
+        }
+        .url-input-row {
+            display: flex;
+            gap: 8px;
+            margin-top: 8px;
+            flex-wrap: wrap;
+        }
+        .url-input-row input {
+            flex: 1;
+            min-width: 200px;
+            padding: 9px 12px;
+            border: 1px solid #cbd5e0;
+            border-radius: 8px;
+            font-size: 13px;
+        }
+
+        .editor-toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 8px;
+        }
+        .mini-btn {
+            padding: 5px 10px;
+            font-size: 12px;
+            font-weight: 600;
+            border: 1px solid #cbd5e0;
+            background: #ffffff;
+            color: #2d3748;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: 0.15s;
+        }
+        .mini-btn:hover { background: #edf2f7; }
+        .mini-btn.primary-outline {
+            border-color: #90cdf4;
+            color: #2b6cb0;
+            background: #ebf8ff;
+        }
+        .mini-btn.danger-outline {
+            border-color: #feb2b2;
+            color: #c53030;
+            background: #fff5f5;
+        }
+
+        /* Layout & Document Settings */
+        .settings-panel {
+            margin-top: 14px;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 14px;
+            text-align: left;
+        }
+        .settings-title {
+            font-size: 13px;
+            font-weight: 700;
+            color: #1a202c;
+            margin-bottom: 10px;
+        }
+        .settings-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+        }
+        @media (max-width: 640px) {
+            .settings-grid { grid-template-columns: 1fr 1fr; }
+        }
+        @media (max-width: 420px) {
+            .settings-grid { grid-template-columns: 1fr; }
+        }
+        .ctrl-group {
+            display: flex;
+            flex-direction: column;
+        }
+        .ctrl-group label {
+            font-size: 11px;
+            font-weight: 700;
+            color: #4a5568;
+            margin-bottom: 4px;
+            text-transform: uppercase;
+        }
+        .ctrl-group select, .ctrl-group input[type="text"], .ctrl-group input[type="number"] {
+            padding: 7px 10px;
+            border: 1px solid #cbd5e0;
+            border-radius: 7px;
+            font-size: 13px;
+            background: #ffffff;
+            color: #1a202c;
+            height: 35px;
+        }
+
+        .checkbox-strip {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-top: 12px;
+            padding-top: 10px;
+            border-top: 1px dashed #cbd5e0;
+            font-size: 12px;
+            color: #2d3748;
+        }
+        .checkbox-strip label {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        /* Live Sandboxed Webpage Preview */
+        .preview-section {
+            margin-top: 14px;
+            border: 1px solid #cbd5e0;
+            border-radius: 10px;
+            background: #e2e8f0;
+            padding: 12px;
+            text-align: left;
+        }
+        .preview-header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            background: #ffffff;
+            padding: 8px 12px;
+            border-radius: 7px;
+            margin-bottom: 10px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+        .sandbox-stage {
+            width: 100%;
+            background: #ffffff;
+            border-radius: 6px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.12);
+        }
+        #webpageSandboxFrame {
+            width: 100%;
+            height: 380px;
+            border: none;
+            display: block;
+            background: #ffffff;
+        }
+
+        .btn-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 16px;
+        }
+        button.btn-calc {
+            flex: 1;
+            min-width: 220px;
+            background: #3182ce;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 13px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        button.btn-calc:hover { background: #2b6cb0; }
+        button.btn-calc:disabled { background: #a0aec0; cursor: not-allowed; }
+
+        button.btn-print {
+            background: #4a5568;
+            color: #ffffff;
+            border: none;
+            border-radius: 8px;
+            padding: 13px 16px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        button.btn-print:hover { background: #2d3748; }
+
+        #result {
+            display: none;
+            margin-top: 18px;
+            padding: 16px;
+            background: #ebf8ff;
+            border: 1px solid #bee3f8;
+            border-radius: 10px;
+            text-align: left;
+        }
+        .res-title { font-size: 14px; color: #2b6cb0; font-weight: bold; margin-bottom: 6px; }
+        .res-value { font-size: 13px; color: #2d3748; line-height: 1.5; }
+
+        .btn-download {
+            display: inline-block;
+            width: 100%;
+            text-align: center;
+            background: #38a169;
+            color: #ffffff;
+            text-decoration: none;
+            padding: 12px;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 15px;
+            margin-top: 10px;
+            transition: 0.2s;
+        }
+        .btn-download:hover { background: #2f855a; }
+
+        .seo-text { text-align: left; font-size: 12px; color: #718096; margin-top: 25px; border-top: 1px solid #edf2f7; padding-top: 15px; }
+
+        .content-section { width: 100%; padding: 24px; border-radius: 12px; background: #ffffff; border: 1px solid #e2e8f0; line-height: 1.7; box-shadow: 0 2px 8px rgba(0,0,0,0.04); margin-bottom: 30px; }
+        .content-section h2 { font-size: 1.3rem; margin-top: 0; color: #1a202c; }
+        .content-section h3 { font-size: 1.1rem; margin-top: 22px; color: #2b6cb0; }
+        .content-section ol { padding-left: 20px; }
+        .faq-item { margin-bottom: 15px; }
+        .faq-item strong { color: #2d3748; }
+
+        footer { width: 100%; text-align: center; padding: 25px 15px; border-top: 1px solid #e0e0e0; background-color: #f8f9fa; font-family: Arial, sans-serif; font-size: 14px; line-height: 1.8; }
+
+        /* Social Share Buttons Styles */
+        .social-share-wrap {
+            margin-top: 16px;
+            padding-top: 14px;
+            border-top: 1px solid #edf2f7;
+        }
+        .social-share-title {
+            font-size: 13px;
+            font-weight: 700;
+            color: #4a5568;
+            margin-bottom: 10px;
+            text-align: left;
+        }
+        .social-share-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .share-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 7px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            color: #ffffff;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            transition: opacity 0.2s ease, transform 0.1s ease;
+        }
+        .share-btn:hover {
+            opacity: 0.9;
+            transform: translateY(-1px);
+        }
+        .share-whatsapp { background-color: #25D366; }
+        .share-facebook { background-color: #1877F2; }
+        .share-twitter { background-color: #000000; }
+        .share-telegram { background-color: #229ED9; }
+        .share-linkedin { background-color: #0A66C2; }
+        .share-copy { background-color: #4B5563; }
+
+        /* === iFrame Clean Mode === */
+        .in-iframe-mode body {
+          background: transparent !important;
+          padding: 8px !important;
+          margin: 0 !important;
+        }
+        .in-iframe-mode .main-container {
+          max-width: 100% !important;
+          width: 100% !important;
+        }
+        .in-iframe-mode .card {
+          box-shadow: none !important;
+          border: 1px solid #e2e8f0 !important;
+          max-width: 100% !important;
+          margin-bottom: 0 !important;
+          padding: 16px !important;
+        }
+        .in-iframe-mode .content-section,
+        .in-iframe-mode footer,
+        .in-iframe-mode .container,
+        .in-iframe-mode .social-share-wrap,
+        .in-iframe-mode #auto-embed-generator {
+          display: none !important;
+        }
+    </style>
+</head>
+<body> 
+
+<div class="main-container">
+
+    <div class="card">
+        <h1>Webpage to PDF Converter <span class="ultra-badge">Super Ultra Mode</span></h1>
+        <p class="subtitle">Convert HTML files, pasted markup, or webpage content into paginated PDFs with smart noise stripping, reader mode, watermarks & sandbox security — 100% private</p>
+
+        <div class="toast-banner" id="toastBanner" role="status"></div>
+
+        <!-- Input Mode Tabs -->
+        <div class="mode-tabs">
+            <button type="button" class="mode-tab active" onclick="switchInputMode('html', this)">📝 HTML / File Input</button>
+            <button type="button" class="mode-tab" onclick="switchInputMode('url', this)">🌐 Webpage URL Helper</button>
+        </div>
+
+        <!-- Tab 1: HTML Upload & Editor -->
+        <div class="mode-panel active" id="panel-html">
+            <div class="upload-box" id="dropZone" onclick="document.getElementById('htmlFileInput').click()">
+                <div class="upload-title">📂 Click or Drag & Drop a Saved Webpage (.HTML / .HTM) Here</div>
+                <div class="upload-sub">Or paste/edit HTML or article content directly below • Sandboxed & 100% client-side</div>
+                <input type="file" id="htmlFileInput" accept=".html,.htm,.xhtml,text/html" style="display:none;">
+            </div>
+
+            <div class="editor-toolbar">
+                <span style="font-size:12px;font-weight:700;color:#334155;" id="sourceStatsLabel">Ready • 0 chars</span>
+                <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                    <button type="button" class="mini-btn primary-outline" onclick="refreshSandboxPreview()">↻ Update Preview</button>
+                    <button type="button" class="mini-btn" onclick="insertSampleWebpage()">✨ Sample Webpage</button>
+                    <button type="button" class="mini-btn danger-outline" onclick="clearHtmlSource()">🗑️ Clear</button>
+                </div>
+            </div>
+
+            <textarea id="htmlSourceInput" placeholder="Paste HTML code or webpage text here, or upload a saved .html file..." oninput="schedulePreviewSync()"></textarea>
+        </div>
+
+        <!-- Tab 2: Webpage URL Guide & CORS-Aware Fetcher -->
+        <div class="mode-panel" id="panel-url">
+            <div class="url-fetch-box">
+                <strong>🌐 How to Convert Any Live Webpage to PDF:</strong>
+                <ol style="margin:6px 0 10px 18px;padding:0;">
+                    <li>Open the webpage in your browser and press <strong>Ctrl+S</strong> (or <strong>Cmd+S</strong>) to save the <strong>Webpage, HTML Only</strong> file, OR copy its rendered content/HTML.</li>
+                    <li>Upload the saved <code>.html</code> file in the first tab—or try direct CORS fetch below if the target site allows cross-origin requests.</li>
+                </ol>
+                <div class="url-input-row">
+                    <input type="url" id="webpageUrlInput" placeholder="https://example.com/article">
+                    <button type="button" class="mini-btn primary-outline" onclick="tryFetchPublicUrl()">⚡ Try Direct Fetch</button>
+                </div>
+                <div style="font-size:11px;color:#64748b;margin-top:6px;">Note: Many websites block direct browser cross-origin fetches due to CORS security policy; saving the page or pasting HTML works on every site reliably.</div>
+            </div>
+        </div>
+
+        <!-- PDF Layout & Intelligence Settings -->
+        <div class="settings-panel">
+            <div class="settings-title">⚙️ PDF Page, Smart Cleaner & Branding Options</div>
+            <div class="settings-grid">
+                <div class="ctrl-group">
+                    <label for="pageSizeSelect">Page Size</label>
+                    <select id="pageSizeSelect" onchange="schedulePreviewSync()">
+                        <option value="A4" selected>A4 (210 × 297 mm)</option>
+                        <option value="Letter">Letter (8.5 × 11 in)</option>
+                        <option value="Legal">Legal (8.5 × 14 in)</option>
+                        <option value="A5">A5 (148 × 210 mm)</option>
+                    </select>
+                </div>
+
+                <div class="ctrl-group">
+                    <label for="orientationSelect">Orientation</label>
+                    <select id="orientationSelect" onchange="schedulePreviewSync()">
+                        <option value="portrait" selected>Portrait (Vertical)</option>
+                        <option value="landscape">Landscape (Horizontal)</option>
+                    </select>
+                </div>
+
+                <div class="ctrl-group">
+                    <label for="marginSelect">Page Margins</label>
+                    <select id="marginSelect" onchange="schedulePreviewSync()">
+                        <option value="28">Narrow (10 mm)</option>
+                        <option value="42" selected>Normal (15 mm)</option>
+                        <option value="60">Wide (21 mm)</option>
+                    </select>
+                </div>
+
+                <div class="ctrl-group">
+                    <label for="headerTextInput">Header Title (Optional)</label>
+                    <input type="text" id="headerTextInput" placeholder="e.g. Webpage Export" oninput="schedulePreviewSync()">
+                </div>
+
+                <div class="ctrl-group">
+                    <label for="watermarkTextInput">Watermark (Optional)</label>
+                    <input type="text" id="watermarkTextInput" placeholder="e.g. ARCHIVED / CONFIDENTIAL" oninput="schedulePreviewSync()">
+                </div>
+
+                <div class="ctrl-group">
+                    <label for="outputPdfNameInput">Output PDF File Name</label>
+                    <input type="text" id="outputPdfNameInput" value="webpage-export" placeholder="webpage-export">
+                </div>
+            </div>
+
+            <div class="checkbox-strip">
+                <label>
+                    <input type="checkbox" id="stripNoiseCheck" checked onchange="schedulePreviewSync()">
+                    <span>Smart Noise Strip (Scripts, Iframes, Ads/Navs)</span>
+                </label>
+                <label>
+                    <input type="checkbox" id="readerCleanCheck" onchange="schedulePreviewSync()">
+                    <span>Clean Reader Typography</span>
+                </label>
+                <label>
+                    <input type="checkbox" id="includePageNumCheck" checked onchange="schedulePreviewSync()">
+                    <span>Page Numbers (Page X of Y)</span>
+                </label>
+                <label>
+                    <input type="checkbox" id="includeDateCheck" onchange="schedulePreviewSync()">
+                    <span>Footer Date Stamp</span>
+                </label>
+            </div>
+        </div>
+
+        <!-- Sandboxed Live Preview -->
+        <div class="preview-section">
+            <div class="preview-header">
+                <span>🔍 Sandboxed Webpage Preview (Scripts Blocked for Security)</span>
+                <span id="previewDimensionsBadge" style="font-size:11px;color:#2563eb;">A4 • Portrait</span>
+            </div>
+            <div class="sandbox-stage">
+                <iframe id="webpageSandboxFrame" sandbox="" title="Sandboxed Webpage Preview"></iframe>
+            </div>
+        </div>
+
+        <div class="btn-row">
+            <button type="button" class="btn-calc" id="generatePdfBtn" onclick="convertWebpageToPdf()">📄 Generate High-Speed PDF</button>
+            <button type="button" class="btn-print" onclick="printCleanWebpageView()">🖨️ System Print / Save PDF</button>
+        </div>
+
+        <!-- Output Result -->
+        <div id="result">
+            <div class="res-title">✅ Webpage PDF Generated Successfully!</div>
+            <div class="res-value" id="pdfSummaryText">Your webpage content has been converted into a multi-page PDF.</div>
+            <a id="downloadPdfBtn" class="btn-download" href="#" download="webpage-export.pdf">⬇️ Download PDF Document</a>
+        </div>
+
+        <!-- Comprehensive Social Share Buttons -->
+        <div class="social-share-wrap" id="socialShareSection">
+            <div class="social-share-title">🔗 Share this tool:</div>
+            <div class="social-share-buttons">
+                <a href="#" class="share-btn share-whatsapp" onclick="shareToPlatform('whatsapp'); return false;">💬 WhatsApp</a>
+                <a href="#" class="share-btn share-facebook" onclick="shareToPlatform('facebook'); return false;">📘 Facebook</a>
+                <a href="#" class="share-btn share-twitter" onclick="shareToPlatform('twitter'); return false;">✖ Twitter / X</a>
+                <a href="#" class="share-btn share-telegram" onclick="shareToPlatform('telegram'); return false;">✈ Telegram</a>
+                <a href="#" class="share-btn share-linkedin" onclick="shareToPlatform('linkedin'); return false;">💼 LinkedIn</a>
+                <button class="share-btn share-copy" onclick="copyPageLink(this);">📋 Copy Link</button>
+            </div>
+        </div>
+
+        <div class="seo-text">
+            <strong>Key Features:</strong>
+            <ul>
+                <li>Sandboxed preview (<code>sandbox=""</code>) blocks untrusted scripts while rendering clean HTML & text layout</li>
+                <li>Smart noise cleaner removes scripts, iframes, event handlers, and clutter with optional Reader Typography</li>
+                <li>Custom A4/Letter/Legal/A5 page sizes, margins, headers, watermarks, date stamps & page numbering</li>
+                <li>100% client-side execution — strict path/XSS hardening & zero server upload</li>
+            </ul>
+        </div>
+
+        <!-- Automatic "Copy Embed Code" Box -->
+        <div id="auto-embed-generator"></div>
+    </div> 
+
+    <!-- SEO Content Section -->
+    <section class="content-section">
+        <h2>Online Webpage to PDF Converter — Panchal Tools</h2>
+        <p>The free Webpage to PDF Converter by Panchal Tools turns HTML files, saved web pages, and pasted web content into clean, paginated PDF documents right in your browser. With sandboxed preview isolation, smart noise removal, reader typography, custom margins, watermarks, and page numbering, you get fast and secure conversion without server uploads.</p>
+        
+        <h3>How to Convert a Webpage or HTML to PDF</h3>
+        <ol>
+            <li><strong>Load HTML or Webpage:</strong> Drag and drop a saved <code>.html</code> file or paste HTML/webpage text into the editor.</li>
+            <li><strong>Configure Layout & Smart Cleaner:</strong> Choose paper size, orientation, margins, watermark, page numbers, and noise/reader options.</li>
+            <li><strong>Generate & Download PDF:</strong> Click "Generate High-Speed PDF" to build and download your PDF file immediately.</li>
+        </ol>
+
+        <h3>Frequently Asked Questions (FAQs)</h3>
+        
+        <div class="faq-item">
+            <p><strong>1. Is my webpage or HTML uploaded to any server?</strong><br>
+            No. All sanitization, layout pagination, and PDF creation happen 100% locally in your browser.</p>
+        </div>
+
+        <div class="faq-item">
+            <p><strong>2. Why is the preview iframe sandboxed?</strong><br>
+            Using an empty <code>sandbox=""</code> attribute prevents untrusted page scripts from executing inside your main tool window or accessing parent DOM state.</p>
+        </div>
+
+        <div class="faq-item">
+            <p><strong>3. Can I convert a webpage that requires login or blocks external fetches?</strong><br>
+            Yes! Save the page in your browser (Ctrl+S / Cmd+S) or copy its HTML/text and paste or drop it directly into the editor.</p>
+        </div>
+
+        <div class="faq-item">
+            <p><strong>4. Can I add page numbers and watermarks?</strong><br>
+            Yes! Enable page numbers, footer dates, headers, or diagonal watermarks in the settings panel before generating the PDF.</p>
+        </div>
+
+        <div class="faq-item">
+            <p><strong>5. Is this Webpage to PDF Converter free?</strong><br>
+            Yes, it is 100% free on Panchal Tools with no watermarks or registration required.</p>
+        </div>
+    </section>
+
+</div>
+
+<footer style="text-align: center; padding: 25px 15px; border-top: 1px solid #e0e0e0; margin-top: 30px; background-color: #f8f9fa; font-family: Arial, sans-serif; font-size: 14px; line-height: 1.8;">
+    <p style="margin: 0 0 10px 0; color: #555;">
+        &copy; 2026 <strong>Panchal Tools</strong>. All rights reserved.
+    </p>
+    <p style="margin: 0;">
+        <a href="../index.html" style="color: #007bff; text-decoration: none; margin: 0 8px;">Home</a> | 
+        <a href="../about.html" style="color: #007bff; text-decoration: none; margin: 0 8px;">About Us</a> | 
+        <a href="../contact.html" style="color: #007bff; text-decoration: none; margin: 0 8px;">Contact Us</a> | 
+        <a href="../privacy-policy.html" style="color: #007bff; text-decoration: none; margin: 0 8px;">Privacy Policy</a> | 
+        <a href="../terms.html" style="color: #007bff; text-decoration: none; margin: 0 8px;">Terms & Conditions</a>
+    </p>
+</footer>
+
+<script>
+    (function() {
+        'use strict';
+
+        let lastGeneratedUrl = null;
+        let previewTimer = null;
+
+        const dropZone = document.getElementById('dropZone');
+        const htmlFileInput = document.getElementById('htmlFileInput');
+        const sourceTextarea = document.getElementById('htmlSourceInput');
+        const sandboxFrame = document.getElementById('webpageSandboxFrame');
+
+        dropZone.addEventListener('dragover', (e) => {
+            if (e.cancelable) e.preventDefault();
+            dropZone.classList.add('dragover');
+        });
+        dropZone.addEventListener('dragleave', () => dropZone.classList.remove('dragover'));
+        dropZone.addEventListener('drop', (e) => {
+            if (e.cancelable) e.preventDefault();
+            dropZone.classList.remove('dragover');
+            if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length) {
+                loadHtmlFile(e.dataTransfer.files[0]);
+            }
+        });
+
+        htmlFileInput.addEventListener('change', (e) => {
+            if (e.target.files && e.target.files.length) {
+                loadHtmlFile(e.target.files[0]);
+                htmlFileInput.value = '';
+            }
+        });
+
+        function showToast(msg, type = 'info') {
+            const el = document.getElementById('toastBanner');
+            if (!el) return;
+            el.textContent = String(msg || '');
+            el.className = `toast-banner ${type}`;
+            el.style.display = 'block';
+            clearTimeout(showToast._t);
+            showToast._t = setTimeout(() => { el.style.display = 'none'; }, 3800);
+        }
+
+        function sanitizeFileName(rawName, fallback = 'webpage-export') {
+            const cleaned = String(rawName || '')
+                .replace(/\.pdf$/i, '')
+                .replace(/[\\/:*?"<>|]/g, '_')
+                .replace(/\.\./g, '_')
+                .replace(/[^a-zA-Z0-9._-]/g, '_')
+                .replace(/^_+|_+$/g, '');
+            return cleaned || fallback;
+        }
+
+        function switchInputMode(mode, btn) {
+            document.querySelectorAll('.mode-tab').forEach(t => t.classList.remove('active'));
+            btn.classList.add('active');
+            document.querySelectorAll('.mode-panel').forEach(p => p.classList.remove('active'));
+            document.getElementById('panel-' + mode).classList.add('active');
+        }
+
+        async function loadHtmlFile(file) {
+            if (!file) return;
+            if (file.size > 15 * 1024 * 1024) {
+                showToast('HTML file exceeds 15 MB client-side limit.', 'error');
+                return;
+            }
+            try {
+                const raw = await file.text();
+                sourceTextarea.value = raw.replace(/^\uFEFF/, '');
+                const base = sanitizeFileName(file.name.replace(/\.[^/.]+$/, ''), 'webpage-export');
+                document.getElementById('outputPdfNameInput').value = base;
+                refreshSandboxPreview();
+                showToast(`Loaded "${file.name}" into editor.`, 'success');
+            } catch (err) {
+                console.error(err);
+                showToast('Could not read HTML file.', 'error');
+            }
+        }
+
+        async function tryFetchPublicUrl() {
+            const rawUrl = (document.getElementById('webpageUrlInput').value || '').trim();
+            if (!rawUrl || !/^https?:\/\//i.test(rawUrl)) {
+                showToast('Enter a valid http:// or https:// webpage URL.', 'error');
+                return;
+            }
+            try {
+                const resp = await fetch(rawUrl, { mode: 'cors' });
+                if (!resp.ok) throw new Error('HTTP ' + resp.status);
+                const htmlStr = await resp.text();
+                sourceTextarea.value = htmlStr;
+                try {
+                    const u = new URL(rawUrl);
+                    document.getElementById('outputPdfNameInput').value = sanitizeFileName(u.hostname + u.pathname.replace(/\//g, '_'), 'webpage-export');
+                } catch (e) {}
+                switchInputMode('html', document.querySelector('.mode-tab'));
+                refreshSandboxPreview();
+                showToast('Fetched webpage HTML directly in browser.', 'success');
+            } catch (err) {
+                showToast('Direct fetch blocked by target site CORS. Save the webpage (Ctrl+S) or paste HTML instead.', 'info');
+            }
+        }
+
+        function insertSampleWebpage() {
+            sourceTextarea.value = [
+                '<h1>Webpage Architecture & Performance Report</h1>',
+                '<p><strong>Prepared by:</strong> Panchal Tools Client Engine</p>',
+                '<h2>Key Takeaways</h2>',
+                '<ul>',
+                '<li>Client-side execution keeps user documents private inside the browser.</li>',
+                '<li>Sanitized HTML parsing strips scripts, iframes, and unsafe handlers.</li>',
+                '<li>Custom margins, headers, watermarks, and page numbering apply cleanly.</li>',
+                '</ul>',
+                '<h2>Summary</h2>',
+                '<p>Converting webpages or HTML snippets into PDF documents works offline once loaded, giving instant control over layout and typography.</p>'
+            ].join('\n');
+            refreshSandboxPreview();
+        }
+
+        function clearHtmlSource() {
+            sourceTextarea.value = '';
+            refreshSandboxPreview();
+            document.getElementById('result').style.display = 'none';
+        }
+
+        // Strict HTML sanitizer for safe rendering & structured block extraction
+        function sanitizeHtmlString(rawInput, stripNoise) {
+            const str = String(rawInput || '').trim();
+            if (!str) return '';
+
+            // If user pasted plain text without HTML tags, wrap paragraphs safely
+            const looksLikeHtml = /<[a-zA-Z][^>]*>/.test(str);
+            const htmlToParse = looksLikeHtml
+                ? str
+                : str.replace(/\r\n/g, '\n').split(/\n{2,}/).map(p => `<p>${escapeText(p).replace(/\n/g, '<br>')}</p>`).join('');
+
+            const parser = new DOMParser();
+            const doc = parser.parseFromString(htmlToParse, 'text/html');
+
+            // Always strip executable/active tags & dangerous attributes
+            const forbiddenTags = ['script', 'style', 'iframe', 'object', 'embed', 'form', 'input', 'button', 'noscript', 'meta', 'link'];
+            if (stripNoise) {
+                forbiddenTags.push('nav', 'aside', 'footer', 'header');
+            }
+            forbiddenTags.forEach(tag => {
+                doc.querySelectorAll(tag).forEach(node => node.remove());
+            });
+
+            doc.querySelectorAll('*').forEach(el => {
+                Array.from(el.attributes).forEach(attr => {
+                    const attrName = attr.name.toLowerCase();
+                    const attrVal = String(attr.value || '').trim().toLowerCase();
+                    if (attrName.startsWith('on')) {
+                        el.removeAttribute(attr.name);
+                    }
+                    if ((attrName === 'href' || attrName === 'src') && attrVal.startsWith('javascript:')) {
+                        el.removeAttribute(attr.name);
+                    }
+                });
+            });
+
+            return doc.body ? doc.body.innerHTML : '';
+        }
+
+        function escapeText(t) {
+            return String(t || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        function getPageDimsPt(sizeKey, orientation) {
+            const map = {
+                A4: [595.28, 841.89],
+                Letter: [612.0, 792.0],
+                Legal: [612.0, 1008.0],
+                A5: [419.53, 595.28]
+            };
+            let [w, h] = map[sizeKey] || map.A4;
+            if (orientation === 'landscape') [w, h] = [h, w];
+            return { width: w, height: h };
+        }
+
+        function schedulePreviewSync() {
+            const raw = sourceTextarea.value || '';
+            document.getElementById('sourceStatsLabel').textContent = `Ready • ${raw.length.toLocaleString('en-US')} chars`;
+            const sz = document.getElementById('pageSizeSelect').value;
+            const or = document.getElementById('orientationSelect').value;
+            document.getElementById('previewDimensionsBadge').textContent = `${sz} • ${or.charAt(0).toUpperCase() + or.slice(1)}`;
+
+            clearTimeout(previewTimer);
+            previewTimer = setTimeout(refreshSandboxPreview, 220);
+        }
+
+        function refreshSandboxPreview() {
+            const raw = sourceTextarea.value || '';
+            const stripNoise = document.getElementById('stripNoiseCheck').checked;
+            const readerClean = document.getElementById('readerCleanCheck').checked;
+            const safeBodyHtml = sanitizeHtmlString(raw, stripNoise);
+
+            const fontCss = readerClean
+                ? 'Georgia, "Times New Roman", serif; font-size: 16px; line-height: 1.75; max-width: 680px; margin: 0 auto;'
+                : '"Segoe UI", Arial, sans-serif; font-size: 14px; line-height: 1.55;';
+
+            sandboxFrame.srcdoc = `<!DOCTYPE html><html><head><meta charset="UTF-8"><style>
+                body { margin: 0; padding: 20px; color: #1a202c; background: #ffffff; font-family: ${fontCss}; word-wrap: break-word; }
+                h1, h2, h3 { color: #0f172a; margin-top: 1.1em; margin-bottom: 0.4em; }
+                pre, code { background: #f1f5f9; padding: 2px 5px; border-radius: 4px; font-size: 12.5px; }
+                pre { padding: 10px; overflow-x: auto; }
+                img { max-width: 100%; height: auto; }
+                table { border-collapse: collapse; width: 100%; margin: 10px 0; }
+                th, td { border: 1px solid #cbd5e1; padding: 6px 8px; text-align: left; font-size: 12.5px; }
+            </style></head><body>${safeBodyHtml || '<p style="color:#94a3b8;">Preview will appear here as you type or load HTML...</p>'}</body></html>`;
+        }
+
+        // Convert sanitized HTML blocks into structured lines for crisp PDF generation
+        function extractStructuredBlocksFromSanitizedHtml(safeHtml) {
+            const parser = new DOMParser();
+            const doc = parser.parseFromString(safeHtml, 'text/html');
+            const blocks = [];
+
+            function walk(node) {
+                if (node.nodeType === Node.TEXT_NODE) {
+                    const txt = node.textContent.replace(/\s+/g, ' ').trim();
+                    if (txt) blocks.push({ kind: 'text', text: txt });
+                    return;
+                }
+                if (node.nodeType !== Node.ELEMENT_NODE) return;
+                const tag = node.tagName.toLowerCase();
+
+                if (/^h[1-6]$/.test(tag)) {
+                    const txt = node.textContent.replace(/\s+/g, ' ').trim();
+                    if (txt) blocks.push({ kind: 'heading', text: txt, level: parseInt(tag[1], 10) });
+                    return;
+                }
+                if (tag === 'li') {
+                    const txt = node.textContent.replace(/\s+/g, ' ').trim();
+                    if (txt) blocks.push({ kind: 'bullet', text: '• ' + txt });
+                    return;
+                }
+                if (tag === 'p' || tag === 'blockquote' || tag === 'pre' || tag === 'div' || tag === 'section' || tag === 'article' || tag === 'tr') {
+                    const directText = Array.from(node.childNodes)
+                        .filter(c => c.nodeType === Node.TEXT_NODE)
+                        .map(c => c.textContent)
+                        .join(' ')
+                        .replace(/\s+/g, ' ')
+                        .trim();
+
+                    const hasBlockChildren = Array.from(node.children).some(ch =>
+                        /^(p|div|h[1-6]|ul|ol|li|table|tr|pre|blockquote|section|article)$/i.test(ch.tagName)
+                    );
+
+                    if (!hasBlockChildren) {
+                        const fullTxt = node.textContent.replace(/\s+/g, ' ').trim();
+                        if (fullTxt) blocks.push({ kind: tag === 'pre' ? 'code' : 'paragraph', text: fullTxt });
+                        return;
+                    }
+                    if (directText) {
+                        blocks.push({ kind: 'paragraph', text: directText });
+                    }
+                }
+
+                Array.from(node.childNodes).forEach(walk);
+            }
+
+            walk(doc.body);
+            return blocks;
+        }
+
+        function wrapLineToWidth(text, maxW, measureFn) {
+            const words = String(text || '').split(/\s+/).filter(Boolean);
+            if (!words.length) return [];
+            const out = [];
+            let cur = '';
+            for (const w of words) {
+                const cand = cur ? (cur + ' ' + w) : w;
+                if (measureFn(cand) <= maxW) {
+                    cur = cand;
+                } else {
+                    if (cur) out.push(cur);
+                    cur = w;
+                    while (measureFn(cur) > maxW && cur.length > 1) {
+                        let cut = cur.length - 1;
+                        while (cut > 1 && measureFn(cur.slice(0, cut)) > maxW) cut--;
+                        out.push(cur.slice(0, cut));
+                        cur = cur.slice(cut);
+                    }
+                }
+            }
+            if (cur) out.push(cur);
+            return out;
+        }
+
+        function hasUnicodeBeyondLatin(blocks, headerTxt, watermarkTxt) {
+            const joined = blocks.map(b => b.text).join(' ') + ' ' + headerTxt + ' ' + watermarkTxt;
+            return /[^\x09\x0A\x0D\x20-\x7E\xA0-\xFF]/.test(joined);
+        }
+
+        async function buildPdfFromBlocks(blocks, opts) {
+            const { PDFDocument, StandardFonts, rgb, degrees } = PDFLib;
+            const pdfDoc = await PDFDocument.create();
+            pdfDoc.setCreator('Panchal Tools Webpage to PDF Converter');
+            pdfDoc.setProducer('Panchal Tools Client Engine');
+            if (opts.headerTitle) pdfDoc.setTitle(opts.headerTitle);
+
+            const { width: pageW, height: pageH } = getPageDimsPt(opts.pageSize, opts.orientation);
+            const margin = opts.margin;
+            const usableW = Math.max(100, pageW - margin * 2);
+            const topInset = opts.headerTitle ? margin + 22 : margin;
+            const bottomInset = (opts.includePageNum || opts.includeDate) ? margin + 20 : margin;
+            const usableH = Math.max(80, pageH - topInset - bottomInset);
+
+            const useCanvasUnicode = hasUnicodeBeyondLatin(blocks, opts.headerTitle, opts.watermarkText);
+            const bodyFontSize = opts.readerClean ? 12.5 : 11;
+            const todayStr = new Date().toLocaleDateString('en-GB');
+
+            if (!useCanvasUnicode) {
+                const regFont = await pdfDoc.embedFont(StandardFonts.Helvetica);
+                const boldFont = await pdfDoc.embedFont(StandardFonts.HelveticaBold);
+                const monoFont = await pdfDoc.embedFont(StandardFonts.Courier);
+
+                // Flatten blocks into styled lines
+                const styledLines = [];
+                for (const b of blocks) {
+                    if (b.kind === 'heading') {
+                        const hSize = b.level === 1 ? 17 : (b.level === 2 ? 14 : 12.5);
+                        styledLines.push({ spacer: 6 });
+                        const lines = wrapLineToWidth(b.text, usableW, s => boldFont.widthOfTextAtSize(s, hSize));
+                        lines.forEach(l => styledLines.push({ text: l, font: boldFont, size: hSize, color: rgb(0.06, 0.09, 0.16), gap: hSize * 1.45 }));
+                        styledLines.push({ spacer: 4 });
+                    } else if (b.kind === 'code') {
+                        const cSize = 10;
+                        const lines = wrapLineToWidth(b.text, usableW, s => monoFont.widthOfTextAtSize(s, cSize));
+                        lines.forEach(l => styledLines.push({ text: l, font: monoFont, size: cSize, color: rgb(0.15, 0.23, 0.33), gap: cSize * 1.4 }));
+                        styledLines.push({ spacer: 5 });
+                    } else {
+                        const lines = wrapLineToWidth(b.text, usableW, s => regFont.widthOfTextAtSize(s, bodyFontSize));
+                        lines.forEach(l => styledLines.push({ text: l, font: regFont, size: bodyFontSize, color: rgb(0.12, 0.16, 0.23), gap: bodyFontSize * 1.48 }));
+                        styledLines.push({ spacer: 5 });
+                    }
+                }
+
+                // Paginate by vertical height
+                const pagesBuckets = [[]];
+                let usedY = 0;
+                for (const item of styledLines) {
+                    const needH = item.spacer ? item.spacer : item.gap;
+                    if (usedY + needH > usableH && pagesBuckets[pagesBuckets.length - 1].length > 0) {
+                        pagesBuckets.push([]);
+                        usedY = 0;
+                    }
+                    pagesBuckets[pagesBuckets.length - 1].push(item);
+                    usedY += needH;
+                }
+
+                const totalPages = pagesBuckets.length;
+                for (let p = 0; p < totalPages; p++) {
+                    const page = pdfDoc.addPage([pageW, pageH]);
+
+                    if (opts.watermarkText) {
+                        page.drawText(opts.watermarkText, {
+                            x: pageW * 0.22,
+                            y: pageH * 0.42,
+                            size: Math.min(42, Math.max(22, pageW * 0.065)),
+                            font: boldFont,
+                            color: rgb(0.75, 0.78, 0.82),
+                            opacity: 0.25,
+                            rotate: degrees(32)
+                        });
+                    }
+
+                    if (opts.headerTitle) {
+                        page.drawText(opts.headerTitle, {
+                            x: margin,
+                            y: pageH - margin - 6,
+                            size: 9.5,
+                            font: boldFont,
+                            color: rgb(0.4, 0.45, 0.52)
+                        });
+                        page.drawLine({
+                            start: { x: margin, y: pageH - margin - 12 },
+                            end: { x: pageW - margin, y: pageH - margin - 12 },
+                            thickness: 0.6,
+                            color: rgb(0.82, 0.85, 0.9)
+                        });
+                    }
+
+                    let curY = pageH - topInset;
+                    for (const item of pagesBuckets[p]) {
+                        if (item.spacer) {
+                            curY -= item.spacer;
+                            continue;
+                        }
+                        curY -= item.gap * 0.78;
+                        page.drawText(item.text, {
+                            x: margin,
+                            y: curY,
+                            size: item.size,
+                            font: item.font,
+                            color: item.color
+                        });
+                        curY -= item.gap * 0.22;
+                    }
+
+                    if (opts.includeDate) {
+                        page.drawText(todayStr, { x: margin, y: margin * 0.8, size: 8.5, font: regFont, color: rgb(0.45, 0.5, 0.56) });
+                    }
+                    if (opts.includePageNum) {
+                        const lbl = `Page ${p + 1} of ${totalPages}`;
+                        const wLbl = regFont.widthOfTextAtSize(lbl, 8.5);
+                        page.drawText(lbl, { x: pageW - margin - wLbl, y: margin * 0.8, size: 8.5, font: regFont, color: rgb(0.45, 0.5, 0.56) });
+                    }
+                }
+
+                const bytes = await pdfDoc.save();
+                return { bytes, totalPages };
+            }
+
+            // Unicode / Hindi Smart Rendering Fallback
+            const measureCanvas = document.createElement('canvas');
+            const mCtx = measureCanvas.getContext('2d');
+            const fontFamily = opts.readerClean
+                ? 'Georgia, "Noto Serif Devanagari", serif'
+                : '"Segoe UI", "Noto Sans Devanagari", Arial, sans-serif';
+
+            const styledLines = [];
+            for (const b of blocks) {
+                if (b.kind === 'heading') {
+                    const hSize = b.level === 1 ? 17 : (b.level === 2 ? 14 : 12.5);
+                    mCtx.font = `bold ${hSize}px ${fontFamily}`;
+                    styledLines.push({ spacer: 6 });
+                    const lines = wrapLineToWidth(b.text, usableW, s => mCtx.measureText(s).width);
+                    lines.forEach(l => styledLines.push({ text: l, bold: true, size: hSize, gap: hSize * 1.45 }));
+                    styledLines.push({ spacer: 4 });
+                } else {
+                    mCtx.font = `${bodyFontSize}px ${fontFamily}`;
+                    const lines = wrapLineToWidth(b.text, usableW, s => mCtx.measureText(s).width);
+                    lines.forEach(l => styledLines.push({ text: l, bold: false, size: bodyFontSize, gap: bodyFontSize * 1.48 }));
+                    styledLines.push({ spacer: 5 });
+                }
+            }
+
+            const pagesBuckets = [[]];
+            let usedY = 0;
+            for (const item of styledLines) {
+                const needH = item.spacer ? item.spacer : item.gap;
+                if (usedY + needH > usableH && pagesBuckets[pagesBuckets.length - 1].length > 0) {
+                    pagesBuckets.push([]);
+                    usedY = 0;
+                }
+                pagesBuckets[pagesBuckets.length - 1].push(item);
+                usedY += needH;
+            }
+
+            const totalPages = pagesBuckets.length;
+            const scale = 1.75;
+
+            for (let p = 0; p < totalPages; p++) {
+                const c = document.createElement('canvas');
+                c.width = Math.round(pageW * scale);
+                c.height = Math.round(pageH * scale);
+                const ctx = c.getContext('2d');
+                ctx.setTransform(scale, 0, 0, scale, 0, 0);
+                ctx.fillStyle = '#ffffff';
+                ctx.fillRect(0, 0, pageW, pageH);
+
+                if (opts.watermarkText) {
+                    ctx.save();
+                    ctx.globalAlpha = 0.13;
+                    ctx.fillStyle = '#64748b';
+                    ctx.font = `bold 36px ${fontFamily}`;
+                    ctx.textAlign = 'center';
+                    ctx.textBaseline = 'middle';
+                    ctx.translate(pageW / 2, pageH / 2);
+                    ctx.rotate(-32 * Math.PI / 180);
+                    ctx.fillText(opts.watermarkText, 0, 0);
+                    ctx.restore();
+                }
+
+                if (opts.headerTitle) {
+                    ctx.fillStyle = '#64748b';
+                    ctx.font = `bold 9.5px ${fontFamily}`;
+                    ctx.fillText(opts.headerTitle, margin, margin + 6);
+                }
+
+                let curY = topInset;
+                ctx.textBaseline = 'top';
+                for (const item of pagesBuckets[p]) {
+                    if (item.spacer) {
+                        curY += item.spacer;
+                        continue;
+                    }
+                    ctx.fillStyle = '#1e293b';
+                    ctx.font = `${item.bold ? 'bold ' : ''}${item.size}px ${fontFamily}`;
+                    ctx.fillText(item.text, margin, curY);
+                    curY += item.gap;
+                }
+
+                ctx.fillStyle = '#64748b';
+                ctx.font = `8.5px ${fontFamily}`;
+                ctx.textBaseline = 'bottom';
+                if (opts.includeDate) {
+                    ctx.textAlign = 'left';
+                    ctx.fillText(todayStr, margin, pageH - margin * 0.65);
+                }
+                if (opts.includePageNum) {
+                    ctx.textAlign = 'right';
+                    ctx.fillText(`Page ${p + 1} of ${totalPages}`, pageW - margin, pageH - margin * 0.65);
+                }
+
+                const pngImg = await pdfDoc.embedPng(c.toDataURL('image/png'));
+                const page = pdfDoc.addPage([pageW, pageH]);
+                page.drawImage(pngImg, { x: 0, y: 0, width: pageW, height: pageH });
+                c.width = 1;
+                c.height = 1;
+            }
+
+            const bytes = await pdfDoc.save();
+            return { bytes, totalPages };
+        }
+
+        async function convertWebpageToPdf() {
+            const raw = sourceTextarea.value || '';
+            if (!raw.trim()) {
+                showToast('Enter or upload HTML / webpage content first.', 'error');
+                return;
+            }
+
+            const btn = document.getElementById('generatePdfBtn');
+            btn.disabled = true;
+            btn.textContent = '⚡ Generating PDF...';
+
+            try {
+                const stripNoise = document.getElementById('stripNoiseCheck').checked;
+                const safeHtml = sanitizeHtmlString(raw, stripNoise);
+                const blocks = extractStructuredBlocksFromSanitizedHtml(safeHtml);
+
+                if (!blocks.length) {
+                    showToast('No readable text content found in the HTML input.', 'error');
+                    return;
+                }
+
+                const opts = {
+                    pageSize: document.getElementById('pageSizeSelect').value,
+                    orientation: document.getElementById('orientationSelect').value,
+                    margin: parseFloat(document.getElementById('marginSelect').value) || 42,
+                    headerTitle: document.getElementById('headerTextInput').value.trim(),
+                    watermarkText: document.getElementById('watermarkTextInput').value.trim(),
+                    readerClean: document.getElementById('readerCleanCheck').checked,
+                    includePageNum: document.getElementById('includePageNumCheck').checked,
+                    includeDate: document.getElementById('includeDateCheck').checked
+                };
+
+                const safeFileBase = sanitizeFileName(document.getElementById('outputPdfNameInput').value, 'webpage-export');
+                const res = await buildPdfFromBlocks(blocks, opts);
+
+                const blob = new Blob([res.bytes], { type: 'application/pdf' });
+                if (lastGeneratedUrl) URL.revokeObjectURL(lastGeneratedUrl);
+                lastGeneratedUrl = URL.createObjectURL(blob);
+
+                const dlBtn = document.getElementById('downloadPdfBtn');
+                dlBtn.href = lastGeneratedUrl;
+                dlBtn.download = `${safeFileBase}.pdf`;
+                dlBtn.textContent = `⬇️ Download ${safeFileBase}.pdf (${(blob.size / 1024).toFixed(1)} KB)`;
+
+                document.getElementById('pdfSummaryText').textContent =
+                    `Generated ${res.totalPages} page(s) in ${opts.pageSize} (${opts.orientation}) from ${blocks.length} content block(s).`;
+                document.getElementById('result').style.display = 'block';
+                showToast('Webpage PDF ready to download!', 'success');
+                notifyIframeHeight();
+            } catch (err) {
+                console.error(err);
+                showToast('Error converting webpage to PDF.', 'error');
+            } finally {
+                btn.disabled = false;
+                btn.textContent = '📄 Generate High-Speed PDF';
+            }
+        }
+
+        function printCleanWebpageView() {
+            const raw = sourceTextarea.value || '';
+            if (!raw.trim()) {
+                showToast('Enter or upload HTML / webpage content first.', 'error');
+                return;
+            }
+            const stripNoise = document.getElementById('stripNoiseCheck').checked;
+            const safeHtml = sanitizeHtmlString(raw, stripNoise);
+            const printWin = window.open('', '_blank', 'noopener,noreferrer,width=820,height=680');
+            if (!printWin) {
+                showToast('Pop-up blocked by browser. Allow pop-ups or use Generate High-Speed PDF.', 'info');
+                return;
+            }
+            printWin.document.open();
+            printWin.document.write(`<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Print View</title><style>body{font-family:"Segoe UI",Arial,sans-serif;padding:24px;color:#1a202c;line-height:1.6;}img{max-width:100%;height:auto;}</style></head><body>${safeHtml}</body></html>`);
+            printWin.document.close();
+            printWin.focus();
+            setTimeout(() => { printWin.print(); }, 250);
+        }
+
+        function notifyIframeHeight() {
+            if (window.self !== window.top && typeof window.__sendHeightToParent === "function") {
+                setTimeout(window.__sendHeightToParent, 60);
+            }
+        }
+
+        window.switchInputMode = switchInputMode;
+        window.refreshSandboxPreview = refreshSandboxPreview;
+        window.insertSampleWebpage = insertSampleWebpage;
+        window.clearHtmlSource = clearHtmlSource;
+        window.schedulePreviewSync = schedulePreviewSync;
+        window.tryFetchPublicUrl = tryFetchPublicUrl;
+        window.convertWebpageToPdf = convertWebpageToPdf;
+        window.printCleanWebpageView = printCleanWebpageView;
+
+        window.shareToPlatform = function(platform) {
+            var url = encodeURIComponent(window.location.href);
+            var title = encodeURIComponent(document.title + " - Convert webpages to PDF online for free:");
+            var shareUrl = "";
+
+            switch(platform) {
+                case 'whatsapp':
+                    shareUrl = "https://api.whatsapp.com/send?text=" + title + "%20" + url;
+                    break;
+                case 'facebook':
+                    shareUrl = "https://www.facebook.com/sharer/sharer.php?u=" + url;
+                    break;
+                case 'twitter':
+                    shareUrl = "https://twitter.com/intent/tweet?text=" + title + "&url=" + url;
+                    break;
+                case 'telegram':
+                    shareUrl = "https://t.me/share/url?url=" + url + "&text=" + title;
+                    break;
+                case 'linkedin':
+                    shareUrl = "https://www.linkedin.com/sharing/share-offsite/?url=" + url;
+                    break;
+            }
+
+            if (shareUrl) {
+                window.open(shareUrl, '_blank', 'noopener,noreferrer,width=600,height=450');
+            }
+        };
+
+        window.copyPageLink = function(buttonElement) {
+            navigator.clipboard.writeText(window.location.href).then(function() {
+                var originalText = buttonElement.innerText;
+                buttonElement.innerText = "Copied! ✓";
+                setTimeout(function() {
+                    buttonElement.innerText = originalText;
+                }, 2000);
+            }).catch(function() {
+                showToast("Could not copy link. Copy it from the address bar.", 'error');
+            });
+        };
+
+        // Initialize initial preview
+        refreshSandboxPreview();
+
+        // Automatic embed code box generator with safe URL escaping
+        (function() {
+          var target = document.getElementById("auto-embed-generator");
+          if (!target) return;
+
+          var safeHref = window.location.href.split('?')[0].replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+          var domainUrl = window.location.origin.replace(/"/g, '&quot;');
+          var basePath = safeHref.substring(0, safeHref.lastIndexOf('/') + 1);
+          var brandName = "Webpage to PDF Converter — Panchal Tools";
+
+          var embedSnippet = '<div class="tool-embed-box" data-tool-url="' + safeHref + '" data-height="660px" data-brand-name="' + brandName + '" data-brand-url="' + domainUrl + '"></div>\n' +
+                             '<script src="' + basePath + '../iframe.js" defer><\/script>';
+
+          target.innerHTML = 
+            '<div style="margin-top: 25px; padding: 14px; border: 1px dashed #cbd5e1; border-radius: 8px; background: #f8fafc; font-family: inherit; text-align: left;">' +
+              '<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">' +
+                '<strong style="font-size: 13px; color: #334155;">💻 Embed this tool on your website:</strong>' +
+                '<button id="autoCopyBtn" style="padding: 6px 12px; background: #3182ce; color: #fff; border: none; border-radius: 6px; cursor: pointer; font-size: 12px; font-weight: 600; transition: 0.2s;">Copy Embed Code</button>' +
+              '</div>' +
+              '<textarea id="autoEmbedText" readonly style="width: 100%; height: 65px; font-size: 12px; font-family: monospace; padding: 8px; border: 1px solid #cbd5e1; border-radius: 6px; resize: none; background: #fff; box-sizing: border-box; color: #475569;">' + 
+                embedSnippet + 
+              '</textarea>' +
+            '</div>';
+
+          document.getElementById("autoCopyBtn").addEventListener("click", function() {
+            var textArea = document.getElementById("autoEmbedText");
+            textArea.select();
+            textArea.setSelectionRange(0, 99999);
+            navigator.clipboard.writeText(textArea.value);
+
+            var btn = this;
+            btn.innerText = "Copied! ✓";
+            btn.style.background = "#38a169";
+
+            setTimeout(function() {
+              btn.innerText = "Copy Embed Code";
+              btn.style.background = "#3182ce";
+            }, 2200);
+          });
+        })();
+    })();
+</script>
+
+<!-- Related PDF Tools Section -->
+<div class="container" style="margin-top: 30px; margin-bottom: 30px; max-width: 980px; width: 100%;">
+  <div style="background: #ffffff; border: 1px solid #cbd5e1; border-radius: 12px; padding: 22px;">
+    <h3 style="font-size: 16px; font-weight: 700; margin-bottom: 14px; color: #0f172a;">
+      📄 Related PDF Tools:
+    </h3>
+    <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+      <a href="merge-pdf.html" style="padding: 8px 14px; background: rgba(49, 130, 206, 0.08); color: #3182ce; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600;">📑 Merge PDF</a>
+      <a href="split-pdf.html" style="padding: 8px 14px; background: rgba(49, 130, 206, 0.08); color: #3182ce; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600;">✂️ Split PDF</a>
+      <a href="text-to-pdf.html" style="padding: 8px 14px; background: rgba(49, 130, 206, 0.08); color: #3182ce; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600;">📝 Text to PDF</a>
+      <a href="pdf-to-text.html" style="padding: 8px 14px; background: rgba(49, 130, 206, 0.08); color: #3182ce; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600;">📄 PDF to Text</a>
+      <a href="../index.html" style="padding: 8px 14px; background: #3182ce; color: #ffffff; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600;">← All Tools</a> 
+      <a href="https://api.whatsapp.com/send?text=" onclick="this.href='https://api.whatsapp.com/send?text=' + encodeURIComponent('Check out this useful tool: ' + document.title + ' - ' + window.location.href);" target="_blank" style="padding: 8px 14px; background: #25D366; color: #ffffff; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600; display: inline-flex; align-items: center; gap: 6px;">💬 Share on WhatsApp</a>
+    </div>
+  </div>
+</div>
+
+<!-- All Pre-existing Scripts Preserved -->
+<script src="translator.js"></script>
+<script src="share-buttons.js"></script>
+<script src="schema.js"></script> 
+<script src="tool-embed.js" defer></script>
+<script src="coffee.js" defer></script>
+<script src="trust-badge.js" defer></script>
+
+   
+</body>
+</html>
