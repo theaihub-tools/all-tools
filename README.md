@@ -1,4 +1,4 @@
-# 🛠️ The AI Hub Tools — 25+ Free Client-Side Web Utilities
+# 🛠️ The AI Hub Tools — 45+ Free Client-Side Web Utilities
 
 👉 **Live Website:** [https://theaihub-tools.github.io/all-tools/](https://theaihub-tools.github.io/all-tools/)
 
