@@ -14,29 +14,59 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-Content-Type-Options" content="nosniff">
     <meta name="referrer" content="strict-origin-when-cross-origin">
-    <title>Free Split PDF Online | Split PDF Pages or Extract Ranges Easily</title>
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self' https://panchaltools.com https://theaihub-tools.github.io blob: data:; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://unpkg.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://panchaltools.com https://theaihub-tools.github.io; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data: https:; connect-src 'self' https://www.google-analytics.com https://region1.google-analytics.com https://cdnjs.cloudflare.com https://unpkg.com https://cdn.jsdelivr.net https://panchaltools.com https://theaihub-tools.github.io; worker-src 'self' blob: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net;">
+    <title>Free Split PDF Online | Split PDF Pages or Extract Ranges Easily — PanchalTools</title>
     <meta name="description" content="Split PDF files online for free. Extract custom page ranges, split specific pages, remove pages, or separate PDF pages into individual files securely in your browser.">
     <meta name="keywords" content="split pdf, split pdf online, free pdf splitter, extract pdf pages, separate pdf pages, pdf page range splitter, client side pdf split">
 
     <!-- Open Graph / Social Sharing -->
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Free Online Split PDF Tool | The AI Hub Tools" />
+    <meta property="og:title" content="Free Online Split PDF Tool | PanchalTools" />
     <meta property="og:description" content="Split PDF files online for free. Extract custom page ranges or split pages securely in your browser." />
-    <meta property="og:url" content="https://theaihub-tools.github.io/all-tools/pdf-tools/split-pdf.html" />
-    <meta property="og:image" content="https://theaihub-tools.github.io/all-tools/split-pdf-banner.jpg" />
+    <meta property="og:url" content="https://panchaltools.com/pdf-tools/split-pdf.html" />
+    <meta property="og:image" content="https://panchaltools.com/split-pdf-banner.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Free Online Split PDF Tool | The AI Hub Tools" />
+    <meta name="twitter:title" content="Free Online Split PDF Tool | PanchalTools" />
     <meta name="twitter:description" content="Split PDF files online for free. Extract custom page ranges or split pages securely in your browser." />
-    <meta name="twitter:image" content="https://theaihub-tools.github.io/all-tools/split-pdf-banner.jpg" />
+    <meta name="twitter:image" content="https://panchaltools.com/split-pdf-banner.jpg" />
 
-    <!-- Client-side PDF, Preview & ZIP Libraries -->
-    <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js" crossorigin="anonymous"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" crossorigin="anonymous"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js" crossorigin="anonymous"></script>
+    <!-- Client-side PDF, Preview & ZIP Libraries with Multi-CDN Fallback -->
+    <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js" crossorigin="anonymous" onerror="loadPdfLibFallback()"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" crossorigin="anonymous" onerror="loadPdfJsFallback()"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js" crossorigin="anonymous" onerror="loadJsZipFallback()"></script>
+    <script>
+      function loadPdfLibFallback() {
+        if (window.PDFLib) return;
+        var s = document.createElement("script");
+        s.src = "https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js";
+        s.crossOrigin = "anonymous";
+        document.head.appendChild(s);
+      }
+      function loadPdfJsFallback() {
+        if (window.pdfjsLib) return;
+        var s = document.createElement("script");
+        s.src = "https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js";
+        s.crossOrigin = "anonymous";
+        s.onload = function() {
+          if (window.pdfjsLib && window.pdfjsLib.GlobalWorkerOptions) {
+            window.pdfjsLib.GlobalWorkerOptions.workerSrc =
+              "https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js";
+          }
+        };
+        document.head.appendChild(s);
+      }
+      function loadJsZipFallback() {
+        if (window.JSZip) return;
+        var s = document.createElement("script");
+        s.src = "https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js";
+        s.crossOrigin = "anonymous";
+        document.head.appendChild(s);
+      }
+    </script>
 
     <style>
         * {
@@ -187,10 +217,14 @@
             cursor: pointer;
             transition: 0.15s;
         }
-        .preset-btn:hover {
+        .preset-btn:hover:not(:disabled) {
             background: #ebf8ff;
             border-color: #3182ce;
             color: #2b6cb0;
+        }
+        .preset-btn:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
         }
         .page-chips-grid {
             display: flex;
@@ -262,7 +296,7 @@
             align-items: center;
         }
         button.btn-calc { flex: 1; background: #3182ce; color: white; border: none; border-radius: 8px; padding: 12px; font-size: 15px; font-weight: bold; cursor: pointer; transition: 0.2s; }
-        button.btn-calc:hover { background: #2b6cb0; }
+        button.btn-calc:hover:not(:disabled) { background: #2b6cb0; }
         button.btn-calc:disabled { background: #a0aec0; cursor: not-allowed; }
         button.btn-reset {
             background: #edf2f7;
@@ -475,7 +509,7 @@
             </div>
             <div>
                 <label for="rotateOutput">Output Rotation:</label>
-                <select id="rotateOutput">
+                <select id="rotateOutput" onchange="hideStaleResultOnEdit()">
                     <option value="0">Keep Original (0°)</option>
                     <option value="90">Rotate 90° Clockwise</option>
                     <option value="180">Rotate 180°</option>
@@ -487,11 +521,11 @@
         <div class="pro-grid-2">
             <div>
                 <label for="customPrefix">Output File Prefix (Optional):</label>
-                <input type="text" id="customPrefix" maxlength="60" placeholder="Default: original PDF name">
+                <input type="text" id="customPrefix" maxlength="60" placeholder="Default: original PDF name" oninput="hideStaleResultOnEdit()">
             </div>
             <div>
                 <label for="namingStyle">Page Numbering Style:</label>
-                <select id="namingStyle">
+                <select id="namingStyle" onchange="hideStaleResultOnEdit()">
                     <option value="standard">Standard (page-1, part-1)</option>
                     <option value="padded">Zero-Padded (page-01, part-01)</option>
                 </select>
@@ -534,7 +568,7 @@
 
         <div id="chunkInputGroup" style="display: none;">
             <label for="chunkSize">Pages Per Split File (N):</label>
-            <input type="number" id="chunkSize" min="1" max="500" value="2" placeholder="Example: 2">
+            <input type="number" id="chunkSize" min="1" max="500" value="2" placeholder="Example: 2" oninput="hideStaleResultOnEdit()">
             <span class="helper-hint">Example: Enter 2 to split a 6-page PDF into three 2-page PDFs.</span>
         </div>
 
@@ -579,7 +613,7 @@
                 <li>Extract specific pages or custom page ranges into a single PDF</li>
                 <li>Remove unwanted pages, split every N pages, or split every page individually</li>
                 <li>100% browser-based processing — files never leave your device</li>
-                <li>Fast, private, and free online PDF utility</li>
+                <li>Fast, private, and free online PDF utility on PanchalTools</li>
             </ul>
         </div>
 
@@ -589,15 +623,15 @@
 
     <!-- SEO Content Section -->
     <section class="content-section">
-        <h2>Online Split PDF Tool — The AI Hub Tools</h2>
-        <p>The free Online Split PDF Tool by The AI Hub Tools helps you divide large PDF documents, extract selected pages and page ranges, or remove unwanted pages in seconds. Whether you need only specific chapters, application sheets, or individual pages from a multi-page PDF, everything runs directly inside your browser.</p>
+        <h2>Online Split PDF Tool — PanchalTools</h2>
+        <p>The free Online Split PDF Tool by PanchalTools helps you divide large PDF documents, extract selected pages and page ranges, or remove unwanted pages in seconds. Whether you need only specific chapters, application sheets, or individual pages from a multi-page PDF, everything runs directly inside your browser.</p>
 
         <h3>How to Use This Tool</h3>
         <ol>
             <li><strong>Select Your PDF:</strong> Click the file input above and choose a PDF document from your device.</li>
             <li><strong>Choose Split Option:</strong> Select whether you want to extract specific page ranges, remove pages, split every N pages, or split every page into separate files.</li>
             <li><strong>Enter Page Ranges or Pick Chips:</strong> Type page numbers or ranges such as <code>1-3, 5</code> or tap page buttons and quick presets.</li>
-            <li><strong>Click Split PDF & Download:</strong> Generate your split PDF file(s) and download them immediately.</li>
+            <li><strong>Click Split PDF &amp; Download:</strong> Generate your split PDF file(s) and download them immediately.</li>
         </ol>
 
         <h3>Frequently Asked Questions (FAQs)</h3>
@@ -614,7 +648,7 @@
 
         <div class="faq-item">
             <p><strong>3. Can I split every page into separate PDFs?</strong><br>
-            Yes. Choose "Split Every Page (into separate PDF files)" from the split mode dropdown to generate individual download links per page.</p>
+            Yes. Choose "Split Every Page (Separate)" from the split mode dropdown to generate individual download links per page.</p>
         </div>
 
         <div class="faq-item">
@@ -632,14 +666,14 @@
 
 <footer style="text-align: center; padding: 25px 15px; border-top: 1px solid #e0e0e0; margin-top: 30px; background-color: #f8f9fa; font-family: Arial, sans-serif; font-size: 14px; line-height: 1.8;">
     <p style="margin: 0 0 10px 0; color: #555;">
-        &copy; 2026 <strong>The AI Hub Tools</strong>. All rights reserved.
+        &copy; 2026 <strong>PanchalTools</strong>. All rights reserved.
     </p>
     <p style="margin: 0;">
         <a href="index.html" style="color: #007bff; text-decoration: none; margin: 0 8px;">Home</a> |
         <a href="about.html" style="color: #007bff; text-decoration: none; margin: 0 8px;">About Us</a> |
         <a href="contact.html" style="color: #007bff; text-decoration: none; margin: 0 8px;">Contact Us</a> |
         <a href="privacy-policy.html" style="color: #007bff; text-decoration: none; margin: 0 8px;">Privacy Policy</a> |
-        <a href="terms.html" style="color: #007bff; text-decoration: none; margin: 0 8px;">Terms & Conditions</a>
+        <a href="terms.html" style="color: #007bff; text-decoration: none; margin: 0 8px;">Terms &amp; Conditions</a>
     </p>
 </footer>
 
@@ -663,12 +697,13 @@
     var selectedPageIndicesOrdered = [];
     var selectionHistoryStack = [];
     var lastSplitSummary = "";
+    var isSplittingInProgress = false;
 
     document.addEventListener("DOMContentLoaded", function() {
         var rangeInput = document.getElementById("pageRanges");
         if (rangeInput) {
             rangeInput.addEventListener("keydown", function(e) {
-                if (e.key === "Enter" && !e.ctrlKey) {
+                if (e.key === "Enter" && !e.ctrlKey && !e.metaKey) {
                     e.preventDefault();
                     splitPdfFile();
                 }
@@ -692,6 +727,28 @@
         var btn = document.getElementById("splitBtn");
         if (!card || !btn) {
             showStatus("Integrity warning: Core UI elements missing.", "warn");
+        }
+    }
+
+    function safeClipboardWrite(text, onOk, onErr) {
+        if (!text) return;
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+            navigator.clipboard.writeText(text).then(function() {
+                if (typeof onOk === "function") onOk();
+            }).catch(function() {
+                if (typeof onErr === "function") onErr();
+            });
+        } else if (typeof onErr === "function") {
+            onErr();
+        }
+    }
+
+    function hideStaleResultOnEdit() {
+        var resEl = document.getElementById("result");
+        if (resEl && resEl.style.display === "block") {
+            resEl.style.display = "none";
+            cleanupBlobUrls();
+            syncParentIframeHeight();
         }
     }
 
@@ -792,8 +849,7 @@
 
     function applySmartRecommendation(totalPages) {
         var tipBox = document.getElementById("smartTipBox");
-        var modeSelect = document.getElementById("splitMode");
-        if (!tipBox || !modeSelect) return;
+        if (!tipBox) return;
 
         if (totalPages === 1) {
             tipBox.innerHTML = "<strong>Smart Tip:</strong> This PDF has only 1 page. Use <strong>Output Rotation</strong> if you want to rotate it.";
@@ -801,10 +857,8 @@
             return;
         }
 
-        if (totalPages >= 10 && modeSelect.value === "range" && !document.getElementById("pageRanges").value.trim()) {
-            modeSelect.value = "every_n";
-            toggleRangeInput();
-            tipBox.innerHTML = "<strong>Smart Suggestion:</strong> Detected a <strong>" + totalPages + "-page</strong> PDF — switched to <strong>Split Every N Pages</strong> for fast batch chunking (change anytime).";
+        if (totalPages >= 10) {
+            tipBox.innerHTML = "<strong>Smart Tip:</strong> Detected a <strong>" + totalPages + "-page</strong> PDF — you can pick <strong>Split Every N Pages</strong> for fast batching, or select page chips/ranges.";
         } else {
             tipBox.innerHTML = "<strong>Smart Tip:</strong> Tap page chips to select pages, use <strong>Preview Page</strong> to inspect any sheet, or tap <strong>Undo</strong> to revert selections.";
         }
@@ -837,6 +891,7 @@
         if (chunkGroup) {
             chunkGroup.style.display = (mode === "every_n") ? "block" : "none";
         }
+        hideStaleResultOnEdit();
         syncParentIframeHeight();
     }
 
@@ -858,6 +913,7 @@
     function undoSelectionChange() {
         if (selectionHistoryStack.length === 0) return;
         selectedPageIndicesOrdered = selectionHistoryStack.pop();
+        hideStaleResultOnEdit();
         updateChipsUi();
         updateSelectedBadge();
         updateUndoButtonState();
@@ -913,6 +969,7 @@
 
     function togglePageIndex(idx) {
         pushSelectionHistory();
+        hideStaleResultOnEdit();
         var pos = selectedPageIndicesOrdered.indexOf(idx);
         if (pos !== -1) {
             selectedPageIndicesOrdered.splice(pos, 1);
@@ -927,6 +984,7 @@
     function moveLastSelectedToFront() {
         if (selectedPageIndicesOrdered.length < 2) return;
         pushSelectionHistory();
+        hideStaleResultOnEdit();
         var lastItem = selectedPageIndicesOrdered.pop();
         selectedPageIndicesOrdered.unshift(lastItem);
         updateChipsUi();
@@ -937,6 +995,7 @@
     function applyPagePreset(preset) {
         if (!loadedPageCount || loadedPageCount < 1) return;
         pushSelectionHistory();
+        hideStaleResultOnEdit();
 
         if (preset === "first") {
             selectedPageIndicesOrdered = [0];
@@ -967,6 +1026,7 @@
     }
 
     function syncChipsFromInput() {
+        hideStaleResultOnEdit();
         if (!loadedPageCount || loadedPageCount < 1) return;
         var val = document.getElementById("pageRanges").value.trim();
         if (!val) {
@@ -998,12 +1058,33 @@
 
     function formatIndicesToRanges(indices) {
         if (!indices || indices.length === 0) return "";
-        return indices.map(function(i) { return i + 1; }).join(", ");
+        var pageNums = indices.map(function(i) { return i + 1; });
+        var parts = [];
+        var start = pageNums[0];
+        var prev = pageNums[0];
+
+        for (var i = 1; i < pageNums.length; i++) {
+            var cur = pageNums[i];
+            if (cur === prev + 1) {
+                prev = cur;
+            } else {
+                parts.push(start === prev ? String(start) : (start + "-" + prev));
+                start = cur;
+                prev = cur;
+            }
+        }
+        parts.push(start === prev ? String(start) : (start + "-" + prev));
+        return parts.join(", ");
     }
 
     function hidePreviewBox() {
         var box = document.getElementById("previewBox");
         if (box) box.style.display = "none";
+        var canvas = document.getElementById("pagePreviewCanvas");
+        if (canvas) {
+            canvas.width = 0;
+            canvas.height = 0;
+        }
         syncParentIframeHeight();
     }
 
@@ -1020,12 +1101,13 @@
         var canvas = document.getElementById("pagePreviewCanvas");
         if (!previewBox || !canvas || !window.pdfjsLib) return;
 
+        var page = null;
         try {
             if (!cachedPdfJsDoc) {
                 var copyForPdfJs = loadedPdfBytes.slice(0);
                 cachedPdfJsDoc = await window.pdfjsLib.getDocument({ data: copyForPdfJs }).promise;
             }
-            var page = await cachedPdfJsDoc.getPage(pageIdx + 1);
+            page = await cachedPdfJsDoc.getPage(pageIdx + 1);
             var viewport = page.getViewport({ scale: 0.45 });
             var ctx = canvas.getContext("2d");
             canvas.width = Math.max(1, Math.floor(viewport.width));
@@ -1037,6 +1119,10 @@
             syncParentIframeHeight();
         } catch (err) {
             showStatus("Could not render page preview (PDF may be password-protected).", "warn");
+        } finally {
+            if (page && typeof page.cleanup === "function") {
+                page.cleanup();
+            }
         }
     }
 
@@ -1046,6 +1132,9 @@
         var tipBox = document.getElementById("smartTipBox");
         cleanupBlobUrls();
         cachedSourcePdfDoc = null;
+        if (cachedPdfJsDoc && typeof cachedPdfJsDoc.destroy === "function") {
+            try { await cachedPdfJsDoc.destroy(); } catch (_) {}
+        }
         cachedPdfJsDoc = null;
         document.getElementById("result").style.display = "none";
         showStatus("", "");
@@ -1060,14 +1149,19 @@
             return;
         }
 
-        if (file.size > MAX_FILE_BYTES) {
+        if (file.size <= 0 || file.size > MAX_FILE_BYTES) {
             event.target.value = "";
             loadedPdfBytes = null;
             loadedPageCount = 0;
             infoBox.style.display = "none";
             tipBox.style.display = "none";
             buildPageChips(0);
-            showStatus("File exceeds 100 MB limit. Please select a smaller PDF.", "error");
+            showStatus("File size invalid or exceeds 100 MB limit. Please select a valid PDF.", "error");
+            return;
+        }
+
+        if (!window.PDFLib || !window.PDFLib.PDFDocument) {
+            showStatus("PDF engine still loading. Please wait a moment and try again.", "warn");
             return;
         }
 
@@ -1179,6 +1273,9 @@
         cleanupBlobUrls();
         loadedPdfBytes = null;
         cachedSourcePdfDoc = null;
+        if (cachedPdfJsDoc && typeof cachedPdfJsDoc.destroy === "function") {
+            try { cachedPdfJsDoc.destroy(); } catch (_) {}
+        }
         cachedPdfJsDoc = null;
         loadedPdfName = "document";
         loadedPageCount = 0;
@@ -1192,13 +1289,20 @@
         if (prefixInput) prefixInput.value = "";
         var rangeInput = document.getElementById("pageRanges");
         if (rangeInput) rangeInput.value = "";
+        var modeSelect = document.getElementById("splitMode");
+        if (modeSelect) modeSelect.value = "range";
+        var rotSelect = document.getElementById("rotateOutput");
+        if (rotSelect) rotSelect.value = "0";
+        var nameSelect = document.getElementById("namingStyle");
+        if (nameSelect) nameSelect.value = "standard";
         document.getElementById("fileInfoBox").style.display = "none";
         document.getElementById("smartTipBox").style.display = "none";
         document.getElementById("result").style.display = "none";
         document.getElementById("downloadList").innerHTML = "";
         buildPageChips(0);
+        toggleRangeInput();
         setProgress(0, false);
-        showStatus("Tool reset cleanly.", "ok");
+        showStatus("", "");
         syncParentIframeHeight();
     }
 
@@ -1284,11 +1388,17 @@
     }
 
     async function splitPdfFile() {
+        if (isSplittingInProgress) return;
         if (!loadedPdfBytes || loadedPageCount < 1) {
             showStatus("Please select a valid PDF file first.", "error");
             return;
         }
+        if (!window.PDFLib || !window.PDFLib.PDFDocument) {
+            showStatus("PDF engine still loading. Please wait a moment and try again.", "warn");
+            return;
+        }
 
+        isSplittingInProgress = true;
         var splitBtn = document.getElementById("splitBtn");
         var mode = document.getElementById("splitMode").value;
         var rotateDeg = document.getElementById("rotateOutput").value;
@@ -1341,7 +1451,7 @@
                     "Extracted <strong>" + selectedIndices.length + "</strong> page(s) out of <strong>" + totalSrcPages + "</strong>.";
                 registerDownloadFile(outFileName, outFileName, outBytes);
 
-                lastSplitSummary = "Split PDF (" + selectedIndices.length + " pages extracted) using The AI Hub Tools: " + window.location.href;
+                lastSplitSummary = "Split PDF (" + selectedIndices.length + " pages extracted) using PanchalTools: " + window.location.href;
             } else if (mode === "remove") {
                 var removeInput = document.getElementById("pageRanges").value.trim();
                 if (!removeInput) {
@@ -1381,7 +1491,7 @@
                     "Removed <strong>" + removeIndices.length + "</strong> page(s); kept <strong>" + keepIndices.length + "</strong> page(s).";
                 registerDownloadFile(keptFileName, keptFileName, keptBytes);
 
-                lastSplitSummary = "Removed " + removeIndices.length + " PDF pages using The AI Hub Tools: " + window.location.href;
+                lastSplitSummary = "Removed " + removeIndices.length + " PDF pages using PanchalTools: " + window.location.href;
             } else if (mode === "every_n") {
                 var chunkSize = parseInt(document.getElementById("chunkSize").value, 10);
                 if (isNaN(chunkSize) || chunkSize < 1 || chunkSize > 500) {
@@ -1423,7 +1533,7 @@
                     if (downloadZipBtn) downloadZipBtn.style.display = "inline-block";
                 }
 
-                lastSplitSummary = "Split " + totalSrcPages + "-page PDF into " + chunkCount + " parts using The AI Hub Tools: " + window.location.href;
+                lastSplitSummary = "Split " + totalSrcPages + "-page PDF into " + chunkCount + " parts using PanchalTools: " + window.location.href;
             } else {
                 summaryEl.innerHTML =
                     "Split all <strong>" + totalSrcPages + "</strong> page(s) into separate PDF files:";
@@ -1447,7 +1557,7 @@
                     downloadAllBtn.style.display = "inline-block";
                     if (downloadZipBtn) downloadZipBtn.style.display = "inline-block";
                 }
-                lastSplitSummary = "Split " + totalSrcPages + "-page PDF into individual pages using The AI Hub Tools: " + window.location.href;
+                lastSplitSummary = "Split " + totalSrcPages + "-page PDF into individual pages using PanchalTools: " + window.location.href;
             }
 
             setProgress(100, true);
@@ -1457,8 +1567,14 @@
             syncParentIframeHeight();
         } catch (err) {
             setProgress(0, false);
-            showStatus("Failed to split PDF. File may be password-protected or corrupted — try unlocking it first.", "error");
+            var errText = String(err && err.message || "").toLowerCase();
+            if (errText.indexOf("encrypt") !== -1 || errText.indexOf("password") !== -1) {
+                showStatus("This PDF is encrypted or password-protected. Please unlock it before splitting.", "warn");
+            } else {
+                showStatus("Failed to split PDF. File may be corrupted or exceeding device memory.", "error");
+            }
         } finally {
+            isSplittingInProgress = false;
             splitBtn.disabled = false;
             splitBtn.innerText = "Split PDF";
         }
@@ -1466,8 +1582,11 @@
 
     function copySplitSummary() {
         if (!lastSplitSummary) return;
-        navigator.clipboard.writeText(lastSplitSummary);
-        showStatus("Split summary copied to clipboard.", "ok");
+        safeClipboardWrite(
+            lastSplitSummary,
+            function() { showStatus("Split summary copied to clipboard.", "ok"); },
+            function() { showStatus("Could not copy summary. Please copy manually.", "warn"); }
+        );
     }
 
     function shareResultWhatsApp() {
@@ -1505,15 +1624,19 @@
     }
 
     function copyPageLink(buttonElement) {
-        navigator.clipboard.writeText(window.location.href).then(function() {
-            var originalText = buttonElement.innerText;
-            buttonElement.innerText = "Copied! ✓";
-            setTimeout(function() {
-                buttonElement.innerText = originalText;
-            }, 2000);
-        }).catch(function() {
-            showStatus("Could not copy link. Please copy the URL from browser address bar.", "warn");
-        });
+        safeClipboardWrite(
+            window.location.href,
+            function() {
+                var originalText = buttonElement.innerText;
+                buttonElement.innerText = "Copied! ✓";
+                setTimeout(function() {
+                    buttonElement.innerText = originalText;
+                }, 2000);
+            },
+            function() {
+                showStatus("Could not copy link. Please copy the URL from browser address bar.", "warn");
+            }
+        );
     }
 
     // Automatic embed code box generator
@@ -1521,12 +1644,14 @@
       var target = document.getElementById("auto-embed-generator");
       if (!target) return;
 
+      var cleanOrigin = (window.location.origin && window.location.origin !== "null")
+        ? window.location.origin
+        : "https://panchaltools.com";
       var currentUrl = window.location.href.split('?')[0];
-      var domainUrl = window.location.origin;
       var basePath = window.location.href.substring(0, window.location.href.lastIndexOf('/') + 1);
-      var brandName = "Split PDF — The AI Hub Tools";
+      var brandName = "Split PDF — PanchalTools";
 
-      var embedSnippet = '<div class="tool-embed-box" data-tool-url="' + currentUrl + '" data-height="540px" data-brand-name="' + brandName + '" data-brand-url="' + domainUrl + '"></div>\n' +
+      var embedSnippet = '<div class="tool-embed-box" data-tool-url="' + currentUrl + '" data-height="540px" data-brand-name="' + brandName + '" data-brand-url="' + cleanOrigin + '"></div>\n' +
                          '<script src="' + basePath + 'iframe.js" defer><\/script>';
 
       target.innerHTML =
@@ -1544,16 +1669,21 @@
         var textArea = document.getElementById("autoEmbedText");
         textArea.select();
         textArea.setSelectionRange(0, 99999);
-        navigator.clipboard.writeText(textArea.value);
-
         var btn = this;
-        btn.innerText = "Copied! ✓";
-        btn.style.background = "#38a169";
-
-        setTimeout(function() {
-          btn.innerText = "Copy Embed Code";
-          btn.style.background = "#3182ce";
-        }, 2200);
+        safeClipboardWrite(
+            textArea.value,
+            function() {
+                btn.innerText = "Copied! ✓";
+                btn.style.background = "#38a169";
+                setTimeout(function() {
+                    btn.innerText = "Copy Embed Code";
+                    btn.style.background = "#3182ce";
+                }, 2200);
+            },
+            function() {
+                showStatus("Could not copy embed code. Please copy it manually.", "warn");
+            }
+        );
       });
     })();
 </script>
@@ -1562,7 +1692,7 @@
 <div class="container" style="margin-top: 30px; margin-bottom: 30px;">
   <div style="background: #ffffff; border: 1px solid #cbd5e1; border-radius: 12px; padding: 22px;">
     <h3 style="font-size: 16px; font-weight: 700; margin-bottom: 14px; color: #0f172a;">
-      🔢 Related Calculator & Utility Tools:
+      🔢 Related Calculator &amp; Utility Tools:
     </h3>
     <div style="display: flex; flex-wrap: wrap; gap: 10px;">
       <a href="merge-pdf.html" style="padding: 8px 14px; background: rgba(147, 51, 234, 0.08); color: #9333ea; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600;">📎 Merge PDF</a>
