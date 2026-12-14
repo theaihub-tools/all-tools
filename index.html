@@ -234,7 +234,7 @@
 
         /* Hero Header */
         .header {
-            margin-bottom: 20px;
+            margin-bottom: 18px;
             padding: 0 4px;
         }
 
@@ -243,7 +243,7 @@
             font-weight: 800;
             letter-spacing: -0.03em;
             color: var(--text-primary);
-            margin-bottom: 8px;
+            margin-bottom: 4px;
             line-height: 1.2;
         }
 
@@ -254,19 +254,11 @@
             background-clip: text;
         }
 
-        p.subtitle {
-            color: var(--text-secondary);
-            font-size: 14.5px;
-            line-height: 1.55;
-            margin: 0 auto;
-            max-width: 560px;
-        }
-
         /* Modern Spotlight Search */
         .search-wrapper {
             position: relative;
             max-width: 600px;
-            margin: 0 auto 8px auto;
+            margin: 0 auto 18px auto;
             width: 100%;
         }
 
@@ -330,12 +322,6 @@
             padding: 2px 7px;
             border-radius: 6px;
             pointer-events: none;
-        }
-
-        .helper-guide {
-            font-size: 12px;
-            color: var(--text-muted);
-            margin-bottom: 18px;
         }
 
         /* Quick Picks Strip */
@@ -799,9 +785,6 @@
             h1 {
                 font-size: 23px;
             }
-            p.subtitle {
-                font-size: 13.5px;
-            }
             .inside-folder-meta {
                 align-items: flex-start;
                 text-align: left;
@@ -849,7 +832,6 @@
 
     <div class="header">
         <h1>All Your Tools, <span class="gradient-text">Organized Like Apps</span></h1>
-        <p class="subtitle">Tap any folder below to open its tools, or search instantly across 42+ fast, browser-based utilities.</p>
     </div>
 
     <!-- Search Bar -->
@@ -859,7 +841,6 @@
         <button type="button" id="clearSearch" class="clear-search" aria-label="Clear search">✕</button>
         <span class="kbd-badge">/</span>
     </div>
-    <div class="helper-guide">1-Tap Folder Navigation • No Sign-up • Runs Locally in Your Browser</div>
 
     <!-- Quick Picks & Recently Used -->
     <section class="quick-picks-box" id="quickPicksBox" aria-label="Quick Access Tools">
@@ -1471,7 +1452,7 @@
     </footer>
 </div>
 
-<!-- Smart Folder-Inside Navigation, Instant Search, Quick Picks, Shortcuts & Dark Mode Script -->
+<!-- Smart Folder-Inside Navigation, Mobile Back History, Instant Search, Quick Picks, Shortcuts & Dark Mode Script -->
 <script>
     (function() {
         const PANCHAL_CONFIG = {
@@ -1645,27 +1626,36 @@
                 return 0;
             }
 
+            function buildNextUrl() {
+                const params = new URLSearchParams(window.location.search);
+                if (activeFolder) {
+                    params.set('category', activeFolder);
+                } else {
+                    params.delete('category');
+                }
+                const q = searchInput ? searchInput.value.trim() : '';
+                if (q) {
+                    params.set('q', q);
+                } else {
+                    params.delete('q');
+                }
+                const nextQuery = params.toString();
+                return window.location.pathname + (nextQuery ? `?${nextQuery}` : '');
+            }
+
             function syncUrlState() {
                 try {
-                    const params = new URLSearchParams(window.location.search);
-                    if (activeFolder) {
-                        params.set('category', activeFolder);
-                    } else {
-                        params.delete('category');
-                    }
-                    const q = searchInput ? searchInput.value.trim() : '';
-                    if (q) {
-                        params.set('q', q);
-                    } else {
-                        params.delete('q');
-                    }
-                    const nextQuery = params.toString();
-                    const nextUrl = window.location.pathname + (nextQuery ? `?${nextQuery}` : '');
-                    window.history.replaceState(null, '', nextUrl);
+                    window.history.replaceState({ panchalFolder: activeFolder || null }, '', buildNextUrl());
                 } catch (e) {}
             }
 
-            function renderCurrentView(scrollTop) {
+            function pushFolderHistory(cat) {
+                try {
+                    window.history.pushState({ panchalFolder: cat || null }, '', buildNextUrl());
+                } catch (e) {}
+            }
+
+            function renderCurrentView(scrollTop, skipUrlSync) {
                 const rawValue = searchInput ? searchInput.value : '';
                 const query = rawValue.toLowerCase().trim();
 
@@ -1679,7 +1669,7 @@
                 if (!showInside) {
                     if (foldersHomeView) foldersHomeView.style.display = 'block';
                     if (folderInsideView) folderInsideView.classList.remove('open');
-                    syncUrlState();
+                    if (!skipUrlSync) syncUrlState();
                     return;
                 }
 
@@ -1745,7 +1735,7 @@
                     noResults.style.display = visibleCount === 0 ? 'block' : 'none';
                 }
 
-                syncUrlState();
+                if (!skipUrlSync) syncUrlState();
 
                 if (scrollTop && folderInsideView) {
                     folderInsideView.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
@@ -1756,12 +1746,19 @@
                 if (filterRafId) {
                     cancelAnimationFrame(filterRafId);
                 }
-                filterRafId = requestAnimationFrame(() => renderCurrentView(false));
+                filterRafId = requestAnimationFrame(() => renderCurrentView(false, false));
             }
 
             function openFolder(cat, scrollTop) {
-                activeFolder = cat || 'all';
-                renderCurrentView(scrollTop);
+                const nextCat = cat || 'all';
+                const wasClosed = !activeFolder;
+                activeFolder = nextCat;
+                renderCurrentView(scrollTop, true);
+                if (wasClosed) {
+                    pushFolderHistory(activeFolder);
+                } else {
+                    syncUrlState();
+                }
             }
 
             function closeToFolders() {
@@ -1769,7 +1766,7 @@
                 if (searchInput) {
                     searchInput.value = '';
                 }
-                renderCurrentView(false);
+                renderCurrentView(false, false);
             }
 
             if (searchInput) {
@@ -1780,7 +1777,7 @@
                 clearSearchBtn.addEventListener('click', () => {
                     if (searchInput) {
                         searchInput.value = '';
-                        renderCurrentView(false);
+                        renderCurrentView(false, false);
                         searchInput.focus();
                     }
                 });
@@ -1800,7 +1797,13 @@
             });
 
             if (backToFoldersBtn) {
-                backToFoldersBtn.addEventListener('click', closeToFolders);
+                backToFoldersBtn.addEventListener('click', () => {
+                    if (window.history.state && window.history.state.panchalFolder) {
+                        window.history.back();
+                    } else {
+                        closeToFolders();
+                    }
+                });
             }
 
             if (brandHomeLink) {
@@ -1811,6 +1814,26 @@
                     }
                 });
             }
+
+            // Mobile & Browser Back Button Support
+            window.addEventListener('popstate', (event) => {
+                try {
+                    const params = new URLSearchParams(window.location.search);
+                    const urlCat = params.get('category');
+                    const urlQ = params.get('q') || '';
+                    if (searchInput) {
+                        searchInput.value = urlQ;
+                    }
+                    if (event.state && Object.prototype.hasOwnProperty.call(event.state, 'panchalFolder')) {
+                        activeFolder = event.state.panchalFolder;
+                    } else if (urlCat && categoryLabels[urlCat]) {
+                        activeFolder = urlCat;
+                    } else {
+                        activeFolder = null;
+                    }
+                    renderCurrentView(false, true);
+                } catch (e) {}
+            });
 
             // Keyboard Shortcuts: '/' focuses search, 'Escape' goes back to folders
             document.addEventListener('keydown', (e) => {
@@ -1824,7 +1847,7 @@
                     const hadQuery = Boolean(searchInput && searchInput.value.trim());
                     if (hadQuery) {
                         if (searchInput) searchInput.value = '';
-                        renderCurrentView(false);
+                        renderCurrentView(false, false);
                     } else if (activeFolder) {
                         closeToFolders();
                         if (searchInput) searchInput.blur();
@@ -1844,7 +1867,7 @@
                 searchInput.value = initialQuery;
             }
 
-            renderCurrentView(false);
+            renderCurrentView(false, false);
         } catch (err) {
             console.error('PanchalTools hub init guard:', err);
         }
