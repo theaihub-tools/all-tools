@@ -1,0 +1,1625 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-MEQE82X4L0"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'G-MEQE82X4L0');
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta http-equiv="X-Frame-Options" content="SAMEORIGIN">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <title>Excel to PDF Converter | Free Online XLSX, XLS & CSV to PDF Tool</title>
+    <meta name="description" content="Convert Excel (.xlsx, .xls) and CSV spreadsheets into clean, paginated PDF documents online for free. Column selector, row range filter, numeric auto-sum row, repeating headers, multi-sheet support, live preview & custom layout in your browser. 100% private client-side tool by Panchal Tools.">
+    <meta name="keywords" content="excel to pdf converter, xlsx to pdf online, xls to pdf free, csv to pdf converter, spreadsheet to pdf, panchal tools">
+    
+    <!-- Open Graph / Social Sharing -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Excel to PDF Converter | Panchal Tools" />
+    <meta property="og:description" content="Convert Excel (.xlsx, .xls) and CSV spreadsheets into clean, paginated PDFs with live table preview, column picker, row filter, auto-sum & custom layout in your browser." />
+    <meta property="og:url" content="https://panchaltools.com/all-tools/pdf-tools/excel-to-pdf.html" />
+    <meta property="og:image" content="https://panchaltools.com/all-tools/excel-to-pdf-banner.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Excel to PDF Converter | Panchal Tools" />
+    <meta name="twitter:description" content="Convert Excel (.xlsx, .xls) and CSV spreadsheets into clean, paginated PDFs with live table preview, column picker, row filter, auto-sum & custom layout in your browser." />
+    <meta name="twitter:image" content="https://panchaltools.com/all-tools/excel-to-pdf-banner.jpg" />
+
+    <!-- SheetJS (XLSX/XLS/CSV Parser) & PDF-Lib -->
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+
+    <style>
+        * { 
+          box-sizing: border-box; 
+          font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+          -webkit-user-select: none;
+          -moz-user-select: none;
+          -ms-user-select: none;
+          user-select: none;
+        }
+
+        input, textarea, select {
+          -webkit-user-select: auto !important;
+          -moz-user-select: auto !important;
+          user-select: auto !important;
+        }
+
+        body { background: #f0f2f5; margin: 0; padding: 20px 10px; color: #2d3748; }
+        html.in-iframe-mode, html.in-iframe-mode body { padding: 8px !important; overflow-x: hidden !important; background: transparent !important; }
+
+        .main-container { max-width: 1040px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; }
+
+        .card { background: #ffffff; max-width: 940px; width: 100%; padding: 24px; border-radius: 14px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); text-align: center; margin-bottom: 30px; }
+        h1 { font-size: 22px; color: #1a202c; margin-top: 0; margin-bottom: 6px; }
+        p.subtitle { color: #4a5568; font-size: 13px; margin-top: 0; margin-bottom: 18px; }
+
+        /* Non-blocking Toast Banner */
+        .toast-banner {
+            display: none;
+            margin-bottom: 14px;
+            padding: 10px 14px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            text-align: left;
+            border: 1px solid transparent;
+        }
+        .toast-banner.info { background: #ebf8ff; color: #2b6cb0; border-color: #bee3f8; }
+        .toast-banner.success { background: #f0fff4; color: #276749; border-color: #9ae6b4; }
+        .toast-banner.error { background: #fff5f5; color: #c53030; border-color: #feb2b2; }
+
+        /* Upload Zone */
+        .upload-box {
+            border: 2px dashed #3182ce;
+            background: #ebf8ff;
+            border-radius: 12px;
+            padding: 24px 16px;
+            cursor: pointer;
+            transition: 0.2s;
+            margin-bottom: 16px;
+        }
+        .upload-box:hover, .upload-box.dragover {
+            background: #bee3f8;
+            border-color: #2b6cb0;
+        }
+        .upload-icon { font-size: 32px; margin-bottom: 6px; }
+        .upload-title { font-size: 15px; font-weight: 700; color: #2b6cb0; }
+        .upload-sub { font-size: 12px; color: #4a5568; margin-top: 4px; }
+
+        /* Sheet & Workbook Bar */
+        .sheet-bar {
+            display: none;
+            background: #f8fafc;
+            border: 1px solid #cbd5e0;
+            border-radius: 10px;
+            padding: 10px 14px;
+            margin-bottom: 14px;
+            text-align: left;
+        }
+        .sheet-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 8px;
+        }
+        .sheet-chip {
+            padding: 5px 11px;
+            border-radius: 16px;
+            font-size: 12px;
+            font-weight: 600;
+            border: 1px solid #cbd5e0;
+            background: #ffffff;
+            color: #2d3748;
+            cursor: pointer;
+            transition: 0.15s;
+        }
+        .sheet-chip.active {
+            background: #3182ce;
+            color: #ffffff;
+            border-color: #3182ce;
+        }
+        .mini-btn {
+            padding: 5px 10px;
+            font-size: 12px;
+            font-weight: 600;
+            border: 1px solid #cbd5e0;
+            background: #ffffff;
+            color: #2d3748;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: 0.15s;
+        }
+        .mini-btn:hover { background: #e2e8f0; }
+        .mini-btn.primary-outline {
+            border-color: #90cdf4;
+            color: #2b6cb0;
+            background: #ebf8ff;
+        }
+
+        /* Settings Grid */
+        .settings-panel {
+            display: none;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 14px;
+            margin-bottom: 14px;
+            text-align: left;
+        }
+        .settings-title {
+            font-size: 13px;
+            font-weight: 700;
+            color: #1a202c;
+            margin-bottom: 10px;
+        }
+        .settings-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+        }
+        @media (max-width: 640px) {
+            .settings-grid { grid-template-columns: 1fr 1fr; }
+        }
+        @media (max-width: 420px) {
+            .settings-grid { grid-template-columns: 1fr; }
+        }
+        .ctrl-group {
+            display: flex;
+            flex-direction: column;
+        }
+        .ctrl-group label {
+            font-size: 11px;
+            font-weight: 700;
+            color: #4a5568;
+            margin-bottom: 4px;
+            text-transform: uppercase;
+        }
+        .ctrl-group select, .ctrl-group input[type="text"], .ctrl-group input[type="number"] {
+            padding: 7px 10px;
+            border: 1px solid #cbd5e0;
+            border-radius: 7px;
+            font-size: 13px;
+            background: #ffffff;
+            color: #1a202c;
+            height: 35px;
+        }
+
+        /* Row Range & Column Picker Strip */
+        .filter-subpanel {
+            margin-top: 12px;
+            padding-top: 10px;
+            border-top: 1px dashed #cbd5e0;
+            font-size: 12px;
+        }
+        .range-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        .range-row input[type="number"] {
+            width: 74px;
+            padding: 5px 8px;
+            border: 1px solid #cbd5e0;
+            border-radius: 6px;
+            font-size: 12px;
+            background: #ffffff;
+        }
+        .col-picker-box {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 6px;
+            max-height: 92px;
+            overflow-y: auto;
+            padding: 6px 8px;
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+        }
+        .col-chk-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 11.5px;
+            font-weight: 600;
+            background: #f8fafc;
+            border: 1px solid #cbd5e0;
+            padding: 3px 8px;
+            border-radius: 12px;
+            cursor: pointer;
+        }
+
+        .checkbox-strip {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-top: 12px;
+            padding-top: 10px;
+            border-top: 1px dashed #cbd5e0;
+            font-size: 12px;
+            color: #2d3748;
+        }
+        .checkbox-strip label {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        /* Live Table Preview */
+        .preview-box {
+            display: none;
+            margin-bottom: 14px;
+            border: 1px solid #cbd5e0;
+            border-radius: 10px;
+            background: #ffffff;
+            padding: 12px;
+            text-align: left;
+        }
+        .preview-meta {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            font-size: 12px;
+            font-weight: 700;
+            color: #334155;
+            margin-bottom: 8px;
+        }
+        .preview-search-row {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 8px;
+            align-items: center;
+        }
+        .preview-search-row input {
+            flex: 1;
+            padding: 6px 10px;
+            border: 1px solid #cbd5e0;
+            border-radius: 6px;
+            font-size: 12px;
+        }
+        .table-scroll {
+            max-height: 270px;
+            overflow: auto;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+        }
+        table.sheet-preview-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 12px;
+        }
+        table.sheet-preview-table th, table.sheet-preview-table td {
+            border: 1px solid #e2e8f0;
+            padding: 6px 8px;
+            text-align: left;
+            white-space: nowrap;
+        }
+        table.sheet-preview-table tr.hdr-row th, table.sheet-preview-table tr.hdr-row td {
+            background: #eff6ff;
+            font-weight: 700;
+            color: #1e3a8a;
+        }
+        table.sheet-preview-table tr.sum-row td {
+            background: #f0fdf4;
+            font-weight: 700;
+            color: #166534;
+        }
+
+        button.btn-calc {
+            width: 100%;
+            background: #3182ce;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 13px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        button.btn-calc:hover { background: #2b6cb0; }
+        button.btn-calc:disabled { background: #a0aec0; cursor: not-allowed; }
+
+        #result {
+            display: none;
+            margin-top: 18px;
+            padding: 16px;
+            background: #ebf8ff;
+            border: 1px solid #bee3f8;
+            border-radius: 10px;
+            text-align: left;
+        }
+        .res-title { font-size: 14px; color: #2b6cb0; font-weight: bold; margin-bottom: 6px; }
+        .res-value { font-size: 13px; color: #2d3748; line-height: 1.5; }
+
+        .btn-download {
+            display: inline-block;
+            width: 100%;
+            text-align: center;
+            background: #38a169;
+            color: #ffffff;
+            text-decoration: none;
+            padding: 12px;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 15px;
+            margin-top: 10px;
+            transition: 0.2s;
+        }
+        .btn-download:hover { background: #2f855a; }
+
+        .seo-text { text-align: left; font-size: 12px; color: #718096; margin-top: 25px; border-top: 1px solid #edf2f7; padding-top: 15px; }
+
+        .content-section { width: 100%; padding: 24px; border-radius: 12px; background: #ffffff; border: 1px solid #e2e8f0; line-height: 1.7; box-shadow: 0 2px 8px rgba(0,0,0,0.04); margin-bottom: 30px; }
+        .content-section h2 { font-size: 1.3rem; margin-top: 0; color: #1a202c; }
+        .content-section h3 { font-size: 1.1rem; margin-top: 22px; color: #2b6cb0; }
+        .content-section ol { padding-left: 20px; }
+        .faq-item { margin-bottom: 15px; }
+        .faq-item strong { color: #2d3748; }
+
+        footer { width: 100%; text-align: center; padding: 25px 15px; border-top: 1px solid #e0e0e0; background-color: #f8f9fa; font-family: Arial, sans-serif; font-size: 14px; line-height: 1.8; }
+
+        /* Social Share Buttons Styles */
+        .social-share-wrap {
+            margin-top: 16px;
+            padding-top: 14px;
+            border-top: 1px solid #edf2f7;
+        }
+        .social-share-title {
+            font-size: 13px;
+            font-weight: 700;
+            color: #4a5568;
+            margin-bottom: 10px;
+            text-align: left;
+        }
+        .social-share-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .share-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 7px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            color: #ffffff;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            transition: opacity 0.2s ease, transform 0.1s ease;
+        }
+        .share-btn:hover {
+            opacity: 0.9;
+            transform: translateY(-1px);
+        }
+        .share-whatsapp { background-color: #25D366; }
+        .share-facebook { background-color: #1877F2; }
+        .share-twitter { background-color: #000000; }
+        .share-telegram { background-color: #229ED9; }
+        .share-linkedin { background-color: #0A66C2; }
+        .share-copy { background-color: #4B5563; }
+
+        /* === iFrame Clean Mode === */
+        .in-iframe-mode body {
+          background: transparent !important;
+          padding: 8px !important;
+          margin: 0 !important;
+        }
+        .in-iframe-mode .main-container {
+          max-width: 100% !important;
+          width: 100% !important;
+        }
+        .in-iframe-mode .card {
+          box-shadow: none !important;
+          border: 1px solid #e2e8f0 !important;
+          max-width: 100% !important;
+          margin-bottom: 0 !important;
+          padding: 16px !important;
+        }
+        .in-iframe-mode .content-section,
+        .in-iframe-mode footer,
+        .in-iframe-mode .container,
+        .in-iframe-mode .social-share-wrap,
+        .in-iframe-mode #auto-embed-generator {
+          display: none !important;
+        }
+    </style>
+</head>
+<body> 
+
+<div class="main-container">
+
+    <div class="card">
+        <h1>Excel to PDF Converter</h1>
+        <p class="subtitle">Convert Excel (.xlsx, .xls) and CSV spreadsheets into clean, paginated PDFs with column picker, row range filter, numeric auto-sum, repeating headers &amp; live preview — 100% private</p>
+
+        <div class="toast-banner" id="toastBanner" role="status"></div>
+
+        <!-- Upload Spreadsheet Box -->
+        <div class="upload-box" id="dropZone" onclick="document.getElementById('excelInput').click()">
+            <div class="upload-icon">📊📄</div>
+            <div class="upload-title" id="uploadTitle">Click or Drag &amp; Drop an Excel (.XLSX, .XLS) or .CSV File Here</div>
+            <div class="upload-sub" id="uploadSub">Instant client-side spreadsheet parsing • Multi-sheet support • Zero server upload</div>
+            <input type="file" id="excelInput" accept=".xlsx,.xls,.csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel,text/csv" style="display:none;">
+        </div>
+
+        <!-- Sheet Selector Bar -->
+        <div class="sheet-bar" id="sheetBar">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;">
+                <strong style="font-size:12px;color:#1e293b;">📑 Worksheets (<span id="sheetCountLabel">0</span>):</strong>
+                <button type="button" class="mini-btn" onclick="document.getElementById('excelInput').click()">Change File</button>
+            </div>
+            <div class="sheet-chips" id="sheetChips"></div>
+        </div>
+
+        <!-- Layout & Export Settings -->
+        <div class="settings-panel" id="settingsPanel">
+            <div class="settings-title">⚙️ PDF Table, Filtering &amp; Page Layout Settings</div>
+            <div class="settings-grid">
+                <div class="ctrl-group">
+                    <label for="sheetExportMode">Sheets to Include</label>
+                    <select id="sheetExportMode">
+                        <option value="active" selected>Active Sheet Only</option>
+                        <option value="all">All Worksheets Combined</option>
+                    </select>
+                </div>
+
+                <div class="ctrl-group">
+                    <label for="pageSizeSelect">Page Size</label>
+                    <select id="pageSizeSelect">
+                        <option value="A4" selected>A4 (210 × 297 mm)</option>
+                        <option value="Letter">Letter (8.5 × 11 in)</option>
+                        <option value="Legal">Legal (8.5 × 14 in)</option>
+                        <option value="A5">A5 (148 × 210 mm)</option>
+                    </select>
+                </div>
+
+                <div class="ctrl-group">
+                    <label for="orientationSelect">Orientation</label>
+                    <select id="orientationSelect">
+                        <option value="landscape" selected>Landscape (Best for Wide Tables)</option>
+                        <option value="portrait">Portrait (Vertical)</option>
+                    </select>
+                </div>
+
+                <div class="ctrl-group">
+                    <label for="marginSelect">Page Margins</label>
+                    <select id="marginSelect">
+                        <option value="24">Narrow (8.5 mm)</option>
+                        <option value="36" selected>Normal (12.7 mm)</option>
+                        <option value="54">Wide (19 mm)</option>
+                    </select>
+                </div>
+
+                <div class="ctrl-group">
+                    <label for="headerTitleInput">Header Title (Optional)</label>
+                    <input type="text" id="headerTitleInput" placeholder="e.g. Monthly Sales Report">
+                </div>
+
+                <div class="ctrl-group">
+                    <label for="watermarkInput">Watermark (Optional)</label>
+                    <input type="text" id="watermarkInput" placeholder="e.g. INTERNAL / DRAFT">
+                </div>
+
+                <div class="ctrl-group">
+                    <label for="outputPdfName">Output PDF File Name</label>
+                    <input type="text" id="outputPdfName" value="spreadsheet-export" placeholder="spreadsheet-export">
+                </div>
+            </div>
+
+            <!-- Row Range & Column Selection Subpanel -->
+            <div class="filter-subpanel">
+                <div class="range-row">
+                    <strong>📏 Data Row Range:</strong>
+                    <span>From</span>
+                    <input type="number" id="rowFromInput" min="1" value="1" onchange="syncSheetView()">
+                    <span>To</span>
+                    <input type="number" id="rowToInput" min="1" value="1" onchange="syncSheetView()">
+                    <button type="button" class="mini-btn" onclick="resetRowRangeToFull()">All Rows</button>
+                </div>
+
+                <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;">
+                    <strong>🧩 Select Columns to Include:</strong>
+                    <div style="display:flex;gap:6px;">
+                        <button type="button" class="mini-btn primary-outline" onclick="toggleAllColumns(true)">Select All</button>
+                        <button type="button" class="mini-btn" onclick="toggleAllColumns(false)">Unselect All</button>
+                    </div>
+                </div>
+                <div class="col-picker-box" id="columnPickerBox"></div>
+            </div>
+
+            <div class="checkbox-strip">
+                <label>
+                    <input type="checkbox" id="highlightHeaderRowCheck" checked onchange="syncSheetView()">
+                    <span>First Row as Header</span>
+                </label>
+                <label>
+                    <input type="checkbox" id="repeatHeaderEachPageCheck" checked>
+                    <span>Repeat Header on Every Page</span>
+                </label>
+                <label>
+                    <input type="checkbox" id="autoSumNumericCheck" onchange="syncSheetView()">
+                    <span>Add Auto-Sum Totals Row</span>
+                </label>
+                <label>
+                    <input type="checkbox" id="drawGridlinesCheck" checked>
+                    <span>Draw Cell Gridlines</span>
+                </label>
+                <label>
+                    <input type="checkbox" id="pageNumbersCheck" checked>
+                    <span>Page Numbers (Page X of Y)</span>
+                </label>
+                <label>
+                    <input type="checkbox" id="footerDateCheck">
+                    <span>Footer Date Stamp</span>
+                </label>
+            </div>
+        </div>
+
+        <!-- Live Sheet Data Preview -->
+        <div class="preview-box" id="previewBox">
+            <div class="preview-meta">
+                <span id="previewSheetTitle">Sheet Preview</span>
+                <span id="previewRowColStats" style="color:#2563eb;">0 rows × 0 cols</span>
+            </div>
+            <div class="preview-search-row">
+                <input type="text" id="tableSearchInput" placeholder="Filter preview rows by keyword..." oninput="syncSheetView()">
+                <button type="button" class="mini-btn" onclick="document.getElementById('tableSearchInput').value=''; syncSheetView();">Clear Filter</button>
+            </div>
+            <div class="table-scroll">
+                <table class="sheet-preview-table" id="sheetPreviewTable"></table>
+            </div>
+        </div>
+
+        <button type="button" class="btn-calc" id="convertExcelBtn" style="display:none;" onclick="convertSpreadsheetToPdf()">📄 Convert Spreadsheet to PDF</button>
+
+        <!-- Output Result -->
+        <div id="result">
+            <div class="res-title">✅ Spreadsheet PDF Generated Successfully!</div>
+            <div class="res-value" id="excelResultDesc">Your Excel/CSV table has been converted into a formatted PDF.</div>
+            <a id="downloadExcelPdfBtn" class="btn-download" href="#" download="spreadsheet-export.pdf">⬇️ Download PDF Document</a>
+        </div>
+
+        <!-- Comprehensive Social Share Buttons -->
+        <div class="social-share-wrap" id="socialShareSection">
+            <div class="social-share-title">🔗 Share this tool:</div>
+            <div class="social-share-buttons">
+                <a href="#" class="share-btn share-whatsapp" onclick="shareToPlatform('whatsapp'); return false;">💬 WhatsApp</a>
+                <a href="#" class="share-btn share-facebook" onclick="shareToPlatform('facebook'); return false;">📘 Facebook</a>
+                <a href="#" class="share-btn share-twitter" onclick="shareToPlatform('twitter'); return false;">✖ Twitter / X</a>
+                <a href="#" class="share-btn share-telegram" onclick="shareToPlatform('telegram'); return false;">✈ Telegram</a>
+                <a href="#" class="share-btn share-linkedin" onclick="shareToPlatform('linkedin'); return false;">💼 LinkedIn</a>
+                <button class="share-btn share-copy" onclick="copyPageLink(this);">📋 Copy Link</button>
+            </div>
+        </div>
+
+        <div class="seo-text">
+            <strong>Key Features:</strong>
+            <ul>
+                <li>Supports <code>.xlsx</code>, <code>.xls</code>, and <code>.csv</code> files with multi-sheet switching, column picker &amp; row range filter</li>
+                <li>Optional numeric auto-sum totals row, repeating headers on every page, live search &amp; Hindi/Unicode support</li>
+                <li>Customizable A4, Letter, Legal &amp; A5 page sizes, landscape/portrait orientation, watermarks &amp; page numbering</li>
+                <li>100% client-side execution — strict filename sanitization &amp; zero server file upload</li>
+            </ul>
+        </div>
+
+        <!-- Automatic "Copy Embed Code" Box -->
+        <div id="auto-embed-generator"></div>
+    </div> 
+
+    <!-- SEO Content Section -->
+    <section class="content-section">
+        <h2>Excel to PDF Converter — Panchal Tools</h2>
+        <p>The free Excel to PDF Converter by Panchal Tools converts <code>.xlsx</code>, <code>.xls</code>, and <code>.csv</code> spreadsheets into clean, paginated PDF documents directly inside your browser. Pick specific columns, filter row ranges, add numeric auto-sum totals, repeat table headers across pages, preview live, and download your PDF with zero server uploads.</p>
+        
+        <h3>How to Convert Excel or CSV to PDF Online</h3>
+        <ol>
+            <li><strong>Upload Spreadsheet:</strong> Click the upload box or drag and drop an <code>.xlsx</code>, <code>.xls</code>, or <code>.csv</code> file.</li>
+            <li><strong>Pick Columns, Rows &amp; Layout:</strong> Select desired columns, row range, auto-sum row, repeating headers, paper size, and orientation.</li>
+            <li><strong>Generate &amp; Download PDF:</strong> Click "Convert Spreadsheet to PDF" and download your formatted PDF immediately.</li>
+        </ol>
+
+        <h3>Frequently Asked Questions (FAQs)</h3>
+        
+        <div class="faq-item">
+            <p><strong>1. Are my Excel or CSV files uploaded to any server?</strong><br>
+            No. Spreadsheet parsing and PDF generation run 100% locally inside your web browser.</p>
+        </div>
+
+        <div class="faq-item">
+            <p><strong>2. Can I export only specific columns or a specific row range?</strong><br>
+            Yes! Use the column checkboxes to include/exclude columns and set From/To row numbers to export an exact slice.</p>
+        </div>
+
+        <div class="faq-item">
+            <p><strong>3. How does the Auto-Sum Totals Row work?</strong><br>
+            When enabled, numeric columns are summed automatically and appended as a highlighted totals row at the bottom of the table.</p>
+        </div>
+
+        <div class="faq-item">
+            <p><strong>4. Does it support Hindi or other Unicode characters in cells?</strong><br>
+            Yes! When non-Latin Unicode text is detected in cells, headers, or watermarks, the converter renders crisp Unicode PDF pages automatically.</p>
+        </div>
+
+        <div class="faq-item">
+            <p><strong>5. Is this Excel to PDF Converter free?</strong><br>
+            Yes, it is free to use on Panchal Tools with no watermarks or registration required.</p>
+        </div>
+    </section>
+
+</div>
+
+<footer style="text-align: center; padding: 25px 15px; border-top: 1px solid #e0e0e0; margin-top: 30px; background-color: #f8f9fa; font-family: Arial, sans-serif; font-size: 14px; line-height: 1.8;">
+    <p style="margin: 0 0 10px 0; color: #555;">
+        &copy; 2026 <strong>Panchal Tools</strong>. All rights reserved.
+    </p>
+    <p style="margin: 0;">
+        <a href="../index.html" style="color: #007bff; text-decoration: none; margin: 0 8px;">Home</a> | 
+        <a href="../about.html" style="color: #007bff; text-decoration: none; margin: 0 8px;">About Us</a> | 
+        <a href="../contact.html" style="color: #007bff; text-decoration: none; margin: 0 8px;">Contact Us</a> | 
+        <a href="../privacy-policy.html" style="color: #007bff; text-decoration: none; margin: 0 8px;">Privacy Policy</a> | 
+        <a href="../terms.html" style="color: #007bff; text-decoration: none; margin: 0 8px;">Terms &amp; Conditions</a>
+    </p>
+</footer>
+
+<script>
+    (function() {
+        'use strict';
+
+        // Store parsed sheets: [ { name, rows: [ [cellStr, ...] ], selectedCols: Set<number> } ]
+        let parsedSheets = [];
+        let activeSheetIdx = 0;
+        let originalBaseName = 'spreadsheet-export';
+        let lastBlobUrl = null;
+
+        const dropZone = document.getElementById('dropZone');
+        const excelInput = document.getElementById('excelInput');
+
+        dropZone.addEventListener('dragover', (e) => {
+            if (e.cancelable) e.preventDefault();
+            dropZone.classList.add('dragover');
+        });
+        dropZone.addEventListener('dragleave', () => dropZone.classList.remove('dragover'));
+        dropZone.addEventListener('drop', (e) => {
+            if (e.cancelable) e.preventDefault();
+            dropZone.classList.remove('dragover');
+            if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length) {
+                handleSpreadsheetFile(e.dataTransfer.files[0]);
+            }
+        });
+
+        excelInput.addEventListener('change', (e) => {
+            if (e.target.files && e.target.files.length) {
+                handleSpreadsheetFile(e.target.files[0]);
+                excelInput.value = '';
+            }
+        });
+
+        function showToast(msg, type = 'info') {
+            const el = document.getElementById('toastBanner');
+            if (!el) return;
+            el.textContent = String(msg || '');
+            el.className = `toast-banner ${type}`;
+            el.style.display = 'block';
+            clearTimeout(showToast._t);
+            showToast._t = setTimeout(() => { el.style.display = 'none'; }, 3800);
+        }
+
+        function sanitizeFileName(rawName, fallback = 'spreadsheet-export') {
+            const cleaned = String(rawName || '')
+                .replace(/\.(pdf|xlsx|xls|csv)$/i, '')
+                .replace(/[\\/:*?"<>|]/g, '_')
+                .replace(/\.\./g, '_')
+                .replace(/[^a-zA-Z0-9._-]/g, '_')
+                .replace(/^_+|_+$/g, '');
+            return cleaned || fallback;
+        }
+
+        function normalizeSheetMatrix(rawAoA) {
+            if (!Array.isArray(rawAoA) || !rawAoA.length) return [];
+            const maxCols = rawAoA.reduce((m, r) => Math.max(m, Array.isArray(r) ? r.length : 0), 0);
+            if (maxCols === 0) return [];
+            const cappedCols = Math.min(maxCols, 30);
+
+            return rawAoA.map(row => {
+                const out = [];
+                for (let c = 0; c < cappedCols; c++) {
+                    const v = Array.isArray(row) ? row[c] : '';
+                    if (v === null || v === undefined) {
+                        out.push('');
+                    } else if (v instanceof Date) {
+                        out.push(v.toLocaleDateString('en-GB'));
+                    } else {
+                        out.push(String(v).replace(/\r\n/g, '\n').trim());
+                    }
+                }
+                return out;
+            }).filter(r => r.some(cell => cell.length > 0));
+        }
+
+        function getMaxColCount(sheet) {
+            if (!sheet || !sheet.rows.length) return 0;
+            return sheet.rows.reduce((m, r) => Math.max(m, r.length), 0);
+        }
+
+        async function handleSpreadsheetFile(file) {
+            if (!file) return;
+            const validExt = /\.(xlsx|xls|csv)$/i.test(file.name);
+            if (!validExt && !/spreadsheet|excel|csv/i.test(file.type)) {
+                showToast('Please select a valid .xlsx, .xls, or .csv file.', 'error');
+                return;
+            }
+            if (file.size === 0) {
+                showToast('Selected file is empty (0 bytes).', 'error');
+                return;
+            }
+            if (file.size > 25 * 1024 * 1024) {
+                showToast('Spreadsheet exceeds 25 MB client-side limit.', 'error');
+                return;
+            }
+
+            try {
+                if (!window.XLSX) {
+                    showToast('Spreadsheet parser library not loaded.', 'error');
+                    return;
+                }
+
+                const buf = await file.arrayBuffer();
+                const workbook = XLSX.read(buf, { type: 'array', cellDates: true });
+                const sheetNames = workbook.SheetNames || [];
+                if (!sheetNames.length) {
+                    showToast('No worksheets found in this file.', 'error');
+                    return;
+                }
+
+                const sheets = [];
+                for (const sName of sheetNames) {
+                    const ws = workbook.Sheets[sName];
+                    const aoa = XLSX.utils.sheet_to_json(ws, { header: 1, raw: false, defval: '' });
+                    const rows = normalizeSheetMatrix(aoa);
+                    if (rows.length) {
+                        const colTotal = rows.reduce((m, r) => Math.max(m, r.length), 0);
+                        const selectedCols = new Set();
+                        for (let c = 0; c < colTotal; c++) selectedCols.add(c);
+                        sheets.push({ name: String(sName), rows, selectedCols });
+                    }
+                }
+
+                if (!sheets.length) {
+                    showToast('All worksheets in this file are empty.', 'error');
+                    return;
+                }
+
+                parsedSheets = sheets;
+                activeSheetIdx = 0;
+                originalBaseName = sanitizeFileName(file.name, 'spreadsheet-export');
+                document.getElementById('outputPdfName').value = originalBaseName;
+
+                document.getElementById('uploadTitle').textContent = '📊 ' + file.name;
+                document.getElementById('uploadSub').textContent = `${parsedSheets.length} Sheet(s) • ${(file.size / 1024).toFixed(1)} KB • Ready`;
+
+                renderSheetChips();
+                configureActiveSheetControls();
+                document.getElementById('sheetBar').style.display = 'block';
+                document.getElementById('settingsPanel').style.display = 'block';
+                document.getElementById('previewBox').style.display = 'block';
+                document.getElementById('convertExcelBtn').style.display = 'block';
+                document.getElementById('result').style.display = 'none';
+
+                syncSheetView();
+                showToast(`Loaded ${parsedSheets.length} worksheet(s) locally.`, 'success');
+                notifyIframeHeight();
+            } catch (err) {
+                console.error(err);
+                showToast('Unable to parse spreadsheet. File may be corrupted or password-locked.', 'error');
+            }
+        }
+
+        function configureActiveSheetControls() {
+            const sh = parsedSheets[activeSheetIdx];
+            if (!sh) return;
+
+            const fromInp = document.getElementById('rowFromInput');
+            const toInp = document.getElementById('rowToInput');
+            fromInp.min = '1';
+            fromInp.max = String(sh.rows.length);
+            fromInp.value = '1';
+            toInp.min = '1';
+            toInp.max = String(sh.rows.length);
+            toInp.value = String(sh.rows.length);
+
+            renderColumnPicker();
+        }
+
+        function resetRowRangeToFull() {
+            const sh = parsedSheets[activeSheetIdx];
+            if (!sh) return;
+            document.getElementById('rowFromInput').value = '1';
+            document.getElementById('rowToInput').value = String(sh.rows.length);
+            syncSheetView();
+        }
+
+        function renderColumnPicker() {
+            const sh = parsedSheets[activeSheetIdx];
+            const box = document.getElementById('columnPickerBox');
+            box.innerHTML = '';
+            if (!sh) return;
+
+            const totalCols = getMaxColCount(sh);
+            const firstRow = sh.rows[0] || [];
+
+            for (let c = 0; c < totalCols; c++) {
+                const lbl = document.createElement('label');
+                lbl.className = 'col-chk-label';
+
+                const chk = document.createElement('input');
+                chk.type = 'checkbox';
+                chk.checked = sh.selectedCols.has(c);
+                chk.onchange = () => {
+                    if (chk.checked) sh.selectedCols.add(c);
+                    else sh.selectedCols.delete(c);
+                    syncSheetView();
+                };
+
+                const colName = firstRow[c] ? `${c + 1}. ${firstRow[c].slice(0, 18)}` : `Col ${c + 1}`;
+                const sp = document.createElement('span');
+                sp.textContent = colName;
+
+                lbl.appendChild(chk);
+                lbl.appendChild(sp);
+                box.appendChild(lbl);
+            }
+        }
+
+        function toggleAllColumns(selectAll) {
+            const sh = parsedSheets[activeSheetIdx];
+            if (!sh) return;
+            const totalCols = getMaxColCount(sh);
+            sh.selectedCols.clear();
+            if (selectAll) {
+                for (let c = 0; c < totalCols; c++) sh.selectedCols.add(c);
+            } else if (totalCols > 0) {
+                sh.selectedCols.add(0);
+            }
+            renderColumnPicker();
+            syncSheetView();
+        }
+
+        function getProcessedRowsForSheet(sh, applyRowFilter = true, applySearchFilter = true) {
+            if (!sh || !sh.rows.length) return [];
+            const totalCols = getMaxColCount(sh);
+            const activeColIndices = [];
+            for (let c = 0; c < totalCols; c++) {
+                if (sh.selectedCols.has(c)) activeColIndices.push(c);
+            }
+            const colsToUse = activeColIndices.length ? activeColIndices : (totalCols > 0 ? [0] : []);
+
+            const highlightHdr = document.getElementById('highlightHeaderRowCheck').checked;
+            let startIdx = 0;
+            let endIdx = sh.rows.length - 1;
+
+            if (applyRowFilter) {
+                let fRow = parseInt(document.getElementById('rowFromInput').value, 10);
+                let tRow = parseInt(document.getElementById('rowToInput').value, 10);
+                if (isNaN(fRow)) fRow = 1;
+                if (isNaN(tRow)) tRow = sh.rows.length;
+                fRow = Math.max(1, Math.min(sh.rows.length, fRow));
+                tRow = Math.max(1, Math.min(sh.rows.length, tRow));
+                if (fRow > tRow) {
+                    const tmp = fRow; fRow = tRow; tRow = tmp;
+                }
+                startIdx = fRow - 1;
+                endIdx = tRow - 1;
+            }
+
+            const query = applySearchFilter ? (document.getElementById('tableSearchInput').value || '').trim().toLowerCase() : '';
+            const outRows = [];
+
+            if (highlightHdr && sh.rows.length > 0) {
+                outRows.push({
+                    isHeader: true,
+                    cells: colsToUse.map(c => sh.rows[0][c] ?? '')
+                });
+            }
+
+            const loopStart = (highlightHdr && startIdx === 0) ? 1 : startIdx;
+            for (let r = loopStart; r <= endIdx; r++) {
+                const proj = colsToUse.map(c => sh.rows[r][c] ?? '');
+                if (query && !proj.some(val => String(val).toLowerCase().includes(query))) {
+                    continue;
+                }
+                outRows.push({ isHeader: false, cells: proj });
+            }
+
+            if (document.getElementById('autoSumNumericCheck').checked && outRows.length > 0) {
+                const dataRowsOnly = outRows.filter(x => !x.isHeader);
+                if (dataRowsOnly.length > 0) {
+                    const sumCells = colsToUse.map((_, colPos) => {
+                        let sum = 0;
+                        let numericCount = 0;
+                        for (const dr of dataRowsOnly) {
+                            const rawCell = String(dr.cells[colPos] ?? '').replace(/[,₹$€£\s]/g, '');
+                            if (rawCell !== '' && !isNaN(Number(rawCell)) && isFinite(Number(rawCell))) {
+                                sum += Number(rawCell);
+                                numericCount++;
+                            }
+                        }
+                        if (colPos === 0 && numericCount === 0) return 'TOTAL';
+                        if (numericCount > 0) {
+                            return Number.isInteger(sum) ? String(sum) : sum.toFixed(2);
+                        }
+                        return '';
+                    });
+                    if (sumCells.some(x => x !== '')) {
+                        outRows.push({ isHeader: false, isTotal: true, cells: sumCells });
+                    }
+                }
+            }
+
+            return outRows;
+        }
+
+        function renderSheetChips() {
+            const chips = document.getElementById('sheetChips');
+            document.getElementById('sheetCountLabel').textContent = String(parsedSheets.length);
+            chips.innerHTML = '';
+
+            parsedSheets.forEach((sh, idx) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'sheet-chip' + (idx === activeSheetIdx ? ' active' : '');
+                btn.textContent = `${sh.name} (${sh.rows.length} rows)`;
+                btn.onclick = () => {
+                    activeSheetIdx = idx;
+                    renderSheetChips();
+                    configureActiveSheetControls();
+                    syncSheetView();
+                };
+                chips.appendChild(btn);
+            });
+        }
+
+        function syncSheetView() {
+            const sh = parsedSheets[activeSheetIdx];
+            const table = document.getElementById('sheetPreviewTable');
+            if (!sh || !sh.rows.length) {
+                table.innerHTML = '';
+                return;
+            }
+
+            const processed = getProcessedRowsForSheet(sh, true, true);
+            const totalCols = processed.length ? processed[0].cells.length : 0;
+
+            document.getElementById('previewSheetTitle').textContent = `Preview: ${sh.name}`;
+            document.getElementById('previewRowColStats').textContent = `${processed.length} rows × ${totalCols} cols (showing up to 60 rows)`;
+
+            table.innerHTML = '';
+            processed.slice(0, 60).forEach(rObj => {
+                const tr = document.createElement('tr');
+                if (rObj.isHeader) tr.className = 'hdr-row';
+                if (rObj.isTotal) tr.className = 'sum-row';
+
+                rObj.cells.forEach(val => {
+                    const tag = rObj.isHeader ? 'th' : 'td';
+                    const cellEl = document.createElement(tag);
+                    cellEl.textContent = val ?? '';
+                    tr.appendChild(cellEl);
+                });
+                table.appendChild(tr);
+            });
+        }
+
+        function getPageDimsPt(sizeKey, orientation) {
+            const map = {
+                A4: [595.28, 841.89],
+                Letter: [612.0, 792.0],
+                Legal: [612.0, 1008.0],
+                A5: [419.53, 595.28]
+            };
+            let [w, h] = map[sizeKey] || map.A4;
+            if (orientation === 'landscape') [w, h] = [h, w];
+            return { width: w, height: h };
+        }
+
+        function wrapCellLines(text, maxColW, measureFn) {
+            const clean = String(text || '').replace(/\s+/g, ' ').trim();
+            if (!clean) return [''];
+            const words = clean.split(' ');
+            const lines = [];
+            let cur = '';
+
+            for (const w of words) {
+                const cand = cur ? (cur + ' ' + w) : w;
+                if (measureFn(cand) <= maxColW) {
+                    cur = cand;
+                } else {
+                    if (cur) lines.push(cur);
+                    cur = w;
+                    while (measureFn(cur) > maxColW && cur.length > 1) {
+                        let cut = cur.length - 1;
+                        while (cut > 1 && measureFn(cur.slice(0, cut)) > maxColW) cut--;
+                        lines.push(cur.slice(0, cut));
+                        cur = cur.slice(cut);
+                    }
+                }
+            }
+            if (cur) lines.push(cur);
+            return lines.length ? lines : [''];
+        }
+
+        function hasUnicodeCells(sheetsWithRows, headerTitle, watermarkText) {
+            let sample = headerTitle + ' ' + watermarkText;
+            for (const entry of sheetsWithRows) {
+                sample += ' ' + entry.name;
+                for (let r = 0; r < Math.min(entry.rows.length, 200); r++) {
+                    sample += ' ' + entry.rows[r].cells.join(' ');
+                }
+            }
+            return /[^\x09\x0A\x0D\x20-\x7E\xA0-\xFF]/.test(sample);
+        }
+
+        async function buildSpreadsheetPdf(sheetsWithRows, opts) {
+            const { PDFDocument, StandardFonts, rgb, degrees } = PDFLib;
+            const pdfDoc = await PDFDocument.create();
+            pdfDoc.setCreator('Panchal Tools Excel to PDF Converter');
+            pdfDoc.setProducer('Panchal Tools Client Engine');
+            if (opts.headerTitle) pdfDoc.setTitle(opts.headerTitle);
+
+            const { width: pageW, height: pageH } = getPageDimsPt(opts.pageSize, opts.orientation);
+            const margin = opts.margin;
+            const usableW = Math.max(120, pageW - margin * 2);
+            const topInset = opts.headerTitle ? margin + 22 : margin;
+            const bottomInset = (opts.pageNumbers || opts.footerDate) ? margin + 20 : margin;
+            const usableH = Math.max(90, pageH - topInset - bottomInset);
+            const todayStr = new Date().toLocaleDateString('en-GB');
+
+            const useUnicode = hasUnicodeCells(sheetsWithRows, opts.headerTitle, opts.watermarkText);
+            const fontSize = 8.5;
+            const lineH = fontSize * 1.32;
+            const cellPadX = 4;
+            const cellPadY = 3.5;
+
+            if (!useUnicode) {
+                const bodyFont = await pdfDoc.embedFont(StandardFonts.Helvetica);
+                const boldFont = await pdfDoc.embedFont(StandardFonts.HelveticaBold);
+
+                const pageSpecs = [];
+
+                for (const entry of sheetsWithRows) {
+                    const colCount = Math.max(1, entry.rows.reduce((m, r) => Math.max(m, r.cells.length), 0));
+                    const colW = usableW / colCount;
+                    const innerW = Math.max(18, colW - cellPadX * 2);
+
+                    const repeatHeaderObj = (opts.repeatHeader && entry.rows.length > 0 && entry.rows[0].isHeader)
+                        ? entry.rows[0]
+                        : null;
+
+                    let repeatedHeaderBlock = null;
+                    if (repeatHeaderObj) {
+                        let maxL = 1;
+                        const cLines = [];
+                        for (let c = 0; c < colCount; c++) {
+                            const wLines = wrapCellLines(repeatHeaderObj.cells[c] || '', innerW, s => boldFont.widthOfTextAtSize(s, fontSize));
+                            maxL = Math.max(maxL, wLines.length);
+                            cLines.push(wLines);
+                        }
+                        repeatedHeaderBlock = { isHdr: true, colLines: cLines, rowH: maxL * lineH + cellPadY * 2 };
+                    }
+
+                    let currentPageRows = [];
+                    let usedH = 18;
+                    if (repeatedHeaderBlock) {
+                        currentPageRows.push(repeatedHeaderBlock);
+                        usedH += repeatedHeaderBlock.rowH;
+                    }
+
+                    for (let rIdx = 0; rIdx < entry.rows.length; rIdx++) {
+                        const rObj = entry.rows[rIdx];
+                        if (rIdx === 0 && repeatedHeaderBlock) continue;
+
+                        const isHdr = !!rObj.isHeader;
+                        const isTotal = !!rObj.isTotal;
+                        const fnt = (isHdr || isTotal) ? boldFont : bodyFont;
+                        let maxLinesInRow = 1;
+                        const colLines = [];
+
+                        for (let cIdx = 0; cIdx < colCount; cIdx++) {
+                            const wrapped = wrapCellLines(rObj.cells[cIdx] || '', innerW, s => fnt.widthOfTextAtSize(s, fontSize));
+                            maxLinesInRow = Math.max(maxLinesInRow, wrapped.length);
+                            colLines.push(wrapped);
+                        }
+
+                        const rowH = maxLinesInRow * lineH + cellPadY * 2;
+                        const minRowsBeforeBreak = repeatedHeaderBlock ? 2 : 1;
+                        if (usedH + rowH > usableH && currentPageRows.length >= minRowsBeforeBreak) {
+                            pageSpecs.push({ sheetName: entry.name, colCount, colW, rows: currentPageRows });
+                            currentPageRows = repeatedHeaderBlock ? [repeatedHeaderBlock] : [];
+                            usedH = 18 + (repeatedHeaderBlock ? repeatedHeaderBlock.rowH : 0);
+                        }
+
+                        currentPageRows.push({ isHdr, isTotal, colLines, rowH });
+                        usedH += rowH;
+                    }
+
+                    if (currentPageRows.length > 0) {
+                        pageSpecs.push({ sheetName: entry.name, colCount, colW, rows: currentPageRows });
+                    }
+                }
+
+                const totalPages = Math.max(1, pageSpecs.length);
+                for (let p = 0; p < totalPages; p++) {
+                    const page = pdfDoc.addPage([pageW, pageH]);
+                    const spec = pageSpecs[p];
+
+                    if (opts.watermarkText) {
+                        page.drawText(opts.watermarkText, {
+                            x: pageW * 0.24,
+                            y: pageH * 0.44,
+                            size: Math.min(40, Math.max(20, pageW * 0.06)),
+                            font: boldFont,
+                            color: rgb(0.75, 0.78, 0.82),
+                            opacity: 0.22,
+                            rotate: degrees(32)
+                        });
+                    }
+
+                    if (opts.headerTitle) {
+                        page.drawText(opts.headerTitle, {
+                            x: margin,
+                            y: pageH - margin - 6,
+                            size: 9.5,
+                            font: boldFont,
+                            color: rgb(0.42, 0.47, 0.54)
+                        });
+                    }
+
+                    if (spec) {
+                        page.drawText(`Worksheet: ${spec.sheetName}`, {
+                            x: margin,
+                            y: pageH - topInset - 8,
+                            size: 9.5,
+                            font: boldFont,
+                            color: rgb(0.15, 0.28, 0.55)
+                        });
+
+                        let curTopY = pageH - topInset - 18;
+                        for (const rBlock of spec.rows) {
+                            const bottomY = curTopY - rBlock.rowH;
+
+                            if (rBlock.isHdr) {
+                                page.drawRectangle({
+                                    x: margin,
+                                    y: bottomY,
+                                    width: usableW,
+                                    height: rBlock.rowH,
+                                    color: rgb(0.92, 0.95, 0.99)
+                                });
+                            } else if (rBlock.isTotal) {
+                                page.drawRectangle({
+                                    x: margin,
+                                    y: bottomY,
+                                    width: usableW,
+                                    height: rBlock.rowH,
+                                    color: rgb(0.94, 0.99, 0.95)
+                                });
+                            }
+
+                            for (let cIdx = 0; cIdx < spec.colCount; cIdx++) {
+                                const cellX = margin + cIdx * spec.colW;
+                                if (opts.drawGridlines) {
+                                    page.drawRectangle({
+                                        x: cellX,
+                                        y: bottomY,
+                                        width: spec.colW,
+                                        height: rBlock.rowH,
+                                        borderColor: rgb(0.78, 0.82, 0.88),
+                                        borderWidth: 0.5
+                                    });
+                                }
+
+                                const lines = rBlock.colLines[cIdx] || [''];
+                                let textY = curTopY - cellPadY - fontSize;
+                                const fnt = (rBlock.isHdr || rBlock.isTotal) ? boldFont : bodyFont;
+                                for (const ln of lines) {
+                                    if (ln) {
+                                        page.drawText(ln, {
+                                            x: cellX + cellPadX,
+                                            y: textY,
+                                            size: fontSize,
+                                            font: fnt,
+                                            color: rBlock.isTotal ? rgb(0.09, 0.38, 0.19) : rgb(0.1, 0.14, 0.2)
+                                        });
+                                    }
+                                    textY -= lineH;
+                                }
+                            }
+                            curTopY = bottomY;
+                        }
+                    }
+
+                    if (opts.footerDate) {
+                        page.drawText(todayStr, { x: margin, y: margin * 0.78, size: 8.5, font: bodyFont, color: rgb(0.45, 0.5, 0.56) });
+                    }
+                    if (opts.pageNumbers) {
+                        const lbl = `Page ${p + 1} of ${totalPages}`;
+                        const wLbl = bodyFont.widthOfTextAtSize(lbl, 8.5);
+                        page.drawText(lbl, { x: pageW - margin - wLbl, y: margin * 0.78, size: 8.5, font: bodyFont, color: rgb(0.45, 0.5, 0.56) });
+                    }
+                }
+
+                const bytes = await pdfDoc.save();
+                return { bytes, totalPages };
+            }
+
+            // High-DPI Unicode / Hindi Smart Canvas Grid Renderer
+            const mCanvas = document.createElement('canvas');
+            const mCtx = mCanvas.getContext('2d');
+            const cssFont = '"Segoe UI", "Noto Sans Devanagari", Arial, sans-serif';
+            mCtx.font = `${fontSize}px ${cssFont}`;
+
+            const pageSpecs = [];
+            for (const entry of sheetsWithRows) {
+                const colCount = Math.max(1, entry.rows.reduce((m, r) => Math.max(m, r.cells.length), 0));
+                const colW = usableW / colCount;
+                const innerW = Math.max(18, colW - cellPadX * 2);
+
+                const repeatHeaderObj = (opts.repeatHeader && entry.rows.length > 0 && entry.rows[0].isHeader)
+                    ? entry.rows[0]
+                    : null;
+
+                let repeatedHeaderBlock = null;
+                if (repeatHeaderObj) {
+                    let maxL = 1;
+                    const cLines = [];
+                    for (let c = 0; c < colCount; c++) {
+                        const wLines = wrapCellLines(repeatHeaderObj.cells[c] || '', innerW, s => mCtx.measureText(s).width);
+                        maxL = Math.max(maxL, wLines.length);
+                        cLines.push(wLines);
+                    }
+                    repeatedHeaderBlock = { isHdr: true, colLines: cLines, rowH: maxL * lineH + cellPadY * 2 };
+                }
+
+                let currentPageRows = [];
+                let usedH = 18;
+                if (repeatedHeaderBlock) {
+                    currentPageRows.push(repeatedHeaderBlock);
+                    usedH += repeatedHeaderBlock.rowH;
+                }
+
+                for (let rIdx = 0; rIdx < entry.rows.length; rIdx++) {
+                    const rObj = entry.rows[rIdx];
+                    if (rIdx === 0 && repeatedHeaderBlock) continue;
+
+                    const isHdr = !!rObj.isHeader;
+                    const isTotal = !!rObj.isTotal;
+                    let maxLinesInRow = 1;
+                    const colLines = [];
+
+                    for (let cIdx = 0; cIdx < colCount; cIdx++) {
+                        const wrapped = wrapCellLines(rObj.cells[cIdx] || '', innerW, s => mCtx.measureText(s).width);
+                        maxLinesInRow = Math.max(maxLinesInRow, wrapped.length);
+                        colLines.push(wrapped);
+                    }
+
+                    const rowH = maxLinesInRow * lineH + cellPadY * 2;
+                    const minRowsBeforeBreak = repeatedHeaderBlock ? 2 : 1;
+                    if (usedH + rowH > usableH && currentPageRows.length >= minRowsBeforeBreak) {
+                        pageSpecs.push({ sheetName: entry.name, colCount, colW, rows: currentPageRows });
+                        currentPageRows = repeatedHeaderBlock ? [repeatedHeaderBlock] : [];
+                        usedH = 18 + (repeatedHeaderBlock ? repeatedHeaderBlock.rowH : 0);
+                    }
+
+                    currentPageRows.push({ isHdr, isTotal, colLines, rowH });
+                    usedH += rowH;
+                }
+
+                if (currentPageRows.length > 0) {
+                    pageSpecs.push({ sheetName: entry.name, colCount, colW, rows: currentPageRows });
+                }
+            }
+
+            const totalPages = Math.max(1, pageSpecs.length);
+            const scale = totalPages > 30 ? 1.4 : 1.7;
+
+            for (let p = 0; p < totalPages; p++) {
+                const spec = pageSpecs[p];
+                const c = document.createElement('canvas');
+                c.width = Math.round(pageW * scale);
+                c.height = Math.round(pageH * scale);
+                const ctx = c.getContext('2d');
+                ctx.setTransform(scale, 0, 0, scale, 0, 0);
+                ctx.fillStyle = '#ffffff';
+                ctx.fillRect(0, 0, pageW, pageH);
+
+                if (opts.watermarkText) {
+                    ctx.save();
+                    ctx.globalAlpha = 0.13;
+                    ctx.fillStyle = '#64748b';
+                    ctx.font = `bold 36px ${cssFont}`;
+                    ctx.textAlign = 'center';
+                    ctx.textBaseline = 'middle';
+                    ctx.translate(pageW / 2, pageH / 2);
+                    ctx.rotate(-32 * Math.PI / 180);
+                    ctx.fillText(opts.watermarkText, 0, 0);
+                    ctx.restore();
+                }
+
+                if (opts.headerTitle) {
+                    ctx.fillStyle = '#64748b';
+                    ctx.font = `bold 9.5px ${cssFont}`;
+                    ctx.textAlign = 'left';
+                    ctx.textBaseline = 'alphabetic';
+                    ctx.fillText(opts.headerTitle, margin, margin + 6);
+                }
+
+                if (spec) {
+                    ctx.fillStyle = '#1e3a8a';
+                    ctx.font = `bold 9.5px ${cssFont}`;
+                    ctx.textAlign = 'left';
+                    ctx.textBaseline = 'alphabetic';
+                    ctx.fillText(`Worksheet: ${spec.sheetName}`, margin, topInset + 10);
+
+                    let curY = topInset + 18;
+                    for (const rBlock of spec.rows) {
+                        if (rBlock.isHdr) {
+                            ctx.fillStyle = '#eff6ff';
+                            ctx.fillRect(margin, curY, usableW, rBlock.rowH);
+                        } else if (rBlock.isTotal) {
+                            ctx.fillStyle = '#f0fdf4';
+                            ctx.fillRect(margin, curY, usableW, rBlock.rowH);
+                        }
+
+                        for (let cIdx = 0; cIdx < spec.colCount; cIdx++) {
+                            const cellX = margin + cIdx * spec.colW;
+                            if (opts.drawGridlines) {
+                                ctx.strokeStyle = '#cbd5e1';
+                                ctx.lineWidth = 0.6;
+                                ctx.strokeRect(cellX, curY, spec.colW, rBlock.rowH);
+                            }
+
+                            const lines = rBlock.colLines[cIdx] || [''];
+                            ctx.fillStyle = rBlock.isTotal ? '#166534' : '#1e293b';
+                            ctx.font = `${(rBlock.isHdr || rBlock.isTotal) ? 'bold ' : ''}${fontSize}px ${cssFont}`;
+                            ctx.textAlign = 'left';
+                            ctx.textBaseline = 'top';
+
+                            let ty = curY + cellPadY;
+                            for (const ln of lines) {
+                                if (ln) ctx.fillText(ln, cellX + cellPadX, ty);
+                                ty += lineH;
+                            }
+                        }
+                        curY += rBlock.rowH;
+                    }
+                }
+
+                ctx.fillStyle = '#64748b';
+                ctx.font = `8.5px ${cssFont}`;
+                ctx.textBaseline = 'bottom';
+                if (opts.footerDate) {
+                    ctx.textAlign = 'left';
+                    ctx.fillText(todayStr, margin, pageH - margin * 0.65);
+                }
+                if (opts.pageNumbers) {
+                    ctx.textAlign = 'right';
+                    ctx.fillText(`Page ${p + 1} of ${totalPages}`, pageW - margin, pageH - margin * 0.65);
+                }
+
+                const pngImg = await pdfDoc.embedPng(c.toDataURL('image/png'));
+                const page = pdfDoc.addPage([pageW, pageH]);
+                page.drawImage(pngImg, { x: 0, y: 0, width: pageW, height: pageH });
+                c.width = 1;
+                c.height = 1;
+
+                if ((p + 1) % 10 === 0) {
+                    await new Promise(r => setTimeout(r, 0));
+                }
+            }
+
+            const bytes = await pdfDoc.save();
+            return { bytes, totalPages };
+        }
+
+        async function convertSpreadsheetToPdf() {
+            if (!parsedSheets.length) {
+                showToast('Please upload an Excel or CSV file first.', 'error');
+                return;
+            }
+
+            const btn = document.getElementById('convertExcelBtn');
+            btn.disabled = true;
+            btn.textContent = '⏳ Generating PDF...';
+
+            try {
+                const exportMode = document.getElementById('sheetExportMode').value;
+                const sourceSheets = exportMode === 'all' ? parsedSheets : [parsedSheets[activeSheetIdx]];
+                const sheetsWithRows = sourceSheets.map(sh => ({
+                    name: sh.name,
+                    rows: getProcessedRowsForSheet(sh, true, true)
+                })).filter(x => x.rows.length > 0);
+
+                if (!sheetsWithRows.length) {
+                    showToast('No rows match the current filter/column selection.', 'error');
+                    return;
+                }
+
+                const opts = {
+                    pageSize: document.getElementById('pageSizeSelect').value,
+                    orientation: document.getElementById('orientationSelect').value,
+                    margin: parseFloat(document.getElementById('marginSelect').value) || 36,
+                    headerTitle: document.getElementById('headerTitleInput').value.trim(),
+                    watermarkText: document.getElementById('watermarkInput').value.trim(),
+                    highlightHeader: document.getElementById('highlightHeaderRowCheck').checked,
+                    repeatHeader: document.getElementById('repeatHeaderEachPageCheck').checked,
+                    drawGridlines: document.getElementById('drawGridlinesCheck').checked,
+                    pageNumbers: document.getElementById('pageNumbersCheck').checked,
+                    footerDate: document.getElementById('footerDateCheck').checked
+                };
+
+                const safeBase = sanitizeFileName(document.getElementById('outputPdfName').value, originalBaseName);
+                const res = await buildSpreadsheetPdf(sheetsWithRows, opts);
+
+                const blob = new Blob([res.bytes], { type: 'application/pdf' });
+                if (lastBlobUrl) URL.revokeObjectURL(lastBlobUrl);
+                lastBlobUrl = URL.createObjectURL(blob);
+
+                const dlBtn = document.getElementById('downloadExcelPdfBtn');
+                dlBtn.href = lastBlobUrl;
+                dlBtn.download = `${safeBase}.pdf`;
+                dlBtn.textContent = `⬇️ Download ${safeBase}.pdf (${(blob.size / 1024).toFixed(1)} KB)`;
+
+                document.getElementById('excelResultDesc').textContent =
+                    `Generated ${res.totalPages} page(s) in ${opts.pageSize} (${opts.orientation}) from ${sheetsWithRows.length} worksheet(s).`;
+                document.getElementById('result').style.display = 'block';
+                showToast('Spreadsheet PDF generated!', 'success');
+                notifyIframeHeight();
+            } catch (err) {
+                console.error(err);
+                showToast('Error converting spreadsheet to PDF.', 'error');
+            } finally {
+                btn.disabled = false;
+                btn.textContent = '📄 Convert Spreadsheet to PDF';
+            }
+        }
+
+        function notifyIframeHeight() {
+            if (window.self !== window.top && typeof window.__sendHeightToParent === "function") {
+                setTimeout(window.__sendHeightToParent, 60);
+            }
+        }
+
+        window.resetRowRangeToFull = resetRowRangeToFull;
+        window.toggleAllColumns = toggleAllColumns;
+        window.syncSheetView = syncSheetView;
+        window.convertSpreadsheetToPdf = convertSpreadsheetToPdf;
+
+        window.shareToPlatform = function(platform) {
+            var url = encodeURIComponent(window.location.href);
+            var title = encodeURIComponent(document.title + " - Convert Excel to PDF online for free:");
+            var shareUrl = "";
+
+            switch(platform) {
+                case 'whatsapp':
+                    shareUrl = "https://api.whatsapp.com/send?text=" + title + "%20" + url;
+                    break;
+                case 'facebook':
+                    shareUrl = "https://www.facebook.com/sharer/sharer.php?u=" + url;
+                    break;
+                case 'twitter':
+                    shareUrl = "https://twitter.com/intent/tweet?text=" + title + "&url=" + url;
+                    break;
+                case 'telegram':
+                    shareUrl = "https://t.me/share/url?url=" + url + "&text=" + title;
+                    break;
+                case 'linkedin':
+                    shareUrl = "https://www.linkedin.com/sharing/share-offsite/?url=" + url;
+                    break;
+            }
+
+            if (shareUrl) {
+                window.open(shareUrl, '_blank', 'noopener,noreferrer,width=600,height=450');
+            }
+        };
+
+        window.copyPageLink = function(buttonElement) {
+            navigator.clipboard.writeText(window.location.href).then(function() {
+                var originalText = buttonElement.innerText;
+                buttonElement.innerText = "Copied! ✓";
+                setTimeout(function() {
+                    buttonElement.innerText = originalText;
+                }, 2000);
+            }).catch(function() {
+                showToast("Could not copy link. Copy it from the address bar.", 'error');
+            });
+        };
+
+        // Automatic embed code box generator with safe URL escaping
+        (function() {
+          var target = document.getElementById("auto-embed-generator");
+          if (!target) return;
+
+          var safeHref = window.location.href.split('?')[0].replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+          var domainUrl = window.location.origin.replace(/"/g, '&quot;');
+          var basePath = safeHref.substring(0, safeHref.lastIndexOf('/') + 1);
+          var brandName = "Excel to PDF Converter — Panchal Tools";
+
+          var embedSnippet = '<div class="tool-embed-box" data-tool-url="' + safeHref + '" data-height="660px" data-brand-name="' + brandName + '" data-brand-url="' + domainUrl + '"></div>\n' +
+                             '<script src="' + basePath + '../iframe.js" defer><\/script>';
+
+          target.innerHTML = 
+            '<div style="margin-top: 25px; padding: 14px; border: 1px dashed #cbd5e1; border-radius: 8px; background: #f8fafc; font-family: inherit; text-align: left;">' +
+              '<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">' +
+                '<strong style="font-size: 13px; color: #334155;">💻 Embed this tool on your website:</strong>' +
+                '<button id="autoCopyBtn" style="padding: 6px 12px; background: #3182ce; color: #fff; border: none; border-radius: 6px; cursor: pointer; font-size: 12px; font-weight: 600; transition: 0.2s;">Copy Embed Code</button>' +
+              '</div>' +
+              '<textarea id="autoEmbedText" readonly style="width: 100%; height: 65px; font-size: 12px; font-family: monospace; padding: 8px; border: 1px solid #cbd5e1; border-radius: 6px; resize: none; background: #fff; box-sizing: border-box; color: #475569;">' + 
+                embedSnippet + 
+              '</textarea>' +
+            '</div>';
+
+          document.getElementById("autoCopyBtn").addEventListener("click", function() {
+            var textArea = document.getElementById("autoEmbedText");
+            textArea.select();
+            textArea.setSelectionRange(0, 99999);
+            navigator.clipboard.writeText(textArea.value);
+
+            var btn = this;
+            btn.innerText = "Copied! ✓";
+            btn.style.background = "#38a169";
+
+            setTimeout(function() {
+              btn.innerText = "Copy Embed Code";
+              btn.style.background = "#3182ce";
+            }, 2200);
+          });
+        })();
+    })();
+</script>
+
+<!-- Related PDF Tools Section -->
+<div class="container" style="margin-top: 30px; margin-bottom: 30px; max-width: 1040px; width: 100%;">
+  <div style="background: #ffffff; border: 1px solid #cbd5e1; border-radius: 12px; padding: 22px;">
+    <h3 style="font-size: 16px; font-weight: 700; margin-bottom: 14px; color: #0f172a;">
+      📄 Related PDF Tools:
+    </h3>
+    <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+      <a href="merge-pdf.html" style="padding: 8px 14px; background: rgba(49, 130, 206, 0.08); color: #3182ce; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600;">📑 Merge PDF</a>
+      <a href="split-pdf.html" style="padding: 8px 14px; background: rgba(49, 130, 206, 0.08); color: #3182ce; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600;">✂️ Split PDF</a>
+      <a href="text-to-pdf.html" style="padding: 8px 14px; background: rgba(49, 130, 206, 0.08); color: #3182ce; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600;">📝 Text to PDF</a>
+      <a href="markdown-to-pdf.html" style="padding: 8px 14px; background: rgba(49, 130, 206, 0.08); color: #3182ce; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600;">📝 Markdown to PDF</a>
+      <a href="../index.html" style="padding: 8px 14px; background: #3182ce; color: #ffffff; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600;">← All Tools</a> 
+      <a href="https://api.whatsapp.com/send?text=" onclick="this.href='https://api.whatsapp.com/send?text=' + encodeURIComponent('Check out this useful tool: ' + document.title + ' - ' + window.location.href);" target="_blank" style="padding: 8px 14px; background: #25D366; color: #ffffff; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600; display: inline-flex; align-items: center; gap: 6px;">💬 Share on WhatsApp</a>
+    </div>
+  </div>
+</div>
+
+<!-- All Pre-existing Scripts Preserved -->
+<script src="translator.js"></script>
+<script src="share-buttons.js"></script>
+<script src="schema.js"></script> 
+<script src="tool-embed.js" defer></script>
+<script src="coffee.js" defer></script>
+<script src="trust-badge.js" defer></script>
+
+   
+</body>
+</html>
