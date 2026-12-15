@@ -1,1 +1,561 @@
-ghkkibb
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-MEQE82X4L0"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'G-MEQE82X4L0');
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Онлайн калькулятор возраста | Точный расчет возраста по дате рождения</title>
+    <meta name="description" content="Рассчитайте точный возраст в годах, месяцах и днях онлайн бесплатно. Быстрый и удобный калькулятор возраста по дате рождения для заявок, анкет и документов.">
+    <meta name="keywords" content="калькулятор возраста, рассчитать возраст онлайн, бесплатный калькулятор возраста, калькулятор даты рождения, сколько мне лет, расчет возраста">
+    
+    <!-- Open Graph / Social Sharing -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Бесплатный онлайн калькулятор возраста | Panchal Tools" />
+    <meta property="og:description" content="Рассчитайте точный возраст в годах, месяцах и днях онлайн бесплатно." />
+    <meta property="og:url" content="https://panchaltools.com/ru-tools/age-calculator.html" />
+    <meta property="og:image" content="https://panchaltools.com/all-tools/age-calculator-banner.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Бесплатный онлайн калькулятор возраста | Panchal Tools" />
+    <meta name="twitter:description" content="Рассчитайте точный возраст в годах, месяцах и днях онлайн бесплатно." />
+    <meta name="twitter:image" content="https://panchaltools.com/all-tools/age-calculator-banner.jpg" />
+
+
+    <style>
+        * { 
+          box-sizing: border-box; 
+          font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+          /* Prevent text selection theft */
+          -webkit-user-select: none;
+          -moz-user-select: none;
+          -ms-user-select: none;
+          user-select: none;
+        }
+
+        /* Allow typing and selection in inputs */
+        input {
+          -webkit-user-select: auto !important;
+          -moz-user-select: auto !important;
+          user-select: auto !important;
+        }
+
+        body { background: #f0f2f5; margin: 0; padding: 20px 10px; color: #2d3748; }
+            html.in-iframe-mode, html.in-iframe-mode body { padding: 8px !important; overflow: hidden !important; background: transparent !important; }
+
+        .main-container { max-width: 850px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; }
+
+        .card { background: #ffffff; max-width: 480px; width: 100%; padding: 24px; border-radius: 14px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); text-align: center; margin-bottom: 30px; }
+        h1 { font-size: 22px; color: #1a202c; margin-top: 0; margin-bottom: 6px; }
+        p.subtitle { color: #4a5568; font-size: 13px; margin-top: 0; margin-bottom: 20px; }
+        
+        label { display: block; text-align: left; font-size: 13px; font-weight: bold; margin-bottom: 6px; color: #2d3748; }
+        input[type="date"] { width: 100%; padding: 12px; border: 1px solid #cbd5e0; border-radius: 8px; font-size: 15px; margin-bottom: 15px; outline: none; transition: 0.2s; }
+        input[type="date"]:focus { border-color: #3182ce; box-shadow: 0 0 0 3px rgba(49, 130, 206, 0.15); }
+
+        button.btn-calc { width: 100%; background: #3182ce; color: white; border: none; border-radius: 8px; padding: 12px; font-size: 15px; font-weight: bold; cursor: pointer; transition: 0.2s; }
+        button.btn-calc:hover { background: #2b6cb0; }
+
+        #result { display: none; margin-top: 20px; padding: 16px; background: #ebf8ff; border: 1px solid #bee3f8; border-radius: 10px; text-align: left; }
+        .res-title { font-size: 14px; color: #2b6cb0; font-weight: bold; margin-bottom: 8px; }
+        .res-value { font-size: 16px; color: #2d3748; line-height: 1.6; }
+
+        .pro-stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-top: 10px;
+        }
+        .pro-stat-item {
+            background: #ffffff;
+            border: 1px solid #bee3f8;
+            border-radius: 6px;
+            padding: 8px;
+            text-align: center;
+        }
+        .pro-stat-val {
+            font-size: 13px;
+            font-weight: bold;
+            color: #2b6cb0;
+        }
+        .pro-stat-lbl {
+            font-size: 11px;
+            color: #718096;
+            text-transform: uppercase;
+        }
+
+        .share-actions {
+            display: flex;
+            gap: 8px;
+            margin-top: 12px;
+        }
+        .btn-share-mini {
+            flex: 1;
+            padding: 7px 10px;
+            border: 1px solid #cbd5e0;
+            background: #fff;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+            color: #2d3748;
+            transition: 0.2s;
+        }
+        .btn-share-mini:hover {
+            background: #edf2f7;
+        }
+
+        .seo-text { text-align: left; font-size: 12px; color: #718096; margin-top: 25px; border-top: 1px solid #edf2f7; padding-top: 15px; }
+
+        .content-section { width: 100%; padding: 24px; border-radius: 12px; background: #ffffff; border: 1px solid #e2e8f0; line-height: 1.7; box-shadow: 0 2px 8px rgba(0,0,0,0.04); margin-bottom: 30px; }
+        .content-section h2 { font-size: 1.3rem; margin-top: 0; color: #1a202c; }
+        .content-section h3 { font-size: 1.1rem; margin-top: 22px; color: #2b6cb0; }
+        .content-section ol { padding-left: 20px; }
+        .faq-item { margin-bottom: 15px; }
+        .faq-item strong { color: #2d3748; }
+
+        footer { width: 100%; text-align: center; padding: 25px 15px; border-top: 1px solid #e0e0e0; background-color: #f8f9fa; font-family: Arial, sans-serif; font-size: 14px; line-height: 1.8; }
+
+        /* Social Share Buttons Styles */
+        .social-share-wrap {
+            margin-top: 16px;
+            padding-top: 14px;
+            border-top: 1px solid #edf2f7;
+        }
+        .social-share-title {
+            font-size: 13px;
+            font-weight: 700;
+            color: #4a5568;
+            margin-bottom: 10px;
+            text-align: left;
+        }
+        .social-share-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .share-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 7px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            color: #ffffff;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            transition: opacity 0.2s ease, transform 0.1s ease;
+        }
+        .share-btn:hover {
+            opacity: 0.9;
+            transform: translateY(-1px);
+        }
+        .share-whatsapp { background-color: #25D366; }
+        .share-facebook { background-color: #1877F2; }
+        .share-twitter { background-color: #000000; }
+        .share-telegram { background-color: #229ED9; }
+        .share-linkedin { background-color: #0A66C2; }
+        .share-copy { background-color: #4B5563; }
+
+        /* === iFrame Clean Mode (When embedded on external sites) === */
+        .in-iframe-mode body {
+          background: transparent !important;
+          padding: 8px !important;
+          margin: 0 !important;
+          overflow-y: hidden !important;
+        }
+        .in-iframe-mode .main-container {
+          max-width: 100% !important;
+          width: 100% !important;
+        }
+        .in-iframe-mode .card {
+          box-shadow: none !important;
+          border: 1px solid #e2e8f0 !important;
+          max-width: 100% !important;
+          margin-bottom: 0 !important;
+          padding: 16px !important;
+        }
+        .in-iframe-mode .content-section,
+        .in-iframe-mode footer,
+        .in-iframe-mode .container,
+        .in-iframe-mode .social-share-wrap,
+        .in-iframe-mode #auto-embed-generator {
+          display: none !important;
+        }
+    </style>
+</head>
+<body> 
+
+<div class="main-container">
+
+    <div class="card">
+        <h1>Калькулятор возраста онлайн</h1>
+        <p class="subtitle">Рассчитайте точный возраст в годах, месяцах и днях по дате рождения</p>
+
+        <label for="dob">Выберите дату рождения:</label>
+        <input type="date" id="dob">
+
+        <label for="targetDate">Рассчитать возраст на дату:</label>
+        <input type="date" id="targetDate">
+
+        <button class="btn-calc" onclick="calculateAge()">Рассчитать возраст</button>
+
+        <div id="result">
+            <div class="res-title">Ваш общий возраст:</div>
+            <div class="res-value" id="ageOutput"></div>
+            
+            <div class="pro-stats-grid">
+                <div class="pro-stat-item">
+                    <div class="pro-stat-val" id="totalHoursStat">-</div>
+                    <div class="pro-stat-lbl">Всего часов</div>
+                </div>
+                <div class="pro-stat-item">
+                    <div class="pro-stat-val" id="totalMinutesStat">-</div>
+                    <div class="pro-stat-lbl">Всего минут</div>
+                </div>
+                <div class="pro-stat-item">
+                    <div class="pro-stat-val" id="heartbeatsStat">-</div>
+                    <div class="pro-stat-lbl">Ударов сердца (~72 уд/мин)</div>
+                </div>
+                <div class="pro-stat-item">
+                    <div class="pro-stat-val" id="zodiacSignStat">-</div>
+                    <div class="pro-stat-lbl">Знак зодиака</div>
+                </div>
+            </div>
+
+            <div class="share-actions">
+                <button class="btn-share-mini" onclick="copyStatsSummary()">📋 Копировать итог</button>
+                <button class="btn-share-mini" onclick="shareResultWhatsApp()">💬 Поделиться в WhatsApp</button>
+            </div>
+        </div>
+
+        <!-- Comprehensive Social Share Buttons -->
+        <div class="social-share-wrap" id="socialShareSection">
+            <div class="social-share-title">🔗 Поделиться инструментом:</div>
+            <div class="social-share-buttons">
+                <a href="#" class="share-btn share-whatsapp" onclick="shareToPlatform('whatsapp'); return false;">💬 WhatsApp</a>
+                <a href="#" class="share-btn share-facebook" onclick="shareToPlatform('facebook'); return false;">📘 Facebook</a>
+                <a href="#" class="share-btn share-twitter" onclick="shareToPlatform('twitter'); return false;">✖ Twitter / X</a>
+                <a href="#" class="share-btn share-telegram" onclick="shareToPlatform('telegram'); return false;">✈ Telegram</a>
+                <a href="#" class="share-btn share-linkedin" onclick="shareToPlatform('linkedin'); return false;">💼 LinkedIn</a>
+                <button class="share-btn share-copy" onclick="copyPageLink(this);">📋 Копировать ссылку</button>
+            </div>
+        </div>
+
+        <div class="seo-text">
+            <strong>Основные возможности:</strong>
+            <ul>
+                <li>Точный подсчет лет, месяцев, дней, часов и минут</li>
+                <li>Поддержка выбранной даты для сроков подачи и расчетов</li>
+                <li>Расчет знака зодиака и примерного числа ударов сердца</li>
+                <li>Безопасный, приватный и 100% бесплатный онлайн-инструмент</li>
+            </ul>
+        </div>
+
+        <!-- Automatic "Copy Embed Code" Box -->
+        <div id="auto-embed-generator"></div>
+    </div> 
+
+    <!-- SEO Content Section -->
+    <section class="content-section">
+        <h2>Онлайн калькулятор возраста — Panchal Tools</h2>
+        <p>Бесплатный онлайн калькулятор возраста от Panchal Tools за пару секунд рассчитывает ваш точный возраст в годах, месяцах и днях на основе даты рождения. Это удобный инструмент для быстрой проверки возраста при заполнении онлайн-форм, анкет, заявок и документов.</p>
+        
+        <h3>Как пользоваться инструментом</h3>
+        <ol>
+            <li><strong>Выберите дату рождения:</strong> Нажмите на поле выбора даты выше и укажите точную дату рождения (день, месяц, год).</li>
+            <li><strong>Выберите дату расчета (необязательно):</strong> Оставьте сегодняшнюю дату или выберите другую дату для расчета на конкретный день.</li>
+            <li><strong>Нажмите «Рассчитать возраст»:</strong> Нажмите кнопку расчета возраста.</li>
+            <li><strong>Посмотрите результат:</strong> Мгновенно получите возраст в годах, месяцах и днях, а также общее число дней, часов и знак зодиака.</li>
+        </ol>
+
+        <h3>Часто задаваемые вопросы (FAQ)</h3>
+        
+        <div class="faq-item">
+            <p><strong>1. Учитываются ли високосные годы при расчете?</strong><br>
+            Да, инструмент учитывает високосные годы (29 февраля) и точное количество дней в каждом месяце.</p>
+        </div>
+
+        <div class="faq-item">
+            <p><strong>2. Подходит ли расчет для заполнения анкет и заявок?</strong><br>
+            Да, вы можете быстро проверить свой точный возраст перед заполнением анкет, форм и документов.</p>
+        </div>
+
+        <div class="faq-item">
+            <p><strong>3. Можно ли рассчитать возраст на определенную дату в прошлом или будущем?</strong><br>
+            Да, используйте поле «Рассчитать возраст на дату», чтобы указать нужную контрольную дату.</p>
+        </div>
+
+        <div class="faq-item">
+            <p><strong>4. Безопасны ли мои данные?</strong><br>
+            Да, полностью. Все вычисления выполняются прямо в вашем браузере, и дата рождения не сохраняется на сервере.</p>
+        </div>
+
+        <div class="faq-item">
+            <p><strong>5. Инструмент действительно бесплатный?</strong><br>
+            Да, калькулятор возраста от Panchal Tools полностью бесплатен, без регистрации и входа в аккаунт.</p>
+        </div>
+    </section>
+
+</div>
+
+<footer style="text-align: center; padding: 25px 15px; border-top: 1px solid #e0e0e0; margin-top: 30px; background-color: #f8f9fa; font-family: Arial, sans-serif; font-size: 14px; line-height: 1.8;">
+    <p style="margin: 0 0 10px 0; color: #555;">
+        &copy; 2026 <strong>Panchal Tools</strong>. Все права защищены.
+    </p>
+    <p style="margin: 0;">
+        <a href="../index.html" style="color: #007bff; text-decoration: none; margin: 0 8px;">Главная</a> | 
+        <a href="../about.html" style="color: #007bff; text-decoration: none; margin: 0 8px;">О нас</a> | 
+        <a href="../contact.html" style="color: #007bff; text-decoration: none; margin: 0 8px;">Контакты</a> | 
+        <a href="../privacy-policy.html" style="color: #007bff; text-decoration: none; margin: 0 8px;">Политика конфиденциальности</a> | 
+        <a href="../terms.html" style="color: #007bff; text-decoration: none; margin: 0 8px;">Условия использования</a>
+    </p>
+</footer>
+
+<script>
+    // 1. Initial configuration (Set default target date to today and Enter key support)
+    document.addEventListener("DOMContentLoaded", function() {
+        var today = new Date();
+        var todayStr = today.toISOString().split("T")[0];
+        
+        var dobInput = document.getElementById("dob");
+        var targetInput = document.getElementById("targetDate");
+
+        if (targetInput) {
+            targetInput.value = todayStr;
+        }
+
+        if (dobInput) {
+            dobInput.setAttribute("max", todayStr);
+            dobInput.addEventListener("keydown", function(e) {
+                if (e.key === "Enter") calculateAge();
+            });
+        }
+    });
+
+    // 2. Social Sharing Functions
+    function shareToPlatform(platform) {
+        var url = encodeURIComponent(window.location.href);
+        var title = encodeURIComponent(document.title + " - Рассчитайте точный возраст онлайн:");
+        var shareUrl = "";
+
+        switch(platform) {
+            case 'whatsapp':
+                shareUrl = "https://api.whatsapp.com/send?text=" + title + "%20" + url;
+                break;
+            case 'facebook':
+                shareUrl = "https://www.facebook.com/sharer/sharer.php?u=" + url;
+                break;
+            case 'twitter':
+                shareUrl = "https://twitter.com/intent/tweet?text=" + title + "&url=" + url;
+                break;
+            case 'telegram':
+                shareUrl = "https://t.me/share/url?url=" + url + "&text=" + title;
+                break;
+            case 'linkedin':
+                shareUrl = "https://www.linkedin.com/sharing/share-offsite/?url=" + url;
+                break;
+        }
+
+        if (shareUrl) {
+            window.open(shareUrl, '_blank', 'noopener,noreferrer,width=600,height=450');
+        }
+    }
+
+    function copyPageLink(buttonElement) {
+        navigator.clipboard.writeText(window.location.href).then(function() {
+            var originalText = buttonElement.innerText;
+            buttonElement.innerText = "Скопировано! ✓";
+            setTimeout(function() {
+                buttonElement.innerText = originalText;
+            }, 2000);
+        }).catch(function() {
+            alert("Не удалось скопировать ссылку. Скопируйте URL из адресной строки браузера.");
+        });
+    }
+
+    // 3. Zodiac Sign Helper
+    function getZodiacSign(date) {
+        var day = date.getDate();
+        var month = date.getMonth() + 1;
+        if ((month == 1 && day >= 20) || (month == 2 && day <= 18)) return "Водолей ♒";
+        if ((month == 2 && day >= 19) || (month == 3 && day <= 20)) return "Рыбы ♓";
+        if ((month == 3 && day >= 21) || (month == 4 && day <= 19)) return "Овен ♈";
+        if ((month == 4 && day >= 20) || (month == 5 && day <= 20)) return "Телец ♉";
+        if ((month == 5 && day >= 21) || (month == 6 && day <= 20)) return "Близнецы ♊";
+        if ((month == 6 && day >= 21) || (month == 7 && day <= 22)) return "Рак ♋";
+        if ((month == 7 && day >= 23) || (month == 8 && day <= 22)) return "Лев ♌";
+        if ((month == 8 && day >= 23) || (month == 9 && day <= 22)) return "Дева ♍";
+        if ((month == 9 && day >= 23) || (month == 10 && day <= 22)) return "Весы ♎";
+        if ((month == 10 && day >= 23) || (month == 11 && day <= 21)) return "Скорпион ♏";
+        if ((month == 11 && day >= 22) || (month == 12 && day <= 21)) return "Стрелец ♐";
+        return "Козерог ♑";
+    }
+
+    var lastCalculatedSummary = "";
+
+    // 4. Main age calculation
+    function calculateAge() {
+        const dobInput = document.getElementById("dob").value;
+        const targetDateInput = document.getElementById("targetDate").value;
+        const resultDiv = document.getElementById("result");
+        const output = document.getElementById("ageOutput");
+
+        if (!dobInput) {
+            alert("Пожалуйста, выберите дату рождения!");
+            return;
+        }
+
+        const dob = new Date(dobInput);
+        const targetDate = targetDateInput ? new Date(targetDateInput) : new Date();
+
+        if (dob > targetDate) {
+            alert("Дата рождения не может быть позже даты расчета!");
+            return;
+        }
+
+        let years = targetDate.getFullYear() - dob.getFullYear();
+        let months = targetDate.getMonth() - dob.getMonth();
+        let days = targetDate.getDate() - dob.getDate();
+
+        if (days < 0) {
+            months--;
+            const lastMonth = new Date(targetDate.getFullYear(), targetDate.getMonth(), 0);
+            days += lastMonth.getDate();
+        }
+
+        if (months < 0) {
+            years--;
+            months += 12;
+        }
+
+        // Total units lived
+        const diffTime = Math.abs(targetDate - dob);
+        const totalDays = Math.floor(diffTime / (1000 * 60 * 60 * 24));
+        const totalHours = Math.floor(diffTime / (1000 * 60 * 60));
+        const totalMinutes = Math.floor(diffTime / (1000 * 60));
+        const estimatedHeartbeats = Math.floor(totalDays * 24 * 60 * 72);
+
+        // Days to next birthday
+        let nextBday = new Date(targetDate.getFullYear(), dob.getMonth(), dob.getDate());
+        if (targetDate > nextBday) {
+            nextBday.setFullYear(targetDate.getFullYear() + 1);
+        }
+        const daysToNextBday = Math.ceil((nextBday - targetDate) / (1000 * 60 * 60 * 24));
+
+        output.innerHTML = `
+            <div style="font-size: 16px; margin-bottom: 6px;">
+                <strong>${years}</strong> лет/года, <strong>${months}</strong> мес., и <strong>${days}</strong> дн.
+            </div>
+            <div style="font-size: 13px; color: #4a5568; border-top: 1px dashed #bee3f8; padding-top: 6px; margin-top: 4px; line-height: 1.5;">
+                📅 Всего прожито дней: <strong>${totalDays.toLocaleString('ru-RU')}</strong><br>
+                🎂 До следующего дня рождения: <strong>${daysToNextBday === 365 || daysToNextBday === 0 ? "Сегодня день рождения! 🎉" : daysToNextBday + " дн."}</strong>
+            </div>
+        `;
+
+        document.getElementById("totalHoursStat").textContent = totalHours.toLocaleString('ru-RU');
+        document.getElementById("totalMinutesStat").textContent = totalMinutes.toLocaleString('ru-RU');
+        document.getElementById("heartbeatsStat").textContent = (estimatedHeartbeats / 1000000).toFixed(1) + "M";
+        document.getElementById("zodiacSignStat").textContent = getZodiacSign(dob);
+
+        lastCalculatedSummary = `Мой возраст: ${years} лет/года, ${months} мес., ${days} дн. | Прожито дней: ${totalDays.toLocaleString('ru-RU')} | Проверьте свой: ${window.location.href}`;
+        resultDiv.style.display = "block";
+
+        if (window.self !== window.top && typeof window.__sendHeightToParent === "function") {
+            setTimeout(window.__sendHeightToParent, 60);
+        }
+    }
+
+    function copyStatsSummary() {
+        if (!lastCalculatedSummary) return;
+        navigator.clipboard.writeText(lastCalculatedSummary);
+        alert("Итог скопирован в буфер обмена! ✓");
+    }
+
+    function shareResultWhatsApp() {
+        if (!lastCalculatedSummary) return;
+        window.open("https://api.whatsapp.com/send?text=" + encodeURIComponent(lastCalculatedSummary), "_blank");
+    }
+
+    // 5. Automatic embed code box generator
+    (function() {
+      var target = document.getElementById("auto-embed-generator");
+      if (!target) return;
+
+      var currentUrl = window.location.href.split('?')[0];
+      var domainUrl = window.location.origin;
+      var basePath = window.location.href.substring(0, window.location.href.lastIndexOf('/') + 1);
+      var brandName = "Калькулятор возраста — Panchal Tools";
+
+      var embedSnippet = '<div class="tool-embed-box" data-tool-url="' + currentUrl + '" data-height="540px" data-brand-name="' + brandName + '" data-brand-url="' + domainUrl + '"></div>\n' +
+                         '<script src="' + basePath + 'iframe.js" defer><\/script>';
+
+      target.innerHTML = 
+        '<div style="margin-top: 25px; padding: 14px; border: 1px dashed #cbd5e1; border-radius: 8px; background: #f8fafc; font-family: inherit; text-align: left;">' +
+          '<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">' +
+            '<strong style="font-size: 13px; color: #334155;">💻 Встроить инструмент на сайт:</strong>' +
+            '<button id="autoCopyBtn" style="padding: 6px 12px; background: #3182ce; color: #fff; border: none; border-radius: 6px; cursor: pointer; font-size: 12px; font-weight: 600; transition: 0.2s;">Копировать код</button>' +
+          '</div>' +
+          '<textarea id="autoEmbedText" readonly style="width: 100%; height: 65px; font-size: 12px; font-family: monospace; padding: 8px; border: 1px solid #cbd5e1; border-radius: 6px; resize: none; background: #fff; box-sizing: border-box; color: #475569;">' + 
+            embedSnippet + 
+          '</textarea>' +
+        '</div>';
+
+      document.getElementById("autoCopyBtn").addEventListener("click", function() {
+        var textArea = document.getElementById("autoEmbedText");
+        textArea.select();
+        textArea.setSelectionRange(0, 99999);
+        navigator.clipboard.writeText(textArea.value);
+
+        var btn = this;
+        btn.innerText = "Скопировано! ✓";
+        btn.style.background = "#38a169";
+
+        setTimeout(function() {
+          btn.innerText = "Копировать код";
+          btn.style.background = "#3182ce";
+        }, 2200);
+      });
+    })();
+</script>
+
+<!-- Related Calculator & Utility Tools Section -->
+<div class="container" style="margin-top: 30px; margin-bottom: 30px;">
+  <div style="background: #ffffff; border: 1px solid #cbd5e1; border-radius: 12px; padding: 22px;">
+    <h3 style="font-size: 16px; font-weight: 700; margin-bottom: 14px; color: #0f172a;">
+      🔢 Похожие калькуляторы и инструменты:
+    </h3>
+    <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+      <a href="../word-counter.html" style="padding: 8px 14px; background: rgba(147, 51, 234, 0.08); color: #9333ea; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600;">📊 Счетчик слов</a>
+      <a href="../percentage-calculator.html" style="padding: 8px 14px; background: rgba(147, 51, 234, 0.08); color: #9333ea; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600;">➗ Калькулятор процентов</a>
+      <a href="../loan-emi-calculator.html" style="padding: 8px 14px; background: rgba(147, 51, 234, 0.08); color: #9333ea; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600;">💳 Калькулятор кредита</a>
+      <a href="../index.html" style="padding: 8px 14px; background: #9333ea; color: #ffffff; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600;">← Все инструменты</a> 
+      <a href="https://api.whatsapp.com/send?text=" onclick="this.href='https://api.whatsapp.com/send?text=' + encodeURIComponent('Полезный инструмент: ' + document.title + ' - ' + window.location.href);" target="_blank" style="padding: 8px 14px; background: #25D366; color: #ffffff; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600; display: inline-flex; align-items: center; gap: 6px;">💬 Поделиться в WhatsApp</a>
+    </div>
+  </div>
+</div>
+
+<!-- All Pre-existing Scripts Preserved -->
+<script src="translator.js"></script>
+<script src="share-buttons.js"></script>
+<script src="schema.js"></script> 
+<script src="tool-embed.js" defer></script>
+<script src="coffee.js" defer></script>
+<script src="trust-badge.js" defer></script>
+
+   
+</body>
+</html>
