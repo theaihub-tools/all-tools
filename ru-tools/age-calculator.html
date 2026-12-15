@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -21,8 +20,8 @@
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Бесплатный онлайн калькулятор возраста | Panchal Tools" />
     <meta property="og:description" content="Рассчитайте точный возраст в годах, месяцах и днях онлайн бесплатно." />
-    <meta property="og:url" content="https://panchaltools.com/ru-tools/age-calculator.html" />
-    <meta property="og:image" content="https://panchaltools.com/all-tools/age-calculator-banner.jpg" />
+    <meta property="og:url" content="https://panchaltools.com/all-tools/ru-tools/age-calculator.html" />
+    <meta property="og:image" content="https://panchaltools.com/all-tools/ru-tools/age-calculator-banner.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
 
@@ -30,7 +29,7 @@
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Бесплатный онлайн калькулятор возраста | Panchal Tools" />
     <meta name="twitter:description" content="Рассчитайте точный возраст в годах, месяцах и днях онлайн бесплатно." />
-    <meta name="twitter:image" content="https://panchaltools.com/all-tools/age-calculator-banner.jpg" />
+    <meta name="twitter:image" content="https://panchaltools.com/all-tools/ru-tools/age-calculator-banner.jpg" />
 
 
     <style>
@@ -497,11 +496,11 @@
 
       var currentUrl = window.location.href.split('?')[0];
       var domainUrl = window.location.origin;
-      var basePath = window.location.href.substring(0, window.location.href.lastIndexOf('/') + 1);
+      var rootFolderUrl = window.location.href.substring(0, window.location.href.indexOf('/ru-tools/') + 1);
       var brandName = "Калькулятор возраста — Panchal Tools";
 
       var embedSnippet = '<div class="tool-embed-box" data-tool-url="' + currentUrl + '" data-height="540px" data-brand-name="' + brandName + '" data-brand-url="' + domainUrl + '"></div>\n' +
-                         '<script src="' + basePath + 'iframe.js" defer><\/script>';
+                         '<script src="' + rootFolderUrl + 'iframe.js" defer><\/script>';
 
       target.innerHTML = 
         '<div style="margin-top: 25px; padding: 14px; border: 1px dashed #cbd5e1; border-radius: 8px; background: #f8fafc; font-family: inherit; text-align: left;">' +
@@ -549,12 +548,12 @@
 </div>
 
 <!-- All Pre-existing Scripts Preserved -->
-<script src="translator.js"></script>
-<script src="share-buttons.js"></script>
-<script src="schema.js"></script> 
-<script src="tool-embed.js" defer></script>
-<script src="coffee.js" defer></script>
-<script src="trust-badge.js" defer></script>
+<script src="../translator.js"></script>
+<script src="../share-buttons.js"></script>
+<script src="../schema.js"></script> 
+<script src="../tool-embed.js" defer></script>
+<script src="../coffee.js" defer></script>
+<script src="../trust-badge.js" defer></script>
 
    
 </body>
