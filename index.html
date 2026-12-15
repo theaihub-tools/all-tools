@@ -936,6 +936,19 @@
                     <span>→</span>
                 </div>
             </button>
+
+            <button type="button" class="folder-card" data-category="ru" style="--folder-accent: linear-gradient(90deg, #0284c7, #ef4444); --folder-icon-bg: rgba(2, 132, 199, 0.12);">
+                <div class="folder-top">
+                    <div class="folder-icon-box">🇷🇺</div>
+                    <span class="folder-count" data-count-for="ru">1 Tool</span>
+                </div>
+                <div class="folder-name">Russian Web Tools</div>
+                <div class="folder-sub">Онлайн-инструменты на русском языке (Калькулятор возраста и др.)</div>
+                <div class="folder-cta">
+                    <span>Open Folder</span>
+                    <span>→</span>
+                </div>
+            </button>
         </div>
     </section>
 
@@ -959,6 +972,7 @@
             <button type="button" class="cat-btn" data-category="developer">🛠️ Developer</button>
             <button type="button" class="cat-btn" data-category="text">📝 Text</button>
             <button type="button" class="cat-btn" data-category="calculator">📊 Calculators</button>
+            <button type="button" class="cat-btn" data-category="ru">🇷🇺 Russian Tools</button>
         </div>
 
         <div class="tools-grid" id="toolsGrid">
@@ -1423,6 +1437,17 @@
                 <div class="tool-desc">Generate clickable YouTube titles, SEO tags, and hashtags in seconds.</div>
                 <span class="tool-link-text">Open Tool →</span>
             </a>
+
+            <!-- Russian Tool 1: Age Calculator -->
+            <a href="ru-tools/age-calculator.html" class="tool-card" data-category="ru">
+                <div class="tool-card-top">
+                    <div class="tool-icon">🎂</div>
+                    <span class="tool-free-pill">RU • FREE</span>
+                </div>
+                <div class="tool-title">Калькулятор возраста (Age Calculator RU)</div>
+                <div class="tool-desc">Рассчитайте точный возраст в годах, месяцах и днях онлайн на русском языке.</div>
+                <span class="tool-link-text">Open Tool →</span>
+            </a>
         </div>
 
         <!-- No Search Results Message -->
@@ -1525,7 +1550,8 @@
                 image: '🖼️ Image & Design Suite',
                 developer: '🛠️ Developer & Security',
                 text: '📝 Text & Prompt Suite',
-                calculator: '📊 Calculators Suite'
+                calculator: '📊 Calculators Suite',
+                ru: '🇷🇺 Russian Web Tools'
             };
 
             const toolMapByHref = new Map();
@@ -1614,7 +1640,7 @@
 
             syncCounts();
 
-            // State: null = Folder Home View; 'ai' | 'image' | 'developer' | 'text' | 'calculator' | 'all' = Inside Folder View
+            // State: null = Folder Home View; 'ai' | 'image' | 'developer' | 'text' | 'calculator' | 'ru' | 'all' = Inside Folder View
             let activeFolder = null;
             let filterRafId = null;
 
