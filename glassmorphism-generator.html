@@ -1,38 +1,40 @@
 <!DOCTYPE html>
-<html lang="hi">
+<html lang="hi" data-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  
+  <meta name="theme-color" id="themeColorMeta" content="#050811">
+
   <!-- Security Headers (Client-Side Hardening) -->
   <meta http-equiv="X-Content-Type-Options" content="nosniff">
   <meta http-equiv="X-XSS-Protection" content="1; mode=block">
-  
-  <!-- High Intent SEO Keywords & Meta Tags -->
-  <title>God-Mode CSS Glassmorphism Studio &amp; Tailwind UI Generator | ग्लास मॉर्फिज्म जेनरेटर</title>
-  <meta name="description" content="Ultimate online CSS Glassmorphism &amp; Frosted Glass Studio. Real-time drag preview, noise texture injection, Tailwind CSS, SCSS, CSS Variables export. 100% Client-side.">
-  <meta name="keywords" content="CSS glassmorphism generator, frosted glass CSS, backdrop filter studio, tailwind glassmorphism, ग्लास मॉर्फिज्म जेनरेटर, noise glass CSS, glass card generator, modern UI studio, CSS blur engine">
-  <link rel="canonical" href="https://example.com/glassmorphism-generator.html">
 
-  <!-- Open Graph / Facebook / WhatsApp -->
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="The AI Hub Tools">
-<meta property="og:title" content="CSS Glassmorphism Studio & Tailwind UI Generator | The AI Hub Tools">
-<meta property="og:description" content="Generate production-ready frosted glass CSS and Tailwind UI effects with real-time blur, transparency, and noise texture controls. 100% free online tool.">
-<meta property="og:url" content="https://theaihub-tools.github.io/all-tools/glassmorphism-generator.html">
-<meta property="og:image" content="https://theaihub-tools.github.io/all-tools/glassmorphism-generator-banner.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
+  <!-- SEO & Meta Tags -->
+  <title>CSS Glassmorphism Studio &amp; Tailwind UI Generator | Panchal Tools</title>
+  <meta name="description" content="Create frosted glass CSS, Tailwind UI classes, SCSS mixins, and CSS variables with real-time blur, noise grain, and interactive drag preview. 100% client-side on Panchal Tools.">
+  <meta name="keywords" content="CSS glassmorphism generator, frosted glass CSS, backdrop filter studio, tailwind glassmorphism, noise glass CSS, glass card generator, Panchal Tools">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://panchaltools.com/all-tools/glassmorphism-generator.html">
+  <link rel="icon" href="favicon.ico" sizes="any">
 
-<!-- Twitter Meta -->
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:url" content="https://theaihub-tools.github.io/all-tools/glassmorphism-generator.html">
-<meta name="twitter:title" content="CSS Glassmorphism Studio & UI Generator | The AI Hub Tools">
-<meta name="twitter:description" content="Create modern frosted glass CSS & Tailwind UI cards instantly with live drag preview. Free, fast, and no signup required.">
-<meta name="twitter:image" content="https://theaihub-tools.github.io/all-tools/glassmorphism-generator-banner.jpg">
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Panchal Tools">
+  <meta property="og:title" content="CSS Glassmorphism Studio &amp; Tailwind UI Generator | Panchal Tools">
+  <meta property="og:description" content="Generate production-ready frosted glass CSS and Tailwind UI effects with real-time blur, transparency, and noise texture controls.">
+  <meta property="og:url" content="https://panchaltools.com/all-tools/glassmorphism-generator.html">
+  <meta property="og:image" content="https://panchaltools.com/all-tools/glassmorphism-generator-banner.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
 
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:url" content="https://panchaltools.com/all-tools/glassmorphism-generator.html">
+  <meta name="twitter:title" content="CSS Glassmorphism Studio &amp; Tailwind UI Generator | Panchal Tools">
+  <meta name="twitter:description" content="Create modern frosted glass CSS &amp; Tailwind UI cards with live drag preview on Panchal Tools.">
+  <meta name="twitter:image" content="https://panchaltools.com/all-tools/glassmorphism-generator-banner.jpg">
 
-  <!-- Real GA4 Tracking Code -->
+  <!-- GA4 Tracking Code -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-MEQE82X4L0"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -46,7 +48,8 @@
   {
     "@context": "https://schema.org",
     "@type": "WebApplication",
-    "name": "God-Mode CSS Glassmorphism Studio",
+    "name": "CSS Glassmorphism Studio",
+    "url": "https://panchaltools.com/all-tools/glassmorphism-generator.html",
     "applicationCategory": "DeveloperApplication",
     "operatingSystem": "All modern browsers",
     "offers": {
@@ -84,7 +87,7 @@
         "name": "Noise या Grain Texture जोड़ने से क्या लाभ होता है?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Noise टेक्सचर जोड़ने से फ्लैट ब्लर के बजाय असली फ्रॉस्टेड कांच की तरह दानेदार नेचुरल फील मिलता है, जो Apple VisionOS और हाई-एंड वेबसाइट्स जैसा लुक देता है।"
+          "text": "Noise टेक्सचर जोड़ने से फ्लैट ब्लर के बजाय असली फ्रॉस्टेड कांच की तरह दानेदार नेचुरल फील मिलता है, जो आधुनिक UI डिज़ाइन्स जैसा लुक देता है।"
         }
       }
     ]
@@ -95,6 +98,8 @@
     :root {
       --bg: #050811;
       --card-bg: #0d1322;
+      --surface-soft: #090e1a;
+      --surface-btn: #131b2e;
       --border: #1e293b;
       --accent: #38bdf8;
       --accent-glow: rgba(56, 189, 248, 0.35);
@@ -103,37 +108,168 @@
       --muted: #94a3b8;
       --danger: #ef4444;
       --success: #10b981;
+      --related-bg: #111827;
+      --related-chip-bg: rgba(56, 189, 248, 0.1);
+      --related-chip-ink: #7dd3fc;
+    }
+
+    [data-theme="light"] {
+      --bg: #f1f5f9;
+      --card-bg: #ffffff;
+      --surface-soft: #f8fafc;
+      --surface-btn: #e2e8f0;
+      --border: #cbd5e1;
+      --accent: #0284c7;
+      --accent-glow: rgba(2, 132, 199, 0.25);
+      --purple: #7c3aed;
+      --text: #0f172a;
+      --muted: #475569;
+      --danger: #dc2626;
+      --success: #059669;
+      --related-bg: #ffffff;
+      --related-chip-bg: rgba(5, 150, 105, 0.08);
+      --related-chip-ink: #059669;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        transition: none !important;
+        animation: none !important;
+      }
+    }
 
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
       background-color: var(--bg);
       color: var(--text);
-      line-height: 1.6;
-      -webkit-user-select: none;
-      user-select: none;
+      line-height: 1.65;
+      transition: background-color 0.2s ease, color 0.2s ease;
     }
 
-    article, table, p, h1, h2, h3, span, code, textarea, input, label {
-      -webkit-user-select: text !important;
-      user-select: text !important;
+    .scroll-progress-wrap {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: transparent;
+      z-index: 900;
+      pointer-events: none;
+    }
+
+    .scroll-progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--purple));
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: auto;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      z-index: 1000;
+    }
+
+    .skip-link:focus {
+      position: fixed;
+      left: 14px;
+      top: 14px;
+      width: auto;
+      height: auto;
+      padding: 8px 14px;
+      background: var(--accent);
+      color: #050811;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .svg-icon {
+      width: 15px;
+      height: 15px;
+      flex: 0 0 auto;
+      vertical-align: -2px;
     }
 
     header {
-      background: rgba(13, 19, 34, 0.95);
-      backdrop-filter: blur(12px);
+      background: var(--card-bg);
       border-bottom: 1px solid var(--border);
-      padding: 1.5rem 1rem;
+      padding: 1.25rem 1rem;
       text-align: center;
       position: sticky;
       top: 0;
       z-index: 50;
     }
 
+    .header-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .header-top-row {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .brand-link {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .top-nav-group {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .top-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.35rem 0.7rem;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface-btn);
+      color: var(--text);
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .top-btn:hover {
+      border-color: var(--accent);
+      text-decoration: none;
+    }
+
     header h1 {
-      font-size: 1.95rem;
+      font-size: 1.85rem;
       background: linear-gradient(135deg, #38bdf8, #a855f7, #ec4899);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
@@ -142,8 +278,7 @@
 
     header p {
       color: var(--muted);
-      font-size: 0.95rem;
-      margin-top: 0.3rem;
+      font-size: 0.92rem;
     }
 
     main {
@@ -157,7 +292,7 @@
       border: 1px solid var(--border);
       border-radius: 16px;
       padding: 2rem;
-      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7);
+      box-shadow: 0 20px 45px -15px rgba(0, 0, 0, 0.35);
     }
 
     .badge-bar {
@@ -168,16 +303,18 @@
     }
 
     .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
       font-size: 0.75rem;
       padding: 0.3rem 0.65rem;
       border-radius: 9999px;
-      background: #1e293b;
-      color: #38bdf8;
-      border: 1px solid #334155;
+      background: var(--surface-btn);
+      color: var(--accent);
+      border: 1px solid var(--border);
       font-weight: 600;
     }
 
-    /* Live Interactive Canvas Workspace */
     .studio-grid {
       display: grid;
       grid-template-columns: 1.2fr 0.8fr;
@@ -191,7 +328,7 @@
 
     .canvas-stage {
       border-radius: 14px;
-      height: 460px;
+      height: 440px;
       position: relative;
       display: flex;
       align-items: center;
@@ -201,24 +338,23 @@
       background-size: cover;
       background-position: center;
       transition: background 0.3s ease;
-      cursor: crosshair;
+      cursor: default;
     }
 
-    /* Background presets */
     .bg-gradient-mesh {
-      background: linear-gradient(45deg, #ec4899, #8b5cf6, #3b82f6) !important;
-      background-size: 300% 300% !important;
+      background: linear-gradient(45deg, #ec4899, #8b5cf6, #3b82f6);
+      background-size: 300% 300%;
       animation: gradientShift 10s ease infinite;
     }
 
     .bg-cyberpunk {
       background: radial-gradient(circle at 20% 30%, #ff007f 0%, transparent 40%),
                   radial-gradient(circle at 80% 70%, #00f2fe 0%, transparent 40%),
-                  #0a0a14 !important;
+                  #0a0a14;
     }
 
     .bg-abstract-dark {
-      background: linear-gradient(135deg, #1e1b4b 0%, #0f172a 50%, #022c22 100%) !important;
+      background: linear-gradient(135deg, #1e1b4b 0%, #0f172a 50%, #022c22 100%);
     }
 
     @keyframes gradientShift {
@@ -231,18 +367,19 @@
       position: absolute;
       border-radius: 50%;
       filter: blur(12px);
+      pointer-events: none;
     }
-    .shape-1 { width: 160px; height: 160px; background: #facc15; top: 20px; left: 20px; }
-    .shape-2 { width: 200px; height: 200px; background: #06b6d4; bottom: 20px; right: 20px; }
-    .shape-3 { width: 90px; height: 90px; background: #22c55e; top: 45%; left: 20%; }
+    .shape-1 { width: 150px; height: 150px; background: #facc15; top: 20px; left: 20px; }
+    .shape-2 { width: 190px; height: 190px; background: #06b6d4; bottom: 20px; right: 20px; }
+    .shape-3 { width: 85px; height: 85px; background: #22c55e; top: 45%; left: 20%; }
 
-    /* The Draggable Glass Card */
     .glass-preview {
-      width: 82%;
-      height: 72%;
+      width: 78%;
+      min-height: 180px;
+      max-width: 90%;
       position: relative;
       z-index: 10;
-      padding: 1.85rem;
+      padding: 1.6rem;
       display: flex;
       flex-direction: column;
       justify-content: center;
@@ -250,6 +387,7 @@
       color: #ffffff;
       cursor: grab;
       user-select: none;
+      touch-action: none;
       transition: box-shadow 0.2s ease;
     }
 
@@ -257,7 +395,6 @@
       cursor: grabbing;
     }
 
-    /* Noise overlay element */
     .glass-noise-layer {
       position: absolute;
       inset: 0;
@@ -268,39 +405,38 @@
     }
 
     .glass-preview h3 {
-      font-size: 1.35rem;
+      font-size: 1.3rem;
       font-weight: 700;
       margin-bottom: 0.4rem;
-      text-shadow: 0 2px 4px rgba(0,0,0,0.4);
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
       position: relative;
       z-index: 2;
     }
 
     .glass-preview p {
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       opacity: 0.95;
-      text-shadow: 0 1px 3px rgba(0,0,0,0.4);
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
       position: relative;
       z-index: 2;
     }
 
-    /* Controls Rack */
     .controls-rack {
       display: flex;
       flex-direction: column;
-      gap: 1rem;
+      gap: 0.95rem;
     }
 
     .control-item {
       display: flex;
       flex-direction: column;
-      gap: 0.35rem;
+      gap: 0.3rem;
     }
 
     .control-label {
       display: flex;
       justify-content: space-between;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       font-weight: 600;
     }
 
@@ -314,7 +450,7 @@
       width: 100%;
       height: 6px;
       border-radius: 4px;
-      background: #1e293b;
+      background: var(--surface-btn);
       outline: none;
     }
 
@@ -325,7 +461,6 @@
       border-radius: 50%;
       background: var(--accent);
       cursor: pointer;
-      box-shadow: 0 0 10px var(--accent);
     }
 
     .color-row {
@@ -333,7 +468,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 1rem;
-      background: #090e1a;
+      background: var(--surface-soft);
       padding: 0.5rem 0.85rem;
       border-radius: 8px;
       border: 1px solid var(--border);
@@ -350,31 +485,33 @@
 
     .bg-switcher {
       display: flex;
-      gap: 0.5rem;
-      margin-bottom: 1rem;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-bottom: 0.85rem;
     }
 
     .bg-switcher button {
       padding: 0.4rem 0.75rem;
-      font-size: 0.75rem;
+      font-size: 0.76rem;
+      font-weight: 600;
       border-radius: 6px;
       border: 1px solid var(--border);
-      background: #131b2e;
+      background: var(--surface-btn);
       color: var(--muted);
       cursor: pointer;
     }
+
     .bg-switcher button.active {
       border-color: var(--accent);
       color: var(--accent);
     }
 
-    /* Multi-Mode Code Terminal */
     .code-terminal {
-      background: #050811;
+      background: var(--surface-soft);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 1.25rem;
-      margin-top: 1.5rem;
+      padding: 1.2rem;
+      margin-top: 1.4rem;
     }
 
     .terminal-tabs {
@@ -386,14 +523,13 @@
 
     .tab-btn {
       padding: 0.45rem 0.85rem;
-      background: #131b2e;
+      background: var(--surface-btn);
       color: var(--muted);
       border: 1px solid var(--border);
       border-radius: 6px;
       cursor: pointer;
       font-size: 0.82rem;
       font-weight: 600;
-      transition: all 0.2s ease;
     }
 
     .tab-btn.active {
@@ -405,33 +541,38 @@
     pre code {
       display: block;
       padding: 0.85rem;
-      background: #0a0f1d;
+      background: var(--bg);
+      border: 1px solid var(--border);
       border-radius: 6px;
       font-family: "JetBrains Mono", Consolas, monospace;
-      font-size: 0.86rem;
-      color: #7dd3fc;
+      font-size: 0.85rem;
+      color: var(--accent);
       overflow-x: auto;
-      white-space: pre-wrap;
-      word-break: break-all;
+      white-space: pre;
+    }
+
+    .format-note {
+      margin-top: 0.55rem;
+      font-size: 0.78rem;
+      color: var(--muted);
     }
 
     .grid-actions {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-      gap: 0.85rem;
-      margin-top: 1.25rem;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 0.75rem;
+      margin-top: 1.2rem;
     }
 
     button.btn-primary {
-      padding: 0.85rem 1.25rem;
+      padding: 0.8rem 1.1rem;
       border-radius: 8px;
       border: none;
       cursor: pointer;
       font-weight: 600;
-      font-size: 0.92rem;
+      font-size: 0.88rem;
       background: var(--accent);
       color: #050811;
-      transition: all 0.2s ease;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -439,67 +580,73 @@
     }
 
     button.btn-primary:hover {
-      background: #0284c7;
-      color: #fff;
-      box-shadow: 0 0 15px var(--accent-glow);
+      opacity: 0.92;
+      box-shadow: 0 0 12px var(--accent-glow);
     }
 
     button.btn-dark {
-      padding: 0.85rem 1.25rem;
+      padding: 0.8rem 1rem;
       border-radius: 8px;
       border: 1px solid var(--border);
       cursor: pointer;
       font-weight: 600;
-      font-size: 0.92rem;
-      background: #131b2e;
+      font-size: 0.88rem;
+      background: var(--surface-btn);
       color: var(--text);
-      transition: all 0.2s ease;
     }
-    button.btn-dark:hover { background: #1e293b; }
+
+    button.btn-dark:hover {
+      border-color: var(--accent);
+    }
 
     .status-alert {
       margin-top: 1rem;
-      padding: 0.8rem 1rem;
+      padding: 0.75rem 1rem;
       border-radius: 8px;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       font-weight: 600;
       display: none;
       text-align: center;
     }
-    .status-alert.active { display: block; }
-    .status-alert.success { background: rgba(16, 185, 129, 0.15); color: var(--success); border: 1px solid rgba(16, 185, 129, 0.3); }
 
-    /* Comprehensive Bilingual Documentation */
+    .status-alert.active { display: block; }
+    .status-alert.success {
+      background: rgba(16, 185, 129, 0.14);
+      color: var(--success);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+    }
+
     article {
       background: var(--card-bg);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 2.25rem;
-      margin-top: 2.5rem;
+      padding: 2rem;
+      margin-top: 2rem;
     }
 
     article h2 {
-      font-size: 1.45rem;
+      font-size: 1.35rem;
       color: var(--accent);
-      margin: 1.85rem 0 0.75rem;
+      margin: 1.6rem 0 0.7rem;
       border-bottom: 1px solid var(--border);
-      padding-bottom: 0.4rem;
+      padding-bottom: 0.35rem;
     }
+
     article h2:first-of-type { margin-top: 0; }
 
     article p, article li {
       color: var(--muted);
-      margin-bottom: 0.85rem;
+      margin-bottom: 0.8rem;
       font-size: 0.95rem;
     }
 
     article ul, article ol {
       padding-left: 1.5rem;
-      margin-bottom: 1.25rem;
+      margin-bottom: 1.1rem;
     }
 
     article code {
-      background: #050811;
+      background: var(--surface-soft);
       color: var(--accent);
       padding: 0.15rem 0.35rem;
       border-radius: 4px;
@@ -509,67 +656,172 @@
 
     article a { color: var(--accent); text-decoration: underline; }
 
+    .faq-item {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface-soft);
+      padding: 0.85rem 1rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .faq-item summary {
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--text);
+      font-size: 0.95rem;
+    }
+
+    .faq-item p {
+      margin: 0.55rem 0 0 0;
+    }
+
+    .related-section {
+      margin-top: 2rem;
+      background: var(--related-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.4rem;
+    }
+
+    .related-section h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 0.85rem;
+      color: var(--text);
+    }
+
+    .related-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+    }
+
+    .related-chip {
+      padding: 0.5rem 0.85rem;
+      background: var(--related-chip-bg);
+      color: var(--related-chip-ink);
+      text-decoration: none;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    .related-chip:hover { text-decoration: underline; }
+
+    .related-chip.cta {
+      background: var(--success);
+      color: #ffffff;
+    }
+
     footer {
       border-top: 1px solid var(--border);
       text-align: center;
-      padding: 2.25rem 1rem;
+      padding: 2rem 1rem;
       font-size: 0.85rem;
       color: var(--muted);
-      margin-top: 4rem;
-      background: #050811;
+      margin-top: 3rem;
+      background: var(--card-bg);
     }
-    footer a { color: var(--accent); text-decoration: none; margin: 0 0.5rem; }
+
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
+      margin: 0 0.5rem;
+    }
+
+    footer a:hover { text-decoration: underline; }
+
+    @media (max-width: 600px) {
+      main { padding: 0 0.75rem; margin: 1.25rem auto; }
+      .god-panel, article { padding: 1.25rem; }
+      header h1 { font-size: 1.45rem; }
+      .canvas-stage { height: 360px; }
+    }
+
+    @media print {
+      body { background: #ffffff; color: #000000; }
+      .scroll-progress-wrap, .skip-link, .top-nav-group, .bg-switcher, .controls-rack, .grid-actions, .related-section {
+        display: none !important;
+      }
+      .god-panel, article, footer {
+        box-shadow: none;
+        border: 1px solid #cbd5e1;
+        background: #ffffff;
+        color: #000000;
+      }
+    }
   </style>
 </head>
-<body oncontextmenu="return false;">
+<body id="top">
+  <div class="scroll-progress-wrap" aria-hidden="true">
+    <div class="scroll-progress-bar" id="scrollProgressBar"></div>
+  </div>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
 
-  <!-- Header -->
   <header>
-    <h1>God-Mode CSS Glassmorphism Studio</h1>
-    <p>Zero-Latency Frosted Glass Engine: Noise Grain Overlay, Multi-Framework Code &amp; Interactive Drag</p>
+    <div class="header-inner">
+      <div class="header-top-row">
+        <a href="index.html" class="brand-link">Panchal Tools</a>
+        <div class="top-nav-group">
+          <a href="index.html" class="top-btn">All Tools</a>
+          <a href="about.html" class="top-btn">About</a>
+          <a href="contact.html" class="top-btn">Contact</a>
+          <button type="button" class="top-btn" id="themeToggle" aria-label="Toggle dark or light theme" aria-pressed="false">
+            <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="12" cy="12" r="5"></circle>
+              <line x1="12" y1="1" x2="12" y2="3"></line>
+              <line x1="12" y1="21" x2="12" y2="23"></line>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+              <line x1="1" y1="12" x2="3" y2="12"></line>
+              <line x1="21" y1="12" x2="23" y2="12"></line>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+            </svg>
+            <span id="themeLabel">Light</span>
+          </button>
+        </div>
+      </div>
+      <h1>CSS Glassmorphism Studio</h1>
+      <p>Frosted Glass Engine: Noise Grain Overlay, Multi-Framework Code &amp; Interactive Drag</p>
+    </div>
   </header>
 
-  <main>
+  <main id="main-content">
     <div class="god-panel">
-      
       <div class="badge-bar">
-        <span class="badge">🚀 Multi-Code Matrix</span>
-        <span class="badge">🎨 Noise Grain Injection</span>
-        <span class="badge">🖱️ Draggable UI Element</span>
-        <span class="badge">🛡️ Anti-Tamper Shield</span>
+        <span class="badge">Multi-Code Matrix</span>
+        <span class="badge">Noise Grain Overlay</span>
+        <span class="badge">Mouse &amp; Touch Drag</span>
+        <span class="badge">100% Client-Side</span>
       </div>
 
-      <!-- Live Canvas & Controls Grid -->
       <div class="studio-grid">
-        
         <div>
-          <!-- Stage Background Switcher -->
-          <div class="bg-switcher">
-            <button class="active" id="btnBgMesh">Gradient Mesh</button>
-            <button id="btnBgCyber">Cyberpunk</button>
-            <button id="btnBgDark">Abstract Dark</button>
+          <div class="bg-switcher" role="group" aria-label="Canvas background preset">
+            <button type="button" class="active" id="btnBgMesh">Gradient Mesh</button>
+            <button type="button" id="btnBgCyber">Cyberpunk</button>
+            <button type="button" id="btnBgDark">Abstract Dark</button>
+            <button type="button" id="btnResetPos">Center Card</button>
           </div>
 
-          <!-- Canvas Stage -->
-          <div class="canvas-stage bg-gradient-mesh" id="canvasStage">
+          <div class="canvas-stage bg-gradient-mesh" id="canvasStage" aria-label="Interactive glassmorphism preview stage">
             <div class="bg-shape shape-1"></div>
             <div class="bg-shape shape-2"></div>
             <div class="bg-shape shape-3"></div>
-            
-            <div class="glass-preview" id="glassPreview">
+
+            <div class="glass-preview" id="glassPreview" tabindex="0" aria-label="Draggable glassmorphic preview card">
               <div class="glass-noise-layer" id="glassNoise"></div>
               <h3>Glassmorphic Card</h3>
-              <p>Drag me around the canvas to test transparency over different colors.</p>
+              <p>Drag me (mouse or touch) around the stage to test transparency over different colors.</p>
             </div>
           </div>
         </div>
 
-        <!-- Controls Rack -->
         <div class="controls-rack">
-          
           <div class="control-item">
             <div class="control-label">
-              <span>Blur Radius (धुंधलापन)</span>
+              <label for="inputBlur">Blur Radius (धुंधलापन)</label>
               <span id="valBlur">16px</span>
             </div>
             <input type="range" id="inputBlur" min="0" max="45" value="16">
@@ -577,7 +829,7 @@
 
           <div class="control-item">
             <div class="control-label">
-              <span>Transparency (पारदर्शिता)</span>
+              <label for="inputOpacity">Transparency (पारदर्शिता)</label>
               <span id="valOpacity">0.25</span>
             </div>
             <input type="range" id="inputOpacity" min="0.05" max="0.95" step="0.05" value="0.25">
@@ -585,7 +837,7 @@
 
           <div class="control-item">
             <div class="control-label">
-              <span>Noise Grain (दानेदार टेक्सचर)</span>
+              <label for="inputNoise">Noise Grain (दानेदार टेक्सचर)</label>
               <span id="valNoise">0%</span>
             </div>
             <input type="range" id="inputNoise" min="0" max="60" value="0">
@@ -593,7 +845,7 @@
 
           <div class="control-item">
             <div class="control-label">
-              <span>Border Highlight (किनारा चमक)</span>
+              <label for="inputBorder">Border Highlight (किनारा चमक)</label>
               <span id="valBorder">0.30</span>
             </div>
             <input type="range" id="inputBorder" min="0" max="0.85" step="0.05" value="0.30">
@@ -601,7 +853,7 @@
 
           <div class="control-item">
             <div class="control-label">
-              <span>Corner Radius (कोनों की गोलाई)</span>
+              <label for="inputRadius">Corner Radius (कोनों की गोलाई)</label>
               <span id="valRadius">16px</span>
             </div>
             <input type="range" id="inputRadius" min="0" max="50" value="16">
@@ -609,49 +861,47 @@
 
           <div class="control-item">
             <div class="control-label">
-              <span>Elevation Shadow (छाया प्रभाव)</span>
+              <label for="inputShadow">Elevation Shadow (छाया प्रभाव)</label>
               <span id="valShadow">0.35</span>
             </div>
             <input type="range" id="inputShadow" min="0" max="0.8" step="0.05" value="0.35">
           </div>
 
           <div class="color-row">
-            <span style="font-size: 0.88rem; font-weight: 600;">Glass Tint Color</span>
+            <label for="inputColor" style="font-size: 0.86rem; font-weight: 600;">Glass Tint Color</label>
             <input type="color" id="inputColor" value="#ffffff">
           </div>
-
         </div>
-
       </div>
 
-      <!-- Code Terminal: 5 Framework Tabs -->
       <div class="code-terminal">
-        <div class="terminal-tabs">
-          <button class="tab-btn active" id="tabCSS">Vanilla CSS</button>
-          <button class="tab-btn" id="tabTailwind">Tailwind CSS Classes</button>
-          <button class="tab-btn" id="tabInline">Inline HTML Style</button>
-          <button class="tab-btn" id="tabSCSS">SCSS Mixin</button>
-          <button class="tab-btn" id="tabTokens">CSS Variables</button>
+        <div class="terminal-tabs" role="tablist" aria-label="Export code format">
+          <button type="button" role="tab" aria-selected="true" class="tab-btn active" id="tabCSS">Vanilla CSS</button>
+          <button type="button" role="tab" aria-selected="false" class="tab-btn" id="tabTailwind">Tailwind CSS Classes</button>
+          <button type="button" role="tab" aria-selected="false" class="tab-btn" id="tabInline">Inline HTML Style</button>
+          <button type="button" role="tab" aria-selected="false" class="tab-btn" id="tabSCSS">SCSS Mixin</button>
+          <button type="button" role="tab" aria-selected="false" class="tab-btn" id="tabTokens">CSS Variables</button>
         </div>
-        <pre><code id="codeOutput"></code></pre>
+        <pre><code id="codeOutput" aria-live="polite"></code></pre>
+        <p class="format-note" id="formatNote">Standard CSS with Safari <code>-webkit-backdrop-filter</code> prefix included.</p>
       </div>
 
       <div class="grid-actions">
-        <button class="btn-primary" id="btnCopyCode">📋 Copy Generated Code</button>
-        <button class="btn-dark" id="btnPresetFrost">❄️ Heavy Frost</button>
-        <button class="btn-dark" id="btnPresetDark">🌑 Dark Obsidian</button>
-        <button class="btn-dark" id="btnPresetVision">👓 VisionOS Style</button>
+        <button type="button" class="btn-primary" id="btnCopyCode">Copy Generated Code</button>
+        <button type="button" class="btn-dark" id="btnDownloadCss">Download .css</button>
+        <button type="button" class="btn-dark" id="btnPresetFrost">Heavy Frost</button>
+        <button type="button" class="btn-dark" id="btnPresetDark">Dark Obsidian</button>
+        <button type="button" class="btn-dark" id="btnPresetVision">VisionOS Style</button>
+        <button type="button" class="btn-dark" id="btnResetAll">Reset All</button>
       </div>
 
-      <div class="status-alert" id="statusAlert"></div>
-
+      <div class="status-alert" id="statusAlert" role="status" aria-live="polite"></div>
     </div>
 
-    <!-- 500+ Words Bilingual Technical SEO Guide -->
     <article>
       <h2>Glassmorphism UI Trend Kya Hai? (विस्तृत तकनीकी गाइड)</h2>
       <p>
-        <strong>Glassmorphism (ग्लास मॉर्फिज्म)</strong> आधुनिक वेब और मोबाइल एप्लिकेशन डिज़ाइन का सबसे प्रभावी विज़ुअल ट्रेंड है। इस डिज़ाइन में कार्ड्स, मोडल डायलॉग्स, नेविगेशन बार और साइडबार जैसे UI घटकों को एक पारभासी (translucent / frosted glass) जैसा लुक दिया जाता है। इस प्रभाव की शुरुआत Apple के macOS Big Sur और iOS इंटरफेस के साथ हुई, जिसके बाद Microsoft के Fluent Design System, Apple VisionOS और आधुनिक वेब फ्रेमवर्क्स ने इसे अपनी कोर स्टाइलिंग गाइड में शामिल किया।
+        <strong>Glassmorphism (ग्लास मॉर्फिज्म)</strong> आधुनिक वेब और मोबाइल एप्लिकेशन डिज़ाइन का सबसे प्रभावी विज़ुअल ट्रेंड है। इस डिज़ाइन में कार्ड्स, मोडल डायलॉग्स, नेविगेशन बार और साइडबार जैसे UI घटकों को एक पारभासी (translucent / frosted glass) जैसा लुक दिया जाता है।
       </p>
       <p>
         यह इफ़ेक्ट किसी एलिमेंट के पीछे मौजूद बैकग्राउंड लेयर को धुंधला (blur) करके और उस पर हल्की लाइट रिफ्लेक्शन जोड़कर गहराई (visual depth) पैदा करता है। इसे प्राप्त करने के लिए आधिकारिक <a href="https://www.w3.org/TR/filter-effects-1/" target="_blank" rel="noopener">W3C Filter Effects Specification</a> के अंतर्गत CSS <code>backdrop-filter</code> प्रॉपर्टी का उपयोग किया जाता है।
@@ -659,69 +909,122 @@
 
       <h2>Core CSS Rules for Frosted Glass (ग्लास प्रभाव के 4 मुख्य नियम)</h2>
       <ol>
-        <li><strong>Translucent Background (पारदर्शी बैकग्राउंड):</strong> सॉलिड हेक्स कलर कोड (जैसे <code>#ffffff</code>) के बजाय <code>rgba(R, G, B, Opacity)</code> का उपयोग किया जाता है, ताकि बैकग्राउंड का विज़ुअल डेटा हल्का सा झलकता रहे और फ्लैट न लगे।</li>
-        <li><strong>Backdrop Filter Blur (धुंधलापन):</strong> <code>backdrop-filter: blur(...)</code> प्रॉपर्टी एलिमेंट के पीछे स्थित ग्राफिक्स को रियल-टाइम में धुंधला करती है। Apple Safari और iOS ब्राउज़र्स के साथ पूर्ण अनुकूलता बनाए रखने के लिए <code>-webkit-backdrop-filter</code> लगाना अनिवार्य होता है।</li>
-        <li><strong>Reflective Border Highlight (कांच का किनारा):</strong> 1px की सेमी-ट्रांसपेरेंट व्हाइट बॉर्डर (जैसे <code>rgba(255, 255, 255, 0.25)</code>) कांच के कोनों पर रिफ्लेक्ट होने वाली रोशनी जैसा आभास कराती है, जिससे एलिमेंट बैकग्राउंड से अलग और उभरा हुआ दिखाई देता है।</li>
-        <li><strong>Soft Diffused Shadow:</strong> एक हल्का <code>box-shadow</code> कार्ड को 3D एलिवेशन प्रदान करता है, जिससे वह स्क्रीन पर तैरता हुआ महसूस होता है।</li>
+        <li><strong>Translucent Background (पारदर्शी बैकग्राउंड):</strong> सॉलिड हेक्स कलर कोड के बजाय <code>rgba(R, G, B, Opacity)</code> का उपयोग किया जाता है, ताकि बैकग्राउंड का विज़ुअल डेटा हल्का सा झलकता रहे।</li>
+        <li><strong>Backdrop Filter Blur (धुंधलापन):</strong> <code>backdrop-filter: blur(...)</code> प्रॉपर्टी एलिमेंट के पीछे स्थित ग्राफिक्स को धुंधला करती है। Safari अनुकूलता के लिए <code>-webkit-backdrop-filter</code> उपयोगी रहता है।</li>
+        <li><strong>Reflective Border Highlight (कांच का किनारा):</strong> सेमी-ट्रांसपेरेंट बॉर्डर कांच के किनारों पर रिफ्लेक्शन जैसा आभास देती है।</li>
+        <li><strong>Soft Diffused Shadow:</strong> हल्का <code>box-shadow</code> कार्ड को depth प्रदान करता है।</li>
       </ol>
 
       <h2>Tailwind CSS &amp; Modern Framework Integration</h2>
       <p>
-        आधुनिक वेब डेवलपमेंट में डेवलपर्स रॉ सीएसएस के स्थान पर <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/backdrop-filter" target="_blank" rel="noopener">MDN Web Docs</a> मानकों पर आधारित Tailwind CSS यूटिलिटी क्लास का उपयोग करना पसंद करते हैं। हमारा टूल <code>bg-white/[0.2] backdrop-blur-[16px] rounded-[16px] border border-white/[0.3] shadow-lg</code> जैसी सटीक क्लासेस स्वतः तैयार करता है, जिसे सीधे React, Next.js, Vue या plain HTML में उपयोग किया जा सकता है।
+        आधुनिक वेब डेवलपमेंट में डेवलपर्स <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/backdrop-filter" target="_blank" rel="noopener">MDN Web Docs</a> मानकों के साथ Tailwind CSS यूटिलिटी क्लासेस का उपयोग करते हैं। नोट: <code>backdrop-blur-[...]</code> या <code>bg-[rgba(...)]</code> जैसी arbitrary classes के लिए आपके प्रोजेक्ट में Tailwind CSS scanner/build सक्रिय होना चाहिए।
       </p>
 
       <h2>How to Use This Tool (टूल का उपयोग कैसे करें)</h2>
       <ol>
         <li>Studio grid में दिए गए स्लाइडर्स (Blur Radius, Opacity, Noise Grain, Shadow) को अपनी आवश्यकतानुसार एडजस्ट करें।</li>
-        <li>कैनवास स्टेज में लाइव प्रीव्यू का रीयल-टाइम इफ़ेक्ट देखें और कार्ड को स्क्रीन पर ड्रैग करके अलग-अलग कलर्स पर चेक करें।</li>
-        <li>Vanilla CSS, Tailwind CSS, Inline HTML Style, SCSS या Design Tokens टैब में से अपना कोड फॉर्मेट चुनें।</li>
-        <li><strong>Copy Generated Code</strong> बटन पर क्लिक करें और कोड सीधे अपने प्रोजेक्ट में पेस्ट करें।</li>
+        <li>कैनवास स्टेज में लाइव प्रीव्यू का रीयल-टाइम इफ़ेक्ट देखें और कार्ड को माउस या टच से ड्रैग करें।</li>
+        <li>Vanilla CSS, Tailwind CSS, Inline HTML Style, SCSS या CSS Variables टैब में से अपना कोड फॉर्मेट चुनें।</li>
+        <li><strong>Copy Generated Code</strong> या <strong>Download .css</strong> बटन का उपयोग करके कोड अपने प्रोजेक्ट में लें।</li>
       </ol>
 
       <h2>Frequently Asked Questions (FAQs)</h2>
-      <div style="margin-bottom: 1.25rem;">
-        <strong>Q1. क्या backdrop-filter सभी आधुनिक ब्राउज़र्स में काम करता है?</strong>
-        <p>हाँ, Google Chrome, Mozilla Firefox, Microsoft Edge और Apple Safari सभी इस प्रॉपर्टी को पूरी तरह सपोर्ट करते हैं। हमारा टूल Safari कम्पैटिबिलिटी के लिए <code>-webkit-</code> प्रीफिक्स स्वतः कोड में जोड़ देता है।</p>
-      </div>
-      <div style="margin-bottom: 1.25rem;">
-        <strong>Q2. Can heavy glassmorphism impact mobile rendering performance?</strong>
-        <p>यदि ब्लर रेडियस 10px से 25px के बीच रखा जाए तो आधुनिक मोबाइल GPUs इसे आसानी से 60 FPS पर रेंडर कर लेते हैं। अत्यधिक ब्लर (50px+) लो-एंड डिवाइसेस पर हल्का स्क्रॉलिंग लैग पैदा कर सकता है।</p>
-      </div>
-      <div>
-        <strong>Q3. ग्लास मॉर्फिज्म इफ़ेक्ट के लिए सबसे बेहतरीन बैकग्राउंड कौन सा होता है?</strong>
-        <p>कलरफुल ग्रेडिएंट्स (vibrant gradients), ज्योमेट्रिक शेप्स या हाई-कंट्रास्ट फोटोग्राफी बैकग्राउंड पर फ्रॉस्टेड ग्लास का लुक सबसे ज्यादा उभर कर सामने आता है।</p>
-      </div>
+      <details class="faq-item">
+        <summary>Q1. क्या backdrop-filter सभी आधुनिक ब्राउज़र्स में काम करता है?</summary>
+        <p>हाँ, Chrome, Firefox, Edge और Safari के आधुनिक वर्ज़न्स इस प्रॉपर्टी को सपोर्ट करते हैं। Safari अनुकूलता के लिए <code>-webkit-backdrop-filter</code> भी कोड में दिया गया है।</p>
+      </details>
+      <details class="faq-item">
+        <summary>Q2. Can heavy glassmorphism impact mobile rendering performance?</summary>
+        <p>यदि ब्लर रेडियस मध्यम रखा जाए तो आधुनिक मोबाइल GPUs इसे आसानी से रेंडर कर लेते हैं। बहुत अधिक ब्लर (40px–45px+) कम शक्ति वाले डिवाइसेस पर भारी पड़ सकता है।</p>
+      </details>
+      <details class="faq-item">
+        <summary>Q3. ग्लास मॉर्फिज्म इफ़ेक्ट के लिए सबसे बेहतरीन बैकग्राउंड कौन सा होता है?</summary>
+        <p>कलरफुल ग्रेडिएंट्स, ज्योमेट्रिक शेप्स या हाई-कंट्रास्ट बैकग्राउंड पर फ्रॉस्टेड ग्लास का लुक सबसे स्पष्ट दिखाई देता है।</p>
+      </details>
     </article>
+
+    <section class="related-section" aria-label="Related Image and Design Tools">
+      <h3>Related Image &amp; Design Tools</h3>
+      <div class="related-links">
+        <a href="resizer.html" class="related-chip">Image Resizer</a>
+        <a href="qr-generator.html" class="related-chip">QR Generator</a>
+        <a href="exif-data-remover.html" class="related-chip">EXIF Remover</a>
+        <a href="svg-to-png.html" class="related-chip">SVG to PNG</a>
+        <a href="index.html" class="related-chip cta">All Tools</a>
+      </div>
+    </section>
   </main>
 
-  <!-- Official Standards Footer -->
   <footer>
-    <p>&copy; 2026 Modern CSS Architecture. Built strictly adhering to W3C Filter Effects &amp; CSS Specifications.</p>
+    <p>&copy; <span id="footerYear">2026</span> <strong>Panchal Tools</strong>. All rights reserved.</p>
     <p>
-      <a href="https://www.w3.org/TR/filter-effects-1/" target="_blank" rel="noopener">W3C Filter Effects Standard</a> &bull;
+      <a href="index.html">Home</a> |
+      <a href="about.html">About Us</a> |
+      <a href="contact.html">Contact Us</a> |
+      <a href="privacy-policy.html">Privacy Policy</a> |
+      <a href="terms.html">Terms &amp; Conditions</a>
+    </p>
+    <p style="margin-top: 0.4rem;">
+      <a href="https://www.w3.org/TR/filter-effects-1/" target="_blank" rel="noopener">W3C Filter Effects</a> &bull;
       <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/backdrop-filter" target="_blank" rel="noopener">MDN backdrop-filter</a> &bull;
       <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/box-shadow" target="_blank" rel="noopener">MDN Box-Shadow</a>
     </p>
   </footer>
 
-  <!-- Super God-Mode Script Engine -->
   <script>
     (function () {
       'use strict';
 
-      // 1. HARDENED ANTI-TAMPER SHIELD
-      document.addEventListener('keydown', function (e) {
-        if (e.keyCode === 123 || (e.ctrlKey && e.shiftKey && (e.keyCode === 73 || e.keyCode === 74 || e.keyCode === 67)) || (e.ctrlKey && e.keyCode === 85)) {
-          e.preventDefault();
-          return false;
-        }
-      });
+      // Footer year
+      const yearEl = document.getElementById('footerYear');
+      if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 
-      // 2. DOM INTERACTION REFERENCES
+      // Scroll progress bar
+      const progressBar = document.getElementById('scrollProgressBar');
+      function updateProgress() {
+        if (!progressBar) return;
+        const scrollTop = window.scrollY || document.documentElement.scrollTop || 0;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+        progressBar.style.width = pct + '%';
+      }
+      window.addEventListener('scroll', updateProgress, { passive: true });
+      updateProgress();
+
+      // Theme toggle (shared key with Panchal Tools pages)
+      const root = document.documentElement;
+      const themeToggle = document.getElementById('themeToggle');
+      const themeLabel = document.getElementById('themeLabel');
+      const themeColorMeta = document.getElementById('themeColorMeta');
+
+      function applyTheme(mode) {
+        const isLight = mode === 'light';
+        root.setAttribute('data-theme', isLight ? 'light' : 'dark');
+        if (themeToggle) themeToggle.setAttribute('aria-pressed', String(isLight));
+        if (themeLabel) themeLabel.textContent = isLight ? 'Dark' : 'Light';
+        if (themeColorMeta) themeColorMeta.setAttribute('content', isLight ? '#f1f5f9' : '#050811');
+        try { localStorage.setItem('panchal_theme', isLight ? 'light' : 'dark'); } catch (e) {}
+      }
+
+      try {
+        const saved = localStorage.getItem('panchal_theme');
+        if (saved === 'light' || saved === 'dark') {
+          applyTheme(saved);
+        }
+      } catch (e) {}
+
+      if (themeToggle) {
+        themeToggle.addEventListener('click', function () {
+          const current = root.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+          applyTheme(current === 'light' ? 'dark' : 'light');
+        });
+      }
+
+      // Studio DOM references
       const canvasStage = document.getElementById('canvasStage');
       const glassPreview = document.getElementById('glassPreview');
       const glassNoise = document.getElementById('glassNoise');
-      
+
       const inputBlur = document.getElementById('inputBlur');
       const inputOpacity = document.getElementById('inputOpacity');
       const inputNoise = document.getElementById('inputNoise');
@@ -738,26 +1041,37 @@
       const valShadow = document.getElementById('valShadow');
 
       const codeOutput = document.getElementById('codeOutput');
+      const formatNote = document.getElementById('formatNote');
       const btnCopyCode = document.getElementById('btnCopyCode');
+      const btnDownloadCss = document.getElementById('btnDownloadCss');
+      const btnResetAll = document.getElementById('btnResetAll');
+      const btnResetPos = document.getElementById('btnResetPos');
       const statusAlert = document.getElementById('statusAlert');
 
       let currentMode = 'css';
+      let alertTimer = null;
 
-      // SVG Data-URI Grain Noise Generator
       const noiseDataUri = "data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.7'/%3E%3C/svg%3E";
-      glassNoise.style.backgroundImage = `url("${noiseDataUri}")`;
+      if (glassNoise) {
+        glassNoise.style.backgroundImage = 'url("' + noiseDataUri + '")';
+      }
 
       function notify(msg) {
+        if (!statusAlert) return;
         statusAlert.textContent = msg;
-        statusAlert.className = 'status-alert active success';
-        setTimeout(() => {
-          statusAlert.className = 'status-alert';
-        }, 4000);
+        statusAlert.classList.remove('success');
+        void statusAlert.offsetWidth;
+        statusAlert.classList.add('active', 'success');
+        if (alertTimer) clearTimeout(alertTimer);
+        alertTimer = setTimeout(function () {
+          statusAlert.classList.remove('active', 'success');
+        }, 3500);
       }
 
       function hexToRgb(hex) {
-        let c = hex.replace('#', '');
-        if (c.length === 3) c = c.split('').map(x => x + x).join('');
+        let c = String(hex || '#ffffff').replace('#', '').trim();
+        if (c.length === 3) c = c.split('').map(function (x) { return x + x; }).join('');
+        if (!/^[0-9a-fA-F]{6}$/.test(c)) return { r: 255, g: 255, b: 255 };
         const num = parseInt(c, 16);
         return {
           r: (num >> 16) & 255,
@@ -766,7 +1080,17 @@
         };
       }
 
-      // 3. CORE REAL-TIME RENDERER
+      function getVanillaCss(rgb, blur, opacity, borderOpacity, radius, shadowOpacity) {
+        return '.glass-card {\n' +
+          '  background: rgba(' + rgb.r + ', ' + rgb.g + ', ' + rgb.b + ', ' + opacity + ');\n' +
+          '  backdrop-filter: blur(' + blur + 'px);\n' +
+          '  -webkit-backdrop-filter: blur(' + blur + 'px);\n' +
+          '  border-radius: ' + radius + 'px;\n' +
+          '  border: 1px solid rgba(255, 255, 255, ' + borderOpacity + ');\n' +
+          '  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, ' + shadowOpacity + ');\n' +
+          '}';
+      }
+
       function renderGlass() {
         const blur = inputBlur.value;
         const opacity = inputOpacity.value;
@@ -776,85 +1100,76 @@
         const shadowOpacity = inputShadow.value;
         const rgb = hexToRgb(inputColor.value);
 
-        valBlur.textContent = `${blur}px`;
+        valBlur.textContent = blur + 'px';
         valOpacity.textContent = opacity;
-        valNoise.textContent = `${noise}%`;
+        valNoise.textContent = noise + '%';
         valBorder.textContent = borderOpacity;
-        valRadius.textContent = `${radius}px`;
+        valRadius.textContent = radius + 'px';
         valShadow.textContent = shadowOpacity;
 
-        // Apply Real-time CSS to Visual Element
-        glassPreview.style.background = `rgba(${rgb.r}, ${rgb.g}, ${rgb.b}, ${opacity})`;
-        glassPreview.style.backdropFilter = `blur(${blur}px)`;
-        glassPreview.style.webkitBackdropFilter = `blur(${blur}px)`;
-        glassPreview.style.borderRadius = `${radius}px`;
-        glassPreview.style.border = `1px solid rgba(255, 255, 255, ${borderOpacity})`;
-        glassPreview.style.boxShadow = `0 8px 32px 0 rgba(0, 0, 0, ${shadowOpacity})`;
-        glassNoise.style.opacity = noise / 100;
+        glassPreview.style.background = 'rgba(' + rgb.r + ', ' + rgb.g + ', ' + rgb.b + ', ' + opacity + ')';
+        glassPreview.style.backdropFilter = 'blur(' + blur + 'px)';
+        glassPreview.style.webkitBackdropFilter = 'blur(' + blur + 'px)';
+        glassPreview.style.borderRadius = radius + 'px';
+        glassPreview.style.border = '1px solid rgba(255, 255, 255, ' + borderOpacity + ')';
+        glassPreview.style.boxShadow = '0 8px 32px 0 rgba(0, 0, 0, ' + shadowOpacity + ')';
+        glassNoise.style.opacity = String(Number(noise) / 100);
 
-        // Output Formats
         if (currentMode === 'css') {
-          codeOutput.textContent = 
-`.glass-card {
-  background: rgba(${rgb.r}, ${rgb.g}, ${rgb.b}, ${opacity});
-  backdrop-filter: blur(${blur}px);
-  -webkit-backdrop-filter: blur(${blur}px);
-  border-radius: ${radius}px;
-  border: 1px solid rgba(255, 255, 255, ${borderOpacity});
-  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, ${shadowOpacity});
-}`;
+          codeOutput.textContent = getVanillaCss(rgb, blur, opacity, borderOpacity, radius, shadowOpacity);
+          formatNote.innerHTML = 'Standard CSS with Safari <code>-webkit-backdrop-filter</code> prefix included.';
         } else if (currentMode === 'tailwind') {
-          codeOutput.textContent = 
-`<!-- Tailwind CSS Utility Classes -->
-<div class="bg-[rgba(${rgb.r},${rgb.g},${rgb.b},${opacity})] backdrop-blur-[${blur}px] rounded-[${radius}px] border border-white/[${borderOpacity}] shadow-[0_8px_32px_0_rgba(0,0,0,${shadowOpacity})] p-6">
-  <!-- Content here -->
-</div>`;
+          codeOutput.textContent =
+            '<!-- Tailwind CSS Utility Classes -->\n' +
+            '<div class="bg-[rgba(' + rgb.r + ',' + rgb.g + ',' + rgb.b + ',' + opacity + ')] backdrop-blur-[' + blur + 'px] rounded-[' + radius + 'px] border border-white/[' + borderOpacity + '] shadow-[0_8px_32px_0_rgba(0,0,0,' + shadowOpacity + ')] p-6">\n' +
+            '  <!-- Content here -->\n' +
+            '</div>';
+          formatNote.innerHTML = 'Requires Tailwind CSS arbitrary-value support in your project build.';
         } else if (currentMode === 'inline') {
-          codeOutput.textContent = 
-`<div style="background: rgba(${rgb.r}, ${rgb.g}, ${rgb.b}, ${opacity}); backdrop-filter: blur(${blur}px); -webkit-backdrop-filter: blur(${blur}px); border-radius: ${radius}px; border: 1px solid rgba(255, 255, 255, ${borderOpacity}); box-shadow: 0 8px 32px 0 rgba(0, 0, 0, ${shadowOpacity}); padding: 1.5rem;">
-  <!-- Content here -->
-</div>`;
+          codeOutput.textContent =
+            '<div style="background: rgba(' + rgb.r + ', ' + rgb.g + ', ' + rgb.b + ', ' + opacity + '); backdrop-filter: blur(' + blur + 'px); -webkit-backdrop-filter: blur(' + blur + 'px); border-radius: ' + radius + 'px; border: 1px solid rgba(255, 255, 255, ' + borderOpacity + '); box-shadow: 0 8px 32px 0 rgba(0, 0, 0, ' + shadowOpacity + '); padding: 1.5rem;">\n' +
+            '  <!-- Content here -->\n' +
+            '</div>';
+          formatNote.innerHTML = 'Ready for direct inline HTML usage.';
         } else if (currentMode === 'scss') {
-          codeOutput.textContent = 
-`@mixin glassmorphic-card($bg: rgba(${rgb.r}, ${rgb.g}, ${rgb.b}, ${opacity})) {
-  background: $bg;
-  backdrop-filter: blur(${blur}px);
-  -webkit-backdrop-filter: blur(${blur}px);
-  border-radius: ${radius}px;
-  border: 1px solid rgba(255, 255, 255, ${borderOpacity});
-  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, ${shadowOpacity});
-}
-
-.glass-card {
-  @include glassmorphic-card;
-}`;
+          codeOutput.textContent =
+            '@mixin glassmorphic-card($bg: rgba(' + rgb.r + ', ' + rgb.g + ', ' + rgb.b + ', ' + opacity + ')) {\n' +
+            '  background: $bg;\n' +
+            '  backdrop-filter: blur(' + blur + 'px);\n' +
+            '  -webkit-backdrop-filter: blur(' + blur + 'px);\n' +
+            '  border-radius: ' + radius + 'px;\n' +
+            '  border: 1px solid rgba(255, 255, 255, ' + borderOpacity + ');\n' +
+            '  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, ' + shadowOpacity + ');\n' +
+            '}\n\n' +
+            '.glass-card {\n' +
+            '  @include glassmorphic-card;\n' +
+            '}';
+          formatNote.innerHTML = 'Reusable SCSS mixin for Sass/SCSS stylesheets.';
         } else if (currentMode === 'tokens') {
-          codeOutput.textContent = 
-`:root {
-  --glass-bg: rgba(${rgb.r}, ${rgb.g}, ${rgb.b}, ${opacity});
-  --glass-blur: ${blur}px;
-  --glass-radius: ${radius}px;
-  --glass-border: 1px solid rgba(255, 255, 255, ${borderOpacity});
-  --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, ${shadowOpacity});
-}
-
-.glass-card {
-  background: var(--glass-bg);
-  backdrop-filter: blur(var(--glass-blur));
-  -webkit-backdrop-filter: blur(var(--glass-blur));
-  border-radius: var(--glass-radius);
-  border: var(--glass-border);
-  box-shadow: var(--glass-shadow);
-}`;
+          codeOutput.textContent =
+            ':root {\n' +
+            '  --glass-bg: rgba(' + rgb.r + ', ' + rgb.g + ', ' + rgb.b + ', ' + opacity + ');\n' +
+            '  --glass-blur: ' + blur + 'px;\n' +
+            '  --glass-radius: ' + radius + 'px;\n' +
+            '  --glass-border: 1px solid rgba(255, 255, 255, ' + borderOpacity + ');\n' +
+            '  --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, ' + shadowOpacity + ');\n' +
+            '}\n\n' +
+            '.glass-card {\n' +
+            '  background: var(--glass-bg);\n' +
+            '  backdrop-filter: blur(var(--glass-blur));\n' +
+            '  -webkit-backdrop-filter: blur(var(--glass-blur));\n' +
+            '  border-radius: var(--glass-radius);\n' +
+            '  border: var(--glass-border);\n' +
+            '  box-shadow: var(--glass-shadow);\n' +
+            '}';
+          formatNote.innerHTML = 'Design tokens using native CSS custom properties.';
         }
       }
 
-      // Controller Event Listeners
-      [inputBlur, inputOpacity, inputNoise, inputBorder, inputRadius, inputShadow, inputColor].forEach(control => {
+      [inputBlur, inputOpacity, inputNoise, inputBorder, inputRadius, inputShadow, inputColor].forEach(function (control) {
         control.addEventListener('input', renderGlass);
       });
 
-      // Tab Management
       const tabs = [
         { id: 'tabCSS', mode: 'css' },
         { id: 'tabTailwind', mode: 'tailwind' },
@@ -863,26 +1178,35 @@
         { id: 'tabTokens', mode: 'tokens' }
       ];
 
-      tabs.forEach(t => {
-        document.getElementById(t.id).addEventListener('click', function() {
-          tabs.forEach(item => document.getElementById(item.id).classList.remove('active'));
+      tabs.forEach(function (t) {
+        const elTab = document.getElementById(t.id);
+        if (!elTab) return;
+        elTab.addEventListener('click', function () {
+          tabs.forEach(function (item) {
+            const b = document.getElementById(item.id);
+            if (b) {
+              b.classList.remove('active');
+              b.setAttribute('aria-selected', 'false');
+            }
+          });
           this.classList.add('active');
+          this.setAttribute('aria-selected', 'true');
           currentMode = t.mode;
           renderGlass();
         });
       });
 
-      // Canvas Background Switcher
       const bgBtns = [
         { btn: document.getElementById('btnBgMesh'), cls: 'bg-gradient-mesh' },
         { btn: document.getElementById('btnBgCyber'), cls: 'bg-cyberpunk' },
         { btn: document.getElementById('btnBgDark'), cls: 'bg-abstract-dark' }
       ];
 
-      bgBtns.forEach(item => {
-        item.btn.addEventListener('click', () => {
-          bgBtns.forEach(b => {
-            b.btn.classList.remove('active');
+      bgBtns.forEach(function (item) {
+        if (!item.btn) return;
+        item.btn.addEventListener('click', function () {
+          bgBtns.forEach(function (b) {
+            if (b.btn) b.btn.classList.remove('active');
             canvasStage.classList.remove(b.cls);
           });
           item.btn.classList.add('active');
@@ -890,46 +1214,112 @@
         });
       });
 
-      // Interactive Dragging Inside Canvas
-      let isDragging = false, startX, startY, origLeft = 0, origTop = 0;
-      glassPreview.addEventListener('mousedown', (e) => {
+      // Bounded Mouse & Touch Dragging
+      let isDragging = false;
+      let startX = 0;
+      let startY = 0;
+      let origX = 0;
+      let origY = 0;
+
+      function setCardOffset(x, y) {
+        const maxX = Math.max(0, (canvasStage.clientWidth - glassPreview.offsetWidth) / 2);
+        const maxY = Math.max(0, (canvasStage.clientHeight - glassPreview.offsetHeight) / 2);
+        const clampedX = Math.min(maxX, Math.max(-maxX, x));
+        const clampedY = Math.min(maxY, Math.max(-maxY, y));
+        origX = clampedX;
+        origY = clampedY;
+        glassPreview.style.transform = 'translate(' + clampedX + 'px, ' + clampedY + 'px)';
+      }
+
+      if (btnResetPos) {
+        btnResetPos.addEventListener('click', function () {
+          setCardOffset(0, 0);
+          notify('Card centered on stage.');
+        });
+      }
+
+      function startDrag(clientX, clientY) {
         isDragging = true;
-        startX = e.clientX;
-        startY = e.clientY;
-        const style = window.getComputedStyle(glassPreview);
-        origLeft = parseInt(style.left) || 0;
-        origTop = parseInt(style.top) || 0;
-      });
+        startX = clientX - origX;
+        startY = clientY - origY;
+      }
 
-      window.addEventListener('mousemove', (e) => {
+      function moveDrag(clientX, clientY) {
         if (!isDragging) return;
-        const dx = e.clientX - startX;
-        const dy = e.clientY - startY;
-        glassPreview.style.left = `${origLeft + dx}px`;
-        glassPreview.style.top = `${origTop + dy}px`;
+        setCardOffset(clientX - startX, clientY - startY);
+      }
+
+      function endDrag() {
+        isDragging = false;
+      }
+
+      glassPreview.addEventListener('mousedown', function (e) {
+        startDrag(e.clientX, e.clientY);
       });
 
-      window.addEventListener('mouseup', () => { isDragging = false; });
+      window.addEventListener('mousemove', function (e) {
+        moveDrag(e.clientX, e.clientY);
+      });
 
-      // Copy Code Trigger with Real GA4
-      btnCopyCode.addEventListener('click', async () => {
+      window.addEventListener('mouseup', endDrag);
+
+      glassPreview.addEventListener('touchstart', function (e) {
+        if (e.touches.length === 1) {
+          startDrag(e.touches[0].clientX, e.touches[0].clientY);
+        }
+      }, { passive: true });
+
+      window.addEventListener('touchmove', function (e) {
+        if (!isDragging || e.touches.length !== 1) return;
+        e.preventDefault();
+        moveDrag(e.touches[0].clientX, e.touches[0].clientY);
+      }, { passive: false });
+
+      window.addEventListener('touchend', endDrag);
+
+      // Copy Code
+      btnCopyCode.addEventListener('click', async function () {
         try {
           await navigator.clipboard.writeText(codeOutput.textContent);
-          notify('Code copied to clipboard successfully!');
-          
+          notify('Code copied to clipboard.');
           if (typeof gtag === 'function') {
             gtag('event', 'copy_glass_code', {
-              'event_category': 'CSS God Mode',
-              'event_label': currentMode
+              event_category: 'CSS Glassmorphism Studio',
+              event_label: currentMode
             });
           }
         } catch (e) {
-          notify('Copied using standard fallback!');
+          notify('Unable to copy automatically; please copy from the box.');
         }
       });
 
-      // Presets Handlers
-      document.getElementById('btnPresetFrost').addEventListener('click', () => {
+      // Download CSS
+      if (btnDownloadCss) {
+        btnDownloadCss.addEventListener('click', function () {
+          const rgb = hexToRgb(inputColor.value);
+          const cssText = getVanillaCss(
+            rgb,
+            inputBlur.value,
+            inputOpacity.value,
+            inputBorder.value,
+            inputRadius.value,
+            inputShadow.value
+          );
+          const blob = new Blob([cssText], { type: 'text/css;charset=utf-8' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = 'glassmorphism-card.css';
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          URL.revokeObjectURL(url);
+          notify('Downloaded glassmorphism-card.css');
+        });
+      }
+
+      // Presets
+      document.getElementById('btnPresetFrost').addEventListener('click', function () {
         inputBlur.value = 28;
         inputOpacity.value = 0.35;
         inputNoise.value = 15;
@@ -938,10 +1328,10 @@
         inputShadow.value = 0.45;
         inputColor.value = '#ffffff';
         renderGlass();
-        notify('Heavy Frost preset applied!');
+        notify('Heavy Frost preset applied.');
       });
 
-      document.getElementById('btnPresetDark').addEventListener('click', () => {
+      document.getElementById('btnPresetDark').addEventListener('click', function () {
         inputBlur.value = 18;
         inputOpacity.value = 0.50;
         inputNoise.value = 8;
@@ -950,10 +1340,10 @@
         inputShadow.value = 0.65;
         inputColor.value = '#0a0f1d';
         renderGlass();
-        notify('Dark Obsidian preset applied!');
+        notify('Dark Obsidian preset applied.');
       });
 
-      document.getElementById('btnPresetVision').addEventListener('click', () => {
+      document.getElementById('btnPresetVision').addEventListener('click', function () {
         inputBlur.value = 35;
         inputOpacity.value = 0.18;
         inputNoise.value = 25;
@@ -962,35 +1352,33 @@
         inputShadow.value = 0.25;
         inputColor.value = '#ffffff';
         renderGlass();
-        notify('Apple VisionOS style applied!');
+        notify('VisionOS style preset applied.');
       });
 
-      // Initialize
-      renderGlass();
-      Object.freeze(notify);
-    })();
-  </script> 
-    <!-- Related Image & Design Tools Section -->
-  <div class="container" style="margin-top: 30px; margin-bottom: 30px;">
-    <div style="background: #ffffff; border: 1px solid #cbd5e1; border-radius: 12px; padding: 22px;">
-      <h3 style="font-size: 16px; font-weight: 700; margin-bottom: 14px; color: #0f172a;">
-        🎨 सम्बंधित Image & Design Tools (Related Tools):
-      </h3>
-      <div style="display: flex; flex-wrap: wrap; gap: 10px;">
-        <a href="resizer.html" style="padding: 8px 14px; background: rgba(16, 185, 129, 0.08); color: #059669; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600;">🖼️ Image Resizer</a>
-        <a href="qr-generator.html" style="padding: 8px 14px; background: rgba(16, 185, 129, 0.08); color: #059669; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600;">📱 QR Generator</a>
-        <a href="exif-data-remover.html" style="padding: 8px 14px; background: rgba(16, 185, 129, 0.08); color: #059669; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600;">🛡️ EXIF Remover</a>
-        <a href="svg-to-png.html" style="padding: 8px 14px; background: rgba(16, 185, 129, 0.08); color: #059669; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600;">🖼️ SVG to PNG</a>
-        <a href="index.html" style="padding: 8px 14px; background: #059669; color: #ffffff; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600;">← All Tools</a>
-      </div>
-    </div>
-  </div>
-  <script src="translator.js"></script>
-<script src="share-buttons.js"></script>
-<script src="schema.js"></script>
-<script src="https://theaihub-tools.github.io/all-tools/tool-embed.js" defer></script>
-<script src="https://theaihub-tools.github.io/all-tools/coffee.js" defer></script>
-<script src="https://theaihub-tools.github.io/all-tools/trust-badge.js" defer></script>
+      if (btnResetAll) {
+        btnResetAll.addEventListener('click', function () {
+          inputBlur.value = 16;
+          inputOpacity.value = 0.25;
+          inputNoise.value = 0;
+          inputBorder.value = 0.30;
+          inputRadius.value = 16;
+          inputShadow.value = 0.35;
+          inputColor.value = '#ffffff';
+          setCardOffset(0, 0);
+          renderGlass();
+          notify('All studio settings reset to defaults.');
+        });
+      }
 
+      renderGlass();
+    })();
+  </script>
+
+  <script src="translator.js" defer></script>
+  <script src="share-buttons.js" defer></script>
+  <script src="schema.js" defer></script>
+  <script src="tool-embed.js" defer></script>
+  <script src="coffee.js" defer></script>
+  <script src="trust-badge.js" defer></script>
 </body>
 </html>
