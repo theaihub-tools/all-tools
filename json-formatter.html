@@ -12,35 +12,33 @@
 
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-  
+
   <!-- Comprehensive Technical SEO Meta Tags -->
-  <title>JSON Formatter, Validator & Tree Viewer - Free Online Tool</title>
-  <meta name="title" content="JSON Formatter, Validator & Tree Viewer - Free Online Tool">
+  <title>JSON Formatter, Validator & Tree Viewer - Free Online Tool | Panchal Tools</title>
   <meta name="description" content="Free online JSON Formatter, Validator, Beautifier, Minifier, CSV Converter and Interactive Tree Viewer. Sort keys, validate syntax, search, and download clean JSON with line numbers.">
   <meta name="keywords" content="json formatter, json validator, json tree viewer, sort json keys, json to csv, beautify json, minify json, format json online, fix json errors, json with line numbers, free developer tools">
-  <link rel="canonical" href="https://theaihub-tools.github.io/all-tools/json-formatter.html">
-  <meta name="author" content="The AI Hub Tools">
-  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://panchaltools.com/all-tools/json-formatter.html">
+  <meta name="author" content="Panchal Tools">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="theme-color" content="#0f172a">
 
-<!-- Open Graph -->
-<meta property="og:type" content="website">
-<meta property="og:title" content="JSON Formatter, Validator & Tree Viewer - The AI Hub Tools">
-<meta property="og:description" content="Beautify, sort keys, inspect with tree view, and validate JSON online instantly. 100% free and secure client-side tool.">
-<meta property="og:url" content="https://theaihub-tools.github.io/all-tools/json-formatter.html">
-<meta property="og:site_name" content="The AI Hub Tools">
-<meta property="og:image" content="https://theaihub-tools.github.io/all-tools/json-formatter-banner.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="JSON Formatter, Validator & Tree Viewer - Panchal Tools">
+  <meta property="og:description" content="Beautify, sort keys, inspect with tree view, and validate JSON online instantly. 100% free and secure client-side tool.">
+  <meta property="og:url" content="https://panchaltools.com/all-tools/json-formatter.html">
+  <meta property="og:site_name" content="Panchal Tools">
+  <meta property="og:image" content="https://panchaltools.com/all-tools/json-formatter-banner.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
 
-<!-- Twitter Card -->
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="JSON Formatter & Validator - Free Online Tool">
-<meta name="twitter:description" content="Validate, format, sort keys, fix, and view JSON data in a clean tree structure online.">
-<meta name="twitter:image" content="https://theaihub-tools.github.io/all-tools/json-formatter-banner.jpg">
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="JSON Formatter & Validator - Free Online Tool | Panchal Tools">
+  <meta name="twitter:description" content="Validate, format, sort keys, fix, and view JSON data in a clean tree structure online.">
+  <meta name="twitter:image" content="https://panchaltools.com/all-tools/json-formatter-banner.jpg">
 
-
-  <!-- Structured Data: WebApplication + FAQPage -->
+  <!-- Structured Data: SoftwareApplication + BreadcrumbList + FAQPage -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -48,6 +46,7 @@
       {
         "@type": "SoftwareApplication",
         "name": "JSON Formatter, Validator & Tree Viewer",
+        "url": "https://panchaltools.com/all-tools/json-formatter.html",
         "applicationCategory": "DeveloperApplication",
         "operatingSystem": "All",
         "offers": {
@@ -55,7 +54,35 @@
           "price": "0",
           "priceCurrency": "USD"
         },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Panchal Tools",
+          "url": "https://panchaltools.com/"
+        },
         "description": "An online developer tool to format, beautify, sort keys alphabetically, inspect, search, convert to CSV, validate, fix, and minify JSON strings with live line counters."
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Panchal Tools",
+            "item": "https://panchaltools.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "All Tools",
+            "item": "https://panchaltools.com/all-tools/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "JSON Formatter & Validator",
+            "item": "https://panchaltools.com/all-tools/json-formatter.html"
+          }
+        ]
       },
       {
         "@type": "FAQPage",
@@ -97,7 +124,7 @@
     ]
   }
   </script>
-  
+
   <style>
     :root {
       --bg: #0f172a;
@@ -114,7 +141,6 @@
       --error-bg: rgba(239, 68, 68, 0.15);
       --error-border: #ef4444;
 
-      /* Syntax Colors */
       --syn-key: #7dd3fc;
       --syn-str: #a7f3d0;
       --syn-num: #fde047;
@@ -127,6 +153,11 @@
       margin: 0;
       padding: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
     }
 
     body {
@@ -146,6 +177,7 @@
       padding: 16px 0;
       border-bottom: 1px solid var(--border);
       margin-bottom: 24px;
+      flex-wrap: wrap;
     }
 
     .top-nav a, .top-nav button {
@@ -242,6 +274,7 @@
     button.primary:hover {
       background: var(--accent-hover);
       border-color: var(--accent-hover);
+      color: #ffffff;
     }
 
     button.warning {
@@ -274,7 +307,6 @@
       display: none;
     }
 
-    /* Search Bar */
     .search-bar {
       display: flex;
       gap: 8px;
@@ -287,7 +319,7 @@
       flex-wrap: wrap;
     }
 
-    .search-bar input {
+    .search-bar input[type="text"] {
       flex: 1;
       min-width: 180px;
       background: #0f172a;
@@ -299,7 +331,7 @@
       outline: none;
     }
 
-    .search-bar input:focus {
+    .search-bar input[type="text"]:focus {
       border-color: var(--accent);
     }
 
@@ -403,6 +435,8 @@
       font-size: 0.84rem;
       color: var(--text-muted);
       font-weight: 500;
+      flex-wrap: wrap;
+      gap: 8px;
     }
 
     .view-toggle {
@@ -468,7 +502,6 @@
       tab-size: 2;
     }
 
-    /* Interactive Tree View */
     .tree-container {
       display: none;
       flex: 1;
@@ -485,6 +518,8 @@
       display: flex;
       gap: 6px;
       margin-bottom: 10px;
+      flex-wrap: wrap;
+      align-items: center;
     }
 
     .tree-controls button {
@@ -520,8 +555,8 @@
       display: none;
     }
 
-    .tree-key { 
-      color: var(--syn-key); 
+    .tree-key {
+      color: var(--syn-key);
       cursor: pointer;
     }
     .tree-key:hover {
@@ -538,7 +573,6 @@
       padding: 0 2px;
     }
 
-    /* SEO & Documentation */
     .seo-section {
       background: var(--card-bg);
       border: 1px solid var(--border);
@@ -584,7 +618,6 @@
       margin-bottom: 6px;
     }
 
-    /* FAQ */
     .faq-container {
       margin-top: 16px;
     }
@@ -611,7 +644,20 @@
       line-height: 1.6;
     }
 
-    /* Legal & URL Load Modals */
+    .related-box {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px;
+    }
+
+    .related-box h3 {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 14px;
+      color: var(--text);
+    }
+
     .modal {
       display: none;
       position: fixed;
@@ -706,35 +752,51 @@
     .footer-links a:hover, .footer-links button:hover {
       color: var(--accent);
     }
+
+    @media print {
+      .top-nav, .toolbar, .search-bar, .tree-controls, .modal, footer, .related-box {
+        display: none !important;
+      }
+      body {
+        background: #ffffff !important;
+        color: #000000 !important;
+        padding: 0 !important;
+      }
+      .editor-card, .seo-section {
+        background: #ffffff !important;
+        color: #000000 !important;
+        border: 1px solid #cccccc !important;
+      }
+    }
   </style>
 </head>
 <body>
 
   <!-- Top Navigation -->
-  <nav class="top-nav">
-    <a href="./">Home</a>
+  <nav class="top-nav" aria-label="Primary Navigation">
+    <a href="index.html">Home</a>
     <button type="button" onclick="showModal('about')">About Us</button>
-    <a href="mailto:support@theaihubtools.com">Contact</a>
+    <a href="mailto:dikshitpanchal0464@gmail.com">Contact</a>
     <button type="button" onclick="showModal('privacy')">Privacy Policy</button>
   </nav>
 
   <header>
-    <h1>JSON Formatter & <span>Validator</span></h1>
+    <h1>JSON Formatter &amp; <span>Validator</span></h1>
     <p>Beautify, validate, minify, inspect with tree view, convert to CSV, and auto-repair your JSON data with line numbers. 100% private and client-side.</p>
   </header>
 
   <main class="container">
-    
+
     <!-- Action Toolbar -->
-    <div class="toolbar">
+    <div class="toolbar" role="toolbar" aria-label="JSON Actions">
       <div class="btn-group">
-        <button class="primary" onclick="formatJSON()" title="Format JSON with indentation (Ctrl+Enter)">Beautify</button>
-        <button onclick="minifyJSON()" title="Compress JSON into a single line">Minify</button>
-        <button onclick="validateJSON()" title="Check JSON syntax accuracy">Validate</button>
-        <button class="warning" onclick="autoFixJSON()" title="Repair trailing commas, unquoted keys, and single quotes (Ctrl+Shift+F)">Auto-Fix</button>
-        <button onclick="sortJSONKeys()" title="Recursively sort all object keys alphabetically">Sort Keys (A-Z)</button>
-        
-        <select id="indent-size" onchange="formatJSON()" title="Select indentation size">
+        <button type="button" class="primary" onclick="formatJSON()" title="Format JSON with indentation (Ctrl+Enter)">Beautify</button>
+        <button type="button" onclick="minifyJSON()" title="Compress JSON into a single line">Minify</button>
+        <button type="button" onclick="validateJSON()" title="Check JSON syntax accuracy">Validate</button>
+        <button type="button" class="warning" onclick="autoFixJSON()" title="Repair comments, trailing commas, unquoted keys, and single quotes (Ctrl+Shift+F)">Auto-Fix</button>
+        <button type="button" onclick="sortJSONKeys()" title="Recursively sort all object keys alphabetically">Sort Keys (A-Z)</button>
+
+        <select id="indent-size" onchange="formatJSON()" title="Select indentation size" aria-label="Indentation size">
           <option value="2">2 Spaces</option>
           <option value="4">4 Spaces</option>
           <option value="tab">Tab Indent</option>
@@ -744,37 +806,37 @@
           Upload JSON
           <input type="file" id="file-input" accept=".json,.txt,application/json,text/plain" onchange="handleFileUpload(event)">
         </label>
-        
-        <button onclick="openUrlModal()" title="Fetch JSON from API or URL">Fetch URL</button>
+
+        <button type="button" onclick="openUrlModal()" title="Fetch JSON from API or URL">Fetch URL</button>
       </div>
 
       <div class="btn-group">
-        <button onclick="loadSample()">Sample</button>
-        <button onclick="exportToCSV()" title="Convert JSON array to CSV spreadsheet">To CSV</button>
-        <button onclick="copyOutput()" id="btn-copy">Copy Output</button>
-        <button onclick="downloadJSON()">Download</button>
-        <button class="danger" onclick="clearAll()">Clear</button>
+        <button type="button" onclick="loadSample()">Sample</button>
+        <button type="button" onclick="exportToCSV()" title="Convert JSON array to CSV spreadsheet">To CSV</button>
+        <button type="button" onclick="copyOutput()" id="btn-copy">Copy Output</button>
+        <button type="button" onclick="downloadJSON()">Download</button>
+        <button type="button" class="danger" onclick="clearAll()">Clear</button>
       </div>
     </div>
 
     <!-- Live Search & Find Navigation Bar -->
-    <div class="search-bar">
+    <div class="search-bar" role="search" aria-label="Search in JSON">
       <input type="text" id="search-input" placeholder="Find / Search text (Enter for Next, Shift+Enter for Prev)..." oninput="handleSearch()" onkeydown="handleSearchKey(event)">
       <label class="search-toggle-label">
         <input type="checkbox" id="search-case" onchange="handleSearch()"> Match Case (Aa)
       </label>
       <span class="search-counter" id="search-counter">0 matches</span>
-      <button class="search-nav-btn" onclick="navigateSearch(-1)">◀ Prev</button>
-      <button class="search-nav-btn" onclick="navigateSearch(1)">Next ▶</button>
-      <button class="search-nav-btn" onclick="clearSearch()">Clear</button>
+      <button type="button" class="search-nav-btn" onclick="navigateSearch(-1)">◀ Prev</button>
+      <button type="button" class="search-nav-btn" onclick="navigateSearch(1)">Next ▶</button>
+      <button type="button" class="search-nav-btn" onclick="clearSearch()">Clear</button>
     </div>
 
     <!-- Live Status Banner -->
-    <div id="status-banner" role="alert"></div>
+    <div id="status-banner" role="alert" aria-live="polite"></div>
 
     <!-- Dual Column Editor Grid -->
     <div class="editor-grid">
-      
+
       <!-- Input Workspace -->
       <div class="editor-card" id="input-card">
         <div class="card-header">
@@ -782,8 +844,8 @@
           <span id="input-stats">0 lines | 0 chars | 0 B</span>
         </div>
         <div class="editor-wrapper">
-          <div class="line-numbers" id="input-lines">1</div>
-          <textarea id="json-input" placeholder="Paste raw JSON here, or drag and drop a file..." spellcheck="false"></textarea>
+          <div class="line-numbers" id="input-lines" aria-hidden="true">1</div>
+          <textarea id="json-input" placeholder="Paste raw JSON here, or drag and drop a file..." spellcheck="false" aria-label="Input JSON"></textarea>
         </div>
       </div>
 
@@ -791,21 +853,21 @@
       <div class="editor-card">
         <div class="card-header">
           <span>Formatted Output</span>
-          <div style="display: flex; align-items: center; gap: 10px;">
+          <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
             <div class="view-toggle">
-              <button id="btn-view-code" class="active" onclick="setViewMode('code')">Code</button>
-              <button id="btn-view-tree" onclick="setViewMode('tree')">Tree</button>
+              <button type="button" id="btn-view-code" class="active" onclick="setViewMode('code')">Code</button>
+              <button type="button" id="btn-view-tree" onclick="setViewMode('tree')">Tree</button>
             </div>
             <span id="output-stats">0 lines | 0 chars | 0 B</span>
           </div>
         </div>
         <div class="editor-wrapper">
-          <div class="line-numbers" id="output-lines">1</div>
-          <textarea id="json-output" placeholder="Beautified JSON will display here..." readonly spellcheck="false"></textarea>
+          <div class="line-numbers" id="output-lines" aria-hidden="true">1</div>
+          <textarea id="json-output" placeholder="Beautified JSON will display here..." readonly spellcheck="false" aria-label="Formatted JSON Output"></textarea>
           <div class="tree-container" id="tree-container">
             <div class="tree-controls">
-              <button onclick="toggleAllTreeNodes(false)">Expand All</button>
-              <button onclick="toggleAllTreeNodes(true)">Collapse All</button>
+              <button type="button" onclick="toggleAllTreeNodes(false)">Expand All</button>
+              <button type="button" onclick="toggleAllTreeNodes(true)">Collapse All</button>
               <span style="font-size: 0.75rem; color: var(--text-muted); margin-left: 8px;">Tip: Click any key to copy its JSONPath</span>
             </div>
             <div id="tree-root"></div>
@@ -825,7 +887,7 @@
             <li>Click <strong>Beautify</strong> (or press <code>Ctrl+Enter</code>) to indent and structure your JSON based on your preferred indentation.</li>
             <li>Click <strong>Sort Keys (A-Z)</strong> to alphabetize all object keys for easy side-by-side comparison.</li>
             <li>Click <strong>Minify</strong> to strip all whitespace and carriage returns for production API payloads.</li>
-            <li>Click <strong>Auto-Fix</strong> (or press <code>Ctrl+Shift+F</code>) to repair common issues like single quotes, trailing commas, or unquoted keys.</li>
+            <li>Click <strong>Auto-Fix</strong> (or press <code>Ctrl+Shift+F</code>) to repair common issues like comments, single quotes, trailing commas, or unquoted keys.</li>
             <li>Click <strong>To CSV</strong> to convert nested JSON arrays into a downloadable, flattened Excel-ready CSV format.</li>
             <li>Toggle to <strong>Tree</strong> mode to explore nested structures with expandable/collapsible nodes and JSONPath copy.</li>
           </ul>
@@ -847,7 +909,7 @@
           <p>Organize chaotic JSON payloads alphabetically by key names recursively across all nested levels.</p>
         </div>
         <div class="feature-box">
-          <strong>🌲 Interactive Tree Viewer & JSONPath</strong>
+          <strong>🌲 Interactive Tree Viewer &amp; JSONPath</strong>
           <p>Visually inspect deeply nested arrays and objects with collapsible tree nodes, visual type tags, and click-to-copy JSONPaths.</p>
         </div>
         <div class="feature-box">
@@ -899,7 +961,23 @@
       <input type="url" id="api-url-input" class="modal-input" placeholder="https://jsonplaceholder.typicode.com/todos/1">
       <div style="display: flex; justify-content: flex-end; gap: 8px;">
         <button type="button" class="btn-modal-close" style="float: none;" onclick="closeUrlModal()">Cancel</button>
-        <button type="button" class="primary" id="btn-fetch-submit" onclick="fetchJsonFromUrl()">Fetch & Load</button>
+        <button type="button" class="primary" id="btn-fetch-submit" onclick="fetchJsonFromUrl()">Fetch &amp; Load</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Related Developer Tools Section -->
+  <div class="container" style="margin-top: 30px; margin-bottom: 10px;">
+    <div class="related-box">
+      <h3>🛠️ Related Developer &amp; Text Tools:</h3>
+      <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+        <a href="diff-checker.html" style="padding: 8px 14px; background: rgba(56, 189, 248, 0.12); color: #7dd3fc; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600;">📊 Diff Checker</a>
+        <a href="regex-tester.html" style="padding: 8px 14px; background: rgba(56, 189, 248, 0.12); color: #7dd3fc; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600;">⚡ Regex Tester</a>
+        <a href="hash-generator.html" style="padding: 8px 14px; background: rgba(56, 189, 248, 0.12); color: #7dd3fc; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600;">🔒 Hash Generator</a>
+        <a href="url-encoder-decoder.html" style="padding: 8px 14px; background: rgba(56, 189, 248, 0.12); color: #7dd3fc; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600;">🔗 URL Encoder / Decoder</a>
+        <a href="base64-converter.html" style="padding: 8px 14px; background: rgba(56, 189, 248, 0.12); color: #7dd3fc; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600;">🔐 Base64 Converter</a>
+        <a href="case-word-counter.html" style="padding: 8px 14px; background: rgba(56, 189, 248, 0.12); color: #7dd3fc; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600;">📝 Word &amp; Case Counter</a>
+        <a href="index.html" style="padding: 8px 14px; background: #38bdf8; color: #04101e; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 700;">← All Tools</a>
       </div>
     </div>
   </div>
@@ -907,16 +985,19 @@
   <!-- Global Footer -->
   <footer>
     <div class="footer-links">
-      <a href="./">Home</a>
+      <a href="index.html">Home</a>
       <button type="button" onclick="showModal('about')">About Us</button>
       <button type="button" onclick="showModal('privacy')">Privacy Policy</button>
       <button type="button" onclick="showModal('terms')">Terms of Service</button>
-      <a href="mailto:support@theaihubtools.com">Contact Us</a>
+      <a href="mailto:dikshitpanchal0464@gmail.com">Contact Us</a>
     </div>
-    <p>&copy; 2026 <strong>The AI Hub Tools</strong>. All rights reserved.</p>
+    <p>&copy; <span id="footerYear">2026</span> <strong>Panchal Tools</strong>. All rights reserved.</p>
   </footer>
 
   <script>
+  (function() {
+    "use strict";
+
     const inputArea = document.getElementById('json-input');
     const outputArea = document.getElementById('json-output');
     const treeContainer = document.getElementById('tree-container');
@@ -936,11 +1017,10 @@
 
     let currentParsedJSON = null;
     let viewMode = 'code';
-    let lastErrorLine = null;
     let searchMatches = [];
     let currentSearchIndex = -1;
+    let debounceTimer = null;
 
-    // Helper: Escape HTML to prevent injection bugs
     function escapeHTML(str) {
       return String(str)
         .replace(/&/g, '&amp;')
@@ -950,124 +1030,90 @@
         .replace(/'/g, '&#039;');
     }
 
-    // Fast Line Number Generation
+    function safeCopyText(text, onOk, onErr) {
+      if (!text) return;
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        navigator.clipboard.writeText(text).then(function() {
+          if (onOk) onOk();
+        }).catch(function() {
+          fallbackCopyText(text, onOk, onErr);
+        });
+      } else {
+        fallbackCopyText(text, onOk, onErr);
+      }
+    }
+
+    function fallbackCopyText(text, onOk, onErr) {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        const ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        if (ok && onOk) onOk();
+        else if (!ok && onErr) onErr();
+      } catch (err) {
+        if (onErr) onErr();
+      }
+    }
+
+    function countNewlines(str) {
+      let count = 0;
+      for (let i = 0; i < str.length; i++) {
+        if (str.charCodeAt(i) === 10) count++;
+      }
+      return count + 1;
+    }
+
     function updateLineNumbers(textarea, lineContainer) {
-      const lineCount = (textarea.value.match(/\n/g) || []).length + 1;
-      let lineStr = '';
-      for (let i = 1; i <= lineCount; i++) {
-        lineStr += i + '\n';
+      if (!textarea || !lineContainer) return;
+      const lineCount = countNewlines(textarea.value);
+      const arr = new Array(lineCount);
+      for (let i = 0; i < lineCount; i++) {
+        arr[i] = String(i + 1);
       }
-      lineContainer.textContent = lineStr;
+      lineContainer.textContent = arr.join('\n');
     }
-
-    // Keyboard Shortcuts & Smart Pairs
-    inputArea.addEventListener('keydown', function(e) {
-      if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
-        e.preventDefault();
-        formatJSON();
-        return;
-      }
-
-      if ((e.ctrlKey || e.metaKey) && e.shiftKey && (e.key === 'F' || e.key === 'f')) {
-        e.preventDefault();
-        autoFixJSON();
-        return;
-      }
-
-      if (e.key === 'Tab') {
-        e.preventDefault();
-        const start = this.selectionStart;
-        const end = this.selectionEnd;
-        const spaces = indentSelect.value === '4' ? '    ' : (indentSelect.value === 'tab' ? '\t' : '  ');
-        this.value = this.value.substring(0, start) + spaces + this.value.substring(end);
-        this.selectionStart = this.selectionEnd = start + spaces.length;
-        triggerInputUpdate();
-        return;
-      }
-
-      const pairs = { '{': '}', '[': ']', '"': '"' };
-      if (pairs[e.key]) {
-        const start = this.selectionStart;
-        const end = this.selectionEnd;
-        if (start === end) {
-          e.preventDefault();
-          const closeChar = pairs[e.key];
-          this.value = this.value.substring(0, start) + e.key + closeChar + this.value.substring(end);
-          this.selectionStart = this.selectionEnd = start + 1;
-          triggerInputUpdate();
-        }
-      }
-
-      if (e.key === 'Backspace') {
-        const start = this.selectionStart;
-        const end = this.selectionEnd;
-        if (start === end && start > 0) {
-          const charBefore = this.value[start - 1];
-          const charAfter = this.value[start];
-          if ((charBefore === '{' && charAfter === '}') ||
-              (charBefore === '[' && charAfter === ']') ||
-              (charBefore === '"' && charAfter === '"')) {
-            e.preventDefault();
-            this.value = this.value.substring(0, start - 1) + this.value.substring(start + 1);
-            this.selectionStart = this.selectionEnd = start - 1;
-            triggerInputUpdate();
-          }
-        }
-      }
-    });
-
-    // Close Modals or Clear Search on Escape
-    window.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') {
-        closeModal();
-        closeUrlModal();
-        clearSearch();
-      }
-    });
-
-    let debounceTimer = null;
-    function triggerInputUpdate() {
-      clearTimeout(debounceTimer);
-      debounceTimer = setTimeout(() => {
-        updateLineNumbers(inputArea, inputLines);
-        updateStats();
-      }, 80);
-    }
-
-    inputArea.addEventListener('input', triggerInputUpdate);
-
-    // Synchronized Scroll (Vertical & Horizontal Protection)
-    inputArea.addEventListener('scroll', () => {
-      inputLines.scrollTop = inputArea.scrollTop;
-    });
-
-    outputArea.addEventListener('scroll', () => {
-      outputLines.scrollTop = outputArea.scrollTop;
-    });
 
     function getIndent() {
+      if (!indentSelect) return 2;
       const val = indentSelect.value;
       return val === 'tab' ? '\t' : parseInt(val, 10);
     }
 
-    function showStatus(message, isError, errorLine = null) {
+    function showStatus(message, isError, errorLine) {
+      if (!statusBanner) return;
       statusBanner.className = isError ? 'error' : 'success';
+      statusBanner.replaceChildren();
+
+      const msgSpan = document.createElement('span');
+      msgSpan.textContent = message;
+      statusBanner.appendChild(msgSpan);
+
       if (isError && errorLine) {
-        lastErrorLine = errorLine;
-        statusBanner.innerHTML = `<span>${message}</span> <button class="btn-jump" onclick="jumpToErrorLine(${errorLine})">Jump to Line ${errorLine}</button>`;
-      } else {
-        lastErrorLine = null;
-        statusBanner.innerHTML = message;
+        const jumpBtn = document.createElement('button');
+        jumpBtn.type = 'button';
+        jumpBtn.className = 'btn-jump';
+        jumpBtn.textContent = `Jump to Line ${errorLine}`;
+        jumpBtn.onclick = function() { jumpToErrorLine(errorLine); };
+        statusBanner.appendChild(jumpBtn);
       }
+
       statusBanner.style.display = isError ? 'flex' : 'block';
     }
 
     function hideStatus() {
+      if (!statusBanner) return;
       statusBanner.style.display = 'none';
-      lastErrorLine = null;
+      statusBanner.replaceChildren();
     }
 
     function jumpToErrorLine(lineNum) {
+      if (!inputArea) return;
       const lines = inputArea.value.split('\n');
       let charPos = 0;
       for (let i = 0; i < Math.min(lineNum - 1, lines.length); i++) {
@@ -1075,37 +1121,36 @@
       }
       inputArea.focus();
       inputArea.setSelectionRange(charPos, charPos + (lines[lineNum - 1] ? lines[lineNum - 1].length : 0));
-      
-      const lineHeight = 21;
-      inputArea.scrollTop = Math.max(0, (lineNum - 3) * lineHeight);
+      inputArea.scrollTop = Math.max(0, (lineNum - 3) * 21);
     }
 
     function formatBytes(bytes) {
-      if (bytes === 0) return '0 B';
+      if (!bytes) return '0 B';
       const k = 1024;
       const sizes = ['B', 'KB', 'MB'];
-      const i = Math.floor(Math.log(bytes) / Math.log(k));
+      const i = Math.min(sizes.length - 1, Math.floor(Math.log(bytes) / Math.log(k)));
       return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
     }
 
     function extractErrorDetails(errMsg, text) {
-      const posMatch = errMsg.match(/position\s+(\d+)/i);
+      const posMatch = /position\s+(\d+)/i.exec(errMsg);
       if (posMatch && posMatch[1]) {
-        const pos = parseInt(posMatch[1], 10);
+        const pos = Math.min(text.length, parseInt(posMatch[1], 10));
         const upToPos = text.substring(0, pos);
         const line = upToPos.split('\n').length;
         const col = pos - upToPos.lastIndexOf('\n');
-        return { line, col, str: ` (Approx Line ${line}, Column ${col})` };
+        return { line, col, str: ` (Line ${line}, Col ${col})` };
       }
-      const lineMatch = errMsg.match(/line\s+(\d+)/i);
+      const lineMatch = /line\s+(\d+)/i.exec(errMsg);
       if (lineMatch && lineMatch[1]) {
         const line = parseInt(lineMatch[1], 10);
-        return { line, col: 1, str: ` (Approx Line ${line})` };
+        return { line, col: 1, str: ` (Line ${line})` };
       }
       return { line: null, col: null, str: '' };
     }
 
     function formatJSON() {
+      if (!inputArea || !outputArea) return;
       const raw = inputArea.value.trim();
       if (!raw) {
         outputArea.value = '';
@@ -1117,34 +1162,32 @@
         return;
       }
 
-      if (raw.length > 25 * 1024 * 1024) {
-        showStatus('⚠️ Payload too large (>25MB). Browser may experience high memory load.', true);
-      }
-
       try {
         currentParsedJSON = JSON.parse(raw);
         outputArea.value = JSON.stringify(currentParsedJSON, null, getIndent());
-        showStatus('✓ <strong>Valid JSON:</strong> Formatted successfully with no errors.', false);
+        showStatus('✓ Valid JSON: Formatted successfully with no errors.', false);
         renderTree(currentParsedJSON);
       } catch (err) {
         outputArea.value = '';
         currentParsedJSON = null;
         renderTree(null);
         const errorInfo = extractErrorDetails(err.message, raw);
-        showStatus(`✗ <strong>Invalid JSON:</strong> ${escapeHTML(err.message)}${errorInfo.str}`, true, errorInfo.line);
+        showStatus(`✗ Invalid JSON: ${err.message}${errorInfo.str}`, true, errorInfo.line);
       }
       updateStats();
       updateLineNumbers(outputArea, outputLines);
       handleSearch();
     }
 
-    // Alphabetical Recursive Key Sorter
     function sortObjectKeys(obj) {
       if (Array.isArray(obj)) {
         return obj.map(sortObjectKeys);
-      } else if (obj !== null && typeof obj === 'object') {
+      }
+      if (obj !== null && typeof obj === 'object') {
         const sorted = {};
-        Object.keys(obj).sort().forEach(key => {
+        Object.keys(obj).sort(function(a, b) {
+          return a.localeCompare(b, undefined, { sensitivity: 'base' });
+        }).forEach(function(key) {
           sorted[key] = sortObjectKeys(obj[key]);
         });
         return sorted;
@@ -1153,19 +1196,21 @@
     }
 
     function sortJSONKeys() {
+      if (!inputArea || !outputArea) return;
       const raw = inputArea.value.trim();
       if (!raw) return;
 
       try {
         const parsed = JSON.parse(raw);
         currentParsedJSON = sortObjectKeys(parsed);
-        inputArea.value = JSON.stringify(currentParsedJSON, null, getIndent());
-        outputArea.value = inputArea.value;
-        showStatus('✓ <strong>Keys Sorted:</strong> Reordered all object keys alphabetically (A-Z).', false);
+        const formatted = JSON.stringify(currentParsedJSON, null, getIndent());
+        inputArea.value = formatted;
+        outputArea.value = formatted;
+        showStatus('✓ Keys Sorted: Reordered all object keys alphabetically (A-Z).', false);
         renderTree(currentParsedJSON);
       } catch (err) {
         const errorInfo = extractErrorDetails(err.message, raw);
-        showStatus(`✗ <strong>Sort Failed:</strong> ${escapeHTML(err.message)}${errorInfo.str}`, true, errorInfo.line);
+        showStatus(`✗ Sort Failed: ${err.message}${errorInfo.str}`, true, errorInfo.line);
       }
       updateStats();
       updateLineNumbers(inputArea, inputLines);
@@ -1173,68 +1218,69 @@
     }
 
     function minifyJSON() {
+      if (!inputArea || !outputArea) return;
       const raw = inputArea.value.trim();
       if (!raw) return;
 
       try {
         currentParsedJSON = JSON.parse(raw);
         outputArea.value = JSON.stringify(currentParsedJSON);
-        showStatus('✓ <strong>Valid JSON:</strong> Minified successfully to single line.', false);
+        showStatus('✓ Valid JSON: Minified successfully to a single line.', false);
         renderTree(currentParsedJSON);
       } catch (err) {
         outputArea.value = '';
         currentParsedJSON = null;
         renderTree(null);
         const errorInfo = extractErrorDetails(err.message, raw);
-        showStatus(`✗ <strong>Invalid JSON:</strong> ${escapeHTML(err.message)}${errorInfo.str}`, true, errorInfo.line);
+        showStatus(`✗ Invalid JSON: ${err.message}${errorInfo.str}`, true, errorInfo.line);
       }
       updateStats();
       updateLineNumbers(outputArea, outputLines);
     }
 
     function validateJSON() {
+      if (!inputArea) return;
       const raw = inputArea.value.trim();
       if (!raw) {
-        showStatus('⚠️ Please enter or upload some JSON to validate.', true);
+        showStatus('⚠ Please enter or upload some JSON to validate.', true);
         return;
       }
 
       try {
         currentParsedJSON = JSON.parse(raw);
-        showStatus('✓ <strong>Valid JSON:</strong> Syntax strictly follows standard specification.', false);
+        showStatus('✓ Valid JSON: Syntax strictly follows standard specification.', false);
         renderTree(currentParsedJSON);
       } catch (err) {
         const errorInfo = extractErrorDetails(err.message, raw);
-        showStatus(`✗ <strong>Syntax Error:</strong> ${escapeHTML(err.message)}${errorInfo.str}`, true, errorInfo.line);
+        showStatus(`✗ Syntax Error: ${err.message}${errorInfo.str}`, true, errorInfo.line);
       }
     }
 
-    // Precise Token-Based Auto-Fix Engine
     function autoFixJSON() {
-      let raw = inputArea.value.trim();
+      if (!inputArea || !outputArea) return;
+      const raw = inputArea.value.trim();
       if (!raw) {
-        showStatus('⚠️ Input area is empty.', true);
+        showStatus('⚠ Input area is empty.', true);
         return;
       }
 
       try {
-        // Step 1: Remove trailing commas before closing braces/brackets
-        let fixed = raw.replace(/,(\s*[\]}])/g, '$1');
-
-        // Step 2: Convert single-quoted string tokens to double quotes safely
-        fixed = fixed.replace(/(^|[:,{\[]\s*)'([^'\\]*(?:\\.[^'\\]*)*)'/g, '$1"$2"');
-
-        // Step 3: Wrap unquoted JS object keys in double quotes
-        fixed = fixed.replace(/([{,]\s*)([a-zA-Z_$][a-zA-Z0-9_$-]*)\s*:/g, '$1"$2":');
+        let fixed = raw
+          .replace(/\/\*[\s\S]*?\*\//g, '')
+          .replace(/^\s*\/\/.*$/gm, '')
+          .replace(/,(\s*[\]}])/g, '$1')
+          .replace(/(^|[:,{\[]\s*)'([^'\\]*(?:\\.[^'\\]*)*)'/g, '$1"$2"')
+          .replace(/([{,]\s*)([a-zA-Z_$][a-zA-Z0-9_$-]*)\s*:/g, '$1"$2":');
 
         currentParsedJSON = JSON.parse(fixed);
-        inputArea.value = JSON.stringify(currentParsedJSON, null, getIndent());
-        outputArea.value = inputArea.value;
-        showStatus('✓ <strong>Auto-Fix Applied:</strong> Corrected invalid quotes, keys, and trailing commas.', false);
+        const formatted = JSON.stringify(currentParsedJSON, null, getIndent());
+        inputArea.value = formatted;
+        outputArea.value = formatted;
+        showStatus('✓ Auto-Fix Applied: Repaired comments, quotes, keys, and trailing commas.', false);
         renderTree(currentParsedJSON);
       } catch (err) {
         const errorInfo = extractErrorDetails(err.message, raw);
-        showStatus(`✗ <strong>Auto-Fix Failed:</strong> Complex syntax mismatch. ${escapeHTML(err.message)}${errorInfo.str}`, true, errorInfo.line);
+        showStatus(`✗ Auto-Fix Failed: ${err.message}${errorInfo.str}`, true, errorInfo.line);
       }
 
       updateStats();
@@ -1242,7 +1288,6 @@
       updateLineNumbers(outputArea, outputLines);
     }
 
-    // Live Search with Enter / Shift+Enter Navigation
     function handleSearchKey(e) {
       if (e.key === 'Enter') {
         e.preventDefault();
@@ -1251,18 +1296,18 @@
     }
 
     function handleSearch() {
-      const term = searchInput.value.trim();
+      if (!searchInput || !searchCounter) return;
+      const term = searchInput.value;
       searchMatches = [];
       currentSearchIndex = -1;
 
       if (!term) {
         searchCounter.textContent = '0 matches';
-        clearTreeHighlights();
         return;
       }
 
-      const targetArea = outputArea.value ? outputArea : inputArea;
-      const targetText = targetArea.value;
+      const targetArea = (outputArea && outputArea.value) ? outputArea : inputArea;
+      const targetText = targetArea ? targetArea.value : '';
 
       if (!targetText) {
         searchCounter.textContent = '0 matches';
@@ -1270,11 +1315,12 @@
       }
 
       try {
-        const flags = searchCase.checked ? 'g' : 'gi';
+        const flags = (searchCase && searchCase.checked) ? 'g' : 'gi';
         const escapedTerm = term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
         const regex = new RegExp(escapedTerm, flags);
         let match;
         while ((match = regex.exec(targetText)) !== null) {
+          if (match[0].length === 0) break;
           searchMatches.push({ index: match.index, length: match[0].length });
         }
 
@@ -1285,12 +1331,8 @@
           currentSearchIndex = 0;
           selectSearchMatch(targetArea, searchMatches[0]);
         }
-
-        if (viewMode === 'tree') {
-          highlightTreeMatches(term, flags);
-        }
       } catch (err) {
-        searchCounter.textContent = 'Regex error';
+        searchCounter.textContent = '0 matches';
       }
     }
 
@@ -1300,9 +1342,13 @@
       if (currentSearchIndex >= searchMatches.length) currentSearchIndex = 0;
       if (currentSearchIndex < 0) currentSearchIndex = searchMatches.length - 1;
 
-      searchCounter.textContent = `${currentSearchIndex + 1} of ${searchMatches.length}`;
-      const targetArea = outputArea.value ? outputArea : inputArea;
-      selectSearchMatch(targetArea, searchMatches[currentSearchIndex]);
+      if (searchCounter) {
+        searchCounter.textContent = `${currentSearchIndex + 1} of ${searchMatches.length}`;
+      }
+      const targetArea = (outputArea && outputArea.value) ? outputArea : inputArea;
+      if (targetArea) {
+        selectSearchMatch(targetArea, searchMatches[currentSearchIndex]);
+      }
     }
 
     function selectSearchMatch(textarea, matchObj) {
@@ -1313,49 +1359,27 @@
     }
 
     function clearSearch() {
-      searchInput.value = '';
-      searchCounter.textContent = '0 matches';
+      if (searchInput) searchInput.value = '';
+      if (searchCounter) searchCounter.textContent = '0 matches';
       searchMatches = [];
       currentSearchIndex = -1;
-      clearTreeHighlights();
     }
 
-    function clearTreeHighlights() {
-      const highlighted = treeRoot.querySelectorAll('.tree-highlight');
-      highlighted.forEach(el => {
-        el.outerHTML = escapeHTML(el.textContent);
-      });
+    function sanitizeCsvCell(val) {
+      let str = val === null || val === undefined ? '' : String(val);
+      if (/^[=+\-@\t\r]/.test(str)) {
+        str = "'" + str;
+      }
+      return `"${str.replace(/"/g, '""')}"`;
     }
 
-    function highlightTreeMatches(term, flags) {
-      clearTreeHighlights();
-      if (!term) return;
-      try {
-        const escaped = term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-        const regex = new RegExp(`(${escaped})`, flags);
-
-        const textSpans = treeRoot.querySelectorAll('.tree-key, .tree-str, .tree-num, .tree-bool');
-        textSpans.forEach(span => {
-          const rawText = span.textContent;
-          if (regex.test(rawText)) {
-            span.innerHTML = escapeHTML(rawText).replace(regex, '<span class="tree-highlight">$1</span>');
-            let parent = span.closest('.tree-node');
-            while (parent) {
-              parent.classList.remove('collapsed');
-              parent = parent.parentElement.closest('.tree-node');
-            }
-          }
-        });
-      } catch (e) {}
-    }
-
-    // Deep Object Flattening for RFC 4180 CSV Export
-    function flattenObject(ob, prefix = '') {
-      let toReturn = {};
-      for (let i in ob) {
-        if (!ob.hasOwnProperty(i)) continue;
-        const key = prefix ? `${prefix}.${i}` : i;
-        if ((typeof ob[i]) === 'object' && ob[i] !== null) {
+    function flattenObject(ob, prefix) {
+      const toReturn = {};
+      const base = prefix || '';
+      for (const i in ob) {
+        if (!Object.prototype.hasOwnProperty.call(ob, i)) continue;
+        const key = base ? `${base}.${i}` : i;
+        if (typeof ob[i] === 'object' && ob[i] !== null) {
           if (Array.isArray(ob[i])) {
             toReturn[key] = JSON.stringify(ob[i]);
           } else {
@@ -1369,42 +1393,45 @@
     }
 
     function exportToCSV() {
-      const raw = outputArea.value || inputArea.value;
-      if (!raw) {
-        showStatus('⚠️ No JSON data available to convert.', true);
+      const raw = (outputArea && outputArea.value) || (inputArea && inputArea.value) || '';
+      if (!raw.trim()) {
+        showStatus('⚠ No JSON data available to convert.', true);
         return;
       }
 
       try {
-        const parsed = JSON.parse(raw);
-        let items = Array.isArray(parsed) ? parsed : [parsed];
+        const parsed = JSON.parse(raw.trim());
+        const items = Array.isArray(parsed) ? parsed : [parsed];
 
-        // Handle primitive arrays (e.g. ["apple", "banana"])
-        if (typeof items[0] !== 'object' || items[0] === null) {
-          const csvRows = ['"value"', ...items.map(val => `"${String(val).replace(/"/g, '""')}"`)];
-          triggerDownload(csvRows.join('\r\n'), 'data.csv', 'text/csv;charset=utf-8;');
-          showStatus('✓ <strong>CSV Exported:</strong> Successfully downloaded single-column data.csv.', false);
+        if (items.length === 0) {
+          showStatus('⚠ JSON array is empty.', true);
           return;
         }
 
-        const flattenedItems = items.map(item => flattenObject(item));
-        const headers = Array.from(new Set(flattenedItems.flatMap(obj => Object.keys(obj))));
-        const csvRows = [];
-        
-        csvRows.push(headers.map(h => `"${h.replace(/"/g, '""')}"`).join(','));
+        if (typeof items[0] !== 'object' || items[0] === null) {
+          const csvRows = ['"value"', ...items.map(function(val) { return sanitizeCsvCell(val); })];
+          triggerDownload(csvRows.join('\r\n'), 'data.csv', 'text/csv;charset=utf-8;');
+          showStatus('✓ CSV Exported: Successfully downloaded data.csv.', false);
+          return;
+        }
+
+        const flattenedItems = items.map(function(item) {
+          return (item && typeof item === 'object') ? flattenObject(item) : { value: item };
+        });
+        const headers = Array.from(new Set(flattenedItems.flatMap(function(obj) { return Object.keys(obj); })));
+        const csvRows = [headers.map(function(h) { return sanitizeCsvCell(h); }).join(',')];
 
         for (const item of flattenedItems) {
-          const values = headers.map(header => {
-            const val = item[header] !== undefined ? item[header] : '';
-            return `"${String(val).replace(/"/g, '""')}"`;
+          const row = headers.map(function(header) {
+            return sanitizeCsvCell(item[header] !== undefined ? item[header] : '');
           });
-          csvRows.push(values.join(','));
+          csvRows.push(row.join(','));
         }
 
         triggerDownload(csvRows.join('\r\n'), 'data.csv', 'text/csv;charset=utf-8;');
-        showStatus('✓ <strong>CSV Exported:</strong> Successfully downloaded data.csv.', false);
+        showStatus('✓ CSV Exported: Successfully downloaded data.csv.', false);
       } catch (e) {
-        showStatus('⚠️ Could not convert to CSV. Ensure valid JSON structure.', true);
+        showStatus('⚠ Could not convert to CSV. Ensure valid JSON structure.', true);
       }
     }
 
@@ -1417,104 +1444,114 @@
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
-      URL.revokeObjectURL(url);
+      setTimeout(function() { URL.revokeObjectURL(url); }, 500);
     }
 
-    // Remote Fetch JSON with Auto-Protocol & CORS Fallback
     function openUrlModal() {
-      document.getElementById('urlModal').style.display = 'flex';
-      document.getElementById('api-url-input').focus();
+      const m = document.getElementById('urlModal');
+      if (m) m.style.display = 'flex';
+      const inp = document.getElementById('api-url-input');
+      if (inp) inp.focus();
     }
 
     function closeUrlModal(e) {
       if (!e || e.target.id === 'urlModal' || e.target.classList.contains('btn-modal-close')) {
-        document.getElementById('urlModal').style.display = 'none';
+        const m = document.getElementById('urlModal');
+        if (m) m.style.display = 'none';
       }
     }
 
     async function fetchJsonFromUrl() {
-      let url = document.getElementById('api-url-input').value.trim();
+      const inp = document.getElementById('api-url-input');
       const submitBtn = document.getElementById('btn-fetch-submit');
+      let url = inp ? inp.value.trim() : '';
       if (!url) return;
 
       if (!/^https?:\/\//i.test(url)) {
         url = 'https://' + url;
       }
 
-      submitBtn.innerText = 'Loading...';
-      submitBtn.disabled = true;
+      if (submitBtn) {
+        submitBtn.textContent = 'Loading...';
+        submitBtn.disabled = true;
+      }
 
       try {
-        let response;
-        try {
-          response = await fetch(url);
-          if (!response.ok) throw new Error(`HTTP ${response.status}`);
-        } catch (fetchErr) {
-          const proxyUrl = `https://api.allorigins.win/raw?url=${encodeURIComponent(url)}`;
-          response = await fetch(proxyUrl);
-          if (!response.ok) throw new Error(`Failed to load via proxy: HTTP ${response.status}`);
-        }
-
+        const response = await fetch(url);
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
         const data = await response.json();
-        inputArea.value = JSON.stringify(data);
+        if (inputArea) {
+          inputArea.value = JSON.stringify(data);
+          updateLineNumbers(inputArea, inputLines);
+        }
         formatJSON();
         closeUrlModal();
-        showStatus('✓ <strong>URL Loaded:</strong> Fetched remote payload successfully.', false);
+        showStatus('✓ URL Loaded: Fetched remote JSON successfully.', false);
       } catch (err) {
-        showStatus(`✗ <strong>Fetch Error:</strong> ${escapeHTML(err.message)}. Check URL or server permissions.`, true);
+        showStatus(`✗ Fetch Error: ${err.message}. Check URL or CORS headers.`, true);
       } finally {
-        submitBtn.innerText = 'Fetch & Load';
-        submitBtn.disabled = false;
+        if (submitBtn) {
+          submitBtn.textContent = 'Fetch & Load';
+          submitBtn.disabled = false;
+        }
       }
     }
 
-    // Interactive Tree View Builder with JSONPath & XSS Protection
     function setViewMode(mode) {
       viewMode = mode;
       if (mode === 'tree') {
-        btnViewTree.classList.add('active');
-        btnViewCode.classList.remove('active');
-        outputArea.style.display = 'none';
-        outputLines.style.display = 'none';
-        treeContainer.style.display = 'block';
-        if (currentParsedJSON) {
+        if (btnViewTree) btnViewTree.classList.add('active');
+        if (btnViewCode) btnViewCode.classList.remove('active');
+        if (outputArea) outputArea.style.display = 'none';
+        if (outputLines) outputLines.style.display = 'none';
+        if (treeContainer) treeContainer.style.display = 'block';
+        if (currentParsedJSON !== null) {
           renderTree(currentParsedJSON);
-        } else if (inputArea.value.trim()) {
+        } else if (inputArea && inputArea.value.trim()) {
           try {
             currentParsedJSON = JSON.parse(inputArea.value.trim());
             renderTree(currentParsedJSON);
-          } catch(e) {}
+          } catch (e) {
+            renderTree(null);
+          }
         }
       } else {
-        btnViewCode.classList.add('active');
-        btnViewTree.classList.remove('active');
-        outputArea.style.display = 'block';
-        outputLines.style.display = 'block';
-        treeContainer.style.display = 'none';
+        if (btnViewCode) btnViewCode.classList.add('active');
+        if (btnViewTree) btnViewTree.classList.remove('active');
+        if (outputArea) outputArea.style.display = 'block';
+        if (outputLines) outputLines.style.display = 'block';
+        if (treeContainer) treeContainer.style.display = 'none';
         updateLineNumbers(outputArea, outputLines);
-        outputLines.scrollTop = outputArea.scrollTop;
       }
-      handleSearch();
     }
 
     function renderTree(data) {
-      treeRoot.innerHTML = '';
+      if (!treeRoot) return;
+      treeRoot.replaceChildren();
       if (data === null || data === undefined) {
-        treeRoot.innerHTML = '<span style="color:var(--text-muted)">No valid JSON to display in tree view.</span>';
+        const emptyMsg = document.createElement('span');
+        emptyMsg.style.color = 'var(--text-muted)';
+        emptyMsg.textContent = 'No valid JSON to display in tree view.';
+        treeRoot.appendChild(emptyMsg);
         return;
       }
-      treeRoot.appendChild(createTreeNode(null, data, '$', true));
-      if (searchInput.value.trim()) {
-        const flags = searchCase.checked ? 'g' : 'gi';
-        highlightTreeMatches(searchInput.value.trim(), flags);
-      }
+      treeRoot.appendChild(createTreeNode(null, data, '$'));
     }
 
-    function createTreeNode(key, value, path = '$', isRoot = false) {
+    function formatJsonPathSegment(parentPath, key, isArray) {
+      if (isArray) return `${parentPath}[${key}]`;
+      if (/^[a-zA-Z_$][a-zA-Z0-9_$]*$/.test(key)) {
+        return `${parentPath}.${key}`;
+      }
+      return `${parentPath}['${String(key).replace(/'/g, "\\'")}']`;
+    }
+
+    function createTreeNode(key, value, path) {
       const container = document.createElement('div');
       container.className = 'tree-node';
 
-      const type = Array.isArray(value) ? 'array' : (value === null ? 'null' : typeof value);
+      const isArray = Array.isArray(value);
+      const type = isArray ? 'array' : (value === null ? 'null' : typeof value);
       const isExpandable = type === 'object' || type === 'array';
 
       const line = document.createElement('div');
@@ -1522,7 +1559,7 @@
       if (isExpandable) {
         const caret = document.createElement('span');
         caret.className = 'tree-caret';
-        caret.onclick = () => container.classList.toggle('collapsed');
+        caret.onclick = function() { container.classList.toggle('collapsed'); };
         line.appendChild(caret);
       }
 
@@ -1531,9 +1568,11 @@
         keySpan.className = 'tree-key';
         keySpan.textContent = `"${key}": `;
         keySpan.title = `Click to copy JSONPath: ${path}`;
-        keySpan.onclick = () => {
-          navigator.clipboard.writeText(path).then(() => {
-            showStatus(`✓ Copied JSONPath: <code>${escapeHTML(path)}</code>`, false);
+        keySpan.onclick = function() {
+          safeCopyText(path, function() {
+            showStatus(`✓ Copied JSONPath: ${path}`, false);
+          }, function() {
+            showStatus('⚠ Could not copy JSONPath.', true);
           });
         };
         line.appendChild(keySpan);
@@ -1543,7 +1582,7 @@
         const count = Object.keys(value).length;
         const typeInfo = document.createElement('span');
         typeInfo.style.color = 'var(--text-muted)';
-        typeInfo.textContent = type === 'array' ? `[${count}]` : `{${count}}`;
+        typeInfo.textContent = isArray ? `[${count}]` : `{${count}}`;
         line.appendChild(typeInfo);
 
         container.appendChild(line);
@@ -1552,7 +1591,8 @@
         children.className = 'tree-children';
 
         for (const childKey in value) {
-          const childPath = Array.isArray(value) ? `${path}[${childKey}]` : `${path}.${childKey}`;
+          if (!Object.prototype.hasOwnProperty.call(value, childKey)) continue;
+          const childPath = formatJsonPathSegment(path, childKey, isArray);
           children.appendChild(createTreeNode(childKey, value[childKey], childPath));
         }
         container.appendChild(children);
@@ -1563,10 +1603,10 @@
           valSpan.textContent = `"${value}"`;
         } else if (type === 'number') {
           valSpan.className = 'tree-num';
-          valSpan.textContent = value;
+          valSpan.textContent = String(value);
         } else if (type === 'boolean') {
           valSpan.className = 'tree-bool';
-          valSpan.textContent = value;
+          valSpan.textContent = String(value);
         } else {
           valSpan.className = 'tree-null';
           valSpan.textContent = 'null';
@@ -1579,38 +1619,16 @@
     }
 
     function toggleAllTreeNodes(collapse) {
+      if (!treeRoot) return;
       const nodes = treeRoot.querySelectorAll('.tree-node');
-      nodes.forEach(node => {
-        if (collapse) {
-          node.classList.add('collapsed');
-        } else {
-          node.classList.remove('collapsed');
-        }
+      nodes.forEach(function(node) {
+        if (collapse) node.classList.add('collapsed');
+        else node.classList.remove('collapsed');
       });
     }
 
-    // Drag and Drop
-    inputCard.addEventListener('dragover', (e) => {
-      e.preventDefault();
-      inputCard.classList.add('drag-over');
-    });
-
-    inputCard.addEventListener('dragleave', (e) => {
-      if (!inputCard.contains(e.relatedTarget)) {
-        inputCard.classList.remove('drag-over');
-      }
-    });
-
-    inputCard.addEventListener('drop', (e) => {
-      e.preventDefault();
-      inputCard.classList.remove('drag-over');
-      if (e.dataTransfer.files.length > 0) {
-        readFile(e.dataTransfer.files[0]);
-      }
-    });
-
     function handleFileUpload(event) {
-      const file = event.target.files[0];
+      const file = event.target.files && event.target.files[0];
       if (!file) return;
       readFile(file);
       event.target.value = '';
@@ -1618,25 +1636,27 @@
 
     function readFile(file) {
       if (!file.name.match(/\.(json|txt)$/i) && file.type && !file.type.match(/(json|text)/i)) {
-        showStatus('⚠️ Please select a valid .json or .txt plain text file.', true);
+        showStatus('⚠ Please select a valid .json or .txt plain text file.', true);
         return;
       }
       const reader = new FileReader();
       reader.onload = function(e) {
-        inputArea.value = e.target.result;
-        updateLineNumbers(inputArea, inputLines);
+        if (inputArea) {
+          inputArea.value = e.target.result || '';
+          updateLineNumbers(inputArea, inputLines);
+        }
         formatJSON();
       };
       reader.readAsText(file);
     }
 
     function downloadJSON() {
-      const content = outputArea.value || inputArea.value;
-      if (!content) {
-        showStatus('⚠️ No JSON data available to download.', true);
+      const content = (outputArea && outputArea.value) || (inputArea && inputArea.value) || '';
+      if (!content.trim()) {
+        showStatus('⚠ No JSON data available to download.', true);
         return;
       }
-      triggerDownload(content, 'formatted.json', 'application/json');
+      triggerDownload(content, 'formatted.json', 'application/json;charset=utf-8');
     }
 
     function loadSample() {
@@ -1647,46 +1667,50 @@
           category: "Developer Utility",
           active: true,
           metadata: {
-            version: "4.0.0",
-            author: "The AI Hub Tools"
+            version: "5.0.0",
+            author: "Panchal Tools"
           },
           tags: ["formatter", "validator", "csv-exporter"]
         },
         {
           id: 102,
-          name: "The AI Hub Platform",
+          name: "Panchal Tools Suite",
           category: "Web Suite",
           active: true,
           metadata: {
-            version: "2.1.0",
-            author: "Core Team"
+            version: "2.5.0",
+            author: "Panchal Tools"
           },
           tags: ["client-side", "secure", "high-performance"]
         }
       ];
-      inputArea.value = JSON.stringify(sample);
-      updateLineNumbers(inputArea, inputLines);
+      if (inputArea) {
+        inputArea.value = JSON.stringify(sample);
+        updateLineNumbers(inputArea, inputLines);
+      }
       formatJSON();
     }
 
     function copyOutput() {
-      if (!outputArea.value) {
-        showStatus('⚠️ Output is empty. Nothing to copy.', true);
+      if (!outputArea || !outputArea.value) {
+        showStatus('⚠ Output is empty. Nothing to copy.', true);
         return;
       }
-      navigator.clipboard.writeText(outputArea.value).then(() => {
+      safeCopyText(outputArea.value, function() {
         const btn = document.getElementById('btn-copy');
-        const oldText = btn.innerText;
-        btn.innerText = 'Copied!';
-        setTimeout(() => { btn.innerText = oldText; }, 1800);
-      }).catch(() => {
-        showStatus('⚠️ Could not copy to clipboard. Please copy manually.', true);
+        if (btn) {
+          const oldText = btn.textContent;
+          btn.textContent = 'Copied! ✓';
+          setTimeout(function() { btn.textContent = oldText; }, 1800);
+        }
+      }, function() {
+        showStatus('⚠ Could not copy to clipboard. Please copy manually.', true);
       });
     }
 
     function clearAll() {
-      inputArea.value = '';
-      outputArea.value = '';
+      if (inputArea) inputArea.value = '';
+      if (outputArea) outputArea.value = '';
       currentParsedJSON = null;
       hideStatus();
       updateStats();
@@ -1697,71 +1721,171 @@
     }
 
     function updateStats() {
-      const inVal = inputArea.value;
-      const inLines = inVal ? (inVal.match(/\n/g) || []).length + 1 : 0;
-      const inChars = inVal.length;
-      const inBytes = new Blob([inVal]).size;
-      inputStats.textContent = `${inLines} lines | ${inChars} chars | ${formatBytes(inBytes)}`;
-
-      const outVal = outputArea.value;
-      const outLines = outVal ? (outVal.match(/\n/g) || []).length + 1 : 0;
-      const outChars = outVal.length;
-      const outBytes = new Blob([outVal]).size;
-      outputStats.textContent = `${outLines} lines | ${outChars} chars | ${formatBytes(outBytes)}`;
+      if (inputArea && inputStats) {
+        const inVal = inputArea.value;
+        const inLines = inVal ? countNewlines(inVal) : 0;
+        const inChars = inVal.length;
+        const inBytes = new Blob([inVal]).size;
+        inputStats.textContent = `${inLines} lines | ${inChars} chars | ${formatBytes(inBytes)}`;
+      }
+      if (outputArea && outputStats) {
+        const outVal = outputArea.value;
+        const outLines = outVal ? countNewlines(outVal) : 0;
+        const outChars = outVal.length;
+        const outBytes = new Blob([outVal]).size;
+        outputStats.textContent = `${outLines} lines | ${outChars} chars | ${formatBytes(outBytes)}`;
+      }
     }
 
-    // Modal Control
     function showModal(type) {
       const modal = document.getElementById('legalModal');
       const title = document.getElementById('modalTitle');
       const body = document.getElementById('modalBody');
+      if (!modal || !title || !body) return;
 
       if (type === 'privacy') {
-        title.innerText = 'Privacy Policy';
-        body.innerHTML = 'Your privacy is paramount. This tool operates strictly on the client side inside your web browser. No JSON payloads, data structures, or credentials are sent to or stored on any external server.';
+        title.textContent = 'Privacy Policy';
+        body.textContent = 'Your privacy is paramount. This tool operates strictly on the client side inside your web browser. No JSON payloads, data structures, or credentials are sent to or stored on any external server.';
       } else if (type === 'terms') {
-        title.innerText = 'Terms of Service';
-        body.innerHTML = 'This developer utility is provided completely free of charge without warranty. You may use it freely for personal and commercial coding workflows.';
-      } else if (type === 'about') {
-        title.innerText = 'About Us';
-        body.innerHTML = 'The AI Hub Tools provides fast, secure, and modern browser-based web tools for developers and creators worldwide.';
+        title.textContent = 'Terms of Service';
+        body.textContent = 'This developer utility is provided free of charge for personal and commercial coding workflows.';
+      } else {
+        title.textContent = 'About Us';
+        body.textContent = 'Panchal Tools provides fast, secure, and client-side browser utilities for developers and creators.';
       }
       modal.style.display = 'flex';
     }
 
     function closeModal(e) {
       if (!e || e.target.id === 'legalModal' || e.target.classList.contains('btn-modal-close')) {
-        document.getElementById('legalModal').style.display = 'none';
+        const modal = document.getElementById('legalModal');
+        if (modal) modal.style.display = 'none';
       }
     }
 
-    // Initial setup
+    window.formatJSON = formatJSON;
+    window.minifyJSON = minifyJSON;
+    window.validateJSON = validateJSON;
+    window.autoFixJSON = autoFixJSON;
+    window.sortJSONKeys = sortJSONKeys;
+    window.handleSearchKey = handleSearchKey;
+    window.handleSearch = handleSearch;
+    window.navigateSearch = navigateSearch;
+    window.clearSearch = clearSearch;
+    window.exportToCSV = exportToCSV;
+    window.openUrlModal = openUrlModal;
+    window.closeUrlModal = closeUrlModal;
+    window.fetchJsonFromUrl = fetchJsonFromUrl;
+    window.setViewMode = setViewMode;
+    window.toggleAllTreeNodes = toggleAllTreeNodes;
+    window.handleFileUpload = handleFileUpload;
+    window.downloadJSON = downloadJSON;
+    window.loadSample = loadSample;
+    window.copyOutput = copyOutput;
+    window.clearAll = clearAll;
+    window.showModal = showModal;
+    window.closeModal = closeModal;
+
+    function triggerInputUpdate() {
+      clearTimeout(debounceTimer);
+      debounceTimer = setTimeout(function() {
+        currentParsedJSON = null;
+        updateLineNumbers(inputArea, inputLines);
+        updateStats();
+      }, 60);
+    }
+
+    if (inputArea) {
+      inputArea.addEventListener('keydown', function(e) {
+        if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+          e.preventDefault();
+          formatJSON();
+          return;
+        }
+        if ((e.ctrlKey || e.metaKey) && e.shiftKey && (e.key === 'F' || e.key === 'f')) {
+          e.preventDefault();
+          autoFixJSON();
+          return;
+        }
+        if (e.key === 'Tab') {
+          e.preventDefault();
+          const start = this.selectionStart;
+          const end = this.selectionEnd;
+          const spaces = getIndent() === '\t' ? '\t' : ' '.repeat(getIndent());
+          this.value = this.value.substring(0, start) + spaces + this.value.substring(end);
+          this.selectionStart = this.selectionEnd = start + spaces.length;
+          triggerInputUpdate();
+          return;
+        }
+        const pairs = { '{': '}', '[': ']', '"': '"' };
+        if (pairs[e.key]) {
+          const start = this.selectionStart;
+          const end = this.selectionEnd;
+          if (start === end) {
+            e.preventDefault();
+            const closeChar = pairs[e.key];
+            this.value = this.value.substring(0, start) + e.key + closeChar + this.value.substring(end);
+            this.selectionStart = this.selectionEnd = start + 1;
+            triggerInputUpdate();
+          }
+        }
+      });
+
+      inputArea.addEventListener('input', triggerInputUpdate);
+      inputArea.addEventListener('scroll', function() {
+        if (inputLines) inputLines.scrollTop = inputArea.scrollTop;
+      });
+    }
+
+    if (outputArea) {
+      outputArea.addEventListener('scroll', function() {
+        if (outputLines) outputLines.scrollTop = outputArea.scrollTop;
+      });
+    }
+
+    if (inputCard) {
+      inputCard.addEventListener('dragover', function(e) {
+        e.preventDefault();
+        inputCard.classList.add('drag-over');
+      });
+      inputCard.addEventListener('dragleave', function(e) {
+        if (!inputCard.contains(e.relatedTarget)) {
+          inputCard.classList.remove('drag-over');
+        }
+      });
+      inputCard.addEventListener('drop', function(e) {
+        e.preventDefault();
+        inputCard.classList.remove('drag-over');
+        if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length > 0) {
+          readFile(e.dataTransfer.files[0]);
+        }
+      });
+    }
+
+    window.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') {
+        closeModal();
+        closeUrlModal();
+        clearSearch();
+      }
+    });
+
+    const yearEl = document.getElementById('footerYear');
+    if (yearEl) {
+      yearEl.textContent = String(new Date().getFullYear());
+    }
+
     updateLineNumbers(inputArea, inputLines);
     updateLineNumbers(outputArea, outputLines);
-  </script> 
-    <!-- Related Developer Tools Section -->
-  <div class="container" style="margin-top: 30px; margin-bottom: 30px;">
-    <div style="background: #ffffff; border: 1px solid #cbd5e1; border-radius: 12px; padding: 22px;">
-      <h3 style="font-size: 16px; font-weight: 700; margin-bottom: 14px; color: #0f172a;">
-        🛠️ सम्पादित Developer & Text Tools (Related Tools):
-      </h3>
-      <div style="display: flex; flex-wrap: wrap; gap: 10px;">
-        <a href="diff-checker.html" style="padding: 8px 14px; background: rgba(37, 99, 235, 0.08); color: #2563eb; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600;">📊 Diff Checker</a>
-        <a href="regex-tester.html" style="padding: 8px 14px; background: rgba(37, 99, 235, 0.08); color: #2563eb; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600;">⚡ Regex Tester</a>
-        <a href="hash-generator.html" style="padding: 8px 14px; background: rgba(37, 99, 235, 0.08); color: #2563eb; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600;">🔒 Hash Generator</a>
-        <a href="url-encoder-decoder.html" style="padding: 8px 14px; background: rgba(37, 99, 235, 0.08); color: #2563eb; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600;">🔗 URL Encoder / Decoder</a>
-        <a href="base64.html" style="padding: 8px 14px; background: rgba(37, 99, 235, 0.08); color: #2563eb; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600;">🔐 Base64 Tool</a>
-        <a href="case-converter.html" style="padding: 8px 14px; background: rgba(37, 99, 235, 0.08); color: #2563eb; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600;">📝 Case Converter</a>
-        <a href="index.html" style="padding: 8px 14px; background: #2563eb; color: #ffffff; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600;">← All Tools</a>
-      </div>
-    </div>
-  </div>
- <script src="translator.js"></script>
-<script src="share-buttons.js"></script>
- <script src="schema.js"></script>
-<script src="https://theaihub-tools.github.io/all-tools/tool-embed.js" defer></script>
-<script src="https://theaihub-tools.github.io/all-tools/coffee.js" defer></script>
-<script src="https://theaihub-tools.github.io/all-tools/trust-badge.js" defer></script>
- 
+  })();
+  </script>
+
+  <script src="https://panchaltools.com/all-tools/translator.js"></script>
+  <script src="https://panchaltools.com/all-tools/share-buttons.js"></script>
+  <script src="https://panchaltools.com/all-tools/schema.js"></script>
+  <script src="https://panchaltools.com/all-tools/tool-embed.js" defer></script>
+  <script src="https://panchaltools.com/all-tools/coffee.js" defer></script>
+  <script src="https://panchaltools.com/all-tools/trust-badge.js" defer></script>
+
 </body>
 </html>
