@@ -1,125 +1,1044 @@
 <!DOCTYPE html>
-<html lang="hi">
+<html lang="en" data-theme="light">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Contact Us - The AI Hub Tools</title>
+    <meta name="theme-color" id="themeColorMeta" content="#007bff">
+    <title>Contact Us - Panchal Tools</title>
+    <meta name="description" content="Contact Panchal Tools for tool requests, bug reports, feedback, privacy inquiries, or general questions regarding our 50+ browser-based utilities.">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <meta name="author" content="Panchal Tools">
+    <link rel="canonical" href="https://panchaltools.com/all-tools/contact.html">
+    <link rel="icon" href="favicon.ico" sizes="any">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Contact Us - Panchal Tools">
+    <meta property="og:description" content="Get in touch with Panchal Tools for tool suggestions, bug reports, policy questions, or support.">
+    <meta property="og:url" content="https://panchaltools.com/all-tools/contact.html">
+    <meta property="og:site_name" content="Panchal Tools">
+    <meta property="og:image" content="https://panchaltools.com/all-tools/og-image.png">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Contact Us - Panchal Tools">
+    <meta name="twitter:description" content="Get in touch with Panchal Tools for tool suggestions, bug reports, policy questions, or support.">
+    <meta name="twitter:image" content="https://panchaltools.com/all-tools/og-image.png">
+
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "name": "Panchal Tools",
+          "url": "https://panchaltools.com/",
+          "email": "dikshitpanchal0464@gmail.com"
+        },
+        {
+          "@type": "ContactPage",
+          "name": "Contact Us - Panchal Tools",
+          "url": "https://panchaltools.com/all-tools/contact.html",
+          "inLanguage": "en",
+          "dateModified": "2026-12-17",
+          "isPartOf": {
+            "@type": "WebSite",
+            "name": "Panchal Tools",
+            "url": "https://panchaltools.com/"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Panchal Tools",
+              "item": "https://panchaltools.com/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "All Tools",
+              "item": "https://panchaltools.com/all-tools/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Contact Us",
+              "item": "https://panchaltools.com/all-tools/contact.html"
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+
     <style>
+        :root {
+            --bg: #f4f6f9;
+            --surface: #ffffff;
+            --surface-alt: #f8fafc;
+            --chip-bg: #f1f5f9;
+            --ink: #0f172a;
+            --body: #334155;
+            --muted: #64748b;
+            --border: #e2e8f0;
+            --control-border: #cbd5e1;
+            --primary: #007bff;
+            --primary-dark: #0056b3;
+            --accent-bg: #eff6ff;
+            --accent-border: #bfdbfe;
+            --accent-ink: #1e3a8a;
+            --success-bg: #f0fdf4;
+            --success-border: #bbf7d0;
+            --success-ink: #166534;
+            --warn-bg: #fffbeb;
+            --warn-border: #fde68a;
+            --warn-ink: #92400e;
+            --error-ink: #b91c1c;
+            --error-border: #ef4444;
+            --shadow: 0 6px 20px rgba(15, 23, 42, 0.05);
+        }
+        [data-theme="dark"] {
+            --bg: #0b1120;
+            --surface: #111827;
+            --surface-alt: #1e293b;
+            --chip-bg: #1e293b;
+            --ink: #f8fafc;
+            --body: #cbd5e1;
+            --muted: #94a3b8;
+            --border: #334155;
+            --control-border: #475569;
+            --primary: #3b82f6;
+            --primary-dark: #2563eb;
+            --accent-bg: #172554;
+            --accent-border: #1d4ed8;
+            --accent-ink: #dbeafe;
+            --success-bg: #052e16;
+            --success-border: #166534;
+            --success-ink: #86efac;
+            --warn-bg: #451a03;
+            --warn-border: #b45309;
+            --warn-ink: #fde68a;
+            --error-ink: #fca5a5;
+            --error-border: #f87171;
+            --shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+        }
         * {
             box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+        }
+        :focus-visible {
+            outline: 2px solid var(--primary);
+            outline-offset: 2px;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+            *, *::before, *::after {
+                transition: none !important;
+                animation: none !important;
+            }
         }
         body {
-            background-color: #f8fafc;
-            color: #334155;
-            line-height: 1.8;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+            line-height: 1.7;
+            margin: 0;
             padding: 20px;
+            background-color: var(--bg);
+            color: var(--body);
+            transition: background-color 0.2s ease, color 0.2s ease;
+        }
+        .scroll-progress-wrap {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: transparent;
+            z-index: 900;
+            pointer-events: none;
+        }
+        .scroll-progress-bar {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--primary), #1d4ed8);
+        }
+        .svg-icon {
+            width: 15px;
+            height: 15px;
+            flex: 0 0 auto;
+            vertical-align: -2px;
+        }
+        .skip-link {
+            position: absolute;
+            left: -9999px;
+            top: auto;
+            width: 1px;
+            height: 1px;
+            overflow: hidden;
+            z-index: 1000;
+        }
+        .skip-link:focus {
+            position: fixed;
+            left: 16px;
+            top: 16px;
+            width: auto;
+            height: auto;
+            padding: 8px 14px;
+            background: var(--ink);
+            color: var(--surface);
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 600;
+            text-decoration: none;
+        }
+        .top-bar {
+            max-width: 900px;
+            margin: 0 auto 16px auto;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 12px 18px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+        }
+        .brand-link {
+            font-weight: 700;
+            font-size: 16px;
+            color: var(--ink);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .pro-badge {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            background: linear-gradient(135deg, #0f172a, #1d4ed8);
+            color: #ffffff;
+            padding: 2px 8px;
+            border-radius: 999px;
+        }
+        .top-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+        .nav-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 600;
+            text-decoration: none;
+            background: var(--chip-bg);
+            color: var(--ink);
+            border: 1px solid var(--control-border);
+            cursor: pointer;
+            transition: transform 0.15s ease, border-color 0.15s ease;
+        }
+        .nav-pill.primary {
+            background: var(--primary);
+            color: #ffffff;
+            border-color: var(--primary);
+        }
+        .nav-pill:hover {
+            opacity: 0.95;
+            transform: translateY(-1px);
+            text-decoration: none;
         }
         .container {
-            max-width: 800px;
-            margin: 40px auto;
-            background: #ffffff;
-            padding: 35px;
-            border-radius: 12px;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            max-width: 900px;
+            margin: 0 auto;
+            background: var(--surface);
+            padding: 34px;
+            border-radius: 14px;
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
         }
-        h1 {
-            color: #0f172a;
-            font-size: 28px;
-            margin-bottom: 20px;
-            border-bottom: 2px solid #e2e8f0;
+        .hero-banner {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 60%, #172554 100%);
+            color: #ffffff;
+            border-radius: 12px;
+            padding: 26px 28px;
+            margin-bottom: 22px;
+        }
+        .hero-banner h1 {
+            color: #ffffff;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.16);
             padding-bottom: 12px;
+            margin: 0 0 12px 0;
+            font-size: 28px;
+        }
+        .hero-banner p {
+            color: #e2e8f0;
+            margin: 0;
+            font-size: 15.5px;
+        }
+        .hero-meta-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-top: 14px;
+            padding-top: 12px;
+            border-top: 1px solid rgba(255, 255, 255, 0.14);
+            font-size: 12.5px;
+            color: #cbd5e1;
+        }
+        .status-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(22, 163, 74, 0.2);
+            color: #bbf7d0;
+            border: 1px solid rgba(74, 222, 128, 0.35);
+            padding: 3px 10px;
+            border-radius: 999px;
+            font-weight: 600;
+            font-size: 12px;
+        }
+        .copy-link-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(255, 255, 255, 0.12);
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            border-radius: 6px;
+            padding: 4px 10px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .copy-link-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+        .contact-card {
+            background: var(--surface-alt);
+            border: 1px solid var(--border);
+            border-left: 4px solid var(--primary);
+            border-radius: 10px;
+            padding: 18px 20px;
+            margin: 16px 0 18px 0;
+        }
+        .contact-card-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+        .contact-email-link {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+        }
+        .contact-email-link:hover {
+            text-decoration: underline;
+        }
+        .response-note {
+            margin: 8px 0 0 0;
+            font-size: 13px;
+            color: var(--muted);
+        }
+        .safety-box {
+            background: var(--warn-bg);
+            border: 1px solid var(--warn-border);
+            color: var(--warn-ink);
+            border-radius: 10px;
+            padding: 12px 16px;
+            font-size: 13.5px;
+            margin: 14px 0 22px 0;
+        }
+        .topic-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 12px;
+            margin: 14px 0 22px 0;
+        }
+        .topic-card {
+            background: var(--surface-alt);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 14px 16px;
+            transition: transform 0.15s ease, border-color 0.15s ease;
+        }
+        .topic-card:hover {
+            transform: translateY(-2px);
+            border-color: var(--primary);
+        }
+        .topic-card strong {
+            display: block;
+            color: var(--ink);
+            font-size: 14.5px;
+            margin-bottom: 4px;
+        }
+        .topic-card span {
+            font-size: 13px;
+            color: var(--body);
+        }
+        .preset-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 0 0 14px 0;
+        }
+        .preset-btn {
+            padding: 6px 12px;
+            border-radius: 999px;
+            border: 1px solid var(--control-border);
+            background: var(--surface);
+            color: var(--ink);
+            font-size: 12.5px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .preset-btn.active,
+        .preset-btn:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+        .composer-box {
+            background: var(--surface-alt);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 20px;
+            margin: 16px 0 22px 0;
+        }
+        .composer-box h3 {
+            margin: 0 0 6px 0;
+            font-size: 16.5px;
+            color: var(--ink);
+        }
+        .composer-sub {
+            margin: 0 0 14px 0;
+            font-size: 13.5px;
+            color: var(--muted);
+        }
+        .helper-banner {
+            display: none;
+            background: var(--accent-bg);
+            border: 1px solid var(--accent-border);
+            color: var(--accent-ink);
+            border-radius: 8px;
+            padding: 10px 14px;
+            font-size: 13px;
+            margin-bottom: 14px;
+        }
+        .helper-banner.active {
+            display: block;
+        }
+        .helper-banner ul {
+            margin: 6px 0 0 18px;
+            padding: 0;
+        }
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+        .form-field {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            margin-bottom: 12px;
+        }
+        .form-field label {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--ink);
+        }
+        .form-control {
+            width: 100%;
+            padding: 10px 12px;
+            border-radius: 8px;
+            border: 1px solid var(--control-border);
+            background: var(--surface);
+            color: var(--ink);
+            font-family: inherit;
+            font-size: 14px;
+        }
+        .form-control[aria-invalid="true"] {
+            border-color: var(--error-border);
+        }
+        textarea.form-control {
+            min-height: 110px;
+            resize: vertical;
+        }
+        .draft-preview {
+            margin-top: 14px;
+            padding: 12px 14px;
+            border-radius: 8px;
+            border: 1px dashed var(--control-border);
+            background: var(--surface);
+            font-size: 13px;
+            color: var(--body);
+        }
+        .draft-preview strong {
+            color: var(--ink);
+        }
+        .draft-preview pre {
+            margin: 6px 0 0 0;
+            white-space: pre-wrap;
+            word-break: break-word;
+            font-family: inherit;
+            font-size: 13px;
+            color: var(--body);
+        }
+        .btn-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+        }
+        .btn-primary {
+            padding: 9px 16px;
+            border-radius: 8px;
+            border: 1px solid var(--primary);
+            background: var(--primary);
+            color: #ffffff;
+            font-size: 13.5px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            border-color: var(--primary-dark);
+        }
+        .btn-secondary {
+            padding: 9px 14px;
+            border-radius: 8px;
+            border: 1px solid var(--control-border);
+            background: var(--surface);
+            color: var(--ink);
+            font-size: 13.5px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .btn-secondary:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+        .status-msg {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--success-ink);
+        }
+        .status-msg.error {
+            color: var(--error-ink);
         }
         h2 {
-            color: #1e293b;
-            font-size: 20px;
-            margin-top: 25px;
-            margin-bottom: 10px;
+            color: var(--ink);
+            margin-top: 26px;
+            margin-bottom: 8px;
+            font-size: 19px;
+            scroll-margin-top: 16px;
         }
         p {
-            margin-bottom: 15px;
-            font-size: 16px;
+            margin: 10px 0;
         }
-        .contact-box {
-            background: #f1f5f9;
-            padding: 20px;
-            border-radius: 8px;
-            border-left: 4px solid #2563eb;
-            margin: 20px 0;
-        }
-        .contact-box p {
-            margin-bottom: 8px;
-            font-size: 16px;
-        }
-        .contact-box a {
-            color: #2563eb;
+        a {
+            color: var(--primary);
             text-decoration: none;
-            font-weight: 600;
         }
-        .contact-box a:hover {
+        a:hover {
             text-decoration: underline;
         }
-        ul {
-            margin-left: 20px;
-            margin-bottom: 15px;
+        .notice-box {
+            margin-top: 24px;
+            padding: 16px 18px;
+            background: var(--accent-bg);
+            border: 1px solid var(--accent-border);
+            border-radius: 10px;
+            font-size: 14px;
+            color: var(--accent-ink);
         }
-        li {
-            margin-bottom: 8px;
+        .back-to-top-wrap {
+            margin-top: 18px;
+            text-align: right;
         }
-        .back-link {
-            display: inline-block;
-            margin-top: 25px;
-            color: #2563eb;
-            text-decoration: none;
+        .back-to-top {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 12.5px;
             font-weight: 600;
+            color: var(--muted);
+            text-decoration: none;
         }
-        .back-link:hover {
+        .back-to-top:hover {
+            color: var(--primary);
+        }
+        .site-footer {
+            max-width: 900px;
+            margin: 20px auto 0 auto;
+            text-align: center;
+            padding: 24px 15px;
+            background-color: var(--surface);
+            font-size: 14px;
+            line-height: 1.8;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+        }
+        .site-footer .footer-copy {
+            margin: 0 0 10px 0;
+            color: var(--muted);
+        }
+        .site-footer .footer-links {
+            margin: 0;
+        }
+        .site-footer .footer-links a {
+            color: var(--primary);
+            text-decoration: none;
+            margin: 0 8px;
+        }
+        .site-footer .footer-links a:hover {
             text-decoration: underline;
+        }
+        @media (max-width: 600px) {
+            body { padding: 12px; }
+            .container { padding: 20px; }
+            .hero-banner { padding: 20px; }
+            .hero-banner h1 { font-size: 24px; }
+        }
+        @media print {
+            body {
+                background: #ffffff;
+                color: #000000;
+                padding: 0;
+                font-size: 12pt;
+            }
+            .skip-link,
+            .scroll-progress-wrap,
+            .top-bar,
+            .copy-link-btn,
+            .composer-box,
+            .back-to-top-wrap {
+                display: none !important;
+            }
+            .container,
+            .site-footer {
+                box-shadow: none;
+                border: none;
+                max-width: 100%;
+                padding: 12px 0;
+            }
+            .hero-banner {
+                background: #0f172a;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            a {
+                color: #000000;
+                text-decoration: underline;
+            }
         }
     </style>
 </head>
-<body>
+<body id="top">
+<div class="scroll-progress-wrap" aria-hidden="true">
+    <div class="scroll-progress-bar" id="scrollProgressBar"></div>
+</div>
+<a href="#main-content" class="skip-link">Skip to main content</a>
 
-    <div class="container">
-        <h1>संपर्क करें (Contact Us)</h1>
-        
-        <p><strong>The AI Hub Tools</strong> पर आने के लिए धन्यवाद। यदि आपके पास हमारी वेबसाइट, टूल्स या सेवाओं को लेकर कोई सवाल, सुझाव, फीडबैक या तकनीकी समस्या है, तो आप बेझिझक हमसे संपर्क कर सकते हैं।</p>
+<div class="top-bar">
+    <a href="index.html" class="brand-link">Panchal Tools <span class="pro-badge">Pro Suite</span></a>
+    <div class="top-actions">
+        <a href="index.html" class="nav-pill primary">← All Tools</a>
+        <a href="about.html" class="nav-pill">About</a>
+        <button type="button" class="nav-pill" id="themeToggle" aria-label="Toggle dark or light theme" aria-pressed="false">
+            <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+            <span id="themeLabel">Dark</span>
+        </button>
+    </div>
+</div>
 
-        <h2>हमसे सीधे ईमेल द्वारा जुड़ें</h2>
-        <div class="contact-box">
-            <p><strong>आधिकारिक ईमेल:</strong></p>
-            <p><a href="mailto:dikshitpanchal0464@gmail.com">dikshitpanchal0464@gmail.com</a></p>
-            <p style="font-size: 14px; color: #64748b;">(हम आमतौर पर 24 से 48 घंटों के भीतर जवाब देने का प्रयास करते हैं)</p>
+<main id="main-content" class="container">
+    <div class="hero-banner">
+        <h1>Contact Panchal Tools</h1>
+        <p>Thank you for visiting <strong>Panchal Tools</strong>. If you have questions, tool suggestions, bug reports, policy inquiries, or general feedback about our browser-based utilities, reach out using the options below.</p>
+        <div class="hero-meta-row">
+            <span><span class="status-pill">● Support Active</span> Last updated: <strong>December 17, 2026</strong></span>
+            <button type="button" class="copy-link-btn" id="copyPageLink">
+                <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                </svg>
+                <span id="copyLinkText">Copy page link</span>
+            </button>
+        </div>
+    </div>
+
+    <section aria-labelledby="sec-email">
+        <h2 id="sec-email">Direct Official Email</h2>
+        <div class="contact-card">
+            <div class="contact-card-row">
+                <div>
+                    <p style="margin: 0 0 4px 0; font-size: 13px; font-weight: 700; color: var(--muted);">OFFICIAL EMAIL ADDRESS</p>
+                    <a href="mailto:dikshitpanchal0464@gmail.com" class="contact-email-link">dikshitpanchal0464@gmail.com</a>
+                </div>
+                <button type="button" class="btn-secondary" id="copyEmailBtn">Copy email</button>
+            </div>
+            <p class="response-note">Best-effort support for free browser utilities—we typically aim to respond within 24 to 48 hours. Include <strong>[BUG]</strong> or <strong>[URGENT]</strong> in the subject for critical issues.</p>
         </div>
 
-        <h2>आप किन विषयों के लिए संपर्क कर सकते हैं?</h2>
-        <ul>
-            <li><strong>सुझाव एवं फीडबैक:</strong> यदि आप चाहते हैं कि हम किसी नए टूल को इस प्लेटफ़ॉर्म पर जोड़ें।</li>
-            <li><strong>तकनीकी खामी (Bug Report):</strong> यदि कोई टूल सही से काम नहीं कर रहा है या कोई तकनीकी त्रुटि आ रही है।</li>
-            <li><strong>कॉपीराइट या पॉलिसी संबंधी प्रश्न:</strong> कंटेंट या अधिकारों से जुड़े किसी भी सवाल के लिए।</li>
-            <li><strong>सामान्य पूछताछ:</strong> वेबसाइट से संबंधित किसी भी अन्य जानकारी के लिए।</li>
-        </ul>
+        <div class="safety-box" role="note">
+            <strong>Security &amp; Phishing Notice:</strong> Official communication from Panchal Tools comes only from <strong>dikshitpanchal0464@gmail.com</strong>. We do not ask for passwords, OTPs, banking PINs, or private ID numbers via email.
+        </div>
+    </section>
 
-        <h2>हमारा पता एवं स्थान</h2>
-        <p>The AI Hub Tools एक स्वतंत्र डिजिटल वेब यूटिलिटी प्लेटफ़ॉर्म है। सभी आधिकारिक संपर्क ऊपर दिए गए ईमेल के ज़रिए ही किए जाते हैं।</p>
+    <section aria-labelledby="sec-topics">
+        <h2 id="sec-topics">What You Can Reach Out About</h2>
+        <div class="topic-grid">
+            <div class="topic-card">
+                <strong>Tool Requests &amp; Feedback</strong>
+                <span>Suggest a new browser utility or share ideas to improve existing tools.</span>
+            </div>
+            <div class="topic-card">
+                <strong>Bug &amp; Issue Reports</strong>
+                <span>Let us know if a tool behaves unexpectedly, shows an error, or needs attention.</span>
+            </div>
+            <div class="topic-card">
+                <strong>Privacy, Terms &amp; IP</strong>
+                <span>Questions about our policies, trademarks, cookies, or content rights.</span>
+            </div>
+            <div class="topic-card">
+                <strong>General Inquiries</strong>
+                <span>Any other questions or notes regarding Panchal Tools.</span>
+            </div>
+        </div>
+    </section>
 
-        <a href="index.html" class="back-link">&larr; मुख्य पृष्ठ (Home) पर वापस जाएँ</a> 
-        <footer style="text-align: center; padding: 25px 15px; border-top: 1px solid #e0e0e0; margin-top: 50px; background-color: #f8f9fa; font-family: Arial, sans-serif; font-size: 14px; line-height: 1.8;">
-    <p style="margin: 0 0 10px 0; color: #555;">
-        &copy; 2026 <strong>The AI Hub Tools</strong>. All rights reserved.
+    <section aria-labelledby="sec-composer">
+        <h2 id="sec-composer">Quick Message Composer</h2>
+        <div class="composer-box">
+            <h3>Prepare an Email or Copy Formatted Message</h3>
+            <p class="composer-sub">Runs locally in your browser—no data is sent or stored on a backend form server. Select a quick preset below to load helpful hints.</p>
+
+            <div class="preset-row" role="group" aria-label="Inquiry presets">
+                <button type="button" class="preset-btn active" data-topic="Tool Request / Suggestion">Tool Request</button>
+                <button type="button" class="preset-btn" data-topic="Bug Report">Bug Report</button>
+                <button type="button" class="preset-btn" data-topic="Privacy or Terms Inquiry">Privacy / Policy</button>
+                <button type="button" class="preset-btn" data-topic="General Inquiry">General Inquiry</button>
+            </div>
+
+            <div class="helper-banner" id="bugHelperBanner">
+                <strong>Bug Report Checklist (helps us fix faster):</strong>
+                <ul>
+                    <li>Tool name or URL where the issue occurred</li>
+                    <li>Browser and device (e.g., Chrome on Android / Windows)</li>
+                    <li>What you expected vs. what happened or error message shown</li>
+                </ul>
+            </div>
+
+            <div class="helper-banner" id="policyHelperBanner">
+                <strong>Quick self-service links:</strong> You may find an immediate answer in our <a href="privacy-policy.html">Privacy Policy</a>, <a href="terms.html">Terms &amp; Conditions</a>, or <a href="about.html">About Us</a> page.
+            </div>
+
+            <form id="contactComposerForm" novalidate>
+                <div class="form-grid">
+                    <div class="form-field">
+                        <label for="senderName">Your Name (Optional)</label>
+                        <input type="text" id="senderName" class="form-control" placeholder="e.g., Rahul Sharma">
+                    </div>
+                    <div class="form-field">
+                        <label for="inquiryTopic">Topic</label>
+                        <select id="inquiryTopic" class="form-control">
+                            <option value="Tool Request / Suggestion">Tool Request / Suggestion</option>
+                            <option value="Bug Report">Bug Report</option>
+                            <option value="Privacy or Terms Inquiry">Privacy or Terms Inquiry</option>
+                            <option value="General Inquiry">General Inquiry</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-field">
+                    <label for="messageBody">Message</label>
+                    <textarea id="messageBody" class="form-control" aria-invalid="false" placeholder="Include the tool name, browser/device if reporting a bug, and clear details..."></textarea>
+                </div>
+                <div class="btn-row">
+                    <button type="submit" class="btn-primary">Open in Email App</button>
+                    <button type="button" class="btn-secondary" id="copyDraftBtn">Copy formatted message</button>
+                    <button type="button" class="btn-secondary" id="clearDraftBtn">Clear draft</button>
+                    <span class="status-msg" id="composerStatus" role="status" aria-live="polite"></span>
+                </div>
+            </form>
+
+            <div class="draft-preview" id="draftPreviewBox">
+                <strong>Live Email Preview</strong>
+                <pre id="draftPreviewText"></pre>
+            </div>
+        </div>
+    </section>
+
+    <section aria-labelledby="sec-location">
+        <h2 id="sec-location">Platform &amp; Location</h2>
+        <p><strong>Panchal Tools</strong> is an independent digital web utility platform. All official inquiries are handled through our listed email address (<a href="mailto:dikshitpanchal0464@gmail.com">dikshitpanchal0464@gmail.com</a>) and governed in accordance with applicable laws in India.</p>
+    </section>
+
+    <div class="notice-box">
+        <strong>Helpful Resources:</strong> Explore <a href="about.html">About Us</a>, review our <a href="privacy-policy.html">Privacy Policy</a>, or read our <a href="terms.html">Terms &amp; Conditions</a>.
+    </div>
+
+    <div class="back-to-top-wrap">
+        <a href="#top" class="back-to-top">
+            <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <line x1="12" y1="19" x2="12" y2="5"></line>
+                <polyline points="5 12 12 5 19 12"></polyline>
+            </svg>
+            Back to top
+        </a>
+    </div>
+</main>
+
+<footer class="site-footer">
+    <p class="footer-copy">
+        &copy; <span id="footerYear">2026</span> <strong>Panchal Tools</strong>. All rights reserved.
     </p>
-    <p style="margin: 0;">
-        <a href="index.html" style="color: #007bff; text-decoration: none; margin: 0 8px;">Home</a> | 
-        <a href="about.html" style="color: #007bff; text-decoration: none; margin: 0 8px;">About Us</a> | 
-        <a href="contact.html" style="color: #007bff; text-decoration: none; margin: 0 8px;">Contact Us</a> | 
-        <a href="privacy-policy.html" style="color: #007bff; text-decoration: none; margin: 0 8px;">Privacy Policy</a> | 
-        <a href="terms.html" style="color: #007bff; text-decoration: none; margin: 0 8px;">Terms & Conditions</a>
+    <p class="footer-links">
+        <a href="index.html">Home</a> |
+        <a href="about.html">About Us</a> |
+        <a href="contact.html">Contact Us</a> |
+        <a href="privacy-policy.html">Privacy Policy</a> |
+        <a href="terms.html">Terms &amp; Conditions</a>
     </p>
 </footer>
 
-    </div>
+<script>
+(function() {
+  var el = document.getElementById("footerYear");
+  if (el) el.textContent = String(new Date().getFullYear());
+
+  // Scroll progress bar
+  var progressBar = document.getElementById("scrollProgressBar");
+  function updateProgress() {
+    if (!progressBar) return;
+    var scrollTop = window.scrollY || document.documentElement.scrollTop || 0;
+    var docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    var pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+    progressBar.style.width = pct + "%";
+  }
+  window.addEventListener("scroll", updateProgress, { passive: true });
+  updateProgress();
+
+  // Dark / Light theme toggle (shared key across Panchal Tools pages)
+  var root = document.documentElement;
+  var themeBtn = document.getElementById("themeToggle");
+  var themeLabel = document.getElementById("themeLabel");
+  var themeColorMeta = document.getElementById("themeColorMeta");
+
+  function setTheme(mode) {
+    var isDark = mode === "dark";
+    root.setAttribute("data-theme", isDark ? "dark" : "light");
+    if (themeBtn) themeBtn.setAttribute("aria-pressed", String(isDark));
+    if (themeLabel) themeLabel.textContent = isDark ? "Light" : "Dark";
+    if (themeColorMeta) themeColorMeta.setAttribute("content", isDark ? "#0b1120" : "#007bff");
+    try { localStorage.setItem("panchal_theme", mode); } catch (e) {}
+  }
+
+  try {
+    var savedTheme = localStorage.getItem("panchal_theme");
+    if (savedTheme === "dark" || savedTheme === "light") {
+      setTheme(savedTheme);
+    }
+  } catch (e) {}
+
+  if (themeBtn) {
+    themeBtn.addEventListener("click", function() {
+      var current = root.getAttribute("data-theme") === "dark" ? "dark" : "light";
+      setTheme(current === "dark" ? "light" : "dark");
+    });
+  }
+
+  // Copy page link button
+  var copyBtn = document.getElementById("copyPageLink");
+  var copyText = document.getElementById("copyLinkText");
+  if (copyBtn && copyText) {
+    copyBtn.addEventListener("click", function() {
+      var url = window.location.href;
+      function done(label) {
+        copyText.textContent = label;
+        setTimeout(function() { copyText.textContent = "Copy page link"; }, 1800);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(function() {
+          done("Copied!");
+        }).catch(function() {
+          done("Link ready");
+        });
+      } else {
+        done("Link ready");
+      }
+    });
+  }
+
+  // Status helper
+  var copyEmailBtn = document.getElementById("copyEmailBtn");
+  var statusEl = document.getElementById("composerStatus");
+  function showStatus(msg, isError) {
+    if (!statusEl) return;
+    statusEl.textContent = msg;
+    statusEl.classList.toggle("error", Boolean(isError));
+    setTimeout(function() {
+      statusEl.textContent = "";
+      statusEl.classList.remove("error");
+    }, 2800);
+  }
+
+  if (copyEmailBtn) {
+    copyEmailBtn.addEventListener("click", function() {
+      var addr = "dikshitpanchal0464@gmail.com";
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(addr).then(function() {
+          copyEmailBtn.textContent = "Copied!";
+          showStatus("Official email copied to clipboard.");
+          setTimeout(function() { copyEmailBtn.textContent = "Copy email"; }, 1800);
+        }).catch(function() {
+          showStatus("Email: " + addr);
+        });
+      } else {
+        showStatus("Email: " + addr);
+      }
+    });
+  }
+
+  // Quick Message Composer + Presets + Checklists + Live Preview
+  var form = document.getElementById("contactComposerForm");
+  var nameInput = document.getElementById("senderName");
+  var topicSelect = document.getElementById("inquiryTopic");
+  var msgInput = document.getElementById("messageBody");
+  var copyDraftBtn = document.getElementById("copyDraftBtn");
+  var clearDraftBtn = document.getElementById("clearDraftBtn");
+  var previewText = document.getElementById("draftPreviewText");
+  var bugHelper = document.getElementById("bugHelperBanner");
+  var policyHelper = document.getElementById("policyHelperBanner");
+  var presetBtns = document.querySelectorAll(".preset-btn");
+
+  function syncTopicHelpers() {
+    var topic = (topicSelect && topicSelect.value) || "General Inquiry";
+    if (bugHelper) bugHelper.classList.toggle("active", topic === "Bug Report");
+    if (policyHelper) policyHelper.classList.toggle("active", topic === "Privacy or Terms Inquiry");
+    presetBtns.forEach(function(btn) {
+      btn.classList.toggle("active", btn.getAttribute("data-topic") === topic);
+    });
+  }
+
+  function buildDraft() {
+    var name = (nameInput && nameInput.value ? nameInput.value.trim() : "") || "Visitor";
+    var topic = (topicSelect && topicSelect.value) || "General Inquiry";
+    var tag = topic === "Bug Report" ? "[BUG] " : "";
+    var body = (msgInput && msgInput.value ? msgInput.value.trim() : "") || "(Your message will appear here)";
+    return {
+      subject: tag + "[Panchal Tools] " + topic + " - from " + name,
+      text: "Topic: " + topic + "\nFrom: " + name + "\n\nMessage:\n" + body
+    };
+  }
+
+  function updatePreview() {
+    syncTopicHelpers();
+    if (!previewText) return;
+    var draft = buildDraft();
+    previewText.textContent = "Subject: " + draft.subject + "\n\n" + draft.text;
+  }
+
+  presetBtns.forEach(function(btn) {
+    btn.addEventListener("click", function() {
+      var topic = btn.getAttribute("data-topic");
+      if (topicSelect && topic) {
+        topicSelect.value = topic;
+        updatePreview();
+      }
+    });
+  });
+
+  if (nameInput) nameInput.addEventListener("input", updatePreview);
+  if (topicSelect) topicSelect.addEventListener("change", updatePreview);
+  if (msgInput) {
+    msgInput.addEventListener("input", function() {
+      msgInput.setAttribute("aria-invalid", "false");
+      updatePreview();
+    });
+  }
+  updatePreview();
+
+  if (clearDraftBtn) {
+    clearDraftBtn.addEventListener("click", function() {
+      if (nameInput) nameInput.value = "";
+      if (msgInput) {
+        msgInput.value = "";
+        msgInput.setAttribute("aria-invalid", "false");
+      }
+      updatePreview();
+      showStatus("Draft cleared.");
+    });
+  }
+
+  if (form) {
+    form.addEventListener("submit", function(e) {
+      e.preventDefault();
+      if (!msgInput || !msgInput.value.trim()) {
+        if (msgInput) {
+          msgInput.setAttribute("aria-invalid", "true");
+          msgInput.focus();
+        }
+        showStatus("Please enter a message before opening email.", true);
+        return;
+      }
+      var draft = buildDraft();
+      var mailtoUrl = "mailto:dikshitpanchal0464@gmail.com?subject=" +
+        encodeURIComponent(draft.subject) + "&body=" + encodeURIComponent(draft.text);
+      window.location.href = mailtoUrl;
+      showStatus("Opening your default email app...");
+    });
+  }
+
+  if (copyDraftBtn) {
+    copyDraftBtn.addEventListener("click", function() {
+      if (!msgInput || !msgInput.value.trim()) {
+        if (msgInput) {
+          msgInput.setAttribute("aria-invalid", "true");
+          msgInput.focus();
+        }
+        showStatus("Please enter a message to copy.", true);
+        return;
+      }
+      var draft = buildDraft();
+      var full = "Subject: " + draft.subject + "\n\n" + draft.text;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(full).then(function() {
+          showStatus("Formatted message copied.");
+        }).catch(function() {
+          showStatus("Could not copy automatically.", true);
+        });
+      }
+    });
+  }
+})();
+</script>
+
+<script src="translator.js" defer></script>
+<script src="trust-badge.js" defer></script>
+<script src="coffee.js" defer></script>
 
 </body>
 </html>
