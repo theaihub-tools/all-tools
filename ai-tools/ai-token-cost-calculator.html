@@ -11,11 +11,12 @@
       gtag('config', 'G-MEQE82X4L0');
     </script>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Free AI Token & API Cost Calculator Pro | GPT-5, Claude 4.6, Gemini 3 & DeepSeek</title>
     <meta name="description" content="Count AI prompt tokens, compress prompts to save API costs, and compare 18+ LLMs (GPT-5, GPT-4o, Claude 4.6, Gemini 3 & DeepSeek) online for free. Supports INR/USD, Batch 50% OFF & CSV export.">
     <meta name="keywords" content="ai token counter, llm api cost calculator, openai token calculator, claude api pricing calculator, gemini token counter, prompt compressor, gpt-4o cost calculator">
-    
+    <link rel="canonical" href="https://panchaltools.com/ai-tools/ai-token-cost-calculator.html" />
+
     <!-- Open Graph / Social Sharing -->
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Free AI Token & API Cost Calculator Pro | PanchalTools" />
@@ -30,6 +31,28 @@
     <meta name="twitter:title" content="Free AI Token & API Cost Calculator Pro | PanchalTools" />
     <meta name="twitter:description" content="Count prompt tokens, compress prompts & compare API costs across GPT-5, Claude 4.6, Gemini 3 & DeepSeek in USD or INR — 100% free & private." />
     <meta name="twitter:image" content="https://panchaltools.com/ai-tools/ai-token-cost-calculator-banner.jpg" />
+
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json" id="appSchemaJsonLd">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "AI Token & API Cost Calculator Pro",
+      "url": "https://panchaltools.com/ai-tools/ai-token-cost-calculator.html",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Any",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "PanchalTools",
+        "url": "https://panchaltools.com/"
+      }
+    }
+    </script>
 
     <style>
         :root {
@@ -68,28 +91,35 @@
             --shadow-card: 0 8px 25px rgba(0,0,0,0.45);
         }
 
-        * { 
-          box-sizing: border-box; 
-          font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-          -webkit-user-select: none;
-          -moz-user-select: none;
-          -ms-user-select: none;
-          user-select: none;
-          -webkit-touch-callout: none;
+        * {
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Helvetica Neue', Arial, sans-serif;
+            -webkit-tap-highlight-color: transparent;
         }
 
-        input, textarea, select {
-          -webkit-user-select: auto !important;
-          -moz-user-select: auto !important;
-          user-select: auto !important;
+        html {
+            -webkit-text-size-adjust: 100%;
+            text-size-adjust: 100%;
         }
 
-        body { background: var(--bg-body); margin: 0; padding: 20px 10px; color: var(--text-body); overflow-anchor: none; }
-        html.in-iframe-mode, html.in-iframe-mode body { padding: 8px !important; overflow: hidden !important; background: transparent !important; }
+        body {
+            background: var(--bg-body);
+            margin: 0;
+            padding: 20px 10px;
+            color: var(--text-body);
+            overflow-x: hidden;
+            overflow-anchor: none;
+        }
 
-        .main-container { max-width: 850px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; }
+        html.in-iframe-mode, html.in-iframe-mode body {
+            padding: 8px !important;
+            overflow: hidden !important;
+            background: transparent !important;
+        }
 
-        .card { position: relative; background: var(--bg-card); max-width: 680px; width: 100%; padding: 24px; border-radius: 14px; box-shadow: var(--shadow-card); border: 1px solid var(--border-soft); text-align: center; margin-bottom: 30px; contain: layout style; }
+        .main-container { max-width: 850px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; width: 100%; }
+
+        .card { position: relative; background: var(--bg-card); max-width: 700px; width: 100%; padding: 24px; border-radius: 14px; box-shadow: var(--shadow-card); border: 1px solid var(--border-soft); text-align: center; margin-bottom: 30px; }
 
         .theme-toggle-btn {
             position: absolute;
@@ -99,18 +129,50 @@
             border: 1px solid var(--border-color);
             color: var(--text-main);
             border-radius: 20px;
-            padding: 5px 11px;
+            padding: 6px 12px;
             font-size: 12px;
             font-weight: 700;
             cursor: pointer;
+            touch-action: manipulation;
             display: inline-flex;
             align-items: center;
             gap: 4px;
         }
         .theme-toggle-btn:hover { border-color: var(--accent); }
 
-        h1 { font-size: 22px; color: var(--text-main); margin-top: 8px; margin-bottom: 6px; }
-        p.subtitle { color: var(--text-muted); font-size: 13px; margin-top: 0; margin-bottom: 18px; }
+        h1 { font-size: 22px; color: var(--text-main); margin-top: 8px; margin-bottom: 6px; padding-right: 84px; text-align: left; }
+        p.subtitle { color: var(--text-muted); font-size: 13px; margin-top: 0; margin-bottom: 14px; text-align: left; }
+
+        .pro-badge-strip {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 12px;
+            justify-content: flex-start;
+        }
+        .pro-pill-tag {
+            font-size: 10.5px;
+            font-weight: 700;
+            padding: 3px 8px;
+            border-radius: 999px;
+            background: rgba(49, 130, 206, 0.12);
+            color: var(--accent);
+            border: 1px solid var(--border-accent);
+        }
+
+        .preset-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            align-items: center;
+            margin-bottom: 14px;
+            text-align: left;
+        }
+        .preset-caption {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--text-muted);
+        }
 
         .selector-label { display: block; text-align: left; font-size: 12px; font-weight: 700; color: var(--text-muted); margin-bottom: 5px; }
 
@@ -121,25 +183,35 @@
             margin-bottom: 12px;
             text-align: left;
         }
-        @media (max-width: 480px) {
+        @media (max-width: 520px) {
             .config-grid { grid-template-columns: 1fr; }
         }
         .config-select, .num-input {
             width: 100%;
+            min-height: 38px;
             padding: 9px 10px;
             border: 1px solid var(--border-color);
             border-radius: 8px;
             background: var(--bg-subtle);
             color: var(--text-main);
-            font-size: 12px;
+            font-size: 13px;
             font-weight: 600;
             outline: none;
+            -webkit-appearance: none;
+            appearance: none;
+        }
+        select.config-select {
+            background-image: linear-gradient(45deg, transparent 50%, var(--text-muted) 50%), linear-gradient(135deg, var(--text-muted) 50%, transparent 50%);
+            background-position: calc(100% - 14px) calc(50% - 2px), calc(100% - 9px) calc(50% - 2px);
+            background-size: 5px 5px, 5px 5px;
+            background-repeat: no-repeat;
+            padding-right: 26px;
         }
         .config-select:focus, .num-input:focus { border-color: var(--accent); }
 
         #customRateRow {
             display: none;
-            grid-template-columns: 1fr 1fr;
+            grid-template-columns: repeat(3, 1fr);
             gap: 8px;
             margin-bottom: 12px;
             padding: 10px;
@@ -147,6 +219,9 @@
             border: 1px dashed var(--accent);
             border-radius: 8px;
             text-align: left;
+        }
+        @media (max-width: 520px) {
+            #customRateRow { grid-template-columns: 1fr; }
         }
 
         .prompt-box {
@@ -157,10 +232,11 @@
             border-radius: 10px;
             background: var(--bg-subtle);
             color: var(--text-main);
-            font-size: 13px;
+            font-size: 14px;
             line-height: 1.6;
             resize: vertical;
             outline: none;
+            -webkit-overflow-scrolling: touch;
         }
         .prompt-box:focus { border-color: var(--accent); background: var(--bg-card); }
 
@@ -170,15 +246,17 @@
             min-height: 145px;
             max-height: 260px;
             overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
             padding: 12px;
             border: 1px solid var(--border-accent);
             border-radius: 10px;
             background: var(--bg-card);
             text-align: left;
-            font-family: monospace;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace;
             font-size: 13px;
             line-height: 1.8;
             word-wrap: break-word;
+            overflow-wrap: break-word;
             overflow-anchor: none;
         }
         .tok-chip {
@@ -187,6 +265,20 @@
             border-radius: 3px;
             margin-right: 1px;
         }
+
+        .compress-feedback {
+            display: none;
+            margin-top: 8px;
+            padding: 8px 10px;
+            border-radius: 8px;
+            background: rgba(56, 161, 105, 0.12);
+            border: 1px solid rgba(56, 161, 105, 0.35);
+            color: #2f855a;
+            font-size: 12px;
+            font-weight: 700;
+            text-align: left;
+        }
+        body.dark-mode .compress-feedback { color: #68d391; }
 
         .quick-bar {
             display: flex;
@@ -198,14 +290,16 @@
             margin-bottom: 14px;
         }
         .tool-pill {
-            padding: 5px 8px;
+            padding: 6px 10px;
+            min-height: 32px;
             border: 1px solid var(--border-color);
             background: var(--bg-subtle);
             border-radius: 6px;
-            font-size: 11px;
+            font-size: 11.5px;
             font-weight: 600;
             color: var(--text-body);
             cursor: pointer;
+            touch-action: manipulation;
         }
         .tool-pill:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
         .tool-pill:disabled { opacity: 0.45; cursor: not-allowed; }
@@ -215,11 +309,37 @@
             display: grid;
             grid-template-columns: repeat(3, 1fr);
             gap: 8px;
-            margin-bottom: 12px;
+            margin-bottom: 10px;
             text-align: left;
         }
         @media (max-width: 520px) {
             .sim-grid { grid-template-columns: 1fr; }
+        }
+
+        .scale-panel {
+            background: var(--bg-subtle);
+            border: 1px solid var(--border-soft);
+            border-radius: 10px;
+            padding: 10px;
+            margin-bottom: 12px;
+            text-align: left;
+        }
+        .scale-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 11.5px;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 8px;
+        }
+        .scale-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+        }
+        @media (max-width: 520px) {
+            .scale-grid { grid-template-columns: 1fr; }
         }
 
         .opt-toggles {
@@ -233,14 +353,16 @@
             display: inline-flex;
             align-items: center;
             gap: 6px;
-            padding: 6px 10px;
+            padding: 7px 11px;
+            min-height: 34px;
             border: 1px solid var(--border-color);
             background: var(--bg-subtle);
             border-radius: 8px;
-            font-size: 11px;
+            font-size: 11.5px;
             font-weight: 700;
             color: var(--text-body);
             cursor: pointer;
+            touch-action: manipulation;
         }
         .toggle-chip input { accent-color: var(--accent); cursor: pointer; }
 
@@ -249,6 +371,9 @@
             grid-template-columns: repeat(4, 1fr);
             gap: 6px;
             margin-bottom: 14px;
+        }
+        @media (max-width: 440px) {
+            .pro-stats-grid { grid-template-columns: repeat(2, 1fr); }
         }
         .pro-stat-item {
             background: var(--bg-subtle);
@@ -266,7 +391,6 @@
             border: 1px solid var(--border-accent);
             border-radius: 10px;
             text-align: left;
-            contain: layout style;
         }
         .cost-hero {
             display: flex;
@@ -280,6 +404,37 @@
         }
         .cost-big { font-size: 24px; font-weight: 800; color: #38a169; }
         .cost-sub { font-size: 12px; color: var(--text-muted); font-weight: 600; }
+
+        .projection-strip {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+        @media (max-width: 480px) {
+            .projection-strip { grid-template-columns: 1fr; }
+        }
+        .proj-box {
+            background: var(--bg-card);
+            border: 1px solid var(--border-soft);
+            border-radius: 8px;
+            padding: 8px 10px;
+        }
+        .proj-title { font-size: 10px; font-weight: 700; color: var(--text-light); text-transform: uppercase; }
+        .proj-val { font-size: 13px; font-weight: 800; color: var(--text-main); margin-top: 2px; }
+
+        .ctx-alert {
+            display: none;
+            margin-bottom: 10px;
+            padding: 8px 11px;
+            border-radius: 8px;
+            background: rgba(229, 62, 62, 0.14);
+            border: 1px solid rgba(229, 62, 62, 0.45);
+            color: #c53030;
+            font-size: 12px;
+            font-weight: 700;
+        }
+        body.dark-mode .ctx-alert { color: #fc8181; }
 
         /* Smart AI Cost Advisor Banner */
         .advisor-banner {
@@ -300,14 +455,37 @@
         .ctx-wrap { margin-bottom: 14px; }
         .ctx-label { font-size: 11px; font-weight: 700; color: var(--text-muted); display: flex; justify-content: space-between; margin-bottom: 4px; }
         .ctx-bg { width: 100%; height: 7px; background: var(--border-soft); border-radius: 6px; overflow: hidden; }
-        .ctx-fill { width: 1%; height: 100%; background: #38a169; }
+        .ctx-fill { width: 1%; height: 100%; background: #38a169; transition: width 0.15s ease; }
+
+        .table-filter-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 8px;
+            margin-bottom: 6px;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+        .table-search-input {
+            padding: 6px 10px;
+            min-height: 32px;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            background: var(--bg-card);
+            color: var(--text-main);
+            font-size: 12px;
+            outline: none;
+            min-width: 150px;
+        }
+        .table-search-input:focus { border-color: var(--accent); }
 
         .table-wrap {
             overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
             background: var(--bg-card);
             border: 1px solid var(--border-color);
             border-radius: 8px;
-            margin-top: 8px;
+            margin-top: 4px;
         }
         table.compare-tbl {
             width: 100%;
@@ -353,6 +531,7 @@
         .btn-copy-primary {
             flex: 2;
             min-width: 130px;
+            min-height: 38px;
             padding: 10px 10px;
             border: none;
             background: #38a169;
@@ -361,19 +540,22 @@
             font-size: 13px;
             font-weight: 700;
             color: #ffffff;
+            touch-action: manipulation;
         }
         .btn-copy-primary:hover { background: #2f855a; }
         .btn-share-mini {
             flex: 1;
             min-width: 75px;
+            min-height: 38px;
             padding: 10px 8px;
             border: 1px solid var(--border-color);
             background: var(--bg-card);
             border-radius: 6px;
             cursor: pointer;
-            font-size: 11px;
+            font-size: 11.5px;
             font-weight: 700;
             color: var(--text-body);
+            touch-action: manipulation;
         }
         .btn-share-mini:hover { background: var(--bg-subtle); }
 
@@ -390,6 +572,7 @@
         .related-title { font-size: 16px; font-weight: 700; margin-bottom: 14px; color: var(--text-main); }
 
         footer { width: 100%; text-align: center; padding: 25px 15px; border-top: 1px solid var(--border-soft); background-color: var(--bg-subtle); font-family: Arial, sans-serif; font-size: 14px; line-height: 1.8; color: var(--text-muted); }
+        body.dark-mode footer a { color: #60a5fa !important; }
 
         .social-share-wrap {
             margin-top: 16px;
@@ -413,6 +596,7 @@
             align-items: center;
             gap: 6px;
             padding: 7px 12px;
+            min-height: 34px;
             border-radius: 6px;
             font-size: 12px;
             font-weight: 600;
@@ -420,6 +604,7 @@
             text-decoration: none;
             border: none;
             cursor: pointer;
+            touch-action: manipulation;
         }
         .share-btn:hover { opacity: 0.92; }
         .share-whatsapp { background-color: #25D366; }
@@ -438,9 +623,16 @@
         .in-iframe-mode .container,
         .in-iframe-mode .social-share-wrap,
         .in-iframe-mode #auto-embed-generator { display: none !important; }
+
+        @media print {
+            body { background: #ffffff !important; color: #000000 !important; padding: 0 !important; }
+            .theme-toggle-btn, .preset-bar, .quick-bar, .opt-toggles, .share-actions,
+            .social-share-wrap, #auto-embed-generator, .table-filter-row, footer { display: none !important; }
+            .card, .content-section, .related-box { box-shadow: none !important; border: 1px solid #cbd5e0 !important; max-width: 100% !important; }
+        }
     </style>
 </head>
-<body oncontextmenu="return false;"> 
+<body>
 
 <div class="main-container">
 
@@ -448,6 +640,22 @@
         <button type="button" class="theme-toggle-btn" id="themeToggleBtn" onclick="toggleTheme()">🌙 Dark</button>
         <h1>AI Token & API Cost Calculator Pro</h1>
         <p class="subtitle">Count Prompt Tokens, Compress Prompts to Cut API Bills, & Compare 15+ LLMs (GPT-5, Claude 4.6, Gemini 3, DeepSeek) — 100% Free</p>
+
+        <div class="pro-badge-strip">
+            <span class="pro-pill-tag">⚡ Multi-Turn & DAU Simulator</span>
+            <span class="pro-pill-tag">🧠 Smart Model Advisor</span>
+            <span class="pro-pill-tag">🌐 Cross-Browser Ready</span>
+            <span class="pro-pill-tag">🔒 100% Client-Side</span>
+        </div>
+
+        <!-- Quick Use-Case Presets -->
+        <div class="preset-bar">
+            <span class="preset-caption">⚡ Presets:</span>
+            <button type="button" class="tool-pill" id="preset-chat" onclick="applyPreset('chat')">💬 Chatbot</button>
+            <button type="button" class="tool-pill" id="preset-rag" onclick="applyPreset('rag')">📚 RAG / Docs</button>
+            <button type="button" class="tool-pill" id="preset-code" onclick="applyPreset('code')">💻 Code Agent</button>
+            <button type="button" class="tool-pill" id="preset-batch" onclick="applyPreset('batch')">📦 High-Vol Batch</button>
+        </div>
 
         <!-- Model & Currency Selector -->
         <div class="config-grid">
@@ -482,7 +690,7 @@
             </div>
             <div>
                 <label class="selector-label" for="currencySelect">2. Currency:</label>
-                <select id="currencySelect" class="config-select" onchange="recalculateAll()">
+                <select id="currencySelect" class="config-select" onchange="scheduleRecalc()">
                     <option value="USD" selected>🇺🇸 USD ($)</option>
                     <option value="INR">🇮🇳 INR (₹85.5)</option>
                     <option value="EUR">🇪🇺 EUR (€0.92)</option>
@@ -495,27 +703,32 @@
         <div id="customRateRow">
             <div>
                 <label class="selector-label" for="customInRate">Custom Input ($ / 1M Tokens):</label>
-                <input type="number" id="customInRate" class="num-input" value="1.00" step="0.01" min="0" oninput="recalculateAll()">
+                <input type="number" id="customInRate" class="num-input" value="1.00" step="0.01" min="0" oninput="scheduleRecalc()">
             </div>
             <div>
                 <label class="selector-label" for="customOutRate">Custom Output ($ / 1M Tokens):</label>
-                <input type="number" id="customOutRate" class="num-input" value="3.00" step="0.01" min="0" oninput="recalculateAll()">
+                <input type="number" id="customOutRate" class="num-input" value="3.00" step="0.01" min="0" oninput="scheduleRecalc()">
+            </div>
+            <div>
+                <label class="selector-label" for="customCtxWindow">Context Window (Tokens):</label>
+                <input type="number" id="customCtxWindow" class="num-input" value="128000" step="1000" min="1000" oninput="scheduleRecalc()">
             </div>
         </div>
 
         <!-- Input Prompt Area -->
-        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px; flex-wrap: wrap; gap: 6px;">
             <label class="selector-label" style="margin: 0;" for="promptInput">3. Paste Prompt, Code, or Upload File:</label>
-            <div style="display: flex; gap: 4px;">
+            <div style="display: flex; gap: 4px; flex-wrap: wrap;">
                 <button type="button" class="tool-pill" onclick="compressPromptTokens()" title="Remove filler words & extra whitespace to reduce token cost">🗜️ Compress (-20%)</button>
                 <button type="button" class="tool-pill" id="undoPromptBtn" onclick="undoPromptCompress()" disabled>↩️ Undo</button>
                 <button type="button" class="tool-pill" id="vizToggleBtn" onclick="toggleTokenVisualizer()">🎨 Chunks</button>
             </div>
         </div>
 
-        <input type="file" id="codeFileInput" accept=".txt,.md,.json,.csv,.py,.js,.html,.xml" style="display: none;">
-        <textarea id="promptInput" class="prompt-box" placeholder="Type or paste your AI prompt, system instructions, JSON, or code file here to count exact tokens..." oninput="recalculateAll()"></textarea>
-        <div id="tokenVisualBox"></div>
+        <input type="file" id="codeFileInput" accept=".txt,.md,.json,.csv,.py,.js,.html,.xml,.ts,.css" style="display: none;">
+        <textarea id="promptInput" class="prompt-box" placeholder="Type or paste your AI prompt, system instructions, JSON, or code file here to count exact tokens..." oninput="scheduleRecalc()"></textarea>
+        <div id="tokenVisualBox" aria-live="polite"></div>
+        <div id="compressFeedback" class="compress-feedback" role="status"></div>
 
         <div class="quick-bar">
             <div style="display: flex; gap: 4px; flex-wrap: wrap;">
@@ -531,25 +744,47 @@
         <div class="sim-grid">
             <div>
                 <label class="selector-label" for="expectedOutTokens">Expected Output Tokens:</label>
-                <input type="number" id="expectedOutTokens" class="num-input" value="500" min="0" step="50" oninput="recalculateAll()">
+                <input type="number" id="expectedOutTokens" class="num-input" value="500" min="0" step="50" oninput="scheduleRecalc()">
             </div>
             <div>
                 <label class="selector-label" for="requestsPerDay">API Requests / Day:</label>
-                <input type="number" id="requestsPerDay" class="num-input" value="100" min="1" step="10" oninput="recalculateAll()">
+                <input type="number" id="requestsPerDay" class="num-input" value="100" min="1" step="10" oninput="syncRequestsFromDirect()">
             </div>
             <div>
                 <label class="selector-label" for="manualInOverride">Extra Input Tokens (Opt):</label>
-                <input type="number" id="manualInOverride" class="num-input" value="0" min="0" step="100" placeholder="0" oninput="recalculateAll()">
+                <input type="number" id="manualInOverride" class="num-input" value="0" min="0" step="100" placeholder="0" oninput="scheduleRecalc()">
+            </div>
+        </div>
+
+        <!-- Pro Production Traffic & Multi-Turn Simulator -->
+        <div class="scale-panel">
+            <div class="scale-header">
+                <span>🚀 Pro Traffic & Multi-Turn Simulator</span>
+                <button type="button" class="tool-pill" onclick="resetProScale()">↺ Reset Scale</button>
+            </div>
+            <div class="scale-grid">
+                <div>
+                    <label class="selector-label" for="dailyUsersInput">Active Users / Day:</label>
+                    <input type="number" id="dailyUsersInput" class="num-input" value="50" min="1" step="10" oninput="syncRequestsFromScale()">
+                </div>
+                <div>
+                    <label class="selector-label" for="msgsPerUserInput">Msgs / User / Day:</label>
+                    <input type="number" id="msgsPerUserInput" class="num-input" value="2" min="1" step="1" oninput="syncRequestsFromScale()">
+                </div>
+                <div>
+                    <label class="selector-label" for="historyTurnsInput">Avg History Turns (×180 tok):</label>
+                    <input type="number" id="historyTurnsInput" class="num-input" value="0" min="0" max="50" step="1" oninput="scheduleRecalc()">
+                </div>
             </div>
         </div>
 
         <!-- Optimization Toggles -->
         <div class="opt-toggles">
             <label class="toggle-chip" title="OpenAI, Anthropic & Gemini offer 50% off for asynchronous Batch API jobs">
-                <input type="checkbox" id="batchDiscountChk" onchange="recalculateAll()"> ⚡ Batch API (50% OFF)
+                <input type="checkbox" id="batchDiscountChk" onchange="scheduleRecalc()"> ⚡ Batch API (50% OFF)
             </label>
             <label class="toggle-chip" title="Prompt Caching discounts repeated system prompts by up to 85-90% on input tokens">
-                <input type="checkbox" id="cacheDiscountChk" onchange="recalculateAll()"> 🧠 Prompt Cache (85% Input OFF)
+                <input type="checkbox" id="cacheDiscountChk" onchange="scheduleRecalc()"> 🧠 Prompt Cache (85% Input OFF)
             </label>
         </div>
 
@@ -575,14 +810,34 @@
 
         <!-- Result & Multi-Model Comparison -->
         <div class="result-panel">
+            <div id="ctxOverflowAlert" class="ctx-alert" role="alert"></div>
+
             <div class="cost-hero">
                 <div>
                     <div style="font-size: 11px; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">Estimated Monthly API Bill (30 Days):</div>
                     <div class="cost-big" id="monthlyCostHero">$0.0150</div>
+                    <div class="cost-sub" id="costSplitLine" style="margin-top: 2px;">Input: $0.000000 | Output: $0.005000 / day</div>
                 </div>
                 <div style="text-align: right;">
                     <div class="cost-sub">Per Request: <strong id="perReqCostStat" style="color: var(--accent);">$0.000005</strong></div>
                     <div class="cost-sub">Daily (<span id="dailyReqEcho">100</span> reqs): <strong id="dailyCostStat">$0.0005</strong></div>
+                    <div class="cost-sub" id="tokPerWordLine" style="font-size: 11px; color: var(--text-light);">Density: 0.00 tok/word</div>
+                </div>
+            </div>
+
+            <!-- Growth / Scale Projections -->
+            <div class="projection-strip">
+                <div class="proj-box">
+                    <div class="proj-title">2× Traffic (30d)</div>
+                    <div class="proj-val" id="proj2xCost">$0.0300</div>
+                </div>
+                <div class="proj-box">
+                    <div class="proj-title">5× Traffic (30d)</div>
+                    <div class="proj-val" id="proj5xCost">$0.0750</div>
+                </div>
+                <div class="proj-box">
+                    <div class="proj-title">Annual Run-Rate</div>
+                    <div class="proj-val" id="projAnnualCost">$0.1800</div>
                 </div>
             </div>
 
@@ -598,15 +853,19 @@
                     <span id="ctxModelLabel">Context Window Usage (128K Max):</span>
                     <span id="ctxPctLabel">0.4%</span>
                 </div>
-                <div class="ctx-bg">
+                <div class="ctx-bg" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="ctxProgressBar">
                     <div class="ctx-fill" id="ctxBarFill"></div>
                 </div>
             </div>
 
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; flex-wrap: wrap; gap: 4px;">
+            <div class="table-filter-row">
                 <span style="font-size: 12px; font-weight: 700; color: var(--text-main);">📊 Side-by-Side Model Comparison:</span>
-                <button type="button" class="tool-pill" id="sortCostBtn" onclick="toggleSortByCost()">↕️ Sort: Default</button>
+                <div style="display: flex; gap: 6px; flex-wrap: wrap; align-items: center;">
+                    <input type="search" id="modelFilterInput" class="table-search-input" placeholder="Filter model..." oninput="scheduleRecalc()">
+                    <button type="button" class="tool-pill" id="sortCostBtn" onclick="toggleSortByCost()">↕️ Sort: Default</button>
+                </div>
             </div>
+
             <div class="table-wrap">
                 <table class="compare-tbl">
                     <thead>
@@ -625,6 +884,7 @@
                 <button type="button" class="btn-copy-primary" onclick="copyCostSummary(this)">📋 Copy Cost Report</button>
                 <button type="button" class="btn-share-mini" onclick="downloadCSVReport()">📊 .CSV</button>
                 <button type="button" class="btn-share-mini" onclick="shareWhatsAppReport()">💬 Share</button>
+                <button type="button" class="btn-share-mini" onclick="window.print()">🖨️ Print</button>
             </div>
         </div>
 
@@ -637,7 +897,7 @@
                 <a href="#" class="share-btn share-twitter" onclick="shareToPlatform('twitter'); return false;">✖ Twitter / X</a>
                 <a href="#" class="share-btn share-telegram" onclick="shareToPlatform('telegram'); return false;">✈ Telegram</a>
                 <a href="#" class="share-btn share-linkedin" onclick="shareToPlatform('linkedin'); return false;">💼 LinkedIn</a>
-                <button class="share-btn share-copy" onclick="copyPageLink(this);">📋 Copy Link</button>
+                <button type="button" class="share-btn share-copy" onclick="copyPageLink(this);">📋 Copy Link</button>
             </div>
         </div>
 
@@ -653,13 +913,13 @@
 
         <!-- Automatic "Copy Embed Code" Box -->
         <div id="auto-embed-generator"></div>
-    </div> 
+    </div>
 
     <!-- SEO Content Section -->
     <section class="content-section">
         <h2>Free AI Token & API Cost Calculator Pro — PanchalTools</h2>
         <p>The free Online AI Token & API Cost Calculator Pro by PanchalTools helps AI developers, prompt engineers, and startups count exact prompt tokens, compress bloated prompts, and estimate API expenses across OpenAI (GPT-5, GPT-4o, o3), Anthropic (Claude 4.6 Opus & Sonnet), Google (Gemini 3.1 Pro & Flash), and DeepSeek. Test Batch API discounts, Prompt Caching savings, and view monthly projections in USD or INR—100% locally inside your browser.</p>
-        
+
         <h3>How to Use This Tool</h3>
         <ol>
             <li><strong>Select AI Model & Currency:</strong> Choose your primary LLM (or enter custom $ per 1M token rates) and select USD, INR, EUR, or GBP.</li>
@@ -669,7 +929,7 @@
         </ol>
 
         <h3>Frequently Asked Questions (FAQs)</h3>
-        
+
         <div class="faq-item">
             <p><strong>1. How many words is 1,000 AI tokens?</strong><br>
             In English, 1,000 tokens equals roughly 750 words (about 4 characters per token). Code, JSON, and non-Latin scripts like Hindi use slightly more tokens per word, which our multi-script tokenizer automatically accounts for.</p>
@@ -695,59 +955,80 @@
 
 <footer>
     <p style="margin: 0 0 10px 0;">
-        &copy; 2026 <strong>PanchalTools</strong>. All rights reserved.
+        &copy; <span id="copyrightYear">2026</span> <strong>PanchalTools</strong>. All rights reserved.
     </p>
     <p style="margin: 0;">
-        <a href="../index.html" style="color: #007bff; text-decoration: none; margin: 0 8px;">Home</a> | 
-        <a href="../about.html" style="color: #007bff; text-decoration: none; margin: 0 8px;">About Us</a> | 
-        <a href="../contact.html" style="color: #007bff; text-decoration: none; margin: 0 8px;">Contact Us</a> | 
-        <a href="../privacy-policy.html" style="color: #007bff; text-decoration: none; margin: 0 8px;">Privacy Policy</a> | 
+        <a href="../index.html" style="color: #007bff; text-decoration: none; margin: 0 8px;">Home</a> |
+        <a href="../about.html" style="color: #007bff; text-decoration: none; margin: 0 8px;">About Us</a> |
+        <a href="../contact.html" style="color: #007bff; text-decoration: none; margin: 0 8px;">Contact Us</a> |
+        <a href="../privacy-policy.html" style="color: #007bff; text-decoration: none; margin: 0 8px;">Privacy Policy</a> |
         <a href="../terms.html" style="color: #007bff; text-decoration: none; margin: 0 8px;">Terms & Conditions</a>
     </p>
 </footer>
 
-<!-- Dark / Light Mode & Maximum Anti-Hack Defense Shield -->
+<!-- Cross-Browser Safe Theme & Host Guard -->
 <script>
 (function(){
+    var yearSpan = document.getElementById('copyrightYear');
+    if (yearSpan) {
+        var yr = new Date().getFullYear();
+        yearSpan.textContent = yr > 2026 ? ('2026-' + yr) : '2026';
+    }
+
     try {
-        if (localStorage.getItem('aihub_theme') === 'dark') {
+        if (window.localStorage && localStorage.getItem('aihub_theme') === 'dark') {
             document.body.classList.add('dark-mode');
-            const btn = document.getElementById('themeToggleBtn');
+            var btn = document.getElementById('themeToggleBtn');
             if (btn) btn.textContent = '☀️ Light';
         }
     } catch (e) {}
 
-    const allowedHosts = ['panchaltools.com', 'www.panchaltools.com', 'theaihub-tools.github.io', 'localhost', '127.0.0.1', ''];
-    const currentHost = window.location.hostname;
-    if (currentHost && !allowedHosts.includes(currentHost) && !currentHost.endsWith('.github.io') && !currentHost.endsWith('.panchaltools.com')) {
-        window.location.replace('https://panchaltools.com/ai-tools/ai-token-cost-calculator.html');
+    var allowedHosts = ['panchaltools.com', 'www.panchaltools.com', 'theaihub-tools.github.io', 'localhost', '127.0.0.1', ''];
+    var currentHost = (window.location && window.location.hostname) ? window.location.hostname : '';
+    var isAllowed = false;
+    for (var i = 0; i < allowedHosts.length; i++) {
+        if (allowedHosts[i] === currentHost) { isAllowed = true; break; }
     }
-
-    document.addEventListener('keydown', function(e) {
-        if (
-            e.key === 'F12' ||
-            (e.ctrlKey && e.shiftKey && ['I', 'J', 'C', 'K'].includes(e.key.toUpperCase())) ||
-            (e.ctrlKey && ['U', 'S'].includes(e.key.toUpperCase())) ||
-            (e.metaKey && e.altKey && ['I', 'J', 'U'].includes(e.key.toUpperCase()))
-        ) {
-            e.preventDefault();
-            return false;
+    if (!isAllowed && currentHost) {
+        if (currentHost.slice(-10) === '.github.io' || currentHost.slice(-16) === '.panchaltools.com') {
+            isAllowed = true;
         }
-    });
+    }
+    if (!isAllowed && currentHost && window.location && typeof window.location.replace === 'function') {
+        try {
+            window.location.replace('https://panchaltools.com/ai-tools/ai-token-cost-calculator.html');
+        } catch (e) {}
+    }
 })();
 
 function toggleTheme() {
-    const isDark = document.body.classList.toggle('dark-mode');
-    const btn = document.getElementById('themeToggleBtn');
+    var isDark = false;
+    try {
+        if (document.body.classList && typeof document.body.classList.toggle === 'function') {
+            isDark = document.body.classList.toggle('dark-mode');
+        } else {
+            var cur = document.body.className || '';
+            if (cur.indexOf('dark-mode') !== -1) {
+                document.body.className = cur.replace(/\bdark-mode\b/g, '').trim();
+                isDark = false;
+            } else {
+                document.body.className = (cur + ' dark-mode').trim();
+                isDark = true;
+            }
+        }
+        if (window.localStorage) localStorage.setItem('aihub_theme', isDark ? 'dark' : 'light');
+    } catch (e) {
+        isDark = (document.body.className || '').indexOf('dark-mode') !== -1;
+    }
+    var btn = document.getElementById('themeToggleBtn');
     if (btn) btn.textContent = isDark ? '☀️ Light' : '🌙 Dark';
-    try { localStorage.setItem('aihub_theme', isDark ? 'dark' : 'light'); } catch (e) {}
 }
 </script>
 
-<!-- Encapsulated Multi-Script BPE Tokenizer, Prompt Compressor & LLM Pricing Engine -->
+<!-- Encapsulated Multi-Script BPE Tokenizer, Prompt Compressor & LLM Pricing Engine (Universal Browser Safe) -->
 <script>
 (function() {
-    const modelsDB = Object.freeze({
+    var modelsDB = {
         'gpt-5.4':               { name: 'GPT-5.4',            inRate: 2.50,  outRate: 15.00, ctx: 1000000 },
         'gpt-5-mini':            { name: 'GPT-5 Mini',         inRate: 0.25,  outRate: 2.00,  ctx: 128000 },
         'gpt-4o':                { name: 'GPT-4o',             inRate: 2.50,  outRate: 10.00, ctx: 128000 },
@@ -763,16 +1044,16 @@ function toggleTheme() {
         'gemini-3-flash':        { name: 'Gemini 3 Flash',     inRate: 0.075, outRate: 0.30,  ctx: 1000000 },
         'gemini-3.1-flash-lite': { name: 'Gemini 3.1 Lite',    inRate: 0.25,  outRate: 1.50,  ctx: 1000000 },
         'deepseek-v4-flash':     { name: 'DeepSeek V4 Flash',  inRate: 0.14,  outRate: 0.28,  ctx: 128000 }
-    });
+    };
 
-    const currencies = Object.freeze({
+    var currencies = {
         USD: { symbol: '$', rate: 1.0 },
         INR: { symbol: '₹', rate: 85.5 },
         EUR: { symbol: '€', rate: 0.92 },
         GBP: { symbol: '£', rate: 0.79 }
-    });
+    };
 
-    const vizColors = [
+    var vizColors = [
         'rgba(59, 130, 246, 0.22)',
         'rgba(16, 185, 129, 0.22)',
         'rgba(245, 158, 11, 0.22)',
@@ -780,277 +1061,638 @@ function toggleTheme() {
         'rgba(236, 72, 153, 0.22)'
     ];
 
-    let showingViz = false;
-    let sortByLowestCost = false;
-    let promptUndoStack = [];
+    var showingViz = false;
+    var sortByLowestCost = false;
+    var activePresetId = '';
+    var promptUndoStack = [];
+    var rafToken = null;
 
-    const promptInput = document.getElementById('promptInput');
-    const tokenVisualBox = document.getElementById('tokenVisualBox');
-    const codeFileInput = document.getElementById('codeFileInput');
+    var promptInput = document.getElementById('promptInput');
+    var tokenVisualBox = document.getElementById('tokenVisualBox');
+    var codeFileInput = document.getElementById('codeFileInput');
+    var compressFeedback = document.getElementById('compressFeedback');
+
+    function safeInt(val, fallback, minVal, maxVal) {
+        var n = parseInt(val, 10);
+        if (isNaN(n) || !isFinite(n)) n = fallback;
+        if (typeof minVal === 'number' && n < minVal) n = minVal;
+        if (typeof maxVal === 'number' && n > maxVal) n = maxVal;
+        return n;
+    }
+
+    function safeFloat(val, fallback, minVal) {
+        var n = parseFloat(val);
+        if (isNaN(n) || !isFinite(n)) n = fallback;
+        if (typeof minVal === 'number' && n < minVal) n = minVal;
+        return n;
+    }
+
+    function formatNum(num) {
+        try {
+            if (typeof Intl !== 'undefined' && Intl.NumberFormat) {
+                return new Intl.NumberFormat('en-US').format(num);
+            }
+        } catch (e) {}
+        return String(num).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    }
+
+    function formatFixed2(num) {
+        try {
+            if (typeof Intl !== 'undefined' && Intl.NumberFormat) {
+                return new Intl.NumberFormat('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(num);
+            }
+        } catch (e) {}
+        return Number(num).toFixed(2);
+    }
+
+    function clearAndAppend(parentEl, nodesOrFrag) {
+        if (!parentEl) return;
+        if (typeof parentEl.replaceChildren === 'function') {
+            parentEl.replaceChildren(nodesOrFrag);
+        } else {
+            while (parentEl.firstChild) {
+                parentEl.removeChild(parentEl.firstChild);
+            }
+            parentEl.appendChild(nodesOrFrag);
+        }
+    }
+
+    function setElActive(el, active) {
+        if (!el) return;
+        if (el.classList && typeof el.classList.toggle === 'function') {
+            el.classList.toggle('active', Boolean(active));
+        } else {
+            var cls = (el.className || '').replace(/\bactive\b/g, '').trim();
+            el.className = active ? (cls + ' active').trim() : cls;
+        }
+    }
 
     function setTextIfChanged(el, nextVal) {
         if (!el) return;
-        const s = String(nextVal);
+        var s = String(nextVal);
         if (el.textContent !== s) el.textContent = s;
     }
 
     function setValueIfChanged(el, nextVal) {
         if (!el) return;
-        const s = String(nextVal);
+        var s = String(nextVal);
         if (el.value !== s) el.value = s;
     }
 
-    codeFileInput.addEventListener('change', (e) => {
-        const file = e.target.files && e.target.files[0];
-        if (!file) return;
-        const reader = new FileReader();
-        reader.onload = (ev) => {
-            if (showingViz) toggleTokenVisualizer();
-            setValueIfChanged(promptInput, ev.target.result || '');
-            recalculateAll();
-        };
-        reader.readAsText(file);
-    });
+    function hideCompressFeedback() {
+        if (compressFeedback) {
+            compressFeedback.style.display = 'none';
+            compressFeedback.textContent = '';
+        }
+    }
+
+    function setPresetActive(presetName) {
+        activePresetId = presetName || '';
+        var ids = ['chat', 'rag', 'code', 'batch'];
+        for (var i = 0; i < ids.length; i++) {
+            var id = ids[i];
+            setElActive(document.getElementById('preset-' + id), id === activePresetId);
+        }
+    }
+
+    window.syncRequestsFromScale = function() {
+        var users = safeInt(document.getElementById('dailyUsersInput') && document.getElementById('dailyUsersInput').value, 50, 1);
+        var msgs = safeInt(document.getElementById('msgsPerUserInput') && document.getElementById('msgsPerUserInput').value, 2, 1);
+        setValueIfChanged(document.getElementById('requestsPerDay'), users * msgs);
+        scheduleRecalc();
+    };
+
+    window.syncRequestsFromDirect = function() {
+        scheduleRecalc();
+    };
+
+    window.resetProScale = function() {
+        setValueIfChanged(document.getElementById('dailyUsersInput'), 50);
+        setValueIfChanged(document.getElementById('msgsPerUserInput'), 2);
+        setValueIfChanged(document.getElementById('historyTurnsInput'), 0);
+        setValueIfChanged(document.getElementById('requestsPerDay'), 100);
+        scheduleRecalc();
+    };
+
+    if (codeFileInput && typeof FileReader !== 'undefined') {
+        codeFileInput.addEventListener('change', function(e) {
+            var inputEl = e && e.target ? e.target : codeFileInput;
+            var file = inputEl && inputEl.files && inputEl.files[0] ? inputEl.files[0] : null;
+            if (!file) return;
+            if (file.size > 5 * 1024 * 1024) {
+                alert('Please select a text/code file smaller than 5 MB for smooth browser processing.');
+                try { inputEl.value = ''; } catch (err) {}
+                return;
+            }
+            var reader = new FileReader();
+            reader.onload = function(ev) {
+                if (showingViz) toggleTokenVisualizer();
+                hideCompressFeedback();
+                var content = (ev && ev.target && typeof ev.target.result === 'string') ? ev.target.result : '';
+                setValueIfChanged(promptInput, content);
+                try { inputEl.value = ''; } catch (err) {}
+                recalculateAll();
+            };
+            reader.onerror = function() {
+                alert('Failed to read the file.');
+                try { inputEl.value = ''; } catch (err) {}
+            };
+            try {
+                reader.readAsText(file);
+            } catch (err) {
+                alert('File reading is not supported in this browser.');
+            }
+        });
+    }
 
     function tokenizeText(text) {
         if (!text) return [];
-        const rawParts = text.match(/\s+|[A-Za-z]{1,4}|[0-9]{1,3}|[\u0900-\u097F]{1,2}|[\u4E00-\u9FFF\u3040-\u30FF\uAC00-\uD7AF]|[^\sA-Za-z0-9]/g);
-        return rawParts || [];
+        try {
+            var rawParts = text.match(/\s+|[A-Za-z]{1,4}|[0-9]{1,3}|[\u0900-\u097F]{1,2}|[\u4E00-\u9FFF\u3040-\u30FF\uAC00-\uD7AF]|[^\sA-Za-z0-9]/g);
+            return rawParts || [];
+        } catch (e) {
+            var fallback = text.split(/\s+/);
+            return fallback.filter(Boolean);
+        }
     }
 
     function detectScriptLabel(text) {
-        if (!text.trim()) return 'Tokenizer: BPE English/Code';
-        if (/[\u0900-\u097F]/.test(text)) return 'Tokenizer: Devanagari / Hindi BPE';
-        if (/[\u4E00-\u9FFF\u3040-\u30FF]/.test(text)) return 'Tokenizer: CJK Unicode BPE';
-        if (/[{}\[\];=>]/.test(text)) return 'Tokenizer: Source Code / JSON BPE';
+        if (!text || !text.trim()) return 'Tokenizer: BPE English/Code';
+        try {
+            if (/[\u0900-\u097F]/.test(text)) return 'Tokenizer: Devanagari / Hindi BPE';
+            if (/[\u4E00-\u9FFF\u3040-\u30FF]/.test(text)) return 'Tokenizer: CJK Unicode BPE';
+            if (/[{}\[\];=>]/.test(text)) return 'Tokenizer: Source Code / JSON BPE';
+        } catch (e) {}
         return 'Tokenizer: Standard English BPE';
     }
 
+    function looksLikeCodeOrJson(str) {
+        try {
+            return /^\s*[\{\[]|^\s*(import |export |const |let |var |function |def |class |SELECT |<html|<div)/im.test(str);
+        } catch (e) {
+            return false;
+        }
+    }
+
     function renderTokenChunks(chunks) {
-        const capped = chunks.slice(0, 600);
-        const frag = document.createDocumentFragment();
-        capped.forEach((tok, i) => {
-            const span = document.createElement('span');
+        if (!tokenVisualBox) return;
+        var capped = chunks.slice(0, 600);
+        var frag = document.createDocumentFragment();
+        for (var i = 0; i < capped.length; i++) {
+            var tok = capped[i];
+            if (tok === '\n') {
+                frag.appendChild(document.createElement('br'));
+                continue;
+            }
+            var span = document.createElement('span');
             span.className = 'tok-chip';
             span.style.background = vizColors[i % vizColors.length];
-            span.textContent = tok === ' ' ? '·' : tok;
+            span.textContent = (tok === ' ') ? '·' : tok;
             frag.appendChild(span);
-        });
+        }
         if (chunks.length > 600) {
-            const note = document.createElement('div');
+            var note = document.createElement('div');
             note.style.cssText = 'margin-top:8px; font-size:11px; color:var(--text-muted);';
-            note.textContent = `...Showing first 600 of ${chunks.length} tokens`;
+            note.textContent = '...Showing first 600 of ' + chunks.length + ' tokens';
             frag.appendChild(note);
         }
         if (capped.length === 0) {
-            const ph = document.createElement('span');
+            var ph = document.createElement('span');
             ph.style.color = 'var(--text-light)';
             ph.textContent = 'Type or paste text to inspect token chunks...';
             frag.appendChild(ph);
         }
-        tokenVisualBox.replaceChildren(frag);
+        clearAndAppend(tokenVisualBox, frag);
     }
 
     window.toggleTokenVisualizer = function() {
         showingViz = !showingViz;
-        const btn = document.getElementById('vizToggleBtn');
+        var btn = document.getElementById('vizToggleBtn');
+        if (!promptInput || !tokenVisualBox || !btn) return;
         if (showingViz) {
-            btn.classList.add('active');
+            setElActive(btn, true);
             promptInput.style.display = 'none';
             tokenVisualBox.style.display = 'block';
             renderTokenChunks(tokenizeText(promptInput.value));
         } else {
-            btn.classList.remove('active');
+            setElActive(btn, false);
             tokenVisualBox.style.display = 'none';
             promptInput.style.display = 'block';
         }
     };
 
-    // 1-Click Prompt Token Compressor (Removes fluff without changing core instructions)
     window.compressPromptTokens = function() {
-        const raw = promptInput.value.trim();
-        if (!raw) {
+        var raw = promptInput ? promptInput.value : '';
+        if (!raw || !raw.trim()) {
             alert('Please paste a prompt first to compress tokens.');
             return;
         }
-        promptUndoStack.push(promptInput.value);
-        document.getElementById('undoPromptBtn').disabled = false;
+        var beforeCount = tokenizeText(raw).length;
+        promptUndoStack.push(raw);
+        var undoBtn = document.getElementById('undoPromptBtn');
+        if (undoBtn) undoBtn.disabled = false;
 
-        let compressed = raw
-            .replace(/\b(?:could you please|would you please|i would like you to|please make sure to|kindly)\s+/gi, '')
-            .replace(/\bplease\b,?\s*/gi, '')
-            .replace(/\bin order to\b/gi, 'to')
-            .replace(/\bdue to the fact that\b/gi, 'because')
-            .replace(/\bat this point in time\b/gi, 'now')
-            .replace(/[ \t]{2,}/g, ' ')
-            .replace(/\n{3,}/g, '\n\n')
-            .trim();
+        var isCode = looksLikeCodeOrJson(raw);
+        var compressed = raw;
 
-        if (compressed.length > 0) {
-            compressed = compressed.charAt(0).toUpperCase() + compressed.slice(1);
-        }
+        try {
+            if (!isCode) {
+                compressed = compressed
+                    .replace(/\b(?:could you please|would you please|i would like you to|please make sure to|kindly)\s+/gi, '')
+                    .replace(/\bplease\b,?\s*/gi, '')
+                    .replace(/\bin order to\b/gi, 'to')
+                    .replace(/\bdue to the fact that\b/gi, 'because')
+                    .replace(/\bat this point in time\b/gi, 'now')
+                    .replace(/(?:कृपया\s+|मेहरबानी करके\s+|यह सुनिश्चित करें कि\s+)/g, '')
+                    .replace(/[ \t]{2,}/g, ' ')
+                    .replace(/\n{3,}/g, '\n\n')
+                    .replace(/^\s+|\s+$/g, '');
+
+                if (compressed.length > 0 && /^[a-z]/.test(compressed)) {
+                    compressed = compressed.charAt(0).toUpperCase() + compressed.slice(1);
+                }
+            } else {
+                compressed = compressed
+                    .replace(/[ \t]{2,}/g, ' ')
+                    .replace(/\n{3,}/g, '\n\n')
+                    .replace(/^\s+|\s+$/g, '');
+            }
+        } catch (e) {}
 
         if (showingViz) toggleTokenVisualizer();
         setValueIfChanged(promptInput, compressed);
         recalculateAll();
+
+        var afterCount = tokenizeText(compressed).length;
+        var saved = beforeCount > afterCount ? (beforeCount - afterCount) : 0;
+        var pct = beforeCount > 0 ? ((saved / beforeCount) * 100).toFixed(1) : '0.0';
+        if (compressFeedback) {
+            compressFeedback.style.display = 'block';
+            compressFeedback.textContent = saved > 0
+                ? ('Saved ' + saved + ' tokens (' + pct + '% reduction: ' + beforeCount + ' → ' + afterCount + ' tokens).')
+                : ('No filler phrases reduced (' + afterCount + ' tokens).');
+        }
     };
 
     window.undoPromptCompress = function() {
         if (promptUndoStack.length === 0) return;
+        if (showingViz) toggleTokenVisualizer();
+        hideCompressFeedback();
         setValueIfChanged(promptInput, promptUndoStack.pop());
-        document.getElementById('undoPromptBtn').disabled = promptUndoStack.length === 0;
+        var undoBtn = document.getElementById('undoPromptBtn');
+        if (undoBtn) undoBtn.disabled = promptUndoStack.length === 0;
+        recalculateAll();
+    };
+
+    window.applyPreset = function(mode) {
+        setPresetActive(mode);
+        var outEl = document.getElementById('expectedOutTokens');
+        var reqEl = document.getElementById('requestsPerDay');
+        var extraEl = document.getElementById('manualInOverride');
+        var histEl = document.getElementById('historyTurnsInput');
+        var batchEl = document.getElementById('batchDiscountChk');
+        var cacheEl = document.getElementById('cacheDiscountChk');
+
+        if (mode === 'chat') {
+            setValueIfChanged(outEl, 350);
+            setValueIfChanged(reqEl, 500);
+            setValueIfChanged(extraEl, 250);
+            setValueIfChanged(histEl, 4);
+            if (batchEl) batchEl.checked = false;
+            if (cacheEl) cacheEl.checked = true;
+        } else if (mode === 'rag') {
+            setValueIfChanged(outEl, 600);
+            setValueIfChanged(reqEl, 250);
+            setValueIfChanged(extraEl, 3500);
+            setValueIfChanged(histEl, 1);
+            if (batchEl) batchEl.checked = false;
+            if (cacheEl) cacheEl.checked = true;
+        } else if (mode === 'code') {
+            setValueIfChanged(outEl, 1200);
+            setValueIfChanged(reqEl, 150);
+            setValueIfChanged(extraEl, 1500);
+            setValueIfChanged(histEl, 2);
+            if (batchEl) batchEl.checked = false;
+            if (cacheEl) cacheEl.checked = false;
+        } else if (mode === 'batch') {
+            setValueIfChanged(outEl, 500);
+            setValueIfChanged(reqEl, 5000);
+            setValueIfChanged(extraEl, 500);
+            setValueIfChanged(histEl, 0);
+            if (batchEl) batchEl.checked = true;
+            if (cacheEl) cacheEl.checked = true;
+        }
         recalculateAll();
     };
 
     window.toggleSortByCost = function() {
         sortByLowestCost = !sortByLowestCost;
-        const btn = document.getElementById('sortCostBtn');
+        var btn = document.getElementById('sortCostBtn');
         setTextIfChanged(btn, sortByLowestCost ? '⬇️ Sort: Lowest Cost' : '↕️ Sort: Default');
-        btn.classList.toggle('active', sortByLowestCost);
+        setElActive(btn, sortByLowestCost);
         recalculateAll();
     };
 
     window.onModelChange = function() {
-        const val = document.getElementById('modelSelect').value;
-        const row = document.getElementById('customRateRow');
-        const nextDisp = (val === 'custom') ? 'grid' : 'none';
+        var sel = document.getElementById('modelSelect');
+        var val = sel ? sel.value : 'gpt-4o';
+        var row = document.getElementById('customRateRow');
+        var nextDisp = (val === 'custom') ? 'grid' : 'none';
         if (row && row.style.display !== nextDisp) row.style.display = nextDisp;
         recalculateAll();
     };
 
     function formatMoney(usdAmount, currCode) {
-        const c = currencies[currCode] || currencies.USD;
-        const val = usdAmount * c.rate;
-        if (val === 0) return `${c.symbol}0.00`;
-        if (val < 0.01) return `${c.symbol}${val.toFixed(6)}`;
-        if (val < 1) return `${c.symbol}${val.toFixed(4)}`;
-        return `${c.symbol}${val.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+        var c = currencies[currCode] || currencies.USD;
+        var val = usdAmount * c.rate;
+        if (!isFinite(val) || val === 0) return c.symbol + '0.00';
+        if (val < 0.01) return c.symbol + val.toFixed(6);
+        if (val < 1) return c.symbol + val.toFixed(4);
+        return c.symbol + formatFixed2(val);
     }
 
-    function computeModelCost(inTokens, outTokens, inRatePer1M, outRatePer1M, isBatch, isCached) {
-        const effInRate = isCached ? inRatePer1M * 0.15 : inRatePer1M;
-        const batchMult = isBatch ? 0.5 : 1.0;
-        const inCost = (inTokens / 1000000) * effInRate * batchMult;
-        const outCost = (outTokens / 1000000) * outRatePer1M * batchMult;
-        return inCost + outCost;
+    function computeCostBreakdown(inTokens, outTokens, inRatePer1M, outRatePer1M, isBatch, isCached) {
+        var effInRate = isCached ? (inRatePer1M * 0.15) : inRatePer1M;
+        var batchMult = isBatch ? 0.5 : 1.0;
+        var inCost = (inTokens / 1000000) * effInRate * batchMult;
+        var outCost = (outTokens / 1000000) * outRatePer1M * batchMult;
+        return { inCost: inCost, outCost: outCost, total: inCost + outCost };
     }
+
+    function syncSchemaCurrency(currCode) {
+        var schemaEl = document.getElementById('appSchemaJsonLd');
+        if (!schemaEl || typeof JSON === 'undefined') return;
+        try {
+            var data = JSON.parse(schemaEl.textContent);
+            if (data && data.offers) {
+                data.offers.priceCurrency = currCode;
+                schemaEl.textContent = JSON.stringify(data, null, 2);
+            }
+        } catch (e) {}
+    }
+
+    window.scheduleRecalc = function() {
+        if (typeof window.requestAnimationFrame === 'function') {
+            if (rafToken !== null) return;
+            rafToken = window.requestAnimationFrame(function() {
+                rafToken = null;
+                recalculateAll();
+            });
+        } else {
+            recalculateAll();
+        }
+    };
 
     window.recalculateAll = function() {
-        const text = promptInput.value;
-        const chunks = tokenizeText(text);
+        var text = promptInput ? promptInput.value : '';
+        var chunks = tokenizeText(text);
         if (showingViz) renderTokenChunks(chunks);
 
         setTextIfChanged(document.getElementById('scriptDetectTag'), detectScriptLabel(text));
 
-        const extraIn = Math.max(0, parseInt(document.getElementById('manualInOverride').value, 10) || 0);
-        const totalInTokens = chunks.length + extraIn;
-        const outTokens = Math.max(0, parseInt(document.getElementById('expectedOutTokens').value, 10) || 0);
-        const reqPerDay = Math.max(1, parseInt(document.getElementById('requestsPerDay').value, 10) || 1);
+        var extraInEl = document.getElementById('manualInOverride');
+        var histEl = document.getElementById('historyTurnsInput');
+        var outEl = document.getElementById('expectedOutTokens');
+        var reqEl = document.getElementById('requestsPerDay');
+        var batchEl = document.getElementById('batchDiscountChk');
+        var cacheEl = document.getElementById('cacheDiscountChk');
+        var currEl = document.getElementById('currencySelect');
+        var modelEl = document.getElementById('modelSelect');
+        var filterEl = document.getElementById('modelFilterInput');
 
-        const isBatch = document.getElementById('batchDiscountChk').checked;
-        const isCached = document.getElementById('cacheDiscountChk').checked;
-        const currCode = document.getElementById('currencySelect').value;
-        const selectedKey = document.getElementById('modelSelect').value;
+        var extraIn = safeInt(extraInEl && extraInEl.value, 0, 0);
+        var histTurns = safeInt(histEl && histEl.value, 0, 0, 50);
+        var historyTokens = histTurns * 180;
+        var totalInTokens = chunks.length + extraIn + historyTokens;
+        var outTokens = safeInt(outEl && outEl.value, 500, 0);
+        var reqPerDay = safeInt(reqEl && reqEl.value, 100, 1);
 
-        const words = text.trim() ? text.trim().split(/\s+/).length : 0;
-        setTextIfChanged(document.getElementById('inputTokensStat'), totalInTokens.toLocaleString());
-        setTextIfChanged(document.getElementById('totalTokensStat'), (totalInTokens + outTokens).toLocaleString());
-        setTextIfChanged(document.getElementById('wordCountStat'), words.toLocaleString());
-        setTextIfChanged(document.getElementById('charCountStat'), text.length.toLocaleString());
+        var isBatch = Boolean(batchEl && batchEl.checked);
+        var isCached = Boolean(cacheEl && cacheEl.checked);
+        var currCode = (currEl && currEl.value) ? currEl.value : 'USD';
+        var selectedKey = (modelEl && modelEl.value) ? modelEl.value : 'gpt-4o';
+        var filterQuery = (filterEl && filterEl.value) ? filterEl.value.replace(/^\s+|\s+$/g, '').toLowerCase() : '';
 
-        let activeModel;
+        syncSchemaCurrency(currCode);
+
+        var trimmed = text ? text.replace(/^\s+|\s+$/g, '') : '';
+        var words = trimmed ? trimmed.split(/\s+/).length : 0;
+        var tokPerWord = words > 0 ? (chunks.length / words).toFixed(2) : '0.00';
+
+        setTextIfChanged(document.getElementById('inputTokensStat'), formatNum(totalInTokens));
+        setTextIfChanged(document.getElementById('totalTokensStat'), formatNum(totalInTokens + outTokens));
+        setTextIfChanged(document.getElementById('wordCountStat'), formatNum(words));
+        setTextIfChanged(document.getElementById('charCountStat'), formatNum(text.length));
+        setTextIfChanged(document.getElementById('tokPerWordLine'), 'Density: ' + tokPerWord + ' tok/word');
+
+        var activeModel;
         if (selectedKey === 'custom') {
+            var cIn = document.getElementById('customInRate');
+            var cOut = document.getElementById('customOutRate');
+            var cCtx = document.getElementById('customCtxWindow');
             activeModel = {
                 name: 'Custom Model',
-                inRate: Math.max(0, parseFloat(document.getElementById('customInRate').value) || 0),
-                outRate: Math.max(0, parseFloat(document.getElementById('customOutRate').value) || 0),
-                ctx: 128000
+                inRate: safeFloat(cIn && cIn.value, 1.0, 0),
+                outRate: safeFloat(cOut && cOut.value, 3.0, 0),
+                ctx: safeInt(cCtx && cCtx.value, 128000, 1000)
             };
         } else {
             activeModel = modelsDB[selectedKey] || modelsDB['gpt-4o'];
         }
 
-        const perReqUsd = computeModelCost(totalInTokens, outTokens, activeModel.inRate, activeModel.outRate, isBatch, isCached);
-        const dailyUsd = perReqUsd * reqPerDay;
-        const monthlyUsd = dailyUsd * 30;
+        var costParts = computeCostBreakdown(totalInTokens, outTokens, activeModel.inRate, activeModel.outRate, isBatch, isCached);
+        var perReqUsd = costParts.total;
+        var dailyUsd = perReqUsd * reqPerDay;
+        var monthlyUsd = dailyUsd * 30;
 
         setTextIfChanged(document.getElementById('monthlyCostHero'), formatMoney(monthlyUsd, currCode));
         setTextIfChanged(document.getElementById('perReqCostStat'), formatMoney(perReqUsd, currCode));
-        setTextIfChanged(document.getElementById('dailyReqEcho'), reqPerDay.toLocaleString());
+        setTextIfChanged(document.getElementById('dailyReqEcho'), formatNum(reqPerDay));
         setTextIfChanged(document.getElementById('dailyCostStat'), formatMoney(dailyUsd, currCode));
+        setTextIfChanged(
+            document.getElementById('costSplitLine'),
+            'Input: ' + formatMoney(costParts.inCost * reqPerDay, currCode) + ' | Output: ' + formatMoney(costParts.outCost * reqPerDay, currCode) + ' / day'
+        );
 
-        // Context Window Meter
-        const totalReqTokens = totalInTokens + outTokens;
-        const ctxPct = Math.min(100, (totalReqTokens / activeModel.ctx) * 100);
-        const ctxFmt = activeModel.ctx >= 1000000 ? (activeModel.ctx / 1000000) + 'M' : Math.round(activeModel.ctx / 1000) + 'K';
-        setTextIfChanged(document.getElementById('ctxModelLabel'), `Context Window (${activeModel.name} — ${ctxFmt} Max):`);
-        setTextIfChanged(document.getElementById('ctxPctLabel'), ctxPct < 0.1 && totalReqTokens > 0 ? '<0.1%' : ctxPct.toFixed(1) + '%');
-        const fillEl = document.getElementById('ctxBarFill');
-        const nextW = Math.max(1, ctxPct) + '%';
-        if (fillEl.style.width !== nextW) fillEl.style.width = nextW;
-        const nextBg = ctxPct > 85 ? '#e53e3e' : (ctxPct > 55 ? '#d69e2e' : '#38a169');
-        if (fillEl.style.background !== nextBg) fillEl.style.background = nextBg;
+        setTextIfChanged(document.getElementById('proj2xCost'), formatMoney(monthlyUsd * 2, currCode));
+        setTextIfChanged(document.getElementById('proj5xCost'), formatMoney(monthlyUsd * 5, currCode));
+        setTextIfChanged(document.getElementById('projAnnualCost'), formatMoney(dailyUsd * 365, currCode));
 
-        // Prepare rows and find cheapest option
-        let rowsData = Object.entries(modelsDB).map(([key, m]) => {
-            const mPerReq = computeModelCost(totalInTokens, outTokens, m.inRate, m.outRate, isBatch, isCached);
-            return { key, m, mPerReq, mMonthly: mPerReq * reqPerDay * 30 };
-        });
+        var totalReqTokens = totalInTokens + outTokens;
+        var rawPct = (totalReqTokens / activeModel.ctx) * 100;
+        var ctxPct = rawPct > 100 ? 100 : rawPct;
+        var ctxFmt = activeModel.ctx >= 1000000 ? ((activeModel.ctx / 1000000) + 'M') : (Math.round(activeModel.ctx / 1000) + 'K');
+        setTextIfChanged(document.getElementById('ctxModelLabel'), 'Context Window Usage (' + activeModel.name + ' — ' + ctxFmt + ' Max):');
+        setTextIfChanged(document.getElementById('ctxPctLabel'), (rawPct < 0.1 && totalReqTokens > 0) ? '<0.1%' : (rawPct.toFixed(1) + '%'));
+
+        var fillEl = document.getElementById('ctxBarFill');
+        var progressEl = document.getElementById('ctxProgressBar');
+        var alertEl = document.getElementById('ctxOverflowAlert');
+
+        if (fillEl) {
+            var nextW = (ctxPct < 1 ? 1 : ctxPct) + '%';
+            if (fillEl.style.width !== nextW) fillEl.style.width = nextW;
+            var nextBg = rawPct > 100 ? '#c53030' : (ctxPct > 85 ? '#e53e3e' : (ctxPct > 55 ? '#d69e2e' : '#38a169'));
+            if (fillEl.style.background !== nextBg) fillEl.style.background = nextBg;
+        }
+        if (progressEl && typeof progressEl.setAttribute === 'function') {
+            progressEl.setAttribute('aria-valuenow', String(Math.round(ctxPct)));
+        }
+        if (alertEl) {
+            if (totalReqTokens > activeModel.ctx) {
+                alertEl.style.display = 'block';
+                alertEl.textContent = 'Warning: Total tokens per request (' + formatNum(totalReqTokens) + ') exceed ' + activeModel.name + ' context limit (' + formatNum(activeModel.ctx) + ').';
+            } else {
+                alertEl.style.display = 'none';
+                alertEl.textContent = '';
+            }
+        }
+
+        var rowsData = [];
+        var dbKeys = Object.keys(modelsDB);
+        for (var k = 0; k < dbKeys.length; k++) {
+            var key = dbKeys[k];
+            var m = modelsDB[key];
+            var mPerReq = computeCostBreakdown(totalInTokens, outTokens, m.inRate, m.outRate, isBatch, isCached).total;
+            rowsData.push({ key: key, m: m, mPerReq: mPerReq, mMonthly: mPerReq * reqPerDay * 30 });
+        }
 
         if (selectedKey === 'custom') {
             rowsData.unshift({ key: 'custom', m: activeModel, mPerReq: perReqUsd, mMonthly: monthlyUsd });
         }
 
-        const cheapest = rowsData.reduce((min, cur) => (cur.mMonthly < min.mMonthly ? cur : min), rowsData[0]);
+        var fittingRows = [];
+        for (var f = 0; f < rowsData.length; f++) {
+            if (rowsData[f].m.ctx >= totalReqTokens) fittingRows.push(rowsData[f]);
+        }
+        var candidatePool = fittingRows.length > 0 ? fittingRows : rowsData;
+        var cheapest = candidatePool[0];
+        for (var cIdx = 1; cIdx < candidatePool.length; cIdx++) {
+            if (candidatePool[cIdx].mMonthly < cheapest.mMonthly) {
+                cheapest = candidatePool[cIdx];
+            }
+        }
 
-        const advisorEl = document.getElementById('smartAdvisorBanner');
-        const savingsBadge = document.getElementById('savingsBadge');
-        if (cheapest && monthlyUsd > cheapest.mMonthly && monthlyUsd > 0) {
-            const pctSaved = Math.round(((monthlyUsd - cheapest.mMonthly) / monthlyUsd) * 100);
-            advisorEl.firstElementChild.innerHTML = `💡 <strong>Cheapest Alternative:</strong> ${cheapest.m.name} (${formatMoney(cheapest.mMonthly, currCode)}/mo)`;
-            setTextIfChanged(savingsBadge, `Save ${pctSaved}%`);
-        } else {
-            advisorEl.firstElementChild.innerHTML = `🏆 <strong>Optimal Pick:</strong> ${activeModel.name} is already the lowest-cost option!`;
-            setTextIfChanged(savingsBadge, 'Best Rate ✓');
+        var advisorEl = document.getElementById('smartAdvisorBanner');
+        var savingsBadge = document.getElementById('savingsBadge');
+        if (advisorEl && advisorEl.firstElementChild && savingsBadge) {
+            if (cheapest && monthlyUsd > cheapest.mMonthly && monthlyUsd > 0) {
+                var pctSaved = Math.round(((monthlyUsd - cheapest.mMonthly) / monthlyUsd) * 100);
+                advisorEl.firstElementChild.innerHTML = '💡 <strong>Best Fit Low-Cost Pick:</strong> ' + cheapest.m.name + ' (' + formatMoney(cheapest.mMonthly, currCode) + '/mo)';
+                setTextIfChanged(savingsBadge, 'Save ' + pctSaved + '%');
+            } else {
+                advisorEl.firstElementChild.innerHTML = '🏆 <strong>Optimal Pick:</strong> ' + activeModel.name + ' is already the lowest-cost option!';
+                setTextIfChanged(savingsBadge, 'Best Rate ✓');
+            }
+        }
+
+        if (filterQuery) {
+            var filtered = [];
+            for (var fl = 0; fl < rowsData.length; fl++) {
+                var item = rowsData[fl];
+                if (item.m.name.toLowerCase().indexOf(filterQuery) !== -1 || item.key.toLowerCase().indexOf(filterQuery) !== -1) {
+                    filtered.push(item);
+                }
+            }
+            rowsData = filtered;
         }
 
         if (sortByLowestCost) {
-            rowsData.sort((a, b) => a.mMonthly - b.mMonthly);
+            rowsData.sort(function(a, b) { return a.mMonthly - b.mMonthly; });
         }
 
-        const tbody = document.getElementById('compareTableBody');
-        const frag = document.createDocumentFragment();
-
-        rowsData.forEach(({ key, m, mPerReq, mMonthly }) => {
-            const tr = document.createElement('tr');
-            if (key === selectedKey) tr.className = 'highlight-row';
-            const cheapTag = (cheapest && key === cheapest.key) ? `<span class="badge-cheap">LOWEST</span>` : '';
-            tr.innerHTML = `
-                <td>${key === selectedKey ? '⭐ ' : ''}${m.name}${cheapTag}</td>
-                <td>$${m.inRate} / $${m.outRate}</td>
-                <td>${formatMoney(mPerReq, currCode)}</td>
-                <td><strong>${formatMoney(mMonthly, currCode)}</strong></td>
-            `;
-            frag.appendChild(tr);
-        });
-        tbody.replaceChildren(frag);
+        var tbody = document.getElementById('compareTableBody');
+        if (tbody) {
+            var frag = document.createDocumentFragment();
+            for (var r = 0; r < rowsData.length; r++) {
+                var rowObj = rowsData[r];
+                var tr = document.createElement('tr');
+                if (rowObj.key === selectedKey) tr.className = 'highlight-row';
+                var cheapTag = (cheapest && rowObj.key === cheapest.key) ? '<span class="badge-cheap">LOWEST</span>' : '';
+                tr.innerHTML =
+                    '<td>' + (rowObj.key === selectedKey ? '⭐ ' : '') + rowObj.m.name + cheapTag + '</td>' +
+                    '<td>$' + rowObj.m.inRate + ' / $' + rowObj.m.outRate + '</td>' +
+                    '<td>' + formatMoney(rowObj.mPerReq, currCode) + '</td>' +
+                    '<td><strong>' + formatMoney(rowObj.mMonthly, currCode) + '</strong></td>';
+                frag.appendChild(tr);
+            }
+            clearAndAppend(tbody, frag);
+        }
     };
 
-    window.pastePromptClip = async function() {
+    function safeClipboardWrite(text, onSuccess, onFail) {
+        var copied = false;
         try {
-            const clip = await navigator.clipboard.readText();
-            if (clip) {
-                if (showingViz) toggleTokenVisualizer();
-                setValueIfChanged(promptInput, clip);
-                recalculateAll();
+            if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+                navigator.clipboard.writeText(text).then(function() {
+                    if (onSuccess) onSuccess();
+                }).catch(function() {
+                    try {
+                        var ta = document.createElement('textarea');
+                        ta.value = text;
+                        ta.style.position = 'fixed';
+                        ta.style.opacity = '0';
+                        document.body.appendChild(ta);
+                        ta.focus();
+                        ta.select();
+                        copied = document.execCommand('copy');
+                        document.body.removeChild(ta);
+                        if (copied && onSuccess) onSuccess();
+                        else if (onFail) onFail();
+                    } catch (err) {
+                        if (onFail) onFail();
+                    }
+                });
+                return;
             }
-        } catch (e) {
-            alert('Please tap inside the prompt box and press Ctrl+V to paste.');
+        } catch (e) {}
+
+        try {
+            var ta2 = document.createElement('textarea');
+            ta2.value = text;
+            ta2.style.position = 'fixed';
+            ta2.style.opacity = '0';
+            document.body.appendChild(ta2);
+            ta2.focus();
+            ta2.select();
+            copied = document.execCommand('copy');
+            document.body.removeChild(ta2);
+            if (copied && onSuccess) onSuccess();
+            else if (onFail) onFail();
+        } catch (err2) {
+            if (onFail) onFail();
         }
+    }
+
+    window.pastePromptClip = function() {
+        try {
+            if (navigator.clipboard && typeof navigator.clipboard.readText === 'function') {
+                navigator.clipboard.readText().then(function(clip) {
+                    if (clip) {
+                        if (showingViz) toggleTokenVisualizer();
+                        hideCompressFeedback();
+                        setPresetActive('');
+                        setValueIfChanged(promptInput, clip);
+                        recalculateAll();
+                    } else {
+                        if (promptInput) promptInput.focus();
+                        alert('Tap and hold inside the prompt box to Paste (or press Ctrl+V on desktop).');
+                    }
+                }).catch(function() {
+                    if (promptInput) promptInput.focus();
+                    alert('Tap and hold inside the prompt box to Paste (or press Ctrl+V on desktop).');
+                });
+                return;
+            }
+        } catch (e) {}
+        if (promptInput) promptInput.focus();
+        alert('Tap and hold inside the prompt box to Paste (or press Ctrl+V on desktop).');
     };
 
     window.loadSamplePrompt = function() {
         if (showingViz) toggleTokenVisualizer();
+        hideCompressFeedback();
+        setPresetActive('');
         setValueIfChanged(
             promptInput,
             "Could you please act as a senior software architect and AI optimization specialist? I would like you to kindly analyze the following customer support workflow, extract all key intents into valid JSON format, and in order to keep it readable provide a concise summary under 150 words."
@@ -1059,47 +1701,109 @@ function toggleTheme() {
     };
 
     window.clearPrompt = function() {
-        promptInput.value = '';
-        codeFileInput.value = '';
-        document.getElementById('manualInOverride').value = '0';
+        promptUndoStack = [];
+        var undoBtn = document.getElementById('undoPromptBtn');
+        if (undoBtn) undoBtn.disabled = true;
+        hideCompressFeedback();
+        setPresetActive('');
+        if (showingViz) toggleTokenVisualizer();
+        setValueIfChanged(promptInput, '');
+        if (codeFileInput) {
+            try { codeFileInput.value = ''; } catch (e) {}
+        }
+        setValueIfChanged(document.getElementById('manualInOverride'), '0');
+        setValueIfChanged(document.getElementById('historyTurnsInput'), '0');
         recalculateAll();
     };
 
-    window.copyCostSummary = function(btn) {
-        const modelName = document.getElementById('modelSelect').selectedOptions[0].text;
-        const inTok = document.getElementById('inputTokensStat').textContent;
-        const outTok = document.getElementById('expectedOutTokens').value;
-        const perReq = document.getElementById('perReqCostStat').textContent;
-        const monthly = document.getElementById('monthlyCostHero').textContent;
-        const summary = `AI Token & Cost Estimate:\nModel: ${modelName}\nInput Tokens: ${inTok} | Output Tokens: ${outTok}\nCost per Request: ${perReq}\nEstimated 30-Day Bill: ${monthly}`;
+    function sanitizeCsvCell(rawStr) {
+        var s = String(rawStr || '').replace('⭐ ', '').replace('LOWEST', '').replace(/^\s+|\s+$/g, '');
+        if (/^[=+\-@\t\r]/.test(s)) {
+            s = "'" + s;
+        }
+        return '"' + s.replace(/"/g, '""') + '"';
+    }
 
-        navigator.clipboard.writeText(summary).then(() => {
-            const orig = btn.textContent;
+    window.copyCostSummary = function(btn) {
+        var modelSel = document.getElementById('modelSelect');
+        var modelName = (modelSel && modelSel.selectedOptions && modelSel.selectedOptions[0]) ? modelSel.selectedOptions[0].text : 'AI Model';
+        var inTokEl = document.getElementById('inputTokensStat');
+        var outTokEl = document.getElementById('expectedOutTokens');
+        var perReqEl = document.getElementById('perReqCostStat');
+        var monthlyEl = document.getElementById('monthlyCostHero');
+        var annualEl = document.getElementById('projAnnualCost');
+
+        var inTok = inTokEl ? inTokEl.textContent : '0';
+        var outTok = outTokEl ? outTokEl.value : '0';
+        var perReq = perReqEl ? perReqEl.textContent : '$0.00';
+        var monthly = monthlyEl ? monthlyEl.textContent : '$0.00';
+        var annual = annualEl ? annualEl.textContent : '$0.00';
+
+        var summary = 'AI Token & Cost Estimate:\nModel: ' + modelName + '\nInput Tokens: ' + inTok + ' | Output Tokens: ' + outTok + '\nCost per Request: ' + perReq + '\nEstimated 30-Day Bill: ' + monthly + ' | Annual Run-Rate: ' + annual;
+
+        safeClipboardWrite(summary, function() {
+            if (!btn) return;
+            var orig = btn.textContent;
             btn.textContent = '✓ Copied!';
-            setTimeout(() => { btn.textContent = orig; }, 2000);
+            setTimeout(function() { btn.textContent = orig; }, 2000);
+        }, function() {
+            alert('Unable to copy automatically.');
         });
     };
 
     window.downloadCSVReport = function() {
-        const rows = [['Model', 'Input Rate ($/1M)', 'Output Rate ($/1M)', 'Cost Per Request', '30-Day Monthly Cost']];
-        document.querySelectorAll('#compareTableBody tr').forEach(tr => {
-            const cells = Array.from(tr.querySelectorAll('td')).map(td => `"${td.textContent.replace('⭐ ', '').replace('LOWEST', '').trim()}"`);
-            rows.push(cells);
+        var currEl = document.getElementById('currencySelect');
+        var currCode = (currEl && currEl.value) ? currEl.value : 'USD';
+        var rows = [[
+            'Model',
+            'Input Rate ($/1M)',
+            'Output Rate ($/1M)',
+            'Cost Per Request (' + currCode + ')',
+            '30-Day Monthly Cost (' + currCode + ')'
+        ]];
+        var trList = document.querySelectorAll('#compareTableBody tr');
+        for (var i = 0; i < trList.length; i++) {
+            var tds = trList[i].querySelectorAll('td');
+            var rowCells = [];
+            for (var j = 0; j < tds.length; j++) {
+                rowCells.push(sanitizeCsvCell(tds[j].textContent));
+            }
+            if (rowCells.length) rows.push(rowCells);
+        }
+        var csvLines = [];
+        for (var r = 0; r < rows.length; r++) {
+            csvLines.push(rows[r].join(','));
+        }
+        var csvContent = '\ufeff' + csvLines.join('\n');
+
+        try {
+            if (typeof Blob !== 'undefined' && URL && typeof URL.createObjectURL === 'function') {
+                var blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8' });
+                var link = document.createElement('a');
+                link.download = 'ai-api-cost-comparison-' + currCode.toLowerCase() + '.csv';
+                link.href = URL.createObjectURL(blob);
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+                setTimeout(function() { URL.revokeObjectURL(link.href); }, 1000);
+                return;
+            }
+        } catch (e) {}
+
+        safeClipboardWrite(csvContent, function() {
+            alert('CSV copied to clipboard (direct file download is restricted in this browser).');
+        }, function() {
+            alert('CSV download is not supported in this browser.');
         });
-        const csvContent = '\ufeff' + rows.map(r => r.join(',')).join('\n');
-        const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8' });
-        const link = document.createElement('a');
-        link.download = 'ai-api-cost-comparison.csv';
-        link.href = URL.createObjectURL(blob);
-        link.click();
-        setTimeout(() => URL.revokeObjectURL(link.href), 1000);
     };
 
     window.shareWhatsAppReport = function() {
-        const modelName = document.getElementById('modelSelect').selectedOptions[0].text;
-        const monthly = document.getElementById('monthlyCostHero').textContent;
-        const msg = `AI API Cost Estimate (${modelName}): ${monthly}/month — Calculated on PanchalTools`;
-        window.open('https://api.whatsapp.com/send?text=' + encodeURIComponent(msg), '_blank');
+        var modelSel = document.getElementById('modelSelect');
+        var modelName = (modelSel && modelSel.selectedOptions && modelSel.selectedOptions[0]) ? modelSel.selectedOptions[0].text : 'AI Model';
+        var monthlyEl = document.getElementById('monthlyCostHero');
+        var monthly = monthlyEl ? monthlyEl.textContent : '$0.00';
+        var msg = 'AI API Cost Estimate (' + modelName + '): ' + monthly + '/month — Calculated on PanchalTools';
+        window.open('https://api.whatsapp.com/send?text=' + encodeURIComponent(msg), '_blank', 'noopener,noreferrer');
     };
 
     recalculateAll();
@@ -1136,15 +1840,25 @@ function toggleTheme() {
     }
 
     function copyPageLink(buttonElement) {
-        navigator.clipboard.writeText(window.location.href).then(function() {
-            var originalText = buttonElement.innerText;
+        var text = window.location.href;
+        var done = function() {
+            if (!buttonElement) return;
+            var originalText = buttonElement.innerText || buttonElement.textContent;
             buttonElement.innerText = "Copied! ✓";
             setTimeout(function() {
                 buttonElement.innerText = originalText;
             }, 2000);
-        }).catch(function() {
-            alert("Could not copy link. Please copy the URL from browser address bar.");
-        });
+        };
+
+        try {
+            if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+                navigator.clipboard.writeText(text).then(done).catch(function() {
+                    alert("Could not copy link. Please copy the URL from browser address bar.");
+                });
+                return;
+            }
+        } catch (e) {}
+        alert("Could not copy link. Please copy the URL from browser address bar.");
     }
 
     (function() {
@@ -1152,39 +1866,50 @@ function toggleTheme() {
       if (!target) return;
 
       var currentUrl = window.location.href.split('?')[0];
-      var domainUrl = window.location.origin;
+      var domainUrl = window.location.origin || "https://panchaltools.com";
       var rootPath = "https://panchaltools.com/";
       var brandName = "AI Token & API Cost Calculator Pro — PanchalTools";
 
-      var embedSnippet = '<div class="tool-embed-box" data-tool-url="' + currentUrl + '" data-height="660px" data-brand-name="' + brandName + '" data-brand-url="' + domainUrl + '"></div>\n' +
+      var embedSnippet = '<div class="tool-embed-box" data-tool-url="' + currentUrl + '" data-height="760px" data-brand-name="' + brandName + '" data-brand-url="' + domainUrl + '"></div>\n' +
                          '<script src="' + rootPath + 'iframe.js" defer><\/script>';
 
-      target.innerHTML = 
+      target.innerHTML =
         '<div style="margin-top: 25px; padding: 14px; border: 1px dashed var(--border-color); border-radius: 8px; background: var(--bg-subtle); font-family: inherit; text-align: left;">' +
           '<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">' +
             '<strong style="font-size: 13px; color: var(--text-main);">💻 Embed this tool on your website:</strong>' +
-            '<button id="autoCopyBtn" style="padding: 6px 12px; background: var(--accent); color: #fff; border: none; border-radius: 6px; cursor: pointer; font-size: 12px; font-weight: 600;">Copy Embed Code</button>' +
+            '<button type="button" id="autoCopyBtn" style="padding: 6px 12px; background: var(--accent); color: #fff; border: none; border-radius: 6px; cursor: pointer; font-size: 12px; font-weight: 600;">Copy Embed Code</button>' +
           '</div>' +
-          '<textarea id="autoEmbedText" readonly style="width: 100%; height: 65px; font-size: 12px; font-family: monospace; padding: 8px; border: 1px solid var(--border-color); border-radius: 6px; resize: none; background: var(--bg-card); box-sizing: border-box; color: var(--text-muted);">' + 
-            embedSnippet + 
+          '<textarea id="autoEmbedText" readonly style="width: 100%; height: 65px; font-size: 12px; font-family: monospace; padding: 8px; border: 1px solid var(--border-color); border-radius: 6px; resize: none; background: var(--bg-card); box-sizing: border-box; color: var(--text-muted);">' +
+            embedSnippet +
           '</textarea>' +
         '</div>';
 
-      document.getElementById("autoCopyBtn").addEventListener("click", function() {
-        var textArea = document.getElementById("autoEmbedText");
-        textArea.select();
-        textArea.setSelectionRange(0, 99999);
-        navigator.clipboard.writeText(textArea.value);
+      var copyBtn = document.getElementById("autoCopyBtn");
+      if (copyBtn) {
+        copyBtn.addEventListener("click", function() {
+          var textArea = document.getElementById("autoEmbedText");
+          if (textArea) {
+            textArea.select();
+            try { textArea.setSelectionRange(0, 99999); } catch (e) {}
+            try {
+              if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+                navigator.clipboard.writeText(textArea.value).catch(function() {});
+              } else {
+                document.execCommand('copy');
+              }
+            } catch (e) {}
+          }
 
-        var btn = this;
-        btn.innerText = "Copied! ✓";
-        btn.style.background = "#38a169";
+          var btn = this;
+          btn.innerText = "Copied! ✓";
+          btn.style.background = "#38a169";
 
-        setTimeout(function() {
-          btn.innerText = "Copy Embed Code";
-          btn.style.background = "var(--accent)";
-        }, 2200);
-      });
+          setTimeout(function() {
+            btn.innerText = "Copy Embed Code";
+            btn.style.background = "var(--accent)";
+          }, 2200);
+        });
+      }
     })();
 </script>
 
@@ -1199,19 +1924,19 @@ function toggleTheme() {
       <a href="../ai-prompt-enhancer.html" style="padding: 8px 14px; background: rgba(147, 51, 234, 0.12); color: #a855f7; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600;">🎨 AI Image Prompt Enhancer</a>
       <a href="../json-formatter.html" style="padding: 8px 14px; background: rgba(147, 51, 234, 0.12); color: #a855f7; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600;">🛠️ JSON Formatter & Validator</a>
       <a href="../word-counter.html" style="padding: 8px 14px; background: rgba(147, 51, 234, 0.12); color: #a855f7; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600;">📊 Word & Character Counter</a>
-      <a href="../index.html" style="padding: 8px 14px; background: #9333ea; color: #ffffff; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600;">← All Tools</a> 
+      <a href="../index.html" style="padding: 8px 14px; background: #9333ea; color: #ffffff; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600;">← All Tools</a>
       <a href="https://api.whatsapp.com/send?text=" onclick="this.href='https://api.whatsapp.com/send?text=' + encodeURIComponent('Check out this useful tool: ' + document.title + ' - ' + window.location.href);" target="_blank" style="padding: 8px 14px; background: #25D366; color: #ffffff; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600; display: inline-flex; align-items: center; gap: 6px;">💬 Share on WhatsApp</a>
     </div>
   </div>
 </div>
 
 <!-- All 6 External Scripts Linked from Root Folder (Short Relative Paths) -->
-<script src="../translator.js"></script>
-<script src="../share-buttons.js"></script>
-<script src="../schema.js"></script> 
-<script src="../tool-embed.js" defer></script>
-<script src="../coffee.js" defer></script>
-<script src="../trust-badge.js" defer></script>
+<script src="../translator.js" onerror="console.warn('Failed to load ../translator.js')"></script>
+<script src="../share-buttons.js" onerror="console.warn('Failed to load ../share-buttons.js')"></script>
+<script src="../schema.js" onerror="console.warn('Failed to load ../schema.js')"></script>
+<script src="../tool-embed.js" defer onerror="console.warn('Failed to load ../tool-embed.js')"></script>
+<script src="../coffee.js" defer onerror="console.warn('Failed to load ../coffee.js')"></script>
+<script src="../trust-badge.js" defer onerror="console.warn('Failed to load ../trust-badge.js')"></script>
 
 </body>
 </html>
