@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-MEQE82X4L0"></script>
@@ -12,14 +12,19 @@
     </script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" id="themeColorMeta" content="#3182ce">
     <title>Free Age Calculator Online | Calculate Exact Age from Date of Birth</title>
-    <meta name="description" content="Calculate your exact age in years, months, and days online for free. Fast, accurate, and easy-to-use Date of Birth (DOB) Age Calculator for government exams and job forms.">
-    <meta name="keywords" content="age calculator, calculate age online, free age calculator, date of birth calculator, dob age calculator, find my age, job age calculator, age calculator for competitive exams">
-    
+    <meta name="description" content="Calculate your exact age in years, months, and days online for free. Includes exam age eligibility checker, milestones, date math, and instant export on Panchal Tools.">
+    <meta name="keywords" content="age calculator, calculate age online, free age calculator, date of birth calculator, dob age calculator, job age eligibility calculator, age calculator for competitive exams">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="https://panchaltools.com/all-tools/age-calculator.html">
+    <link rel="icon" href="favicon.ico" sizes="any">
+
     <!-- Open Graph / Social Sharing -->
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Panchal Tools" />
     <meta property="og:title" content="Free Online Age Calculator | Panchal Tools" />
-    <meta property="og:description" content="Calculate your exact age in years, months, and days online for free." />
+    <meta property="og:description" content="Calculate your exact age in years, months, and days online for free with eligibility & milestone insights." />
     <meta property="og:url" content="https://panchaltools.com/all-tools/age-calculator.html" />
     <meta property="og:image" content="https://panchaltools.com/all-tools/age-calculator-banner.jpg" />
     <meta property="og:image:width" content="1200" />
@@ -31,119 +36,624 @@
     <meta name="twitter:description" content="Calculate your exact age in years, months, and days online for free." />
     <meta name="twitter:image" content="https://panchaltools.com/all-tools/age-calculator-banner.jpg" />
 
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebApplication",
+          "name": "Panchal Tools Age Calculator",
+          "url": "https://panchaltools.com/all-tools/age-calculator.html",
+          "applicationCategory": "UtilitiesApplication",
+          "operatingSystem": "All modern browsers",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "INR"
+          }
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Does it accurately calculate Leap Years?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes, this tool accounts for calendar leap years and the exact number of days in each month."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Is this suitable for official job application forms?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes, you can choose any cutoff target date and verify age eligibility with minimum and maximum age limits."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Is my data secure here?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Calculations run locally in your browser without requiring an account."
+              }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
 
     <style>
-        * { 
-          box-sizing: border-box; 
-          font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-          /* Prevent text selection theft */
-          -webkit-user-select: none;
-          -moz-user-select: none;
-          -ms-user-select: none;
-          user-select: none;
+        :root {
+            --bg: #f0f2f5;
+            --surface: #ffffff;
+            --surface-alt: #f8fafc;
+            --result-bg: #ebf8ff;
+            --result-border: #bee3f8;
+            --ink: #1a202c;
+            --body: #2d3748;
+            --muted: #4a5568;
+            --subtle: #718096;
+            --border: #e2e8f0;
+            --control-border: #cbd5e0;
+            --primary: #3182ce;
+            --primary-dark: #2b6cb0;
+            --accent-text: #2b6cb0;
+            --ok-bg: #f0fff4;
+            --ok-border: #9ae6b4;
+            --ok-ink: #22543d;
+            --err-bg: #fff5f5;
+            --err-border: #feb2b2;
+            --err-ink: #c53030;
         }
 
-        /* Allow typing and selection in inputs */
-        input {
-          -webkit-user-select: auto !important;
-          -moz-user-select: auto !important;
-          user-select: auto !important;
+        [data-theme="dark"] {
+            --bg: #0b1120;
+            --surface: #111827;
+            --surface-alt: #1e293b;
+            --result-bg: #172554;
+            --result-border: #1d4ed8;
+            --ink: #f8fafc;
+            --body: #e2e8f0;
+            --muted: #cbd5e1;
+            --subtle: #94a3b8;
+            --border: #334155;
+            --control-border: #475569;
+            --primary: #3b82f6;
+            --primary-dark: #2563eb;
+            --accent-text: #93c5fd;
+            --ok-bg: #052e16;
+            --ok-border: #166534;
+            --ok-ink: #86efac;
+            --err-bg: #450a0a;
+            --err-border: #b91c1c;
+            --err-ink: #fca5a5;
         }
 
-        body { background: #f0f2f5; margin: 0; padding: 20px 10px; color: #2d3748; }
-            html.in-iframe-mode, html.in-iframe-mode body { padding: 8px !important; overflow: hidden !important; background: transparent !important; }
+        * {
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+        }
 
-        .main-container { max-width: 850px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; }
+        :focus-visible {
+            outline: 2px solid var(--primary);
+            outline-offset: 2px;
+        }
 
-        .card { background: #ffffff; max-width: 480px; width: 100%; padding: 24px; border-radius: 14px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); text-align: center; margin-bottom: 30px; }
-        h1 { font-size: 22px; color: #1a202c; margin-top: 0; margin-bottom: 6px; }
-        p.subtitle { color: #4a5568; font-size: 13px; margin-top: 0; margin-bottom: 20px; }
-        
-        label { display: block; text-align: left; font-size: 13px; font-weight: bold; margin-bottom: 6px; color: #2d3748; }
-        input[type="date"] { width: 100%; padding: 12px; border: 1px solid #cbd5e0; border-radius: 8px; font-size: 15px; margin-bottom: 15px; outline: none; transition: 0.2s; }
-        input[type="date"]:focus { border-color: #3182ce; box-shadow: 0 0 0 3px rgba(49, 130, 206, 0.15); }
+        html { scroll-behavior: smooth; }
 
-        button.btn-calc { width: 100%; background: #3182ce; color: white; border: none; border-radius: 8px; padding: 12px; font-size: 15px; font-weight: bold; cursor: pointer; transition: 0.2s; }
-        button.btn-calc:hover { background: #2b6cb0; }
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            *, *::before, *::after { transition: none !important; animation: none !important; }
+        }
 
-        #result { display: none; margin-top: 20px; padding: 16px; background: #ebf8ff; border: 1px solid #bee3f8; border-radius: 10px; text-align: left; }
-        .res-title { font-size: 14px; color: #2b6cb0; font-weight: bold; margin-bottom: 8px; }
-        .res-value { font-size: 16px; color: #2d3748; line-height: 1.6; }
+        body {
+            background: var(--bg);
+            margin: 0;
+            padding: 18px 10px;
+            color: var(--body);
+            line-height: 1.6;
+            transition: background-color 0.15s ease, color 0.15s ease;
+        }
+
+        html.in-iframe-mode, html.in-iframe-mode body {
+            padding: 8px !important;
+            overflow: hidden !important;
+            background: transparent !important;
+        }
+
+        .skip-link {
+            position: absolute;
+            left: -9999px;
+            top: auto;
+            width: 1px;
+            height: 1px;
+            overflow: hidden;
+            z-index: 1000;
+        }
+
+        .skip-link:focus {
+            position: fixed;
+            left: 12px;
+            top: 12px;
+            width: auto;
+            height: auto;
+            padding: 8px 14px;
+            background: var(--ink);
+            color: var(--surface);
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .main-container {
+            max-width: 880px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 22px;
+        }
+
+        .top-strip {
+            max-width: 540px;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 8px 14px;
+            font-size: 12.5px;
+        }
+
+        .top-strip a {
+            color: var(--accent-text);
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .top-strip a:hover { text-decoration: underline; }
+
+        .mini-action-btn {
+            padding: 5px 10px;
+            border-radius: 6px;
+            border: 1px solid var(--control-border);
+            background: var(--surface-alt);
+            color: var(--body);
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .mini-action-btn:hover { border-color: var(--primary); }
+
+        .card {
+            background: var(--surface);
+            max-width: 540px;
+            width: 100%;
+            padding: 24px;
+            border-radius: 14px;
+            border: 1px solid var(--border);
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+            text-align: center;
+            contain: layout style;
+        }
+
+        h1 { font-size: 22px; color: var(--ink); margin: 0 0 6px 0; }
+        p.subtitle { color: var(--muted); font-size: 13px; margin: 0 0 18px 0; }
+
+        label {
+            display: block;
+            text-align: left;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 6px;
+            color: var(--body);
+        }
+
+        input[type="date"],
+        input[type="number"],
+        select.pro-select {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid var(--control-border);
+            border-radius: 8px;
+            font-size: 14px;
+            background: var(--surface);
+            color: var(--ink);
+            margin-bottom: 12px;
+            outline: none;
+            transition: border-color 0.12s ease;
+        }
+
+        input[type="date"].input-err,
+        input[type="number"].input-err {
+            border-color: var(--err-border);
+        }
+
+        input[type="date"]:focus,
+        input[type="number"]:focus,
+        select.pro-select:focus {
+            border-color: var(--primary);
+        }
+
+        .preset-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin: -4px 0 14px 0;
+        }
+
+        .preset-chip {
+            padding: 4px 9px;
+            border-radius: 999px;
+            border: 1px solid var(--control-border);
+            background: var(--surface-alt);
+            color: var(--body);
+            font-size: 11.5px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .preset-chip:hover {
+            border-color: var(--primary);
+            color: var(--accent-text);
+        }
+
+        .btn-row-main {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 8px;
+        }
+
+        button.btn-calc {
+            width: 100%;
+            background: var(--primary);
+            color: #ffffff;
+            border: none;
+            border-radius: 8px;
+            padding: 12px;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background-color 0.12s ease, transform 0.08s ease;
+        }
+
+        button.btn-calc:hover { background: var(--primary-dark); }
+        button.btn-calc:active { transform: scale(0.99); }
+
+        .error-inline {
+            display: none;
+            margin-top: 10px;
+            padding: 10px 12px;
+            border-radius: 8px;
+            background: var(--err-bg);
+            border: 1px solid var(--err-border);
+            color: var(--err-ink);
+            font-size: 13px;
+            font-weight: 600;
+            text-align: left;
+        }
+
+        .error-actions {
+            margin-top: 6px;
+            display: flex;
+            gap: 8px;
+        }
+
+        @keyframes pulseHighlight {
+            0% { box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.35); }
+            100% { box-shadow: 0 0 0 0 rgba(59, 130, 246, 0); }
+        }
+
+        #result {
+            display: none;
+            margin-top: 18px;
+            padding: 16px;
+            background: var(--result-bg);
+            border: 1px solid var(--result-border);
+            border-radius: 10px;
+            text-align: left;
+            animation: pulseHighlight 0.45s ease;
+        }
+
+        .res-title {
+            font-size: 14px;
+            color: var(--accent-text);
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .res-value {
+            font-size: 16px;
+            color: var(--ink);
+            font-weight: 700;
+            line-height: 1.5;
+        }
+
+        .res-sub {
+            font-size: 12.5px;
+            color: var(--muted);
+            border-top: 1px dashed var(--result-border);
+            padding-top: 8px;
+            margin-top: 8px;
+            line-height: 1.55;
+        }
+
+        .exam-format-line {
+            margin-top: 8px;
+            padding: 8px 10px;
+            border-radius: 6px;
+            background: var(--surface);
+            border: 1px solid var(--result-border);
+            font-size: 12px;
+            color: var(--body);
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .subtab-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 12px;
+        }
+
+        .subtab-btn {
+            padding: 5px 10px;
+            border-radius: 6px;
+            border: 1px solid var(--control-border);
+            background: var(--surface);
+            color: var(--muted);
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .subtab-btn.active {
+            background: var(--primary);
+            color: #ffffff;
+            border-color: var(--primary);
+        }
+
+        .subtab-panel {
+            display: none;
+            margin-top: 10px;
+        }
+
+        .subtab-panel.active {
+            display: block;
+        }
 
         .pro-stats-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
             gap: 8px;
-            margin-top: 10px;
         }
+
         .pro-stat-item {
-            background: #ffffff;
-            border: 1px solid #bee3f8;
-            border-radius: 6px;
+            background: var(--surface);
+            border: 1px solid var(--result-border);
+            border-radius: 7px;
             padding: 8px;
             text-align: center;
         }
+
         .pro-stat-val {
             font-size: 13px;
-            font-weight: bold;
-            color: #2b6cb0;
+            font-weight: 700;
+            color: var(--accent-text);
+            font-variant-numeric: tabular-nums;
         }
+
         .pro-stat-lbl {
             font-size: 11px;
-            color: #718096;
+            color: var(--subtle);
             text-transform: uppercase;
+        }
+
+        .pro-panel {
+            background: var(--surface);
+            border: 1px solid var(--result-border);
+            border-radius: 8px;
+            padding: 11px 12px;
+            font-size: 12.5px;
+        }
+
+        .pro-panel h4 {
+            margin: 0 0 6px 0;
+            font-size: 12.5px;
+            color: var(--ink);
+        }
+
+        .elig-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+
+        .elig-row input { margin-bottom: 6px; padding: 7px 9px; font-size: 13px; }
+
+        .elig-badge {
+            display: none;
+            margin-top: 6px;
+            padding: 7px 10px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .elig-badge.ok { display: block; background: var(--ok-bg); border: 1px solid var(--ok-border); color: var(--ok-ink); }
+        .elig-badge.no { display: block; background: var(--err-bg); border: 1px solid var(--err-border); color: var(--err-ink); }
+
+        .milestone-list {
+            margin: 4px 0 0 16px;
+            padding: 0;
+            color: var(--body);
+            line-height: 1.55;
+        }
+
+        .date-math-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 6px;
+            margin-top: 6px;
+        }
+
+        @media (max-width: 480px) {
+            .date-math-grid { grid-template-columns: 1fr 1fr; }
+        }
+
+        .date-math-grid input,
+        .date-math-grid select {
+            margin-bottom: 4px;
+            padding: 7px 8px;
+            font-size: 12.5px;
+        }
+
+        .print-slip {
+            display: none;
         }
 
         .share-actions {
             display: flex;
+            flex-wrap: wrap;
             gap: 8px;
             margin-top: 12px;
         }
+
         .btn-share-mini {
-            flex: 1;
+            flex: 1 1 120px;
             padding: 7px 10px;
-            border: 1px solid #cbd5e0;
-            background: #fff;
+            border: 1px solid var(--control-border);
+            background: var(--surface);
             border-radius: 6px;
             cursor: pointer;
             font-size: 12px;
             font-weight: 600;
-            color: #2d3748;
-            transition: 0.2s;
-        }
-        .btn-share-mini:hover {
-            background: #edf2f7;
+            color: var(--body);
+            transition: background-color 0.12s ease;
         }
 
-        .seo-text { text-align: left; font-size: 12px; color: #718096; margin-top: 25px; border-top: 1px solid #edf2f7; padding-top: 15px; }
+        .btn-share-mini:hover { background: var(--surface-alt); }
 
-        .content-section { width: 100%; padding: 24px; border-radius: 12px; background: #ffffff; border: 1px solid #e2e8f0; line-height: 1.7; box-shadow: 0 2px 8px rgba(0,0,0,0.04); margin-bottom: 30px; }
-        .content-section h2 { font-size: 1.3rem; margin-top: 0; color: #1a202c; }
-        .content-section h3 { font-size: 1.1rem; margin-top: 22px; color: #2b6cb0; }
+        .seo-text {
+            text-align: left;
+            font-size: 12px;
+            color: var(--subtle);
+            margin-top: 22px;
+            border-top: 1px solid var(--border);
+            padding-top: 14px;
+        }
+
+        .content-section {
+            width: 100%;
+            padding: 24px;
+            border-radius: 12px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            line-height: 1.7;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+        }
+
+        .content-section h2 { font-size: 1.3rem; margin-top: 0; color: var(--ink); }
+        .content-section h3 { font-size: 1.08rem; margin-top: 20px; color: var(--accent-text); }
         .content-section ol { padding-left: 20px; }
-        .faq-item { margin-bottom: 15px; }
-        .faq-item strong { color: #2d3748; }
 
-        footer { width: 100%; text-align: center; padding: 25px 15px; border-top: 1px solid #e0e0e0; background-color: #f8f9fa; font-family: Arial, sans-serif; font-size: 14px; line-height: 1.8; }
+        .faq-item {
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            background: var(--surface-alt);
+            padding: 10px 14px;
+            margin-bottom: 10px;
+        }
 
-        /* Social Share Buttons Styles */
+        .faq-item summary {
+            cursor: pointer;
+            font-weight: 700;
+            color: var(--ink);
+            font-size: 14px;
+        }
+
+        .faq-item p { margin: 6px 0 0 0; font-size: 13.5px; color: var(--muted); }
+
+        .related-box {
+            background: var(--surface);
+            border: 1px solid var(--control-border);
+            border-radius: 12px;
+            padding: 20px;
+        }
+
+        .related-box h3 {
+            font-size: 16px;
+            font-weight: 700;
+            margin: 0 0 12px 0;
+            color: var(--ink);
+        }
+
+        .related-links { display: flex; flex-wrap: wrap; gap: 10px; }
+
+        .related-chip {
+            padding: 8px 14px;
+            background: rgba(147, 51, 234, 0.1);
+            color: #9333ea;
+            text-decoration: none;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        [data-theme="dark"] .related-chip { color: #d8b4fe; }
+
+        .related-chip.all-btn { background: #9333ea; color: #ffffff; }
+        .related-chip.wa-btn { background: #25D366; color: #ffffff; }
+
+        footer {
+            width: 100%;
+            text-align: center;
+            padding: 24px 15px;
+            border-top: 1px solid var(--border);
+            background-color: var(--surface);
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        footer a {
+            color: var(--primary);
+            text-decoration: none;
+            margin: 0 8px;
+        }
+
+        footer a:hover { text-decoration: underline; }
+
         .social-share-wrap {
             margin-top: 16px;
             padding-top: 14px;
-            border-top: 1px solid #edf2f7;
+            border-top: 1px solid var(--border);
         }
+
         .social-share-title {
             font-size: 13px;
             font-weight: 700;
-            color: #4a5568;
+            color: var(--muted);
             margin-bottom: 10px;
             text-align: left;
         }
-        .social-share-buttons {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-        }
+
+        .social-share-buttons { display: flex; flex-wrap: wrap; gap: 8px; }
+
         .share-btn {
             display: inline-flex;
             align-items: center;
@@ -156,12 +666,10 @@
             text-decoration: none;
             border: none;
             cursor: pointer;
-            transition: opacity 0.2s ease, transform 0.1s ease;
+            transition: opacity 0.12s ease, transform 0.1s ease;
         }
-        .share-btn:hover {
-            opacity: 0.9;
-            transform: translateY(-1px);
-        }
+
+        .share-btn:hover { opacity: 0.92; transform: translateY(-1px); }
         .share-whatsapp { background-color: #25D366; }
         .share-facebook { background-color: #1877F2; }
         .share-twitter { background-color: #000000; }
@@ -169,75 +677,168 @@
         .share-linkedin { background-color: #0A66C2; }
         .share-copy { background-color: #4B5563; }
 
-        /* === iFrame Clean Mode (When embedded on external sites) === */
         .in-iframe-mode body {
-          background: transparent !important;
-          padding: 8px !important;
-          margin: 0 !important;
-          overflow-y: hidden !important;
+            background: transparent !important;
+            padding: 8px !important;
+            margin: 0 !important;
+            overflow-y: hidden !important;
         }
-        .in-iframe-mode .main-container {
-          max-width: 100% !important;
-          width: 100% !important;
-        }
+        .in-iframe-mode .main-container { max-width: 100% !important; width: 100% !important; }
         .in-iframe-mode .card {
-          box-shadow: none !important;
-          border: 1px solid #e2e8f0 !important;
-          max-width: 100% !important;
-          margin-bottom: 0 !important;
-          padding: 16px !important;
+            box-shadow: none !important;
+            border: 1px solid #e2e8f0 !important;
+            max-width: 100% !important;
+            margin-bottom: 0 !important;
+            padding: 16px !important;
         }
+        .in-iframe-mode .top-strip,
         .in-iframe-mode .content-section,
         .in-iframe-mode footer,
-        .in-iframe-mode .container,
+        .in-iframe-mode .related-box,
         .in-iframe-mode .social-share-wrap,
-        .in-iframe-mode #auto-embed-generator {
-          display: none !important;
+        .in-iframe-mode #auto-embed-generator { display: none !important; }
+
+        @media print {
+            body { background: #ffffff; color: #000000; padding: 0; font-size: 12pt; }
+            .top-strip, .preset-chips, .btn-row-main, .subtab-bar, .share-actions, .social-share-wrap, #auto-embed-generator, .related-box, .skip-link {
+                display: none !important;
+            }
+            .card, .content-section, footer { box-shadow: none; border: 1px solid #cbd5e1; background: #ffffff; color: #000000; }
+            #result, .print-slip { display: block !important; }
+            .subtab-panel { display: block !important; margin-top: 8px; }
         }
     </style>
 </head>
-<body> 
+<body id="top">
+<a href="#main-content" class="skip-link">Skip to main content</a>
 
-<div class="main-container">
+<div class="main-container" id="main-content">
+
+    <div class="top-strip">
+        <a href="index.html">← All Tools (Panchal Tools)</a>
+        <div>
+            <button type="button" class="mini-action-btn" id="btnSwapDates" title="Swap start and end dates">Swap Dates</button>
+            <button type="button" class="mini-action-btn" id="btnResetForm">Reset</button>
+            <button type="button" class="mini-action-btn" id="btnThemeToggle" aria-pressed="false">Dark Mode</button>
+        </div>
+    </div>
 
     <div class="card">
         <h1>Age Calculator Online</h1>
-        <p class="subtitle">Calculate your exact age in years, months, and days from Date of Birth</p>
+        <p class="subtitle">Calculate your exact age or date gap in years, months, and days</p>
 
-        <label for="dob">Select your Date of Birth (DOB):</label>
-        <input type="date" id="dob">
+        <label for="dob">Select Start Date / Date of Birth (DOB):</label>
+        <input type="date" id="dob" autocomplete="bday">
 
-        <label for="targetDate">Calculate Age as of (Target Date):</label>
+        <label for="targetDate">Calculate As Of / End Date (Target Date):</label>
         <input type="date" id="targetDate">
 
-        <button class="btn-calc" onclick="calculateAge()">Calculate Age</button>
+        <div class="preset-chips" role="group" aria-label="Target date presets">
+            <button type="button" class="preset-chip" data-preset="today">Today</button>
+            <button type="button" class="preset-chip" data-preset="year-end">Dec 31 (Current Yr)</button>
+            <button type="button" class="preset-chip" data-preset="jan-next">Jan 1 (Next Yr)</button>
+            <button type="button" class="preset-chip" data-preset="age-18">+18 Yrs from Start</button>
+            <button type="button" class="preset-chip" data-preset="age-60">+60 Yrs from Start</button>
+        </div>
 
-        <div id="result">
-            <div class="res-title">Your Total Age:</div>
+        <div class="btn-row-main">
+            <button type="button" class="btn-calc" id="btnCalculate">Calculate Age</button>
+            <button type="button" class="mini-action-btn" id="btnPrintReport">Print Slip</button>
+        </div>
+
+        <div class="error-inline" id="errorBox" role="alert">
+            <div id="errorMsgText"></div>
+            <div class="error-actions">
+                <button type="button" class="mini-action-btn" id="btnFixToday">Set End Date to Today</button>
+                <button type="button" class="mini-action-btn" id="btnClearError">Dismiss</button>
+            </div>
+        </div>
+
+        <div id="result" aria-live="polite">
+            <div class="print-slip" id="printSlipHeader"><strong>Panchal Tools — Age &amp; Duration Summary Slip</strong></div>
+            <div class="res-title">Calculated Duration / Age:</div>
             <div class="res-value" id="ageOutput"></div>
-            
-            <div class="pro-stats-grid">
-                <div class="pro-stat-item">
-                    <div class="pro-stat-val" id="totalHoursStat">-</div>
-                    <div class="pro-stat-lbl">Total Hours</div>
+            <div class="res-sub" id="ageSubOutput"></div>
+
+            <div class="exam-format-line">
+                <span id="examFormatText"></span>
+                <button type="button" class="mini-action-btn" id="btnToggleFormStyle">Format: YY-MM-DD</button>
+            </div>
+
+            <!-- Clean Sub-Tabs for Pro Panels -->
+            <div class="subtab-bar" role="tablist" aria-label="Result breakdown sections">
+                <button type="button" role="tab" aria-selected="true" class="subtab-btn active" data-subtab="panel-stats">Quick Stats</button>
+                <button type="button" role="tab" aria-selected="false" class="subtab-btn" data-subtab="panel-elig">Exam Eligibility</button>
+                <button type="button" role="tab" aria-selected="false" class="subtab-btn" data-subtab="panel-milestones">Milestones</button>
+                <button type="button" role="tab" aria-selected="false" class="subtab-btn" data-subtab="panel-math">Date Math</button>
+            </div>
+
+            <div class="subtab-panel active" id="panel-stats" role="tabpanel">
+                <div class="pro-stats-grid">
+                    <div class="pro-stat-item">
+                        <div class="pro-stat-val" id="totalHoursStat">-</div>
+                        <div class="pro-stat-lbl">Total Hours</div>
+                    </div>
+                    <div class="pro-stat-item">
+                        <div class="pro-stat-val" id="totalMinutesStat">-</div>
+                        <div class="pro-stat-lbl">Total Minutes</div>
+                    </div>
+                    <div class="pro-stat-item">
+                        <div class="pro-stat-val" id="heartbeatsStat">-</div>
+                        <div class="pro-stat-lbl">Heartbeats (~72bpm)</div>
+                    </div>
+                    <div class="pro-stat-item">
+                        <div class="pro-stat-val" id="zodiacSignStat">-</div>
+                        <div class="pro-stat-lbl">Sun Sign (Date-Based)</div>
+                    </div>
                 </div>
-                <div class="pro-stat-item">
-                    <div class="pro-stat-val" id="totalMinutesStat">-</div>
-                    <div class="pro-stat-lbl">Total Minutes</div>
+            </div>
+
+            <div class="subtab-panel" id="panel-elig" role="tabpanel">
+                <div class="pro-panel">
+                    <h4>Exam / Form Age Eligibility Checker (On End Date)</h4>
+                    <div class="elig-row">
+                        <div>
+                            <label for="minAgeRule" style="font-size: 11.5px; margin-bottom: 3px;">Min Age (Years)</label>
+                            <input type="number" id="minAgeRule" min="0" max="120" placeholder="e.g., 18">
+                        </div>
+                        <div>
+                            <label for="maxAgeRule" style="font-size: 11.5px; margin-bottom: 3px;">Max Age (Years)</label>
+                            <input type="number" id="maxAgeRule" min="0" max="120" placeholder="e.g., 32">
+                        </div>
+                    </div>
+                    <div class="elig-badge" id="eligStatusBox"></div>
                 </div>
-                <div class="pro-stat-item">
-                    <div class="pro-stat-val" id="heartbeatsStat">-</div>
-                    <div class="pro-stat-lbl">Heartbeats (~72bpm)</div>
+            </div>
+
+            <div class="subtab-panel" id="panel-milestones" role="tabpanel">
+                <div class="pro-panel">
+                    <h4>Key Life Milestones</h4>
+                    <ul class="milestone-list" id="milestoneList"></ul>
                 </div>
-                <div class="pro-stat-item">
-                    <div class="pro-stat-val" id="zodiacSignStat">-</div>
-                    <div class="pro-stat-lbl">Zodiac Sign</div>
+            </div>
+
+            <div class="subtab-panel" id="panel-math" role="tabpanel">
+                <div class="pro-panel">
+                    <h4>Date Duration Calculator (Add / Subtract from End Date)</h4>
+                    <div class="date-math-grid">
+                        <select id="mathOp" class="pro-select" aria-label="Operation">
+                            <option value="add">Add (+)</option>
+                            <option value="sub">Subtract (-)</option>
+                        </select>
+                        <input type="number" id="mathYears" min="0" max="200" value="0" aria-label="Years">
+                        <input type="number" id="mathMonths" min="0" max="240" value="0" aria-label="Months">
+                        <input type="number" id="mathDays" min="0" max="3650" value="0" aria-label="Days">
+                    </div>
+                    <div id="mathResultText" style="font-size: 12px; color: var(--accent-text); font-weight: 600;"></div>
                 </div>
             </div>
 
             <div class="share-actions">
-                <button class="btn-share-mini" onclick="copyStatsSummary()">📋 Copy Summary</button>
-                <button class="btn-share-mini" onclick="shareResultWhatsApp()">💬 Share on WhatsApp</button>
+                <button type="button" class="btn-share-mini" id="btnCopySummary">📋 Copy Summary</button>
+                <button type="button" class="btn-share-mini" id="btnCopyExamFormat">📄 Copy for Form</button>
+                <button type="button" class="btn-share-mini" id="btnDownloadTxt">⬇ Download .txt</button>
+                <button type="button" class="btn-share-mini" id="btnShareWaResult">💬 Share on WhatsApp</button>
             </div>
         </div>
 
@@ -245,12 +846,12 @@
         <div class="social-share-wrap" id="socialShareSection">
             <div class="social-share-title">🔗 Share this tool:</div>
             <div class="social-share-buttons">
-                <a href="#" class="share-btn share-whatsapp" onclick="shareToPlatform('whatsapp'); return false;">💬 WhatsApp</a>
-                <a href="#" class="share-btn share-facebook" onclick="shareToPlatform('facebook'); return false;">📘 Facebook</a>
-                <a href="#" class="share-btn share-twitter" onclick="shareToPlatform('twitter'); return false;">✖ Twitter / X</a>
-                <a href="#" class="share-btn share-telegram" onclick="shareToPlatform('telegram'); return false;">✈ Telegram</a>
-                <a href="#" class="share-btn share-linkedin" onclick="shareToPlatform('linkedin'); return false;">💼 LinkedIn</a>
-                <button class="share-btn share-copy" onclick="copyPageLink(this);">📋 Copy Link</button>
+                <a href="#" class="share-btn share-whatsapp" data-platform="whatsapp">💬 WhatsApp</a>
+                <a href="#" class="share-btn share-facebook" data-platform="facebook">📘 Facebook</a>
+                <a href="#" class="share-btn share-twitter" data-platform="twitter">✖ Twitter / X</a>
+                <a href="#" class="share-btn share-telegram" data-platform="telegram">✈ Telegram</a>
+                <a href="#" class="share-btn share-linkedin" data-platform="linkedin">💼 LinkedIn</a>
+                <button type="button" class="share-btn share-copy" id="btnCopyPageLink">📋 Copy Link</button>
             </div>
         </div>
 
@@ -258,303 +859,740 @@
             <strong>Key Features:</strong>
             <ul>
                 <li>Accurate count of years, months, days, hours, and minutes</li>
-                <li>Target Date support for exam notifications and job eligibility</li>
-                <li>Zodiac sign & heartbeats calculation</li>
-                <li>Secure, private, and 100% free online tool</li>
+                <li>Target Date support, date swap, presets &amp; exam age eligibility check</li>
+                <li>Life milestones, date add/subtract &amp; report export</li>
+                <li>100% client-side calculation with no account required</li>
             </ul>
         </div>
 
         <!-- Automatic "Copy Embed Code" Box -->
         <div id="auto-embed-generator"></div>
-    </div> 
+    </div>
 
     <!-- SEO Content Section -->
     <section class="content-section">
         <h2>Online Age Calculator — Panchal Tools</h2>
-        <p>The free Online Age Calculator by Panchal Tools calculates your exact age in years, months, and days within seconds based on your Date of Birth (DOB). It is the most useful tool for entering accurate age details while filling out online application forms for recruitment exams, public sector jobs, competitive tests, or college admissions.</p>
-        
+        <p>The free Online Age Calculator by Panchal Tools calculates your exact age or date-to-date duration in years, months, and days within seconds. For recruitment notifications, verify whether the rule specifies completed age as of the cutoff date.</p>
+
         <h3>How to Use This Tool</h3>
         <ol>
-            <li><strong>Select Date of Birth:</strong> Click the date picker input above and select your exact birth date (Day, Month, Year).</li>
-            <li><strong>Select Target Date (Optional):</strong> Keep it as today or pick a custom date to calculate your age on a specific form deadline.</li>
-            <li><strong>Click Calculate:</strong> Click the "Calculate Age" button.</li>
-            <li><strong>View Result:</strong> Instantly view your total age breakdown, total days, hours, and zodiac details.</li>
+            <li><strong>Select Start Date / DOB:</strong> Choose your exact birth date or range start date.</li>
+            <li><strong>Select End Date (Optional):</strong> Use Today, a quick preset, or pick a specific cutoff date.</li>
+            <li><strong>View Instant Results:</strong> Switch between Quick Stats, Exam Eligibility, Milestones, and Date Math tabs.</li>
+            <li><strong>Copy or Export:</strong> Copy the summary or form string, print a slip, or download a <code>.txt</code> report.</li>
         </ol>
 
         <h3>Frequently Asked Questions (FAQs)</h3>
-        
-        <div class="faq-item">
-            <p><strong>1. Does it accurately calculate Leap Years?</strong><br>
-            Yes, this tool accounts for all calendar leap years (February 29) and the exact number of days in every month.</p>
-        </div>
+        <details class="faq-item">
+            <summary>1. Does it accurately calculate Leap Years?</summary>
+            <p>Yes, this tool accounts for calendar leap years and the exact number of days in each month. For February 29 birthdates in non-leap years, calendar anniversary dates are shown cleanly.</p>
+        </details>
+        <details class="faq-item">
+            <summary>2. Is this suitable for official job application forms?</summary>
+            <p>Yes, you can select any official cutoff date and enter minimum/maximum age limits to check eligibility.</p>
+        </details>
+        <details class="faq-item">
+            <summary>3. Can I calculate my age on a specific future or past date?</summary>
+            <p>Yes, use the "Calculate As Of / End Date" date picker or quick presets to check age on any valid date.</p>
+        </details>
+        <details class="faq-item">
+            <summary>4. Is my data secure here?</summary>
+            <p>Yes, all age and milestone math runs locally inside your browser without requiring login.</p>
+        </details>
+        <details class="faq-item">
+            <summary>5. Is this tool completely free to use?</summary>
+            <p>Yes, this Age Calculator by Panchal Tools is free to use without forced registration.</p>
+        </details>
+    </section>
 
-        <div class="faq-item">
-            <p><strong>2. Is this suitable for official job application forms?</strong><br>
-            Absolutely! You can verify and enter your precise age for job applications, competitive exams, and recruitment portals with confidence.</p>
-        </div>
-
-        <div class="faq-item">
-            <p><strong>3. Can I calculate my age on a specific future or past date?</strong><br>
-            Yes! Use the "Calculate Age as of" input box to choose any specific cut-off date mentioned in job advertisements.</p>
-        </div>
-
-        <div class="faq-item">
-            <p><strong>4. Is my data secure here?</strong><br>
-            Yes, 100% secure. This tool processes calculations entirely inside your browser, and your date of birth is never saved on any server.</p>
-        </div>
-
-        <div class="faq-item">
-            <p><strong>5. Is this tool completely free to use?</strong><br>
-            Yes, this Age Calculator by Panchal Tools is completely free to use forever with no login or registration required.</p>
+    <section class="related-box" aria-label="Related Calculator and Utility Tools">
+        <h3>🔢 Related Calculator &amp; Utility Tools:</h3>
+        <div class="related-links">
+            <a href="word-counter.html" class="related-chip">📊 Word Counter</a>
+            <a href="percentage-calculator.html" class="related-chip">➗ Percentage Calculator</a>
+            <a href="loan-emi-calculator.html" class="related-chip">💳 EMI Calculator</a>
+            <a href="index.html" class="related-chip all-btn">← All Tools</a>
+            <a href="#" class="related-chip wa-btn" id="relatedWhatsAppShare">💬 Share on WhatsApp</a>
         </div>
     </section>
 
 </div>
 
-<footer style="text-align: center; padding: 25px 15px; border-top: 1px solid #e0e0e0; margin-top: 30px; background-color: #f8f9fa; font-family: Arial, sans-serif; font-size: 14px; line-height: 1.8;">
-    <p style="margin: 0 0 10px 0; color: #555;">
-        &copy; 2026 <strong>Panchal Tools</strong>. All rights reserved.
+<footer>
+    <p style="margin: 0 0 10px 0; color: var(--subtle);">
+        &copy; <span id="footerYear">2026</span> <strong>Panchal Tools</strong>. All rights reserved.
     </p>
     <p style="margin: 0;">
-        <a href="index.html" style="color: #007bff; text-decoration: none; margin: 0 8px;">Home</a> | 
-        <a href="about.html" style="color: #007bff; text-decoration: none; margin: 0 8px;">About Us</a> | 
-        <a href="contact.html" style="color: #007bff; text-decoration: none; margin: 0 8px;">Contact Us</a> | 
-        <a href="privacy-policy.html" style="color: #007bff; text-decoration: none; margin: 0 8px;">Privacy Policy</a> | 
-        <a href="terms.html" style="color: #007bff; text-decoration: none; margin: 0 8px;">Terms & Conditions</a>
+        <a href="index.html">Home</a> |
+        <a href="about.html">About Us</a> |
+        <a href="contact.html">Contact Us</a> |
+        <a href="privacy-policy.html">Privacy Policy</a> |
+        <a href="terms.html">Terms &amp; Conditions</a>
     </p>
 </footer>
 
 <script>
-    // 1. Initial configuration (Set default target date to today and Enter key support)
-    document.addEventListener("DOMContentLoaded", function() {
-        var today = new Date();
-        var todayStr = today.toISOString().split("T")[0];
-        
-        var dobInput = document.getElementById("dob");
-        var targetInput = document.getElementById("targetDate");
+(function() {
+  'use strict';
 
-        if (targetInput) {
-            targetInput.value = todayStr;
-        }
+  var yearEl = document.getElementById("footerYear");
+  if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 
-        if (dobInput) {
-            dobInput.setAttribute("max", todayStr);
-            dobInput.addEventListener("keydown", function(e) {
-                if (e.key === "Enter") calculateAge();
-            });
-        }
+  // Theme sync
+  var root = document.documentElement;
+  var themeBtn = document.getElementById("btnThemeToggle");
+  var themeMeta = document.getElementById("themeColorMeta");
+  function setTheme(mode) {
+    var isDark = mode === "dark";
+    root.setAttribute("data-theme", isDark ? "dark" : "light");
+    if (themeBtn) {
+      themeBtn.setAttribute("aria-pressed", String(isDark));
+      themeBtn.textContent = isDark ? "Light Mode" : "Dark Mode";
+    }
+    if (themeMeta) themeMeta.setAttribute("content", isDark ? "#0b1120" : "#3182ce");
+    try { localStorage.setItem("panchal_theme", mode); } catch (e) {}
+  }
+  try {
+    var savedTheme = localStorage.getItem("panchal_theme");
+    if (savedTheme === "dark" || savedTheme === "light") setTheme(savedTheme);
+  } catch (e) {}
+  if (themeBtn) {
+    themeBtn.addEventListener("click", function() {
+      var cur = root.getAttribute("data-theme") === "dark" ? "dark" : "light";
+      setTheme(cur === "dark" ? "light" : "dark");
     });
+  }
 
-    // 2. Social Sharing Functions
-    function shareToPlatform(platform) {
-        var url = encodeURIComponent(window.location.href);
-        var title = encodeURIComponent(document.title + " - Calculate your exact age online easily:");
-        var shareUrl = "";
+  // Calendar helpers
+  function isLeapYear(y) {
+    return (y % 4 === 0 && y % 100 !== 0) || (y % 400 === 0);
+  }
 
-        switch(platform) {
-            case 'whatsapp':
-                shareUrl = "https://api.whatsapp.com/send?text=" + title + "%20" + url;
-                break;
-            case 'facebook':
-                shareUrl = "https://www.facebook.com/sharer/sharer.php?u=" + url;
-                break;
-            case 'twitter':
-                shareUrl = "https://twitter.com/intent/tweet?text=" + title + "&url=" + url;
-                break;
-            case 'telegram':
-                shareUrl = "https://t.me/share/url?url=" + url + "&text=" + title;
-                break;
-            case 'linkedin':
-                shareUrl = "https://www.linkedin.com/sharing/share-offsite/?url=" + url;
-                break;
-        }
+  function daysInMonth(y, mZeroIndexed) {
+    return new Date(y, mZeroIndexed + 1, 0).getDate();
+  }
 
-        if (shareUrl) {
-            window.open(shareUrl, '_blank', 'noopener,noreferrer,width=600,height=450');
-        }
+  function clampedDate(y, mZeroIndexed, d) {
+    var safeYear = y;
+    var safeMonth = mZeroIndexed;
+    var extraYears = Math.floor(safeMonth / 12);
+    safeYear += extraYears;
+    safeMonth = ((safeMonth % 12) + 12) % 12;
+    var maxDay = daysInMonth(safeYear, safeMonth);
+    var safeDay = Math.min(Math.max(1, d), maxDay);
+    return new Date(safeYear, safeMonth, safeDay);
+  }
+
+  function parseLocalDate(dateStr) {
+    if (!dateStr || typeof dateStr !== "string") return null;
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(dateStr.trim());
+    if (!m) return null;
+    var y = Number(m[1]);
+    var mo = Number(m[2]);
+    var d = Number(m[3]);
+    if (mo < 1 || mo > 12 || d < 1 || d > 31) return null;
+    var dt = new Date(y, mo - 1, d);
+    if (dt.getFullYear() !== y || dt.getMonth() !== mo - 1 || dt.getDate() !== d) return null;
+    return dt;
+  }
+
+  function formatIso(dt) {
+    return dt.getFullYear() + "-" +
+      String(dt.getMonth() + 1).padStart(2, "0") + "-" +
+      String(dt.getDate()).padStart(2, "0");
+  }
+
+  function formatReadable(dt) {
+    var months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+    return months[dt.getMonth()] + " " + dt.getDate() + ", " + dt.getFullYear();
+  }
+
+  function getZodiacSign(date) {
+    var day = date.getDate();
+    var month = date.getMonth() + 1;
+    if ((month === 1 && day >= 20) || (month === 2 && day <= 18)) return "Aquarius ♒";
+    if ((month === 2 && day >= 19) || (month === 3 && day <= 20)) return "Pisces ♓";
+    if ((month === 3 && day >= 21) || (month === 4 && day <= 19)) return "Aries ♈";
+    if ((month === 4 && day >= 20) || (month === 5 && day <= 20)) return "Taurus ♉";
+    if ((month === 5 && day >= 21) || (month === 6 && day <= 20)) return "Gemini ♊";
+    if ((month === 6 && day >= 21) || (month === 7 && day <= 22)) return "Cancer ♋";
+    if ((month === 7 && day >= 23) || (month === 8 && day <= 22)) return "Leo ♌";
+    if ((month === 8 && day >= 23) || (month === 9 && day <= 22)) return "Virgo ♍";
+    if ((month === 9 && day >= 23) || (month === 10 && day <= 22)) return "Libra ♎";
+    if ((month === 10 && day >= 23) || (month === 11 && day <= 21)) return "Scorpio ♏";
+    if ((month === 11 && day >= 22) || (month === 12 && day <= 21)) return "Sagittarius ♐";
+    return "Capricorn ♑";
+  }
+
+  function getGeneration(year) {
+    if (year >= 2013) return "Gen Alpha";
+    if (year >= 1997) return "Gen Z";
+    if (year >= 1981) return "Millennial";
+    if (year >= 1965) return "Gen X";
+    return "Classic";
+  }
+
+  function sanitizeNonNegInt(el, maxVal) {
+    if (!el) return 0;
+    var raw = Number(el.value);
+    if (isNaN(raw) || !isFinite(raw) || raw < 0) {
+      el.value = "0";
+      return 0;
+    }
+    var val = Math.floor(raw);
+    if (typeof maxVal === "number" && val > maxVal) {
+      val = maxVal;
+      el.value = String(maxVal);
+    }
+    return val;
+  }
+
+  var dobInput = document.getElementById("dob");
+  var targetInput = document.getElementById("targetDate");
+  var errorBox = document.getElementById("errorBox");
+  var errorMsgText = document.getElementById("errorMsgText");
+  var resultDiv = document.getElementById("result");
+  var ageOutput = document.getElementById("ageOutput");
+  var ageSubOutput = document.getElementById("ageSubOutput");
+  var examFormatText = document.getElementById("examFormatText");
+  var btnToggleFormStyle = document.getElementById("btnToggleFormStyle");
+  var minAgeInput = document.getElementById("minAgeRule");
+  var maxAgeInput = document.getElementById("maxAgeRule");
+  var eligBox = document.getElementById("eligStatusBox");
+  var milestoneList = document.getElementById("milestoneList");
+  var mathOp = document.getElementById("mathOp");
+  var mathYears = document.getElementById("mathYears");
+  var mathMonths = document.getElementById("mathMonths");
+  var mathDays = document.getElementById("mathDays");
+  var mathResultText = document.getElementById("mathResultText");
+
+  var weekdays = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+  var lastState = null;
+  var compactFormStyle = false;
+
+  function showError(msg, focusEl) {
+    if (resultDiv) resultDiv.style.display = "none";
+    if (errorMsgText) errorMsgText.textContent = msg;
+    if (errorBox) errorBox.style.display = "block";
+    if (focusEl) {
+      focusEl.classList.add("input-err");
+      focusEl.focus();
+    }
+  }
+
+  function clearError() {
+    if (errorBox) errorBox.style.display = "none";
+    if (errorMsgText) errorMsgText.textContent = "";
+    if (dobInput) dobInput.classList.remove("input-err");
+    if (targetInput) targetInput.classList.remove("input-err");
+  }
+
+  function renderFormString(state) {
+    if (!state) return "";
+    var yStr = String(state.years).padStart(2, "0");
+    var mStr = String(state.months).padStart(2, "0");
+    var dStr = String(state.days).padStart(2, "0");
+    if (compactFormStyle) {
+      return yStr + "-" + mStr + "-" + dStr + " (YY-MM-DD)";
+    }
+    return state.years + " Years " + state.months + " Months " + state.days + " Days (as of " + state.targetIso + ")";
+  }
+
+  function updateEligibility(years, months, days) {
+    if (!eligBox) return;
+    var minVal = minAgeInput && minAgeInput.value !== "" ? sanitizeNonNegInt(minAgeInput, 120) : null;
+    var maxVal = maxAgeInput && maxAgeInput.value !== "" ? sanitizeNonNegInt(maxAgeInput, 120) : null;
+    if (minVal === null && maxVal === null) {
+      eligBox.className = "elig-badge";
+      eligBox.textContent = "";
+      return;
+    }
+    if (minVal !== null && maxVal !== null && minVal > maxVal) {
+      eligBox.className = "elig-badge no";
+      eligBox.textContent = "Check rule inputs: Minimum age (" + minVal + ") is greater than maximum age (" + maxVal + ").";
+      return;
+    }
+    if (minVal !== null && years < minVal) {
+      var diffMin = minVal - years;
+      eligBox.className = "elig-badge no";
+      eligBox.textContent = "Not Eligible yet: Minimum age is " + minVal + " years (short by ~" + diffMin + " yr(s)).";
+      return;
+    }
+    if (maxVal !== null) {
+      var isOver = years > maxVal || (years === maxVal && (months > 0 || days > 0));
+      if (isOver) {
+        eligBox.className = "elig-badge no";
+        eligBox.textContent = "Exceeds Maximum Age (" + maxVal + " years) on end date.";
+        return;
+      }
+    }
+    eligBox.className = "elig-badge ok";
+    eligBox.textContent = "Eligible on end date (" + years + "y " + months + "m " + days + "d" +
+      (maxVal !== null ? ", within " + maxVal + "y limit" : "") + ").";
+  }
+
+  function updateMilestones(dob, targetDate, totalDays) {
+    if (!milestoneList) return;
+    var items = [];
+    var dayTargets = [10000, 15000, 20000, 25000];
+    var foundDayMilestone = null;
+    for (var i = 0; i < dayTargets.length; i++) {
+      if (totalDays < dayTargets[i]) {
+        foundDayMilestone = dayTargets[i];
+        break;
+      }
+    }
+    if (foundDayMilestone) {
+      var mDate = new Date(dob.getFullYear(), dob.getMonth(), dob.getDate() + foundDayMilestone);
+      var rem = foundDayMilestone - totalDays;
+      items.push(foundDayMilestone.toLocaleString("en-US") + "th Day: " + formatReadable(mDate) + " (" + rem.toLocaleString("en-US") + " days from end date)");
     }
 
-    function copyPageLink(buttonElement) {
-        navigator.clipboard.writeText(window.location.href).then(function() {
-            var originalText = buttonElement.innerText;
-            buttonElement.innerText = "Copied! ✓";
-            setTimeout(function() {
-                buttonElement.innerText = originalText;
-            }, 2000);
-        }).catch(function() {
-            alert("Could not copy link. Please copy the URL from browser address bar.");
-        });
+    var milestoneAges = [18, 21, 25, 30, 35, 40, 50, 60];
+    var curAge = targetDate.getFullYear() - dob.getFullYear();
+    for (var j = 0; j < milestoneAges.length; j++) {
+      if (milestoneAges[j] > curAge) {
+        var bDate = clampedDate(dob.getFullYear() + milestoneAges[j], dob.getMonth(), dob.getDate());
+        items.push(milestoneAges[j] + "th Milestone: " + formatReadable(bDate) + " (" + weekdays[bDate.getDay()] + ")");
+        if (items.length >= 3) break;
+      }
+    }
+    if (dob.getMonth() === 1 && dob.getDate() === 29) {
+      items.push("Feb 29 Note: In non-leap years, check local cutoff rules (Feb 28 vs Mar 1).");
+    }
+    milestoneList.innerHTML = "";
+    items.forEach(function(txt) {
+      var li = document.createElement("li");
+      li.textContent = txt;
+      milestoneList.appendChild(li);
+    });
+  }
+
+  function updateDateMath(targetDate) {
+    if (!mathResultText || !targetDate) return;
+    var op = mathOp ? mathOp.value : "add";
+    var sign = op === "sub" ? -1 : 1;
+    var y = sign * sanitizeNonNegInt(mathYears, 200);
+    var m = sign * sanitizeNonNegInt(mathMonths, 240);
+    var d = sign * sanitizeNonNegInt(mathDays, 3650);
+    var baseShifted = clampedDate(targetDate.getFullYear() + y, targetDate.getMonth() + m, targetDate.getDate());
+    var shifted = new Date(baseShifted.getFullYear(), baseShifted.getMonth(), baseShifted.getDate() + d);
+    mathResultText.textContent = "Resulting Date: " + formatReadable(shifted) + " (" + weekdays[shifted.getDay()] + ")";
+  }
+
+  function calculateAge(silentInvalid) {
+    var dobStr = dobInput ? dobInput.value : "";
+    var targetStr = targetInput ? targetInput.value : "";
+    if (!dobStr) {
+      if (!silentInvalid) showError("Please select your Start Date / Date of Birth.", dobInput);
+      return;
+    }
+    var dob = parseLocalDate(dobStr);
+    var now = new Date();
+    var targetDate = targetStr
+      ? parseLocalDate(targetStr)
+      : new Date(now.getFullYear(), now.getMonth(), now.getDate());
+
+    if (!dob || !targetDate) {
+      if (!silentInvalid) showError("Please enter valid calendar dates.", !dob ? dobInput : targetInput);
+      return;
+    }
+    if (dob > targetDate) {
+      if (!silentInvalid) showError("Start Date cannot be after the End Date.", targetInput);
+      return;
     }
 
-    // 3. Zodiac Sign Helper
-    function getZodiacSign(date) {
-        var day = date.getDate();
-        var month = date.getMonth() + 1;
-        if ((month == 1 && day >= 20) || (month == 2 && day <= 18)) return "Aquarius ♒";
-        if ((month == 2 && day >= 19) || (month == 3 && day <= 20)) return "Pisces ♓";
-        if ((month == 3 && day >= 21) || (month == 4 && day <= 19)) return "Aries ♈";
-        if ((month == 4 && day >= 20) || (month == 5 && day <= 20)) return "Taurus ♉";
-        if ((month == 5 && day >= 21) || (month == 6 && day <= 20)) return "Gemini ♊";
-        if ((month == 6 && day >= 21) || (month == 7 && day <= 22)) return "Cancer ♋";
-        if ((month == 7 && day >= 23) || (month == 8 && day <= 22)) return "Leo ♌";
-        if ((month == 8 && day >= 23) || (month == 9 && day <= 22)) return "Virgo ♍";
-        if ((month == 9 && day >= 23) || (month == 10 && day <= 22)) return "Libra ♎";
-        if ((month == 10 && day >= 23) || (month == 11 && day <= 21)) return "Scorpio ♏";
-        if ((month == 11 && day >= 22) || (month == 12 && day <= 21)) return "Sagittarius ♐";
-        return "Capricorn ♑";
+    clearError();
+
+    var years = targetDate.getFullYear() - dob.getFullYear();
+    var months = targetDate.getMonth() - dob.getMonth();
+    var days = targetDate.getDate() - dob.getDate();
+
+    if (days < 0) {
+      months--;
+      var lastMonth = new Date(targetDate.getFullYear(), targetDate.getMonth(), 0);
+      days += lastMonth.getDate();
+    }
+    if (months < 0) {
+      years--;
+      months += 12;
     }
 
-    var lastCalculatedSummary = "";
+    var utcDob = Date.UTC(dob.getFullYear(), dob.getMonth(), dob.getDate());
+    var utcTarget = Date.UTC(targetDate.getFullYear(), targetDate.getMonth(), targetDate.getDate());
+    var totalDays = Math.floor((utcTarget - utcDob) / 86400000);
+    var totalMonths = years * 12 + months;
+    var totalWeeks = Math.floor(totalDays / 7);
+    var totalHours = totalDays * 24;
+    var totalMinutes = totalHours * 60;
+    var estimatedHeartbeats = totalMinutes * 72;
 
-    // 4. Main age calculation
-    function calculateAge() {
-        const dobInput = document.getElementById("dob").value;
-        const targetDateInput = document.getElementById("targetDate").value;
-        const resultDiv = document.getElementById("result");
-        const output = document.getElementById("ageOutput");
+    var nextBday = clampedDate(targetDate.getFullYear(), dob.getMonth(), dob.getDate());
+    if (targetDate > nextBday) {
+      nextBday = clampedDate(targetDate.getFullYear() + 1, dob.getMonth(), dob.getDate());
+    }
+    var utcNextBday = Date.UTC(nextBday.getFullYear(), nextBday.getMonth(), nextBday.getDate());
+    var daysToNextBday = Math.round((utcNextBday - utcTarget) / 86400000);
+    var bornDay = weekdays[dob.getDay()];
+    var nextBdayDay = weekdays[nextBday.getDay()];
+    var genTag = getGeneration(dob.getFullYear());
+    var leapTag = isLeapYear(dob.getFullYear()) ? "Leap Birth Yr" : "Standard Birth Yr";
+    var decimalAge = (totalDays / 365.2425).toFixed(2);
+    var targetIso = formatIso(targetDate);
 
-        if (!dobInput) {
-            alert("Please select your Date of Birth!");
-            return;
-        }
+    ageOutput.textContent = years + " years, " + months + " months, and " + days + " days";
+    ageSubOutput.innerHTML = "";
+    var line1 = document.createElement("div");
+    line1.textContent = "Total Days: " + totalDays.toLocaleString("en-US") + " days (" + totalWeeks.toLocaleString("en-US") + " weeks • " + totalMonths.toLocaleString("en-US") + " months) • Start: " + bornDay + " • " + genTag + " • " + leapTag;
+    var line2 = document.createElement("div");
+    line2.textContent = daysToNextBday === 0
+      ? "Next Anniversary / Birthday: Today!"
+      : "Next Anniversary / Birthday: " + daysToNextBday + " days remaining (" + nextBdayDay + ")";
+    ageSubOutput.appendChild(line1);
+    ageSubOutput.appendChild(line2);
 
-        const dob = new Date(dobInput);
-        const targetDate = targetDateInput ? new Date(targetDateInput) : new Date();
+    lastState = {
+      years: years,
+      months: months,
+      days: days,
+      totalDays: totalDays,
+      totalMonths: totalMonths,
+      totalWeeks: totalWeeks,
+      totalHours: totalHours,
+      totalMinutes: totalMinutes,
+      bornDay: bornDay,
+      genTag: genTag,
+      decimalAge: decimalAge,
+      targetIso: targetIso,
+      targetReadable: formatReadable(targetDate),
+      summary: "Duration / Age: " + years + " Years, " + months + " Months, " + days + " Days | Total Days: " + totalDays.toLocaleString("en-US") + " | " + window.location.href
+    };
 
-        if (dob > targetDate) {
-            alert("Date of Birth cannot be greater than the Target Date!");
-            return;
-        }
-
-        let years = targetDate.getFullYear() - dob.getFullYear();
-        let months = targetDate.getMonth() - dob.getMonth();
-        let days = targetDate.getDate() - dob.getDate();
-
-        if (days < 0) {
-            months--;
-            const lastMonth = new Date(targetDate.getFullYear(), targetDate.getMonth(), 0);
-            days += lastMonth.getDate();
-        }
-
-        if (months < 0) {
-            years--;
-            months += 12;
-        }
-
-        // Total units lived
-        const diffTime = Math.abs(targetDate - dob);
-        const totalDays = Math.floor(diffTime / (1000 * 60 * 60 * 24));
-        const totalHours = Math.floor(diffTime / (1000 * 60 * 60));
-        const totalMinutes = Math.floor(diffTime / (1000 * 60));
-        const estimatedHeartbeats = Math.floor(totalDays * 24 * 60 * 72);
-
-        // Days to next birthday
-        let nextBday = new Date(targetDate.getFullYear(), dob.getMonth(), dob.getDate());
-        if (targetDate > nextBday) {
-            nextBday.setFullYear(targetDate.getFullYear() + 1);
-        }
-        const daysToNextBday = Math.ceil((nextBday - targetDate) / (1000 * 60 * 60 * 24));
-
-        output.innerHTML = `
-            <div style="font-size: 16px; margin-bottom: 6px;">
-                <strong>${years}</strong> years, <strong>${months}</strong> months, and <strong>${days}</strong> days
-            </div>
-            <div style="font-size: 13px; color: #4a5568; border-top: 1px dashed #bee3f8; padding-top: 6px; margin-top: 4px; line-height: 1.5;">
-                📅 Total Days Lived: <strong>${totalDays.toLocaleString('en-US')}</strong> days<br>
-                🎂 Next Birthday: <strong>${daysToNextBday === 365 || daysToNextBday === 0 ? "Today is Birthday! 🎉" : daysToNextBday + " days remaining"}</strong>
-            </div>
-        `;
-
-        document.getElementById("totalHoursStat").textContent = totalHours.toLocaleString('en-US');
-        document.getElementById("totalMinutesStat").textContent = totalMinutes.toLocaleString('en-US');
-        document.getElementById("heartbeatsStat").textContent = (estimatedHeartbeats / 1000000).toFixed(1) + "M";
-        document.getElementById("zodiacSignStat").textContent = getZodiacSign(dob);
-
-        lastCalculatedSummary = `My Age: ${years} Years, ${months} Months, ${days} Days | Lived Days: ${totalDays.toLocaleString()} | Check yours: ${window.location.href}`;
-        resultDiv.style.display = "block";
-
-        if (window.self !== window.top && typeof window.__sendHeightToParent === "function") {
-            setTimeout(window.__sendHeightToParent, 60);
-        }
+    if (examFormatText) {
+      examFormatText.textContent = "Form: " + renderFormString(lastState) + " • ~" + decimalAge + " yrs";
     }
 
-    function copyStatsSummary() {
-        if (!lastCalculatedSummary) return;
-        navigator.clipboard.writeText(lastCalculatedSummary);
-        alert("Age summary copied to clipboard! ✓");
+    document.getElementById("totalHoursStat").textContent = totalHours.toLocaleString("en-US");
+    document.getElementById("totalMinutesStat").textContent = totalMinutes.toLocaleString("en-US");
+    document.getElementById("heartbeatsStat").textContent = (estimatedHeartbeats / 1000000).toFixed(1) + "M";
+    document.getElementById("zodiacSignStat").textContent = getZodiacSign(dob);
+
+    updateEligibility(years, months, days);
+    updateMilestones(dob, targetDate, totalDays);
+    updateDateMath(targetDate);
+
+    if (resultDiv) resultDiv.style.display = "block";
+    if (window.self !== window.top && typeof window.__sendHeightToParent === "function") {
+      setTimeout(window.__sendHeightToParent, 25);
     }
+  }
 
-    function shareResultWhatsApp() {
-        if (!lastCalculatedSummary) return;
-        window.open("https://api.whatsapp.com/send?text=" + encodeURIComponent(lastCalculatedSummary), "_blank");
+  document.addEventListener("DOMContentLoaded", function() {
+    var today = new Date();
+    var todayLocal = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+    var todayStr = formatIso(todayLocal);
+
+    if (targetInput) {
+      targetInput.value = todayStr;
+      targetInput.addEventListener("input", function() { if (dobInput && dobInput.value) calculateAge(true); });
+      targetInput.addEventListener("change", function() { if (dobInput && dobInput.value) calculateAge(true); });
     }
+    if (dobInput) {
+      dobInput.addEventListener("input", function() { if (dobInput.value) calculateAge(true); });
+      dobInput.addEventListener("change", function() { if (dobInput.value) calculateAge(true); });
+      dobInput.addEventListener("keydown", function(e) { if (e.key === "Enter") calculateAge(false); });
+    }
+  });
 
-    // 5. Automatic embed code box generator
-    (function() {
-      var target = document.getElementById("auto-embed-generator");
-      if (!target) return;
-
-      var currentUrl = window.location.href.split('?')[0];
-      var domainUrl = window.location.origin;
-      var basePath = window.location.href.substring(0, window.location.href.lastIndexOf('/') + 1);
-      var brandName = "Age Calculator — Panchal Tools";
-
-      var embedSnippet = '<div class="tool-embed-box" data-tool-url="' + currentUrl + '" data-height="540px" data-brand-name="' + brandName + '" data-brand-url="' + domainUrl + '"></div>\n' +
-                         '<script src="' + basePath + 'iframe.js" defer><\/script>';
-
-      target.innerHTML = 
-        '<div style="margin-top: 25px; padding: 14px; border: 1px dashed #cbd5e1; border-radius: 8px; background: #f8fafc; font-family: inherit; text-align: left;">' +
-          '<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">' +
-            '<strong style="font-size: 13px; color: #334155;">💻 Embed this tool on your website:</strong>' +
-            '<button id="autoCopyBtn" style="padding: 6px 12px; background: #3182ce; color: #fff; border: none; border-radius: 6px; cursor: pointer; font-size: 12px; font-weight: 600; transition: 0.2s;">Copy Embed Code</button>' +
-          '</div>' +
-          '<textarea id="autoEmbedText" readonly style="width: 100%; height: 65px; font-size: 12px; font-family: monospace; padding: 8px; border: 1px solid #cbd5e1; border-radius: 6px; resize: none; background: #fff; box-sizing: border-box; color: #475569;">' + 
-            embedSnippet + 
-          '</textarea>' +
-        '</div>';
-
-      document.getElementById("autoCopyBtn").addEventListener("click", function() {
-        var textArea = document.getElementById("autoEmbedText");
-        textArea.select();
-        textArea.setSelectionRange(0, 99999);
-        navigator.clipboard.writeText(textArea.value);
-
-        var btn = this;
-        btn.innerText = "Copied! ✓";
-        btn.style.background = "#38a169";
-
-        setTimeout(function() {
-          btn.innerText = "Copy Embed Code";
-          btn.style.background = "#3182ce";
-        }, 2200);
+  // Subtabs
+  document.querySelectorAll(".subtab-btn").forEach(function(tab) {
+    tab.addEventListener("click", function() {
+      var targetPanelId = tab.getAttribute("data-subtab");
+      document.querySelectorAll(".subtab-btn").forEach(function(b) {
+        b.classList.remove("active");
+        b.setAttribute("aria-selected", "false");
       });
-    })();
+      document.querySelectorAll(".subtab-panel").forEach(function(p) {
+        p.classList.remove("active");
+      });
+      tab.classList.add("active");
+      tab.setAttribute("aria-selected", "true");
+      var panel = document.getElementById(targetPanelId);
+      if (panel) panel.classList.add("active");
+    });
+  });
+
+  if (btnToggleFormStyle) {
+    btnToggleFormStyle.addEventListener("click", function() {
+      compactFormStyle = !compactFormStyle;
+      btnToggleFormStyle.textContent = compactFormStyle ? "Format: Y-M-D Text" : "Format: YY-MM-DD";
+      if (lastState && examFormatText) {
+        examFormatText.textContent = "Form: " + renderFormString(lastState) + " • ~" + lastState.decimalAge + " yrs";
+      }
+    });
+  }
+
+  var btnCalc = document.getElementById("btnCalculate");
+  if (btnCalc) btnCalc.addEventListener("click", function() { calculateAge(false); });
+
+  var btnFixToday = document.getElementById("btnFixToday");
+  if (btnFixToday && targetInput) {
+    btnFixToday.addEventListener("click", function() {
+      var now = new Date();
+      targetInput.value = formatIso(new Date(now.getFullYear(), now.getMonth(), now.getDate()));
+      calculateAge(false);
+    });
+  }
+
+  var btnClearError = document.getElementById("btnClearError");
+  if (btnClearError) btnClearError.addEventListener("click", clearError);
+
+  var btnSwap = document.getElementById("btnSwapDates");
+  if (btnSwap && dobInput && targetInput) {
+    btnSwap.addEventListener("click", function() {
+      var temp = dobInput.value;
+      dobInput.value = targetInput.value;
+      targetInput.value = temp;
+      if (dobInput.value && targetInput.value) calculateAge(false);
+    });
+  }
+
+  [minAgeInput, maxAgeInput].forEach(function(inp) {
+    if (inp) inp.addEventListener("input", function() { if (dobInput && dobInput.value) calculateAge(true); });
+  });
+  [mathOp, mathYears, mathMonths, mathDays].forEach(function(el) {
+    if (el) {
+      el.addEventListener("input", function() { if (dobInput && dobInput.value) calculateAge(true); });
+      el.addEventListener("change", function() { if (dobInput && dobInput.value) calculateAge(true); });
+    }
+  });
+
+  // Presets
+  document.querySelectorAll(".preset-chip").forEach(function(chip) {
+    chip.addEventListener("click", function() {
+      var preset = chip.getAttribute("data-preset");
+      var now = new Date();
+      var todayLocal = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      var dob = dobInput ? parseLocalDate(dobInput.value) : null;
+
+      if (preset === "today" && targetInput) {
+        targetInput.value = formatIso(todayLocal);
+      } else if (preset === "year-end" && targetInput) {
+        targetInput.value = formatIso(new Date(todayLocal.getFullYear(), 11, 31));
+      } else if (preset === "jan-next" && targetInput) {
+        targetInput.value = formatIso(new Date(todayLocal.getFullYear() + 1, 0, 1));
+      } else if (preset === "age-18" && dob && targetInput) {
+        targetInput.value = formatIso(clampedDate(dob.getFullYear() + 18, dob.getMonth(), dob.getDate()));
+      } else if (preset === "age-60" && dob && targetInput) {
+        targetInput.value = formatIso(clampedDate(dob.getFullYear() + 60, dob.getMonth(), dob.getDate()));
+      } else if ((preset === "age-18" || preset === "age-60") && !dob) {
+        showError("Select Start Date / DOB first for start-date presets.", dobInput);
+        return;
+      }
+      calculateAge(false);
+    });
+  });
+
+  // Reset & Print
+  var btnResetForm = document.getElementById("btnResetForm");
+  if (btnResetForm) {
+    btnResetForm.addEventListener("click", function() {
+      var now = new Date();
+      var todayStr = formatIso(new Date(now.getFullYear(), now.getMonth(), now.getDate()));
+      if (dobInput) dobInput.value = "";
+      if (targetInput) targetInput.value = todayStr;
+      if (minAgeInput) minAgeInput.value = "";
+      if (maxAgeInput) maxAgeInput.value = "";
+      if (mathYears) mathYears.value = "0";
+      if (mathMonths) mathMonths.value = "0";
+      if (mathDays) mathDays.value = "0";
+      if (resultDiv) resultDiv.style.display = "none";
+      clearError();
+      lastState = null;
+    });
+  }
+
+  var btnPrintReport = document.getElementById("btnPrintReport");
+  if (btnPrintReport) {
+    btnPrintReport.addEventListener("click", function() {
+      if (!lastState) {
+        showError("Calculate your age or duration first to print the slip.", dobInput);
+        return;
+      }
+      window.print();
+    });
+  }
+
+  // Copy summary, Copy for form & Download .txt
+  var btnCopySummary = document.getElementById("btnCopySummary");
+  if (btnCopySummary) {
+    btnCopySummary.addEventListener("click", function() {
+      if (!lastState) return;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(lastState.summary).then(function() {
+          var orig = btnCopySummary.textContent;
+          btnCopySummary.textContent = "Copied! ✓";
+          setTimeout(function() { btnCopySummary.textContent = orig; }, 1600);
+        }).catch(function() {});
+      }
+    });
+  }
+
+  var btnCopyExamFormat = document.getElementById("btnCopyExamFormat");
+  if (btnCopyExamFormat) {
+    btnCopyExamFormat.addEventListener("click", function() {
+      if (!lastState) return;
+      var txt = renderFormString(lastState);
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(function() {
+          var orig = btnCopyExamFormat.textContent;
+          btnCopyExamFormat.textContent = "Copied! ✓";
+          setTimeout(function() { btnCopyExamFormat.textContent = orig; }, 1600);
+        }).catch(function() {});
+      }
+    });
+  }
+
+  var btnDownloadTxt = document.getElementById("btnDownloadTxt");
+  if (btnDownloadTxt) {
+    btnDownloadTxt.addEventListener("click", function() {
+      if (!lastState) return;
+      var content =
+        "Panchal Tools - Age & Duration Report\n" +
+        "------------------------------------\n" +
+        "End Date: " + lastState.targetReadable + "\n" +
+        "Exact Duration: " + lastState.years + " Years, " + lastState.months + " Months, " + lastState.days + " Days\n" +
+        "Form Format: " + renderFormString(lastState) + "\n" +
+        "Total Days: " + lastState.totalDays + "\n" +
+        "Total Months: " + lastState.totalMonths + "\n" +
+        "Total Weeks: " + lastState.totalWeeks + "\n" +
+        "Total Hours: " + lastState.totalHours + "\n" +
+        "Total Minutes: " + lastState.totalMinutes + "\n" +
+        "Start Day: " + lastState.bornDay + " (" + lastState.genTag + ")\n";
+      var blob = new Blob([content], { type: "text/plain;charset=utf-8" });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement("a");
+      a.href = url;
+      a.download = "age-report.txt";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    });
+  }
+
+  var btnShareWaResult = document.getElementById("btnShareWaResult");
+  if (btnShareWaResult) {
+    btnShareWaResult.addEventListener("click", function() {
+      if (!lastState) return;
+      window.open("https://api.whatsapp.com/send?text=" + encodeURIComponent(lastState.summary), "_blank", "noopener,noreferrer");
+    });
+  }
+
+  // Social sharing
+  function shareToPlatform(platform) {
+    var url = encodeURIComponent(window.location.href);
+    var title = encodeURIComponent(document.title + " - Calculate your exact age online easily:");
+    var shareUrl = "";
+    if (platform === "whatsapp") shareUrl = "https://api.whatsapp.com/send?text=" + title + "%20" + url;
+    else if (platform === "facebook") shareUrl = "https://www.facebook.com/sharer/sharer.php?u=" + url;
+    else if (platform === "twitter") shareUrl = "https://twitter.com/intent/tweet?text=" + title + "&url=" + url;
+    else if (platform === "telegram") shareUrl = "https://t.me/share/url?url=" + url + "&text=" + title;
+    else if (platform === "linkedin") shareUrl = "https://www.linkedin.com/sharing/share-offsite/?url=" + url;
+    if (shareUrl) window.open(shareUrl, "_blank", "noopener,noreferrer,width=600,height=450");
+  }
+
+  document.querySelectorAll(".share-btn[data-platform]").forEach(function(btn) {
+    btn.addEventListener("click", function(e) {
+      e.preventDefault();
+      shareToPlatform(btn.getAttribute("data-platform"));
+    });
+  });
+
+  var btnCopyPageLink = document.getElementById("btnCopyPageLink");
+  if (btnCopyPageLink) {
+    btnCopyPageLink.addEventListener("click", function() {
+      var orig = btnCopyPageLink.textContent;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(window.location.href).then(function() {
+          btnCopyPageLink.textContent = "Copied! ✓";
+          setTimeout(function() { btnCopyPageLink.textContent = orig; }, 1600);
+        }).catch(function() {});
+      }
+    });
+  }
+
+  var relatedWa = document.getElementById("relatedWhatsAppShare");
+  if (relatedWa) {
+    relatedWa.addEventListener("click", function(e) {
+      e.preventDefault();
+      var txt = encodeURIComponent("Check out this useful tool: " + document.title + " - " + window.location.href);
+      window.open("https://api.whatsapp.com/send?text=" + txt, "_blank", "noopener,noreferrer");
+    });
+  }
+
+  // Keyboard shortcut: '/' focuses DOB
+  document.addEventListener("keydown", function(e) {
+    var tag = (document.activeElement && document.activeElement.tagName || "").toLowerCase();
+    if (e.key === "/" && tag !== "input" && tag !== "textarea" && tag !== "select") {
+      e.preventDefault();
+      if (dobInput) dobInput.focus();
+    }
+  });
+
+  // Embed generator
+  var target = document.getElementById("auto-embed-generator");
+  if (target) {
+    var currentUrl = window.location.href.split("?")[0];
+    var domainUrl = window.location.origin;
+    var basePath = window.location.href.substring(0, window.location.href.lastIndexOf("/") + 1);
+    var brandName = "Age Calculator — Panchal Tools";
+    var embedSnippet =
+      '<div class="tool-embed-box" data-tool-url="' + currentUrl + '" data-height="540px" data-brand-name="' + brandName + '" data-brand-url="' + domainUrl + '"></div>\n' +
+      '<script src="' + basePath + 'iframe.js" defer><\/script>';
+
+    target.innerHTML =
+      '<div style="margin-top: 22px; padding: 14px; border: 1px dashed var(--control-border); border-radius: 8px; background: var(--surface-alt); text-align: left;">' +
+        '<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">' +
+          '<strong style="font-size: 13px; color: var(--body);">💻 Embed this tool on your website:</strong>' +
+          '<button type="button" id="autoCopyBtn" style="padding: 6px 12px; background: var(--primary); color: #fff; border: none; border-radius: 6px; cursor: pointer; font-size: 12px; font-weight: 600;">Copy Embed Code</button>' +
+        '</div>' +
+        '<textarea id="autoEmbedText" readonly style="width: 100%; height: 65px; font-size: 12px; font-family: monospace; padding: 8px; border: 1px solid var(--control-border); border-radius: 6px; resize: none; background: var(--surface); color: var(--muted);"></textarea>' +
+      '</div>';
+
+    var embedArea = document.getElementById("autoEmbedText");
+    if (embedArea) embedArea.value = embedSnippet;
+
+    var autoCopyBtn = document.getElementById("autoCopyBtn");
+    if (autoCopyBtn && embedArea) {
+      autoCopyBtn.addEventListener("click", function() {
+        try {
+          embedArea.select();
+          embedArea.setSelectionRange(0, 99999);
+        } catch (e) {}
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(embedArea.value).catch(function() {});
+        }
+        var orig = autoCopyBtn.textContent;
+        autoCopyBtn.textContent = "Copied! ✓";
+        autoCopyBtn.style.background = "#38a169";
+        setTimeout(function() {
+          autoCopyBtn.textContent = orig;
+          autoCopyBtn.style.background = "";
+        }, 1800);
+      });
+    }
+  }
+})();
 </script>
 
-<!-- Related Calculator & Utility Tools Section -->
-<div class="container" style="margin-top: 30px; margin-bottom: 30px;">
-  <div style="background: #ffffff; border: 1px solid #cbd5e1; border-radius: 12px; padding: 22px;">
-    <h3 style="font-size: 16px; font-weight: 700; margin-bottom: 14px; color: #0f172a;">
-      🔢 Related Calculator & Utility Tools:
-    </h3>
-    <div style="display: flex; flex-wrap: wrap; gap: 10px;">
-      <a href="word-counter.html" style="padding: 8px 14px; background: rgba(147, 51, 234, 0.08); color: #9333ea; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600;">📊 Word Counter</a>
-      <a href="percentage-calculator.html" style="padding: 8px 14px; background: rgba(147, 51, 234, 0.08); color: #9333ea; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600;">➗ Percentage Calculator</a>
-      <a href="loan-emi-calculator.html" style="padding: 8px 14px; background: rgba(147, 51, 234, 0.08); color: #9333ea; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600;">💳 EMI Calculator</a>
-      <a href="index.html" style="padding: 8px 14px; background: #9333ea; color: #ffffff; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600;">← All Tools</a> 
-      <a href="https://api.whatsapp.com/send?text=" onclick="this.href='https://api.whatsapp.com/send?text=' + encodeURIComponent('Check out this useful tool: ' + document.title + ' - ' + window.location.href);" target="_blank" style="padding: 8px 14px; background: #25D366; color: #ffffff; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600; display: inline-flex; align-items: center; gap: 6px;">💬 Share on WhatsApp</a>
-    </div>
-  </div>
-</div>
-
 <!-- All Pre-existing Scripts Preserved -->
-<script src="translator.js"></script>
-<script src="share-buttons.js"></script>
-<script src="schema.js"></script> 
+<script src="translator.js" defer></script>
+<script src="share-buttons.js" defer></script>
+<script src="schema.js" defer></script>
 <script src="tool-embed.js" defer></script>
 <script src="coffee.js" defer></script>
 <script src="trust-badge.js" defer></script>
 
-   
 </body>
 </html>
