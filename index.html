@@ -164,10 +164,11 @@
         }
 
         .brand-logo-svg {
-            width: 40px;
-            height: 40px;
+            width: 42px;
+            height: 42px;
             border-radius: 12px;
             flex-shrink: 0;
+            object-fit: cover;
             border: 1.5px solid rgba(251, 146, 60, 0.55);
             box-shadow: 0 6px 16px rgba(124, 45, 18, 0.18), 0 0 0 2px rgba(251, 146, 60, 0.14);
             transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
@@ -420,7 +421,7 @@
             transform: scale(1.06);
         }
 
-        /* Modern Category Folder Cards (Home Hub View) */
+        /* Compact & Aesthetic Category Folder Cards (Home Hub View) */
         .folders-section {
             margin-bottom: 20px;
             text-align: left;
@@ -430,7 +431,7 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 12px;
+            margin-bottom: 11px;
             padding: 0 2px;
         }
 
@@ -448,21 +449,23 @@
         .folder-grid {
             display: grid;
             grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 14px;
+            gap: 11px;
             width: 100%;
         }
 
         .folder-card {
             position: relative;
-            background: var(--card-bg);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border: 1.5px solid var(--border-color);
-            border-radius: 18px;
-            padding: 18px;
+            background:
+                radial-gradient(circle at 100% 0%, var(--folder-glow, rgba(251, 146, 60, 0.12)), transparent 62%),
+                var(--card-bg);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 13px 14px;
             cursor: pointer;
             box-shadow: var(--shadow);
-            transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease, border-color 0.24s ease;
+            transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, border-color 0.22s ease;
             display: flex;
             flex-direction: column;
             align-items: flex-start;
@@ -476,15 +479,16 @@
             content: '';
             position: absolute;
             top: 0;
-            left: 0;
-            right: 0;
-            height: 3px;
+            left: 12px;
+            right: 12px;
+            height: 2.5px;
+            border-radius: 0 0 999px 999px;
             background: var(--folder-accent, linear-gradient(90deg, #ea580c, #f43f5e));
-            opacity: 0.88;
+            opacity: 0.85;
         }
 
         .folder-card:hover {
-            transform: translateY(-3px);
+            transform: translateY(-2px);
             border-color: var(--accent-color);
             box-shadow: var(--shadow-hover);
         }
@@ -498,48 +502,69 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 12px;
+            margin-bottom: 8px;
             gap: 8px;
         }
 
         .folder-icon-box {
-            width: 46px;
-            height: 46px;
-            border-radius: 14px;
+            width: 36px;
+            height: 36px;
+            border-radius: 11px;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 23px;
+            font-size: 18px;
             background: var(--folder-icon-bg, rgba(234, 88, 12, 0.12));
             border: 1px solid var(--border-color);
             flex-shrink: 0;
         }
 
         .folder-count {
-            font-size: 11.5px;
+            font-size: 11px;
             font-weight: 800;
             background: var(--badge-bg);
             color: var(--accent-color);
             border: 1px solid var(--badge-border);
-            padding: 4px 10px;
+            padding: 3px 8px;
             border-radius: 999px;
             white-space: nowrap;
         }
 
         .folder-name {
-            font-size: 16px;
+            font-size: 14.5px;
             font-weight: 800;
             color: var(--text-primary);
-            margin-bottom: 5px;
+            margin-bottom: 3px;
             letter-spacing: -0.01em;
         }
 
         .folder-sub {
-            font-size: 12.5px;
+            font-size: 12px;
             color: var(--text-muted);
-            line-height: 1.45;
-            margin-bottom: 12px;
+            line-height: 1.38;
+            margin-bottom: 9px;
             flex-grow: 1;
+        }
+
+        .folder-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+            margin-bottom: 9px;
+        }
+
+        .folder-chip {
+            font-size: 10.5px;
+            font-weight: 700;
+            color: var(--text-secondary);
+            background: rgba(251, 146, 60, 0.08);
+            border: 1px solid var(--border-color);
+            padding: 2px 7px;
+            border-radius: 999px;
+        }
+
+        body.dark-mode .folder-chip {
+            background: rgba(255, 255, 255, 0.04);
         }
 
         .folder-cta {
@@ -547,11 +572,11 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            font-size: 12.5px;
+            font-size: 12px;
             font-weight: 700;
             color: var(--accent-color);
-            padding-top: 10px;
-            border-top: 1px solid var(--border-color);
+            padding-top: 7px;
+            border-top: 1px dashed var(--border-color);
         }
 
         /* Inside Folder View Header & Back Navigation */
@@ -855,26 +880,10 @@
 </script>
 
 <div class="container">
-    <!-- Modern Top Navbar with Gold-Accent Brand Logo -->
+    <!-- Modern Top Navbar with Uploaded Brand Logo -->
     <nav class="top-bar" aria-label="Primary Header">
         <a href="index.html" class="brand-wrap" id="brandHomeLink">
-            <svg class="brand-logo-svg" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                <defs>
-                    <linearGradient id="ptDarkBg" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse">
-                        <stop offset="0%" stop-color="#1c1917"/>
-                        <stop offset="100%" stop-color="#292524"/>
-                    </linearGradient>
-                    <linearGradient id="ptGoldGrad" x1="10" y1="8" x2="38" y2="40" gradientUnits="userSpaceOnUse">
-                        <stop offset="0%" stop-color="#fde047"/>
-                        <stop offset="55%" stop-color="#fb923c"/>
-                        <stop offset="100%" stop-color="#e11d48"/>
-                    </linearGradient>
-                </defs>
-                <rect width="48" height="48" rx="13" fill="url(#ptDarkBg)"/>
-                <circle cx="24" cy="24" r="16.5" stroke="url(#ptGoldGrad)" stroke-width="1.6"/>
-                <path d="M16 34V14H25.2C29.1 14 32 16.8 32 20.6C32 24.4 29.1 27.2 25.2 27.2H20.4V34H16ZM20.4 23.4H24.8C26.5 23.4 27.7 22.3 27.7 20.6C27.7 18.9 26.5 17.8 24.8 17.8H20.4V23.4Z" fill="url(#ptGoldGrad)"/>
-                <circle cx="34.5" cy="14.5" r="2.6" fill="#2dd4bf"/>
-            </svg>
+            <img src="https://panchaltools.com/all-tools/1794114249737.png" alt="Panchal Tools Logo" class="brand-logo-svg">
             <div class="brand-text-group">
                 <span class="brand-name">Panchal Tools</span>
                 <span class="brand-tag">Smart Web &amp; AI Suite</span>
@@ -914,91 +923,123 @@
         </div>
 
         <div class="folder-grid" id="folderGrid">
-            <button type="button" class="folder-card" data-category="ai" style="--folder-accent: linear-gradient(90deg, #6366f1, #8b5cf6); --folder-icon-bg: rgba(99, 102, 241, 0.12);">
+            <button type="button" class="folder-card" data-category="ai" style="--folder-accent: linear-gradient(90deg, #f97316, #ec4899); --folder-glow: rgba(249, 115, 22, 0.14); --folder-icon-bg: rgba(249, 115, 22, 0.12);">
                 <div class="folder-top">
                     <div class="folder-icon-box">🤖</div>
                     <span class="folder-count" data-count-for="ai">20 Tools</span>
                 </div>
                 <div class="folder-name">AI Tools Suite</div>
                 <div class="folder-sub">AI OCR, background &amp; face blur, upscaler, prompts, humanizer &amp; creator tools</div>
+                <div class="folder-chips">
+                    <span class="folder-chip">OCR</span>
+                    <span class="folder-chip">Upscaler</span>
+                    <span class="folder-chip">Humanizer</span>
+                </div>
                 <div class="folder-cta">
                     <span>Open Folder</span>
                     <span>→</span>
                 </div>
             </button>
 
-            <button type="button" class="folder-card" data-category="image" style="--folder-accent: linear-gradient(90deg, #ec4899, #f43f5e); --folder-icon-bg: rgba(236, 72, 153, 0.12);">
+            <button type="button" class="folder-card" data-category="image" style="--folder-accent: linear-gradient(90deg, #ec4899, #fb923c); --folder-glow: rgba(236, 72, 153, 0.13); --folder-icon-bg: rgba(236, 72, 153, 0.12);">
                 <div class="folder-top">
                     <div class="folder-icon-box">🖼️</div>
                     <span class="folder-count" data-count-for="image">6 Tools</span>
                 </div>
                 <div class="folder-name">Image &amp; Design Suite</div>
                 <div class="folder-sub">Image resizer, QR code generator, SVG to PNG, EXIF remover &amp; color/CSS tools</div>
+                <div class="folder-chips">
+                    <span class="folder-chip">Resizer</span>
+                    <span class="folder-chip">QR Code</span>
+                    <span class="folder-chip">SVG→PNG</span>
+                </div>
                 <div class="folder-cta">
                     <span>Open Folder</span>
                     <span>→</span>
                 </div>
             </button>
 
-            <button type="button" class="folder-card" data-category="developer" style="--folder-accent: linear-gradient(90deg, #0ea5e9, #2563eb); --folder-icon-bg: rgba(14, 165, 233, 0.12);">
+            <button type="button" class="folder-card" data-category="developer" style="--folder-accent: linear-gradient(90deg, #ea580c, #eab308); --folder-glow: rgba(234, 88, 12, 0.13); --folder-icon-bg: rgba(234, 88, 12, 0.12);">
                 <div class="folder-top">
                     <div class="folder-icon-box">🛠️</div>
                     <span class="folder-count" data-count-for="developer">7 Tools</span>
                 </div>
                 <div class="folder-name">Developer &amp; Security</div>
                 <div class="folder-sub">JSON formatter, Base64, Regex tester, Hash, Diff checker &amp; password generator</div>
+                <div class="folder-chips">
+                    <span class="folder-chip">JSON</span>
+                    <span class="folder-chip">Base64</span>
+                    <span class="folder-chip">Regex</span>
+                </div>
                 <div class="folder-cta">
                     <span>Open Folder</span>
                     <span>→</span>
                 </div>
             </button>
 
-            <button type="button" class="folder-card" data-category="text" style="--folder-accent: linear-gradient(90deg, #f59e0b, #ea580c); --folder-icon-bg: rgba(245, 158, 11, 0.12);">
+            <button type="button" class="folder-card" data-category="text" style="--folder-accent: linear-gradient(90deg, #f59e0b, #e11d48); --folder-glow: rgba(245, 158, 11, 0.13); --folder-icon-bg: rgba(245, 158, 11, 0.12);">
                 <div class="folder-top">
                     <div class="folder-icon-box">📝</div>
                     <span class="folder-count" data-count-for="text">5 Tools</span>
                 </div>
                 <div class="folder-name">Text &amp; Prompt Suite</div>
                 <div class="folder-sub">Word counter, case converter, voice typing, stylish fonts &amp; prompt enhancer</div>
+                <div class="folder-chips">
+                    <span class="folder-chip">Word Count</span>
+                    <span class="folder-chip">Voice</span>
+                    <span class="folder-chip">Prompts</span>
+                </div>
                 <div class="folder-cta">
                     <span>Open Folder</span>
                     <span>→</span>
                 </div>
             </button>
 
-            <button type="button" class="folder-card" data-category="calculator" style="--folder-accent: linear-gradient(90deg, #10b981, #059669); --folder-icon-bg: rgba(16, 185, 129, 0.12);">
+            <button type="button" class="folder-card" data-category="calculator" style="--folder-accent: linear-gradient(90deg, #14b8a6, #f97316); --folder-glow: rgba(20, 184, 166, 0.12); --folder-icon-bg: rgba(20, 184, 166, 0.12);">
                 <div class="folder-top">
                     <div class="folder-icon-box">📊</div>
                     <span class="folder-count" data-count-for="calculator">4 Tools</span>
                 </div>
                 <div class="folder-name">Calculators Suite</div>
                 <div class="folder-sub">SIP mutual fund calculator, age calculator, days/date &amp; unit converter</div>
+                <div class="folder-chips">
+                    <span class="folder-chip">SIP</span>
+                    <span class="folder-chip">Age</span>
+                    <span class="folder-chip">Units</span>
+                </div>
                 <div class="folder-cta">
                     <span>Open Folder</span>
                     <span>→</span>
                 </div>
             </button>
 
-            <button type="button" class="folder-card" data-category="all" style="--folder-accent: linear-gradient(90deg, #f97316, #10b981); --folder-icon-bg: rgba(249, 115, 22, 0.12);">
+            <button type="button" class="folder-card" data-category="all" style="--folder-accent: linear-gradient(90deg, #e11d48, #fb923c); --folder-glow: rgba(225, 29, 72, 0.12); --folder-icon-bg: rgba(225, 29, 72, 0.11);">
                 <div class="folder-top">
                     <div class="folder-icon-box">🚀</div>
                     <span class="folder-count" id="allFolderCount">42 Tools</span>
                 </div>
                 <div class="folder-name">Browse All Tools</div>
                 <div class="folder-sub">View every single utility and AI tool together in one complete list</div>
+                <div class="folder-chips">
+                    <span class="folder-chip">Full Directory</span>
+                    <span class="folder-chip">Instant</span>
+                </div>
                 <div class="folder-cta">
                     <span>View All</span>
                     <span>→</span>
                 </div>
             </button>
 
-            <button type="button" class="folder-card" data-category="ru" style="--folder-accent: linear-gradient(90deg, #0284c7, #ef4444); --folder-icon-bg: rgba(2, 132, 199, 0.12);">
+            <button type="button" class="folder-card" data-category="ru" style="--folder-accent: linear-gradient(90deg, #fb7185, #f59e0b); --folder-glow: rgba(251, 113, 133, 0.12); --folder-icon-bg: rgba(251, 113, 133, 0.11);">
                 <div class="folder-top">
                     <div class="folder-icon-box">🇷🇺</div>
                     <span class="folder-count" data-count-for="ru">1 Tool</span>
                 </div>
                 <div class="folder-name">Russian Web Tools</div>
                 <div class="folder-sub">Онлайн-инструменты на русском языке (Калькулятор возраста и др.)</div>
+                <div class="folder-chips">
+                    <span class="folder-chip">RU Locale</span>
+                </div>
                 <div class="folder-cta">
                     <span>Open Folder</span>
                     <span>→</span>
