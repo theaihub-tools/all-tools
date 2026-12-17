@@ -1,111 +1,1226 @@
 <!DOCTYPE html>
-<html lang="hi">
+<html lang="en" data-theme="light">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>About Us - The AI Hub Tools</title>
+    <meta name="theme-color" id="themeColorMeta" content="#007bff">
+    <title>About Us - Panchal Tools</title>
+    <meta name="description" content="Learn about Panchal Tools—50+ fast, privacy-first, client-side browser utilities for developers, creators, students, and everyday workflows.">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <meta name="author" content="Panchal Tools">
+    <link rel="canonical" href="https://panchaltools.com/all-tools/about.html">
+    <link rel="icon" href="favicon.ico" sizes="any">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="About Us - Panchal Tools">
+    <meta property="og:description" content="Explore Panchal Tools: 50+ browser-based developer, design, AI, and productivity utilities built for speed and privacy.">
+    <meta property="og:url" content="https://panchaltools.com/all-tools/about.html">
+    <meta property="og:site_name" content="Panchal Tools">
+    <meta property="og:image" content="https://panchaltools.com/all-tools/og-image.png">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="About Us - Panchal Tools">
+    <meta name="twitter:description" content="Explore Panchal Tools: 50+ browser-based developer, design, AI, and productivity utilities built for speed and privacy.">
+    <meta name="twitter:image" content="https://panchaltools.com/all-tools/og-image.png">
+
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "name": "Panchal Tools",
+          "url": "https://panchaltools.com/",
+          "email": "dikshitpanchal0464@gmail.com"
+        },
+        {
+          "@type": "AboutPage",
+          "name": "About Us - Panchal Tools",
+          "url": "https://panchaltools.com/all-tools/about.html",
+          "inLanguage": "en",
+          "dateModified": "2026-12-17",
+          "isPartOf": {
+            "@type": "WebSite",
+            "name": "Panchal Tools",
+            "url": "https://panchaltools.com/"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Panchal Tools",
+              "item": "https://panchaltools.com/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "All Tools",
+              "item": "https://panchaltools.com/all-tools/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "About Us",
+              "item": "https://panchaltools.com/all-tools/about.html"
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+
     <style>
+        :root {
+            --bg: #f4f6f9;
+            --surface: #ffffff;
+            --surface-alt: #f8fafc;
+            --chip-bg: #f1f5f9;
+            --chip-hover: #e0f2fe;
+            --chip-hover-ink: #0369a1;
+            --ink: #0f172a;
+            --body: #334155;
+            --muted: #64748b;
+            --border: #e2e8f0;
+            --control-border: #cbd5e1;
+            --primary: #007bff;
+            --primary-dark: #0056b3;
+            --accent-bg: #eff6ff;
+            --accent-border: #bfdbfe;
+            --accent-ink: #1e3a8a;
+            --success-bg: #f0fdf4;
+            --success-border: #bbf7d0;
+            --success-ink: #166534;
+            --shadow: 0 6px 20px rgba(15, 23, 42, 0.05);
+        }
+        [data-theme="dark"] {
+            --bg: #0b1120;
+            --surface: #111827;
+            --surface-alt: #1e293b;
+            --chip-bg: #1e293b;
+            --chip-hover: #172554;
+            --chip-hover-ink: #93c5fd;
+            --ink: #f8fafc;
+            --body: #cbd5e1;
+            --muted: #94a3b8;
+            --border: #334155;
+            --control-border: #475569;
+            --primary: #3b82f6;
+            --primary-dark: #2563eb;
+            --accent-bg: #172554;
+            --accent-border: #1d4ed8;
+            --accent-ink: #dbeafe;
+            --success-bg: #052e16;
+            --success-border: #166534;
+            --success-ink: #86efac;
+            --shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+        }
         * {
             box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+        }
+        :focus-visible {
+            outline: 2px solid var(--primary);
+            outline-offset: 2px;
+        }
+        html {
+            scroll-behavior: smooth;
         }
         body {
-            background-color: #f8fafc;
-            color: #334155;
-            line-height: 1.8;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+            line-height: 1.7;
+            margin: 0;
             padding: 20px;
+            background-color: var(--bg);
+            color: var(--body);
+            transition: background-color 0.2s ease, color 0.2s ease;
+        }
+        .svg-icon {
+            width: 15px;
+            height: 15px;
+            flex: 0 0 auto;
+            vertical-align: -2px;
+        }
+        .skip-link {
+            position: absolute;
+            left: -9999px;
+            top: auto;
+            width: 1px;
+            height: 1px;
+            overflow: hidden;
+            z-index: 1000;
+        }
+        .skip-link:focus {
+            position: fixed;
+            left: 16px;
+            top: 16px;
+            width: auto;
+            height: auto;
+            padding: 8px 14px;
+            background: var(--ink);
+            color: var(--surface);
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 600;
+            text-decoration: none;
+        }
+        .top-bar {
+            max-width: 900px;
+            margin: 0 auto 16px auto;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 12px 18px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+        }
+        .brand-link {
+            font-weight: 700;
+            font-size: 16px;
+            color: var(--ink);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .pro-badge {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            background: linear-gradient(135deg, #0f172a, #1d4ed8);
+            color: #ffffff;
+            padding: 2px 8px;
+            border-radius: 999px;
+        }
+        .top-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+        .nav-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 600;
+            text-decoration: none;
+            background: var(--chip-bg);
+            color: var(--ink);
+            border: 1px solid var(--control-border);
+            cursor: pointer;
+            transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+        }
+        .nav-pill.primary {
+            background: var(--primary);
+            color: #ffffff;
+            border-color: var(--primary);
+        }
+        .nav-pill:hover {
+            opacity: 0.95;
+            transform: translateY(-1px);
+            text-decoration: none;
         }
         .container {
-            max-width: 800px;
-            margin: 40px auto;
-            background: #ffffff;
-            padding: 35px;
-            border-radius: 12px;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            max-width: 900px;
+            margin: 0 auto;
+            background: var(--surface);
+            padding: 34px;
+            border-radius: 14px;
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
         }
-        h1 {
-            color: #0f172a;
-            font-size: 28px;
-            margin-bottom: 20px;
-            border-bottom: 2px solid #e2e8f0;
+        .hero-banner {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 60%, #172554 100%);
+            color: #ffffff;
+            border-radius: 12px;
+            padding: 26px 28px;
+            margin-bottom: 22px;
+        }
+        .hero-meta-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-top: 14px;
+            padding-top: 12px;
+            border-top: 1px solid rgba(255, 255, 255, 0.14);
+            font-size: 12.5px;
+            color: #cbd5e1;
+        }
+        .status-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(22, 163, 74, 0.2);
+            color: #bbf7d0;
+            border: 1px solid rgba(74, 222, 128, 0.35);
+            padding: 3px 10px;
+            border-radius: 999px;
+            font-weight: 600;
+            font-size: 12px;
+        }
+        .copy-link-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(255, 255, 255, 0.12);
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            border-radius: 6px;
+            padding: 4px 10px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.15s ease;
+        }
+        .copy-link-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+        .hero-banner h1 {
+            color: #ffffff;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.16);
             padding-bottom: 12px;
+            margin: 0 0 12px 0;
+            font-size: 28px;
+        }
+        .hero-banner p {
+            color: #e2e8f0;
+            margin: 0;
+            font-size: 15.5px;
         }
         h2 {
-            color: #1e293b;
-            font-size: 20px;
-            margin-top: 25px;
+            color: var(--ink);
+            margin-top: 26px;
             margin-bottom: 10px;
+            font-size: 19px;
+            scroll-margin-top: 16px;
         }
         p {
-            margin-bottom: 15px;
+            margin: 10px 0;
+        }
+        a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 12px;
+            margin: 18px 0 24px 0;
+        }
+        .metric-card {
+            background: var(--surface-alt);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 14px 16px;
+            transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+        }
+        .metric-card:hover {
+            transform: translateY(-2px);
+            border-color: var(--primary);
+            box-shadow: 0 6px 16px rgba(15, 23, 42, 0.08);
+        }
+        .metric-card strong {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            font-size: 17px;
+            color: var(--ink);
+            margin-bottom: 3px;
+        }
+        .metric-card span {
+            font-size: 12.5px;
+            color: var(--muted);
+        }
+        .creator-card {
+            background: var(--surface-alt);
+            border: 1px solid var(--border);
+            border-left: 4px solid var(--primary);
+            border-radius: 10px;
+            padding: 16px 18px;
+            margin: 18px 0;
+        }
+        .creator-card h3 {
+            margin: 0 0 6px 0;
             font-size: 16px;
+            color: var(--ink);
         }
-        ul {
-            margin-left: 20px;
-            margin-bottom: 15px;
+        .creator-card p {
+            margin: 0;
+            font-size: 14px;
+            color: var(--body);
         }
-        li {
+        .intel-panel {
+            background: var(--surface-alt);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 18px;
+            margin: 22px 0;
+        }
+        .tab-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 14px;
+        }
+        .tab-btn {
+            border: 1px solid var(--control-border);
+            background: var(--surface);
+            color: var(--ink);
+            padding: 7px 14px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+        }
+        .tab-btn[aria-selected="true"] {
+            background: var(--primary);
+            color: #ffffff;
+            border-color: var(--primary);
+        }
+        .tab-panel {
+            display: none;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 16px;
+            font-size: 14.5px;
+        }
+        .tab-panel.active {
+            display: block;
+        }
+        .search-box-wrap {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+            margin: 14px 0 18px 0;
+        }
+        .search-input-group {
+            position: relative;
+            flex: 1 1 240px;
+            display: flex;
+            align-items: center;
+        }
+        .tool-search-input {
+            width: 100%;
+            padding: 10px 72px 10px 14px;
+            border-radius: 8px;
+            border: 1px solid var(--control-border);
+            font-size: 14px;
+            color: var(--ink);
+            background: var(--surface);
+        }
+        .kbd-hint {
+            position: absolute;
+            right: 10px;
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--muted);
+            background: var(--chip-bg);
+            border: 1px solid var(--control-border);
+            border-radius: 4px;
+            padding: 2px 6px;
+            pointer-events: none;
+        }
+        .filter-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+        .filter-pill {
+            padding: 6px 12px;
+            border-radius: 999px;
+            border: 1px solid var(--control-border);
+            background: var(--surface-alt);
+            color: var(--ink);
+            font-size: 12.5px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.15s ease, color 0.15s ease;
+        }
+        .filter-pill.active {
+            background: var(--ink);
+            color: var(--surface);
+            border-color: var(--ink);
+        }
+        .category-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 12px;
+            margin: 14px 0 14px 0;
+        }
+        .cat-card {
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 14px 16px;
+            background: var(--surface);
+            cursor: pointer;
+            transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+        }
+        .cat-card:hover,
+        .cat-card.selected {
+            transform: translateY(-2px);
+            border-color: var(--primary);
+            box-shadow: 0 6px 16px rgba(0, 123, 255, 0.12);
+        }
+        .cat-card.hidden {
+            display: none;
+        }
+        .cat-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 8px;
+            margin-bottom: 6px;
+        }
+        .cat-card h3 {
+            margin: 0;
+            font-size: 15.5px;
+            color: var(--ink);
+        }
+        .tag-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+            margin-top: 10px;
+        }
+        .mode-badge {
+            font-size: 11px;
+            font-weight: 600;
+            padding: 2px 8px;
+            border-radius: 999px;
+            background: var(--success-bg);
+            color: var(--success-ink);
+            border: 1px solid var(--success-border);
+        }
+        .mode-badge.ai {
+            background: var(--accent-bg);
+            color: var(--accent-ink);
+            border: 1px solid var(--accent-border);
+        }
+        .mode-badge.fresh {
+            background: #fef9c3;
+            color: #854d0e;
+            border: 1px solid #fde047;
+        }
+        [data-theme="dark"] .mode-badge.fresh {
+            background: #422006;
+            color: #fde047;
+            border-color: #854d0e;
+        }
+        .cat-card p {
+            margin: 0;
+            font-size: 13.5px;
+            color: var(--body);
+        }
+        .empty-state {
+            display: none;
+            text-align: center;
+            padding: 18px;
+            border: 1px dashed var(--control-border);
+            border-radius: 10px;
+            background: var(--surface-alt);
+            color: var(--muted);
+            font-size: 14px;
+            margin-bottom: 14px;
+        }
+        .preview-drawer {
+            background: var(--surface-alt);
+            border: 1px solid var(--accent-border);
+            border-radius: 10px;
+            padding: 14px 16px;
+            margin-bottom: 20px;
+            display: none;
+        }
+        .preview-drawer.active {
+            display: block;
+        }
+        .preview-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 6px;
+        }
+        .preview-drawer h4 {
+            margin: 0;
+            font-size: 14.5px;
+            color: var(--ink);
+        }
+        .close-preview-btn {
+            background: transparent;
+            border: 1px solid var(--control-border);
+            color: var(--muted);
+            border-radius: 6px;
+            padding: 2px 8px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .close-preview-btn:hover {
+            color: var(--ink);
+            border-color: var(--ink);
+        }
+        .preview-drawer p {
+            margin: 0 0 10px 0;
+            font-size: 13.5px;
+            color: var(--body);
+        }
+        .faq-list {
+            display: grid;
+            gap: 10px;
+            margin: 14px 0 18px 0;
+        }
+        .faq-item {
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            background: var(--surface-alt);
+            padding: 12px 16px;
+        }
+        .faq-item summary {
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--ink);
+            font-size: 14.5px;
+        }
+        .faq-item p {
+            margin: 8px 0 0 0;
+            font-size: 14px;
+            color: var(--body);
+        }
+        .notice-box {
+            margin-top: 22px;
+            padding: 16px 18px;
+            background: var(--accent-bg);
+            border: 1px solid var(--accent-border);
+            border-radius: 10px;
+            font-size: 14px;
+            color: var(--accent-ink);
+        }
+        .back-to-top-wrap {
+            margin-top: 18px;
+            text-align: right;
+        }
+        .back-to-top {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 12.5px;
+            font-weight: 600;
+            color: var(--muted);
+            text-decoration: none;
+        }
+        .back-to-top:hover {
+            color: var(--primary);
+        }
+        .popular-tools-box {
+            max-width: 900px;
+            margin: 20px auto 0 auto;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+        }
+        .popular-tools-box h3 {
+            margin: 0 0 14px 0;
+            font-size: 17px;
+            color: var(--ink);
+        }
+        .cat-group {
+            margin-bottom: 14px;
+        }
+        .cat-label {
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            color: var(--muted);
             margin-bottom: 8px;
         }
-        .back-link {
-            display: inline-block;
-            margin-top: 25px;
-            color: #2563eb;
-            text-decoration: none;
-            font-weight: 600;
+        .tools-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
         }
-        .back-link:hover {
+        .tool-chip {
+            padding: 7px 13px;
+            border-radius: 7px;
+            background: var(--chip-bg);
+            border: 1px solid var(--control-border);
+            color: var(--ink);
+            font-size: 13px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+        }
+        .tool-chip:hover {
+            background: var(--chip-hover);
+            border-color: var(--primary);
+            color: var(--chip-hover-ink);
+            transform: translateY(-1px);
+            text-decoration: none;
+        }
+        .cta-all-tools {
+            display: inline-block;
+            margin-top: 8px;
+            padding: 10px 18px;
+            border-radius: 8px;
+            background: var(--primary);
+            color: #ffffff;
+            font-size: 14px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: background 0.15s ease, transform 0.15s ease;
+        }
+        .cta-all-tools:hover {
+            background: var(--primary-dark);
+            transform: translateY(-1px);
+            text-decoration: none;
+        }
+        .site-footer {
+            max-width: 900px;
+            margin: 20px auto 0 auto;
+            text-align: center;
+            padding: 24px 15px;
+            background-color: var(--surface);
+            font-size: 14px;
+            line-height: 1.8;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+        }
+        .site-footer .footer-copy {
+            margin: 0 0 10px 0;
+            color: var(--muted);
+        }
+        .site-footer .footer-links {
+            margin: 0;
+        }
+        .site-footer .footer-links a {
+            color: var(--primary);
+            text-decoration: none;
+            margin: 0 8px;
+        }
+        .site-footer .footer-links a:hover {
             text-decoration: underline;
+        }
+        @media (max-width: 600px) {
+            body { padding: 12px; }
+            .container { padding: 20px; }
+            .hero-banner { padding: 20px; }
+            .hero-banner h1 { font-size: 24px; }
+        }
+        @media print {
+            body {
+                background: #ffffff;
+                color: #000000;
+                padding: 0;
+                font-size: 12pt;
+            }
+            .skip-link,
+            .top-bar,
+            .copy-link-btn,
+            .search-box-wrap,
+            .preview-drawer,
+            .back-to-top-wrap,
+            .popular-tools-box {
+                display: none !important;
+            }
+            .container,
+            .site-footer {
+                box-shadow: none;
+                border: none;
+                max-width: 100%;
+                padding: 12px 0;
+            }
+            .hero-banner {
+                background: #0f172a;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            a {
+                color: #000000;
+                text-decoration: underline;
+            }
         }
     </style>
 </head>
-<body>
+<body id="top">
+<a href="#main-content" class="skip-link">Skip to main content</a>
 
-    <div class="container">
-        <h1>हमारे बारे में (About Us)</h1>
-        
-        <p><strong>The AI Hub Tools</strong> पर आपका स्वागत है — यह प्लेटफ़ॉर्म यूज़र्स के लिए सुरक्षित, तेज़ और उपयोगी ऑनलाइन वेब यूटिलिटी टूल्स उपलब्ध कराने के उद्देश्य से विकसित किया गया है।</p>
-        
-        <p>हमारा उद्देश्य छात्रों, डेवलपर्स, कंटेंट क्रिएटर्स और सामान्य इंटरनेट यूज़र्स के दैनिक डिजिटल कार्यों को आसान बनाना है। यहाँ उपलब्ध सभी टूल्स बिना किसी रजिस्ट्रेशन, लॉगिन या सब्सक्रिप्शन शुल्क के पूरी तरह मुफ़्त उपलब्ध हैं।</p>
+<div class="top-bar">
+    <a href="index.html" class="brand-link">Panchal Tools <span class="pro-badge">Pro Suite</span></a>
+    <div class="top-actions">
+        <a href="index.html" class="nav-pill primary">← All Tools</a>
+        <a href="contact.html" class="nav-pill">Contact</a>
+        <button type="button" class="nav-pill" id="themeToggle" aria-label="Toggle dark or light theme" aria-pressed="false">
+            <svg class="svg-icon" id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+            <span id="themeLabel">Dark</span>
+        </button>
+    </div>
+</div>
 
-        <h2>हमारा विज़न (Our Mission)</h2>
-        <p>दैनिक डिजिटल कार्यों (जैसे इमेज रीसाइज़ करना, शब्दों की गिनती करना, केस बदलना या पासवर्ड बनाना) के लिए अलग-अलग भारी सॉफ़्टवेयर डाउनलोड करने की आवश्यकता नहीं होनी चाहिए। हमने इस वेबसाइट को आधुनिक वेब मानकों के अनुसार हल्का और रिस्पॉन्सिव बनाया है ताकि यह डेस्कटॉप और स्मार्टफोन दोनों पर तुरंत लोड होकर कार्य कर सके।</p>
+<main id="main-content" class="container">
+    <div class="hero-banner">
+        <h1>About Panchal Tools</h1>
+        <p>Welcome to <strong>Panchal Tools</strong>—a fast, privacy-first suite of <strong>50+ browser-based utilities</strong> engineered for developers, creators, students, and everyday digital workflows without forced signups or bloated software.</p>
+        <div class="hero-meta-row">
+            <span><span class="status-pill">● Active Suite</span> Last updated: <strong>December 17, 2026</strong></span>
+            <button type="button" class="copy-link-btn" id="copyPageLink">
+                <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                </svg>
+                <span id="copyLinkText">Copy page link</span>
+            </button>
+        </div>
+    </div>
 
-        <h2>उपलब्ध टूल्स एवं श्रेणियाँ</h2>
-        <p>The AI Hub Tools प्लेटफ़ॉर्म पर मुख्य रूप से निम्नलिखित सुविधाएँ दी जा रही हैं:</p>
-        <ul>
-            <li><strong>इमेज एवं मीडिया टूल्स:</strong> इमेज रीसाइज़र, फॉर्मेट कनवर्टर, SVG से PNG कनवर्टर और कलर पैलेट जेनरेटर।</li>
-            <li><strong>टेक्स्ट एवं कंटेंट टूल्स:</strong> वर्ड व कैरेक्टर काउंटर, केस कनवर्टर, स्टाइलिश फ़ॉन्ट जेनरेटर और वॉइस टाइपिंग (स्पीच-टू-टेक्स्ट)।</li>
-            <li><strong>कैलकुलेटर एवं दैनिक यूटिलिटीज़:</strong> सटीक आयु कैलकुलेटर (Age Calculator), दिनों की गणना (Days Calculator), यूनिट कनवर्टर और तुरंत क्यूआर कोड जनरेटर।</li>
-            <li><strong>सुरक्षा यूटिलिटी:</strong> जटिल और सुरक्षित रैंडम पासवर्ड जनरेटर।</li>
-        </ul>
+    <div class="metrics-grid">
+        <div class="metric-card">
+            <strong>
+                <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+                </svg>
+                50+ Utilities
+            </strong>
+            <span>Developer, AI, image, text &amp; calculators</span>
+        </div>
+        <div class="metric-card">
+            <strong>
+                <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                    <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                </svg>
+                Client-Side First
+            </strong>
+            <span>Local browser execution for core tasks</span>
+        </div>
+        <div class="metric-card">
+            <strong>
+                <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+                No Forced Popups
+            </strong>
+            <span>Zero forced account walls or signups</span>
+        </div>
+        <div class="metric-card">
+            <strong>
+                <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <polyline points="12 6 12 12 16 14"></polyline>
+                </svg>
+                Lightweight Stack
+            </strong>
+            <span>Clean HTML5, CSS3 &amp; browser JS</span>
+        </div>
+    </div>
 
-        <h2>यूज़र प्राइवेसी और डेटा सुरक्षा</h2>
-        <p>हम यूज़र प्राइवेसी को सर्वोच्च प्राथमिकता देते हैं। हमारी साइट के अधिकांश टूल्स क्लाइंट-साइड (ब्राउज़र आधारित) जावास्क्रिप्ट पर कार्य करते हैं। इसका अर्थ यह है कि आपकी फ़ाइलें, इमेज, टेक्स्ट या व्यक्तिगत जानकारी किसी बाहरी सर्वर पर अपलोड या स्टोर नहीं होती। संपूर्ण प्रोसेसिंग आपके अपने डिवाइस के ब्राउज़र में ही संपन्न होती है।</p>
+    <div class="creator-card" aria-labelledby="creator-heading">
+        <h3 id="creator-heading">Who Builds Panchal Tools</h3>
+        <p>Panchal Tools is independently built and maintained by <strong>Dikshit Panchal</strong> with a focus on practical, fast, zero-bloat web utilities for daily work. Built using lightweight, standard web technologies (HTML5, CSS3, and client-side JavaScript), the suite is designed to load quickly across mobile and desktop browsers while avoiding unnecessary heavy frameworks.</p>
+    </div>
 
-        <h2>नियमित सुधार और सटीकता</h2>
-        <p>हम अपने टूल्स की कार्यक्षमता, गति और परिणामों की शुद्धता बनाए रखने के लिए लगातार कोड और कार्यप्रणाली की समीक्षा करते हैं, ताकि यूज़र्स को हमेशा एक सहज और त्रुटिरहित अनुभव प्राप्त हो सके।</p>
+    <div class="intel-panel" role="region" aria-label="Platform Highlights">
+        <div class="tab-bar" role="tablist">
+            <button type="button" class="tab-btn" role="tab" id="btn-mission" aria-controls="tab-mission" aria-selected="true" data-tab="tab-mission">Our Mission</button>
+            <button type="button" class="tab-btn" role="tab" id="btn-privacy" aria-controls="tab-privacy" aria-selected="false" data-tab="tab-privacy">Privacy &amp; Speed</button>
+            <button type="button" class="tab-btn" role="tab" id="btn-terms" aria-controls="tab-terms" aria-selected="false" data-tab="tab-terms">Terms &amp; Trust</button>
+        </div>
+        <div id="tab-mission" class="tab-panel active" role="tabpanel" aria-labelledby="btn-mission">
+            Everyday digital tasks—such as resizing images, formatting JSON, testing regex, generating prompts, or calculating dates—should not require heavy downloads, forced popups, or paywalls. Panchal Tools delivers a clean workspace designed for quick execution on mobile and desktop.
+        </div>
+        <div id="tab-privacy" class="tab-panel" role="tabpanel" aria-labelledby="btn-privacy">
+            Core utilities run locally inside your browser so your inputs stay on your device, while AI-assisted or external features may involve external requests or advertising/analytics services. See our <a href="privacy-policy.html">Privacy Policy</a> and <a href="terms.html">Terms &amp; Conditions</a> for full details.
+        </div>
+        <div id="tab-terms" class="tab-panel" role="tabpanel" aria-labelledby="btn-terms">
+            All tools are provided "as-is" and "as-available". Always double-check important outputs—especially from automated or AI utilities—and treat results as general utility aids rather than legal, financial, tax, investment, or medical advice.
+        </div>
+    </div>
 
-        <h2>संपर्क सूत्र</h2>
-        <p>यदि आपके पास प्लेटफ़ॉर्म को बेहतर बनाने के लिए कोई सुझाव है, किसी नए टूल को जोड़ने का अनुरोध है, या किसी तकनीकी समस्या की शिकायत करनी है, तो आप बेझिझक हमारे <strong>Contact Us</strong> पेज के माध्यम से संपर्क कर सकते हैं।</p>
+    <section aria-labelledby="sec-vision">
+        <h2 id="sec-vision">Our Mission and Vision</h2>
+        <p>Panchal Tools is built to remove everyday friction in digital tasks. Instead of heavy desktop installers or account walls, you can open a utility directly in your browser and get started right away.</p>
+        <p>We reserve the right to modify, suspend, or discontinue any tool or feature at any time without notice, and to restrict access from automated scrapers or abusive usage.</p>
+    </section>
 
-        <a href="index.html" class="back-link">&larr; मुख्य पृष्ठ (Home) पर वापस जाएँ</a>
-        <footer style="text-align: center; padding: 25px 15px; border-top: 1px solid #e0e0e0; margin-top: 50px; background-color: #f8f9fa; font-family: Arial, sans-serif; font-size: 14px; line-height: 1.8;">
-    <p style="margin: 0 0 10px 0; color: #555;">
-        &copy; 2026 <strong>The AI Hub Tools</strong>. All rights reserved.
+    <section aria-labelledby="sec-categories">
+        <h2 id="sec-categories">Tools &amp; Categories (50+ Utilities)</h2>
+        <p>Filter or search below—click any card (or use <kbd>↑</kbd>/<kbd>↓</kbd> and <kbd>Enter</kbd>) to preview quick tool links:</p>
+
+        <div class="search-box-wrap">
+            <div class="search-input-group">
+                <input type="search" id="categorySearch" class="tool-search-input" placeholder="Filter categories or tools (e.g., JSON, AI, QR, Image, Regex)..." aria-label="Filter tool categories">
+                <span class="kbd-hint">/ to search</span>
+            </div>
+            <div class="filter-pills" role="group" aria-label="Category filter">
+                <button type="button" class="filter-pill active" data-filter="all">All</button>
+                <button type="button" class="filter-pill" data-filter="dev">Developer</button>
+                <button type="button" class="filter-pill" data-filter="ai">AI &amp; Content</button>
+                <button type="button" class="filter-pill" data-filter="media">Image &amp; Design</button>
+                <button type="button" class="filter-pill" data-filter="calc">Calculators &amp; Security</button>
+            </div>
+        </div>
+
+        <div class="category-list" id="categoryGrid">
+            <div class="cat-card" role="button" tabindex="0" data-group="dev" data-title="Developer Utilities" data-desc="Format, compare, validate, and encode code right in your browser with instant output." data-links="JSON Formatter|json-formatter.html,Diff Checker Pro|diff-checker.html,Regex Tester|regex-tester.html">
+                <div class="cat-card-header">
+                    <h3>Developer Utilities</h3>
+                    <span class="mode-badge fresh">Updated</span>
+                </div>
+                <p>JSON Formatter, Diff Checker Pro, Regex Tester, Base64 &amp; URL encoders, hash generators, and code helpers.</p>
+                <div class="tag-row">
+                    <span class="mode-badge">Local Browser</span>
+                </div>
+            </div>
+            <div class="cat-card" role="button" tabindex="0" data-group="ai" data-title="AI &amp; Content Tools" data-desc="Streamline content creation, prompt engineering, text analysis, and creator workflows." data-links="AI Tools Collection|ai-tools/,Prompt Generator|prompt-generator.html">
+                <div class="cat-card-header">
+                    <h3>AI &amp; Content Tools</h3>
+                    <span class="mode-badge fresh">New</span>
+                </div>
+                <p>Prompt Generator, AI workflow helpers, text &amp; case counters, speech-to-text, and creator productivity tools.</p>
+                <div class="tag-row">
+                    <span class="mode-badge ai">AI / Smart</span>
+                    <span class="mode-badge">Browser-First</span>
+                </div>
+            </div>
+            <div class="cat-card" role="button" tabindex="0" data-group="media" data-title="Image &amp; Design Tools" data-desc="Resize, convert, and clean up images directly on your device without uploading files." data-links="SVG to PNG Converter|svg-to-png.html,Image Resizer|resizer.html,QR Generator|qr-generator.html">
+                <div class="cat-card-header">
+                    <h3>Image &amp; Design Tools</h3>
+                </div>
+                <p>Image Resizer, Bulk Image Resizer, SVG to PNG Converter, format converters, EXIF cleanup, and color palettes.</p>
+                <div class="tag-row">
+                    <span class="mode-badge">Local Browser</span>
+                </div>
+            </div>
+            <div class="cat-card" role="button" tabindex="0" data-group="calc" data-title="Calculators &amp; Security" data-desc="Quick date, unit, finance, QR, and password utilities built for instant answers." data-links="QR Generator|qr-generator.html,All Tools|index.html">
+                <div class="cat-card-header">
+                    <h3>Calculators &amp; Security</h3>
+                </div>
+                <p>Age Calculator, Days Calculator, SIP &amp; finance calculators, unit converters, QR Generator, and password tools.</p>
+                <div class="tag-row">
+                    <span class="mode-badge">Local Browser</span>
+                </div>
+            </div>
+        </div>
+
+        <div id="emptyState" class="empty-state">No matching category found. Try another keyword or press <kbd>Esc</kbd> to clear.</div>
+
+        <div id="previewDrawer" class="preview-drawer" aria-live="polite">
+            <div class="preview-header">
+                <h4 id="previewTitle">Quick Tool Preview</h4>
+                <button type="button" class="close-preview-btn" id="closePreviewBtn" aria-label="Close tool preview">Close</button>
+            </div>
+            <p id="previewDesc">Select a category card above to view quick links.</p>
+            <div class="tools-grid" id="previewLinks"></div>
+        </div>
+    </section>
+
+    <section aria-labelledby="sec-faq">
+        <h2 id="sec-faq">Quick Answers (FAQ)</h2>
+        <div class="faq-list">
+            <details class="faq-item">
+                <summary>Do you store my uploaded files or inputs?</summary>
+                <p>Local browser utilities process data on your device, while AI or third-party integrations may have separate handling. Check our <a href="privacy-policy.html">Privacy Policy</a> for cookie and analytics details.</p>
+            </details>
+            <details class="faq-item">
+                <summary>Are Panchal Tools really free with no signup?</summary>
+                <p>Yes, the utilities on Panchal Tools are openly available without forced account registration or forced popups.</p>
+            </details>
+            <details class="faq-item">
+                <summary>Should I double-check tool or AI outputs before using them?</summary>
+                <p>Yes. Verify critical outputs before relying on them, as automated or AI-assisted results can be incomplete or inaccurate.</p>
+            </details>
+        </div>
+    </section>
+
+    <section aria-labelledby="sec-privacy">
+        <h2 id="sec-privacy">Privacy, Trademarks &amp; Governing Law</h2>
+        <p>You are responsible for the content, files, code, or inputs you process through these utilities. Review our <a href="privacy-policy.html">Privacy Policy</a> and <a href="terms.html">Terms &amp; Conditions</a> for advertising, cookie, and usage details.</p>
+        <p>Original design, layout, branding, and code belong to Panchal Tools; third-party trademarks and brand names belong to their respective owners. Terms are governed by the laws of India, with jurisdiction in the courts located in Rajasthan, India, and severability applies if any provision is held invalid.</p>
+    </section>
+
+    <section aria-labelledby="sec-contact">
+        <h2 id="sec-contact">Contact Us &amp; Bug Reports</h2>
+        <p>Have a feature request, broken tool, or security/bug report? Please report it directly via our <a href="contact.html">Contact Us</a> page or email <a href="mailto:dikshitpanchal0464@gmail.com">dikshitpanchal0464@gmail.com</a> with clear steps so we can investigate promptly.</p>
+    </section>
+
+    <div class="notice-box">
+        <strong>Policies &amp; Support:</strong> Read the full <a href="terms.html">Terms &amp; Conditions</a>, review the <a href="privacy-policy.html">Privacy Policy</a>, or reach out via <a href="contact.html">Contact Us</a>.
+    </div>
+
+    <div class="back-to-top-wrap">
+        <a href="#top" class="back-to-top">
+            <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <line x1="12" y1="19" x2="12" y2="5"></line>
+                <polyline points="5 12 12 5 19 12"></polyline>
+            </svg>
+            Back to top
+        </a>
+    </div>
+</main>
+
+<div class="popular-tools-box">
+    <h3>Explore Popular Free Tools</h3>
+
+    <div class="cat-group">
+        <div class="cat-label">Developer Tools</div>
+        <div class="tools-grid">
+            <a href="json-formatter.html" class="tool-chip">JSON Formatter</a>
+            <a href="diff-checker.html" class="tool-chip">Diff Checker Pro</a>
+            <a href="regex-tester.html" class="tool-chip">Regex Tester</a>
+        </div>
+    </div>
+
+    <div class="cat-group">
+        <div class="cat-label">Image &amp; Design Tools</div>
+        <div class="tools-grid">
+            <a href="svg-to-png.html" class="tool-chip">SVG to PNG Converter</a>
+            <a href="resizer.html" class="tool-chip">Image Resizer</a>
+            <a href="qr-generator.html" class="tool-chip">QR Generator</a>
+        </div>
+    </div>
+
+    <div class="cat-group">
+        <div class="cat-label">AI &amp; Productivity</div>
+        <div class="tools-grid">
+            <a href="ai-tools/" class="tool-chip">AI Tools Collection</a>
+            <a href="prompt-generator.html" class="tool-chip">Prompt Generator</a>
+        </div>
+    </div>
+
+    <a href="index.html" class="cta-all-tools">Explore All 50+ Tools →</a>
+</div>
+
+<footer class="site-footer">
+    <p class="footer-copy">
+        &copy; <span id="footerYear">2026</span> <strong>Panchal Tools</strong>. All rights reserved.
     </p>
-    <p style="margin: 0;">
-        <a href="index.html" style="color: #007bff; text-decoration: none; margin: 0 8px;">Home</a> | 
-        <a href="about.html" style="color: #007bff; text-decoration: none; margin: 0 8px;">About Us</a> | 
-        <a href="contact.html" style="color: #007bff; text-decoration: none; margin: 0 8px;">Contact Us</a> | 
-        <a href="privacy-policy.html" style="color: #007bff; text-decoration: none; margin: 0 8px;">Privacy Policy</a> | 
-        <a href="terms.html" style="color: #007bff; text-decoration: none; margin: 0 8px;">Terms & Conditions</a>
+    <p class="footer-links">
+        <a href="index.html">Home</a> |
+        <a href="about.html">About Us</a> |
+        <a href="contact.html">Contact Us</a> |
+        <a href="privacy-policy.html">Privacy Policy</a> |
+        <a href="terms.html">Terms &amp; Conditions</a>
     </p>
 </footer>
 
-    </div>
+<script>
+(function() {
+  var el = document.getElementById("footerYear");
+  if (el) el.textContent = String(new Date().getFullYear());
+
+  // Dark / Light theme toggle
+  var root = document.documentElement;
+  var themeBtn = document.getElementById("themeToggle");
+  var themeLabel = document.getElementById("themeLabel");
+  var themeColorMeta = document.getElementById("themeColorMeta");
+
+  function setTheme(mode) {
+    var isDark = mode === "dark";
+    root.setAttribute("data-theme", isDark ? "dark" : "light");
+    if (themeBtn) themeBtn.setAttribute("aria-pressed", String(isDark));
+    if (themeLabel) themeLabel.textContent = isDark ? "Light" : "Dark";
+    if (themeColorMeta) themeColorMeta.setAttribute("content", isDark ? "#0b1120" : "#007bff");
+    try { localStorage.setItem("panchal_theme", mode); } catch (e) {}
+  }
+
+  try {
+    var savedTheme = localStorage.getItem("panchal_theme");
+    if (savedTheme === "dark" || savedTheme === "light") {
+      setTheme(savedTheme);
+    }
+  } catch (e) {}
+
+  if (themeBtn) {
+    themeBtn.addEventListener("click", function() {
+      var current = root.getAttribute("data-theme") === "dark" ? "dark" : "light";
+      setTheme(current === "dark" ? "light" : "dark");
+    });
+  }
+
+  // Copy page link button
+  var copyBtn = document.getElementById("copyPageLink");
+  var copyText = document.getElementById("copyLinkText");
+  if (copyBtn && copyText) {
+    copyBtn.addEventListener("click", function() {
+      var url = window.location.href;
+      function done(label) {
+        copyText.textContent = label;
+        setTimeout(function() { copyText.textContent = "Copy page link"; }, 1800);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(function() {
+          done("Copied!");
+        }).catch(function() {
+          done("Link ready");
+        });
+      } else {
+        done("Link ready");
+      }
+    });
+  }
+
+  // Tab switching
+  var tabs = document.querySelectorAll(".tab-btn");
+  var panels = document.querySelectorAll(".tab-panel");
+  tabs.forEach(function(tab) {
+    tab.addEventListener("click", function() {
+      var targetId = tab.getAttribute("data-tab");
+      tabs.forEach(function(t) { t.setAttribute("aria-selected", "false"); });
+      panels.forEach(function(p) { p.classList.remove("active"); });
+      tab.setAttribute("aria-selected", "true");
+      var targetPanel = document.getElementById(targetId);
+      if (targetPanel) targetPanel.classList.add("active");
+    });
+  });
+
+  // Category search, pill filter, empty state & preview drawer
+  var searchInput = document.getElementById("categorySearch");
+  var pills = document.querySelectorAll(".filter-pill");
+  var cards = Array.prototype.slice.call(document.querySelectorAll(".cat-card"));
+  var emptyState = document.getElementById("emptyState");
+  var previewDrawer = document.getElementById("previewDrawer");
+  var previewTitle = document.getElementById("previewTitle");
+  var previewDesc = document.getElementById("previewDesc");
+  var previewLinks = document.getElementById("previewLinks");
+  var closePreviewBtn = document.getElementById("closePreviewBtn");
+  var activeGroup = "all";
+  var selectedIdx = -1;
+
+  function closePreview() {
+    if (previewDrawer) previewDrawer.classList.remove("active");
+    cards.forEach(function(c) { c.classList.remove("selected"); });
+    selectedIdx = -1;
+  }
+
+  if (closePreviewBtn) {
+    closePreviewBtn.addEventListener("click", closePreview);
+  }
+
+  function openPreview(card) {
+    if (!card || !previewDrawer) return;
+    cards.forEach(function(c) { c.classList.remove("selected"); });
+    card.classList.add("selected");
+    if (previewTitle) previewTitle.textContent = card.getAttribute("data-title") || "Category Preview";
+    if (previewDesc) previewDesc.textContent = card.getAttribute("data-desc") || "";
+    if (previewLinks) {
+      previewLinks.innerHTML = "";
+      var raw = card.getAttribute("data-links") || "";
+      raw.split(",").forEach(function(item) {
+        var parts = item.split("|");
+        if (parts.length === 2) {
+          var a = document.createElement("a");
+          a.href = parts[1];
+          a.className = "tool-chip";
+          a.textContent = parts[0] + " →";
+          previewLinks.appendChild(a);
+        }
+      });
+    }
+    previewDrawer.classList.add("active");
+  }
+
+  function applyCategoryFilter() {
+    var q = (searchInput && searchInput.value ? searchInput.value : "").trim().toLowerCase();
+    var visibleCount = 0;
+    cards.forEach(function(card) {
+      var group = card.getAttribute("data-group");
+      var text = card.textContent.toLowerCase();
+      var matchesGroup = (activeGroup === "all" || group === activeGroup);
+      var matchesText = (!q || text.indexOf(q) !== -1);
+      var show = matchesGroup && matchesText;
+      card.classList.toggle("hidden", !show);
+      if (show) visibleCount++;
+    });
+    if (emptyState) {
+      emptyState.style.display = visibleCount === 0 ? "block" : "none";
+    }
+    selectedIdx = -1;
+  }
+
+  cards.forEach(function(card) {
+    card.addEventListener("click", function() { openPreview(card); });
+    card.addEventListener("keydown", function(e) {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        openPreview(card);
+      }
+    });
+  });
+
+  pills.forEach(function(pill) {
+    pill.addEventListener("click", function() {
+      pills.forEach(function(p) { p.classList.remove("active"); });
+      pill.classList.add("active");
+      activeGroup = pill.getAttribute("data-filter") || "all";
+      applyCategoryFilter();
+    });
+  });
+
+  if (searchInput) {
+    searchInput.addEventListener("input", applyCategoryFilter);
+  }
+
+  // Keyboard shortcuts: '/' focus, 'Esc' clear, Up/Down/Enter navigate visible cards
+  document.addEventListener("keydown", function(e) {
+    var tag = (document.activeElement && document.activeElement.tagName || "").toLowerCase();
+    if (e.key === "/" && tag !== "input" && tag !== "textarea") {
+      e.preventDefault();
+      if (searchInput) searchInput.focus();
+    } else if (e.key === "Escape") {
+      if (document.activeElement === searchInput) {
+        searchInput.value = "";
+        applyCategoryFilter();
+        searchInput.blur();
+      } else if (previewDrawer && previewDrawer.classList.contains("active")) {
+        closePreview();
+      }
+    } else if ((e.key === "ArrowDown" || e.key === "ArrowUp") && document.activeElement === searchInput) {
+      var visible = cards.filter(function(c) { return !c.classList.contains("hidden"); });
+      if (!visible.length) return;
+      e.preventDefault();
+      if (e.key === "ArrowDown") {
+        selectedIdx = (selectedIdx + 1) % visible.length;
+      } else {
+        selectedIdx = (selectedIdx - 1 + visible.length) % visible.length;
+      }
+      openPreview(visible[selectedIdx]);
+    } else if (e.key === "Enter" && document.activeElement === searchInput && selectedIdx >= 0) {
+      var vis = cards.filter(function(c) { return !c.classList.contains("hidden"); });
+      if (vis[selectedIdx]) {
+        e.preventDefault();
+        openPreview(vis[selectedIdx]);
+      }
+    }
+  });
+})();
+</script>
+
+<script src="translator.js" defer></script>
+<script src="trust-badge.js" defer></script>
+<script src="coffee.js" defer></script>
 
 </body>
 </html>
