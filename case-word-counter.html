@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-MEQE82X4L0"></script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-MEQE82X4L0" referrerpolicy="no-referrer-when-downgrade"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
@@ -13,41 +13,41 @@
 
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
 
   <!-- SEO Meta Tags -->
-  <title>Case Converter & Word Counter Online | The AI Hub Tools</title>
-  <meta name="description" content="Free online case converter and live word counter tool. Convert text to UPPERCASE, lowercase, Title Case, Sentence case, clean spaces, and calculate words, characters, and reading time instantly.">
+  <title>Case Converter & Word Counter Online | PanchalTools Pro Studio</title>
+  <meta name="description" content="Professional online case converter and live word counter studio. Transform text to UPPERCASE, lowercase, Title Case, Sentence case, camelCase, snake_case, clean spaces, inspect readability, extract links, and export TXT, MD, or JSON.">
   <meta name="keywords" content="case converter, word counter, text case converter, change case, title case converter, uppercase to lowercase, sentence case, slug generator, character counter online">
   <meta name="robots" content="index, follow">
-  <link rel="canonical" href="https://theaihub-tools.github.io/all-tools/case-word-counter.html">
+  <link rel="canonical" href="https://panchaltools.com/case-word-counter.html">
 
   <!-- Open Graph / Facebook -->
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Case Converter & Word Counter | The AI Hub Tools">
-  <meta property="og:description" content="Effortlessly transform text cases and calculate words, characters, paragraphs, and reading time in real-time.">
-  <meta property="og:url" content="https://theaihub-tools.github.io/all-tools/case-word-counter.html">
-  <meta property="og:image" content="https://theaihub-tools.github.io/all-tools/case-word-counter-banner.jpg" />
-<meta property="og:image:width" content="1200" />
-<meta property="og:image:height" content="630" />
+  <meta property="og:title" content="Case Converter & Word Counter | PanchalTools Pro Studio">
+  <meta property="og:description" content="Effortlessly transform text cases and calculate words, characters, paragraphs, bytes, readability, and reading/speaking time in real-time.">
+  <meta property="og:url" content="https://panchaltools.com/case-word-counter.html">
+  <meta property="og:image" content="https://panchaltools.com/case-word-counter-banner.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
 
-<!-- Twitter Card -->
-<meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="Case Converter & Word Counter | The AI Hub Tools" />
-<meta name="twitter:description" content="Effortlessly transform text case and count words online with instant results." />
-<meta name="twitter:image" content="https://theaihub-tools.github.io/all-tools/case-word-counter-banner.jpg" />
-
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Case Converter & Word Counter | PanchalTools Pro Studio" />
+  <meta name="twitter:description" content="Effortlessly transform text case and count words online with instant results." />
+  <meta name="twitter:image" content="https://panchaltools.com/case-word-counter-banner.jpg" />
 
   <!-- Schema Markup (JSON-LD for Google SEO) -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "WebApplication",
-    "name": "Case Converter & Word Counter",
-    "url": "https://theaihub-tools.github.io/all-tools/case-word-counter.html",
+    "name": "Case Converter & Word Counter Pro Studio",
+    "url": "https://panchaltools.com/case-word-counter.html",
     "applicationCategory": "UtilityApplication",
     "operatingSystem": "All",
     "browserRequirements": "Requires JavaScript",
-    "description": "Free online text case converter and live word counting tool."
+    "description": "Free online text case converter, dev-case formatter, line cleaner, readability inspector, and live word counting studio."
   }
   </script>
 
@@ -61,7 +61,7 @@
         "name": "How does the online case converter work?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Simply paste or type your text and click any conversion button (UPPERCASE, lowercase, Title Case, Sentence case, or slug-case) to transform your text instantly."
+          "text": "Simply paste or type your text and click any conversion button (UPPERCASE, lowercase, Title Case, Sentence case, camelCase, snake_case, or slug-case) to transform your text instantly."
         }
       },
       {
@@ -74,10 +74,10 @@
       },
       {
         "@type": "Question",
-        "name": "Can I undo changes if I convert by mistake?",
+        "name": "Can I undo or redo changes if I convert by mistake?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Yes, clicking the 'Undo' button easily restores your previous text state at any time."
+          "text": "Yes, both Undo and Redo restore previous or next text states step-by-step."
         }
       },
       {
@@ -85,7 +85,7 @@
         "name": "Is there a limit on how many words I can process?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "There are no limits. You can process short snippets or long 50,000+ word articles with zero performance lag."
+          "text": "There are no artificial limits. Debounced client-side stats and RAF batching keep editing responsive on large drafts."
         }
       }
     ]
@@ -93,317 +93,474 @@
   </script>
 
   <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    :root {
+      --bg: #0b0f17;
+      --surface: #121824;
+      --surface-2: #1a2232;
+      --border: #2a354b;
+      --text: #cbd5e1;
+      --text-strong: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --green: #22c55e;
+      --warn: #f59e0b;
     }
+
+    body.light-mode {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-2: #f8fafc;
+      --border: #cbd5e1;
+      --text: #1e293b;
+      --text-strong: #0f172a;
+      --muted: #475569;
+      --accent: #0284c7;
+      --green: #16a34a;
+      --warn: #d97706;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
     body {
-      background-color: #0d1117;
-      color: #c9d1d9;
+      background-color: var(--bg);
+      color: var(--text);
       display: flex;
       flex-direction: column;
       align-items: center;
       min-height: 100vh;
       padding: 24px 14px;
     }
-    .container {
-      max-width: 840px;
-      width: 100%;
-    }
+    .container { max-width: 940px; width: 100%; }
+
     .converter-card {
-      background: #161b22;
-      border: 1px solid #30363d;
+      background: var(--surface);
+      border: 1px solid var(--border);
       padding: 24px;
-      border-radius: 12px;
+      border-radius: 14px;
       width: 100%;
-      box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+      box-shadow: 0 14px 36px rgba(0,0,0,0.38);
       margin-bottom: 24px;
-      position: relative;
     }
-    h1 {
-      text-align: center;
-      margin-bottom: 20px;
-      color: #58a6ff;
-      font-size: 26px;
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .brand-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .badge-pill {
+      font-size: 11px;
       font-weight: 700;
+      letter-spacing: 0.3px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.35);
     }
+    .caps-alert {
+      display: none;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(245, 158, 11, 0.16);
+      color: var(--warn);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+    }
+
+    h1 { text-align: center; margin-bottom: 4px; color: var(--text-strong); font-size: 26px; font-weight: 800; letter-spacing: -0.02em; }
+    .subtitle { text-align: center; font-size: 13px; color: var(--muted); margin-bottom: 16px; }
+
     .stats-bar {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
-      gap: 10px;
-      margin-bottom: 16px;
+      grid-template-columns: repeat(auto-fit, minmax(105px, 1fr));
+      gap: 8px;
+      margin-bottom: 10px;
     }
     .stat-box {
-      background: #21262d;
-      border: 1px solid #30363d;
-      border-radius: 8px;
-      padding: 10px 6px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 8px 6px;
       text-align: center;
     }
-    .stat-box span {
-      display: block;
+    .stat-box span { display: block; font-size: 10px; text-transform: uppercase; letter-spacing: 0.5px; color: var(--muted); margin-bottom: 2px; }
+    .stat-box strong { font-size: 17px; color: var(--green); }
+
+    .intel-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 9px 12px;
+      margin-bottom: 10px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .intel-strip strong { color: var(--text-strong); }
+
+    .limits-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .limit-item {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 6px 9px;
       font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      color: #8b949e;
-      margin-bottom: 4px;
     }
-    .stat-box strong {
-      font-size: 20px;
-      color: #3fb950;
+    .limit-top { display: flex; justify-content: space-between; margin-bottom: 4px; color: var(--muted); }
+    .limit-track { height: 4px; background: var(--bg); border-radius: 999px; overflow: hidden; }
+    .limit-fill { height: 100%; width: 0%; background: var(--accent); transition: width 0.15s ease; }
+
+    .action-tabs {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+      padding: 4px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 9px;
     }
-    .textarea-wrapper {
-      position: relative;
+    .tab-btn {
+      flex: 1;
+      min-width: 110px;
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-weight: 700;
+      border-radius: 7px;
     }
+    .tab-btn.active { background: var(--surface); color: var(--accent); box-shadow: 0 1px 4px rgba(0,0,0,0.2); }
+
+    .mini-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+      align-items: center;
+    }
+    .mini-input {
+      flex: 1;
+      min-width: 125px;
+      padding: 8px 10px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text-strong);
+      font-size: 12px;
+      outline: none;
+    }
+    .mini-input:focus { border-color: var(--accent); }
+
     textarea {
       width: 100%;
-      height: 220px;
+      height: 240px;
       padding: 14px;
-      background-color: #0d1117;
-      border: 1px solid #30363d;
-      border-radius: 8px;
+      background-color: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
       font-size: 15px;
-      color: #f0f6fc;
+      color: var(--text-strong);
       outline: none;
       resize: vertical;
-      line-height: 1.6;
+      line-height: 1.65;
     }
-    textarea:focus {
-      border-color: #58a6ff;
-    }
+    textarea:focus { border-color: var(--accent); }
+    textarea.nowrap { white-space: pre; overflow-x: auto; }
+    textarea.mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 13.5px; }
+    textarea.tall { height: 430px; }
+
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
     .btn-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
-      gap: 8px;
-      margin-top: 14px;
+      grid-template-columns: repeat(auto-fit, minmax(128px, 1fr));
+      gap: 7px;
+      margin-top: 10px;
     }
+    .export-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      align-items: center;
+    }
+
     button {
-      padding: 10px 8px;
-      background-color: #21262d;
-      border: 1px solid #30363d;
-      border-radius: 6px;
-      color: #c9d1d9;
-      font-size: 13px;
+      padding: 9px 9px;
+      min-height: 39px;
+      background-color: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      color: var(--text);
+      font-size: 12px;
       font-weight: 600;
       cursor: pointer;
-      transition: all 0.2s ease;
-      white-space: nowrap;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
       user-select: none;
     }
-    button:hover {
-      background-color: #30363d;
-      color: #f0f6fc;
+    button:hover:not(:disabled) { background-color: var(--border); color: var(--text-strong); }
+    button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    button.active-toggle { border-color: var(--accent); color: var(--accent); }
+    button.primary-btn { background-color: #16a34a; border-color: #16a34a; color: #fff; }
+    button.primary-btn:hover:not(:disabled) { background-color: #15803d; }
+    button.util-btn { background-color: #0284c7; border-color: #0284c7; color: #fff; }
+    button.util-btn:hover:not(:disabled) { background-color: #0369a1; }
+    button.clear-btn { background-color: #dc2626; border-color: #dc2626; color: #fff; }
+    button.clear-btn:hover:not(:disabled) { background-color: #b91c1c; }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .drawer-box {
+      display: none;
+      margin-top: 10px;
+      padding: 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      font-size: 12px;
     }
-    button.primary-btn {
-      background-color: #238636;
-      border-color: #238636;
-      color: #fff;
-    }
-    button.primary-btn:hover {
-      background-color: #2ea043;
-    }
-    button.util-btn {
-      background-color: #1f6feb;
-      border-color: #1f6feb;
-      color: #fff;
-    }
-    button.util-btn:hover {
-      background-color: #388bfd;
-    }
-    button.clear-btn {
-      background-color: #da3633;
-      border-color: #da3633;
-      color: #fff;
-    }
-    button.clear-btn:hover {
-      background-color: #b62324;
-    }
-    button:disabled {
-      opacity: 0.45;
-      cursor: not-allowed;
-    }
+    .drawer-box.open { display: block; }
+    .drawer-list { margin-top: 6px; padding-left: 18px; color: var(--text-strong); word-break: break-all; }
 
     #statusToast {
       display: none;
       text-align: center;
-      padding: 8px;
-      border-radius: 6px;
+      padding: 9px 12px;
+      border-radius: 7px;
       margin-top: 10px;
       font-size: 13px;
       font-weight: 600;
     }
-    .toast-success {
-      background: rgba(46, 160, 67, 0.2);
-      color: #3fb950;
-      border: 1px solid #2ea043;
-    }
-    .toast-warning {
-      background: rgba(218, 54, 51, 0.2);
-      color: #f85149;
-      border: 1px solid #da3633;
-    }
+    .toast-success { background: rgba(34, 197, 94, 0.16); color: var(--green); border: 1px solid rgba(34, 197, 94, 0.45); }
+    .toast-warning { background: rgba(239, 68, 68, 0.16); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.45); }
 
     .content-section {
-      background: #161b22;
-      border: 1px solid #30363d;
-      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
       padding: 24px;
       margin-bottom: 24px;
       line-height: 1.7;
     }
-    .content-section h2 {
-      color: #58a6ff;
-      font-size: 1.35rem;
-      margin-bottom: 12px;
-      border-bottom: 1px solid #30363d;
-      padding-bottom: 8px;
-    }
-    .content-section p, .content-section ol, .content-section ul {
-      color: #8b949e;
-      margin-bottom: 14px;
-    }
-    .content-section ol, .content-section ul {
-      padding-left: 20px;
-    }
-    .content-section li {
-      margin-bottom: 6px;
-    }
-    .content-section strong {
-      color: #c9d1d9;
-    }
+    .content-section h2 { color: var(--accent); font-size: 1.35rem; margin-bottom: 12px; border-bottom: 1px solid var(--border); padding-bottom: 8px; }
+    .content-section p, .content-section ol, .content-section ul { color: var(--muted); margin-bottom: 14px; }
+    .content-section ol, .content-section ul { padding-left: 20px; }
+    .content-section li { margin-bottom: 6px; }
+    .content-section strong { color: var(--text-strong); }
 
-    details {
-      border-bottom: 1px solid #30363d;
-      padding: 14px 0;
-    }
-    details:last-child {
-      border-bottom: none;
-    }
-    summary {
-      font-weight: 600;
-      color: #f0f6fc;
-      cursor: pointer;
-      font-size: 1rem;
-      outline: none;
-      list-style: none;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    summary::-webkit-details-marker {
-      display: none;
-    }
-    summary::after {
-      content: '+';
-      font-size: 1.25rem;
-      color: #58a6ff;
-    }
-    details[open] summary::after {
-      content: '−';
-    }
-    details p {
-      margin-top: 10px;
-      color: #8b949e;
-      font-size: 0.95rem;
-    }
+    details { border-bottom: 1px solid var(--border); padding: 14px 0; }
+    details:last-child { border-bottom: none; }
+    summary { font-weight: 600; color: var(--text-strong); cursor: pointer; font-size: 1rem; list-style: none; display: flex; justify-content: space-between; align-items: center; }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: '+'; font-size: 1.25rem; color: var(--accent); }
+    details[open] summary::after { content: '−'; }
+    details p { margin-top: 10px; color: var(--muted); font-size: 0.95rem; }
 
     footer {
       width: 100%;
       text-align: center;
       padding: 25px 15px;
-      border-top: 1px solid #30363d;
-      background-color: #161b22;
+      border-top: 1px solid var(--border);
+      background-color: var(--surface);
       font-size: 14px;
       line-height: 1.8;
-      border-radius: 12px;
+      border-radius: 14px;
       margin-bottom: 20px;
     }
-    footer a {
-      color: #58a6ff;
-      text-decoration: none;
-      margin: 0 8px;
+    footer a { color: var(--accent); text-decoration: none; margin: 0 8px; }
+    footer a:hover { text-decoration: underline; }
+
+    .related-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 22px; }
+    .related-card h3 { font-size: 16px; font-weight: 700; margin-bottom: 14px; color: var(--text-strong); }
+
+    body.zen-mode .content-section, body.zen-mode footer, body.zen-mode .related-wrap, body.zen-mode .limits-grid { display: none !important; }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+    @media print {
+      .top-bar, .action-tabs, .tab-panel, .mini-toolbar, .limits-grid, .export-row, .drawer-box, #statusToast, .related-card, footer { display: none !important; }
+      textarea { border: none; height: auto; }
     }
-    footer a:hover {
-      text-decoration: underline;
-    }
+    .in-iframe-mode .content-section, .in-iframe-mode footer, .in-iframe-mode .related-wrap { display: none !important; }
   </style>
 </head>
 <body>
 
   <div class="container">
     <main class="converter-card">
+      <div class="top-bar">
+        <div class="brand-group">
+          <span class="badge-pill">⚡ PANCHALTOOLS PRO STUDIO • v4.0</span>
+          <span class="caps-alert" id="capsAlert">⚠️ High CAPS Ratio</span>
+        </div>
+        <div style="display:flex; gap:5px; flex-wrap:wrap;">
+          <button type="button" onclick="loadSampleText()">🧪 Sample</button>
+          <button type="button" onclick="document.getElementById('txtFileInput').click()">📂 .TXT</button>
+          <button type="button" id="selModeBtn" aria-pressed="false" onclick="toggleSelectionMode()">✂️ Sel-Only: OFF</button>
+          <button type="button" id="wrapBtn" aria-pressed="true" onclick="toggleWrap()">↵ Wrap: ON</button>
+          <button type="button" id="monoBtn" aria-pressed="false" onclick="toggleMono()">{} Mono</button>
+          <button type="button" onclick="adjustFontSize(-1)">A-</button>
+          <button type="button" onclick="adjustFontSize(1)">A+</button>
+          <button type="button" id="zenBtn" aria-pressed="false" onclick="toggleZenMode()">🧘 Zen</button>
+          <button type="button" id="themeBtn" aria-pressed="false" onclick="toggleTheme()">☀️ Light</button>
+        </div>
+      </div>
+
+      <input type="file" id="txtFileInput" accept=".txt,.md,text/plain" style="display:none;">
+
       <h1>Case Converter & Word Counter</h1>
+      <p class="subtitle">Zero-backend editorial & developer text studio — instant case transforms, readability telemetry, and exports.</p>
 
       <div class="stats-bar">
-        <div class="stat-box">
-          <span>Words</span>
-          <strong id="wordCount">0</strong>
-        </div>
-        <div class="stat-box">
-          <span>Characters</span>
-          <strong id="charCount">0</strong>
-        </div>
-        <div class="stat-box">
-          <span>No Spaces</span>
-          <strong id="charNoSpaceCount">0</strong>
-        </div>
-        <div class="stat-box">
-          <span>Paragraphs</span>
-          <strong id="paraCount">0</strong>
-        </div>
-        <div class="stat-box">
-          <span>Lines</span>
-          <strong id="lineCount">0</strong>
-        </div>
-        <div class="stat-box">
-          <span>Read Time</span>
-          <strong id="readingTime">0 min</strong>
+        <div class="stat-box"><span>Words</span><strong id="wordCount">0</strong></div>
+        <div class="stat-box"><span>Unique</span><strong id="uniqueCount">0</strong></div>
+        <div class="stat-box"><span>Characters</span><strong id="charCount">0</strong></div>
+        <div class="stat-box"><span>No Spaces</span><strong id="charNoSpaceCount">0</strong></div>
+        <div class="stat-box"><span>Bytes</span><strong id="byteCount">0B</strong></div>
+        <div class="stat-box"><span>Sentences</span><strong id="sentenceCount">0</strong></div>
+        <div class="stat-box"><span>Paragraphs</span><strong id="paraCount">0</strong></div>
+        <div class="stat-box"><span>Lines</span><strong id="lineCount">0</strong></div>
+        <div class="stat-box"><span>Read Time</span><strong id="readingTime">0 min</strong></div>
+        <div class="stat-box"><span>Speak Time</span><strong id="speakingTime">0 min</strong></div>
+      </div>
+
+      <div class="intel-strip">
+        <div>Readability: <strong id="readabilityLabel">-</strong> • Avg Word: <strong id="avgWordLen">0</strong> • Longest: <strong id="longestWord">-</strong> • Emojis: <strong id="emojiCount">0</strong> • Links: <strong id="linkCount">0</strong> • Draft: <strong id="draftStatus">Idle</strong></div>
+        <div>Top Words: <strong id="topKeywords">-</strong></div>
+      </div>
+
+      <div class="limits-grid">
+        <div class="limit-item"><div class="limit-top"><span>SMS (160)</span><span id="limSms">0/160</span></div><div class="limit-track"><div class="limit-fill" id="barSms"></div></div></div>
+        <div class="limit-item"><div class="limit-top"><span>Meta Desc (160)</span><span id="limMeta">0/160</span></div><div class="limit-track"><div class="limit-fill" id="barMeta"></div></div></div>
+        <div class="limit-item"><div class="limit-top"><span>X / Tweet (280)</span><span id="limTweet">0/280</span></div><div class="limit-track"><div class="limit-fill" id="barTweet"></div></div></div>
+        <div class="limit-item"><div class="limit-top"><span>LinkedIn Hook (210)</span><span id="limLi">0/210</span></div><div class="limit-track"><div class="limit-fill" id="barLi"></div></div></div>
+      </div>
+
+      <div class="mini-toolbar">
+        <input type="text" id="findInput" class="mini-input" placeholder="Find...">
+        <input type="text" id="replaceInput" class="mini-input" placeholder="Replace with...">
+        <label style="font-size:11px; color:var(--muted); display:inline-flex; align-items:center; gap:4px;"><input type="checkbox" id="caseInsensitiveFind" checked> Ignore Case</label>
+        <button type="button" onclick="replaceAllText()">Replace All</button>
+        <input type="text" id="prefixInput" class="mini-input" style="max-width:105px;" placeholder="Prefix...">
+        <input type="text" id="suffixInput" class="mini-input" style="max-width:105px;" placeholder="Suffix...">
+        <button type="button" onclick="applyPrefixSuffix()">Wrap Lines</button>
+        <label for="wpmSelect" style="font-size:11px; color:var(--muted);">WPM:</label>
+        <select id="wpmSelect" class="mini-input" style="max-width:105px;" onchange="scheduleStats()">
+          <option value="200">200</option>
+          <option value="150">150</option>
+          <option value="260">260</option>
+        </select>
+      </div>
+
+      <textarea id="textInput" dir="auto" placeholder="Type, paste, or drop .txt here (Ctrl+Shift+C copy, Ctrl+Alt+Z undo, Ctrl+Alt+Y redo)..." oninput="scheduleInput()"></textarea>
+
+      <div id="statusToast" role="status" aria-live="polite"></div>
+
+      <div class="action-tabs" role="tablist">
+        <button type="button" class="tab-btn active" onclick="switchTab('tabCase', this)">Aa Text Cases</button>
+        <button type="button" class="tab-btn" onclick="switchTab('tabDev', this)">{' '} Dev & Slugs</button>
+        <button type="button" class="tab-btn" onclick="switchTab('tabLines', this)">☰ Line Tools</button>
+        <button type="button" class="tab-btn" onclick="switchTab('tabInspect', this)">🔎 Inspector</button>
+      </div>
+
+      <div class="tab-panel active" id="tabCase">
+        <div class="btn-grid">
+          <button type="button" onclick="applyTransform('uppercase')">UPPERCASE</button>
+          <button type="button" onclick="applyTransform('lowercase')">lowercase</button>
+          <button type="button" onclick="applyTransform('titlecase')">Title Case</button>
+          <button type="button" onclick="applyTransform('sentencecase')">Sentence case</button>
+          <button type="button" onclick="applyTransform('alternatecase')">aLtErNaTe</button>
+          <button type="button" onclick="applyTransform('cleanspaces')">Clean Spaces</button>
+          <button type="button" onclick="applyTransform('quotes')">Straight Quotes</button>
         </div>
       </div>
 
-      <div class="textarea-wrapper">
-        <textarea id="textInput" placeholder="Type or paste your text here..." oninput="recordHistory(); updateStats();"></textarea>
+      <div class="tab-panel" id="tabDev">
+        <div class="btn-grid">
+          <button type="button" onclick="applyTransform('slugcase')">slug-case</button>
+          <button type="button" onclick="applyTransform('camelcase')">camelCase</button>
+          <button type="button" onclick="applyTransform('snakecase')">snake_case</button>
+          <button type="button" onclick="applyTransform('pascalcase')">PascalCase</button>
+          <button type="button" onclick="applyTransform('striphtml')">Strip HTML</button>
+          <button type="button" onclick="copyEmbedSnippet()">Copy Embed</button>
+        </div>
       </div>
 
-      <div id="statusToast"></div>
+      <div class="tab-panel" id="tabLines">
+        <div class="btn-grid">
+          <button type="button" onclick="applyTransform('stripempty')">No Blank Lines</button>
+          <button type="button" onclick="applyTransform('trimlines')">Trim Lines</button>
+          <button type="button" onclick="applyTransform('sortlines')">Sort A–Z</button>
+          <button type="button" onclick="applyTransform('dedupelines')">Dedupe Lines</button>
+          <button type="button" onclick="applyTransform('numberlines')">Number Lines</button>
+          <button type="button" onclick="applyTransform('reverselines')">Reverse Lines</button>
+          <button type="button" onclick="applyTransform('shufflelines')">Shuffle Lines</button>
+        </div>
+      </div>
 
-      <div class="btn-grid">
-        <button onclick="applyTransform('uppercase')">UPPERCASE</button>
-        <button onclick="applyTransform('lowercase')">lowercase</button>
-        <button onclick="applyTransform('titlecase')">Title Case</button>
-        <button onclick="applyTransform('sentencecase')">Sentence case</button>
-        <button onclick="applyTransform('alternatecase')">aLtErNaTe</button>
-        <button onclick="applyTransform('slugcase')">slug-case</button>
-        <button onclick="applyTransform('cleanspaces')">Clean Spaces</button>
-        <button id="undoBtn" onclick="undo()" disabled title="Undo last change">Undo</button>
-        <button onclick="pasteText()">Paste</button>
-        <button class="clear-btn" onclick="clearText()">Clear</button>
-        <button class="util-btn" onclick="downloadText()">Download (.txt)</button>
-        <button id="copyBtn" class="primary-btn" onclick="copyText()">Copy Text</button>
+      <div class="tab-panel" id="tabInspect">
+        <div class="btn-grid">
+          <button type="button" onclick="toggleLinksDrawer()">🔗 Extract Links/Emails</button>
+          <button type="button" onclick="speakText()">🔊 Listen</button>
+          <button type="button" onclick="toggleVoiceInput()">🎙️ Dictate</button>
+          <button type="button" onclick="copyStatsSummary()">Copy Stats</button>
+          <button type="button" onclick="copyMarkdownQuote()">Copy Quote</button>
+          <button type="button" onclick="clearSavedDraft()">Drop Draft</button>
+        </div>
+        <div class="drawer-box" id="linksDrawer">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <strong>Detected Links & Emails</strong>
+            <button type="button" onclick="copyDetectedLinks()">Copy All</button>
+          </div>
+          <ul class="drawer-list" id="linksList"></ul>
+        </div>
+      </div>
+
+      <div class="export-row">
+        <button type="button" id="undoBtn" onclick="undo()" disabled title="Undo (Ctrl+Alt+Z)">Undo</button>
+        <button type="button" id="redoBtn" onclick="redo()" disabled title="Redo (Ctrl+Alt+Y)">Redo</button>
+        <button type="button" onclick="pasteText()">Paste</button>
+        <button type="button" class="clear-btn" onclick="clearText()">Clear</button>
+        <input type="text" id="exportNameInput" class="mini-input" style="max-width:165px;" placeholder="export file-name">
+        <button type="button" class="util-btn" onclick="downloadText('txt')">.TXT</button>
+        <button type="button" class="util-btn" onclick="downloadText('md')">.MD</button>
+        <button type="button" class="util-btn" onclick="downloadText('json')">.JSON</button>
+        <button type="button" id="copyBtn" class="primary-btn" onclick="copyText()">Copy Text</button>
       </div>
     </main>
 
     <section class="content-section">
       <h2>What is the Case Converter & Word Counter?</h2>
-      <p>This is a fast, lightweight, and completely private online text utility designed for content writers, bloggers, students, and software developers. Effortlessly switch between uppercase, lowercase, title case, sentence case, alternate case, and URL-friendly slug format while tracking words, characters, paragraphs, and reading time in real time.</p>
+      <p>This is a fast, lightweight, and completely private online text utility designed for content writers, bloggers, students, and software developers. Effortlessly switch between uppercase, lowercase, title case, sentence case, alternate case, developer cases, line utilities, and URL-friendly slug format while tracking words, characters, sentences, paragraphs, bytes, readability, and reading/speaking time in real time.</p>
 
       <h2>How to Use This Tool</h2>
       <ol>
-        <li><strong>Input Content:</strong> Type, paste, or click the <em>Paste</em> button to populate your text in the workspace.</li>
-        <li><strong>Choose Formatting:</strong> Select any case option such as <em>UPPERCASE</em>, <em>lowercase</em>, <em>Title Case</em>, <em>Sentence case</em>, or <em>slug-case</em>.</li>
-        <li><strong>Clean Formatting:</strong> Click <em>Clean Spaces</em> to instantly eliminate unnecessary double spaces and tabs.</li>
-        <li><strong>Revert Anytime:</strong> Accidentally made an unwanted change? Use <em>Undo</em> to revert back to your previous version.</li>
-        <li><strong>Copy or Export:</strong> Click <em>Copy Text</em> to copy it directly to your clipboard or <em>Download (.txt)</em> to save it locally.</li>
+        <li><strong>Input Content:</strong> Type, paste, drag-and-drop or upload a <code>.txt</code> file, use voice dictation, or click <em>Paste</em>.</li>
+        <li><strong>Choose Formatting:</strong> Open <em>Text Cases</em> or <em>Dev &amp; Slugs</em> (toggle <em>Sel-Only</em> to format only selected text).</li>
+        <li><strong>Clean Formatting:</strong> Use <em>Line Tools</em> for <em>No Blank Lines</em>, <em>Trim Lines</em>, <em>Sort A–Z</em>, or <em>Dedupe Lines</em>.</li>
+        <li><strong>Revert Anytime:</strong> Use <em>Undo</em> (<code>Ctrl+Alt+Z</code>) or <em>Redo</em> (<code>Ctrl+Alt+Y</code>) to step through recent edits.</li>
+        <li><strong>Copy or Export:</strong> Click <em>Copy Text</em>, <em>Copy Stats</em>, <em>Copy Quote</em>, or export as <strong>.txt</strong>, <strong>.md</strong>, or <strong>.json</strong>.</li>
       </ol>
 
       <h2>Key Features</h2>
       <ul>
-        <li><strong>Live Real-time Counter:</strong> Instant calculations for words, characters without spaces, lines, and reading duration.</li>
-        <li><strong>100% Client-Side Privacy:</strong> No data is ever transmitted or stored on remote servers; all processing is local.</li>
+        <li><strong>Live Real-time Counter:</strong> Instant calculations for words, unique words, characters, UTF-8 bytes, sentences, lines, top keywords, readability, and reading/speaking duration.</li>
+        <li><strong>100% Client-Side Privacy:</strong> No data is ever transmitted or stored on remote servers; drafts stay in your browser unless cleared.</li>
         <li><strong>SEO Friendly Slugs:</strong> Automatically sanitize article headers and titles into search-optimized hyphenated slugs.</li>
-        <li><strong>Undo & Redo Protection:</strong> Never lose your original draft with built-in state memory.</li>
+        <li><strong>Undo &amp; Redo Protection:</strong> Never lose your original draft with debounced state memory and local draft recovery.</li>
       </ul>
     </section>
 
@@ -422,7 +579,7 @@
 
       <details>
         <summary>3. Can I recover my draft if I make a mistake?</summary>
-        <p>Yes, simply press the <strong>Undo</strong> button to instantly restore your previous version step-by-step.</p>
+        <p>Yes, use <strong>Undo</strong> and <strong>Redo</strong> to step through recent edits, plus local draft auto-save protects against accidental reloads.</p>
       </details>
 
       <details>
@@ -432,212 +589,435 @@
 
       <details>
         <summary>5. Is there an input word limit?</summary>
-        <p>No, there are no character or word limitations. You can format short code snippets or lengthy 50,000-word manuscripts without delay.</p>
+        <p>No, there are no artificial character or word limits. Debounced updates and RAF batching keep long documents responsive.</p>
       </details>
     </section>
 
     <footer>
-      <p style="margin: 0 0 10px 0; color: #8b949e;">
-        &copy; 2026 <strong>The AI Hub Tools</strong>. All rights reserved.
+      <p style="margin: 0 0 10px 0; color: var(--muted);">
+        &copy; 2026 <strong>PanchalTools</strong>. All rights reserved.
       </p>
       <p style="margin: 0;">
-        <a href="index.html">Home</a> | 
-        <a href="about.html">About Us</a> | 
-        <a href="contact.html">Contact Us</a> | 
-        <a href="privacy-policy.html">Privacy Policy</a> | 
+        <a href="index.html">Home</a> |
+        <a href="about.html">About Us</a> |
+        <a href="contact.html">Contact Us</a> |
+        <a href="privacy-policy.html">Privacy Policy</a> |
         <a href="terms.html">Terms & Conditions</a>
       </p>
     </footer>
   </div>
 
   <script>
+  (function() {
+    'use strict';
+
+    const BUILD_VERSION = '4.0.0';
+    const DRAFT_KEY = 'panchaltools_case_draft_v3';
+    const THEME_KEY = 'aihub_theme';
+    const MAX_FILE_BYTES = 10 * 1024 * 1024;
+    const STOPWORDS = new Set(['the','and','for','are','but','not','you','all','can','her','was','one','our','out','day','get','has','him','his','how','man','new','now','old','see','two','way','who','boy','did','its','let','put','say','she','too','use','with','that','this','from','have','they','will','your','what','when','where','which','into','than','then','them','been','were','more','some','such','only','over','also','back','after','most','very','just','each','make','like','time','know','take','year','good','could','other','look','come','think','work','first','well','even','want','because','any','these','give','us','hai','aur','ke','ki','ka','se','me','mein','ko','hi','to']);
+
     const input = document.getElementById('textInput');
     const undoBtn = document.getElementById('undoBtn');
+    const redoBtn = document.getElementById('redoBtn');
     const toast = document.getElementById('statusToast');
-    let toastTimer = null;
+    const txtFileInput = document.getElementById('txtFileInput');
+    const encoder = new TextEncoder();
 
-    let historyStack = [];
+    let toastTimer = null, inputTimer = null, rafId = null;
+    let historyStack = [], redoStack = [];
+    let selectionOnly = false, fontPx = 15, recognition = null, isDirtyLarge = false;
+    let detectedLinks = [];
+    let lastStats = { words: 0, unique: 0, chars: 0, noSpace: 0, bytes: 0, sentences: 0, paras: 0, lines: 0, readTime: '0 min', speakTime: '0 min', avgWord: '0', longest: '-', readability: '-', emojis: 0, links: 0, topKeywords: [] };
+
+    function safeStorageGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+    function safeStorageSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+    function safeStorageDel(k) { try { localStorage.removeItem(k); } catch (e) {} }
+    function normalizeText(raw) { return String(raw || '').replace(/\r\n?/g, '\n').replace(/[\u200B-\u200D\uFEFF]/g, ''); }
 
     function showToast(msg, type = 'success') {
       if (toastTimer) clearTimeout(toastTimer);
-      toast.innerText = msg;
+      toast.textContent = msg;
       toast.className = type === 'success' ? 'toast-success' : 'toast-warning';
       toast.style.display = 'block';
-      toastTimer = setTimeout(() => {
-        toast.style.display = 'none';
-      }, 2500);
+      toastTimer = setTimeout(() => { toast.style.display = 'none'; }, 2400);
     }
 
-    function recordHistory() {
-      if (historyStack.length === 0 || historyStack[historyStack.length - 1] !== input.value) {
-        historyStack.push(input.value);
-        if (historyStack.length > 25) historyStack.shift();
-      }
+    window.addEventListener('error', () => showToast('Unexpected UI error handled safely.', 'warning'));
+
+    function syncHistoryButtons() {
       undoBtn.disabled = historyStack.length <= 1;
+      redoBtn.disabled = redoStack.length === 0;
+    }
+
+    function pushHistory(val, clearRedo = true) {
+      if (historyStack.length === 0 || historyStack[historyStack.length - 1] !== val) {
+        historyStack.push(val);
+        if (historyStack.length > 80) historyStack.shift();
+        if (clearRedo) redoStack = [];
+      }
+      syncHistoryButtons();
+    }
+
+    function setLimitBar(barId, lblId, count, limit) {
+      const pct = Math.min(100, Math.round((count / limit) * 100));
+      const bar = document.getElementById(barId);
+      const lbl = document.getElementById(lblId);
+      if (bar) { bar.style.width = pct + '%'; bar.style.background = count > limit ? '#ef4444' : 'var(--accent)'; }
+      if (lbl) lbl.textContent = `${count}/${limit}`;
+    }
+
+    function updateStatsNow() {
+      const text = normalizeText(input.value);
+      const trimmed = text.trim();
+      const chars = text.length;
+      const noSpace = text.replace(/\s+/g, '').length;
+      const bytes = encoder.encode(text).length;
+      const wordsArr = trimmed ? trimmed.split(/\s+/) : [];
+      const words = wordsArr.length;
+      const paras = trimmed ? text.split(/\n{2,}/).filter(p => p.trim().length > 0).length : 0;
+      const lines = chars === 0 ? 0 : text.split('\n').length;
+      const sentences = trimmed ? (trimmed.match(/[^.!?]+[.!?]+(?=\s|$)|[^.!?]+$/g) || []).length : 0;
+
+      const wpm = Math.max(100, Number(document.getElementById('wpmSelect').value) || 200);
+      const readTime = words === 0 ? '0 min' : (words < 50 ? '< 1 min' : `${Math.ceil(words / wpm)} min`);
+      const speakTime = words === 0 ? '0 min' : (words < 35 ? '< 1 min' : `${Math.ceil(words / 130)} min`);
+
+      const lettersOnly = wordsArr.map(w => w.replace(/[^\p{L}\p{N}]/gu, '')).filter(Boolean);
+      const unique = new Set(lettersOnly.map(w => w.toLowerCase())).size;
+      const avgWord = lettersOnly.length ? (lettersOnly.reduce((a, b) => a + b.length, 0) / lettersOnly.length).toFixed(1) : '0';
+      const longest = lettersOnly.reduce((best, cur) => cur.length > best.length ? cur : best, '');
+
+      const avgSentLen = sentences > 0 ? words / sentences : 0;
+      const readability = words === 0 ? '-' : (avgSentLen <= 14 ? 'Crisp' : (avgSentLen <= 22 ? 'Editorial' : 'Dense'));
+
+      const alphaChars = (text.match(/\p{L}/gu) || []).length;
+      const upperAlpha = (text.match(/\p{Lu}/gu) || []).length;
+      const capsAlert = document.getElementById('capsAlert');
+      if (capsAlert) capsAlert.style.display = (alphaChars > 20 && upperAlpha / alphaChars > 0.65) ? 'inline-block' : 'none';
+
+      const emojiMatches = text.match(/\p{Extended_Pictographic}/gu);
+      const emojis = emojiMatches ? emojiMatches.length : 0;
+      detectedLinks = Array.from(new Set(text.match(/(https?:\/\/\S+|[^\s@]+@[^\s@]+\.[^\s@]+)/gi) || []));
+
+      const freq = new Map();
+      for (const w of lettersOnly) {
+        const lw = w.toLowerCase();
+        if (lw.length < 3 || STOPWORDS.has(lw)) continue;
+        freq.set(lw, (freq.get(lw) || 0) + 1);
+      }
+      const topKeywords = Array.from(freq.entries()).sort((a, b) => b[1] - a[1]).slice(0, 4).map(([k, v]) => `${k} (${v})`);
+
+      lastStats = { words, unique, chars, noSpace, bytes, sentences, paras, lines, readTime, speakTime, avgWord, longest: longest || '-', readability, emojis, links: detectedLinks.length, topKeywords };
+
+      document.getElementById('wordCount').textContent = String(words);
+      document.getElementById('uniqueCount').textContent = String(unique);
+      document.getElementById('charCount').textContent = String(chars);
+      document.getElementById('charNoSpaceCount').textContent = String(noSpace);
+      document.getElementById('byteCount').textContent = bytes > 1024 ? `${(bytes / 1024).toFixed(1)}KB` : `${bytes}B`;
+      document.getElementById('sentenceCount').textContent = String(sentences);
+      document.getElementById('paraCount').textContent = String(paras);
+      document.getElementById('lineCount').textContent = String(lines);
+      document.getElementById('readingTime').textContent = readTime;
+      document.getElementById('speakingTime').textContent = speakTime;
+      document.getElementById('readabilityLabel').textContent = readability;
+      document.getElementById('avgWordLen').textContent = String(avgWord);
+      document.getElementById('longestWord').textContent = longest ? longest.slice(0, 14) : '-';
+      document.getElementById('emojiCount').textContent = String(emojis);
+      document.getElementById('linkCount').textContent = String(detectedLinks.length);
+      document.getElementById('topKeywords').textContent = topKeywords.length ? topKeywords.join(', ') : '-';
+
+      setLimitBar('barSms', 'limSms', chars, 160);
+      setLimitBar('barMeta', 'limMeta', chars, 160);
+      setLimitBar('barTweet', 'limTweet', chars, 280);
+      setLimitBar('barLi', 'limLi', chars, 210);
+      isDirtyLarge = chars > 2000;
+      renderLinksDrawer();
+    }
+
+    function renderLinksDrawer() {
+      const ul = document.getElementById('linksList');
+      if (!ul) return;
+      if (!detectedLinks.length) {
+        ul.innerHTML = '<li>No URLs or emails found in text.</li>';
+        return;
+      }
+      const frag = document.createDocumentFragment();
+      detectedLinks.forEach(item => {
+        const li = document.createElement('li');
+        li.textContent = item;
+        frag.appendChild(li);
+      });
+      ul.replaceChildren(frag);
     }
 
     function updateStats() {
-      const text = input.value;
-      
-      document.getElementById('charCount').innerText = text.length;
-
-      const charsNoSpace = text.replace(/\s+/g, '').length;
-      document.getElementById('charNoSpaceCount').innerText = charsNoSpace;
-
-      const words = text.trim().split(/\s+/).filter(w => w.length > 0);
-      const wordTotal = text.trim() === '' ? 0 : words.length;
-      document.getElementById('wordCount').innerText = wordTotal;
-
-      const paragraphs = text.split(/\n+/).filter(p => p.trim().length > 0);
-      document.getElementById('paraCount').innerText = text.trim() === '' ? 0 : paragraphs.length;
-
-      const lines = text.length === 0 ? 0 : text.split('\n').length;
-      document.getElementById('lineCount').innerText = lines;
-
-      if (wordTotal === 0) {
-        document.getElementById('readingTime').innerText = '0 min';
-      } else if (wordTotal < 60) {
-        document.getElementById('readingTime').innerText = '< 1 min';
-      } else {
-        const minutes = Math.ceil(wordTotal / 200);
-        document.getElementById('readingTime').innerText = `${minutes} min`;
-      }
+      if (rafId) cancelAnimationFrame(rafId);
+      rafId = requestAnimationFrame(updateStatsNow);
     }
 
-    function applyTransform(type) {
-      if (!input.value.trim()) {
-        showToast('Please enter some text first!', 'warning');
-        return;
-      }
-      recordHistory();
+    window.switchTab = function(panelId, btn) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b === btn));
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === panelId));
+    };
 
-      switch(type) {
-        case 'uppercase':
-          input.value = input.value.toUpperCase();
-          break;
-        case 'lowercase':
-          input.value = input.value.toLowerCase();
-          break;
-        case 'titlecase':
-          input.value = input.value.toLowerCase().replace(/(^[a-z\u00C0-\u024F]|[\s\-_"'\(\[\{][a-z\u00C0-\u024F])/g, char => char.toUpperCase());
-          break;
-        case 'sentencecase':
-          input.value = input.value.toLowerCase().replace(/(^\s*|[.!?]\s*)([a-z\u00C0-\u024F])/g, (m, p, c) => p + c.toUpperCase());
-          break;
-        case 'alternatecase':
-          input.value = input.value.split('').map((c, i) => i % 2 === 0 ? c.toLowerCase() : c.toUpperCase()).join('');
-          break;
-        case 'slugcase':
-          input.value = input.value
-            .toLowerCase()
-            .trim()
-            .replace(/[^\w\s-]/g, '')
-            .replace(/[\s_-]+/g, '-')
-            .replace(/^-+|-+$/g, '');
-          break;
-        case 'cleanspaces':
-          input.value = input.value.replace(/[ \t]+/g, ' ').replace(/\n\s*\n/g, '\n\n').trim();
-          showToast('Extra spaces cleaned!');
-          break;
-      }
-      recordHistory();
-      updateStats();
-    }
+    window.toggleLinksDrawer = function() {
+      document.getElementById('linksDrawer').classList.toggle('open');
+    };
 
-    function undo() {
-      if (historyStack.length > 1) {
-        historyStack.pop();
-        input.value = historyStack[historyStack.length - 1];
+    window.copyDetectedLinks = function() {
+      if (!detectedLinks.length) return showToast('No links to copy.', 'warning');
+      copyValue(detectedLinks.join('\n'), 'Links copied!');
+    };
+
+    window.copyEmbedSnippet = function() {
+      const snippet = `<iframe src="https://panchaltools.com/case-word-counter.html" width="100%" height="760" style="border:0;border-radius:12px;" loading="lazy"></iframe>`;
+      copyValue(snippet, 'Embed iframe copied!');
+    };
+
+    window.scheduleStats = function() { updateStats(); };
+
+    window.scheduleInput = function() {
+      clearTimeout(inputTimer);
+      inputTimer = setTimeout(() => {
+        const clean = normalizeText(input.value);
+        pushHistory(clean, true);
+        safeStorageSet(DRAFT_KEY, clean);
+        document.getElementById('draftStatus').textContent = 'Saved';
         updateStats();
-        undoBtn.disabled = historyStack.length <= 1;
-        showToast('Action undone!');
-      }
+      }, 150);
+    };
+
+    function toWords(str) {
+      return normalizeText(str).replace(/[^\p{L}\p{N}]+/gu, ' ').trim().split(/\s+/).filter(Boolean);
     }
 
-    async function pasteText() {
-      try {
-        const clipText = await navigator.clipboard.readText();
-        if (clipText) {
-          recordHistory();
-          input.value = clipText;
-          recordHistory();
-          updateStats();
-          showToast('Text pasted successfully!');
-        } else {
-          showToast('Clipboard is empty!', 'warning');
+    function transformChunk(current, type) {
+      switch (type) {
+        case 'uppercase': return current.toUpperCase();
+        case 'lowercase': return current.toLowerCase();
+        case 'titlecase': return current.toLowerCase().replace(/(^|[\s\-"'([{])([\p{L}])/gu, (m, p, c) => p + c.toUpperCase());
+        case 'sentencecase': return current.toLowerCase().replace(/(^\s*|[.!?]+\s+)([\p{L}])/gu, (m, p, c) => p + c.toUpperCase());
+        case 'alternatecase': {
+          let idx = 0;
+          return Array.from(current).map(ch => {
+            if (!/\p{L}/u.test(ch)) return ch;
+            const out = idx % 2 === 0 ? ch.toLowerCase() : ch.toUpperCase();
+            idx++;
+            return out;
+          }).join('');
         }
-      } catch (err) {
-        showToast('Permission denied. Use Ctrl+V instead!', 'warning');
+        case 'slugcase': return current.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^\p{L}\p{N}\s-]/gu, '').trim().replace(/[\s_-]+/g, '-').replace(/^-+|-+$/g, '');
+        case 'camelcase': { const w = toWords(current); return w.map((x, i) => i === 0 ? x.toLowerCase() : x.charAt(0).toUpperCase() + x.slice(1).toLowerCase()).join(''); }
+        case 'pascalcase': return toWords(current).map(x => x.charAt(0).toUpperCase() + x.slice(1).toLowerCase()).join('');
+        case 'snakecase': return toWords(current).map(x => x.toLowerCase()).join('_');
+        case 'cleanspaces': return current.replace(/[ \t]+/g, ' ').replace(/\n{3,}/g, '\n\n').trim();
+        case 'stripempty': return current.split('\n').filter(l => l.trim().length > 0).join('\n');
+        case 'striphtml': return current.replace(/<[^>]*>/g, '');
+        case 'quotes': return current.replace(/[“”]/g, '"').replace(/[‘’]/g, "'");
+        case 'sortlines': return current.split('\n').sort((a, b) => a.localeCompare(b)).join('\n');
+        case 'dedupelines': {
+          const seen = new Set();
+          return current.split('\n').filter(line => { const k = line.trim(); if (seen.has(k)) return false; seen.add(k); return true; }).join('\n');
+        }
+        case 'trimlines': return current.split('\n').map(line => line.trim()).join('\n');
+        case 'numberlines': return current.split('\n').map((line, i) => `${i + 1}. ${line}`).join('\n');
+        case 'reverselines': return current.split('\n').reverse().join('\n');
+        case 'shufflelines': {
+          const arr = current.split('\n');
+          for (let i = arr.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [arr[i], arr[j]] = [arr[j], arr[i]]; }
+          return arr.join('\n');
+        }
+        default: return current;
       }
     }
 
-    function clearText() {
-      if (!input.value) {
-        showToast('Workspace is already empty!', 'warning');
-        return;
-      }
-      if (input.value.length > 60) {
-        if (!confirm('Are you sure you want to clear all text?')) return;
-      }
-      recordHistory();
-      input.value = '';
-      recordHistory();
+    window.applyTransform = function(type) {
+      const current = normalizeText(input.value);
+      if (!current.trim()) return showToast('Please enter some text first!', 'warning');
+      pushHistory(current, true);
+      const s = input.selectionStart ?? 0, e = input.selectionEnd ?? 0;
+      const next = (selectionOnly && e > s) ? (current.slice(0, s) + transformChunk(current.slice(s, e), type) + current.slice(e)) : transformChunk(current, type);
+      input.value = next;
+      pushHistory(next, true);
+      safeStorageSet(DRAFT_KEY, next);
+      document.getElementById('draftStatus').textContent = 'Saved';
       updateStats();
-      showToast('Text cleared!');
-    }
+      showToast(`Applied ${type}`);
+    };
 
-    function downloadText() {
-      if (!input.value.trim()) {
-        showToast('No text available to download!', 'warning');
-        return;
-      }
-      const blob = new Blob([input.value], { type: 'text/plain;charset=utf-8' });
-      const link = document.createElement('a');
-      link.href = URL.createObjectURL(blob);
-      link.download = 'text-content.txt';
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-      URL.revokeObjectURL(link.href);
-      showToast('Downloaded successfully!');
-    }
+    window.applyPrefixSuffix = function() {
+      const pre = document.getElementById('prefixInput').value || '', suf = document.getElementById('suffixInput').value || '';
+      const current = normalizeText(input.value);
+      if (!current.trim()) return showToast('Enter text first.', 'warning');
+      pushHistory(current, true);
+      const next = current.split('\n').map(l => `${pre}${l}${suf}`).join('\n');
+      input.value = next; pushHistory(next, true); safeStorageSet(DRAFT_KEY, next); updateStats(); showToast('Wrapped lines');
+    };
 
-    async function copyText() {
-      if (!input.value.trim()) {
-        showToast('Workspace is empty!', 'warning');
-        return;
+    window.replaceAllText = function() {
+      const findVal = document.getElementById('findInput').value, repVal = document.getElementById('replaceInput').value;
+      const ci = document.getElementById('caseInsensitiveFind').checked;
+      if (!findVal) return showToast('Enter text to find.', 'warning');
+      const current = normalizeText(input.value);
+      const rx = new RegExp(findVal.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), ci ? 'gi' : 'g');
+      const matches = current.match(rx);
+      if (!matches || !matches.length) return showToast('No matches found.', 'warning');
+      pushHistory(current, true);
+      const next = current.replace(rx, repVal);
+      input.value = next; pushHistory(next, true); safeStorageSet(DRAFT_KEY, next); updateStats(); showToast(`Replaced ${matches.length} match(es)`);
+    };
+
+    window.undo = function() {
+      if (historyStack.length > 1) {
+        redoStack.push(historyStack.pop());
+        const prev = historyStack[historyStack.length - 1];
+        input.value = prev; safeStorageSet(DRAFT_KEY, prev); updateStats(); syncHistoryButtons(); showToast('Action undone');
       }
+    };
+
+    window.redo = function() {
+      if (redoStack.length > 0) {
+        const next = redoStack.pop();
+        historyStack.push(next);
+        input.value = next; safeStorageSet(DRAFT_KEY, next); updateStats(); syncHistoryButtons(); showToast('Action redone');
+      }
+    };
+
+    window.pasteText = async function() {
+      if (!navigator.clipboard || !navigator.clipboard.readText) return showToast('Use Ctrl+V to paste.', 'warning');
       try {
-        await navigator.clipboard.writeText(input.value);
-        showToast('Copied to clipboard!');
-      } catch (err) {
-        input.select();
-        document.execCommand('copy');
-        showToast('Copied to clipboard!');
+        const clipText = normalizeText(await navigator.clipboard.readText());
+        if (!clipText) return showToast('Clipboard is empty!', 'warning');
+        pushHistory(normalizeText(input.value), true);
+        const start = input.selectionStart ?? input.value.length, end = input.selectionEnd ?? input.value.length;
+        const next = input.value.slice(0, start) + clipText + input.value.slice(end);
+        input.value = next; pushHistory(next, true); safeStorageSet(DRAFT_KEY, next); updateStats(); showToast('Text pasted!');
+      } catch (err) { showToast('Permission denied. Use Ctrl+V instead!', 'warning'); }
+    };
+
+    window.clearText = function() {
+      if (!input.value) return showToast('Workspace is already empty!', 'warning');
+      pushHistory(normalizeText(input.value), true);
+      input.value = ''; pushHistory('', true); safeStorageSet(DRAFT_KEY, ''); updateStats(); showToast('Text cleared (Undo available)');
+    };
+
+    window.clearSavedDraft = function() { safeStorageDel(DRAFT_KEY); document.getElementById('draftStatus').textContent = 'Cleared'; showToast('Saved draft removed'); };
+
+    function safeFilename(name) { return String(name || 'panchaltools-text').trim().replace(/[^a-zA-Z0-9._-]/g, '_') || 'panchaltools-text'; }
+
+    window.downloadText = function(fmt) {
+      const text = normalizeText(input.value);
+      if (!text.trim()) return showToast('No text available to download!', 'warning');
+      updateStatsNow();
+      const base = safeFilename(document.getElementById('exportNameInput').value);
+      let payload = text, mime = 'text/plain;charset=utf-8', ext = 'txt';
+      if (fmt === 'md') { payload = `# PanchalTools Export\n\n- Words: ${lastStats.words}\n- Characters: ${lastStats.chars}\n- Readability: ${lastStats.readability}\n- Reading Time: ${lastStats.readTime}\n\n---\n\n${text}\n`; ext = 'md'; }
+      else if (fmt === 'json') { payload = JSON.stringify({ tool: 'PanchalTools Case Converter Pro Studio', version: BUILD_VERSION, exportedAt: new Date().toISOString(), stats: lastStats, text }, null, 2); mime = 'application/json;charset=utf-8'; ext = 'json'; }
+      const blob = new Blob([payload], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url; link.download = `${base}.${ext}`;
+      document.body.appendChild(link); link.click(); document.body.removeChild(link);
+      setTimeout(() => URL.revokeObjectURL(url), 1500);
+      showToast(`Downloaded ${base}.${ext}`);
+    };
+
+    async function copyValue(val, label) {
+      try { await navigator.clipboard.writeText(val); }
+      catch (err) {
+        const ta = document.createElement('textarea'); ta.value = val; ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta);
       }
+      showToast(label);
     }
-  </script> 
-    <!-- Related Calculator & Utility Tools Section -->
-  <div class="container" style="margin-top: 30px; margin-bottom: 30px;">
-    <div style="background: #ffffff; border: 1px solid #cbd5e1; border-radius: 12px; padding: 22px;">
-      <h3 style="font-size: 16px; font-weight: 700; margin-bottom: 14px; color: #0f172a;">
+
+    window.copyText = function() { if (!input.value.trim()) return showToast('Workspace is empty!', 'warning'); copyValue(input.value, 'Copied to clipboard!'); };
+    window.copyStatsSummary = function() { updateStatsNow(); const s = lastStats; copyValue(`${s.words} words (${s.unique} unique) • ${s.chars} chars • ${s.readability} • ${s.readTime} read / ${s.speakTime} speak`, 'Stats copied!'); };
+    window.copyMarkdownQuote = function() { const t = normalizeText(input.value).trim(); if (!t) return showToast('Workspace is empty!', 'warning'); copyValue(t.split('\n').map(l => `> ${l}`).join('\n'), 'Markdown quote copied!'); };
+
+    window.speakText = function() {
+      if (!('speechSynthesis' in window)) return showToast('Speech synthesis not supported.', 'warning');
+      const t = normalizeText(input.value).trim(); if (!t) return showToast('Enter text to listen.', 'warning');
+      window.speechSynthesis.cancel(); window.speechSynthesis.speak(new SpeechSynthesisUtterance(t.slice(0, 4000))); showToast('Playing audio');
+    };
+
+    window.toggleVoiceInput = function() {
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SR) return showToast('Voice dictation not supported here.', 'warning');
+      if (recognition) { recognition.stop(); recognition = null; return; }
+      recognition = new SR(); recognition.interimResults = false;
+      recognition.onresult = (ev) => {
+        const spoken = ev.results[0][0].transcript || '';
+        pushHistory(normalizeText(input.value), true);
+        input.value = (input.value ? input.value + ' ' : '') + spoken;
+        pushHistory(normalizeText(input.value), true); safeStorageSet(DRAFT_KEY, input.value); updateStats(); showToast('Dictation added');
+      };
+      recognition.onend = () => { recognition = null; }; recognition.start(); showToast('Listening...');
+    };
+
+    window.loadSampleText = function() {
+      const sample = 'PanchalTools Case Converter Pro Studio helps writers, coders, and editors clean drafts fast.\n\nTry UPPERCASE, camelCase, Dedupe Lines, or export JSON with zero backend!';
+      pushHistory(normalizeText(input.value), true); input.value = sample; pushHistory(sample, true); safeStorageSet(DRAFT_KEY, sample); updateStats(); showToast('Sample loaded');
+    };
+
+    window.toggleSelectionMode = function() { selectionOnly = !selectionOnly; const b = document.getElementById('selModeBtn'); b.textContent = selectionOnly ? '✂️ Sel-Only: ON' : '✂️ Sel-Only: OFF'; b.setAttribute('aria-pressed', String(selectionOnly)); b.classList.toggle('active-toggle', selectionOnly); };
+    window.toggleWrap = function() { const nw = input.classList.toggle('nowrap'); const b = document.getElementById('wrapBtn'); b.textContent = nw ? '↵ Wrap: OFF' : '↵ Wrap: ON'; b.setAttribute('aria-pressed', String(!nw)); };
+    window.toggleMono = function() { const m = input.classList.toggle('mono'); const b = document.getElementById('monoBtn'); b.setAttribute('aria-pressed', String(m)); b.classList.toggle('active-toggle', m); };
+    window.adjustFontSize = function(d) { fontPx = Math.max(12, Math.min(26, fontPx + d)); input.style.fontSize = fontPx + 'px'; showToast(`Font: ${fontPx}px`); };
+    window.toggleZenMode = function() { const z = document.body.classList.toggle('zen-mode'); input.classList.toggle('tall', z); const b = document.getElementById('zenBtn'); b.setAttribute('aria-pressed', String(z)); b.classList.toggle('active-toggle', z); };
+    window.toggleTheme = function() { const l = document.body.classList.toggle('light-mode'); const b = document.getElementById('themeBtn'); b.textContent = l ? '🌙 Dark' : '☀️ Light'; b.setAttribute('aria-pressed', String(l)); safeStorageSet(THEME_KEY, l ? 'light' : 'dark'); };
+
+    function loadTxtFile(file) {
+      if (!file) return;
+      if (file.size > MAX_FILE_BYTES) return showToast('File exceeds 10MB limit.', 'warning');
+      const reader = new FileReader();
+      reader.onload = () => { const c = normalizeText(reader.result); pushHistory(normalizeText(input.value), true); input.value = c; pushHistory(c, true); safeStorageSet(DRAFT_KEY, c); updateStats(); showToast(`Loaded ${file.name}`); };
+      reader.readAsText(file);
+    }
+
+    txtFileInput.addEventListener('change', (e) => loadTxtFile(e.target.files && e.target.files[0]));
+    input.addEventListener('dragover', (e) => e.preventDefault());
+    input.addEventListener('drop', (e) => { const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]; if (f && (f.type.startsWith('text/') || /\.(txt|md)$/i.test(f.name))) { e.preventDefault(); loadTxtFile(f); } });
+
+    document.addEventListener('keydown', (e) => {
+      const k = (e.key || '').toUpperCase();
+      if ((e.ctrlKey || e.metaKey) && e.shiftKey && k === 'C') { e.preventDefault(); copyText(); }
+      else if ((e.ctrlKey || e.metaKey) && e.altKey && k === 'Z') { e.preventDefault(); undo(); }
+      else if ((e.ctrlKey || e.metaKey) && e.altKey && k === 'Y') { e.preventDefault(); redo(); }
+    });
+
+    window.addEventListener('beforeunload', (e) => { if (isDirtyLarge) { e.preventDefault(); e.returnValue = ''; } });
+
+    const savedTheme = safeStorageGet(THEME_KEY);
+    if (savedTheme === 'light') { document.body.classList.add('light-mode'); const b = document.getElementById('themeBtn'); b.textContent = '🌙 Dark'; b.setAttribute('aria-pressed', 'true'); }
+    const savedDraft = safeStorageGet(DRAFT_KEY);
+    if (savedDraft) { input.value = savedDraft; document.getElementById('draftStatus').textContent = 'Restored'; }
+    pushHistory(normalizeText(input.value), true);
+    updateStatsNow();
+  })();
+  </script>
+
+  <!-- Related Calculator & Utility Tools Section -->
+  <div class="container related-wrap" style="margin-top: 30px; margin-bottom: 30px;">
+    <div class="related-card">
+      <h3>
         🔢 सम्बंधित Calculator & Utility Tools (Related Tools):
       </h3>
       <div style="display: flex; flex-wrap: wrap; gap: 10px;">
-        <a href="age-calculator.html" style="padding: 8px 14px; background: rgba(147, 51, 234, 0.08); color: #9333ea; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600;">🎂 Age Calculator</a>
-        <a href="word-counter.html" style="padding: 8px 14px; background: rgba(147, 51, 234, 0.08); color: #9333ea; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600;">📊 Word Counter</a>
-        <a href="days-calculator.html" style="padding: 8px 14px; background: rgba(147, 51, 234, 0.08); color: #9333ea; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600;">📅 Days Calculator</a>
-        <a href="unit-converter.html" style="padding: 8px 14px; background: rgba(147, 51, 234, 0.08); color: #9333ea; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600;">⚖️ Unit Converter</a>
+        <a href="age-calculator.html" style="padding: 8px 14px; background: rgba(147, 51, 234, 0.14); color: #c084fc; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600;">🎂 Age Calculator</a>
+        <a href="word-counter.html" style="padding: 8px 14px; background: rgba(147, 51, 234, 0.14); color: #c084fc; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600;">📊 Word Counter</a>
+        <a href="days-calculator.html" style="padding: 8px 14px; background: rgba(147, 51, 234, 0.14); color: #c084fc; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600;">📅 Days Calculator</a>
+        <a href="unit-converter.html" style="padding: 8px 14px; background: rgba(147, 51, 234, 0.14); color: #c084fc; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600;">⚖️ Unit Converter</a>
         <a href="index.html" style="padding: 8px 14px; background: #9333ea; color: #ffffff; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600;">← All Tools</a>
       </div>
     </div>
   </div>
-  <script src="translator.js"></script>
-<script src="share-buttons.js"></script>
- <script src="schema.js"></script>
-<script src="https://theaihub-tools.github.io/all-tools/tool-embed.js" defer></script>
-<script src="https://theaihub-tools.github.io/all-tools/coffee.js" defer></script>
-<script src="https://theaihub-tools.github.io/all-tools/trust-badge.js" defer></script>
-  
+  <script src="translator.js" referrerpolicy="no-referrer-when-downgrade"></script>
+  <script src="share-buttons.js" referrerpolicy="no-referrer-when-downgrade"></script>
+  <script src="schema.js" referrerpolicy="no-referrer-when-downgrade"></script>
+  <script src="https://panchaltools.com/tool-embed.js" defer referrerpolicy="no-referrer-when-downgrade"></script>
+  <script src="https://panchaltools.com/coffee.js" defer referrerpolicy="no-referrer-when-downgrade"></script>
+  <script src="https://panchaltools.com/trust-badge.js" defer referrerpolicy="no-referrer-when-downgrade"></script>
 </body>
 </html>
