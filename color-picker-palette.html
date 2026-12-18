@@ -14,15 +14,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
   <!-- SEO Meta Tags -->
-  <title>Color Picker & Palette Generator Pro | Panchal Tools</title>
-  <meta name="description" content="Ultra-fast client-side color picker, smart palette generator, WCAG contrast checker, color blindness preview, and CSS/Tailwind/Gradient/JSON/SVG/PNG exporter." />
+  <title>Color Picker & Palette Generator Pro | PanchalTools</title>
+  <meta name="description" content="Fast client-side color picker, smart palette generator, WCAG contrast checker, color vision simulator, permalink sharing, and CSS/Tailwind/JSON/SVG/PNG exporter." />
   <meta name="keywords" content="color picker, palette generator, eyedropper, wcag contrast checker, color blindness simulator, css gradient, tailwind colors, json tokens, svg palette, png export" />
   <meta name="robots" content="index, follow" />
+  <meta property="og:locale" content="en_US" />
   <link rel="canonical" href="https://panchaltools.com/all-tools/color-picker-palette.html" />
 
   <!-- Open Graph / Social Sharing -->
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Color Picker & Palette Generator Pro | Panchal Tools" />
+  <meta property="og:title" content="Color Picker & Palette Generator Pro | PanchalTools" />
   <meta property="og:description" content="Pick colors, check WCAG contrast & color vision, generate smart palettes, and export HEX, CSS, Gradient, Tailwind, JSON, SVG, and PNG." />
   <meta property="og:url" content="https://panchaltools.com/all-tools/color-picker-palette.html" />
   <meta property="og:image" content="https://panchaltools.com/all-tools/color-picker-banner.jpg" />
@@ -31,7 +32,7 @@
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Color Picker & Palette Generator Pro | Panchal Tools" />
+  <meta name="twitter:title" content="Color Picker & Palette Generator Pro | PanchalTools" />
   <meta name="twitter:description" content="Pick colors, check WCAG contrast & color vision, generate smart palettes, and export HEX, CSS, Gradient, Tailwind, JSON, SVG, and PNG." />
   <meta name="twitter:image" content="https://panchaltools.com/all-tools/color-picker-banner.jpg" />
 
@@ -40,7 +41,7 @@
   {
     "@context": "https://schema.org",
     "@type": "WebApplication",
-    "name": "Color Picker & Palette Generator Pro | Panchal Tools",
+    "name": "Color Picker & Palette Generator Pro | PanchalTools",
     "url": "https://panchaltools.com/all-tools/color-picker-palette.html",
     "applicationCategory": "DesignApplication",
     "operatingSystem": "All",
@@ -52,43 +53,10 @@
     },
     "publisher": {
       "@type": "Organization",
-      "name": "Panchal Tools",
+      "name": "PanchalTools",
       "url": "https://panchaltools.com"
     },
     "description": "Client-side color picker, WCAG contrast checker, color blindness preview, and multi-format palette generator."
-  }
-  </script>
-
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": [
-      {
-        "@type": "Question",
-        "name": "Does the color picker work across Firefox, Safari, and Chrome?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Yes. Supported browsers use the native EyeDropper API, while Firefox, Safari, and other browsers automatically fall back to the color picker, HEX/RGB/HSL inspector, and swatches."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "What contrast standards are checked?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "It evaluates WCAG 2.1 contrast ratios for normal text (4.5:1 AA, 7:1 AAA) and large text (3:1 AA Large) against black and white."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Can I undo, redo, save palettes, and export in multiple formats?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Yes. You can undo/redo palette history, save a favorite palette locally, preview color vision filters, and copy or export HEX, CSS variables, CSS gradients, Tailwind, JSON, SVG, or PNG."
-        }
-      }
-    ]
   }
   </script>
 
@@ -181,8 +149,14 @@
       align-items: center;
       justify-content: center;
       gap: 10px;
-      margin-bottom: 12px;
+      margin-bottom: 8px;
       flex-wrap: wrap;
+    }
+
+    .fallback-note {
+      color: var(--muted);
+      font-size: 12px;
+      margin: 0 0 12px 0;
     }
 
     input[type="color"] {
@@ -265,6 +239,11 @@
       border-color: var(--accent);
     }
 
+    button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
     .shades-strip {
       display: grid;
       grid-template-columns: repeat(9, 1fr);
@@ -274,7 +253,7 @@
     }
 
     .shade-chip {
-      height: 26px;
+      height: 28px;
       border-radius: 6px;
       border: 1px solid rgba(255, 255, 255, 0.14);
       cursor: pointer;
@@ -297,8 +276,8 @@
       align-self: center;
       padding: 6px 10px;
       border-radius: 7px;
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      background: rgba(0, 0, 0, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: rgba(13, 17, 23, 0.78);
       color: #ffffff;
       font-size: 13px;
       text-align: center;
@@ -327,7 +306,7 @@
       font-size: 11px;
       padding: 2px 7px;
       border-radius: 5px;
-      background: rgba(0, 0, 0, 0.78);
+      background: rgba(0, 0, 0, 0.85);
       color: #ffffff;
     }
 
@@ -362,7 +341,7 @@
       cursor: pointer;
     }
 
-    .primary-btn:hover {
+    .primary-btn:hover:not(:disabled) {
       background: var(--green-hover);
     }
 
@@ -377,7 +356,7 @@
       cursor: pointer;
     }
 
-    .util-btn:hover {
+    .util-btn:hover:not(:disabled) {
       background: var(--blue-hover);
     }
 
@@ -393,7 +372,7 @@
     }
 
     .gradient-bar {
-      height: 30px;
+      height: 32px;
       border-radius: 8px;
       border: 1px solid var(--border);
       margin: 12px auto 0;
@@ -403,13 +382,13 @@
 
     .palette {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(105px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(112px, 1fr));
       gap: 9px;
       margin-top: 12px;
     }
 
     .swatch {
-      min-height: 112px;
+      min-height: 118px;
       border-radius: 10px;
       display: flex;
       flex-direction: column;
@@ -421,8 +400,9 @@
       transition: transform 0.12s ease;
     }
 
-    .swatch:hover {
+    .swatch:hover, .swatch:focus-visible {
       transform: translateY(-2px);
+      border-color: var(--accent);
     }
 
     .swatch-top {
@@ -434,10 +414,12 @@
 
     .mini-btn {
       border: none;
-      border-radius: 5px;
-      font-size: 11px;
+      border-radius: 6px;
+      font-size: 12px;
       font-weight: 700;
-      padding: 2px 6px;
+      min-width: 28px;
+      min-height: 28px;
+      padding: 4px 6px;
       cursor: pointer;
     }
 
@@ -584,28 +566,31 @@
   <div class="container">
     <main class="card">
       <h1>Color Picker & Palette Generator Pro</h1>
-      <p class="subtitle">Fast client-side color studio with WCAG contrast, color vision preview, history, and multi-format export.</p>
+      <p class="subtitle">Fast client-side color studio with WCAG contrast, color vision preview, history, permalinks, and multi-format export.</p>
 
       <div class="meta-bar">
         <span class="pill">Color: <strong id="colorNameLabel">Sky Blue</strong></span>
         <span class="pill"><strong>Space</strong> = Random</span>
         <span class="pill"><strong>G</strong> = Generate</span>
-        <span class="pill"><strong>Z</strong> = Undo</span>
+        <span class="pill"><strong>Ctrl+Z</strong> = Undo</span>
       </div>
 
       <div class="picker-box">
         <input type="color" id="colorPicker" value="#58a6ff" aria-label="Pick base color" />
         <div class="hex-wrap">
           <span>#</span>
-          <input type="text" id="hexInput" value="58A6FF" maxlength="7" aria-label="Hex color input" />
+          <input type="text" id="hexInput" value="58A6FF" maxlength="6" aria-label="Hex color input" />
         </div>
         <button type="button" id="eyeDropperBtn" class="util-btn">🎨 Pick Color</button>
       </div>
+      <p class="fallback-note">
+        Firefox/Safari fallback: screen eyedropper falls back to the built-in color picker &amp; HEX/RGB/HSL input.
+      </p>
 
       <div class="code-badges">
-        <button type="button" class="badge" id="hexValue">#58A6FF</button>
-        <button type="button" class="badge" id="rgbValue">rgb(88, 166, 255)</button>
-        <button type="button" class="badge" id="hslValue">hsl(212, 100%, 67%)</button>
+        <button type="button" class="badge" id="hexValue" title="Click to copy HEX">#58A6FF</button>
+        <button type="button" class="badge" id="rgbValue" title="Click to copy RGB">rgb(88, 166, 255)</button>
+        <button type="button" class="badge" id="hslValue" title="Click to copy HSL">hsl(212, 100%, 67%)</button>
       </div>
 
       <div class="shades-strip" id="shadesStrip" aria-label="Color shades strip"></div>
@@ -613,13 +598,13 @@
       <div class="contrast-box" id="contrastPreview" style="background-color: #58a6ff;">
         <input type="text" id="sampleTextInput" class="sample-input" value="Readable Sample Text" aria-label="Custom contrast sample text" />
         <div class="contrast-row">
-          <div class="contrast-card" style="color: #000000; background: rgba(255,255,255,0.48);">
+          <div class="contrast-card" style="color: #000000; background: rgba(255,255,255,0.55);">
             <span class="sample-mirror">Readable Sample Text</span>
-            <span class="score-badge" id="blackScore">8.2:1 • AAA</span>
+            <span class="score-badge" id="blackScore" title="WCAG 2.1 contrast vs black">8.2:1 • AAA</span>
           </div>
-          <div class="contrast-card" style="color: #ffffff; background: rgba(0,0,0,0.48);">
+          <div class="contrast-card" style="color: #ffffff; background: rgba(0,0,0,0.55);">
             <span class="sample-mirror">Readable Sample Text</span>
-            <span class="score-badge" id="whiteScore">2.6:1 • Fail</span>
+            <span class="score-badge" id="whiteScore" title="WCAG 2.1 contrast vs white">2.6:1 • Fail</span>
           </div>
         </div>
       </div>
@@ -644,6 +629,13 @@
           <option value="tritanopia">Vision: Tritanopia</option>
         </select>
 
+        <select id="gradAngle" aria-label="Gradient angle">
+          <option value="90deg">Grad: 90°</option>
+          <option value="135deg">Grad: 135°</option>
+          <option value="180deg">Grad: 180°</option>
+          <option value="45deg">Grad: 45°</option>
+        </select>
+
         <select id="swatchCount" aria-label="Palette color count">
           <option value="3">3 Colors</option>
           <option value="5" selected>5 Colors</option>
@@ -653,11 +645,13 @@
 
         <button type="button" id="genBtn" class="primary-btn">Generate</button>
         <button type="button" id="shuffleBtn" class="ghost-btn">🔀 Shuffle</button>
-        <button type="button" id="undoBtn" class="ghost-btn">↩ Undo</button>
-        <button type="button" id="redoBtn" class="ghost-btn">↪ Redo</button>
+        <button type="button" id="undoBtn" class="ghost-btn" disabled>↩ Undo</button>
+        <button type="button" id="redoBtn" class="ghost-btn" disabled>↪ Redo</button>
         <button type="button" id="toggleLockAllBtn" class="ghost-btn">🔒 Lock All</button>
         <button type="button" id="saveFavBtn" class="ghost-btn">⭐ Save</button>
         <button type="button" id="loadFavBtn" class="ghost-btn">📂 Load Saved</button>
+        <button type="button" id="copyLinkBtn" class="ghost-btn">🔗 Share URL</button>
+        <button type="button" id="resetBtn" class="ghost-btn">↺ Reset</button>
       </div>
 
       <div class="controls-row">
@@ -670,21 +664,21 @@
         <button type="button" id="exportPngBtn" class="util-btn">Export PNG</button>
       </div>
 
-      <div class="gradient-bar" id="gradientBar" title="Click to copy CSS linear-gradient"></div>
+      <div class="gradient-bar" id="gradientBar" role="button" tabindex="0" title="Click to copy CSS linear-gradient"></div>
       <div class="palette" id="paletteBox"></div>
       <div class="status-toast" id="statusMsg" role="status" aria-live="polite"></div>
     </main>
 
     <section class="section">
       <h2>About Color Picker & Palette Generator Pro</h2>
-      <p>Built for designers, developers, and creators on <strong>Panchal Tools</strong>, this browser-based tool runs locally without server uploads and supports WCAG 2.1 contrast checking, color vision simulation, palette history, and multiple export formats.</p>
+      <p>Built for designers, developers, and creators on <strong>PanchalTools</strong>, this browser-based tool runs locally without server uploads and supports WCAG 2.1 contrast checking, color vision simulation, palette history, permalink sharing, and multiple export formats.</p>
 
       <h2>How to Use</h2>
       <ol>
         <li><strong>Pick a Color:</strong> Use the color input, paste/type a HEX code, click a shade chip, or use <em>Pick Color</em> (screen eyedropper in supported browsers, or color picker fallback in Firefox/Safari).</li>
         <li><strong>Test Readability & Vision:</strong> Type custom preview text and switch vision modes to check contrast and color perception.</li>
-        <li><strong>Generate & Refine:</strong> Pick a harmony or mood mode, adjust color count (3–8), lock swatches, shuffle, or undo/redo changes.</li>
-        <li><strong>Export Assets:</strong> Copy HEX, CSS variables, CSS gradients, Tailwind config, JSON tokens, SVG markup, or export a PNG card.</li>
+        <li><strong>Generate & Refine:</strong> Pick a harmony or mood mode, adjust color count (3–8), lock swatches, shuffle, share a URL, or undo/redo changes.</li>
+        <li><strong>Export Assets:</strong> Copy HEX, CSS variables, CSS gradients, Tailwind config, JSON tokens, SVG markup, or export a crisp PNG card.</li>
       </ol>
     </section>
 
@@ -700,14 +694,14 @@
       </details>
       <details>
         <summary>3. Are my saved palettes and settings stored on a server?</summary>
-        <p>No. Everything stays locally in your browser (including optional localStorage saving).</p>
+        <p>No. Everything stays locally in your browser (including optional localStorage saving and URL hash sharing).</p>
       </details>
     </section>
 
     <section class="related-box">
       <h3>🎨 Related Image & Design Tools:</h3>
       <div class="related-links">
-        <a href="https://panchaltools.com/all-tools/resizer.html">🖼️ Image Resizer</a>
+        <a href="https://panchaltools.com/all-tools/image-resizer.html">🖼️ Image Resizer</a>
         <a href="https://panchaltools.com/all-tools/qr-generator.html">📱 QR Generator</a>
         <a href="https://panchaltools.com/all-tools/exif-data-remover.html">🛡️ EXIF Remover</a>
         <a href="https://panchaltools.com/all-tools/glassmorphism-generator.html">✨ Glassmorphism Generator</a>
@@ -718,7 +712,7 @@
 
     <footer>
       <p style="margin: 0 0 8px 0; color: var(--muted);">
-        &copy; 2026 <strong>Panchal Tools</strong>. All rights reserved.
+        &copy; 2026 <strong>PanchalTools</strong>. All rights reserved.
       </p>
       <p style="margin: 0;">
         <a href="https://panchaltools.com/all-tools/index.html">Home</a> |
@@ -729,6 +723,8 @@
       </p>
     </footer>
   </div>
+
+  <input type="color" id="swatchEditorInput" aria-hidden="true" style="position:fixed;opacity:0;pointer-events:none;width:1px;height:1px;" />
 
   <script>
     const $ = (id) => document.getElementById(id);
@@ -748,6 +744,7 @@
       whiteScore: $("whiteScore"),
       paletteMode: $("paletteMode"),
       visionMode: $("visionMode"),
+      gradAngle: $("gradAngle"),
       swatchCount: $("swatchCount"),
       genBtn: $("genBtn"),
       shuffleBtn: $("shuffleBtn"),
@@ -756,6 +753,8 @@
       toggleLockAllBtn: $("toggleLockAllBtn"),
       saveFavBtn: $("saveFavBtn"),
       loadFavBtn: $("loadFavBtn"),
+      copyLinkBtn: $("copyLinkBtn"),
+      resetBtn: $("resetBtn"),
       copyHexBtn: $("copyHexBtn"),
       copyCssBtn: $("copyCssBtn"),
       copyGradBtn: $("copyGradBtn"),
@@ -765,15 +764,18 @@
       exportPngBtn: $("exportPngBtn"),
       gradientBar: $("gradientBar"),
       paletteBox: $("paletteBox"),
-      statusMsg: $("statusMsg")
+      statusMsg: $("statusMsg"),
+      swatchEditorInput: $("swatchEditorInput")
     };
 
-    const STORAGE_KEY = "panchaltools_color_studio_v1";
-    const FAV_KEY = "panchaltools_fav_palette_v1";
+    const STORAGE_KEY = "panchaltools_color_studio_v2";
+    const FAV_KEY = "panchaltools_fav_palette_v2";
+    const DEFAULT_BASE = "#58A6FF";
 
     let undoStack = [];
     let redoStack = [];
     let toastTimer = null;
+    let activeEditIndex = -1;
     let palette = [
       { hex: "#58A6FF", locked: false },
       { hex: "#388BFD", locked: false },
@@ -793,14 +795,17 @@
         if (navigator.clipboard && window.isSecureContext) {
           await navigator.clipboard.writeText(text);
         } else {
+          const prevFocus = document.activeElement;
           const ta = document.createElement("textarea");
           ta.value = text;
+          ta.setAttribute("readonly", "");
           ta.style.position = "fixed";
           ta.style.opacity = "0";
           document.body.appendChild(ta);
           ta.select();
           document.execCommand("copy");
           document.body.removeChild(ta);
+          if (prevFocus && typeof prevFocus.focus === "function") prevFocus.focus();
         }
         toast(`Copied "${label}" ✓`);
       } catch {
@@ -813,6 +818,19 @@
       if (s.length === 3) return "#" + s.split("").map((c) => c + c).join("");
       if (s.length === 6) return "#" + s;
       return null;
+    }
+
+    function sanitizePaletteArray(arr) {
+      if (!Array.isArray(arr) || !arr.length) return null;
+      const clean = arr
+        .slice(0, 8)
+        .map((item) => {
+          const hex = normalizeHex(item && item.hex);
+          if (!hex) return null;
+          return { hex, locked: Boolean(item && item.locked) };
+        })
+        .filter(Boolean);
+      return clean.length ? clean : null;
     }
 
     function hexToRgb(hex) {
@@ -920,6 +938,11 @@
       return `${r.toFixed(1)}:1 • Fail`;
     }
 
+    function updateHistoryButtons() {
+      els.undoBtn.disabled = undoStack.length === 0;
+      els.redoBtn.disabled = redoStack.length === 0;
+    }
+
     function updateContrast(hex) {
       const lum = luminance(hexToRgb(hex));
       els.blackScore.textContent = gradeRatio((lum + 0.05) / 0.05);
@@ -932,16 +955,19 @@
     }
 
     function renderShades(hsl) {
+      const vision = els.visionMode.value;
       const frag = document.createDocumentFragment();
       [14, 24, 34, 44, 54, 64, 74, 84, 92].forEach((l) => {
         const c = hslToRgb(hsl.h, hsl.s, l);
-        const h = rgbToHex(c.r, c.g, c.b);
+        const rawHex = rgbToHex(c.r, c.g, c.b);
+        const shownHex = simulateVision(rawHex, vision);
         const b = document.createElement("button");
         b.type = "button";
         b.className = "shade-chip";
-        b.style.backgroundColor = h;
-        b.title = `Select ${h}`;
-        b.onclick = () => setBaseColor(h, true);
+        b.style.backgroundColor = shownHex;
+        b.title = `Select ${rawHex}`;
+        b.setAttribute("aria-label", `Select shade ${rawHex}`);
+        b.onclick = () => setBaseColor(rawHex, true);
         frag.appendChild(b);
       });
       els.shadesStrip.replaceChildren(frag);
@@ -953,6 +979,7 @@
           base: els.picker.value,
           mode: els.paletteMode.value,
           vision: els.visionMode.value,
+          angle: els.gradAngle.value,
           count: els.swatchCount.value,
           palette
         }));
@@ -964,14 +991,15 @@
       if (!valid) return;
       const rgb = hexToRgb(valid);
       const hsl = rgbToHsl(rgb.r, rgb.g, rgb.b);
+      const shown = simulateVision(valid, els.visionMode.value);
       els.picker.value = valid;
       els.hexInput.value = valid.slice(1);
       els.hexValue.textContent = valid;
       els.rgbValue.textContent = `rgb(${rgb.r}, ${rgb.g}, ${rgb.b})`;
       els.hslValue.textContent = `hsl(${hsl.h}, ${hsl.s}%, ${hsl.l}%)`;
       els.colorName.textContent = colorName(hsl);
-      els.contrastPreview.style.backgroundColor = valid;
-      updateContrast(valid);
+      els.contrastPreview.style.backgroundColor = shown;
+      updateContrast(shown);
       renderShades(hsl);
       if (regen) generatePalette(false);
       saveState();
@@ -983,8 +1011,9 @@
 
     function recordUndo() {
       undoStack.push(palette.map((x) => ({ ...x })));
-      if (undoStack.length > 20) undoStack.shift();
+      if (undoStack.length > 25) undoStack.shift();
       redoStack = [];
+      updateHistoryButtons();
     }
 
     function buildColors(baseHex, mode, count) {
@@ -1040,10 +1069,14 @@
       palette = palette.map((item, i) => item.locked ? item : { ...item, hex: generated[i] || randHex() });
       renderPalette();
       saveState();
+      updateHistoryButtons();
     }
 
     function getGradientCss() {
-      return `linear-gradient(90deg, ${palette.map((p) => p.hex).join(", ")})`;
+      const vision = els.visionMode.value;
+      const angle = els.gradAngle.value || "90deg";
+      const colors = palette.map((p) => simulateVision(p.hex, vision));
+      return `linear-gradient(${angle}, ${colors.join(", ")})`;
     }
 
     function renderPalette() {
@@ -1057,10 +1090,13 @@
         const hsl = rgbToHsl(rgb.r, rgb.g, rgb.b);
         const isLight = luminance(rgb) > 0.42;
         const fg = isLight ? "#000000" : "#ffffff";
-        const bg = isLight ? "rgba(0,0,0,0.14)" : "rgba(0,0,0,0.66)";
+        const bg = isLight ? "rgba(0,0,0,0.16)" : "rgba(0,0,0,0.72)";
 
         const swatch = document.createElement("div");
         swatch.className = "swatch";
+        swatch.tabIndex = 0;
+        swatch.setAttribute("role", "button");
+        swatch.setAttribute("aria-label", `Swatch ${idx + 1} ${item.hex}, click to copy`);
         swatch.style.backgroundColor = shownHex;
         swatch.title = `Click to inspect & copy ${item.hex}`;
 
@@ -1073,6 +1109,7 @@
         lockBtn.style.background = item.locked ? "#238636" : bg;
         lockBtn.style.color = item.locked ? "#ffffff" : fg;
         lockBtn.textContent = item.locked ? "🔒" : "🔓";
+        lockBtn.setAttribute("aria-label", item.locked ? "Unlock swatch" : "Lock swatch");
         lockBtn.onclick = (e) => {
           e.stopPropagation();
           item.locked = !item.locked;
@@ -1082,7 +1119,7 @@
 
         const rightBtns = document.createElement("div");
         rightBtns.style.display = "flex";
-        rightBtns.style.gap = "3px";
+        rightBtns.style.gap = "4px";
 
         const editBtn = document.createElement("button");
         editBtn.type = "button";
@@ -1091,18 +1128,12 @@
         editBtn.style.color = fg;
         editBtn.textContent = "✎";
         editBtn.title = "Edit swatch color";
+        editBtn.setAttribute("aria-label", "Edit swatch color");
         editBtn.onclick = (e) => {
           e.stopPropagation();
-          const tmp = document.createElement("input");
-          tmp.type = "color";
-          tmp.value = item.hex;
-          tmp.addEventListener("input", () => {
-            recordUndo();
-            item.hex = tmp.value.toUpperCase();
-            renderPalette();
-            saveState();
-          });
-          tmp.click();
+          activeEditIndex = idx;
+          els.swatchEditorInput.value = item.hex;
+          els.swatchEditorInput.click();
         };
 
         const swapBtn = document.createElement("button");
@@ -1111,9 +1142,12 @@
         swapBtn.style.background = bg;
         swapBtn.style.color = fg;
         swapBtn.textContent = "⇄";
+        swapBtn.disabled = palette.length <= 1;
         swapBtn.title = "Swap with next swatch";
+        swapBtn.setAttribute("aria-label", "Swap with next swatch");
         swapBtn.onclick = (e) => {
           e.stopPropagation();
+          if (palette.length <= 1) return;
           recordUndo();
           const next = (idx + 1) % palette.length;
           [palette[idx].hex, palette[next].hex] = [palette[next].hex, palette[idx].hex];
@@ -1141,9 +1175,16 @@
 
         bottom.append(nameEl, hexEl);
 
-        swatch.onclick = () => {
+        const triggerCopy = () => {
           setBaseColor(item.hex, false);
           copyVal(item.hex);
+        };
+        swatch.onclick = triggerCopy;
+        swatch.onkeydown = (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            triggerCopy();
+          }
         };
 
         swatch.append(top, bottom);
@@ -1155,32 +1196,54 @@
       els.toggleLockAllBtn.textContent = allLocked ? "🔓 Unlock All" : "🔒 Lock All";
     }
 
+    els.swatchEditorInput.addEventListener("input", (e) => {
+      if (activeEditIndex < 0 || activeEditIndex >= palette.length) return;
+      const valid = normalizeHex(e.target.value);
+      if (!valid) return;
+      recordUndo();
+      palette[activeEditIndex].hex = valid;
+      renderPalette();
+      saveState();
+    });
+
+    function slugify(str) {
+      return String(str || "palette").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+    }
+
     function exportPng() {
+      const dpr = Math.min(2, window.devicePixelRatio || 1);
+      const baseW = 1200;
+      const baseH = 480;
       const canvas = document.createElement("canvas");
-      canvas.width = 1200;
-      canvas.height = 480;
+      canvas.width = baseW * dpr;
+      canvas.height = baseH * dpr;
       const ctx = canvas.getContext("2d");
+      ctx.scale(dpr, dpr);
 
       ctx.fillStyle = "#161b22";
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.fillRect(0, 0, baseW, baseH);
 
+      const modeText = els.paletteMode.options[els.paletteMode.selectedIndex].text;
+      const visionText = els.visionMode.value !== "normal" ? ` (${els.visionMode.value})` : "";
       ctx.fillStyle = "#58a6ff";
       ctx.font = "bold 24px -apple-system, sans-serif";
-      ctx.fillText(`Panchal Tools — ${els.paletteMode.options[els.paletteMode.selectedIndex].text} Palette`, 40, 48);
+      ctx.textAlign = "left";
+      ctx.fillText(`PanchalTools — ${modeText} Palette${visionText}`, 40, 48);
 
       const n = palette.length;
       const gap = 10;
-      const w = (canvas.width - 80 - gap * (n - 1)) / n;
+      const w = (baseW - 80 - gap * (n - 1)) / n;
       const h = 320;
       const y = 84;
 
       palette.forEach((p, i) => {
+        const shownHex = simulateVision(p.hex, els.visionMode.value);
         const x = 40 + i * (w + gap);
-        const hsl = rgbToHsl(...Object.values(hexToRgb(p.hex)));
-        ctx.fillStyle = p.hex;
+        const hsl = rgbToHsl(...Object.values(hexToRgb(shownHex)));
+        ctx.fillStyle = shownHex;
         ctx.fillRect(x, y, w, h);
 
-        ctx.fillStyle = "rgba(0,0,0,0.78)";
+        ctx.fillStyle = "rgba(0,0,0,0.82)";
         ctx.fillRect(x + 8, y + h - 56, w - 16, 46);
 
         ctx.fillStyle = "#ffffff";
@@ -1194,17 +1257,28 @@
       });
 
       const a = document.createElement("a");
-      a.download = `panchaltools-palette-${Date.now()}.png`;
+      a.download = `panchaltools-${slugify(modeText)}-palette.png`;
       a.href = canvas.toDataURL("image/png");
       a.click();
       toast("Palette PNG exported ✓");
     }
 
+    function escapeXml(str) {
+      return String(str).replace(/[<>&'"]/g, (c) => ({ "<": "&lt;", ">": "&gt;", "&": "&amp;", "'": "&apos;", '"': "&quot;" }[c]));
+    }
+
     function buildSvg() {
       const n = palette.length;
       const w = 100;
-      const rects = palette.map((p, i) => `<rect x="${i * w}" y="0" width="${w}" height="120" fill="${p.hex}" />`).join("");
+      const rects = palette.map((p, i) => `<rect x="${i * w}" y="0" width="${w}" height="120" fill="${escapeXml(simulateVision(p.hex, els.visionMode.value))}" />`).join("");
       return `<svg xmlns="http://www.w3.org/2000/svg" width="${n * w}" height="120" viewBox="0 0 ${n * w} 120">${rects}</svg>`;
+    }
+
+    function buildShareUrl() {
+      const url = new URL(window.location.href);
+      const hexes = palette.map((p) => p.hex.replace("#", "")).join("-");
+      url.hash = `base=${els.picker.value.replace("#", "")}&colors=${hexes}&mode=${encodeURIComponent(els.paletteMode.value)}`;
+      return url.toString();
     }
 
     if (window.EyeDropper) {
@@ -1213,7 +1287,8 @@
         try {
           const dropper = new EyeDropper();
           const res = await dropper.open();
-          const picked = res.sRGBHex.toUpperCase();
+          const picked = normalizeHex(res && res.sRGBHex);
+          if (!picked) return;
           setBaseColor(picked, true);
           copyVal(picked);
         } catch {
@@ -1240,11 +1315,27 @@
     els.hexValue.addEventListener("click", () => copyVal(els.hexValue.textContent));
     els.rgbValue.addEventListener("click", () => copyVal(els.rgbValue.textContent));
     els.hslValue.addEventListener("click", () => copyVal(els.hslValue.textContent));
-    els.gradientBar.addEventListener("click", () => copyVal(getGradientCss(), "CSS gradient"));
+
+    const copyGrad = () => copyVal(getGradientCss(), "CSS gradient");
+    els.gradientBar.addEventListener("click", copyGrad);
+    els.gradientBar.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        copyGrad();
+      }
+    });
 
     els.genBtn.addEventListener("click", () => generatePalette(true));
     els.paletteMode.addEventListener("change", () => generatePalette(true));
-    els.visionMode.addEventListener("change", () => { renderPalette(); saveState(); });
+    els.visionMode.addEventListener("change", () => {
+      setBaseColor(els.picker.value, false);
+      renderPalette();
+      saveState();
+    });
+    els.gradAngle.addEventListener("change", () => {
+      els.gradientBar.style.background = getGradientCss();
+      saveState();
+    });
     els.swatchCount.addEventListener("change", () => generatePalette(true));
 
     els.shuffleBtn.addEventListener("click", () => {
@@ -1261,25 +1352,30 @@
       toast("Unlocked swatches shuffled ✓");
     });
 
-    els.undoBtn.addEventListener("click", () => {
+    const doUndo = () => {
       if (!undoStack.length) return toast("Nothing to undo.");
       redoStack.push(palette.map((x) => ({ ...x })));
       palette = undoStack.pop();
       els.swatchCount.value = String(palette.length);
       renderPalette();
       saveState();
+      updateHistoryButtons();
       toast("Undo applied ✓");
-    });
+    };
 
-    els.redoBtn.addEventListener("click", () => {
+    const doRedo = () => {
       if (!redoStack.length) return toast("Nothing to redo.");
       undoStack.push(palette.map((x) => ({ ...x })));
       palette = redoStack.pop();
       els.swatchCount.value = String(palette.length);
       renderPalette();
       saveState();
+      updateHistoryButtons();
       toast("Redo applied ✓");
-    });
+    };
+
+    els.undoBtn.addEventListener("click", doUndo);
+    els.redoBtn.addEventListener("click", doRedo);
 
     els.toggleLockAllBtn.addEventListener("click", () => {
       const lock = !palette.every((x) => x.locked);
@@ -1302,8 +1398,8 @@
       try {
         const raw = localStorage.getItem(FAV_KEY);
         if (!raw) return toast("No saved palette found yet.");
-        const loaded = JSON.parse(raw);
-        if (Array.isArray(loaded) && loaded.length) {
+        const loaded = sanitizePaletteArray(JSON.parse(raw));
+        if (loaded) {
           recordUndo();
           palette = loaded;
           els.swatchCount.value = String(palette.length);
@@ -1316,24 +1412,58 @@
       }
     });
 
+    els.copyLinkBtn.addEventListener("click", () => copyVal(buildShareUrl(), "Shareable URL"));
+
+    els.resetBtn.addEventListener("click", () => {
+      recordUndo();
+      els.paletteMode.value = "analogous";
+      els.visionMode.value = "normal";
+      els.gradAngle.value = "90deg";
+      els.swatchCount.value = "5";
+      palette = [
+        { hex: "#58A6FF", locked: false },
+        { hex: "#388BFD", locked: false },
+        { hex: "#1F6FEB", locked: false },
+        { hex: "#238636", locked: false },
+        { hex: "#2EA043", locked: false }
+      ];
+      setBaseColor(DEFAULT_BASE, false);
+      renderPalette();
+      toast("Reset to defaults ✓");
+    });
+
     els.copyHexBtn.addEventListener("click", () => copyVal(palette.map((p) => p.hex).join(", "), "HEX list"));
     els.copyCssBtn.addEventListener("click", () => {
-      copyVal(`:root {\n${palette.map((p, i) => `  --color-${i + 1}: ${p.hex};`).join("\n")}\n}`, "CSS variables");
+      copyVal(`:root {\n${palette.map((p, i) => `  --pt-color-${i + 1}: ${p.hex};`).join("\n")}\n}`, "CSS variables");
     });
-    els.copyGradBtn.addEventListener("click", () => copyVal(getGradientCss(), "CSS gradient"));
+    els.copyGradBtn.addEventListener("click", copyGrad);
     els.copyTailwindBtn.addEventListener("click", () => {
-      copyVal(`colors: {\n${palette.map((p, i) => `  palette${i + 1}: "${p.hex}",`).join("\n")}\n}`, "Tailwind colors");
+      const entries = palette.map((p, i) => `      "pt-${i + 1}": "${p.hex}",`).join("\n");
+      copyVal(`theme: {\n  extend: {\n    colors: {\n${entries}\n    }\n  }\n}`, "Tailwind colors");
     });
     els.copyJsonBtn.addEventListener("click", () => {
-      const obj = {};
-      palette.forEach((p, i) => { obj[`color_${i + 1}`] = { value: p.hex, type: "color" }; });
+      const obj = { $schema: "https://tr.designtokens.org/format/", tokens: {} };
+      palette.forEach((p, i) => {
+        obj.tokens[`color_${i + 1}`] = { $value: p.hex, $type: "color" };
+      });
       copyVal(JSON.stringify(obj, null, 2), "JSON tokens");
     });
     els.copySvgBtn.addEventListener("click", () => copyVal(buildSvg(), "SVG palette"));
     els.exportPngBtn.addEventListener("click", exportPng);
 
     window.addEventListener("keydown", (e) => {
-      const tag = e.target.tagName;
+      const tag = e.target && e.target.tagName;
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "z") {
+        e.preventDefault();
+        if (e.shiftKey) doRedo();
+        else doUndo();
+        return;
+      }
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "y") {
+        e.preventDefault();
+        doRedo();
+        return;
+      }
       if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
       if (e.code === "Space") {
         e.preventDefault();
@@ -1341,28 +1471,55 @@
         generatePalette(true);
       } else if (e.key.toLowerCase() === "g") {
         generatePalette(true);
-      } else if (e.key.toLowerCase() === "z") {
-        els.undoBtn.click();
       }
     });
 
     (function init() {
       try {
+        if (window.location.hash && window.location.hash.length > 1) {
+          const params = new URLSearchParams(window.location.hash.slice(1));
+          const hColors = params.get("colors");
+          const hMode = params.get("mode");
+          const hBase = normalizeHex(params.get("base"));
+          if (hMode && Array.from(els.paletteMode.options).some((o) => o.value === hMode)) {
+            els.paletteMode.value = hMode;
+          }
+          if (hColors) {
+            const parsed = sanitizePaletteArray(hColors.split("-").map((hex) => ({ hex, locked: false })));
+            if (parsed) {
+              palette = parsed;
+              els.swatchCount.value = String(palette.length);
+              setBaseColor(hBase || palette[0].hex, false);
+              renderPalette();
+              updateHistoryButtons();
+              return;
+            }
+          }
+        }
+      } catch {}
+
+      try {
         const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
-        if (saved) {
-          if (saved.mode) els.paletteMode.value = saved.mode;
-          if (saved.vision) els.visionMode.value = saved.vision;
-          if (saved.count) els.swatchCount.value = String(saved.count);
-          if (Array.isArray(saved.palette) && saved.palette.length) palette = saved.palette;
-          if (saved.base && normalizeHex(saved.base)) {
-            setBaseColor(saved.base, false);
+        if (saved && typeof saved === "object") {
+          if (saved.mode && Array.from(els.paletteMode.options).some((o) => o.value === saved.mode)) els.paletteMode.value = saved.mode;
+          if (saved.vision && Array.from(els.visionMode.options).some((o) => o.value === saved.vision)) els.visionMode.value = saved.vision;
+          if (saved.angle && Array.from(els.gradAngle.options).some((o) => o.value === saved.angle)) els.gradAngle.value = saved.angle;
+          if (saved.count && Array.from(els.swatchCount.options).some((o) => o.value === String(saved.count))) els.swatchCount.value = String(saved.count);
+          const cleanPalette = sanitizePaletteArray(saved.palette);
+          if (cleanPalette) palette = cleanPalette;
+          const cleanBase = normalizeHex(saved.base);
+          if (cleanBase) {
+            setBaseColor(cleanBase, false);
             renderPalette();
+            updateHistoryButtons();
             return;
           }
         }
       } catch {}
-      setBaseColor(els.picker.value, false);
+
+      setBaseColor(DEFAULT_BASE, false);
       generatePalette(false);
+      updateHistoryButtons();
     })();
   </script>
 
