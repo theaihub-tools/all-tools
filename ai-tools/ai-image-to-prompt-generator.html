@@ -15,6 +15,7 @@
     <title>Free AI Image to Prompt Generator Pro Online | Reverse Prompt Studio</title>
     <meta name="description" content="Convert any image into super intelligent AI prompts for Midjourney v6, Leonardo.ai, Flux, Stable Diffusion & DALL-E 3. Analyze spatial composition, lighting, colors, sharpness & generate negative prompts free in your browser.">
     <meta name="keywords" content="ai image to prompt generator, image to prompt, reverse prompt generator, midjourney v6 prompt from image, leonardo ai prompt generator, flux prompt generator, image to text prompt online">
+    <link rel="canonical" href="https://panchaltools.com/ai-tools/ai-image-to-prompt-generator.html">
 
     <!-- Open Graph / Social Sharing -->
     <meta property="og:type" content="website" />
@@ -30,6 +31,38 @@
     <meta name="twitter:title" content="Free AI Image to Prompt Generator Pro Online | PanchalTools" />
     <meta name="twitter:description" content="Turn images into multi-engine AI art prompts, color palettes, lighting notes, and negative prompts 100% free in your browser." />
     <meta name="twitter:image" content="https://panchaltools.com/ai-tools/ai-image-to-prompt-generator-banner.jpg" />
+
+    <!-- Inline Structured Data (SoftwareApplication + FAQPage) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "AI Image to Prompt Generator Pro — PanchalTools",
+          "url": "https://panchaltools.com/ai-tools/ai-image-to-prompt-generator.html",
+          "applicationCategory": "MultimediaApplication",
+          "operatingSystem": "Any (Browser / Client-Side)",
+          "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Are my images uploaded to any server?",
+              "acceptedAnswer": { "@type": "Answer", "text": "No. All pixel, 3x3 spatial grid, color harmony, and edge-sharpness analysis runs 100% locally inside your browser." }
+            },
+            {
+              "@type": "Question",
+              "name": "Which AI engines are supported?",
+              "acceptedAnswer": { "@type": "Answer", "text": "Universal, Midjourney v6, Leonardo / Flux, Stable Diffusion XL, and DALL-E 3." }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
 
     <style>
         :root {
@@ -84,12 +117,12 @@
           user-select: auto !important;
         }
 
-        body { background: var(--bg-body); margin: 0; padding: 20px 10px; color: var(--text-body); overflow-anchor: none; }
+        body { background: var(--bg-body); margin: 0; padding: 20px 10px; color: var(--text-body); }
         html.in-iframe-mode, html.in-iframe-mode body { padding: 8px !important; overflow: hidden !important; background: transparent !important; }
 
         .main-container { max-width: 850px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; }
 
-        .card { position: relative; background: var(--bg-card); max-width: 640px; width: 100%; padding: 24px; border-radius: 14px; box-shadow: var(--shadow-card); border: 1px solid var(--border-soft); text-align: center; margin-bottom: 30px; contain: layout style; }
+        .card { position: relative; background: var(--bg-card); max-width: 640px; width: 100%; padding: 24px; border-radius: 14px; box-shadow: var(--shadow-card); border: 1px solid var(--border-soft); text-align: center; margin-bottom: 30px; }
 
         /* Theme Toggle Button */
         .theme-toggle-btn {
@@ -100,7 +133,8 @@
             border: 1px solid var(--border-color);
             color: var(--text-main);
             border-radius: 20px;
-            padding: 5px 11px;
+            padding: 6px 12px;
+            min-height: 36px;
             font-size: 12px;
             font-weight: 700;
             cursor: pointer;
@@ -124,7 +158,16 @@
         }
 
         h1 { font-size: 22px; color: var(--text-main); margin-top: 4px; margin-bottom: 6px; }
-        p.subtitle { color: var(--text-muted); font-size: 13px; margin-top: 0; margin-bottom: 18px; }
+        p.subtitle { color: var(--text-muted); font-size: 13px; margin-top: 0; margin-bottom: 14px; }
+
+        /* Utility Bar (Demo / Auto / Camera / History) */
+        .quick-toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            justify-content: center;
+            margin-bottom: 12px;
+        }
 
         /* Prompt Style Mode Selector */
         .mode-selector {
@@ -137,7 +180,8 @@
         }
         .mode-btn {
             flex: 1;
-            padding: 7px 8px;
+            padding: 8px 8px;
+            min-height: 38px;
             border: none;
             background: transparent;
             border-radius: 6px;
@@ -161,7 +205,8 @@
             margin-bottom: 14px;
         }
         .engine-pill {
-            padding: 5px 10px;
+            padding: 6px 11px;
+            min-height: 34px;
             border-radius: 999px;
             border: 1px solid var(--border-color);
             background: var(--bg-subtle);
@@ -180,10 +225,11 @@
         .upload-box {
             border: 2px dashed var(--border-color);
             border-radius: 10px;
-            padding: 24px 16px;
+            padding: 22px 16px;
             background: var(--bg-subtle);
             cursor: pointer;
-            margin-bottom: 15px;
+            margin-bottom: 12px;
+            transition: border-color 0.15s, background 0.15s;
         }
         .upload-box:hover, .upload-box.dragover {
             border-color: var(--accent);
@@ -193,8 +239,15 @@
         .upload-text { font-size: 14px; font-weight: 600; color: var(--text-main); margin-bottom: 4px; }
         .upload-hint { font-size: 12px; color: var(--text-light); }
 
+        .url-import-row {
+            display: flex;
+            gap: 6px;
+            margin-bottom: 14px;
+        }
+
         .preview-thumb-wrap {
             display: none;
+            position: relative;
             margin-bottom: 14px;
             background: var(--bg-subtle);
             border: 1px solid var(--border-soft);
@@ -202,38 +255,76 @@
             padding: 10px;
             text-align: center;
         }
+        .preview-stage {
+            position: relative;
+            display: inline-block;
+            max-width: 100%;
+        }
         .preview-thumb-wrap img {
             max-width: 100%;
-            max-height: 220px;
+            max-height: 240px;
             border-radius: 8px;
             object-fit: contain;
+            display: block;
         }
+        .grid-overlay {
+            display: none;
+            position: absolute;
+            inset: 0;
+            border-radius: 8px;
+            pointer-events: none;
+            background-image:
+                linear-gradient(to right, rgba(255,255,255,0.65) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255,255,255,0.65) 1px, transparent 1px);
+            background-size: 33.33% 33.33%;
+            box-shadow: inset 0 0 0 1px rgba(255,255,255,0.5);
+        }
+        .grid-overlay.active { display: block; }
+
         .img-meta-line {
-            margin-top: 6px;
+            margin-top: 8px;
             font-size: 11px;
             color: var(--text-muted);
             font-weight: 600;
         }
+        .inline-notice {
+            display: none;
+            margin-bottom: 12px;
+            padding: 9px 12px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 600;
+            text-align: left;
+            border: 1px solid var(--border-accent);
+            background: var(--bg-result);
+            color: var(--text-main);
+        }
+        .inline-notice.error {
+            border-color: #ef4444;
+            background: rgba(239, 68, 68, 0.12);
+            color: #dc2626;
+        }
 
-        button.btn-calc { width: 100%; background: var(--accent); color: white; border: none; border-radius: 8px; padding: 12px; font-size: 15px; font-weight: bold; cursor: pointer; }
+        button.btn-calc { width: 100%; background: var(--accent); color: white; border: none; border-radius: 8px; padding: 13px; min-height: 44px; font-size: 15px; font-weight: bold; cursor: pointer; }
         button.btn-calc:hover { background: var(--accent-hover); }
         button.btn-calc:disabled { background: #64748b; cursor: not-allowed; }
 
         /* Result Section */
-        #result { display: none; margin-top: 20px; padding: 16px; background: var(--bg-result); border: 1px solid var(--border-accent); border-radius: 10px; text-align: left; contain: layout style; }
+        #result { display: none; margin-top: 20px; padding: 16px; background: var(--bg-result); border: 1px solid var(--border-accent); border-radius: 10px; text-align: left; }
         .res-title { font-size: 13px; color: var(--accent); font-weight: bold; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px; }
 
         /* Studio Tabs (5 Tabs) */
         .studio-tabs {
             display: grid;
-            grid-template-columns: repeat(5, 1fr);
+            grid-template-columns: repeat(5, minmax(0, 1fr));
             gap: 4px;
             margin-top: 10px;
             border-bottom: 1px solid var(--border-accent);
             padding-bottom: 8px;
         }
         .tab-btn {
-            padding: 7px 3px;
+            padding: 8px 4px;
+            min-height: 38px;
             border: 1px solid var(--border-accent);
             background: var(--bg-card);
             border-radius: 6px;
@@ -241,6 +332,9 @@
             font-weight: 700;
             color: var(--text-body);
             cursor: pointer;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
         }
         .tab-btn.active {
             background: var(--accent);
@@ -269,9 +363,11 @@
         .control-row:last-child { margin-bottom: 0; }
         .control-label { font-size: 12px; font-weight: 600; color: var(--text-body); }
 
+        .input-wrap { position: relative; flex: 1; min-width: 190px; }
         .input-field, .select-field {
             width: 100%;
             padding: 8px 10px;
+            min-height: 38px;
             border: 1px solid var(--border-color);
             border-radius: 6px;
             background: var(--bg-subtle);
@@ -280,10 +376,11 @@
             outline: none;
         }
         .input-field:focus, .select-field:focus { border-color: var(--accent); }
+        .char-hint { font-size: 10px; color: var(--text-light); text-align: right; margin-top: 2px; }
 
         .prompt-box {
             width: 100%;
-            min-height: 115px;
+            min-height: 120px;
             padding: 10px;
             border: 1px solid var(--border-color);
             border-radius: 8px;
@@ -323,6 +420,7 @@
             height: 100%;
             width: 0%;
             background: var(--accent);
+            transition: width 0.2s ease;
         }
 
         /* Quick Booster Chips */
@@ -334,7 +432,8 @@
             min-height: 26px;
         }
         .booster-chip {
-            padding: 4px 8px;
+            padding: 6px 9px;
+            min-height: 32px;
             border-radius: 6px;
             border: 1px solid var(--border-color);
             background: var(--bg-subtle);
@@ -350,6 +449,16 @@
             border-color: var(--accent);
         }
 
+        .mj-controls {
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 1px dashed var(--border-soft);
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 6px;
+            font-size: 11px;
+        }
+
         .palette-row {
             display: flex;
             align-items: center;
@@ -362,7 +471,8 @@
             display: inline-flex;
             align-items: center;
             gap: 5px;
-            padding: 5px 9px;
+            padding: 6px 10px;
+            min-height: 34px;
             border-radius: 999px;
             font-size: 11px;
             font-weight: 600;
@@ -377,6 +487,23 @@
             height: 12px;
             border-radius: 50%;
             border: 1px solid rgba(0,0,0,0.2);
+        }
+
+        .grid-3x3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 4px;
+            margin-top: 10px;
+        }
+        .grid-cell {
+            padding: 6px 4px;
+            border-radius: 6px;
+            border: 1px solid var(--border-soft);
+            text-align: center;
+            font-size: 10px;
+            font-weight: 700;
+            color: #ffffff;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.65);
         }
 
         .analysis-list {
@@ -404,7 +531,8 @@
         }
 
         .tool-pill {
-            padding: 5px 8px;
+            padding: 6px 10px;
+            min-height: 32px;
             border: 1px solid var(--border-color);
             background: var(--bg-subtle);
             border-radius: 6px;
@@ -416,9 +544,28 @@
         .tool-pill:hover { opacity: 0.92; }
         .tool-pill.active { background: var(--accent); color: #fff; border-color: var(--accent); }
 
+        .history-box {
+            margin-top: 12px;
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid var(--border-soft);
+            background: var(--bg-card);
+            display: none;
+        }
+        .history-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 0;
+            border-bottom: 1px solid var(--border-soft);
+            font-size: 11px;
+        }
+        .history-item:last-child { border-bottom: none; }
+
         .pro-stats-grid {
             display: grid;
-            grid-template-columns: 1fr 1fr 1fr 1fr;
+            grid-template-columns: repeat(4, 1fr);
             gap: 6px;
             margin-top: 10px;
         }
@@ -441,6 +588,7 @@
         .btn-download {
             flex: 2;
             min-width: 125px;
+            min-height: 42px;
             padding: 10px 10px;
             border: none;
             background: #38a169;
@@ -454,6 +602,7 @@
         .btn-share-mini {
             flex: 1;
             min-width: 72px;
+            min-height: 42px;
             padding: 10px 8px;
             border: 1px solid var(--border-color);
             background: var(--bg-card);
@@ -464,6 +613,28 @@
             color: var(--text-body);
         }
         .btn-share-mini:hover { background: var(--bg-subtle); }
+
+        .toast-banner {
+            position: fixed;
+            bottom: 18px;
+            left: 50%;
+            transform: translateX(-50%) translateY(90px);
+            background: #0f172a;
+            color: #f8fafc;
+            border: 1px solid var(--accent);
+            padding: 10px 16px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 700;
+            z-index: 9999;
+            opacity: 0;
+            transition: transform 0.2s ease, opacity 0.2s ease;
+            pointer-events: none;
+        }
+        .toast-banner.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
 
         .seo-text { text-align: left; font-size: 12px; color: var(--text-light); margin-top: 25px; border-top: 1px solid var(--border-soft); padding-top: 15px; }
 
@@ -478,6 +649,7 @@
         .related-title { font-size: 16px; font-weight: 700; margin-bottom: 14px; color: var(--text-main); }
 
         footer { width: 100%; text-align: center; padding: 25px 15px; border-top: 1px solid var(--border-soft); background-color: var(--bg-subtle); font-family: Arial, sans-serif; font-size: 14px; line-height: 1.8; color: var(--text-muted); }
+        footer a { color: var(--accent); text-decoration: none; margin: 0 8px; }
 
         /* Social Share Buttons Styles */
         .social-share-wrap {
@@ -501,7 +673,8 @@
             display: inline-flex;
             align-items: center;
             gap: 6px;
-            padding: 7px 12px;
+            padding: 8px 12px;
+            min-height: 38px;
             border-radius: 6px;
             font-size: 12px;
             font-weight: 600;
@@ -518,6 +691,14 @@
         .share-linkedin { background-color: #0A66C2; }
         .share-copy { background-color: #4B5563; }
 
+        @media (max-width: 520px) {
+            .studio-tabs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+            .pro-stats-grid { grid-template-columns: repeat(2, 1fr); }
+            .analysis-list { grid-template-columns: 1fr; }
+            .mj-controls { grid-template-columns: 1fr; }
+            .share-actions { position: sticky; bottom: 8px; background: var(--bg-result); padding: 8px; border-radius: 8px; border: 1px solid var(--border-accent); z-index: 20; }
+        }
+
         /* === iFrame Clean Mode === */
         .in-iframe-mode body { background: transparent !important; padding: 8px !important; margin: 0 !important; overflow-y: hidden !important; }
         .in-iframe-mode .main-container { max-width: 100% !important; width: 100% !important; }
@@ -529,18 +710,25 @@
         .in-iframe-mode #auto-embed-generator { display: none !important; }
     </style>
 </head>
-<body oncontextmenu="return false;">
+<body>
 
 <div class="main-container">
 
     <div class="card">
-        <button type="button" class="theme-toggle-btn" id="themeToggleBtn" onclick="toggleTheme()">🌙 Dark</button>
-        <div class="pro-badge">🧠 SUPER INTELLIGENT VISION • 5 AI ENGINES</div>
+        <button type="button" class="theme-toggle-btn" id="themeToggleBtn" onclick="toggleTheme()" aria-label="Toggle dark mode">🌙 Dark</button>
+        <div class="pro-badge">🧠 GOD-MODE VISION • 5 AI ENGINES • 100% LOCAL</div>
         <h1>AI Image to Prompt Generator</h1>
-        <p class="subtitle">Extract Zone Spatial Grid, Sharpness, Colors, Lighting & Multi-Engine AI Prompts — 100% Free</p>
+        <p class="subtitle">Extract 3×3 Zone Spatial Grid, Sharpness, Colors, Lighting & Multi-Engine AI Prompts — 100% Free</p>
+
+        <div class="quick-toolbar">
+            <button type="button" class="tool-pill" onclick="loadDemoImage()">🧪 Try Demo Image</button>
+            <button type="button" class="tool-pill" id="autoAnalyzeBtn" onclick="toggleAutoAnalyze()">⚡ Auto-Analyze: OFF</button>
+            <button type="button" class="tool-pill" onclick="triggerCameraCapture()">📷 Camera</button>
+            <button type="button" class="tool-pill" onclick="toggleHistoryPanel()">🕘 History</button>
+        </div>
 
         <!-- Prompt Style Mode Selector -->
-        <div class="mode-selector">
+        <div class="mode-selector" role="tablist" aria-label="Prompt style">
             <button type="button" class="mode-btn active" id="modeDetailed" onclick="setPromptStyle('detailed', this)">🎨 Detailed Pro</button>
             <button type="button" class="mode-btn" id="modeCinematic" onclick="setPromptStyle('cinematic', this)">🎬 Cinematic</button>
             <button type="button" class="mode-btn" id="modeShort" onclick="setPromptStyle('short', this)">⚡ Short & Clean</button>
@@ -548,32 +736,48 @@
 
         <!-- Target AI Model Format Selector -->
         <div class="engine-bar" id="engineBar">
-            <button type="button" class="engine-pill active" onclick="setTargetEngine('universal', this)">🌐 Universal</button>
-            <button type="button" class="engine-pill" onclick="setTargetEngine('midjourney', this)">⛵ Midjourney v6</button>
-            <button type="button" class="engine-pill" onclick="setTargetEngine('leonardo', this)">🦁 Leonardo / Flux</button>
-            <button type="button" class="engine-pill" onclick="setTargetEngine('sdxl', this)">🧬 Stable Diffusion</button>
-            <button type="button" class="engine-pill" onclick="setTargetEngine('dalle', this)">🖼️ DALL·E 3</button>
+            <button type="button" class="engine-pill active" data-engine="universal" onclick="setTargetEngine('universal', this)">🌐 Universal</button>
+            <button type="button" class="engine-pill" data-engine="midjourney" onclick="setTargetEngine('midjourney', this)">⛵ Midjourney v6</button>
+            <button type="button" class="engine-pill" data-engine="leonardo" onclick="setTargetEngine('leonardo', this)">🦁 Leonardo / Flux</button>
+            <button type="button" class="engine-pill" data-engine="sdxl" onclick="setTargetEngine('sdxl', this)">🧬 Stable Diffusion</button>
+            <button type="button" class="engine-pill" data-engine="dalle" onclick="setTargetEngine('dalle', this)">🖼️ DALL·E 3</button>
         </div>
 
-        <input type="file" id="imageInput" accept="image/png, image/jpeg, image/webp" style="display: none;">
+        <input type="file" id="imageInput" accept="image/png, image/jpeg, image/webp, image/gif, image/avif" style="display: none;">
+        <input type="file" id="cameraInput" accept="image/*" capture="environment" style="display: none;">
 
-        <div class="upload-box" id="dropZone" onclick="document.getElementById('imageInput').click()">
+        <div class="upload-box" id="dropZone" role="button" tabindex="0" onclick="document.getElementById('imageInput').click()">
             <div class="upload-icon">🖼️</div>
             <div class="upload-text" id="uploadLabel">Click to Upload or Drag & Drop Image</div>
-            <div class="upload-hint">Supports JPG, PNG, WEBP (Max 25MB) • Ctrl+V Paste Supported</div>
+            <div class="upload-hint">JPG, PNG, WEBP, GIF, AVIF (Max 25MB) • Ctrl+V Paste • 100% Local Privacy</div>
         </div>
 
+        <div class="url-import-row">
+            <input type="url" id="imageUrlInput" class="input-field" placeholder="Paste direct CORS-friendly image URL (optional)...">
+            <button type="button" class="tool-pill" onclick="importImageFromUrl()">Load URL</button>
+        </div>
+
+        <div class="inline-notice" id="inlineNotice" role="status" aria-live="polite"></div>
+
         <div class="preview-thumb-wrap" id="previewThumbWrap">
-            <img id="previewThumb" alt="Uploaded Preview">
+            <div class="preview-stage">
+                <img id="previewThumb" alt="Uploaded Preview">
+                <div class="grid-overlay" id="gridOverlay"></div>
+            </div>
             <div class="img-meta-line" id="imgMetaLine"></div>
+            <div style="margin-top: 6px; display: flex; gap: 6px; justify-content: center; flex-wrap: wrap;">
+                <button type="button" class="tool-pill" id="gridToggleBtn" onclick="toggleGridOverlay()">⊞ 3×3 Grid</button>
+                <button type="button" class="tool-pill" onclick="document.getElementById('imageInput').click()">🔁 Replace</button>
+            </div>
         </div>
 
         <button class="btn-calc" id="generateBtn" onclick="generatePrompt()" disabled>✨ Analyze & Generate Super Prompt</button>
 
-        <div id="result">
+        <div id="result" aria-live="polite">
             <div class="res-title">
                 <span>✅ Super Prompt Ready (<span id="activeEngineLabel">Universal</span>):</span>
                 <div style="display: flex; gap: 4px; flex-wrap: wrap;">
+                    <button type="button" onclick="undoPromptEdit()" class="tool-pill" title="Undo last change">↩ Undo</button>
                     <button type="button" onclick="smartEnhancePrompt()" class="tool-pill" title="Boost Prompt Depth">🚀 Smart Enhance</button>
                     <button type="button" onclick="regeneratePrompt()" class="tool-pill" title="Regenerate Variation">🎲 Variation</button>
                     <button type="button" onclick="copyPromptText(this)" class="tool-pill" style="border-color: var(--accent); color: var(--accent);">📋 Copy Prompt</button>
@@ -591,7 +795,7 @@
 
             <!-- Tab 1: Main Prompt + Strength Meter + Smart Booster Pills -->
             <div class="studio-panel active" id="mainPromptTab">
-                <textarea id="promptOutput" class="prompt-box" placeholder="Your generated AI prompt will appear here..." oninput="updateLiveStats()"></textarea>
+                <textarea id="promptOutput" class="prompt-box" placeholder="Your generated AI prompt will appear here..." oninput="onPromptManualInput()"></textarea>
 
                 <div class="strength-bar-wrap">
                     <div class="strength-top">
@@ -605,14 +809,40 @@
 
                 <div style="font-size: 11px; font-weight: 700; color: var(--text-muted); margin-top: 8px;">⚡ One-Click Quality & Lighting Boosters:</div>
                 <div class="booster-wrap" id="boosterWrap">
-                    <button type="button" class="booster-chip" onclick="toggleBooster('8k resolution, ultra detailed', this)">+ 8K UHD</button>
-                    <button type="button" class="booster-chip" onclick="toggleBooster('golden hour warm sunlight', this)">+ Golden Hour</button>
-                    <button type="button" class="booster-chip" onclick="toggleBooster('shallow depth of field, creamy bokeh', this)">+ Bokeh</button>
-                    <button type="button" class="booster-chip" onclick="toggleBooster('volumetric god rays, dramatic shadows', this)">+ Volumetric Light</button>
-                    <button type="button" class="booster-chip" onclick="toggleBooster('shot on 85mm f/1.4 lens', this)">+ 85mm Lens</button>
-                    <button type="button" class="booster-chip" onclick="toggleBooster('hyperrealistic skin & surface textures', this)">+ Hyperrealistic</button>
-                    <button type="button" class="booster-chip" onclick="toggleBooster('cyberpunk neon reflections', this)">+ Neon Glow</button>
-                    <button type="button" class="booster-chip" onclick="toggleBooster('minimalist clean background', this)">+ Clean BG</button>
+                    <button type="button" class="booster-chip" data-booster="8k resolution, ultra detailed" onclick="toggleBooster('8k resolution, ultra detailed', this)">+ 8K UHD</button>
+                    <button type="button" class="booster-chip" data-booster="golden hour warm sunlight" onclick="toggleBooster('golden hour warm sunlight', this)">+ Golden Hour</button>
+                    <button type="button" class="booster-chip" data-booster="shallow depth of field, creamy bokeh" onclick="toggleBooster('shallow depth of field, creamy bokeh', this)">+ Bokeh</button>
+                    <button type="button" class="booster-chip" data-booster="volumetric god rays, dramatic shadows" onclick="toggleBooster('volumetric god rays, dramatic shadows', this)">+ Volumetric Light</button>
+                    <button type="button" class="booster-chip" data-booster="shot on 85mm f/1.4 lens" onclick="toggleBooster('shot on 85mm f/1.4 lens', this)">+ 85mm Lens</button>
+                    <button type="button" class="booster-chip" data-booster="hyperrealistic skin & surface textures" onclick="toggleBooster('hyperrealistic skin & surface textures', this)">+ Hyperrealistic</button>
+                    <button type="button" class="booster-chip" data-booster="cyberpunk neon reflections" onclick="toggleBooster('cyberpunk neon reflections', this)">+ Neon Glow</button>
+                    <button type="button" class="booster-chip" data-booster="minimalist clean background" onclick="toggleBooster('minimalist clean background', this)">+ Clean BG</button>
+                </div>
+
+                <div class="mj-controls" id="mjControls">
+                    <label>MJ Version:
+                        <select id="mjVersion" class="select-field" onchange="buildPromptText()">
+                            <option value="6.1">--v 6.1</option>
+                            <option value="6.0">--v 6.0</option>
+                            <option value="niji 6">--niji 6</option>
+                        </select>
+                    </label>
+                    <label>Stylize:
+                        <select id="mjStylize" class="select-field" onchange="buildPromptText()">
+                            <option value="250">250 (Balanced)</option>
+                            <option value="100">100 (Faithful)</option>
+                            <option value="750">750 (Artistic)</option>
+                        </select>
+                    </label>
+                    <label>MJ Aspect:
+                        <select id="mjArOverride" class="select-field" onchange="buildPromptText()">
+                            <option value="auto">Auto (Match Image)</option>
+                            <option value="16:9">16:9</option>
+                            <option value="9:16">9:16</option>
+                            <option value="4:5">4:5</option>
+                            <option value="1:1">1:1</option>
+                        </select>
+                    </label>
                 </div>
             </div>
 
@@ -630,7 +860,10 @@
                 </div>
                 <div class="control-row">
                     <span class="control-label">Subject / Scene Focus:</span>
-                    <input type="text" id="subjectInput" class="input-field" maxlength="180" placeholder="e.g. modern minimal workspace, futuristic neon street, portrait..." oninput="buildPromptText()">
+                    <div class="input-wrap">
+                        <input type="text" id="subjectInput" class="input-field" maxlength="180" placeholder="e.g. modern minimal workspace, futuristic neon street, portrait..." oninput="clearArchetypeActive(); buildPromptText()">
+                        <div class="char-hint" id="subjectCounter">0 / 180</div>
+                    </div>
                 </div>
                 <div class="control-row">
                     <span class="control-label">Art / Render Style:</span>
@@ -658,22 +891,45 @@
                 </div>
                 <div class="control-row">
                     <span class="control-label">Extra Custom Tags:</span>
-                    <input type="text" id="extraTagsInput" class="input-field" maxlength="180" placeholder="e.g. rim lighting, mist, pastel aesthetic..." oninput="buildPromptText()">
+                    <div class="input-wrap">
+                        <input type="text" id="extraTagsInput" class="input-field" maxlength="180" placeholder="e.g. rim lighting, mist, pastel aesthetic..." oninput="buildPromptText()">
+                        <div class="char-hint" id="extraCounter">0 / 180</div>
+                    </div>
                 </div>
             </div>
 
             <!-- Tab 3: Negative Prompt -->
             <div class="studio-panel" id="negativeTab">
-                <textarea id="negativeOutput" class="prompt-box" style="min-height: 95px;"></textarea>
-                <div style="margin-top: 8px; display: flex; justify-content: space-between; align-items: center; gap: 6px;">
-                    <span style="font-size: 11px; color: var(--text-light);">Auto-tuned for SDXL, Leonardo & Flux</span>
-                    <button type="button" class="tool-pill" onclick="copyNegativeText(this)">📋 Copy Negative Prompt</button>
+                <div class="control-row">
+                    <span class="control-label">Preset:</span>
+                    <select id="negPresetSelect" class="select-field" style="max-width: 220px;" onchange="applyNegativePreset(true)">
+                        <option value="universal">Universal Clean</option>
+                        <option value="portrait">Portrait / Face Safe</option>
+                        <option value="product">Product Studio</option>
+                        <option value="anime">Anime / Illustration</option>
+                    </select>
+                </div>
+                <textarea id="negativeOutput" class="prompt-box" style="min-height: 95px;" oninput="userEditedNegative = true;"></textarea>
+                <div style="margin-top: 8px; display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap;">
+                    <span style="font-size: 11px; color: var(--text-light);">Auto-tuned & preserved on edit</span>
+                    <div style="display: flex; gap: 6px;">
+                        <button type="button" class="tool-pill" onclick="applyNegativePreset(true)">↺ Reset Preset</button>
+                        <button type="button" class="tool-pill" onclick="copyNegativeText(this)">📋 Copy Negative</button>
+                    </div>
                 </div>
             </div>
 
             <!-- Tab 4: Extracted Color Palette -->
             <div class="studio-panel" id="paletteTab">
-                <div class="control-label">Dominant Colors & Harmony (<span id="harmonyBadge">Balanced</span>):</div>
+                <div class="control-row">
+                    <div class="control-label">Dominant Colors & Harmony (<span id="harmonyBadge">Balanced</span>):</div>
+                    <div style="display: flex; gap: 4px;">
+                        <button type="button" class="tool-pill active" id="fmtHex" onclick="setColorFormat('hex', this)">HEX</button>
+                        <button type="button" class="tool-pill" id="fmtRgb" onclick="setColorFormat('rgb', this)">RGB</button>
+                        <button type="button" class="tool-pill" id="fmtHsl" onclick="setColorFormat('hsl', this)">HSL</button>
+                        <button type="button" class="tool-pill" onclick="copyCssPalette()">CSS</button>
+                    </div>
+                </div>
                 <div class="palette-row" id="paletteContainer"></div>
             </div>
 
@@ -701,10 +957,11 @@
                         <strong id="visVerticalVal">-</strong>
                     </div>
                     <div class="analysis-box">
-                        <span>Color Harmony</span>
-                        <strong id="visHarmonyVal">-</strong>
+                        <span>Horizontal Light Flow</span>
+                        <strong id="visHorizontalVal">-</strong>
                     </div>
                 </div>
+                <div class="grid-3x3" id="spatialGrid3x3" aria-label="3 by 3 spatial brightness grid"></div>
             </div>
 
             <div class="pro-stats-grid">
@@ -729,9 +986,18 @@
             <div class="share-actions">
                 <button type="button" class="btn-download" onclick="downloadPromptTxt()">⬇️ .TXT</button>
                 <button type="button" class="btn-share-mini" onclick="downloadPromptJson()">📦 .JSON</button>
+                <button type="button" class="btn-share-mini" onclick="copyComboPrompt(this)">➕ Combo</button>
                 <button type="button" class="btn-share-mini" onclick="copyPromptText(this)">📋 Copy</button>
                 <button type="button" class="btn-share-mini" onclick="resetTool()">🔄 New</button>
             </div>
+        </div>
+
+        <div class="history-box" id="historyBox">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+                <strong style="font-size:12px; color:var(--text-main);">🕘 Saved Prompt History (Local)</strong>
+                <button type="button" class="tool-pill" onclick="clearLocalHistory()">Clear</button>
+            </div>
+            <div id="historyList"></div>
         </div>
 
         <!-- Comprehensive Social Share Buttons -->
@@ -751,9 +1017,9 @@
             <strong>Super Intelligent Reverse-Prompt Features:</strong>
             <ul>
                 <li>Multi-Engine Formatter: Midjourney v6 (<code>--ar --v 6.1</code>), Leonardo / Flux, Stable Diffusion XL weights & DALL·E 3</li>
-                <li>3×3 Zone Spatial Grid + Edge Sharpness + Color Harmony + 6-Color HEX Palette + Prompt Strength Meter</li>
-                <li>Quick Subject Archetypes, Smart Enhance, One-Click Boosters, Custom Framing & Auto Negative Prompt</li>
-                <li>100% Client-Side Privacy with Anti-Tamper Protection & Instant .TXT / .JSON Export</li>
+                <li>3×3 Zone Spatial Grid + Edge Sharpness + Color Harmony + 6-Color HEX/RGB/HSL Palette + Prompt Strength Meter</li>
+                <li>Quick Subject Archetypes, Smart Enhance, Undo Stack, Local History, One-Click Boosters, Custom Framing & Preserved Negative Prompt</li>
+                <li>100% Client-Side Privacy with Combo Copy & Instant .TXT / .JSON / CSS Export</li>
             </ul>
         </div>
 
@@ -764,14 +1030,14 @@
     <!-- SEO Content Section -->
     <section class="content-section">
         <h2>Free AI Image to Prompt Generator Pro — PanchalTools</h2>
-        <p>The free Online AI Image to Prompt Generator Pro by PanchalTools helps creators, designers, and prompt engineers turn any reference image into structured, production-ready AI prompts directly inside the browser. Analyze dominant colors, color harmony, vertical lighting flow, composition focus, edge sharpness, dynamic contrast, and aspect ratio, format prompts for Midjourney v6, Leonardo.ai, Flux, Stable Diffusion XL, or DALL·E 3, and export as .TXT or .JSON without uploading images to external servers.</p>
+        <p>The free Online AI Image to Prompt Generator Pro by PanchalTools helps creators, designers, and prompt engineers turn any reference image into structured, production-ready AI prompts directly inside the browser. Analyze dominant colors, color harmony, vertical and horizontal lighting flow, composition focus, edge sharpness, dynamic contrast, and aspect ratio, format prompts for Midjourney v6, Leonardo.ai, Flux, Stable Diffusion XL, or DALL·E 3, and export as .TXT or .JSON without uploading images to external servers.</p>
 
         <h3>How to Use This Tool</h3>
         <ol>
-            <li><strong>Upload or Paste Image:</strong> Click the upload area, drag & drop an image, or press <strong>Ctrl+V</strong> to paste from your clipboard.</li>
+            <li><strong>Upload or Paste Image:</strong> Click the upload area, drag & drop an image, load a demo image, or press <strong>Ctrl+V</strong> to paste from your clipboard.</li>
             <li><strong>Select Style & Target AI Engine:</strong> Pick Detailed Pro, Cinematic, or Short mode and choose Midjourney v6, Leonardo/Flux, Stable Diffusion, DALL·E 3, or Universal.</li>
-            <li><strong>Analyze, Enhance & Boost:</strong> Click "Analyze & Generate Super Prompt", pick a quick subject archetype, use Smart Enhance, or toggle one-click lighting/lens boosters.</li>
-            <li><strong>Copy or Export:</strong> Copy the main or negative prompt with one click, or export the complete telemetry package in <strong>.TXT</strong> or <strong>.JSON</strong> format.</li>
+            <li><strong>Analyze, Enhance & Boost:</strong> Click "Analyze & Generate Super Prompt" (or <strong>Ctrl+Enter</strong>), pick a quick subject archetype, use Smart Enhance, or toggle one-click lighting/lens boosters.</li>
+            <li><strong>Copy or Export:</strong> Copy the main, negative, or combo prompt with one click, or export the complete telemetry package in <strong>.TXT</strong> or <strong>.JSON</strong> format.</li>
         </ol>
 
         <h3>Frequently Asked Questions (FAQs)</h3>
@@ -783,12 +1049,12 @@
 
         <div class="faq-item">
             <p><strong>2. How does the Multi-Engine Formatter work?</strong><br>
-            Selecting <strong>Midjourney v6</strong> automatically appends matching <code>--ar</code>, <code>--v 6.1</code>, and <code>--stylize</code> parameters; <strong>Stable Diffusion</strong> adds weighted emphasis tags like <code>(masterpiece:1.2)</code>; and <strong>DALL·E 3</strong> builds natural descriptive sentences.</p>
+            Selecting <strong>Midjourney v6</strong> automatically appends matching <code>--ar</code>, <code>--v 6.1</code>, and <code>--stylize</code> parameters; <strong>Stable Diffusion</strong> adds weighted emphasis tags like <code>(masterpiece:1.2)</code>; and <strong>DALL·E 3</strong> builds natural descriptive sentences with boosters included.</p>
         </div>
 
         <div class="faq-item">
-            <p><strong>3. Can I copy individual HEX color codes from the image?</strong><br>
-            Yes! Open the <strong>🎨 Colors</strong> tab and click any of the 6 detected color swatches to copy its exact HEX code to your clipboard.</p>
+            <p><strong>3. Can I copy individual HEX, RGB, or HSL color codes from the image?</strong><br>
+            Yes! Open the <strong>🎨 Colors</strong> tab, switch format if needed, and click any of the 6 detected color swatches or CSS export to copy to your clipboard.</p>
         </div>
 
         <div class="faq-item">
@@ -799,51 +1065,34 @@
 
 </div>
 
+<div class="toast-banner" id="toastBanner" role="status" aria-live="polite"></div>
+
 <footer>
     <p style="margin: 0 0 10px 0;">
         &copy; 2026 <strong>PanchalTools</strong>. All rights reserved.
     </p>
     <p style="margin: 0;">
-        <a href="../index.html" style="color: #007bff; text-decoration: none; margin: 0 8px;">Home</a> |
-        <a href="../about.html" style="color: #007bff; text-decoration: none; margin: 0 8px;">About Us</a> |
-        <a href="../contact.html" style="color: #007bff; text-decoration: none; margin: 0 8px;">Contact Us</a> |
-        <a href="../privacy-policy.html" style="color: #007bff; text-decoration: none; margin: 0 8px;">Privacy Policy</a> |
-        <a href="../terms.html" style="color: #007bff; text-decoration: none; margin: 0 8px;">Terms & Conditions</a>
+        <a href="../index.html">Home</a> |
+        <a href="../about.html">About Us</a> |
+        <a href="../contact.html">Contact Us</a> |
+        <a href="../privacy-policy.html">Privacy Policy</a> |
+        <a href="../terms.html">Terms & Conditions</a>
     </p>
 </footer>
 
-<!-- Hardened Security Shield & Dark / Light Mode -->
+<!-- Theme Sync & Safe Host Check -->
 <script>
 (function(){
     'use strict';
-
-    if (localStorage.getItem('aihub_theme') === 'dark') {
+    let savedTheme = null;
+    try { savedTheme = localStorage.getItem('aihub_theme'); } catch (e) {}
+    const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    const isDark = savedTheme ? savedTheme === 'dark' : prefersDark;
+    if (isDark) {
         document.body.classList.add('dark-mode');
         const btn = document.getElementById('themeToggleBtn');
         if (btn) btn.textContent = '☀️ Light';
     }
-
-    // Domain & Framing Protection
-    const allowedHosts = ['panchaltools.com', 'www.panchaltools.com', 'theaihub-tools.github.io', 'localhost', '127.0.0.1', ''];
-    const currentHost = window.location.hostname;
-    if (currentHost && !allowedHosts.includes(currentHost) && !currentHost.endsWith('.github.io') && !currentHost.endsWith('.panchaltools.com')) {
-        window.location.replace('https://panchaltools.com/ai-tools/ai-image-to-prompt-generator.html');
-    }
-
-    // Block DevTools / View-Source / Save Shortcuts
-    document.addEventListener('keydown', function(e) {
-        const k = (e.key || '').toUpperCase();
-        if (
-            e.key === 'F12' ||
-            (e.ctrlKey && e.shiftKey && ['I', 'J', 'C', 'K'].includes(k)) ||
-            (e.ctrlKey && ['U', 'S', 'P'].includes(k)) ||
-            (e.metaKey && e.altKey && ['I', 'J', 'U', 'C'].includes(k))
-        ) {
-            e.preventDefault();
-            e.stopPropagation();
-            return false;
-        }
-    }, true);
 
     document.addEventListener('dragstart', function(e) {
         if (e.target && (e.target.tagName === 'IMG' || e.target.tagName === 'CANVAS')) {
@@ -865,44 +1114,56 @@ function toggleTheme() {
 (function() {
     'use strict';
 
-    const MAX_FILE_BYTES = 25 * 1024 * 1024; // 25 MB safety limit
+    const MAX_FILE_BYTES = 25 * 1024 * 1024;
+    const HISTORY_KEY = 'panchaltools_prompt_history_v1';
+    const PREFS_KEY = 'panchaltools_prompt_prefs_v1';
+
     let selectedFile = null;
+    let sourceReady = false;
+    let loadSeq = 0;
     let promptStyle = 'detailed';
     let targetEngine = 'universal';
+    let colorFormat = 'hex';
     let variationIndex = 0;
+    let autoAnalyze = false;
+    let userEditedNegative = false;
     let activeBoosters = new Set();
+    let undoStack = [];
     let lastRunTs = 0;
+    let toastTimer = null;
+
+    const negativePresets = {
+        universal: 'blurry, low resolution, pixelated, jpeg artifacts, distorted anatomy, deformed hands, extra limbs, watermark, signature, text overlay, oversaturated, harsh noise, bad framing, cropped awkwardly',
+        portrait: 'disfigured face, asymmetric eyes, extra fingers, plastic skin, uncanny valley, harsh shadows, watermark, text, cropped forehead',
+        product: 'cluttered background, harsh glare, reflections artifacts, warped packaging, low-res texture, watermark, drop shadow clipping',
+        anime: 'bad anatomy, extra limbs, mutated hands, messy lineart, 3d render look, jpeg artifacts, watermark, low quality'
+    };
 
     let imageAnalysis = {
-        width: 0,
-        height: 0,
-        ratioLabel: '1:1',
-        mjRatio: '1:1',
-        orientation: 'square balanced framing',
-        moodLabel: 'Balanced Light',
-        colorSummary: 'neutral tones',
-        harmonyLabel: 'Balanced Palette',
-        harmonyPhrase: 'harmonious color balance',
-        verticalFlowLabel: 'Even Vertical Light',
+        width: 0, height: 0, ratioLabel: '1:1', mjRatio: '1:1',
+        orientation: 'square balanced framing', moodLabel: 'Balanced Light',
+        colorSummary: 'neutral tones', harmonyLabel: 'Balanced Palette',
+        harmonyPhrase: 'harmonious color balance', verticalFlowLabel: 'Even Vertical Light',
         verticalFlowPhrase: 'even lighting across top and bottom',
+        horizontalFlowLabel: 'Balanced Side Light',
         lightingPhrase: 'balanced natural studio lighting',
         compositionLabel: 'Balanced Framing',
         compositionPhrase: 'well-balanced rule-of-thirds composition',
         detailLabel: 'Crisp & Detailed',
         detailPhrase: 'sharp focus, intricate textures, high clarity',
-        contrastLabel: 'Medium Contrast',
-        saturationLabel: 'Natural Saturation',
-        visionScore: '92%',
-        palette: []
+        contrastLabel: 'Medium Contrast', saturationLabel: 'Natural Saturation',
+        visionScore: '92%', palette: [], grid3x3: []
     };
 
     const imageInput = document.getElementById('imageInput');
+    const cameraInput = document.getElementById('cameraInput');
     const dropZone = document.getElementById('dropZone');
     const generateBtn = document.getElementById('generateBtn');
     const uploadLabel = document.getElementById('uploadLabel');
     const previewThumbWrap = document.getElementById('previewThumbWrap');
     const previewThumb = document.getElementById('previewThumb');
     const imgMetaLine = document.getElementById('imgMetaLine');
+    const inlineNotice = document.getElementById('inlineNotice');
 
     const variations = [
         'intricate surface details, cohesive color harmony, professional studio polish',
@@ -918,39 +1179,174 @@ function toggleTheme() {
         dalle: 'DALL·E 3'
     };
 
+    function showToast(msg) {
+        const el = document.getElementById('toastBanner');
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove('show'), 1900);
+    }
+
+    function showNotice(msg, isError) {
+        if (!inlineNotice) return;
+        inlineNotice.textContent = msg;
+        inlineNotice.classList.toggle('error', Boolean(isError));
+        inlineNotice.style.display = msg ? 'block' : 'none';
+    }
+
+    function copyFallback(text, onSuccess) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(onSuccess).catch(() => legacyCopy(text, onSuccess));
+        } else {
+            legacyCopy(text, onSuccess);
+        }
+    }
+
+    function legacyCopy(text, onSuccess) {
+        try {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+            if (onSuccess) onSuccess();
+        } catch (e) {
+            showToast('Copy failed — select text manually');
+        }
+    }
+
     function sanitizeText(str) {
         return String(str || '').replace(/[<>]/g, '').replace(/\s+/g, ' ').trim();
     }
 
-    function setTextIfChanged(el, nextVal) {
-        if (!el) return;
-        const s = String(nextVal);
-        if (el.textContent !== s) el.textContent = s;
+    function cleanCommaTags(str) {
+        const parts = str.split(',').map(s => s.trim()).filter(Boolean);
+        const seen = new Set();
+        const out = [];
+        for (const p of parts) {
+            const key = p.toLowerCase();
+            if (!seen.has(key)) {
+                seen.add(key);
+                out.push(p);
+            }
+        }
+        return out.join(', ');
     }
 
-    function setValueIfChanged(el, nextVal) {
-        if (!el) return;
-        const s = String(nextVal);
-        if (el.value !== s) el.value = s;
+    function savePrefs() {
+        try {
+            localStorage.setItem(PREFS_KEY, JSON.stringify({ promptStyle, targetEngine, autoAnalyze }));
+        } catch (e) {}
     }
+
+    function loadPrefs() {
+        try {
+            const raw = localStorage.getItem(PREFS_KEY);
+            if (!raw) return;
+            const p = JSON.parse(raw);
+            if (p.promptStyle) {
+                promptStyle = p.promptStyle;
+                document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
+                const modeMap = { detailed: 'modeDetailed', cinematic: 'modeCinematic', short: 'modeShort' };
+                const activeMode = document.getElementById(modeMap[promptStyle]);
+                if (activeMode) activeMode.classList.add('active');
+            }
+            if (p.targetEngine && engineNames[p.targetEngine]) {
+                targetEngine = p.targetEngine;
+                document.querySelectorAll('.engine-pill').forEach(b => b.classList.toggle('active', b.dataset.engine === targetEngine));
+                document.getElementById('activeEngineLabel').textContent = engineNames[targetEngine];
+            }
+            if (typeof p.autoAnalyze === 'boolean') {
+                autoAnalyze = p.autoAnalyze;
+                document.getElementById('autoAnalyzeBtn').textContent = '⚡ Auto-Analyze: ' + (autoAnalyze ? 'ON' : 'OFF');
+            }
+        } catch (e) {}
+    }
+
+    window.toggleAutoAnalyze = function() {
+        autoAnalyze = !autoAnalyze;
+        document.getElementById('autoAnalyzeBtn').textContent = '⚡ Auto-Analyze: ' + (autoAnalyze ? 'ON' : 'OFF');
+        savePrefs();
+        showToast('Auto-Analyze ' + (autoAnalyze ? 'enabled' : 'disabled'));
+    };
+
+    window.triggerCameraCapture = function() {
+        cameraInput.click();
+    };
+
+    window.toggleGridOverlay = function() {
+        const g = document.getElementById('gridOverlay');
+        const btn = document.getElementById('gridToggleBtn');
+        const on = g.classList.toggle('active');
+        btn.classList.toggle('active', on);
+    };
+
+    window.loadDemoImage = function() {
+        const c = document.createElement('canvas');
+        c.width = 640;
+        c.height = 420;
+        const ctx = c.getContext('2d');
+        const grad = ctx.createLinearGradient(0, 0, 640, 420);
+        grad.addColorStop(0, '#0f172a');
+        grad.addColorStop(0.55, '#0e7490');
+        grad.addColorStop(1, '#f59e0b');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, 640, 420);
+        ctx.fillStyle = 'rgba(255,255,255,0.18)';
+        ctx.beginPath();
+        ctx.arc(320, 210, 95, 0, Math.PI * 2);
+        ctx.fill();
+        c.toBlob((blob) => {
+            if (!blob) return;
+            const file = new File([blob], 'demo-cinematic-frame.png', { type: 'image/png' });
+            handleFileSelect(file);
+        }, 'image/png');
+    };
+
+    window.importImageFromUrl = function() {
+        const urlInput = document.getElementById('imageUrlInput');
+        const url = (urlInput.value || '').trim();
+        if (!url) return showNotice('Paste an image URL first.', true);
+        const seq = ++loadSeq;
+        showNotice('Loading image from URL...', false);
+        const img = new Image();
+        img.crossOrigin = 'anonymous';
+        img.onload = () => {
+            if (seq !== loadSeq) return;
+            previewThumb.src = url;
+            previewThumbWrap.style.display = 'block';
+            imgMetaLine.textContent = `${img.naturalWidth}×${img.naturalHeight} px • URL Import`;
+            uploadLabel.textContent = 'Loaded from URL';
+            selectedFile = { name: 'url-image' };
+            sourceReady = true;
+            generateBtn.disabled = false;
+            showNotice('', false);
+            if (autoAnalyze) generatePrompt();
+        };
+        img.onerror = () => {
+            if (seq !== loadSeq) return;
+            showNotice('Could not load URL (CORS blocked or invalid image). Upload or paste instead.', true);
+        };
+        img.src = url;
+    };
 
     window.setPromptStyle = function(mode, btn) {
-        if (promptStyle === mode) return;
         promptStyle = mode;
         document.querySelectorAll('.mode-btn').forEach(b => b.classList.toggle('active', b === btn));
-        if (document.getElementById('result').style.display === 'block') {
-            buildPromptText();
-        }
+        savePrefs();
+        if (document.getElementById('result').style.display === 'block') buildPromptText();
     };
 
     window.setTargetEngine = function(engine, btn) {
-        if (targetEngine === engine) return;
         targetEngine = engine;
         document.querySelectorAll('.engine-pill').forEach(b => b.classList.toggle('active', b === btn));
-        setTextIfChanged(document.getElementById('activeEngineLabel'), engineNames[engine] || 'Universal');
-        if (document.getElementById('result').style.display === 'block') {
-            buildPromptText();
-        }
+        document.getElementById('activeEngineLabel').textContent = engineNames[engine] || 'Universal';
+        savePrefs();
+        if (document.getElementById('result').style.display === 'block') buildPromptText();
     };
 
     window.toggleBooster = function(phrase, btn) {
@@ -961,21 +1357,22 @@ function toggleTheme() {
             activeBoosters.add(phrase);
             if (btn) btn.classList.add('active');
         }
-        if (document.getElementById('result').style.display === 'block') {
-            buildPromptText();
-        }
+        if (document.getElementById('result').style.display === 'block') buildPromptText();
+    };
+
+    window.clearArchetypeActive = function() {
+        document.querySelectorAll('#customizeTab .booster-chip').forEach(c => c.classList.remove('active'));
     };
 
     window.applySubjectPreset = function(presetText, btn) {
-        const subjEl = document.getElementById('subjectInput');
-        setValueIfChanged(subjEl, presetText);
+        document.getElementById('subjectInput').value = presetText;
         document.querySelectorAll('#customizeTab .booster-chip').forEach(c => c.classList.toggle('active', c === btn));
-        if (document.getElementById('result').style.display === 'block') {
-            buildPromptText();
-        }
+        updateCounters();
+        if (document.getElementById('result').style.display === 'block') buildPromptText();
     };
 
     window.smartEnhancePrompt = function() {
+        pushUndo();
         const autoBoosts = [
             '8k resolution, ultra detailed',
             'shallow depth of field, creamy bokeh',
@@ -983,23 +1380,82 @@ function toggleTheme() {
         ];
         autoBoosts.forEach(p => activeBoosters.add(p));
         document.querySelectorAll('#boosterWrap .booster-chip').forEach(chip => {
-            const onClickAttr = chip.getAttribute('onclick') || '';
-            const matched = autoBoosts.some(b => onClickAttr.includes(b));
-            if (matched) chip.classList.add('active');
+            if (autoBoosts.includes(chip.dataset.booster)) chip.classList.add('active');
         });
         variationIndex++;
         buildPromptText();
+        showToast('Smart Enhance applied');
+    };
+
+    function pushUndo() {
+        const ta = document.getElementById('promptOutput');
+        if (!ta || !ta.value) return;
+        undoStack.push(ta.value);
+        if (undoStack.length > 25) undoStack.shift();
+    }
+
+    window.undoPromptEdit = function() {
+        const prev = undoStack.pop();
+        if (!prev) return showToast('Nothing to undo');
+        document.getElementById('promptOutput').value = prev;
+        updateLiveStats();
+        showToast('Reverted prompt');
+    };
+
+    window.onPromptManualInput = function() {
+        updateLiveStats();
+    };
+
+    function updateCounters() {
+        const s = document.getElementById('subjectInput').value.length;
+        const e = document.getElementById('extraTagsInput').value.length;
+        document.getElementById('subjectCounter').textContent = `${s} / 180`;
+        document.getElementById('extraCounter').textContent = `${e} / 180`;
+    }
+
+    window.applyNegativePreset = function(force) {
+        const key = document.getElementById('negPresetSelect').value || 'universal';
+        const val = negativePresets[key] || negativePresets.universal;
+        if (force || !userEditedNegative) {
+            document.getElementById('negativeOutput').value = val;
+            if (force) userEditedNegative = false;
+        }
+    };
+
+    window.setColorFormat = function(fmt, btn) {
+        colorFormat = fmt;
+        ['fmtHex', 'fmtRgb', 'fmtHsl'].forEach(id => {
+            const el = document.getElementById(id);
+            if (el) el.classList.toggle('active', el === btn);
+        });
+        renderPaletteChips();
+    };
+
+    window.copyCssPalette = function() {
+        if (!imageAnalysis.palette.length) return;
+        const css = ':root {\n' + imageAnalysis.palette.map((c, i) => `  --palette-${i + 1}: ${c.hex};`).join('\n') + '\n}';
+        copyFallback(css, () => showToast('CSS variables copied'));
     };
 
     imageInput.addEventListener('change', (e) => {
         if (e.target.files && e.target.files[0]) handleFileSelect(e.target.files[0]);
+    });
+    cameraInput.addEventListener('change', (e) => {
+        if (e.target.files && e.target.files[0]) handleFileSelect(e.target.files[0]);
+    });
+
+    dropZone.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            imageInput.click();
+        }
     });
 
     window.addEventListener('paste', (e) => {
         const items = e.clipboardData && e.clipboardData.items;
         if (!items) return;
         for (let i = 0; i < items.length; i++) {
-            if (items[i].type.indexOf('image') !== -1) {
+            if (items[i].type && items[i].type.indexOf('image') === 0) {
                 const file = items[i].getAsFile();
                 if (file) handleFileSelect(file);
                 break;
@@ -1007,79 +1463,92 @@ function toggleTheme() {
         }
     });
 
-    dropZone.addEventListener('dragover', (e) => {
+    window.addEventListener('keydown', (e) => {
+        if ((e.ctrlKey || e.metaKey) && e.key === 'Enter' && !generateBtn.disabled) {
+            e.preventDefault();
+            generatePrompt();
+        }
+    });
+
+    document.addEventListener('dragover', (e) => {
         e.preventDefault();
         dropZone.classList.add('dragover');
     });
-    dropZone.addEventListener('dragleave', () => dropZone.classList.remove('dragover'));
+    dropZone.addEventListener('dragleave', (e) => {
+        if (!dropZone.contains(e.relatedTarget)) dropZone.classList.remove('dragover');
+    });
     dropZone.addEventListener('drop', (e) => {
         e.preventDefault();
         dropZone.classList.remove('dragover');
-        if (e.dataTransfer.files && e.dataTransfer.files[0]) handleFileSelect(e.dataTransfer.files[0]);
+        if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]) {
+            handleFileSelect(e.dataTransfer.files[0]);
+        }
     });
 
     function handleFileSelect(file) {
-        const allowedTypes = ['image/jpeg', 'image/png', 'image/webp'];
-        if (!allowedTypes.includes(file.type)) {
-            alert('Invalid file format. Please upload a JPG, PNG, or WEBP image.');
+        if (!file.type || !file.type.startsWith('image/')) {
+            showNotice('Invalid file format. Please upload JPG, PNG, WEBP, GIF, or AVIF.', true);
             return;
         }
         if (file.size > MAX_FILE_BYTES) {
-            alert('Image exceeds the 25MB safety limit. Please upload a smaller image.');
+            showNotice('Image exceeds the 25MB safety limit.', true);
             return;
         }
 
+        showNotice('', false);
         selectedFile = file;
+        sourceReady = false;
+        const seq = ++loadSeq;
         const sizeKB = Math.round(file.size / 1024);
         const sizeLabel = sizeKB > 1024 ? (sizeKB / 1024).toFixed(2) + ' MB' : sizeKB + ' KB';
-        setTextIfChanged(uploadLabel, `Selected: ${file.name || 'Pasted Image'}`);
-        generateBtn.disabled = false;
-        const resEl = document.getElementById('result');
-        if (resEl && resEl.style.display !== 'none') resEl.style.display = 'none';
+        uploadLabel.textContent = `Selected: ${file.name || 'Pasted Image'}`;
+        generateBtn.disabled = true;
+        document.getElementById('result').style.display = 'none';
 
         const reader = new FileReader();
+        reader.onerror = () => {
+            if (seq === loadSeq) showNotice('Could not read image file.', true);
+        };
         reader.onload = (ev) => {
-            previewThumb.onload = () => {
-                setTextIfChanged(imgMetaLine, `${previewThumb.naturalWidth}×${previewThumb.naturalHeight} px • ${sizeLabel}`);
+            if (seq !== loadSeq) return;
+            const probe = new Image();
+            probe.onload = () => {
+                if (seq !== loadSeq) return;
+                previewThumb.src = ev.target.result;
+                previewThumbWrap.style.display = 'block';
+                const lowResNote = (probe.naturalWidth < 250 || probe.naturalHeight < 250) ? ' • Low-res warning' : '';
+                imgMetaLine.textContent = `${probe.naturalWidth}×${probe.naturalHeight} px • ${sizeLabel}${lowResNote}`;
+                sourceReady = true;
+                generateBtn.disabled = false;
+                if (autoAnalyze) generatePrompt();
             };
-            previewThumb.src = ev.target.result;
-            if (previewThumbWrap.style.display !== 'block') previewThumbWrap.style.display = 'block';
+            probe.onerror = () => {
+                if (seq === loadSeq) showNotice('Image appears corrupted or unsupported.', true);
+            };
+            probe.src = ev.target.result;
         };
         reader.readAsDataURL(file);
     }
 
-    function gcd(a, b) {
-        return b === 0 ? a : gcd(b, a % b);
-    }
+    function gcd(a, b) { return b === 0 ? a : gcd(b, a % b); }
 
     function getClosestMjRatio(w, h) {
-        const safeH = Math.max(1, h);
-        const r = Math.max(1, w) / safeH;
+        const r = Math.max(1, w) / Math.max(1, h);
         const presets = [
-            { label: '1:1', val: 1 },
-            { label: '4:3', val: 4 / 3 },
-            { label: '3:4', val: 3 / 4 },
-            { label: '16:9', val: 16 / 9 },
-            { label: '9:16', val: 9 / 16 },
-            { label: '3:2', val: 3 / 2 },
-            { label: '2:3', val: 2 / 3 },
-            { label: '21:9', val: 21 / 9 }
+            { label: '1:1', val: 1 }, { label: '4:3', val: 4 / 3 }, { label: '3:4', val: 3 / 4 },
+            { label: '16:9', val: 16 / 9 }, { label: '9:16', val: 9 / 16 }, { label: '3:2', val: 3 / 2 },
+            { label: '2:3', val: 2 / 3 }, { label: '21:9', val: 21 / 9 }
         ];
-        let best = presets[0];
-        let minDiff = Math.abs(r - best.val);
+        let best = presets[0], minDiff = Math.abs(r - best.val);
         for (let i = 1; i < presets.length; i++) {
             const diff = Math.abs(r - presets[i].val);
-            if (diff < minDiff) {
-                minDiff = diff;
-                best = presets[i];
-            }
+            if (diff < minDiff) { minDiff = diff; best = presets[i]; }
         }
         return best.label;
     }
 
     function classifyColorName(r, g, b) {
-        const max = Math.max(r, g, b);
-        const min = Math.min(r, g, b);
+        const max = Math.max(r, g, b), min = Math.min(r, g, b);
         if (max - min < 22) {
             if (max < 50) return 'deep obsidian black';
             if (max < 110) return 'charcoal slate';
@@ -1091,17 +1560,13 @@ function toggleTheme() {
             if (g > 95) return 'burnt amber orange';
             return b > 115 ? 'vibrant magenta rose' : 'rich crimson red';
         }
-        if (g >= r && g >= b) {
-            return b > 125 ? 'ocean teal cyan' : 'emerald forest green';
-        }
+        if (g >= r && g >= b) return b > 125 ? 'ocean teal cyan' : 'emerald forest green';
         return r > 125 ? 'royal violet purple' : 'deep cobalt blue';
     }
 
     function rgbToHue(r, g, b) {
         const rn = r / 255, gn = g / 255, bn = b / 255;
-        const max = Math.max(rn, gn, bn);
-        const min = Math.min(rn, gn, bn);
-        const d = max - min;
+        const max = Math.max(rn, gn, bn), min = Math.min(rn, gn, bn), d = max - min;
         if (d === 0) return -1;
         let h = 0;
         if (max === rn) h = ((gn - bn) / d) % 6;
@@ -1111,110 +1576,102 @@ function toggleTheme() {
         return h < 0 ? h + 360 : h;
     }
 
-    function detectColorHarmony(colors) {
-        const hues = colors
-            .map(c => {
-                const num = parseInt(c.hex.slice(1), 16);
-                return rgbToHue((num >> 16) & 255, (num >> 8) & 255, num & 255);
-            })
-            .filter(h => h >= 0);
-
-        if (hues.length < 2) {
-            return { label: 'Monochromatic', phrase: 'monochromatic tonal harmony' };
+    function hexToHslStr(hex) {
+        const num = parseInt(hex.slice(1), 16);
+        const r = ((num >> 16) & 255) / 255, g = ((num >> 8) & 255) / 255, b = (num & 255) / 255;
+        const max = Math.max(r, g, b), min = Math.min(r, g, b), d = max - min;
+        let h = 0, l = (max + min) / 2;
+        let s = d === 0 ? 0 : d / (1 - Math.abs(2 * l - 1));
+        if (d !== 0) {
+            if (max === r) h = ((g - b) / d) % 6;
+            else if (max === g) h = (b - r) / d + 2;
+            else h = (r - g) / d + 4;
+            h = Math.round(h * 60);
+            if (h < 0) h += 360;
         }
+        return `hsl(${h}, ${Math.round(s * 100)}%, ${Math.round(l * 100)}%)`;
+    }
+
+    function detectColorHarmony(colors) {
+        const hues = colors.map(c => {
+            const num = parseInt(c.hex.slice(1), 16);
+            return rgbToHue((num >> 16) & 255, (num >> 8) & 255, num & 255);
+        }).filter(h => h >= 0);
+        if (hues.length < 2) return { label: 'Monochromatic', phrase: 'monochromatic tonal harmony' };
         let maxDiff = 0;
         for (let i = 0; i < hues.length; i++) {
             for (let j = i + 1; j < hues.length; j++) {
                 const diff = Math.abs(hues[i] - hues[j]);
-                const circ = Math.min(diff, 360 - diff);
-                if (circ > maxDiff) maxDiff = circ;
+                maxDiff = Math.max(maxDiff, Math.min(diff, 360 - diff));
             }
         }
-        if (maxDiff < 38) {
-            return { label: 'Analogous Flow', phrase: 'analogous color harmony' };
-        }
-        if (maxDiff > 135) {
-            return { label: 'Complementary Pop', phrase: 'complementary color contrast' };
-        }
+        if (maxDiff < 38) return { label: 'Analogous Flow', phrase: 'analogous color harmony' };
+        if (maxDiff > 135) return { label: 'Complementary Pop', phrase: 'complementary color contrast' };
         return { label: 'Triadic / Split', phrase: 'balanced multi-hue color harmony' };
     }
 
     function analyzeImageCanvas(img) {
-        const w = Math.max(1, img.naturalWidth || img.width || 1);
-        const h = Math.max(1, img.naturalHeight || img.height || 1);
+        const w = Math.max(1, img.naturalWidth || 1);
+        const h = Math.max(1, img.naturalHeight || 1);
         const divisor = gcd(w, h);
-        const rw = Math.round(w / divisor);
-        const rh = Math.round(h / divisor);
+        const rw = Math.round(w / divisor), rh = Math.round(h / divisor);
         const mjRatio = getClosestMjRatio(w, h);
         const ratioLabel = (rw <= 21 && rh <= 21) ? `${rw}:${rh}` : mjRatio;
         const orientation = w > h * 1.15 ? 'wide landscape framing' : (h > w * 1.15 ? 'vertical portrait framing' : 'square balanced framing');
 
         const canvas = document.createElement('canvas');
         const S = 96;
-        canvas.width = S;
-        canvas.height = S;
+        canvas.width = S; canvas.height = S;
         const ctx = canvas.getContext('2d');
+        ctx.imageSmoothingQuality = 'high';
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, S, S);
         ctx.drawImage(img, 0, 0, S, S);
         const data = ctx.getImageData(0, 0, S, S).data;
 
-        let totalLuma = 0;
-        let topLuma = 0;
-        let topCount = 0;
-        let bottomLuma = 0;
-        let bottomCount = 0;
-        let lumaSqSum = 0;
-        let totalSat = 0;
-        let warmCount = 0;
-        let coolCount = 0;
-        let edgeEnergy = 0;
-        let centerEnergy = 0;
-        let outerEnergy = 0;
+        let totalLuma = 0, topLuma = 0, topCount = 0, bottomLuma = 0, bottomCount = 0;
+        let leftLuma = 0, leftCount = 0, rightLuma = 0, rightCount = 0;
+        let lumaSqSum = 0, totalSat = 0, warmCount = 0, coolCount = 0;
+        let edgeEnergy = 0, centerEnergy = 0, outerEnergy = 0;
         const buckets = {};
+        const zoneLuma = Array(9).fill(0), zoneCount = Array(9).fill(0);
 
         for (let y = 0; y < S; y++) {
+            const zy = Math.min(2, Math.floor((y / S) * 3));
             for (let x = 0; x < S; x++) {
+                const zx = Math.min(2, Math.floor((x / S) * 3));
                 const idx = (y * S + x) * 4;
-                const r = data[idx];
-                const g = data[idx + 1];
-                const b = data[idx + 2];
+                const r = data[idx], g = data[idx + 1], b = data[idx + 2];
                 const luma = 0.299 * r + 0.587 * g + 0.114 * b;
                 totalLuma += luma;
                 lumaSqSum += luma * luma;
+                zoneLuma[zy * 3 + zx] += luma;
+                zoneCount[zy * 3 + zx]++;
 
-                if (y < S * 0.33) {
-                    topLuma += luma;
-                    topCount++;
-                } else if (y > S * 0.67) {
-                    bottomLuma += luma;
-                    bottomCount++;
-                }
+                if (y < S * 0.33) { topLuma += luma; topCount++; }
+                else if (y > S * 0.67) { bottomLuma += luma; bottomCount++; }
 
-                const maxC = Math.max(r, g, b);
-                const minC = Math.min(r, g, b);
-                const sat = maxC === 0 ? 0 : (maxC - minC) / maxC;
-                totalSat += sat;
+                if (x < S * 0.33) { leftLuma += luma; leftCount++; }
+                else if (x > S * 0.67) { rightLuma += luma; rightCount++; }
 
+                const maxC = Math.max(r, g, b), minC = Math.min(r, g, b);
+                totalSat += maxC === 0 ? 0 : (maxC - minC) / maxC;
                 if (r - b > 18) warmCount++;
                 else if (b - r > 18) coolCount++;
 
                 if (x < S - 1 && y < S - 1) {
-                    const idxR = (y * S + (x + 1)) * 4;
-                    const idxD = ((y + 1) * S + x) * 4;
+                    const idxR = (y * S + (x + 1)) * 4, idxD = ((y + 1) * S + x) * 4;
                     const lumaR = 0.299 * data[idxR] + 0.587 * data[idxR + 1] + 0.114 * data[idxR + 2];
                     const lumaD = 0.299 * data[idxD] + 0.587 * data[idxD + 1] + 0.114 * data[idxD + 2];
                     const grad = Math.abs(luma - lumaR) + Math.abs(luma - lumaD);
                     edgeEnergy += grad;
-
-                    if (x >= S * 0.25 && x <= S * 0.75 && y >= S * 0.25 && y <= S * 0.75) {
-                        centerEnergy += grad;
-                    } else {
-                        outerEnergy += grad;
-                    }
+                    if (x >= S * 0.25 && x <= S * 0.75 && y >= S * 0.25 && y <= S * 0.75) centerEnergy += grad;
+                    else outerEnergy += grad;
                 }
 
-                const qr = Math.min(255, Math.round(r / 42) * 42);
-                const qg = Math.min(255, Math.round(g / 42) * 42);
-                const qb = Math.min(255, Math.round(b / 42) * 42);
+                const qr = Math.min(255, Math.round(r / 36) * 36);
+                const qg = Math.min(255, Math.round(g / 36) * 36);
+                const qb = Math.min(255, Math.round(b / 36) * 36);
                 const hex = '#' + [qr, qg, qb].map(v => v.toString(16).padStart(2, '0')).join('');
                 buckets[hex] = (buckets[hex] || 0) + 1;
             }
@@ -1222,143 +1679,112 @@ function toggleTheme() {
 
         const pixelCount = S * S;
         const avgLuma = totalLuma / pixelCount;
-        const avgTop = topCount > 0 ? topLuma / topCount : avgLuma;
-        const avgBottom = bottomCount > 0 ? bottomLuma / bottomCount : avgLuma;
+        const avgTop = topCount ? topLuma / topCount : avgLuma;
+        const avgBottom = bottomCount ? bottomLuma / bottomCount : avgLuma;
+        const avgLeft = leftCount ? leftLuma / leftCount : avgLuma;
+        const avgRight = rightCount ? rightLuma / rightCount : avgLuma;
         const stdLuma = Math.sqrt(Math.max(0, (lumaSqSum / pixelCount) - (avgLuma * avgLuma)));
         const avgSat = totalSat / pixelCount;
         const avgEdge = edgeEnergy / pixelCount;
 
-        const sortedColors = Object.entries(buckets)
-            .sort((a, b) => b[1] - a[1])
-            .slice(0, 6)
-            .map(([hex]) => {
-                const num = parseInt(hex.slice(1), 16);
-                const r = (num >> 16) & 255;
-                const g = (num >> 8) & 255;
-                const b = num & 255;
-                return { hex, name: classifyColorName(r, g, b) };
-            });
+        const sortedEntries = Object.entries(buckets).sort((a, b) => b[1] - a[1]).slice(0, 6);
+        const sortedColors = sortedEntries.map(([hex, count]) => {
+            const num = parseInt(hex.slice(1), 16);
+            const r = (num >> 16) & 255, g = (num >> 8) & 255, b = num & 255;
+            return { hex, rgb: `rgb(${r}, ${g}, ${b})`, hsl: hexToHslStr(hex), pct: Math.round((count / pixelCount) * 100), name: classifyColorName(r, g, b) };
+        });
 
         const harmony = detectColorHarmony(sortedColors);
 
-        let verticalFlowLabel = 'Even Vertical Light';
-        let verticalFlowPhrase = 'even lighting across top and bottom';
-        if (avgTop - avgBottom > 28) {
-            verticalFlowLabel = 'Overhead / Sky Light';
-            verticalFlowPhrase = 'bright upper illumination descending into deeper lower tones';
-        } else if (avgBottom - avgTop > 28) {
-            verticalFlowLabel = 'Ground / Under Glow';
-            verticalFlowPhrase = 'luminous lower highlights rising toward a darker upper frame';
-        }
+        let verticalFlowLabel = 'Even Vertical Light', verticalFlowPhrase = 'even lighting across top and bottom';
+        if (avgTop - avgBottom > 28) { verticalFlowLabel = 'Overhead / Sky Light'; verticalFlowPhrase = 'bright upper illumination descending into deeper lower tones'; }
+        else if (avgBottom - avgTop > 28) { verticalFlowLabel = 'Ground / Under Glow'; verticalFlowPhrase = 'luminous lower highlights rising toward a darker upper frame'; }
 
-        let moodLabel = 'Balanced Light';
-        let lightingPhrase = 'balanced natural studio lighting';
-        if (avgLuma < 72) {
-            moodLabel = 'Moody & Dark';
-            lightingPhrase = 'moody low-key chiaroscuro lighting, deep atmospheric shadows';
-        } else if (avgLuma > 188) {
-            moodLabel = 'Bright & Airy';
-            lightingPhrase = 'bright high-key diffused daylight, clean luminous highlights';
-        } else if (warmCount > coolCount * 1.35) {
-            moodLabel = 'Warm Golden';
-            lightingPhrase = 'warm golden ambient lighting, rich sunlit highlights';
-        } else if (coolCount > warmCount * 1.35) {
-            moodLabel = 'Cool Cinematic';
-            lightingPhrase = 'cool cinematic ambient lighting, crisp atmospheric tones';
-        }
+        let horizontalFlowLabel = 'Balanced Side Light';
+        if (avgLeft - avgRight > 26) horizontalFlowLabel = 'Key Light from Left';
+        else if (avgRight - avgLeft > 26) horizontalFlowLabel = 'Key Light from Right';
+
+        let moodLabel = 'Balanced Light', lightingPhrase = 'balanced natural studio lighting';
+        if (avgLuma < 72) { moodLabel = 'Moody & Dark'; lightingPhrase = 'moody low-key chiaroscuro lighting, deep atmospheric shadows'; }
+        else if (avgLuma > 188) { moodLabel = 'Bright & Airy'; lightingPhrase = 'bright high-key diffused daylight, clean luminous highlights'; }
+        else if (warmCount > coolCount * 1.35) { moodLabel = 'Warm Golden'; lightingPhrase = 'warm golden ambient lighting, rich sunlit highlights'; }
+        else if (coolCount > warmCount * 1.35) { moodLabel = 'Cool Cinematic'; lightingPhrase = 'cool cinematic ambient lighting, crisp atmospheric tones'; }
 
         const compRatio = outerEnergy > 0 ? centerEnergy / outerEnergy : 1;
-        let compositionLabel = 'Balanced Framing';
-        let compositionPhrase = 'well-balanced rule-of-thirds composition';
-        if (compRatio > 0.72) {
-            compositionLabel = 'Strong Center Focus';
-            compositionPhrase = 'strong central subject focus with subtle background separation';
-        } else if (compRatio < 0.35) {
-            compositionLabel = 'Environmental Wide';
-            compositionPhrase = 'expansive environmental composition with rich background context';
-        }
+        let compositionLabel = 'Balanced Framing', compositionPhrase = 'well-balanced rule-of-thirds composition';
+        if (compRatio > 0.72) { compositionLabel = 'Strong Center Focus'; compositionPhrase = 'strong central subject focus with subtle background separation'; }
+        else if (compRatio < 0.35) { compositionLabel = 'Environmental Wide'; compositionPhrase = 'expansive environmental composition with rich background context'; }
 
-        let detailLabel = 'Crisp & Detailed';
-        let detailPhrase = 'sharp focus, intricate textures, high clarity';
-        if (avgEdge > 26) {
-            detailLabel = 'Ultra-Sharp Texture';
-            detailPhrase = 'razor-sharp focus, hyper-detailed micro-textures, crisp edges';
-        } else if (avgEdge < 11) {
-            detailLabel = 'Soft & Dreamy';
-            detailPhrase = 'soft dreamy focus, smooth gradients, gentle atmospheric haze';
-        }
+        let detailLabel = 'Crisp & Detailed', detailPhrase = 'sharp focus, intricate textures, high clarity';
+        if (avgEdge > 26) { detailLabel = 'Ultra-Sharp Texture'; detailPhrase = 'razor-sharp focus, hyper-detailed micro-textures, crisp edges'; }
+        else if (avgEdge < 11) { detailLabel = 'Soft & Dreamy'; detailPhrase = 'soft dreamy focus, smooth gradients, gentle atmospheric haze'; }
 
-        const contrastLabel = stdLuma > 68 ? 'High Contrast' : (stdLuma < 36 ? 'Soft Low Contrast' : 'Balanced Contrast');
-        const saturationLabel = avgSat > 0.45 ? 'Vibrant & Rich' : (avgSat < 0.18 ? 'Muted / Monochrome' : 'Natural Saturation');
+        const grid3x3 = zoneLuma.map((sum, i) => {
+            const z = Math.round(sum / Math.max(1, zoneCount[i]));
+            return { zone: i + 1, luma: z };
+        });
 
         const uniqueNames = [...new Set(sortedColors.map(c => c.name))].slice(0, 3);
-        const colorSummary = uniqueNames.length ? uniqueNames.join(', ') : 'balanced tones';
         const scoreVal = Math.min(99, Math.max(85, Math.round(86 + (avgEdge * 0.22) + (stdLuma * 0.08))));
 
         return {
-            width: w,
-            height: h,
-            ratioLabel,
-            mjRatio,
-            orientation,
-            moodLabel,
-            colorSummary,
-            harmonyLabel: harmony.label,
-            harmonyPhrase: harmony.phrase,
-            verticalFlowLabel,
-            verticalFlowPhrase,
-            lightingPhrase,
-            compositionLabel,
-            compositionPhrase,
-            detailLabel,
-            detailPhrase,
-            contrastLabel,
-            saturationLabel,
-            visionScore: scoreVal + '%',
-            palette: sortedColors
+            width: w, height: h, ratioLabel, mjRatio, orientation, moodLabel,
+            colorSummary: uniqueNames.length ? uniqueNames.join(', ') : 'balanced tones',
+            harmonyLabel: harmony.label, harmonyPhrase: harmony.phrase,
+            verticalFlowLabel, verticalFlowPhrase, horizontalFlowLabel, lightingPhrase,
+            compositionLabel, compositionPhrase, detailLabel, detailPhrase,
+            contrastLabel: stdLuma > 68 ? 'High Contrast' : (stdLuma < 36 ? 'Soft Low Contrast' : 'Balanced Contrast'),
+            saturationLabel: avgSat > 0.45 ? 'Vibrant & Rich' : (avgSat < 0.18 ? 'Muted / Monochrome' : 'Natural Saturation'),
+            visionScore: scoreVal + '%', palette: sortedColors, grid3x3
         };
     }
 
     function renderPaletteChips() {
         const container = document.getElementById('paletteContainer');
-        setTextIfChanged(document.getElementById('harmonyBadge'), imageAnalysis.harmonyLabel);
+        document.getElementById('harmonyBadge').textContent = imageAnalysis.harmonyLabel;
         const frag = document.createDocumentFragment();
         imageAnalysis.palette.forEach(item => {
+            const val = colorFormat === 'rgb' ? item.rgb : (colorFormat === 'hsl' ? item.hsl : item.hex.toUpperCase());
             const chip = document.createElement('button');
             chip.type = 'button';
             chip.className = 'color-chip';
-            chip.title = 'Click to copy ' + item.hex.toUpperCase();
             const dot = document.createElement('span');
             dot.className = 'color-dot';
             dot.style.background = item.hex;
             const txt = document.createElement('span');
-            txt.textContent = `${item.name} (${item.hex.toUpperCase()})`;
+            txt.textContent = `${item.name} • ${val} (${item.pct}%)`;
             chip.appendChild(dot);
             chip.appendChild(txt);
-            chip.onclick = () => {
-                if (navigator.clipboard && navigator.clipboard.writeText) {
-                    navigator.clipboard.writeText(item.hex.toUpperCase()).then(() => {
-                        const origText = txt.textContent;
-                        txt.textContent = `Copied ${item.hex.toUpperCase()} ✓`;
-                        setTimeout(() => { txt.textContent = origText; }, 1400);
-                    });
-                }
-            };
+            chip.onclick = () => copyFallback(val, () => showToast(`Copied ${val}`));
             frag.appendChild(chip);
         });
         container.replaceChildren(frag);
+    }
+
+    function renderSpatialGrid() {
+        const el = document.getElementById('spatialGrid3x3');
+        if (!el) return;
+        const frag = document.createDocumentFragment();
+        imageAnalysis.grid3x3.forEach(z => {
+            const cell = document.createElement('div');
+            cell.className = 'grid-cell';
+            const v = Math.max(25, Math.min(220, z.luma));
+            cell.style.background = `rgb(${Math.round(v * 0.45)}, ${Math.round(v * 0.65)}, ${Math.round(Math.min(255, v * 1.05))})`;
+            cell.textContent = `Z${z.zone} · ${Math.round((z.luma / 255) * 100)}%`;
+            frag.appendChild(cell);
+        });
+        el.replaceChildren(frag);
     }
 
     window.updateLiveStats = function() {
         const text = document.getElementById('promptOutput').value || '';
         const words = text.trim().split(/\s+/).filter(Boolean).length;
         const estTokens = Math.round(words * 1.35);
-        setTextIfChanged(document.getElementById('wordCountStat'), `${words}w / ~${estTokens}t`);
-
+        document.getElementById('wordCountStat').textContent = `${words}w / ~${estTokens}t`;
         const strengthPct = Math.min(100, Math.max(12, Math.round((words / 42) * 100)));
-        setTextIfChanged(document.getElementById('strengthScoreLabel'), strengthPct + '%');
-        const fillEl = document.getElementById('strengthFill');
-        if (fillEl && fillEl.style.width !== strengthPct + '%') fillEl.style.width = strengthPct + '%';
+        document.getElementById('strengthScoreLabel').textContent = strengthPct + '%';
+        document.getElementById('strengthFill').style.width = strengthPct + '%';
+        updateCounters();
     };
 
     window.buildPromptText = function() {
@@ -1374,91 +1800,133 @@ function toggleTheme() {
         let parts = [];
 
         if (promptStyle === 'short') {
-            parts = [
-                `${subjectPart}`,
-                `${styleVal}`,
-                `${framingPart}`,
-                `${imageAnalysis.colorSummary} palette`,
-                `${imageAnalysis.lightingPhrase}`
-            ];
+            parts = [subjectPart, styleVal, framingPart, `${imageAnalysis.colorSummary} palette`, imageAnalysis.lightingPhrase];
         } else if (promptStyle === 'cinematic') {
             parts = [
-                `cinematic film frame of ${subjectPart}`,
-                `${framingPart}`,
-                `${imageAnalysis.compositionPhrase}`,
-                `${imageAnalysis.lightingPhrase}`,
-                `${imageAnalysis.verticalFlowPhrase}`,
+                `cinematic film frame of ${subjectPart}`, framingPart, imageAnalysis.compositionPhrase,
+                imageAnalysis.lightingPhrase, imageAnalysis.verticalFlowPhrase,
                 `color graded in ${imageAnalysis.colorSummary} with ${imageAnalysis.harmonyPhrase}`,
-                `${imageAnalysis.detailPhrase}`,
-                `anamorphic lens flare, 35mm grain`
+                imageAnalysis.detailPhrase, 'anamorphic lens flare, 35mm grain'
             ];
         } else {
             parts = [
-                `${styleVal} of ${subjectPart}`,
-                `${framingPart}`,
-                `${imageAnalysis.compositionPhrase}`,
+                `${styleVal} of ${subjectPart}`, framingPart, imageAnalysis.compositionPhrase,
                 `featuring a ${imageAnalysis.colorSummary} color palette and ${imageAnalysis.harmonyPhrase}`,
-                `${imageAnalysis.lightingPhrase}`,
-                `${imageAnalysis.verticalFlowPhrase}`,
-                `${imageAnalysis.detailPhrase}`,
-                `${varPhrase}`
+                imageAnalysis.lightingPhrase, imageAnalysis.verticalFlowPhrase, imageAnalysis.detailPhrase, varPhrase
             ];
         }
 
         if (boosterList.length > 0) parts.push(boosterList.join(', '));
         if (extraVal) parts.push(extraVal);
 
-        let finalPrompt = '';
+        const cleaned = cleanCommaTags(parts.join(', '));
+        const mjVer = document.getElementById('mjVersion').value || '6.1';
+        const mjSty = document.getElementById('mjStylize').value || '250';
+        const mjArOverride = document.getElementById('mjArOverride').value;
+        const mjAr = (mjArOverride && mjArOverride !== 'auto') ? mjArOverride : imageAnalysis.mjRatio;
 
+        let finalPrompt = cleaned;
         if (targetEngine === 'midjourney') {
-            finalPrompt = `${parts.join(', ')} --ar ${imageAnalysis.mjRatio} --v 6.1 --style raw --stylize 250`;
+            finalPrompt = `${cleaned} --ar ${mjAr} --v ${mjVer} --style raw --stylize ${mjSty}`;
         } else if (targetEngine === 'sdxl') {
-            finalPrompt = `(masterpiece:1.2), (best quality:1.2), ${parts.join(', ')}, (intricate detail:1.15)`;
+            finalPrompt = `(masterpiece:1.2), (best quality:1.2), ${cleaned}, (intricate detail:1.15)`;
         } else if (targetEngine === 'leonardo') {
-            finalPrompt = `${parts.join(', ')}, ultra high definition, photorealistic lighting, crisp focus`;
+            finalPrompt = `${cleaned}, ultra high definition, photorealistic lighting, crisp focus`;
         } else if (targetEngine === 'dalle') {
-            finalPrompt = `Create a highly detailed ${styleVal} depicting ${subjectPart}. Use ${framingPart} with ${imageAnalysis.compositionPhrase}. The scene is illuminated by ${imageAnalysis.lightingPhrase} (${imageAnalysis.verticalFlowPhrase}) and dominated by ${imageAnalysis.colorSummary} tones with ${imageAnalysis.harmonyPhrase}, rendered with ${imageAnalysis.detailPhrase}${extraVal ? ', incorporating ' + extraVal : ''}.`;
-        } else {
-            finalPrompt = parts.join(', ');
+            const boostSuffix = boosterList.length ? ` Enhance with ${boosterList.join(', ')}.` : '';
+            finalPrompt = `Create a highly detailed ${styleVal} depicting ${subjectPart}. Use ${framingPart} with ${imageAnalysis.compositionPhrase}. Illuminated by ${imageAnalysis.lightingPhrase} (${imageAnalysis.verticalFlowPhrase}) and dominated by ${imageAnalysis.colorSummary} tones with ${imageAnalysis.harmonyPhrase}, rendered with ${imageAnalysis.detailPhrase}${extraVal ? ', incorporating ' + extraVal : ''}.${boostSuffix}`;
         }
 
-        setValueIfChanged(document.getElementById('promptOutput'), finalPrompt);
-        setValueIfChanged(
-            document.getElementById('negativeOutput'),
-            'blurry, low resolution, pixelated, jpeg artifacts, distorted anatomy, deformed hands, extra limbs, watermark, signature, text overlay, oversaturated, harsh noise, bad framing, cropped awkwardly'
-        );
-
+        document.getElementById('promptOutput').value = finalPrompt;
+        applyNegativePreset(false);
         updateLiveStats();
+        saveHistoryEntry(finalPrompt);
+    };
+
+    function saveHistoryEntry(prompt) {
+        if (!prompt || prompt.length < 15) return;
+        try {
+            const list = JSON.parse(localStorage.getItem(HISTORY_KEY) || '[]');
+            if (list[0] && list[0].prompt === prompt) return;
+            list.unshift({ prompt, engine: engineNames[targetEngine] || 'Universal', ts: Date.now() });
+            localStorage.setItem(HISTORY_KEY, JSON.stringify(list.slice(0, 12)));
+            renderHistoryList();
+        } catch (e) {}
+    }
+
+    function renderHistoryList() {
+        const container = document.getElementById('historyList');
+        if (!container) return;
+        try {
+            const list = JSON.parse(localStorage.getItem(HISTORY_KEY) || '[]');
+            if (!list.length) {
+                container.innerHTML = '<div style="color:var(--text-light);">No saved prompts yet.</div>';
+                return;
+            }
+            const frag = document.createDocumentFragment();
+            list.forEach(item => {
+                const row = document.createElement('div');
+                row.className = 'history-item';
+                const span = document.createElement('span');
+                span.textContent = `[${item.engine}] ${item.prompt.slice(0, 90)}${item.prompt.length > 90 ? '…' : ''}`;
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'tool-pill';
+                btn.textContent = 'Use';
+                btn.onclick = () => {
+                    pushUndo();
+                    document.getElementById('promptOutput').value = item.prompt;
+                    updateLiveStats();
+                    showToast('Loaded from history');
+                };
+                row.appendChild(span);
+                row.appendChild(btn);
+                frag.appendChild(row);
+            });
+            container.replaceChildren(frag);
+        } catch (e) {}
+    }
+
+    window.toggleHistoryPanel = function() {
+        const box = document.getElementById('historyBox');
+        const show = box.style.display !== 'block';
+        box.style.display = show ? 'block' : 'none';
+        if (show) renderHistoryList();
+    };
+
+    window.clearLocalHistory = function() {
+        try { localStorage.removeItem(HISTORY_KEY); } catch (e) {}
+        renderHistoryList();
+        showToast('History cleared');
     };
 
     window.generatePrompt = function() {
-        if (!selectedFile) return;
-
-        // Anti-spam rate guard (350ms cooldown)
+        if (!sourceReady || !previewThumb.src) return;
         const now = Date.now();
-        if (now - lastRunTs < 350) return;
+        if (now - lastRunTs < 250) return;
         lastRunTs = now;
 
         const img = new Image();
         img.onload = () => {
             imageAnalysis = analyzeImageCanvas(img);
-            setTextIfChanged(document.getElementById('imgRatioStat'), imageAnalysis.ratioLabel);
-            setTextIfChanged(document.getElementById('imgMoodStat'), imageAnalysis.moodLabel);
-            setTextIfChanged(document.getElementById('visionScoreStat'), imageAnalysis.visionScore);
+            document.getElementById('imgRatioStat').textContent = imageAnalysis.ratioLabel;
+            document.getElementById('imgMoodStat').textContent = imageAnalysis.moodLabel;
+            document.getElementById('visionScoreStat').textContent = imageAnalysis.visionScore;
 
-            setTextIfChanged(document.getElementById('visCompVal'), imageAnalysis.compositionLabel);
-            setTextIfChanged(document.getElementById('visDetailVal'), imageAnalysis.detailLabel);
-            setTextIfChanged(document.getElementById('visContrastVal'), imageAnalysis.contrastLabel);
-            setTextIfChanged(document.getElementById('visSatVal'), imageAnalysis.saturationLabel);
-            setTextIfChanged(document.getElementById('visVerticalVal'), imageAnalysis.verticalFlowLabel);
-            setTextIfChanged(document.getElementById('visHarmonyVal'), imageAnalysis.harmonyLabel);
+            document.getElementById('visCompVal').textContent = imageAnalysis.compositionLabel;
+            document.getElementById('visDetailVal').textContent = imageAnalysis.detailLabel;
+            document.getElementById('visContrastVal').textContent = imageAnalysis.contrastLabel;
+            document.getElementById('visSatVal').textContent = imageAnalysis.saturationLabel;
+            document.getElementById('visVerticalVal').textContent = imageAnalysis.verticalFlowLabel;
+            document.getElementById('visHorizontalVal').textContent = imageAnalysis.horizontalFlowLabel;
 
             renderPaletteChips();
+            renderSpatialGrid();
             buildPromptText();
-            const resEl = document.getElementById('result');
-            if (resEl && resEl.style.display !== 'block') resEl.style.display = 'block';
+            document.getElementById('result').style.display = 'block';
+            showToast('Vision analysis complete');
 
-            if (window.self !== window.top && typeof window.__sendHeightToParent === "function") {
+            if (window.self !== window.top && typeof window.__sendHeightToParent === 'function') {
                 setTimeout(window.__sendHeightToParent, 60);
             }
         };
@@ -1466,70 +1934,89 @@ function toggleTheme() {
     };
 
     window.regeneratePrompt = function() {
+        pushUndo();
         variationIndex++;
         buildPromptText();
     };
 
     window.switchPromptTab = function(tabId, btn) {
-        const panel = document.getElementById(tabId);
-        if (!panel || panel.classList.contains('active')) return;
         document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b === btn));
-        document.querySelectorAll('.studio-panel').forEach(p => p.classList.toggle('active', p === panel));
+        document.querySelectorAll('.studio-panel').forEach(p => p.classList.toggle('active', p.id === tabId));
     };
 
     window.copyPromptText = function(btn) {
         const text = document.getElementById('promptOutput').value;
         if (!text) return;
-        navigator.clipboard.writeText(text).then(() => {
+        copyFallback(text, () => {
             const orig = btn.textContent;
             btn.textContent = '✓ Copied';
-            setTimeout(() => { btn.textContent = orig; }, 2000);
+            showToast('Prompt copied');
+            setTimeout(() => { btn.textContent = orig; }, 1600);
         });
     };
 
     window.copyNegativeText = function(btn) {
         const text = document.getElementById('negativeOutput').value;
         if (!text) return;
-        navigator.clipboard.writeText(text).then(() => {
+        copyFallback(text, () => {
             const orig = btn.textContent;
             btn.textContent = '✓ Copied';
-            setTimeout(() => { btn.textContent = orig; }, 2000);
+            showToast('Negative prompt copied');
+            setTimeout(() => { btn.textContent = orig; }, 1600);
         });
     };
+
+    window.copyComboPrompt = function(btn) {
+        const main = document.getElementById('promptOutput').value;
+        const neg = document.getElementById('negativeOutput').value;
+        if (!main) return;
+        const combo = `PROMPT:\n${main}\n\nNEGATIVE PROMPT:\n${neg}`;
+        copyFallback(combo, () => {
+            const orig = btn.textContent;
+            btn.textContent = '✓ Combo';
+            showToast('Prompt + Negative copied');
+            setTimeout(() => { btn.textContent = orig; }, 1600);
+        });
+    };
+
+    function safeDownload(blob, filename) {
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.download = filename;
+        link.href = url;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        setTimeout(() => URL.revokeObjectURL(url), 1500);
+    }
 
     window.downloadPromptTxt = function() {
         const mainPrompt = document.getElementById('promptOutput').value;
         const negPrompt = document.getElementById('negativeOutput').value;
         if (!mainPrompt) return;
-
         const content =
             `=== AI Image to Prompt Generator Pro ===\n` +
             `Target Engine: ${engineNames[targetEngine] || 'Universal'}\n` +
             `Aspect Ratio: ${imageAnalysis.ratioLabel} (MJ: --ar ${imageAnalysis.mjRatio})\n` +
-            `Lighting & Mood: ${imageAnalysis.moodLabel} (${imageAnalysis.verticalFlowLabel})\n` +
+            `Lighting & Mood: ${imageAnalysis.moodLabel} (${imageAnalysis.verticalFlowLabel}, ${imageAnalysis.horizontalFlowLabel})\n` +
             `Color Harmony: ${imageAnalysis.harmonyLabel}\n` +
             `Composition: ${imageAnalysis.compositionLabel}\n` +
             `Sharpness: ${imageAnalysis.detailLabel}\n\n` +
             `[MAIN PROMPT]\n${mainPrompt}\n\n` +
             `[NEGATIVE PROMPT]\n${negPrompt}\n`;
-
-        const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
-        const url = URL.createObjectURL(blob);
-        const link = document.createElement('a');
-        const baseName = selectedFile && selectedFile.name ? selectedFile.name.replace(/\.[^/.]+$/, "") : "image-prompt";
-        link.download = `${baseName}-prompt.txt`;
-        link.href = url;
-        link.click();
-        URL.revokeObjectURL(url);
+        const baseName = selectedFile && selectedFile.name ? selectedFile.name.replace(/\.[^/.]+$/, '') : 'image-prompt';
+        safeDownload(new Blob([content], { type: 'text/plain;charset=utf-8' }), `${baseName}-prompt.txt`);
+        showToast('Downloaded .TXT');
     };
 
     window.downloadPromptJson = function() {
         const mainPrompt = document.getElementById('promptOutput').value;
         const negPrompt = document.getElementById('negativeOutput').value;
         if (!mainPrompt) return;
-
         const payload = {
-            generator: "PanchalTools - Image to Prompt Pro",
+            generator: 'PanchalTools - Image to Prompt Pro',
+            version: '2.0',
+            exportedAt: new Date().toISOString(),
             engine: targetEngine,
             styleMode: promptStyle,
             prompt: mainPrompt,
@@ -1540,43 +2027,49 @@ function toggleTheme() {
                 midjourneyAspect: imageAnalysis.mjRatio,
                 mood: imageAnalysis.moodLabel,
                 verticalLightingFlow: imageAnalysis.verticalFlowLabel,
+                horizontalLightingFlow: imageAnalysis.horizontalFlowLabel,
                 colorHarmony: imageAnalysis.harmonyLabel,
                 composition: imageAnalysis.compositionLabel,
                 sharpness: imageAnalysis.detailLabel,
                 contrast: imageAnalysis.contrastLabel,
                 saturation: imageAnalysis.saturationLabel,
-                palette: imageAnalysis.palette
+                palette: imageAnalysis.palette,
+                grid3x3: imageAnalysis.grid3x3
             }
         };
-
-        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8' });
-        const url = URL.createObjectURL(blob);
-        const link = document.createElement('a');
-        const baseName = selectedFile && selectedFile.name ? selectedFile.name.replace(/\.[^/.]+$/, "") : "image-prompt";
-        link.download = `${baseName}-prompt.json`;
-        link.href = url;
-        link.click();
-        URL.revokeObjectURL(url);
+        const baseName = selectedFile && selectedFile.name ? selectedFile.name.replace(/\.[^/.]+$/, '') : 'image-prompt';
+        safeDownload(new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8' }), `${baseName}-prompt.json`);
+        showToast('Downloaded .JSON');
     };
 
     window.resetTool = function() {
+        loadSeq++;
         selectedFile = null;
+        sourceReady = false;
         variationIndex = 0;
+        userEditedNegative = false;
+        undoStack = [];
         activeBoosters.clear();
         document.querySelectorAll('.booster-chip').forEach(c => c.classList.remove('active'));
         imageInput.value = '';
+        cameraInput.value = '';
+        document.getElementById('imageUrlInput').value = '';
         document.getElementById('subjectInput').value = '';
         document.getElementById('extraTagsInput').value = '';
         document.getElementById('framingSelect').selectedIndex = 0;
         previewThumb.src = '';
-        setTextIfChanged(imgMetaLine, '');
-        if (previewThumbWrap.style.display !== 'none') previewThumbWrap.style.display = 'none';
-        setTextIfChanged(uploadLabel, 'Click to Upload or Drag & Drop Image');
+        imgMetaLine.textContent = '';
+        previewThumbWrap.style.display = 'none';
+        uploadLabel.textContent = 'Click to Upload or Drag & Drop Image';
         generateBtn.disabled = true;
-        const resEl = document.getElementById('result');
-        if (resEl && resEl.style.display !== 'none') resEl.style.display = 'none';
+        document.getElementById('result').style.display = 'none';
+        showNotice('', false);
         updateLiveStats();
     };
+
+    loadPrefs();
+    applyNegativePreset(true);
+    updateCounters();
 })();
 </script>
 
@@ -1611,15 +2104,13 @@ function toggleTheme() {
     }
 
     function copyPageLink(buttonElement) {
-        navigator.clipboard.writeText(window.location.href).then(function() {
-            var originalText = buttonElement.innerText;
-            buttonElement.innerText = "Copied! ✓";
-            setTimeout(function() {
-                buttonElement.innerText = originalText;
-            }, 2000);
-        }).catch(function() {
-            alert("Could not copy link. Please copy the URL from browser address bar.");
-        });
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(window.location.href).then(function() {
+                var originalText = buttonElement.innerText;
+                buttonElement.innerText = "Copied! ✓";
+                setTimeout(function() { buttonElement.innerText = originalText; }, 2000);
+            });
+        }
     }
 
     // Automatic embed code box generator
@@ -1632,8 +2123,7 @@ function toggleTheme() {
       var rootPath = "https://panchaltools.com/";
       var brandName = "AI Image to Prompt Generator Pro — PanchalTools";
 
-      var embedSnippet = '<div class="tool-embed-box" data-tool-url="' + currentUrl + '" data-height="680px" data-brand-name="' + brandName + '" data-brand-url="' + domainUrl + '"></div>\n' +
-                         '<script src="' + rootPath + 'iframe.js" defer><\/script>';
+      var embedSnippet = '<div class="tool-embed-box" data-tool-url="' + currentUrl + '" data-height="680px" data-brand-name="' + brandName + '" data-brand-url="' + domainUrl + '"></div><script src="' + rootPath + 'iframe.js" defer><\/script>';
 
       target.innerHTML =
         '<div style="margin-top: 25px; padding: 14px; border: 1px dashed var(--border-color); border-radius: 8px; background: var(--bg-subtle); font-family: inherit; text-align: left;">' +
@@ -1650,7 +2140,9 @@ function toggleTheme() {
         var textArea = document.getElementById("autoEmbedText");
         textArea.select();
         textArea.setSelectionRange(0, 99999);
-        navigator.clipboard.writeText(textArea.value);
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(textArea.value);
+        }
 
         var btn = this;
         btn.innerText = "Copied! ✓";
