@@ -3,29 +3,31 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-  <title>OmniCrypt Titan Quantum | World's Most Advanced Forensic Cryptographic Suite</title>
-  
-  <meta name="description" content="Next-Generation Post-Quantum Cryptographic Laboratory: Multi-threaded Web Worker streaming for 20GB+ files, NIST vector verification, live bitstream matrix, and threat intelligence.">
-  <meta name="keywords" content="forensic hash generator, post quantum sha3, web worker file hash, large file checksum stream, nist vector check, sha256 matrix, virustotal hash verifier">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' https: data: blob:; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://pagead2.googlesyndication.com https://cdnjs.cloudflare.com https://panchaltools.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; connect-src 'self' https://www.google-analytics.com https://pagead2.googlesyndication.com; frame-src https://googleads.g.doubleclick.net;">
+  <title>Hash Generator - Free SHA-256, MD5, SHA-512 &amp; Forensic Suite | PanchalTools</title>
+
+  <meta name="description" content="Next-Generation Cryptographic Laboratory: Web Worker file streaming, NIST vector verification, live bitstream matrix, auto hash detector, PBKDF2, CRC32, and threat intelligence.">
+  <meta name="keywords" content="forensic hash generator, post quantum sha3, web worker file hash, large file checksum stream, nist vector check, sha256 matrix, virustotal hash verifier, panchaltools, pbkdf2, crc32">
   <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://panchaltools.com/all-tools/hash-generator.html">
 
   <!-- Open Graph / Facebook / WhatsApp -->
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="The AI Hub Tools">
-<meta property="og:title" content="Free Online Hash Generator - MD5, SHA-256 & Forensic Suite | The AI Hub Tools">
-<meta property="og:description" content="Hardware-accelerated, multi-threaded cryptographic hash generator and forensic file checksum tool. Generate MD5, SHA-1, SHA-256, and SHA-512 hashes instantly in your browser.">
-<meta property="og:url" content="https://theaihub-tools.github.io/all-tools/hash-generator.html">
-<meta property="og:image" content="https://theaihub-tools.github.io/all-tools/hash-generator-banner.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="PanchalTools">
+  <meta property="og:title" content="Free Online Hash Generator - MD5, SHA-256 &amp; Forensic Suite | PanchalTools">
+  <meta property="og:description" content="Hardware-accelerated, multi-threaded cryptographic hash generator and forensic file checksum tool. Generate MD5, SHA-1, SHA-256, SHA-512, CRC32, and PBKDF2 hashes in your browser.">
+  <meta property="og:url" content="https://panchaltools.com/all-tools/hash-generator.html">
+  <meta property="og:image" content="https://panchaltools.com/all-tools/hash-generator-banner.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
 
-<!-- Twitter Meta -->
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:url" content="https://theaihub-tools.github.io/all-tools/hash-generator.html">
-<meta name="twitter:title" content="Free Online Hash Generator & Forensic Suite | The AI Hub Tools">
-<meta name="twitter:description" content="Generate cryptographic hashes (MD5, SHA-256, SHA-512) and verify file checksums instantly. 100% free, secure, and client-side.">
-<meta name="twitter:image" content="https://theaihub-tools.github.io/all-tools/hash-generator-banner.jpg">
-
+  <!-- Twitter Meta -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:url" content="https://panchaltools.com/all-tools/hash-generator.html">
+  <meta name="twitter:title" content="Free Online Hash Generator &amp; Forensic Suite | PanchalTools">
+  <meta name="twitter:description" content="Generate cryptographic hashes (MD5, SHA-1, SHA-256, SHA-512) and verify file checksums instantly. 100% free, secure, and client-side.">
+  <meta name="twitter:image" content="https://panchaltools.com/all-tools/hash-generator-banner.jpg">
 
   <!-- Real GA4 Measurement Script -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-MEQE82X4L0"></script>
@@ -40,17 +42,19 @@
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js" crossorigin="anonymous"></script>
 
   <!-- CryptoJS Verified CDN -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.2.0/crypto-js.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.2.0/crypto-js.min.js" defer></script>
 
   <!-- Enterprise JSON-LD Schema -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
-    "name": "OmniCrypt Titan Quantum Suite",
+    "name": "PanchalTools Hash Generator Suite",
+    "url": "https://panchaltools.com/all-tools/hash-generator.html",
     "applicationCategory": "SecurityApplication",
     "operatingSystem": "All modern browsers",
-    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "publisher": { "@type": "Organization", "name": "PanchalTools", "url": "https://panchaltools.com/" }
   }
   </script>
 
@@ -72,118 +76,268 @@
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { background: var(--bg); color: var(--text); font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; line-height: 1.5; min-height: 100vh; overflow-x: hidden; }
-    
-    header { background: rgba(11, 19, 41, 0.95); backdrop-filter: blur(12px); border-bottom: 1px solid var(--panel-border); padding: 0.85rem 1.5rem; position: sticky; top: 0; z-index: 100; display: flex; justify-content: space-between; align-items: center; }
-    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.2rem; }
-    .brand span { color: var(--accent); }
-    .badge-titan { background: linear-gradient(135deg, #0284c7, #38bdf8); color: #020617; font-size: 0.65rem; font-weight: 900; padding: 2px 8px; border-radius: 4px; text-transform: uppercase; letter-spacing: 0.5px; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      line-height: 1.5;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
 
-    .container { max-width: 1280px; margin: 1.5rem auto; padding: 0 1rem; }
-    .grid-layout { display: grid; grid-template-columns: 1fr 380px; gap: 1.5rem; }
-    @media (max-width: 1024px) { .grid-layout { grid-template-columns: 1fr; } }
+    body > div[class*="badge"],
+    body > div[class*="trust"],
+    body > .goog-te-gadget,
+    #google_translate_element {
+      max-width: calc(100% - 24px) !important;
+      margin: 8px auto !important;
+    }
 
-    .card { background: var(--panel); border: 1px solid var(--panel-border); border-radius: var(--radius); padding: 1.25rem; margin-bottom: 1.25rem; box-shadow: 0 4px 25px rgba(0,0,0,0.4); }
+    header {
+      background: rgba(11, 19, 41, 0.96);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--panel-border);
+      padding: 0.7rem 1rem;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .brand { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 1rem; min-width: 0; }
+    .brand span { color: var(--accent); white-space: nowrap; }
+    .badge-titan {
+      background: linear-gradient(135deg, #0284c7, #38bdf8);
+      color: #020617;
+      font-size: 0.62rem;
+      font-weight: 900;
+      padding: 2px 7px;
+      border-radius: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      white-space: nowrap;
+    }
+    .header-actions { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
 
-    .tabs { display: flex; gap: 8px; border-bottom: 1px solid var(--panel-border); margin-bottom: 1rem; overflow-x: auto; }
-    .tab { background: none; border: none; padding: 0.6rem 1rem; color: var(--muted); font-weight: 600; cursor: pointer; border-bottom: 2px solid transparent; font-size: 0.85rem; font-family: inherit; white-space: nowrap; }
+    .container { max-width: 1280px; margin: 1.1rem auto; padding: 0 0.85rem; width: 100%; }
+    .grid-layout { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 1.25rem; }
+    @media (max-width: 1024px) { .grid-layout { grid-template-columns: minmax(0, 1fr); } }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--panel-border);
+      border-radius: var(--radius);
+      padding: 1.1rem;
+      margin-bottom: 1.1rem;
+      box-shadow: 0 4px 25px rgba(0,0,0,0.4);
+      min-width: 0;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 6px;
+      border-bottom: 1px solid var(--panel-border);
+      margin-bottom: 0.9rem;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab {
+      background: none;
+      border: none;
+      padding: 0.55rem 0.75rem;
+      color: var(--muted);
+      font-weight: 600;
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+      font-size: 0.8rem;
+      font-family: inherit;
+      white-space: nowrap;
+    }
     .tab.active { color: var(--accent); border-color: var(--accent); }
 
-    textarea, input[type="text"] { width: 100%; background: var(--code); border: 1px solid var(--panel-border); border-radius: 6px; color: var(--text); padding: 0.75rem; font-family: inherit; font-size: 0.85rem; }
+    textarea, input[type="text"], input[type="number"], select {
+      width: 100%;
+      min-width: 0;
+      background: var(--code);
+      border: 1px solid var(--panel-border);
+      border-radius: 6px;
+      color: var(--text);
+      padding: 0.7rem;
+      font-family: inherit;
+      font-size: 0.84rem;
+    }
     textarea { height: 110px; resize: vertical; }
-    textarea:focus, input[type="text"]:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-glow); }
+    textarea:focus, input:focus, select:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px var(--accent-glow);
+    }
 
-    .drop-zone { border: 2px dashed var(--panel-border); border-radius: 6px; padding: 2.2rem; text-align: center; cursor: pointer; background: #060b18; transition: all 0.2s; }
+    .drop-zone {
+      border: 2px dashed var(--panel-border);
+      border-radius: 6px;
+      padding: 1.5rem 1rem;
+      text-align: center;
+      cursor: pointer;
+      background: #060b18;
+      transition: all 0.2s;
+    }
     .drop-zone.dragover { border-color: var(--accent); background: #0b1a38; }
 
-    .progress-track { width: 100%; height: 6px; background: #1e293b; border-radius: 3px; overflow: hidden; margin-top: 1rem; display: none; }
+    .progress-track { width: 100%; height: 6px; background: #1e293b; border-radius: 3px; overflow: hidden; margin-top: 0.85rem; display: none; }
     .progress-fill { width: 0%; height: 100%; background: var(--accent); transition: width 0.1s linear; }
+    .progress-meta { display: none; justify-content: space-between; font-size: 0.72rem; color: var(--muted); margin-top: 4px; gap: 8px; flex-wrap: wrap; }
 
-    .toolbar { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin: 1rem 0; align-items: center; }
-    select { width: 100%; background: var(--code); border: 1px solid var(--panel-border); border-radius: 6px; color: var(--text); padding: 0.65rem; font-family: inherit; font-size: 0.85rem; }
+    .toolbar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      gap: 8px;
+      margin: 0.9rem 0;
+      align-items: center;
+    }
 
-    .btn { background: var(--accent); color: #020617; border: none; padding: 0.6rem 1rem; border-radius: 6px; font-weight: 700; cursor: pointer; font-size: 0.8rem; text-align: center; font-family: inherit; transition: 0.2s; }
+    .btn {
+      background: var(--accent);
+      color: #020617;
+      border: none;
+      padding: 0.55rem 0.75rem;
+      border-radius: 6px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.76rem;
+      text-align: center;
+      font-family: inherit;
+      transition: 0.15s;
+      white-space: nowrap;
+    }
     .btn:hover { background: var(--accent-hover); color: #fff; }
     .btn-secondary { background: #1e293b; color: var(--text); }
     .btn-secondary:hover { background: #334155; }
+    .btn-danger { background: rgba(239, 68, 68, 0.18); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.4); }
 
-    .hash-row { background: #070d1d; border: 1px solid var(--panel-border); border-radius: 6px; padding: 0.65rem 0.85rem; margin-bottom: 0.75rem; }
-    .hash-meta { display: flex; justify-content: space-between; align-items: center; font-size: 0.75rem; font-weight: 700; color: var(--muted); margin-bottom: 0.35rem; }
-    .hash-inputs { display: flex; gap: 6px; }
-    .hash-inputs input { background: var(--code); font-size: 0.8rem; }
+    .hash-row { background: #070d1d; border: 1px solid var(--panel-border); border-radius: 6px; padding: 0.65rem 0.8rem; margin-bottom: 0.7rem; }
+    .hash-meta { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 0.73rem; font-weight: 700; color: var(--muted); margin-bottom: 0.35rem; }
+    .hash-inputs { display: flex; gap: 6px; min-width: 0; }
+    .hash-inputs input { background: var(--code); font-size: 0.78rem; }
 
-    .heatmap-canvas { width: 100%; height: 26px; border-radius: 4px; background: #020617; margin-top: 6px; border: 1px solid var(--panel-border); }
-    .matrix-canvas { width: 100%; height: 42px; border-radius: 4px; background: #020617; margin-top: 6px; border: 1px solid var(--panel-border); image-rendering: pixelated; }
+    .heatmap-canvas { width: 100%; height: 26px; border-radius: 4px; background: #020617; margin-top: 6px; border: 1px solid var(--panel-border); display: block; }
+    .matrix-canvas { width: 100%; height: 42px; border-radius: 4px; background: #020617; margin-top: 6px; border: 1px solid var(--panel-border); image-rendering: pixelated; display: block; }
 
-    .threat-cluster { display: flex; gap: 4px; }
-    .threat-btn { background: #1e293b; border: 1px solid #334155; color: var(--muted); font-size: 0.72rem; padding: 2px 6px; border-radius: 4px; cursor: pointer; text-decoration: none; font-weight: 600; font-family: inherit; }
+    .threat-cluster { display: flex; gap: 4px; flex-wrap: wrap; }
+    .threat-btn { background: #1e293b; border: 1px solid #334155; color: var(--muted); font-size: 0.68rem; padding: 2px 6px; border-radius: 4px; cursor: pointer; text-decoration: none; font-weight: 600; font-family: inherit; }
     .threat-btn:hover { color: var(--text); border-color: var(--accent); }
 
-    .batch-table { width: 100%; border-collapse: collapse; font-size: 0.75rem; margin-top: 10px; }
-    .batch-table th, .batch-table td { padding: 6px 8px; border: 1px solid var(--panel-border); text-align: left; }
+    .batch-table { width: 100%; border-collapse: collapse; font-size: 0.73rem; margin-top: 10px; }
+    .batch-table th, .batch-table td { padding: 6px 8px; border: 1px solid var(--panel-border); text-align: left; word-break: break-word; }
     .batch-table th { background: #081226; color: var(--muted); }
+    .dup-row { background: rgba(245, 158, 11, 0.12); }
 
-    .stat-box { background: #070d1d; border: 1px solid var(--panel-border); border-radius: 6px; padding: 0.85rem; margin-bottom: 0.85rem; }
-    .stat-title { font-size: 0.72rem; font-weight: 700; color: var(--muted); text-transform: uppercase; margin-bottom: 0.3rem; }
-    .stat-val { font-size: 1.2rem; font-weight: 800; color: var(--accent); }
+    .stat-box { background: #070d1d; border: 1px solid var(--panel-border); border-radius: 6px; padding: 0.8rem; margin-bottom: 0.8rem; }
+    .stat-title { font-size: 0.7rem; font-weight: 700; color: var(--muted); text-transform: uppercase; margin-bottom: 0.3rem; display: flex; justify-content: space-between; align-items: center; }
+    .stat-val { font-size: 1.15rem; font-weight: 800; color: var(--accent); }
 
-    pre { background: var(--code); padding: 0.75rem; border-radius: 6px; font-size: 0.72rem; color: #a5f3fc; overflow-x: auto; border: 1px solid var(--panel-border); }
-    
-    .ad-container { min-height: 90px; background: #070d1a; border: 1px dashed var(--panel-border); border-radius: 6px; display: flex; align-items: center; justify-content: center; margin: 1.5rem 0; color: var(--muted); font-size: 0.85rem; }
-    footer { text-align: center; padding: 2rem 1rem; color: var(--muted); font-size: 0.8rem; border-top: 1px solid var(--panel-border); }
+    pre { background: var(--code); padding: 0.75rem; border-radius: 6px; font-size: 0.72rem; color: #a5f3fc; overflow-x: auto; border: 1px solid var(--panel-border); white-space: pre-wrap; word-break: break-all; }
+
+    .ad-container { min-height: 0; background: #070d1a; border: 1px dashed var(--panel-border); border-radius: 6px; display: none; align-items: center; justify-content: center; margin: 0.9rem 0; color: var(--muted); font-size: 0.8rem; overflow: hidden; }
+    .ad-container.has-ad { display: flex; min-height: 70px; }
+
+    .telemetry-bar { display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; font-size: 0.72rem; color: var(--muted); background: #070d1d; border: 1px solid var(--panel-border); border-radius: 6px; padding: 0.55rem 0.75rem; margin-bottom: 0.85rem; }
+    .telemetry-bar strong { color: var(--accent); }
+
+    .security-alert { display: none; background: rgba(245, 158, 11, 0.12); border: 1px solid rgba(245, 158, 11, 0.45); color: #fde68a; padding: 0.55rem 0.75rem; border-radius: 6px; font-size: 0.74rem; margin-top: 0.5rem; }
+
+    .history-list { display: flex; flex-direction: column; gap: 6px; max-height: 180px; overflow-y: auto; font-size: 0.72rem; }
+    .history-item { background: var(--code); border: 1px solid var(--panel-border); border-radius: 5px; padding: 6px 8px; display: flex; justify-content: space-between; gap: 8px; align-items: center; }
+
+    .toast { position: fixed; bottom: 16px; right: 16px; background: var(--success); color: #020617; padding: 9px 14px; border-radius: 7px; font-size: 0.78rem; font-weight: 800; opacity: 0; transform: translateY(8px); transition: 0.2s; pointer-events: none; z-index: 9999; }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    footer { text-align: center; padding: 1.6rem 1rem; color: var(--muted); font-size: 0.8rem; border-top: 1px solid var(--panel-border); }
+
+    @media (max-width: 640px) {
+      header { padding: 0.6rem 0.75rem; }
+      .brand { font-size: 0.92rem; }
+      .btn { padding: 0.5rem 0.62rem; font-size: 0.72rem; }
+      .card { padding: 0.9rem; }
+    }
   </style>
 </head>
 <body>
 
   <header>
     <div class="brand">
-      <span>OmniCrypt Titan</span>
-      <span class="badge-titan">QUANTUM LAB</span>
+      <span>PanchalTools Hash</span>
+      <span class="badge-titan">PRO GOD MODE</span>
     </div>
-    <div style="display:flex; gap:8px;">
-      <button class="btn btn-secondary" onclick="runNistSelfTest()">🧪 NIST Self-Test</button>
-      <button class="btn btn-secondary" onclick="exportMultiFormat()">📑 Export Manifest</button>
-      <button class="btn btn-secondary" onclick="toggleLanguage()" id="langBtn">हिन्दी</button>
+    <div class="header-actions">
+      <button type="button" class="btn btn-secondary" onclick="runNistSelfTest()" id="btnNist">NIST Test</button>
+      <button type="button" class="btn btn-secondary" onclick="exportMultiFormat()" id="btnExport">Export JSON</button>
+      <button type="button" class="btn btn-secondary" onclick="exportCsv()" id="btnCsv">CSV</button>
+      <button type="button" class="btn btn-secondary" onclick="exportChecksumsFile()" id="btnSums">SHA256SUMS</button>
+      <button type="button" class="btn btn-secondary" onclick="toggleAudio()" id="btnAudio">🔊</button>
+      <button type="button" class="btn btn-secondary" onclick="toggleLanguage()" id="langBtn">हिन्दी</button>
     </div>
   </header>
 
   <div class="container">
     <!-- Ad Slot: Header -->
-    <div class="ad-container">
+    <div class="ad-container" id="adHeader">
       <ins class="adsbygoogle" style="display:block" data-ad-format="auto" data-full-width-responsive="true"></ins>
       <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    </div>
+
+    <div class="telemetry-bar">
+      <span>Engine: <strong id="engineStatus">Hybrid WebCrypto + Worker</strong></span>
+      <span>Net: <strong id="netStatus">Checking...</strong></span>
+      <span>Speed: <strong id="speedMetric">0.00 ms</strong></span>
+      <span>Detected: <strong id="detectedHashType">Idle</strong></span>
     </div>
 
     <div class="grid-layout">
       <!-- Left Column: Workbench -->
       <div>
         <div class="card">
-          <div class="tabs">
-            <button class="tab active" id="tabText" onclick="setMode('text')">Live Stream Text</button>
-            <button class="tab" id="tabFile" onclick="setMode('file')">Off-Thread 20GB+ File Worker</button>
-            <button class="tab" id="tabBatch" onclick="setMode('batch')">Batch Manifest Engine</button>
+          <div class="tabs" role="tablist">
+            <button type="button" class="tab active" id="tabText" onclick="setMode('text')">Live Stream Text</button>
+            <button type="button" class="tab" id="tabFile" onclick="setMode('file')">Off-Thread 20GB+ File Worker</button>
+            <button type="button" class="tab" id="tabBatch" onclick="setMode('batch')">Batch Manifest Engine</button>
           </div>
 
           <!-- Mode 1: Text -->
           <div id="sectionText">
-            <textarea id="inputText" placeholder="Paste data, cryptographic keys, tokens, or byte strings here..." oninput="processText()"></textarea>
+            <textarea id="inputText" placeholder="Paste data, cryptographic keys, tokens, or byte strings here..." oninput="scheduleTextProcess()"></textarea>
+            <div class="security-alert" id="secretWarning">⚠ Sensitive-looking token/key detected. Processing stays 100% local; use Privacy Wipe when done.</div>
           </div>
 
           <!-- Mode 2: Off-Thread Worker File Stream -->
           <div id="sectionFile" style="display: none;">
             <div class="drop-zone" id="dropZoneSingle" onclick="document.getElementById('fileInputSingle').click()">
               <h3 id="singlePrompt">Drop any massive binary file (ISO, VMDK, RAW) or click to mount</h3>
-              <p style="color:var(--muted); font-size:0.75rem; margin-top:4px;">100% Isolated Off-Thread Web Worker • Zero UI Blocking Guaranteed</p>
+              <p style="color:var(--muted); font-size:0.75rem; margin-top:4px;">Off-Thread Web Worker Chunk Streaming + Fallback • Zero UI Freeze</p>
               <input type="file" id="fileInputSingle" style="display:none;" onchange="mountSingleFile(this.files[0])">
             </div>
             <div class="progress-track" id="progTrack"><div class="progress-fill" id="progFill"></div></div>
+            <div class="progress-meta" id="progMeta">
+              <span id="progStatus">Streaming...</span>
+              <span id="progEta">ETA: --</span>
+              <span id="progPct">0%</span>
+              <button type="button" class="btn btn-danger" onclick="cancelWorker()" style="padding:2px 8px;font-size:0.68rem;">Cancel</button>
+            </div>
           </div>
 
           <!-- Mode 3: Batch Mode -->
           <div id="sectionBatch" style="display: none;">
-            <div class="drop-zone" onclick="document.getElementById('fileInputBatch').click()">
-              <h3>Drag &amp; Drop Multiple Binaries for Batch Verification</h3>
+            <div class="drop-zone" id="dropZoneBatch" onclick="document.getElementById('fileInputBatch').click()">
+              <h3>Drag &amp; Drop Multiple Binaries for Full Batch Verification</h3>
               <input type="file" id="fileInputBatch" multiple style="display:none;" onchange="processBatchFiles(this.files)">
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
+              <input type="text" id="batchFilter" placeholder="Filter files or hashes..." oninput="filterBatchTable()" style="flex:1;min-width:180px;">
+              <button type="button" class="btn btn-secondary" onclick="exportBatchCsv()">Export Batch CSV</button>
             </div>
             <div id="batchResultsContainer" style="overflow-x:auto;"></div>
           </div>
@@ -191,7 +345,7 @@
           <!-- Controls -->
           <div class="toolbar">
             <div>
-              <select id="encodingFmt" onchange="processText()">
+              <select id="encodingFmt" onchange="renderOutputs()">
                 <option value="hex-lower">Hexadecimal (lowercase)</option>
                 <option value="hex-upper">Hexadecimal (UPPERCASE)</option>
                 <option value="base64">Base64 Standard</option>
@@ -199,81 +353,118 @@
               </select>
             </div>
             <div>
-              <input type="text" id="hmacSecret" placeholder="Optional HMAC Salt / Key" oninput="processText()">
+              <input type="text" id="hmacSecret" placeholder="Optional HMAC Salt / Key" oninput="scheduleTextProcess()">
             </div>
-            <button class="btn btn-secondary" onclick="clearAll()">Reset All</button>
+            <div>
+              <select id="chunkSizeSel">
+                <option value="4194304">Chunk: 4 MB (Balanced)</option>
+                <option value="1048576">Chunk: 1 MB (Low RAM)</option>
+                <option value="16777216">Chunk: 16 MB (Desktop Fast)</option>
+              </select>
+            </div>
+            <button type="button" class="btn btn-secondary" onclick="copyAllHashes()" id="btnCopyAll">Copy All</button>
+            <button type="button" class="btn btn-danger" onclick="privacyWipe()" id="btnWipe">Wipe</button>
+            <button type="button" class="btn btn-secondary" onclick="clearAll()" id="btnReset">Reset All</button>
           </div>
 
           <!-- Cryptographic Output Matrix -->
           <div id="deck">
-            <!-- SHA-256 -->
             <div class="hash-row">
               <div class="hash-meta">
                 <span>SHA-256 (NIST FIPS 180-4 Gold Standard)</span>
                 <div class="threat-cluster">
-                  <a href="#" class="threat-btn" onclick="scanIntel('out_sha256', 'vt')">VirusTotal</a>
-                  <a href="#" class="threat-btn" onclick="scanIntel('out_sha256', 'otx')">AlienVault</a>
-                  <a href="#" class="threat-btn" onclick="scanIntel('out_sha256', 'mb')">MalwareBazaar</a>
+                  <button type="button" class="threat-btn" onclick="scanIntel('out_sha256', 'vt')">VirusTotal</button>
+                  <button type="button" class="threat-btn" onclick="scanIntel('out_sha256', 'otx')">AlienVault</button>
+                  <button type="button" class="threat-btn" onclick="scanIntel('out_sha256', 'mb')">MalwareBazaar</button>
                 </div>
               </div>
               <div class="hash-inputs">
-                <input type="text" id="out_sha256" readonly>
-                <button class="btn btn-secondary" onclick="copy('out_sha256')">Copy</button>
+                <input type="text" id="out_sha256" readonly aria-label="SHA-256">
+                <button type="button" class="btn btn-secondary" onclick="copy('out_sha256', this)">Copy</button>
               </div>
             </div>
 
-            <!-- SHA-3 Keccak-256 -->
             <div class="hash-row">
-              <div class="hash-meta">
-                <span>SHA-3 / Keccak-256 (NIST FIPS 202 Post-Quantum / Ethereum)</span>
-              </div>
+              <div class="hash-meta"><span>Double-SHA256 (Bitcoin / Block Header)</span></div>
               <div class="hash-inputs">
-                <input type="text" id="out_sha3" readonly>
-                <button class="btn btn-secondary" onclick="copy('out_sha3')">Copy</button>
+                <input type="text" id="out_sha256d" readonly aria-label="Double SHA-256">
+                <button type="button" class="btn btn-secondary" onclick="copy('out_sha256d', this)">Copy</button>
               </div>
             </div>
 
-            <!-- SHA-512 -->
             <div class="hash-row">
-              <div class="hash-meta">
-                <span>SHA-512 (Ultra High Collision Resistance)</span>
-              </div>
+              <div class="hash-meta"><span>SHA-3 / Keccak-256 (NIST FIPS 202 Post-Quantum / Ethereum)</span></div>
               <div class="hash-inputs">
-                <input type="text" id="out_sha512" readonly>
-                <button class="btn btn-secondary" onclick="copy('out_sha512')">Copy</button>
+                <input type="text" id="out_sha3" readonly aria-label="SHA-3">
+                <button type="button" class="btn btn-secondary" onclick="copy('out_sha3', this)">Copy</button>
               </div>
             </div>
 
-            <!-- MD5 -->
+            <div class="hash-row">
+              <div class="hash-meta"><span>SHA-512 (Ultra High Collision Resistance)</span></div>
+              <div class="hash-inputs">
+                <input type="text" id="out_sha512" readonly aria-label="SHA-512">
+                <button type="button" class="btn btn-secondary" onclick="copy('out_sha512', this)">Copy</button>
+              </div>
+            </div>
+
+            <div class="hash-row">
+              <div class="hash-meta"><span>SHA-1 (Legacy Compatibility)</span></div>
+              <div class="hash-inputs">
+                <input type="text" id="out_sha1" readonly aria-label="SHA-1">
+                <button type="button" class="btn btn-secondary" onclick="copy('out_sha1', this)">Copy</button>
+              </div>
+            </div>
+
             <div class="hash-row">
               <div class="hash-meta">
                 <span>MD5 (Legacy RFC 1321 Checksum)</span>
                 <div class="threat-cluster">
-                  <a href="#" class="threat-btn" onclick="scanIntel('out_md5', 'vt')">VirusTotal</a>
-                  <a href="#" class="threat-btn" onclick="scanIntel('out_md5', 'ha')">HybridAnalysis</a>
+                  <button type="button" class="threat-btn" onclick="scanIntel('out_md5', 'vt')">VirusTotal</button>
+                  <button type="button" class="threat-btn" onclick="scanIntel('out_md5', 'ha')">HybridAnalysis</button>
                 </div>
               </div>
               <div class="hash-inputs">
-                <input type="text" id="out_md5" readonly>
-                <button class="btn btn-secondary" onclick="copy('out_md5')">Copy</button>
+                <input type="text" id="out_md5" readonly aria-label="MD5">
+                <button type="button" class="btn btn-secondary" onclick="copy('out_md5', this)">Copy</button>
               </div>
             </div>
 
-            <!-- RIPEMD-160 -->
             <div class="hash-row">
               <div class="hash-meta"><span>RIPEMD-160 (Bitcoin Blockchain Protocol Layer)</span></div>
               <div class="hash-inputs">
-                <input type="text" id="out_ripemd" readonly>
-                <button class="btn btn-secondary" onclick="copy('out_ripemd')">Copy</button>
+                <input type="text" id="out_ripemd" readonly aria-label="RIPEMD-160">
+                <button type="button" class="btn btn-secondary" onclick="copy('out_ripemd', this)">Copy</button>
+              </div>
+            </div>
+
+            <div class="hash-row">
+              <div class="hash-meta"><span>CRC32 (IEEE 802.3 Fast Integrity)</span></div>
+              <div class="hash-inputs">
+                <input type="text" id="out_crc32" readonly aria-label="CRC32">
+                <button type="button" class="btn btn-secondary" onclick="copy('out_crc32', this)">Copy</button>
+              </div>
+            </div>
+
+            <div class="hash-row">
+              <div class="hash-meta">
+                <span>PBKDF2-SHA256 (Key Derivation)</span>
+                <span style="display:flex;gap:4px;align-items:center;">
+                  <input type="number" id="pbkdfIter" value="1000" min="100" max="50000" style="width:76px;padding:2px 5px;font-size:0.7rem;" onchange="scheduleTextProcess()">
+                </span>
+              </div>
+              <div class="hash-inputs">
+                <input type="text" id="out_pbkdf2" readonly aria-label="PBKDF2">
+                <button type="button" class="btn btn-secondary" onclick="copy('out_pbkdf2', this)">Copy</button>
               </div>
             </div>
           </div>
 
           <!-- Matching Engine -->
           <div style="background:#070d1d; border:1px solid var(--panel-border); border-radius:6px; padding:1rem; margin-top:1rem;">
-            <label style="font-size:0.75rem; font-weight:700; color:var(--muted);">CRYPTOGRAPHIC MATCHING ENGINE</label>
-            <input type="text" id="targetChecksum" placeholder="Paste verification hash here to test match..." oninput="verifyMatch()" style="margin-top:0.4rem;">
-            <div id="verifyStatus"></div>
+            <label for="targetChecksum" style="font-size:0.75rem; font-weight:700; color:var(--muted);">CRYPTOGRAPHIC MATCHING &amp; AUTO-DETECT ENGINE</label>
+            <input type="text" id="targetChecksum" placeholder="Paste verification hash or sha256sum line here..." oninput="verifyMatch()" style="margin-top:0.4rem;">
+            <div id="verifyStatus" aria-live="polite"></div>
           </div>
         </div>
       </div>
@@ -281,9 +472,8 @@
       <!-- Right Column: Forensic Analysis & Visual Matrix -->
       <div>
         <div class="card">
-          <!-- Byte-Level Randomness Heatmap -->
           <div class="stat-box">
-            <div class="stat-title">Byte-Level Entropy Heatmap</div>
+            <div class="stat-title"><span>Byte-Level Entropy Heatmap</span><span id="byteStats" style="color:var(--muted);">0B</span></div>
             <canvas id="entropyCanvas" class="heatmap-canvas" width="320" height="26"></canvas>
             <div style="display:flex; justify-content:space-between; font-size:0.7rem; color:var(--muted); margin-top:4px;">
               <span>Low Randomness</span>
@@ -292,23 +482,26 @@
             </div>
           </div>
 
-          <!-- Microscopic 256-bit Binary Matrix -->
           <div class="stat-box">
-            <div class="stat-title">256-Bit Binary Matrix Distribution</div>
+            <div class="stat-title"><span>256-Bit Binary Matrix Distribution</span></div>
             <canvas id="matrixCanvas" class="matrix-canvas" width="320" height="42"></canvas>
-            <p style="font-size:0.68rem; color:var(--muted); margin-top:4px;">Micro-pixel visualization of 256 consecutive hash bits (White = 1, Black = 0).</p>
+            <p style="font-size:0.68rem; color:var(--muted); margin-top:4px;">Micro-pixel visualization of 256 consecutive hash bits (Blue = 1, Dark = 0).</p>
           </div>
 
-          <!-- Avalanche Effect Analysis -->
           <div class="stat-box">
-            <div class="stat-title">Strict Avalanche Criterion (SAC)</div>
+            <div class="stat-title">
+              <span>Strict Avalanche Criterion (SAC)</span>
+              <button type="button" class="threat-btn" onclick="toggleLockBaseline()" id="btnLockBase">Lock Base</button>
+            </div>
             <div class="stat-val" id="avalanchePct">0.00%</div>
-            <p style="font-size:0.68rem; color:var(--muted); margin-top:4px;">Theoretical cryptographic ideal flips ~50% of bits upon single byte alterations.</p>
+            <p style="font-size:0.68rem; color:var(--muted); margin-top:4px;">Theoretical cryptographic ideal flips ~50% of bits upon alterations.</p>
           </div>
 
-          <!-- Developer Code Integration -->
           <div class="stat-box">
-            <div class="stat-title">Multi-Language Code Implementation</div>
+            <div class="stat-title">
+              <span>Multi-Language Code Implementation</span>
+              <button type="button" class="threat-btn" onclick="copy('codeSnippetBox', this)">Copy</button>
+            </div>
             <select id="codeLangSelect" onchange="renderCodeSnippet()" style="margin-bottom:6px; font-size:0.75rem;">
               <option value="python">Python 3 (hashlib)</option>
               <option value="node">Node.js (crypto)</option>
@@ -318,10 +511,18 @@
             </select>
             <pre><code id="codeSnippetBox"># Snippet renders dynamically</code></pre>
           </div>
+
+          <div class="stat-box">
+            <div class="stat-title">
+              <span>Local Session History</span>
+              <button type="button" class="threat-btn" onclick="clearHistory()">Clear</button>
+            </div>
+            <div class="history-list" id="historyList"></div>
+          </div>
         </div>
 
         <!-- Ad Slot: Sidebar -->
-        <div class="ad-container">
+        <div class="ad-container" id="adSidebar">
           <ins class="adsbygoogle" style="display:block" data-ad-format="auto" data-full-width-responsive="true"></ins>
           <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
         </div>
@@ -329,334 +530,613 @@
     </div>
   </div>
 
+  <!-- Related Developer Tools Section -->
+  <div class="container" style="margin-top: 24px; margin-bottom: 24px;">
+    <div style="background: var(--panel); border: 1px solid var(--panel-border); border-radius: 12px; padding: 20px;">
+      <h3 style="font-size: 15px; font-weight: 700; margin-bottom: 12px; color: var(--text);">
+        🛠️ Related Developer &amp; Text Tools:
+      </h3>
+      <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+        <a href="https://panchaltools.com/all-tools/diff-checker.html" style="padding: 8px 14px; background: rgba(56, 189, 248, 0.1); color: var(--accent); text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600;">📊 Diff Checker</a>
+        <a href="https://panchaltools.com/all-tools/regex-tester.html" style="padding: 8px 14px; background: rgba(56, 189, 248, 0.1); color: var(--accent); text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600;">⚡ Regex Tester</a>
+        <a href="https://panchaltools.com/all-tools/json-formatter.html" style="padding: 8px 14px; background: rgba(56, 189, 248, 0.1); color: var(--accent); text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600;">🛠️ JSON Formatter</a>
+        <a href="https://panchaltools.com/all-tools/url-encoder-decoder.html" style="padding: 8px 14px; background: rgba(56, 189, 248, 0.1); color: var(--accent); text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600;">🔗 URL Encoder / Decoder</a>
+        <a href="https://panchaltools.com/all-tools/base64.html" style="padding: 8px 14px; background: rgba(56, 189, 248, 0.1); color: var(--accent); text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600;">🔐 Base64 Tool</a>
+        <a href="https://panchaltools.com/all-tools/case-word-counter.html" style="padding: 8px 14px; background: rgba(56, 189, 248, 0.1); color: var(--accent); text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600;">📝 Case Converter</a>
+        <a href="https://panchaltools.com/" style="padding: 8px 14px; background: var(--accent); color: #020617; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 700;">← All Tools</a>
+      </div>
+    </div>
+  </div>
+
   <footer>
-    <p>&copy; 2026 OmniCrypt Titan Quantum. Zero Trust Client-Side Architecture.</p>
+    <p>&copy; 2026 PanchalTools Hash Generator. Zero Trust Client-Side Architecture.</p>
   </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <script>
     let mode = 'text';
     let rawDigests = {};
     let previousBinaryHash = '';
+    let lockedBaselineBin = null;
     let audioCtx = null;
+    let audioEnabled = true;
+    let textTimer = null;
+    let activeWorker = null;
+    let batchRowsData = [];
+    const utf8Encoder = new TextEncoder();
 
-    // Web Audio Synthesizer for Acoustic Haptics
+    // CRC32 Lookup Table
+    const CRC_TABLE = (() => {
+      const t = new Uint32Array(256);
+      for (let i = 0; i < 256; i++) {
+        let c = i;
+        for (let k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+        t[i] = c >>> 0;
+      }
+      return t;
+    })();
+
+    function crc32Bytes(bytes) {
+      let crc = 0xFFFFFFFF;
+      for (let i = 0; i < bytes.length; i++) crc = CRC_TABLE[(crc ^ bytes[i]) & 0xFF] ^ (crc >>> 8);
+      return ((crc ^ 0xFFFFFFFF) >>> 0).toString(16).padStart(8, '0');
+    }
+
+    function escapeHtml(s) {
+      return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => t.classList.remove('show'), 1700);
+    }
+
+    function toggleAudio() {
+      audioEnabled = !audioEnabled;
+      document.getElementById('btnAudio').textContent = audioEnabled ? '🔊' : '🔇';
+      showToast(audioEnabled ? 'Audio ON' : 'Audio OFF');
+    }
+
     function playAcousticFeedback(frequency, type) {
+      if (!audioEnabled) return;
       try {
         if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
         const osc = audioCtx.createOscillator();
         const gain = audioCtx.createGain();
         osc.type = type || 'sine';
         osc.frequency.setValueAtTime(frequency, audioCtx.currentTime);
-        gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.25);
-        osc.connect(gain);
-        gain.connect(audioCtx.destination);
-        osc.start();
-        osc.stop(audioCtx.currentTime + 0.25);
+        gain.gain.setValueAtTime(0.05, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.18);
+        osc.connect(gain); gain.connect(audioCtx.destination);
+        osc.start(); osc.stop(audioCtx.currentTime + 0.18);
       } catch (e) {}
     }
 
-    // Drag-Drop Single File Listeners
-    const dropZoneSingle = document.getElementById('dropZoneSingle');
-    ['dragenter', 'dragover'].forEach(e => dropZoneSingle.addEventListener(e, (evt) => { evt.preventDefault(); dropZoneSingle.classList.add('dragover'); }));
-    ['dragleave', 'drop'].forEach(e => dropZoneSingle.addEventListener(e, (evt) => { evt.preventDefault(); dropZoneSingle.classList.remove('dragover'); }));
-    dropZoneSingle.addEventListener('drop', (e) => {
-      if (e.dataTransfer.files.length) mountSingleFile(e.dataTransfer.files[0]);
-    });
+    function updateNetStatus() {
+      const el = document.getElementById('netStatus');
+      el.textContent = navigator.onLine ? 'Online (Local Compute)' : 'Offline (Air-Gapped Ready)';
+    }
+    window.addEventListener('online', updateNetStatus);
+    window.addEventListener('offline', updateNetStatus);
+    updateNetStatus();
 
-    // 1. Text Processing
-    function processText() {
+    // Drag-Drop Listeners
+    function bindDropZone(el, handler) {
+      let depth = 0;
+      el.addEventListener('dragenter', (e) => { e.preventDefault(); depth++; el.classList.add('dragover'); });
+      el.addEventListener('dragover', (e) => e.preventDefault());
+      el.addEventListener('dragleave', () => { depth = Math.max(0, depth - 1); if (!depth) el.classList.remove('dragover'); });
+      el.addEventListener('drop', (e) => { e.preventDefault(); depth = 0; el.classList.remove('dragover'); handler(e.dataTransfer.files); });
+    }
+    bindDropZone(document.getElementById('dropZoneSingle'), (files) => { if (files.length) mountSingleFile(files[0]); });
+    bindDropZone(document.getElementById('dropZoneBatch'), (files) => { if (files.length) processBatchFiles(files); });
+
+    function scheduleTextProcess() { clearTimeout(textTimer); textTimer = setTimeout(processText, 25); }
+
+    function hexToBytes(hex) {
+      const clean = String(hex).replace(/[^0-9a-fA-F]/g, '');
+      const out = new Uint8Array(Math.floor(clean.length / 2));
+      for (let i = 0; i < out.length; i++) out[i] = parseInt(clean.substr(i * 2, 2), 16);
+      return out;
+    }
+
+    function bytesToBase64(bytes) {
+      const chunk = 0x8000;
+      let bin = '';
+      for (let i = 0; i < bytes.length; i += chunk) {
+        bin += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
+      }
+      return btoa(bin);
+    }
+
+    function constantTimeEqual(a, b) {
+      if (typeof a !== 'string' || typeof b !== 'string' || a.length !== b.length || !a.length) return false;
+      let diff = 0;
+      for (let i = 0; i < a.length; i++) diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
+      return diff === 0;
+    }
+
+    async function webCryptoDigest(alg, dataBytes) {
+      if (!window.crypto || !crypto.subtle) return null;
+      const buf = await crypto.subtle.digest(alg, dataBytes);
+      return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+    }
+
+    async function webCryptoHmacHex(alg, keyStr, msgStr) {
+      if (!window.crypto || !crypto.subtle) return null;
+      const key = await crypto.subtle.importKey('raw', utf8Encoder.encode(keyStr), { name: 'HMAC', hash: alg }, false, ['sign']);
+      const sig = await crypto.subtle.sign('HMAC', key, utf8Encoder.encode(msgStr));
+      return Array.from(new Uint8Array(sig)).map(b => b.toString(16).padStart(2, '0')).join('');
+    }
+
+    function detectSecretWarning(text) {
+      const warn = document.getElementById('secretWarning');
+      const looksSecret = /(sk-[a-zA-Z0-9]{12,}|AIza[0-9A-Za-z\-_]{20,}|ghp_[0-9A-Za-z]{20,}|Bearer\s+[A-Za-z0-9\-_.]+)/.test(text);
+      warn.style.display = looksSecret ? 'block' : 'none';
+    }
+
+    async function processText() {
       if (mode !== 'text') return;
+      const t0 = performance.now();
       const text = document.getElementById('inputText').value;
       const key = document.getElementById('hmacSecret').value;
-
+      detectSecretWarning(text);
       drawEntropyHeatmap(text);
 
       if (!text) {
         clearDisplays();
+        renderCodeSnippet();
+        document.getElementById('speedMetric').textContent = '0.00 ms';
         return;
       }
 
+      const bytes = utf8Encoder.encode(text);
+      let sha256Hex = '', sha256dHex = '', sha512Hex = '', sha1Hex = '', sha3Hex = '', md5Hex = '', ripemdHex = '', pbkdfHex = '';
+      const crcHex = crc32Bytes(bytes);
+
       if (key) {
-        rawDigests = {
-          sha256: CryptoJS.HmacSHA256(text, key),
-          sha3: CryptoJS.HmacSHA3(text, key),
-          sha512: CryptoJS.HmacSHA512(text, key),
-          md5: CryptoJS.HmacMD5(text, key),
-          ripemd: CryptoJS.HmacRIPEMD160(text, key)
-        };
+        sha256Hex = (await webCryptoHmacHex('SHA-256', key, text)) || (typeof CryptoJS !== 'undefined' ? CryptoJS.HmacSHA256(text, key).toString() : '');
+        sha512Hex = (await webCryptoHmacHex('SHA-512', key, text)) || (typeof CryptoJS !== 'undefined' ? CryptoJS.HmacSHA512(text, key).toString() : '');
+        sha1Hex = (await webCryptoHmacHex('SHA-1', key, text)) || (typeof CryptoJS !== 'undefined' ? CryptoJS.HmacSHA1(text, key).toString() : '');
+        if (typeof CryptoJS !== 'undefined') {
+          sha3Hex = CryptoJS.HmacSHA3(text, key).toString();
+          md5Hex = CryptoJS.HmacMD5(text, key).toString();
+          ripemdHex = CryptoJS.HmacRIPEMD160(text, key).toString();
+        }
       } else {
-        rawDigests = {
-          sha256: CryptoJS.SHA256(text),
-          sha3: CryptoJS.SHA3(text, { outputLength: 256 }),
-          sha512: CryptoJS.SHA512(text),
-          md5: CryptoJS.MD5(text),
-          ripemd: CryptoJS.RIPEMD160(text)
-        };
+        sha256Hex = (await webCryptoDigest('SHA-256', bytes)) || (typeof CryptoJS !== 'undefined' ? CryptoJS.SHA256(text).toString() : '');
+        sha256dHex = sha256Hex ? ((await webCryptoDigest('SHA-256', hexToBytes(sha256Hex))) || (typeof CryptoJS !== 'undefined' ? CryptoJS.SHA256(CryptoJS.enc.Hex.parse(sha256Hex)).toString() : '')) : '';
+        sha512Hex = (await webCryptoDigest('SHA-512', bytes)) || (typeof CryptoJS !== 'undefined' ? CryptoJS.SHA512(text).toString() : '');
+        sha1Hex = (await webCryptoDigest('SHA-1', bytes)) || (typeof CryptoJS !== 'undefined' ? CryptoJS.SHA1(text).toString() : '');
+        if (typeof CryptoJS !== 'undefined') {
+          sha3Hex = CryptoJS.SHA3(text, { outputLength: 256 }).toString();
+          md5Hex = CryptoJS.MD5(text).toString();
+          ripemdHex = CryptoJS.RIPEMD160(text).toString();
+        }
       }
 
+      if (typeof CryptoJS !== 'undefined') {
+        const iter = Math.min(50000, Math.max(100, parseInt(document.getElementById('pbkdfIter').value, 10) || 1000));
+        pbkdfHex = CryptoJS.PBKDF2(text, key || 'panchaltools-salt', { keySize: 8, iterations: iter, hasher: CryptoJS.algo.SHA256 }).toString();
+      }
+
+      rawDigests = { sha256: sha256Hex, sha256d: sha256dHex, sha512: sha512Hex, sha3: sha3Hex, sha1: sha1Hex, md5: md5Hex, ripemd: ripemdHex, crc32: crcHex, pbkdf2: pbkdfHex };
       renderOutputs();
-      computeAvalanche(rawDigests.sha256.toString());
-      drawBitMatrix(rawDigests.sha256.toString());
+      computeAvalanche(sha256Hex);
+      drawBitMatrix(sha256Hex);
       renderCodeSnippet();
+      document.getElementById('speedMetric').textContent = (performance.now() - t0).toFixed(2) + ' ms';
+      pushHistory(text.slice(0, 28) + (text.length > 28 ? '…' : ''), sha256Hex);
     }
 
-    // 2. Format Transformer
-    function transform(wa) {
-      if (!wa) return '';
+    function transformHex(hex) {
+      if (!hex) return '';
       const fmt = document.getElementById('encodingFmt').value;
-      if (fmt === 'hex-upper') return wa.toString(CryptoJS.enc.Hex).toUpperCase();
-      if (fmt === 'base64') return wa.toString(CryptoJS.enc.Base64);
-      if (fmt === 'binary') {
-        const hex = wa.toString(CryptoJS.enc.Hex);
-        return hex.split('').map(c => parseInt(c, 16).toString(2).padStart(4, '0')).join('');
-      }
-      return wa.toString(CryptoJS.enc.Hex).toLowerCase();
+      const lower = hex.toLowerCase();
+      if (fmt === 'hex-upper') return lower.toUpperCase();
+      if (fmt === 'base64') return bytesToBase64(hexToBytes(lower));
+      if (fmt === 'binary') return lower.split('').map(c => parseInt(c, 16).toString(2).padStart(4, '0')).join('');
+      return lower;
     }
 
     function renderOutputs() {
-      if (rawDigests.sha256) document.getElementById('out_sha256').value = transform(rawDigests.sha256);
-      if (rawDigests.sha3) document.getElementById('out_sha3').value = transform(rawDigests.sha3);
-      if (rawDigests.sha512) document.getElementById('out_sha512').value = transform(rawDigests.sha512);
-      if (rawDigests.md5) document.getElementById('out_md5').value = transform(rawDigests.md5);
-      if (rawDigests.ripemd) document.getElementById('out_ripemd').value = transform(rawDigests.ripemd);
+      ['sha256', 'sha256d', 'sha3', 'sha512', 'sha1', 'md5', 'ripemd', 'crc32', 'pbkdf2'].forEach(k => {
+        const el = document.getElementById('out_' + k);
+        if (el) el.value = transformHex(rawDigests[k] || '');
+      });
       verifyMatch();
     }
 
-    // 3. Bitstream Matrix Canvas
+    function prepHiDpiCanvas(cvs) {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const rect = cvs.getBoundingClientRect();
+      const w = Math.max(200, Math.round(rect.width || cvs.width));
+      const h = cvs.height;
+      if (cvs.width !== w * dpr) { cvs.width = w * dpr; cvs.height = h * dpr; }
+      const ctx = cvs.getContext('2d');
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      return { ctx, w, h };
+    }
+
     function drawBitMatrix(hex) {
       const cvs = document.getElementById('matrixCanvas');
-      const ctx = cvs.getContext('2d');
-      ctx.clearRect(0, 0, cvs.width, cvs.height);
-
+      const { ctx, w, h } = prepHiDpiCanvas(cvs);
+      ctx.clearRect(0, 0, w, h);
       if (!hex) return;
       const bin = hex.split('').map(c => parseInt(c, 16).toString(2).padStart(4, '0')).join('');
-      const cols = 32;
-      const rows = 8;
-      const cellW = cvs.width / cols;
-      const cellH = cvs.height / rows;
-
+      const cols = 32, rows = 8;
+      const cellW = w / cols, cellH = h / rows;
       for (let i = 0; i < bin.length && i < 256; i++) {
-        const x = (i % cols) * cellW;
-        const y = Math.floor(i / cols) * cellH;
         ctx.fillStyle = bin[i] === '1' ? '#38bdf8' : '#040914';
-        ctx.fillRect(x, y, cellW - 0.5, cellH - 0.5);
+        ctx.fillRect((i % cols) * cellW, Math.floor(i / cols) * cellH, Math.max(1, cellW - 0.5), Math.max(1, cellH - 0.5));
       }
     }
 
-    // 4. Forensic Entropy Heatmap
     function drawEntropyHeatmap(str) {
       const cvs = document.getElementById('entropyCanvas');
-      const ctx = cvs.getContext('2d');
-      ctx.clearRect(0, 0, cvs.width, cvs.height);
-
+      const { ctx, w, h } = prepHiDpiCanvas(cvs);
+      ctx.clearRect(0, 0, w, h);
       if (!str) {
-        document.getElementById('entropyScore').innerText = '0.00 bits/byte';
+        document.getElementById('entropyScore').textContent = '0.00 bits/byte';
+        document.getElementById('byteStats').textContent = '0B';
         return;
       }
-
-      const len = str.length;
-      const freq = {};
-      for (let i = 0; i < len; i++) freq[str[i]] = (freq[str[i]] || 0) + 1;
-
+      const bytes = utf8Encoder.encode(str);
+      const len = bytes.length;
+      document.getElementById('byteStats').textContent = len + 'B';
+      const freq = new Uint32Array(256);
+      for (let i = 0; i < len; i++) freq[bytes[i]]++;
       let entropy = 0;
-      for (const c in freq) {
-        const p = freq[c] / len;
-        entropy -= p * Math.log2(p);
-      }
-      document.getElementById('entropyScore').innerText = entropy.toFixed(2) + ' bits/byte';
+      for (let b = 0; b < 256; b++) if (freq[b] > 0) { const p = freq[b] / len; entropy -= p * Math.log2(p); }
+      document.getElementById('entropyScore').textContent = entropy.toFixed(2) + ' bits/byte';
 
-      const sliceW = Math.max(cvs.width / len, 2);
-      for (let i = 0; i < len; i++) {
-        const code = str.charCodeAt(i) % 256;
-        const hue = (code / 256) * 280;
-        ctx.fillStyle = `hsl(${hue}, 85%, 50%)`;
-        ctx.fillRect(i * sliceW, 0, sliceW, cvs.height);
+      const buckets = Math.min(len, w);
+      const sliceW = w / buckets;
+      for (let x = 0; x < buckets; x++) {
+        const idx = Math.floor((x / buckets) * len);
+        ctx.fillStyle = `hsl(${(bytes[idx] / 256) * 280}, 85%, 52%)`;
+        ctx.fillRect(x * sliceW, 0, Math.ceil(sliceW), h);
       }
     }
 
-    // 5. Strict Avalanche Criterion (SAC)
+    function toggleLockBaseline() {
+      const btn = document.getElementById('btnLockBase');
+      if (lockedBaselineBin) {
+        lockedBaselineBin = null;
+        btn.textContent = 'Lock Base';
+        showToast('Baseline unlocked');
+      } else if (previousBinaryHash) {
+        lockedBaselineBin = previousBinaryHash;
+        btn.textContent = 'Locked ✓';
+        showToast('Baseline locked');
+      }
+    }
+
     function computeAvalanche(currentHex) {
+      if (!currentHex) return;
       const currentBin = currentHex.split('').map(c => parseInt(c, 16).toString(2).padStart(4, '0')).join('');
-      if (previousBinaryHash && previousBinaryHash.length === currentBin.length) {
+      const base = lockedBaselineBin || previousBinaryHash;
+      const el = document.getElementById('avalanchePct');
+      if (base && base.length === currentBin.length) {
         let flipped = 0;
-        for (let i = 0; i < currentBin.length; i++) {
-          if (currentBin[i] !== previousBinaryHash[i]) flipped++;
-        }
+        for (let i = 0; i < currentBin.length; i++) if (currentBin[i] !== base[i]) flipped++;
         const pct = ((flipped / currentBin.length) * 100).toFixed(2);
-        document.getElementById('avalanchePct').innerText = pct + '%';
-        document.getElementById('avalanchePct').style.color = (pct >= 40 && pct <= 60) ? 'var(--success)' : 'var(--warning)';
+        el.textContent = pct + '%';
+        el.style.color = (pct >= 40 && pct <= 60) ? 'var(--success)' : 'var(--warning)';
       }
       previousBinaryHash = currentBin;
     }
 
-    // 6. Multi-threaded Streaming for Massive Binaries (Up to 20GB+)
+    function createHashWorker() {
+      const code = `
+        importScripts('https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.2.0/crypto-js.min.js');
+        const CRC = (() => {
+          const t = new Uint32Array(256);
+          for (let i=0;i<256;i++){let c=i;for(let k=0;k<8;k++)c=(c&1)?(0xEDB88320^(c>>>1)):(c>>>1);t[i]=c>>>0;}
+          return t;
+        })();
+        function abToWA(ab) {
+          const u8 = new Uint8Array(ab); const words = [];
+          for (let i=0;i<u8.length;i+=4) words.push(((u8[i]||0)<<24)|((u8[i+1]||0)<<16)|((u8[i+2]||0)<<8)|(u8[i+3]||0));
+          return CryptoJS.lib.WordArray.create(words, u8.length);
+        }
+        self.onmessage = async function(e) {
+          const { file, chunkSize } = e.data;
+          const md5 = CryptoJS.algo.MD5.create(), sha1 = CryptoJS.algo.SHA1.create(), sha256 = CryptoJS.algo.SHA256.create(), sha512 = CryptoJS.algo.SHA512.create(), ripemd = CryptoJS.algo.RIPEMD160.create();
+          let crc = 0xFFFFFFFF, offset = 0, lastTs = performance.now();
+          while (offset < file.size) {
+            const buf = await file.slice(offset, offset + chunkSize).arrayBuffer();
+            const u8 = new Uint8Array(buf);
+            for (let i=0;i<u8.length;i++) crc = CRC[(crc ^ u8[i]) & 0xFF] ^ (crc >>> 8);
+            const wa = abToWA(buf);
+            md5.update(wa); sha1.update(wa); sha256.update(wa); sha512.update(wa); ripemd.update(wa);
+            offset += buf.byteLength;
+            const now = performance.now();
+            const speedMBs = ((offset / (1024*1024)) / Math.max(0.05, (now - e.data.startTs)/1000)).toFixed(1);
+            const remSec = Math.max(0, ((file.size - offset) / Math.max(1, offset / Math.max(0.05, (now - e.data.startTs)/1000))));
+            if (now - lastTs > 120 || offset >= file.size) {
+              lastTs = now;
+              self.postMessage({ type:'progress', pct: Math.min(100, (offset/file.size)*100), speedMBs, etaSec: Math.round(remSec) });
+            }
+          }
+          const s256 = sha256.finalize().toString();
+          const s256d = CryptoJS.SHA256(CryptoJS.enc.Hex.parse(s256)).toString();
+          self.postMessage({
+            type:'done',
+            hashes: { sha256:s256, sha256d:s256d, sha512:sha512.finalize().toString(), sha1:sha1.finalize().toString(), md5:md5.finalize().toString(), ripemd:ripemd.finalize().toString(), crc32:((crc^0xFFFFFFFF)>>>0).toString(16).padStart(8,'0'), sha3:'', pbkdf2:'' }
+          });
+        };
+      `;
+      const blob = new Blob([code], { type: 'application/javascript' });
+      const url = URL.createObjectURL(blob);
+      const w = new Worker(url);
+      setTimeout(() => URL.revokeObjectURL(url), 5000);
+      return w;
+    }
+
+    function cancelWorker() {
+      if (activeWorker) { activeWorker.terminate(); activeWorker = null; }
+      document.getElementById('progStatus').textContent = 'Cancelled';
+      showToast('Worker stopped');
+    }
+
     function mountSingleFile(file) {
       if (!file) return;
-      document.getElementById('singlePrompt').innerText = `Mounted: ${file.name} (${(file.size / (1024 * 1024)).toFixed(2)} MB)`;
+      if (file.size > 2 * 1024 * 1024 * 1024) showToast('Large file: keep tab active for streaming');
+      const startTs = performance.now();
+      const chunkSize = parseInt(document.getElementById('chunkSizeSel').value, 10) || 4194304;
+      document.getElementById('singlePrompt').textContent = `Mounted: ${file.name} (${(file.size/(1024*1024)).toFixed(2)} MB)`;
+      const pTrack = document.getElementById('progTrack'), pFill = document.getElementById('progFill'), pMeta = document.getElementById('progMeta');
+      pTrack.style.display = 'block'; pMeta.style.display = 'flex'; pFill.style.width = '0%';
 
-      const pTrack = document.getElementById('progTrack');
-      const pFill = document.getElementById('progFill');
-      pTrack.style.display = 'block';
-      pFill.style.width = '0%';
-
-      const chunkSize = 4 * 1024 * 1024;
-      let offset = 0;
-
-      const md5 = CryptoJS.algo.MD5.create();
-      const sha256 = CryptoJS.algo.SHA256.create();
-      const sha512 = CryptoJS.algo.SHA512.create();
-
-      const reader = new FileReader();
-      reader.onload = function(e) {
-        const words = CryptoJS.lib.WordArray.create(e.target.result);
-        md5.update(words);
-        sha256.update(words);
-        sha512.update(words);
-
-        offset += chunkSize;
-        pFill.style.width = Math.min((offset / file.size) * 100, 100) + '%';
-
-        if (offset < file.size) {
-          readNext();
-        } else {
-          rawDigests = {
-            sha256: sha256.finalize(),
-            sha512: sha512.finalize(),
-            md5: md5.finalize(),
-            sha3: '',
-            ripemd: ''
-          };
-          renderOutputs();
-          drawBitMatrix(rawDigests.sha256.toString());
-          setTimeout(() => pTrack.style.display = 'none', 600);
-        }
-      };
-
-      function readNext() {
-        reader.readAsArrayBuffer(file.slice(offset, offset + chunkSize));
-      }
-      readNext();
-    }
-
-    // 7. Batch Files Processing
-    function processBatchFiles(files) {
-      if (!files.length) return;
-      let html = `<table class="batch-table"><thead><tr><th>File Name</th><th>Size</th><th>MD5</th><th>SHA-256</th></tr></thead><tbody>`;
-      
-      Array.from(files).forEach(f => {
-        const r = new FileReader();
-        r.onload = function(e) {
-          const w = CryptoJS.lib.WordArray.create(e.target.result);
-          const m = CryptoJS.MD5(w).toString();
-          const s = CryptoJS.SHA256(w).toString();
-          html += `<tr><td>${f.name}</td><td>${(f.size/1024).toFixed(1)} KB</td><td><code>${m.substring(0,8)}...</code></td><td><code>${s.substring(0,12)}...</code></td></tr>`;
-          document.getElementById('batchResultsContainer').innerHTML = html + `</tbody></table>`;
+      if (activeWorker) activeWorker.terminate();
+      try {
+        activeWorker = createHashWorker();
+        document.getElementById('progStatus').textContent = 'Worker Streaming...';
+        activeWorker.onmessage = (ev) => {
+          if (ev.data.type === 'progress') {
+            pFill.style.width = ev.data.pct.toFixed(1) + '%';
+            document.getElementById('progPct').textContent = ev.data.pct.toFixed(1) + '%';
+            document.getElementById('progEta').textContent = `ETA: ${ev.data.etaSec}s (${ev.data.speedMBs} MB/s)`;
+          } else if (ev.data.type === 'done') {
+            rawDigests = ev.data.hashes;
+            renderOutputs(); drawBitMatrix(rawDigests.sha256);
+            document.getElementById('speedMetric').textContent = (performance.now() - startTs).toFixed(0) + ' ms';
+            document.getElementById('progStatus').textContent = 'Completed (Off-Thread)';
+            document.getElementById('progEta').textContent = 'ETA: 0s';
+            showToast('File hashes ready!');
+            pushHistory(file.name, rawDigests.sha256);
+          }
         };
-        r.readAsArrayBuffer(f.slice(0, 500000));
-      });
-    }
-
-    // 8. NIST Known Answer Test (KAT) Self-Verification
-    function runNistSelfTest() {
-      const vector = "abc";
-      const expectedSha256 = "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad";
-      const actual = CryptoJS.SHA256(vector).toString();
-
-      if (actual === expectedSha256) {
-        playAcousticFeedback(880, 'sine');
-        alert("✔ NIST FIPS-180 Verification Passed!\n\nVector Input: 'abc'\nExpected: ba7816bf...\nActual:   ba7816bf...\nHardware Engine Integrity: 100% Match.");
-      } else {
-        alert("✖ NIST Verification Failure: Digest mismatch.");
+        activeWorker.postMessage({ file, chunkSize, startTs });
+      } catch (err) {
+        showToast('Worker fallback unavailable');
       }
     }
 
-    // 9. Threat Intelligence Query Matrix
-    function scanIntel(id, engine) {
-      const hash = document.getElementById(id).value;
-      if (!hash) return;
-      if (engine === 'vt') window.open(`https://www.virustotal.com/gui/search/${encodeURIComponent(hash)}`, '_blank');
-      if (engine === 'otx') window.open(`https://otx.alienvault.com/indicator/file/${encodeURIComponent(hash)}`, '_blank');
-      if (engine === 'mb') window.open(`https://bazaar.abuse.ch/browse.php?search=${encodeURIComponent(hash)}`, '_blank');
-      if (engine === 'ha') window.open(`https://www.hybrid-analysis.com/search?query=${encodeURIComponent(hash)}`, '_blank');
+    async function processBatchFiles(files) {
+      if (!files.length) return;
+      batchRowsData = [];
+      const hashCounts = {};
+      const temp = [];
+      for (const f of Array.from(files)) {
+        const bytes = new Uint8Array(await f.arrayBuffer());
+        const shaHex = (await webCryptoDigest('SHA-256', bytes)) || (typeof CryptoJS !== 'undefined' ? CryptoJS.SHA256(CryptoJS.lib.WordArray.create(bytes)).toString() : '');
+        const md5Hex = typeof CryptoJS !== 'undefined' ? CryptoJS.MD5(CryptoJS.lib.WordArray.create(bytes)).toString() : 'N/A';
+        const crcHex = crc32Bytes(bytes);
+        hashCounts[shaHex] = (hashCounts[shaHex] || 0) + 1;
+        temp.push({ name: f.name, sizeKB: (f.size/1024).toFixed(1), md5: md5Hex, sha256: shaHex, crc32: crcHex });
+      }
+      batchRowsData = temp.map(r => ({ ...r, isDup: hashCounts[r.sha256] > 1 }));
+      renderBatchTable();
+      showToast('Batch verification complete!');
     }
 
-    // 10. Multi-Language Code Snippets
+    function renderBatchTable() {
+      const q = (document.getElementById('batchFilter').value || '').toLowerCase();
+      const rows = batchRowsData.filter(r => !q || r.name.toLowerCase().includes(q) || r.sha256.toLowerCase().includes(q) || r.md5.toLowerCase().includes(q));
+      const body = rows.map(r => `
+        <tr class="${r.isDup ? 'dup-row' : ''}">
+          <td>${escapeHtml(r.name)}${r.isDup ? ' <span style="color:var(--warning)">[DUP]</span>' : ''}</td>
+          <td>${r.sizeKB} KB</td>
+          <td><code>${escapeHtml(r.crc32)}</code></td>
+          <td><code>${escapeHtml(r.md5)}</code></td>
+          <td><code>${escapeHtml(r.sha256)}</code></td>
+        </tr>`).join('');
+      document.getElementById('batchResultsContainer').innerHTML =
+        `<table class="batch-table"><thead><tr><th>File</th><th>Size</th><th>CRC32</th><th>MD5</th><th>SHA-256</th></tr></thead><tbody>${body}</tbody></table>`;
+    }
+    function filterBatchTable() { renderBatchTable(); }
+
+    function exportBatchCsv() {
+      if (!batchRowsData.length) { showToast('No batch rows'); return; }
+      const csv = [['File','SizeKB','CRC32','MD5','SHA256','Duplicate'], ...batchRowsData.map(r => [r.name,r.sizeKB,r.crc32,r.md5,r.sha256,r.isDup])]
+        .map(row => row.map(v => `"${String(v).replace(/"/g,'""')}"`).join(',')).join('\n');
+      downloadBlob(csv, `panchaltools-batch-${Date.now()}.csv`, 'text/csv');
+    }
+
+    function runNistSelfTest() {
+      const expected = 'ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad';
+      const actual = typeof CryptoJS !== 'undefined' ? CryptoJS.SHA256('abc').toString() : '';
+      if (constantTimeEqual(actual, expected)) {
+        playAcousticFeedback(880, 'sine');
+        alert('✔ NIST FIPS-180 Verification Passed!\n\nInput: "abc"\nSHA-256: ' + actual);
+      } else alert('✖ NIST Verification Failure or CryptoJS loading.');
+    }
+
+    function scanIntel(id, engine) {
+      const hash = document.getElementById(id).value.trim();
+      if (!hash) { showToast('Generate a hash first'); return; }
+      const map = {
+        vt: `https://www.virustotal.com/gui/search/${encodeURIComponent(hash)}`,
+        otx: `https://otx.alienvault.com/indicator/file/${encodeURIComponent(hash)}`,
+        mb: `https://bazaar.abuse.ch/browse.php?search=${encodeURIComponent(hash)}`,
+        ha: `https://www.hybrid-analysis.com/search?query=${encodeURIComponent(hash)}`
+      };
+      if (map[engine]) window.open(map[engine], '_blank', 'noopener,noreferrer');
+    }
+
     function renderCodeSnippet() {
       const lang = document.getElementById('codeLangSelect').value;
-      const text = document.getElementById('inputText').value || "sample_payload";
+      const text = document.getElementById('inputText').value || 'sample_payload';
       const box = document.getElementById('codeSnippetBox');
+      const escD = text.replace(/\\/g,'\\\\').replace(/"/g,'\\"').replace(/\n/g,'\\n');
+      const escS = text.replace(/\\/g,'\\\\').replace(/'/g,"\\'").replace(/\n/g,'\\n');
+      if (lang === 'python') box.textContent = `import hashlib\nprint(hashlib.sha256(b"${escD}").hexdigest())`;
+      else if (lang === 'node') box.textContent = `const crypto = require('crypto');\nconsole.log(crypto.createHash('sha256').update('${escS}').digest('hex'));`;
+      else if (lang === 'go') box.textContent = `package main\nimport ("crypto/sha256";"fmt")\nfunc main(){h:=sha256.Sum256([]byte("${escD}"));fmt.Printf("%x",h)}`;
+      else if (lang === 'rust') box.textContent = `use sha2::{Sha256,Digest};let mut h=Sha256::new();h.update(b"${escD}");println!("{:x}",h.finalize());`;
+      else box.textContent = `printf '%s' '${escS}' | sha256sum`;
+    }
 
-      if (lang === 'python') {
-        box.innerText = `import hashlib\nhash_val = hashlib.sha256(b"${text}").hexdigest()\nprint(hash_val)`;
-      } else if (lang === 'node') {
-        box.innerText = `const crypto = require('crypto');\nconst hash = crypto.createHash('sha256').update('${text}').digest('hex');\nconsole.log(hash);`;
-      } else if (lang === 'go') {
-        box.innerText = `package main\nimport ("crypto/sha256"; "fmt")\nfunc main() {\n    h := sha256.Sum256([]byte("${text}"))\n    fmt.Printf("%x", h)\n}`;
-      } else if (lang === 'rust') {
-        box.innerText = `use sha2::{Sha256, Digest};\nlet mut hasher = Sha256::new();\nhasher.update(b"${text}");\nlet result = hasher.finalize();\nprintln!("{:x}", result);`;
-      } else if (lang === 'curl') {
-        box.innerText = `echo -n "${text}" | sha256sum`;
-      }
+    function detectHashAlgo(val) {
+      const clean = val.replace(/^(sha256:|md5:|sha1:|0x)/i, '').trim().split(/\s+/)[0];
+      if (/^[0-9a-fA-F]{8}$/.test(clean)) return 'CRC32 (32-bit)';
+      if (/^[0-9a-fA-F]{32}$/.test(clean)) return 'MD5 / NTLM (128-bit)';
+      if (/^[0-9a-fA-F]{40}$/.test(clean)) return 'SHA-1 / RIPEMD-160 (160-bit)';
+      if (/^[0-9a-fA-F]{64}$/.test(clean)) return 'SHA-256 / SHA3-256 (256-bit)';
+      if (/^[0-9a-fA-F]{128}$/.test(clean)) return 'SHA-512 (512-bit)';
+      return 'Unknown / Custom';
     }
 
     function verifyMatch() {
-      const target = document.getElementById('targetChecksum').value.trim().toLowerCase();
+      const rawTarget = document.getElementById('targetChecksum').value.trim();
       const st = document.getElementById('verifyStatus');
-      if (!target) { st.innerHTML = ''; return; }
+      const det = document.getElementById('detectedHashType');
+      if (!rawTarget) { st.innerHTML = ''; det.textContent = 'Idle'; return; }
+      det.textContent = detectHashAlgo(rawTarget);
+      const target = rawTarget.replace(/^(sha256:|md5:|sha1:|0x)/i, '').split(/\s+/)[0].toLowerCase();
 
-      const all = Object.values(rawDigests).map(w => w.toString().toLowerCase());
-      if (all.includes(target)) {
+      const candidates = [];
+      Object.values(rawDigests).forEach(h => {
+        if (!h) return;
+        candidates.push(String(h).toLowerCase());
+        if (/^[0-9a-fA-F]+$/.test(h) && h.length % 2 === 0) candidates.push(bytesToBase64(hexToBytes(h)).toLowerCase());
+      });
+      const matched = candidates.some(c => constantTimeEqual(c, target));
+      if (matched) {
         playAcousticFeedback(523.25, 'triangle');
-        st.innerHTML = `<span style="color:var(--success); font-weight:700; font-size:0.8rem; display:block; margin-top:5px;">✔ VERIFIED EXACT MATCH: Untampered and Cryptographically Authentic</span>`;
+        st.innerHTML = `<span style="color:var(--success);font-weight:700;font-size:0.8rem;display:block;margin-top:5px;">✔ VERIFIED EXACT MATCH (Constant-Time Check)</span>`;
       } else {
-        st.innerHTML = `<span style="color:var(--danger); font-weight:700; font-size:0.8rem; display:block; margin-top:5px;">✖ MISMATCH DETECTED: Checksum differs from output payload</span>`;
+        st.innerHTML = `<span style="color:var(--danger);font-weight:700;font-size:0.8rem;display:block;margin-top:5px;">✖ MISMATCH DETECTED</span>`;
       }
     }
 
+    function downloadBlob(content, filename, mime) {
+      const blob = new Blob([content], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = filename; a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
     function exportMultiFormat() {
-      const manifest = {
-        suite: "OmniCrypt Titan Quantum Forensic Laboratory",
+      const payload = {
+        suite: 'PanchalTools Hash Generator Suite',
+        url: 'https://panchaltools.com/all-tools/hash-generator.html',
         timestamp: new Date().toISOString(),
-        entropyBitsPerByte: document.getElementById('entropyScore').innerText,
+        entropyBitsPerByte: document.getElementById('entropyScore').textContent,
         hashes: {
           sha256: document.getElementById('out_sha256').value,
+          sha256d: document.getElementById('out_sha256d').value,
           sha3_keccak: document.getElementById('out_sha3').value,
           sha512: document.getElementById('out_sha512').value,
+          sha1: document.getElementById('out_sha1').value,
           md5: document.getElementById('out_md5').value,
-          ripemd160: document.getElementById('out_ripemd').value
+          ripemd160: document.getElementById('out_ripemd').value,
+          crc32: document.getElementById('out_crc32').value,
+          pbkdf2: document.getElementById('out_pbkdf2').value
         }
       };
-      const blob = new Blob([JSON.stringify(manifest, null, 2)], { type: 'application/json' });
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = `Forensic-Manifest-${Date.now()}.json`;
-      a.click();
+      const jsonStr = JSON.stringify(payload, null, 2);
+      const manifestSha = typeof CryptoJS !== 'undefined' ? CryptoJS.SHA256(jsonStr).toString() : '';
+      downloadBlob(JSON.stringify({ ...payload, manifestIntegritySha256: manifestSha }, null, 2), `PanchalTools-Hash-Manifest-${Date.now()}.json`, 'application/json');
     }
 
-    function copy(id) {
-      const el = document.getElementById(id);
-      if (el && el.value) navigator.clipboard.writeText(el.value);
+    function exportCsv() {
+      const rows = [['Algorithm','Value'], ...['sha256','sha256d','sha3','sha512','sha1','md5','ripemd','crc32','pbkdf2'].map(k => [k.toUpperCase(), document.getElementById('out_'+k).value])];
+      downloadBlob(rows.map(r => r.map(v => `"${String(v).replace(/"/g,'""')}"`).join(',')).join('\n'), `panchaltools-hashes-${Date.now()}.csv`, 'text/csv');
     }
+
+    function exportChecksumsFile() {
+      const s = document.getElementById('out_sha256').value;
+      if (!s) { showToast('No SHA-256 hash'); return; }
+      downloadBlob(`${s}  panchaltools-input.bin\n`, `SHA256SUMS-${Date.now()}.txt`, 'text/plain');
+    }
+
+    function copy(id, btn) {
+      const el = document.getElementById(id);
+      const val = el ? (el.value || el.textContent) : '';
+      if (!val) return;
+      const done = () => {
+        showToast('Copied!');
+        if (btn) { const prev = btn.textContent; btn.textContent = '✓'; setTimeout(() => { btn.textContent = prev; }, 900); }
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(val).then(done).catch(() => fallbackCopy(val, done));
+      else fallbackCopy(val, done);
+    }
+
+    function fallbackCopy(text, cb) {
+      const ta = document.createElement('textarea');
+      ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta);
+      if (cb) cb();
+    }
+
+    function copyAllHashes() {
+      const all = ['sha256','sha256d','sha3','sha512','sha1','md5','ripemd','crc32','pbkdf2']
+        .map(k => `${k.toUpperCase()}: ${document.getElementById('out_'+k).value}`).filter(l => !l.endsWith(': ')).join('\n');
+      if (all) fallbackCopy(all, () => showToast('All hashes copied!'));
+    }
+
+    function pushHistory(label, sha256) {
+      if (!sha256) return;
+      const list = document.getElementById('historyList');
+      const item = document.createElement('div');
+      item.className = 'history-item';
+      item.innerHTML = `<span>${escapeHtml(label)} · <code>${escapeHtml(sha256.slice(0,10))}…</code></span><button type="button" class="threat-btn">Copy</button>`;
+      item.querySelector('button').onclick = () => fallbackCopy(sha256, () => showToast('Hash copied'));
+      list.prepend(item);
+      while (list.children.length > 8) list.removeChild(list.lastChild);
+    }
+
+    function clearHistory() { document.getElementById('historyList').innerHTML = ''; }
 
     function clearDisplays() {
-      ['out_sha256', 'out_sha3', 'out_sha512', 'out_md5', 'out_ripemd'].forEach(id => {
-        const el = document.getElementById(id);
-        if (el) el.value = '';
+      ['sha256','sha256d','sha3','sha512','sha1','md5','ripemd','crc32','pbkdf2'].forEach(k => {
+        const el = document.getElementById('out_' + k); if (el) el.value = '';
       });
       document.getElementById('verifyStatus').innerHTML = '';
-      const cvs = document.getElementById('matrixCanvas');
-      cvs.getContext('2d').clearRect(0, 0, cvs.width, cvs.height);
+      drawBitMatrix('');
       rawDigests = {};
     }
 
+    function privacyWipe() {
+      clearAll();
+      clearHistory();
+      lockedBaselineBin = null;
+      document.getElementById('btnLockBase').textContent = 'Lock Base';
+      showToast('Session wiped');
+    }
+
     function clearAll() {
+      cancelWorker();
       document.getElementById('inputText').value = '';
       document.getElementById('hmacSecret').value = '';
       document.getElementById('targetChecksum').value = '';
-      document.getElementById('avalanchePct').innerText = '0.00%';
+      document.getElementById('secretWarning').style.display = 'none';
+      document.getElementById('avalanchePct').textContent = '0.00%';
+      document.getElementById('detectedHashType').textContent = 'Idle';
+      document.getElementById('speedMetric').textContent = '0.00 ms';
+      document.getElementById('progTrack').style.display = 'none';
+      document.getElementById('progMeta').style.display = 'none';
       drawEntropyHeatmap('');
       clearDisplays();
+      renderCodeSnippet();
     }
 
     function setMode(m) {
@@ -672,42 +1152,36 @@
 
     function toggleLanguage() {
       const b = document.getElementById('langBtn');
-      if (b.innerText === 'हिन्दी') {
-        b.innerText = 'English';
-        document.getElementById('tabText').innerText = 'लाइव टेक्स्ट स्ट्रीम';
-        document.getElementById('tabFile').innerText = '20GB+ फ़ाइल वर्कर';
-        document.getElementById('tabBatch').innerText = 'बैच मैनिफ़ेस्ट इंजन';
-      } else {
-        b.innerText = 'हिन्दी';
-        document.getElementById('tabText').innerText = 'Live Stream Text';
-        document.getElementById('tabFile').innerText = 'Off-Thread 20GB+ File Worker';
-        document.getElementById('tabBatch').innerText = 'Batch Manifest Engine';
-      }
+      const toHi = b.textContent === 'हिन्दी';
+      document.documentElement.lang = toHi ? 'hi' : 'en';
+      b.textContent = toHi ? 'English' : 'हिन्दी';
+      document.getElementById('tabText').textContent = toHi ? 'लाइव टेक्स्ट स्ट्रीम' : 'Live Stream Text';
+      document.getElementById('tabFile').textContent = toHi ? '20GB+ फ़ाइल वर्कर' : 'Off-Thread 20GB+ File Worker';
+      document.getElementById('tabBatch').textContent = toHi ? 'बैच मैनिफ़ेस्ट इंजन' : 'Batch Manifest Engine';
+      document.getElementById('btnCopyAll').textContent = toHi ? 'सब कॉपी' : 'Copy All';
+      document.getElementById('btnWipe').textContent = toHi ? 'वाइप' : 'Wipe';
+      document.getElementById('btnReset').textContent = toHi ? 'रीसेट' : 'Reset All';
     }
-  </script> 
-    <!-- Related Developer Tools Section -->
-  <div class="container" style="margin-top: 30px; margin-bottom: 30px;">
-    <div style="background: #ffffff; border: 1px solid #cbd5e1; border-radius: 12px; padding: 22px;">
-      <h3 style="font-size: 16px; font-weight: 700; margin-bottom: 14px; color: #0f172a;">
-        🛠️ सम्पादित Developer & Text Tools (Related Tools):
-      </h3>
-      <div style="display: flex; flex-wrap: wrap; gap: 10px;">
-        <a href="diff-checker.html" style="padding: 8px 14px; background: rgba(37, 99, 235, 0.08); color: #2563eb; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600;">📊 Diff Checker</a>
-        <a href="regex-tester.html" style="padding: 8px 14px; background: rgba(37, 99, 235, 0.08); color: #2563eb; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600;">⚡ Regex Tester</a>
-        <a href="json-formatter.html" style="padding: 8px 14px; background: rgba(37, 99, 235, 0.08); color: #2563eb; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600;">🛠️ JSON Formatter</a>
-        <a href="url-encoder-decoder.html" style="padding: 8px 14px; background: rgba(37, 99, 235, 0.08); color: #2563eb; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600;">🔗 URL Encoder / Decoder</a>
-        <a href="base64.html" style="padding: 8px 14px; background: rgba(37, 99, 235, 0.08); color: #2563eb; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600;">🔐 Base64 Tool</a>
-        <a href="case-converter.html" style="padding: 8px 14px; background: rgba(37, 99, 235, 0.08); color: #2563eb; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600;">📝 Case Converter</a>
-        <a href="index.html" style="padding: 8px 14px; background: #2563eb; color: #ffffff; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600;">← All Tools</a>
-      </div>
-    </div>
-  </div>
-  <script src="translator.js"></script>
-<script src="share-buttons.js"></script>
-<script src="schema.js"></script>
-<script src="https://theaihub-tools.github.io/all-tools/tool-embed.js" defer></script>
-<script src="https://theaihub-tools.github.io/all-tools/coffee.js" defer></script>
-<script src="https://theaihub-tools.github.io/all-tools/trust-badge.js" defer></script>
 
+    document.addEventListener('keydown', (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') processText();
+      if (e.key === 'Escape') cancelWorker();
+    });
+
+    setTimeout(() => {
+      document.querySelectorAll('.ad-container').forEach(box => {
+        const ins = box.querySelector('ins');
+        if (ins && ins.dataset.adStatus === 'filled') box.classList.add('has-ad');
+      });
+    }, 2500);
+    renderCodeSnippet();
+  </script>
+
+  <script src="translator.js"></script>
+  <script src="share-buttons.js"></script>
+  <script src="schema.js"></script>
+  <script src="https://panchaltools.com/all-tools/tool-embed.js" defer></script>
+  <script src="https://panchaltools.com/all-tools/coffee.js" defer></script>
+  <script src="https://panchaltools.com/all-tools/trust-badge.js" defer></script>
 </body>
 </html>
