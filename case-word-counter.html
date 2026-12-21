@@ -12,18 +12,22 @@
   </script>
 
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0f17">
   <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' https: data: blob:; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://panchaltools.com; style-src 'self' 'unsafe-inline'; img-src 'self' https: data: blob:; connect-src 'self' https://www.google-analytics.com https://analytics.google.com; object-src 'none'; base-uri 'self';">
 
   <!-- SEO Meta Tags -->
   <title>Case Converter & Word Counter Online | PanchalTools Pro Studio</title>
-  <meta name="description" content="Professional online case converter and live word counter studio. Transform text to UPPERCASE, lowercase, Title Case, Sentence case, camelCase, snake_case, clean spaces, inspect readability, extract links, and export TXT, MD, or JSON.">
+  <meta name="description" content="Professional online case converter and live word counter studio. Transform text to UPPERCASE, lowercase, Title Case, Sentence case, camelCase, snake_case, CONSTANT_CASE, clean spaces, inspect readability, extract links, and export TXT, MD, or JSON.">
   <meta name="keywords" content="case converter, word counter, text case converter, change case, title case converter, uppercase to lowercase, sentence case, slug generator, character counter online">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://panchaltools.com/case-word-counter.html">
 
   <!-- Open Graph / Facebook -->
   <meta property="og:type" content="website">
+  <meta property="og:site_name" content="PanchalTools">
+  <meta property="og:locale" content="en_US">
   <meta property="og:title" content="Case Converter & Word Counter | PanchalTools Pro Studio">
   <meta property="og:description" content="Effortlessly transform text cases and calculate words, characters, paragraphs, bytes, readability, and reading/speaking time in real-time.">
   <meta property="og:url" content="https://panchaltools.com/case-word-counter.html">
@@ -47,6 +51,7 @@
     "applicationCategory": "UtilityApplication",
     "operatingSystem": "All",
     "browserRequirements": "Requires JavaScript",
+    "softwareVersion": "6.0.0",
     "description": "Free online text case converter, dev-case formatter, line cleaner, readability inspector, and live word counting studio."
   }
   </script>
@@ -104,6 +109,8 @@
       --accent: #38bdf8;
       --green: #22c55e;
       --warn: #f59e0b;
+      --chip-bg: rgba(56, 189, 248, 0.14);
+      --chip-text: var(--accent);
     }
 
     body.light-mode {
@@ -117,6 +124,8 @@
       --accent: #0284c7;
       --green: #16a34a;
       --warn: #d97706;
+      --chip-bg: rgba(2, 132, 199, 0.12);
+      --chip-text: var(--accent);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
@@ -127,9 +136,9 @@
       flex-direction: column;
       align-items: center;
       min-height: 100vh;
-      padding: 24px 14px;
+      padding: max(20px, env(safe-area-inset-top)) max(14px, env(safe-area-inset-right)) max(24px, env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left));
     }
-    .container { max-width: 940px; width: 100%; }
+    .container { max-width: 960px; width: 100%; }
 
     .converter-card {
       background: var(--surface);
@@ -150,6 +159,7 @@
       margin-bottom: 14px;
     }
     .brand-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .toolbar-actions { display: flex; gap: 5px; flex-wrap: wrap; }
     .badge-pill {
       font-size: 11px;
       font-weight: 700;
@@ -169,6 +179,16 @@
       background: rgba(245, 158, 11, 0.16);
       color: var(--warn);
       border: 1px solid rgba(245, 158, 11, 0.4);
+    }
+    .audit-pill {
+      display: none;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(239, 68, 68, 0.14);
+      color: #f87171;
+      border: 1px solid rgba(239, 68, 68, 0.35);
     }
 
     h1 { text-align: center; margin-bottom: 4px; color: var(--text-strong); font-size: 26px; font-weight: 800; letter-spacing: -0.02em; }
@@ -253,7 +273,7 @@
     }
     .mini-input {
       flex: 1;
-      min-width: 125px;
+      min-width: 115px;
       padding: 8px 10px;
       border-radius: 7px;
       border: 1px solid var(--border);
@@ -263,10 +283,20 @@
       outline: none;
     }
     .mini-input:focus { border-color: var(--accent); }
+    .match-pill {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 8px;
+      border-radius: 6px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--accent);
+      white-space: nowrap;
+    }
 
     textarea {
       width: 100%;
-      height: 240px;
+      height: 245px;
       padding: 14px;
       background-color: var(--bg);
       border: 1px solid var(--border);
@@ -276,8 +306,10 @@
       outline: none;
       resize: vertical;
       line-height: 1.65;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
     textarea:focus { border-color: var(--accent); }
+    textarea.drag-over { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.22); }
     textarea.nowrap { white-space: pre; overflow-x: auto; }
     textarea.mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 13.5px; }
     textarea.tall { height: 430px; }
@@ -287,7 +319,7 @@
 
     .btn-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(128px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(126px, 1fr));
       gap: 7px;
       margin-top: 10px;
     }
@@ -336,6 +368,8 @@
     }
     .drawer-box.open { display: block; }
     .drawer-list { margin-top: 6px; padding-left: 18px; color: var(--text-strong); word-break: break-all; }
+
+    .print-header { display: none; margin-bottom: 12px; padding-bottom: 8px; border-bottom: 1px solid #cbd5e1; font-size: 12px; color: #0f172a; }
 
     #statusToast {
       display: none;
@@ -387,11 +421,22 @@
 
     .related-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 22px; }
     .related-card h3 { font-size: 16px; font-weight: 700; margin-bottom: 14px; color: var(--text-strong); }
+    .related-links { display: flex; flex-wrap: wrap; gap: 10px; }
+    .related-link { padding: 8px 14px; background: var(--chip-bg); color: var(--chip-text); text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600; border: 1px solid rgba(56, 189, 248, 0.28); }
+    .related-link:hover { border-color: var(--accent); }
+    .related-link.primary { background: var(--accent); color: #081018; border-color: var(--accent); }
 
     body.zen-mode .content-section, body.zen-mode footer, body.zen-mode .related-wrap, body.zen-mode .limits-grid { display: none !important; }
-    @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+    @media (max-width: 640px) {
+      .converter-card { padding: 16px; }
+      .toolbar-actions button { flex: 1 1 auto; }
+      textarea { height: 215px; }
+    }
     @media print {
-      .top-bar, .action-tabs, .tab-panel, .mini-toolbar, .limits-grid, .export-row, .drawer-box, #statusToast, .related-card, footer { display: none !important; }
+      .top-bar, .action-tabs, .tab-panel, .mini-toolbar, .limits-grid, .export-row, .drawer-box, #statusToast, .related-card, footer, .content-section { display: none !important; }
+      .print-header { display: block; }
+      .converter-card { box-shadow: none; border: none; padding: 0; }
       textarea { border: none; height: auto; }
     }
     .in-iframe-mode .content-section, .in-iframe-mode footer, .in-iframe-mode .related-wrap { display: none !important; }
@@ -403,15 +448,17 @@
     <main class="converter-card">
       <div class="top-bar">
         <div class="brand-group">
-          <span class="badge-pill">⚡ PANCHALTOOLS PRO STUDIO • v4.0</span>
+          <span class="badge-pill">⚡ PANCHALTOOLS PRO STUDIO • v6.0 GOD MODE</span>
           <span class="caps-alert" id="capsAlert">⚠️ High CAPS Ratio</span>
+          <span class="audit-pill" id="auditAlert">🔍 Draft Audit</span>
         </div>
-        <div style="display:flex; gap:5px; flex-wrap:wrap;">
+        <div class="toolbar-actions">
           <button type="button" onclick="loadSampleText()">🧪 Sample</button>
           <button type="button" onclick="document.getElementById('txtFileInput').click()">📂 .TXT</button>
           <button type="button" id="selModeBtn" aria-pressed="false" onclick="toggleSelectionMode()">✂️ Sel-Only: OFF</button>
           <button type="button" id="wrapBtn" aria-pressed="true" onclick="toggleWrap()">↵ Wrap: ON</button>
           <button type="button" id="monoBtn" aria-pressed="false" onclick="toggleMono()">{} Mono</button>
+          <button type="button" id="spellBtn" aria-pressed="true" onclick="toggleSpellcheck()">✓ Spell: ON</button>
           <button type="button" onclick="adjustFontSize(-1)">A-</button>
           <button type="button" onclick="adjustFontSize(1)">A+</button>
           <button type="button" id="zenBtn" aria-pressed="false" onclick="toggleZenMode()">🧘 Zen</button>
@@ -419,10 +466,12 @@
         </div>
       </div>
 
-      <input type="file" id="txtFileInput" accept=".txt,.md,text/plain" style="display:none;">
+      <input type="file" id="txtFileInput" accept=".txt,.md,.csv,.json,text/plain" style="display:none;">
 
       <h1>Case Converter & Word Counter</h1>
-      <p class="subtitle">Zero-backend editorial & developer text studio — instant case transforms, readability telemetry, and exports.</p>
+      <p class="subtitle">Zero-backend editorial & developer text studio — instant case transforms, regex tools, readability telemetry, and exports.</p>
+
+      <div class="print-header" id="printHeader">PanchalTools Pro Studio v6.0 — Export Summary</div>
 
       <div class="stats-bar">
         <div class="stat-box"><span>Words</span><strong id="wordCount">0</strong></div>
@@ -438,8 +487,8 @@
       </div>
 
       <div class="intel-strip">
-        <div>Readability: <strong id="readabilityLabel">-</strong> • Avg Word: <strong id="avgWordLen">0</strong> • Longest: <strong id="longestWord">-</strong> • Emojis: <strong id="emojiCount">0</strong> • Links: <strong id="linkCount">0</strong> • Draft: <strong id="draftStatus">Idle</strong></div>
-        <div>Top Words: <strong id="topKeywords">-</strong></div>
+        <div>Readability: <strong id="readabilityLabel">-</strong> • Grade: <strong id="gradeLabel">-</strong> • Avg Word: <strong id="avgWordLen">0</strong> • Longest: <strong id="longestWord">-</strong> • Emojis: <strong id="emojiCount">0</strong> • Links: <strong id="linkCount">0</strong> • Draft: <strong id="draftStatus">Idle</strong></div>
+        <div>Top Keywords: <strong id="topKeywords">-</strong></div>
       </div>
 
       <div class="limits-grid">
@@ -450,30 +499,37 @@
       </div>
 
       <div class="mini-toolbar">
-        <input type="text" id="findInput" class="mini-input" placeholder="Find...">
+        <label for="findInput" style="position:absolute;left:-9999px;">Find text</label>
+        <input type="text" id="findInput" class="mini-input" placeholder="Find..." oninput="updateFindCounter()">
+        <span class="match-pill" id="findMatchBadge">0 matches</span>
+        <button type="button" onclick="findNextMatch()">Next</button>
+        <label for="replaceInput" style="position:absolute;left:-9999px;">Replace text</label>
         <input type="text" id="replaceInput" class="mini-input" placeholder="Replace with...">
-        <label style="font-size:11px; color:var(--muted); display:inline-flex; align-items:center; gap:4px;"><input type="checkbox" id="caseInsensitiveFind" checked> Ignore Case</label>
+        <label style="font-size:11px; color:var(--muted); display:inline-flex; align-items:center; gap:4px;"><input type="checkbox" id="caseInsensitiveFind" checked onchange="updateFindCounter()"> Ignore Case</label>
+        <label style="font-size:11px; color:var(--muted); display:inline-flex; align-items:center; gap:4px;"><input type="checkbox" id="regexFind" onchange="updateFindCounter()"> Regex</label>
         <button type="button" onclick="replaceAllText()">Replace All</button>
-        <input type="text" id="prefixInput" class="mini-input" style="max-width:105px;" placeholder="Prefix...">
-        <input type="text" id="suffixInput" class="mini-input" style="max-width:105px;" placeholder="Suffix...">
+        <label for="prefixInput" style="position:absolute;left:-9999px;">Line prefix</label>
+        <input type="text" id="prefixInput" class="mini-input" style="max-width:95px;" placeholder="Prefix...">
+        <label for="suffixInput" style="position:absolute;left:-9999px;">Line suffix</label>
+        <input type="text" id="suffixInput" class="mini-input" style="max-width:95px;" placeholder="Suffix...">
         <button type="button" onclick="applyPrefixSuffix()">Wrap Lines</button>
         <label for="wpmSelect" style="font-size:11px; color:var(--muted);">WPM:</label>
-        <select id="wpmSelect" class="mini-input" style="max-width:105px;" onchange="scheduleStats()">
+        <select id="wpmSelect" class="mini-input" style="max-width:85px;" onchange="scheduleStats()">
           <option value="200">200</option>
           <option value="150">150</option>
           <option value="260">260</option>
         </select>
       </div>
 
-      <textarea id="textInput" dir="auto" placeholder="Type, paste, or drop .txt here (Ctrl+Shift+C copy, Ctrl+Alt+Z undo, Ctrl+Alt+Y redo)..." oninput="scheduleInput()"></textarea>
+      <textarea id="textInput" dir="auto" spellcheck="true" autocapitalize="sentences" placeholder="Type, paste, or drop .txt/.md/.csv here (Ctrl+Enter copy, Ctrl+Shift+V plain paste, Ctrl+Alt+Z undo, Ctrl+Alt+Y redo)..." oninput="scheduleInput()"></textarea>
 
       <div id="statusToast" role="status" aria-live="polite"></div>
 
-      <div class="action-tabs" role="tablist">
-        <button type="button" class="tab-btn active" onclick="switchTab('tabCase', this)">Aa Text Cases</button>
-        <button type="button" class="tab-btn" onclick="switchTab('tabDev', this)">{' '} Dev & Slugs</button>
-        <button type="button" class="tab-btn" onclick="switchTab('tabLines', this)">☰ Line Tools</button>
-        <button type="button" class="tab-btn" onclick="switchTab('tabInspect', this)">🔎 Inspector</button>
+      <div class="action-tabs" role="tablist" id="mainTabList">
+        <button type="button" role="tab" aria-selected="true" class="tab-btn active" onclick="switchTab('tabCase', this)">Aa Text Cases</button>
+        <button type="button" role="tab" aria-selected="false" class="tab-btn" onclick="switchTab('tabDev', this)">{' '} Dev & Slugs</button>
+        <button type="button" role="tab" aria-selected="false" class="tab-btn" onclick="switchTab('tabLines', this)">☰ Line Tools</button>
+        <button type="button" role="tab" aria-selected="false" class="tab-btn" onclick="switchTab('tabInspect', this)">🔎 Inspector</button>
       </div>
 
       <div class="tab-panel active" id="tabCase">
@@ -481,20 +537,37 @@
           <button type="button" onclick="applyTransform('uppercase')">UPPERCASE</button>
           <button type="button" onclick="applyTransform('lowercase')">lowercase</button>
           <button type="button" onclick="applyTransform('titlecase')">Title Case</button>
+          <button type="button" onclick="applyTransform('capitalize')">Capitalize Words</button>
           <button type="button" onclick="applyTransform('sentencecase')">Sentence case</button>
+          <button type="button" onclick="applyTransform('inversecase')">iNVERSE cASE</button>
           <button type="button" onclick="applyTransform('alternatecase')">aLtErNaTe</button>
           <button type="button" onclick="applyTransform('cleanspaces')">Clean Spaces</button>
           <button type="button" onclick="applyTransform('quotes')">Straight Quotes</button>
+          <button type="button" onclick="applyTransform('smartquotes')">“Smart Quotes”</button>
         </div>
       </div>
 
       <div class="tab-panel" id="tabDev">
         <div class="btn-grid">
           <button type="button" onclick="applyTransform('slugcase')">slug-case</button>
+          <button type="button" onclick="applyTransform('kebabcase')">kebab-case</button>
           <button type="button" onclick="applyTransform('camelcase')">camelCase</button>
-          <button type="button" onclick="applyTransform('snakecase')">snake_case</button>
           <button type="button" onclick="applyTransform('pascalcase')">PascalCase</button>
+          <button type="button" onclick="applyTransform('snakecase')">snake_case</button>
+          <button type="button" onclick="applyTransform('constantcase')">CONSTANT_CASE</button>
+          <button type="button" onclick="applyTransform('dotcase')">dot.case</button>
+          <button type="button" onclick="applyTransform('pathcase')">path/case</button>
+          <button type="button" onclick="applyTransform('urlencode')">URL Encode</button>
+          <button type="button" onclick="applyTransform('urldecode')">URL Decode</button>
+          <button type="button" onclick="applyTransform('escapehtml')">Escape HTML</button>
+          <button type="button" onclick="applyTransform('unescapehtml')">Unescape HTML</button>
+          <button type="button" onclick="applyTransform('jsonformat')">JSON Pretty</button>
+          <button type="button" onclick="applyTransform('jsonminify')">JSON Minify</button>
           <button type="button" onclick="applyTransform('striphtml')">Strip HTML</button>
+          <button type="button" onclick="applyTransform('reversetext')">Reverse Text</button>
+          <button type="button" onclick="applyTransform('b64encode')">Base64 Encode</button>
+          <button type="button" onclick="applyTransform('b64decode')">Base64 Decode</button>
+          <button type="button" onclick="applyTransform('b64url')">Base64URL</button>
           <button type="button" onclick="copyEmbedSnippet()">Copy Embed</button>
         </div>
       </div>
@@ -504,8 +577,15 @@
           <button type="button" onclick="applyTransform('stripempty')">No Blank Lines</button>
           <button type="button" onclick="applyTransform('trimlines')">Trim Lines</button>
           <button type="button" onclick="applyTransform('sortlines')">Sort A–Z</button>
+          <button type="button" onclick="applyTransform('sortlinesdesc')">Sort Z–A</button>
+          <button type="button" onclick="applyTransform('naturalsort')">Natural Sort (1..10)</button>
           <button type="button" onclick="applyTransform('dedupelines')">Dedupe Lines</button>
+          <button type="button" onclick="applyTransform('dedupeparas')">Dedupe Paras</button>
           <button type="button" onclick="applyTransform('numberlines')">Number Lines</button>
+          <button type="button" onclick="applyTransform('numbernonempty')">Number Non-Empty</button>
+          <button type="button" onclick="applyTransform('stripnumbers')">Strip Numbers</button>
+          <button type="button" onclick="applyTransform('csvtotab')">CSV → Tab</button>
+          <button type="button" onclick="applyTransform('redactpii')">Redact PII</button>
           <button type="button" onclick="applyTransform('reverselines')">Reverse Lines</button>
           <button type="button" onclick="applyTransform('shufflelines')">Shuffle Lines</button>
         </div>
@@ -513,16 +593,19 @@
 
       <div class="tab-panel" id="tabInspect">
         <div class="btn-grid">
-          <button type="button" onclick="toggleLinksDrawer()">🔗 Extract Links/Emails</button>
+          <button type="button" onclick="toggleLinksDrawer()">🔗 Extract Links/Emails/Tags</button>
+          <button type="button" onclick="showAuditReport()">🩺 Draft Audit</button>
           <button type="button" onclick="speakText()">🔊 Listen</button>
+          <button type="button" onclick="stopSpeech()">⏹️ Stop</button>
           <button type="button" onclick="toggleVoiceInput()">🎙️ Dictate</button>
           <button type="button" onclick="copyStatsSummary()">Copy Stats</button>
           <button type="button" onclick="copyMarkdownQuote()">Copy Quote</button>
+          <button type="button" onclick="preparePrintAndPrint()">🖨️ Print</button>
           <button type="button" onclick="clearSavedDraft()">Drop Draft</button>
         </div>
         <div class="drawer-box" id="linksDrawer">
-          <div style="display:flex; justify-content:space-between; align-items:center;">
-            <strong>Detected Links & Emails</strong>
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+            <strong id="drawerTitle">Detected URLs, Emails, Phones & Hashtags</strong>
             <button type="button" onclick="copyDetectedLinks()">Copy All</button>
           </div>
           <ul class="drawer-list" id="linksList"></ul>
@@ -534,6 +617,7 @@
         <button type="button" id="redoBtn" onclick="redo()" disabled title="Redo (Ctrl+Alt+Y)">Redo</button>
         <button type="button" onclick="pasteText()">Paste</button>
         <button type="button" class="clear-btn" onclick="clearText()">Clear</button>
+        <label for="exportNameInput" style="position:absolute;left:-9999px;">Export file name</label>
         <input type="text" id="exportNameInput" class="mini-input" style="max-width:165px;" placeholder="export file-name">
         <button type="button" class="util-btn" onclick="downloadText('txt')">.TXT</button>
         <button type="button" class="util-btn" onclick="downloadText('md')">.MD</button>
@@ -544,23 +628,23 @@
 
     <section class="content-section">
       <h2>What is the Case Converter & Word Counter?</h2>
-      <p>This is a fast, lightweight, and completely private online text utility designed for content writers, bloggers, students, and software developers. Effortlessly switch between uppercase, lowercase, title case, sentence case, alternate case, developer cases, line utilities, and URL-friendly slug format while tracking words, characters, sentences, paragraphs, bytes, readability, and reading/speaking time in real time.</p>
+      <p>This is a fast, lightweight, and completely private online text utility designed for content writers, bloggers, students, and software developers. Effortlessly switch between uppercase, lowercase, title case, sentence case, inverse case, alternate case, developer cases (<code>camelCase</code>, <code>PascalCase</code>, <code>snake_case</code>, <code>CONSTANT_CASE</code>, <code>dot.case</code>, <code>path/case</code>), URL/HTML/JSON/Base64 tools, regex find &amp; replace, PII redaction, line utilities, and URL-friendly slug format while tracking words, characters, sentences, paragraphs, bytes, reading grade, keyword density, readability, and reading/speaking time in real time.</p>
 
       <h2>How to Use This Tool</h2>
       <ol>
-        <li><strong>Input Content:</strong> Type, paste, drag-and-drop or upload a <code>.txt</code> file, use voice dictation, or click <em>Paste</em>.</li>
+        <li><strong>Input Content:</strong> Type, paste, drag-and-drop or upload a <code>.txt</code>/<code>.md</code>/<code>.csv</code>/<code>.json</code> file, use voice dictation, or click <em>Paste</em>.</li>
         <li><strong>Choose Formatting:</strong> Open <em>Text Cases</em> or <em>Dev &amp; Slugs</em> (toggle <em>Sel-Only</em> to format only selected text).</li>
-        <li><strong>Clean Formatting:</strong> Use <em>Line Tools</em> for <em>No Blank Lines</em>, <em>Trim Lines</em>, <em>Sort A–Z</em>, or <em>Dedupe Lines</em>.</li>
-        <li><strong>Revert Anytime:</strong> Use <em>Undo</em> (<code>Ctrl+Alt+Z</code>) or <em>Redo</em> (<code>Ctrl+Alt+Y</code>) to step through recent edits.</li>
-        <li><strong>Copy or Export:</strong> Click <em>Copy Text</em>, <em>Copy Stats</em>, <em>Copy Quote</em>, or export as <strong>.txt</strong>, <strong>.md</strong>, or <strong>.json</strong>.</li>
+        <li><strong>Clean &amp; Sort Lines:</strong> Use <em>Line Tools</em> for <em>No Blank Lines</em>, <em>Trim Lines</em>, <em>Natural Sort</em>, <em>Dedupe Paras</em>, or <em>Redact PII</em>.</li>
+        <li><strong>Revert Anytime:</strong> Use <em>Undo</em> (<code>Ctrl+Alt+Z</code>) or <em>Redo</em> (<code>Ctrl+Alt+Y</code>) to step through recent edits with coalesced cursor restoration.</li>
+        <li><strong>Copy or Export:</strong> Click <em>Copy Text</em> (<code>Ctrl+Enter</code>), <em>Copy Stats</em>, <em>Copy Quote</em>, <em>Print</em>, or export as <strong>.txt</strong>, <strong>.md</strong>, or <strong>.json</strong>.</li>
       </ol>
 
       <h2>Key Features</h2>
       <ul>
-        <li><strong>Live Real-time Counter:</strong> Instant calculations for words, unique words, characters, UTF-8 bytes, sentences, lines, top keywords, readability, and reading/speaking duration.</li>
-        <li><strong>100% Client-Side Privacy:</strong> No data is ever transmitted or stored on remote servers; drafts stay in your browser unless cleared.</li>
-        <li><strong>SEO Friendly Slugs:</strong> Automatically sanitize article headers and titles into search-optimized hyphenated slugs.</li>
-        <li><strong>Undo &amp; Redo Protection:</strong> Never lose your original draft with debounced state memory and local draft recovery.</li>
+        <li><strong>Live Real-time Counter:</strong> Instant calculations for words, unique words, characters, UTF-8 bytes, sentences, lines, grade level, keyword density %, readability, and reading/speaking duration.</li>
+        <li><strong>100% Client-Side Privacy:</strong> No data is ever transmitted or stored on remote servers; drafts stay in your browser unless cleared with cross-tab sync.</li>
+        <li><strong>SEO &amp; Dev Ready:</strong> Sanitize article titles into clean slugs, format/minify JSON, escape HTML, or encode/decode UTF-8 Base64 locally.</li>
+        <li><strong>Undo &amp; Redo Protection:</strong> Never lose your original draft with 120-step coalesced state memory and local draft recovery.</li>
       </ul>
     </section>
 
@@ -574,12 +658,12 @@
 
       <details>
         <summary>2. What is the difference between Title Case and Sentence case?</summary>
-        <p>Title Case capitalizes the initial letter of every major word, whereas Sentence case only capitalizes the first letter of each complete sentence.</p>
+        <p>Title Case capitalizes the initial letter of every major word (preserving common acronyms like API, HTML, SEO), whereas Sentence case only capitalizes the first letter of each complete sentence.</p>
       </details>
 
       <details>
         <summary>3. Can I recover my draft if I make a mistake?</summary>
-        <p>Yes, use <strong>Undo</strong> and <strong>Redo</strong> to step through recent edits, plus local draft auto-save protects against accidental reloads.</p>
+        <p>Yes, use <strong>Undo</strong> and <strong>Redo</strong> to step through up to 120 recent edits, plus local draft auto-save protects against accidental reloads.</p>
       </details>
 
       <details>
@@ -589,13 +673,13 @@
 
       <details>
         <summary>5. Is there an input word limit?</summary>
-        <p>No, there are no artificial character or word limits. Debounced updates and RAF batching keep long documents responsive.</p>
+        <p>No, there are no artificial character or word limits. Debounced updates, cached regexes, and RAF batching keep long documents responsive.</p>
       </details>
     </section>
 
     <footer>
       <p style="margin: 0 0 10px 0; color: var(--muted);">
-        &copy; 2026 <strong>PanchalTools</strong>. All rights reserved.
+        &copy; <span id="copyrightYear">2026</span> <strong>PanchalTools</strong>. All rights reserved.
       </p>
       <p style="margin: 0;">
         <a href="index.html">Home</a> |
@@ -611,10 +695,14 @@
   (function() {
     'use strict';
 
-    const BUILD_VERSION = '4.0.0';
-    const DRAFT_KEY = 'panchaltools_case_draft_v3';
+    const BUILD_VERSION = '6.0.0';
+    const DRAFT_KEY = 'panchaltools_case_draft_v6';
     const THEME_KEY = 'aihub_theme';
     const MAX_FILE_BYTES = 10 * 1024 * 1024;
+    const RESERVED_NAMES = new Set(['CON','PRN','AUX','NUL','COM1','COM2','COM3','COM4','LPT1','LPT2','LPT3']);
+    const ABBREVS = new Set(['dr','mr','mrs','ms','prof','sr','jr','vs','etc','fig','eq','inc','ltd','st','e.g','i.e']);
+    const ACRONYMS = new Set(['API','HTML','CSS','JS','JSON','URL','URI','SEO','UI','UX','SQL','HTTP','HTTPS','XML','CSV','PDF','AI','LLM','FAQ','SMS','WPM','UTF','ASCII','ID','IP','CPU','GPU','RAM','SSD','SDK']);
+    const MINOR_WORDS = new Set(['a','an','the','and','but','or','for','nor','on','at','to','from','by','in','of','with','as','via','vs']);
     const STOPWORDS = new Set(['the','and','for','are','but','not','you','all','can','her','was','one','our','out','day','get','has','him','his','how','man','new','now','old','see','two','way','who','boy','did','its','let','put','say','she','too','use','with','that','this','from','have','they','will','your','what','when','where','which','into','than','then','them','been','were','more','some','such','only','over','also','back','after','most','very','just','each','make','like','time','know','take','year','good','could','other','look','come','think','work','first','well','even','want','because','any','these','give','us','hai','aur','ke','ki','ka','se','me','mein','ko','hi','to']);
 
     const input = document.getElementById('textInput');
@@ -623,15 +711,30 @@
     const toast = document.getElementById('statusToast');
     const txtFileInput = document.getElementById('txtFileInput');
     const encoder = new TextEncoder();
+    const decoder = new TextDecoder();
+    const naturalCollator = new Intl.Collator(undefined, { numeric: true, sensitivity: 'base' });
 
-    let toastTimer = null, inputTimer = null, rafId = null;
-    let historyStack = [], redoStack = [];
-    let selectionOnly = false, fontPx = 15, recognition = null, isDirtyLarge = false;
-    let detectedLinks = [];
-    let lastStats = { words: 0, unique: 0, chars: 0, noSpace: 0, bytes: 0, sentences: 0, paras: 0, lines: 0, readTime: '0 min', speakTime: '0 min', avgWord: '0', longest: '-', readability: '-', emojis: 0, links: 0, topKeywords: [] };
+    let toastTimer = null, inputTimer = null, rafId = null, lastHistoryTime = 0, lastMatchCursor = 0;
+    let historyStack = [{ text: '', start: 0, end: 0 }], redoStack = [];
+    let selectionOnly = false, fontPx = 15, recognition = null, isDirty = false;
+    let detectedLinks = [], auditIssues = [], statsDirty = true;
+    let cachedRxKey = '', cachedRx = null;
+    let lastStats = { words: 0, unique: 0, chars: 0, noSpace: 0, bytes: 0, sentences: 0, paras: 0, lines: 0, readTime: '0 min', speakTime: '0 min', grade: '-', avgWord: '0', longest: '-', readability: '-', emojis: 0, links: 0, topKeywords: [] };
+
+    try {
+      if (window.self !== window.top) document.documentElement.classList.add('in-iframe-mode');
+    } catch (e) {
+      document.documentElement.classList.add('in-iframe-mode');
+    }
+
+    const yearEl = document.getElementById('copyrightYear');
+    if (yearEl) yearEl.textContent = String(Math.max(2026, new Date().getFullYear()));
 
     function safeStorageGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
-    function safeStorageSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+    function safeStorageSet(k, v) {
+      try { localStorage.setItem(k, v); return true; }
+      catch (e) { showToast('Storage quota full — draft not saved.', 'warning'); return false; }
+    }
     function safeStorageDel(k) { try { localStorage.removeItem(k); } catch (e) {} }
     function normalizeText(raw) { return String(raw || '').replace(/\r\n?/g, '\n').replace(/[\u200B-\u200D\uFEFF]/g, ''); }
 
@@ -643,18 +746,38 @@
       toastTimer = setTimeout(() => { toast.style.display = 'none'; }, 2400);
     }
 
-    window.addEventListener('error', () => showToast('Unexpected UI error handled safely.', 'warning'));
+    window.addEventListener('error', (ev) => {
+      if (ev && ev.message && /Script error/i.test(ev.message)) return;
+      showToast('Handled a runtime issue safely.', 'warning');
+    });
 
     function syncHistoryButtons() {
       undoBtn.disabled = historyStack.length <= 1;
       redoBtn.disabled = redoStack.length === 0;
     }
 
-    function pushHistory(val, clearRedo = true) {
-      if (historyStack.length === 0 || historyStack[historyStack.length - 1] !== val) {
-        historyStack.push(val);
-        if (historyStack.length > 80) historyStack.shift();
+    function snapshotCursor(text) {
+      const start = Math.min(text.length, Math.max(0, input.selectionStart ?? text.length));
+      const end = Math.min(text.length, Math.max(start, input.selectionEnd ?? start));
+      return { text, start, end };
+    }
+
+    function pushHistory(val, clearRedo = true, coalesce = false) {
+      const snap = snapshotCursor(val);
+      const now = Date.now();
+      const top = historyStack[historyStack.length - 1];
+      if (!top || top.text !== snap.text) {
+        if (coalesce && historyStack.length > 1 && (now - lastHistoryTime) < 900) {
+          historyStack[historyStack.length - 1] = snap;
+        } else {
+          historyStack.push(snap);
+          if (historyStack.length > 120) historyStack.shift();
+        }
+        lastHistoryTime = now;
         if (clearRedo) redoStack = [];
+      } else {
+        top.start = snap.start;
+        top.end = snap.end;
       }
       syncHistoryButtons();
     }
@@ -667,6 +790,103 @@
       if (lbl) lbl.textContent = `${count}/${limit}`;
     }
 
+    function countEmojis(text) {
+      try {
+        if (typeof Intl !== 'undefined' && Intl.Segmenter) {
+          const seg = new Intl.Segmenter(undefined, { granularity: 'grapheme' });
+          let count = 0;
+          for (const part of seg.segment(text)) {
+            if (/\p{Extended_Pictographic}/u.test(part.segment)) count++;
+          }
+          return count;
+        }
+      } catch (e) {}
+      const matches = text.match(/\p{Extended_Pictographic}/gu);
+      return matches ? matches.length : 0;
+    }
+
+    function estimateSyllables(word) {
+      const w = word.toLowerCase().replace(/[^a-z]/g, '');
+      if (w.length <= 3) return 1;
+      const m = w.replace(/(?:[^laeiouy]es|ed|[^laeiouy]e)$/, '').replace(/^y/, '').match(/[aeiouy]{1,2}/g);
+      return Math.max(1, m ? m.length : 1);
+    }
+
+    function buildFindRegex() {
+      const findVal = document.getElementById('findInput').value;
+      if (!findVal) { cachedRxKey = ''; cachedRx = null; return null; }
+      if (findVal.length > 500) return null;
+      const ci = document.getElementById('caseInsensitiveFind').checked;
+      const isRx = document.getElementById('regexFind').checked;
+      const key = `${isRx ? 'R' : 'L'}|${ci ? 'i' : ''}|${findVal}`;
+      if (key === cachedRxKey) return cachedRx;
+      const pattern = isRx ? findVal : findVal.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      try {
+        cachedRx = new RegExp(pattern, ci ? 'gi' : 'g');
+        cachedRxKey = key;
+        return cachedRx;
+      } catch (e) {
+        cachedRxKey = key;
+        cachedRx = 'INVALID';
+        return 'INVALID';
+      }
+    }
+
+    window.updateFindCounter = function() {
+      const badge = document.getElementById('findMatchBadge');
+      if (!badge) return;
+      const findVal = document.getElementById('findInput').value;
+      if (!findVal) { badge.textContent = '0 matches'; lastMatchCursor = 0; return; }
+      const rx = buildFindRegex();
+      if (rx === 'INVALID') { badge.textContent = 'Invalid regex'; return; }
+      if (!rx) { badge.textContent = 'Too long'; return; }
+      rx.lastIndex = 0;
+      const text = normalizeText(input.value);
+      let count = 0, m;
+      while ((m = rx.exec(text)) !== null) {
+        count++;
+        if (m[0].length === 0) rx.lastIndex++;
+        if (count > 50000) break;
+      }
+      badge.textContent = `${count} match${count === 1 ? '' : 'es'}`;
+    };
+
+    window.findNextMatch = function() {
+      const rx = buildFindRegex();
+      if (!rx || rx === 'INVALID') return showToast('Enter a valid search query first.', 'warning');
+      const text = normalizeText(input.value);
+      if (!text) return;
+      rx.lastIndex = Math.max(lastMatchCursor, input.selectionEnd ?? 0);
+      let m = rx.exec(text);
+      if (!m) { rx.lastIndex = 0; m = rx.exec(text); }
+      if (!m) return showToast('No match found.', 'warning');
+      const start = m.index;
+      const end = start + Math.max(1, m[0].length);
+      input.focus();
+      input.setSelectionRange(start, Math.min(text.length, end));
+      lastMatchCursor = end;
+      showToast(`Match at ${start}`);
+    };
+
+    function computeAudit(text, wordsArr, parasList) {
+      const issues = [];
+      for (let i = 1; i < wordsArr.length; i++) {
+        const a = wordsArr[i - 1].toLowerCase().replace(/[^\p{L}]/gu, '');
+        const b = wordsArr[i].toLowerCase().replace(/[^\p{L}]/gu, '');
+        if (a && a === b) { issues.push(`Repeated word: "${wordsArr[i]}"`); break; }
+      }
+      if (/\u00A0/.test(text)) issues.push('Contains non-breaking spaces (NBSP)');
+      const seenPara = new Set();
+      for (const p of parasList) {
+        const norm = p.trim().toLowerCase().replace(/\s+/g, ' ');
+        if (norm.length > 35 && seenPara.has(norm)) { issues.push('Duplicate paragraph detected'); break; }
+        seenPara.add(norm);
+      }
+      const longLines = text.split('\n').filter(l => l.length > 120).length;
+      if (longLines > 0) issues.push(`${longLines} line(s) over 120 chars`);
+      return issues;
+    }
+
     function updateStatsNow() {
       const text = normalizeText(input.value);
       const trimmed = text.trim();
@@ -675,18 +895,27 @@
       const bytes = encoder.encode(text).length;
       const wordsArr = trimmed ? trimmed.split(/\s+/) : [];
       const words = wordsArr.length;
-      const paras = trimmed ? text.split(/\n{2,}/).filter(p => p.trim().length > 0).length : 0;
+      const parasList = trimmed ? text.split(/\n{2,}/).filter(p => p.trim().length > 0) : [];
+      const paras = parasList.length;
       const lines = chars === 0 ? 0 : text.split('\n').length;
       const sentences = trimmed ? (trimmed.match(/[^.!?]+[.!?]+(?=\s|$)|[^.!?]+$/g) || []).length : 0;
 
       const wpm = Math.max(100, Number(document.getElementById('wpmSelect').value) || 200);
-      const readTime = words === 0 ? '0 min' : (words < 50 ? '< 1 min' : `${Math.ceil(words / wpm)} min`);
-      const speakTime = words === 0 ? '0 min' : (words < 35 ? '< 1 min' : `${Math.ceil(words / 130)} min`);
+      const readSecs = Math.round((words / wpm) * 60);
+      const speakSecs = Math.round((words / 130) * 60);
+      const readTime = words === 0 ? '0 min' : (readSecs < 60 ? `${readSecs}s` : `${Math.ceil(words / wpm)} min`);
+      const speakTime = words === 0 ? '0 min' : (speakSecs < 60 ? `${speakSecs}s` : `${Math.ceil(words / 130)} min`);
 
       const lettersOnly = wordsArr.map(w => w.replace(/[^\p{L}\p{N}]/gu, '')).filter(Boolean);
       const unique = new Set(lettersOnly.map(w => w.toLowerCase())).size;
       const avgWord = lettersOnly.length ? (lettersOnly.reduce((a, b) => a + b.length, 0) / lettersOnly.length).toFixed(1) : '0';
       const longest = lettersOnly.reduce((best, cur) => cur.length > best.length ? cur : best, '');
+
+      const syllables = lettersOnly.slice(0, 2000).reduce((acc, w) => acc + estimateSyllables(w), 0);
+      const fkGrade = (words > 5 && sentences > 0)
+        ? Math.max(1, Math.min(18, Math.round(0.39 * (words / sentences) + 11.8 * (syllables / Math.min(words, 2000)) - 15.59)))
+        : 0;
+      const grade = fkGrade ? `G${fkGrade}` : '-';
 
       const avgSentLen = sentences > 0 ? words / sentences : 0;
       const readability = words === 0 ? '-' : (avgSentLen <= 14 ? 'Crisp' : (avgSentLen <= 22 ? 'Editorial' : 'Dense'));
@@ -696,9 +925,16 @@
       const capsAlert = document.getElementById('capsAlert');
       if (capsAlert) capsAlert.style.display = (alphaChars > 20 && upperAlpha / alphaChars > 0.65) ? 'inline-block' : 'none';
 
-      const emojiMatches = text.match(/\p{Extended_Pictographic}/gu);
-      const emojis = emojiMatches ? emojiMatches.length : 0;
-      detectedLinks = Array.from(new Set(text.match(/(https?:\/\/\S+|[^\s@]+@[^\s@]+\.[^\s@]+)/gi) || []));
+      auditIssues = computeAudit(text, wordsArr, parasList);
+      const auditAlert = document.getElementById('auditAlert');
+      if (auditAlert) {
+        auditAlert.style.display = auditIssues.length ? 'inline-block' : 'none';
+        auditAlert.textContent = `🩺 ${auditIssues.length} Audit Note${auditIssues.length === 1 ? '' : 's'}`;
+      }
+
+      const emojis = countEmojis(text);
+      const rawEntities = text.match(/(https?:\/\/[^\s<>"']+|[^\s@<>"']+@[^\s@<>"']+\.[^\s@<>"']+|(?:\+?\d{1,3}[\s.-]?)?(?:\(?\d{3}\)?[\s.-]?)\d{3}[\s.-]?\d{4}|#[\p{L}\p{N}_]{2,})/giu) || [];
+      detectedLinks = Array.from(new Set(rawEntities.map(u => u.replace(/[),.;:!?]+$/g, ''))));
 
       const freq = new Map();
       for (const w of lettersOnly) {
@@ -706,9 +942,12 @@
         if (lw.length < 3 || STOPWORDS.has(lw)) continue;
         freq.set(lw, (freq.get(lw) || 0) + 1);
       }
-      const topKeywords = Array.from(freq.entries()).sort((a, b) => b[1] - a[1]).slice(0, 4).map(([k, v]) => `${k} (${v})`);
+      const topKeywords = Array.from(freq.entries())
+        .sort((a, b) => b[1] - a[1])
+        .slice(0, 4)
+        .map(([k, v]) => `${k} (${v}${words ? ` • ${Math.round((v / words) * 100)}%` : ''})`);
 
-      lastStats = { words, unique, chars, noSpace, bytes, sentences, paras, lines, readTime, speakTime, avgWord, longest: longest || '-', readability, emojis, links: detectedLinks.length, topKeywords };
+      lastStats = { words, unique, chars, noSpace, bytes, sentences, paras, lines, readTime, speakTime, grade, avgWord, longest: longest || '-', readability, emojis, links: detectedLinks.length, topKeywords };
 
       document.getElementById('wordCount').textContent = String(words);
       document.getElementById('uniqueCount').textContent = String(unique);
@@ -721,6 +960,7 @@
       document.getElementById('readingTime').textContent = readTime;
       document.getElementById('speakingTime').textContent = speakTime;
       document.getElementById('readabilityLabel').textContent = readability;
+      document.getElementById('gradeLabel').textContent = grade;
       document.getElementById('avgWordLen').textContent = String(avgWord);
       document.getElementById('longestWord').textContent = longest ? longest.slice(0, 14) : '-';
       document.getElementById('emojiCount').textContent = String(emojis);
@@ -731,15 +971,16 @@
       setLimitBar('barMeta', 'limMeta', chars, 160);
       setLimitBar('barTweet', 'limTweet', chars, 280);
       setLimitBar('barLi', 'limLi', chars, 210);
-      isDirtyLarge = chars > 2000;
+      statsDirty = false;
       renderLinksDrawer();
+      updateFindCounter();
     }
 
     function renderLinksDrawer() {
       const ul = document.getElementById('linksList');
       if (!ul) return;
       if (!detectedLinks.length) {
-        ul.innerHTML = '<li>No URLs or emails found in text.</li>';
+        ul.innerHTML = '<li>No URLs, emails, phone numbers, or hashtags found.</li>';
         return;
       }
       const frag = document.createDocumentFragment();
@@ -751,23 +992,67 @@
       ul.replaceChildren(frag);
     }
 
+    window.showAuditReport = function() {
+      ensureStatsFresh();
+      const drawer = document.getElementById('linksDrawer');
+      const title = document.getElementById('drawerTitle');
+      const ul = document.getElementById('linksList');
+      if (title) title.textContent = 'Draft Quality & Audit Report';
+      const items = auditIssues.length ? auditIssues : ['No major repetitions, NBSP, duplicate paragraphs, or >120-char lines found.'];
+      const frag = document.createDocumentFragment();
+      items.forEach(msg => { const li = document.createElement('li'); li.textContent = msg; frag.appendChild(li); });
+      ul.replaceChildren(frag);
+      drawer.classList.add('open');
+      showToast(`${auditIssues.length} audit note(s)`);
+    };
+
+    function ensureStatsFresh() { if (statsDirty) updateStatsNow(); }
     function updateStats() {
+      statsDirty = true;
       if (rafId) cancelAnimationFrame(rafId);
       rafId = requestAnimationFrame(updateStatsNow);
     }
 
+    function persistDraft(clean) {
+      if (safeStorageSet(DRAFT_KEY, clean)) {
+        isDirty = false;
+        document.getElementById('draftStatus').textContent = 'Saved';
+      }
+    }
+
     window.switchTab = function(panelId, btn) {
-      document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b === btn));
+      document.querySelectorAll('.tab-btn').forEach(b => {
+        const active = b === btn;
+        b.classList.toggle('active', active);
+        b.setAttribute('aria-selected', String(active));
+      });
       document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === panelId));
     };
 
+    const tabList = document.getElementById('mainTabList');
+    if (tabList) {
+      tabList.addEventListener('keydown', (e) => {
+        if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+        const tabs = Array.from(tabList.querySelectorAll('.tab-btn'));
+        const idx = tabs.indexOf(document.activeElement);
+        if (idx === -1) return;
+        e.preventDefault();
+        const nextIdx = (idx + (e.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length;
+        tabs[nextIdx].focus();
+        tabs[nextIdx].click();
+      });
+    }
+
     window.toggleLinksDrawer = function() {
+      const title = document.getElementById('drawerTitle');
+      if (title) title.textContent = 'Detected URLs, Emails, Phones & Hashtags';
+      renderLinksDrawer();
       document.getElementById('linksDrawer').classList.toggle('open');
     };
-
     window.copyDetectedLinks = function() {
-      if (!detectedLinks.length) return showToast('No links to copy.', 'warning');
-      copyValue(detectedLinks.join('\n'), 'Links copied!');
+      const items = Array.from(document.querySelectorAll('#linksList li')).map(li => li.textContent).filter(Boolean);
+      if (!items.length || items[0].startsWith('No URLs')) return showToast('No items to copy.', 'warning');
+      copyValue(items.join('\n'), 'Extracted items copied!');
     };
 
     window.copyEmbedSnippet = function() {
@@ -778,12 +1063,14 @@
     window.scheduleStats = function() { updateStats(); };
 
     window.scheduleInput = function() {
+      isDirty = true;
+      statsDirty = true;
+      document.getElementById('draftStatus').textContent = 'Editing...';
       clearTimeout(inputTimer);
       inputTimer = setTimeout(() => {
         const clean = normalizeText(input.value);
-        pushHistory(clean, true);
-        safeStorageSet(DRAFT_KEY, clean);
-        document.getElementById('draftStatus').textContent = 'Saved';
+        pushHistory(clean, true, true);
+        persistDraft(clean);
         updateStats();
       }, 150);
     };
@@ -792,12 +1079,53 @@
       return normalizeText(str).replace(/[^\p{L}\p{N}]+/gu, ' ').trim().split(/\s+/).filter(Boolean);
     }
 
+    function utf8ToBase64(str) {
+      const bytes = encoder.encode(str);
+      let bin = '';
+      for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+      return btoa(bin);
+    }
+
+    function base64ToUtf8(b64) {
+      const clean = b64.trim().replace(/-/g, '+').replace(/_/g, '/');
+      const bin = atob(clean);
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return decoder.decode(bytes);
+    }
+
     function transformChunk(current, type) {
       switch (type) {
         case 'uppercase': return current.toUpperCase();
         case 'lowercase': return current.toLowerCase();
-        case 'titlecase': return current.toLowerCase().replace(/(^|[\s\-"'([{])([\p{L}])/gu, (m, p, c) => p + c.toUpperCase());
-        case 'sentencecase': return current.toLowerCase().replace(/(^\s*|[.!?]+\s+)([\p{L}])/gu, (m, p, c) => p + c.toUpperCase());
+        case 'capitalize': return current.replace(/[\p{L}\p{N}'’-]+/gu, (token) => {
+          const upper = token.toUpperCase();
+          if (ACRONYMS.has(upper)) return upper;
+          return token.charAt(0).toUpperCase() + token.slice(1).toLowerCase();
+        });
+        case 'titlecase': {
+          let wordIdx = 0;
+          return current.replace(/[\p{L}\p{N}'’-]+/gu, (token) => {
+            const upper = token.toUpperCase();
+            const lower = token.toLowerCase();
+            const isFirst = wordIdx === 0;
+            wordIdx++;
+            if (ACRONYMS.has(upper)) return upper;
+            if (!isFirst && MINOR_WORDS.has(lower)) return lower;
+            return token.charAt(0).toUpperCase() + token.slice(1).toLowerCase();
+          });
+        }
+        case 'sentencecase': {
+          const lowered = current.toLowerCase();
+          return lowered.replace(/(^\s*|([.!?]+)\s+)([\p{L}])/gu, (m, fullPrefix, punct, ch, offset) => {
+            if (punct === '.') {
+              const before = lowered.slice(Math.max(0, offset - 8), offset - 1).match(/[\p{L}.]+$/u);
+              if (before && ABBREVS.has(before[0])) return m;
+            }
+            return fullPrefix + ch.toUpperCase();
+          });
+        }
+        case 'inversecase': return Array.from(current).map(ch => ch === ch.toUpperCase() ? ch.toLowerCase() : ch.toUpperCase()).join('');
         case 'alternatecase': {
           let idx = 0;
           return Array.from(current).map(ch => {
@@ -807,21 +1135,53 @@
             return out;
           }).join('');
         }
-        case 'slugcase': return current.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^\p{L}\p{N}\s-]/gu, '').trim().replace(/[\s_-]+/g, '-').replace(/^-+|-+$/g, '');
+        case 'slugcase':
+        case 'kebabcase': return current.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^\p{L}\p{N}\s-]/gu, '').trim().replace(/[\s_-]+/g, '-').replace(/^-+|-+$/g, '');
         case 'camelcase': { const w = toWords(current); return w.map((x, i) => i === 0 ? x.toLowerCase() : x.charAt(0).toUpperCase() + x.slice(1).toLowerCase()).join(''); }
         case 'pascalcase': return toWords(current).map(x => x.charAt(0).toUpperCase() + x.slice(1).toLowerCase()).join('');
         case 'snakecase': return toWords(current).map(x => x.toLowerCase()).join('_');
+        case 'constantcase': return toWords(current).map(x => x.toUpperCase()).join('_');
+        case 'dotcase': return toWords(current).map(x => x.toLowerCase()).join('.');
+        case 'pathcase': return toWords(current).map(x => x.toLowerCase()).join('/');
+        case 'urlencode': return encodeURIComponent(current);
+        case 'urldecode': return decodeURIComponent(current);
+        case 'escapehtml': return current.replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+        case 'unescapehtml': return current.replace(/&amp;|&lt;|&gt;|&quot;|&#39;/g, c => ({ '&amp;':'&','&lt;':'<','&gt;':'>','&quot;':'"','&#39;':"'" }[c]));
+        case 'jsonformat': return JSON.stringify(JSON.parse(current), null, 2);
+        case 'jsonminify': return JSON.stringify(JSON.parse(current));
         case 'cleanspaces': return current.replace(/[ \t]+/g, ' ').replace(/\n{3,}/g, '\n\n').trim();
         case 'stripempty': return current.split('\n').filter(l => l.trim().length > 0).join('\n');
         case 'striphtml': return current.replace(/<[^>]*>/g, '');
         case 'quotes': return current.replace(/[“”]/g, '"').replace(/[‘’]/g, "'");
+        case 'smartquotes': return current
+          .replace(/(^|[\s(\[{])"/g, '$1“').replace(/"/g, '”')
+          .replace(/(^|[\s(\[{])'(?=\p{L})/gu, '$1‘').replace(/'/g, '’');
+        case 'reversetext': return Array.from(current).reverse().join('');
+        case 'b64encode': return utf8ToBase64(current);
+        case 'b64decode': return base64ToUtf8(current);
+        case 'b64url': return utf8ToBase64(current).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
         case 'sortlines': return current.split('\n').sort((a, b) => a.localeCompare(b)).join('\n');
+        case 'sortlinesdesc': return current.split('\n').sort((a, b) => b.localeCompare(a)).join('\n');
+        case 'naturalsort': return current.split('\n').sort((a, b) => naturalCollator.compare(a, b)).join('\n');
         case 'dedupelines': {
           const seen = new Set();
           return current.split('\n').filter(line => { const k = line.trim(); if (seen.has(k)) return false; seen.add(k); return true; }).join('\n');
         }
+        case 'dedupeparas': {
+          const seen = new Set();
+          return current.split(/\n{2,}/).filter(p => { const k = p.trim().toLowerCase().replace(/\s+/g, ' '); if (seen.has(k)) return false; seen.add(k); return true; }).join('\n\n');
+        }
         case 'trimlines': return current.split('\n').map(line => line.trim()).join('\n');
         case 'numberlines': return current.split('\n').map((line, i) => `${i + 1}. ${line}`).join('\n');
+        case 'numbernonempty': {
+          let n = 0;
+          return current.split('\n').map(line => line.trim() ? `${++n}. ${line}` : line).join('\n');
+        }
+        case 'stripnumbers': return current.split('\n').map(line => line.replace(/^\s*\d+[\.\)\-:]\s+/, '')).join('\n');
+        case 'csvtotab': return current.split('\n').map(line => line.split(',').map(c => c.trim()).join('\t')).join('\n');
+        case 'redactpii': return current
+          .replace(/[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/g, '[REDACTED_EMAIL]')
+          .replace(/(?:\+?\d{1,3}[\s.-]?)?(?:\(?\d{3}\)?[\s.-]?)\d{3}[\s.-]?\d{4}/g, '[REDACTED_PHONE]');
         case 'reverselines': return current.split('\n').reverse().join('\n');
         case 'shufflelines': {
           const arr = current.split('\n');
@@ -832,16 +1192,29 @@
       }
     }
 
+    function getTargetSlice(current) {
+      const s = input.selectionStart ?? 0, e = input.selectionEnd ?? 0;
+      if (selectionOnly && e > s) return { start: s, end: e, slice: current.slice(s, e), partial: true };
+      return { start: 0, end: current.length, slice: current, partial: false };
+    }
+
     window.applyTransform = function(type) {
       const current = normalizeText(input.value);
       if (!current.trim()) return showToast('Please enter some text first!', 'warning');
+      const target = getTargetSlice(current);
+      let transformed;
+      try {
+        transformed = transformChunk(target.slice, type);
+      } catch (err) {
+        const msg = type === 'b64decode' ? 'Invalid Base64 input!' : (type.startsWith('json') ? 'Invalid JSON input!' : 'Transform failed.');
+        return showToast(msg, 'warning');
+      }
       pushHistory(current, true);
-      const s = input.selectionStart ?? 0, e = input.selectionEnd ?? 0;
-      const next = (selectionOnly && e > s) ? (current.slice(0, s) + transformChunk(current.slice(s, e), type) + current.slice(e)) : transformChunk(current, type);
+      const next = target.partial ? (current.slice(0, target.start) + transformed + current.slice(target.end)) : transformed;
       input.value = next;
+      if (target.partial) input.setSelectionRange(target.start, target.start + transformed.length);
       pushHistory(next, true);
-      safeStorageSet(DRAFT_KEY, next);
-      document.getElementById('draftStatus').textContent = 'Saved';
+      persistDraft(next);
       updateStats();
       showToast(`Applied ${type}`);
     };
@@ -850,29 +1223,47 @@
       const pre = document.getElementById('prefixInput').value || '', suf = document.getElementById('suffixInput').value || '';
       const current = normalizeText(input.value);
       if (!current.trim()) return showToast('Enter text first.', 'warning');
+      const target = getTargetSlice(current);
       pushHistory(current, true);
-      const next = current.split('\n').map(l => `${pre}${l}${suf}`).join('\n');
-      input.value = next; pushHistory(next, true); safeStorageSet(DRAFT_KEY, next); updateStats(); showToast('Wrapped lines');
+      const wrapped = target.slice.split('\n').map(l => `${pre}${l}${suf}`).join('\n');
+      const next = target.partial ? (current.slice(0, target.start) + wrapped + current.slice(target.end)) : wrapped;
+      input.value = next;
+      if (target.partial) input.setSelectionRange(target.start, target.start + wrapped.length);
+      pushHistory(next, true); persistDraft(next); updateStats(); showToast('Wrapped lines');
     };
 
     window.replaceAllText = function() {
       const findVal = document.getElementById('findInput').value, repVal = document.getElementById('replaceInput').value;
-      const ci = document.getElementById('caseInsensitiveFind').checked;
       if (!findVal) return showToast('Enter text to find.', 'warning');
+      const rx = buildFindRegex();
+      if (rx === 'INVALID') return showToast('Invalid regular expression.', 'warning');
+      if (!rx) return showToast('Search query is too long.', 'warning');
+      rx.lastIndex = 0;
       const current = normalizeText(input.value);
-      const rx = new RegExp(findVal.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), ci ? 'gi' : 'g');
-      const matches = current.match(rx);
-      if (!matches || !matches.length) return showToast('No matches found.', 'warning');
+      const target = getTargetSlice(current);
+      let matchCount = 0;
+      const replaced = target.slice.replace(rx, (...args) => {
+        matchCount++;
+        if (document.getElementById('regexFind').checked) {
+          return repVal.replace(/\$(\d+|&)/g, (_, g) => (g === '&' ? args[0] : (args[Number(g)] ?? '')));
+        }
+        return repVal;
+      });
+      if (!matchCount) return showToast('No matches found.', 'warning');
       pushHistory(current, true);
-      const next = current.replace(rx, repVal);
-      input.value = next; pushHistory(next, true); safeStorageSet(DRAFT_KEY, next); updateStats(); showToast(`Replaced ${matches.length} match(es)`);
+      const next = target.partial ? (current.slice(0, target.start) + replaced + current.slice(target.end)) : replaced;
+      input.value = next;
+      if (target.partial) input.setSelectionRange(target.start, target.start + replaced.length);
+      pushHistory(next, true); persistDraft(next); updateStats(); showToast(`Replaced ${matchCount} match(es)`);
     };
 
     window.undo = function() {
       if (historyStack.length > 1) {
         redoStack.push(historyStack.pop());
         const prev = historyStack[historyStack.length - 1];
-        input.value = prev; safeStorageSet(DRAFT_KEY, prev); updateStats(); syncHistoryButtons(); showToast('Action undone');
+        input.value = prev.text;
+        input.setSelectionRange(prev.start, prev.end);
+        persistDraft(prev.text); updateStats(); syncHistoryButtons(); showToast(`Undo (${historyStack.length - 1} left)`);
       }
     };
 
@@ -880,40 +1271,51 @@
       if (redoStack.length > 0) {
         const next = redoStack.pop();
         historyStack.push(next);
-        input.value = next; safeStorageSet(DRAFT_KEY, next); updateStats(); syncHistoryButtons(); showToast('Action redone');
+        input.value = next.text;
+        input.setSelectionRange(next.start, next.end);
+        persistDraft(next.text); updateStats(); syncHistoryButtons(); showToast('Action redone');
       }
     };
 
-    window.pasteText = async function() {
+    async function pasteFromClipboard(plainOnly) {
       if (!navigator.clipboard || !navigator.clipboard.readText) return showToast('Use Ctrl+V to paste.', 'warning');
       try {
-        const clipText = normalizeText(await navigator.clipboard.readText());
+        const raw = await navigator.clipboard.readText();
+        const clipText = plainOnly ? normalizeText(raw).replace(/\s+/g, ' ').trim() : normalizeText(raw);
         if (!clipText) return showToast('Clipboard is empty!', 'warning');
         pushHistory(normalizeText(input.value), true);
         const start = input.selectionStart ?? input.value.length, end = input.selectionEnd ?? input.value.length;
         const next = input.value.slice(0, start) + clipText + input.value.slice(end);
-        input.value = next; pushHistory(next, true); safeStorageSet(DRAFT_KEY, next); updateStats(); showToast('Text pasted!');
+        input.value = next;
+        input.setSelectionRange(start + clipText.length, start + clipText.length);
+        pushHistory(next, true); persistDraft(next); updateStats(); showToast(plainOnly ? 'Plain text pasted!' : 'Text pasted!');
       } catch (err) { showToast('Permission denied. Use Ctrl+V instead!', 'warning'); }
-    };
+    }
+
+    window.pasteText = function() { pasteFromClipboard(false); };
 
     window.clearText = function() {
       if (!input.value) return showToast('Workspace is already empty!', 'warning');
       pushHistory(normalizeText(input.value), true);
-      input.value = ''; pushHistory('', true); safeStorageSet(DRAFT_KEY, ''); updateStats(); showToast('Text cleared (Undo available)');
+      input.value = ''; pushHistory('', true); persistDraft(''); updateStats(); showToast('Text cleared (Undo available)');
     };
 
-    window.clearSavedDraft = function() { safeStorageDel(DRAFT_KEY); document.getElementById('draftStatus').textContent = 'Cleared'; showToast('Saved draft removed'); };
+    window.clearSavedDraft = function() { safeStorageDel(DRAFT_KEY); isDirty = false; document.getElementById('draftStatus').textContent = 'Cleared'; showToast('Saved draft removed'); };
 
-    function safeFilename(name) { return String(name || 'panchaltools-text').trim().replace(/[^a-zA-Z0-9._-]/g, '_') || 'panchaltools-text'; }
+    function safeFilename(name) {
+      let clean = String(name || 'panchaltools-text').trim().replace(/[^a-zA-Z0-9._-]/g, '_') || 'panchaltools-text';
+      if (RESERVED_NAMES.has(clean.toUpperCase())) clean = `file_${clean}`;
+      return clean;
+    }
 
     window.downloadText = function(fmt) {
       const text = normalizeText(input.value);
       if (!text.trim()) return showToast('No text available to download!', 'warning');
-      updateStatsNow();
+      ensureStatsFresh();
       const base = safeFilename(document.getElementById('exportNameInput').value);
       let payload = text, mime = 'text/plain;charset=utf-8', ext = 'txt';
-      if (fmt === 'md') { payload = `# PanchalTools Export\n\n- Words: ${lastStats.words}\n- Characters: ${lastStats.chars}\n- Readability: ${lastStats.readability}\n- Reading Time: ${lastStats.readTime}\n\n---\n\n${text}\n`; ext = 'md'; }
-      else if (fmt === 'json') { payload = JSON.stringify({ tool: 'PanchalTools Case Converter Pro Studio', version: BUILD_VERSION, exportedAt: new Date().toISOString(), stats: lastStats, text }, null, 2); mime = 'application/json;charset=utf-8'; ext = 'json'; }
+      if (fmt === 'md') { payload = `# PanchalTools Export\n\n- Words: ${lastStats.words}\n- Characters: ${lastStats.chars}\n- Grade: ${lastStats.grade}\n- Readability: ${lastStats.readability}\n- Reading Time: ${lastStats.readTime}\n\n---\n\n${text}\n`; ext = 'md'; }
+      else if (fmt === 'json') { payload = JSON.stringify({ tool: 'PanchalTools Case Converter Pro Studio', version: BUILD_VERSION, exportedAt: new Date().toISOString(), stats: lastStats, audit: auditIssues, text }, null, 2); mime = 'application/json;charset=utf-8'; ext = 'json'; }
       const blob = new Blob([payload], { type: mime });
       const url = URL.createObjectURL(blob);
       const link = document.createElement('a');
@@ -924,8 +1326,16 @@
     };
 
     async function copyValue(val, label) {
-      try { await navigator.clipboard.writeText(val); }
-      catch (err) {
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await Promise.race([
+            navigator.clipboard.writeText(val),
+            new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), 1500))
+          ]);
+        } else {
+          throw new Error('fallback');
+        }
+      } catch (err) {
         const ta = document.createElement('textarea'); ta.value = val; ta.style.position = 'fixed'; ta.style.opacity = '0';
         document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta);
       }
@@ -933,68 +1343,161 @@
     }
 
     window.copyText = function() { if (!input.value.trim()) return showToast('Workspace is empty!', 'warning'); copyValue(input.value, 'Copied to clipboard!'); };
-    window.copyStatsSummary = function() { updateStatsNow(); const s = lastStats; copyValue(`${s.words} words (${s.unique} unique) • ${s.chars} chars • ${s.readability} • ${s.readTime} read / ${s.speakTime} speak`, 'Stats copied!'); };
+    window.copyStatsSummary = function() { ensureStatsFresh(); const s = lastStats; copyValue(`${s.words} words (${s.unique} unique) • ${s.chars} chars • ${s.grade} • ${s.readability} • ${s.readTime} read / ${s.speakTime} speak`, 'Stats copied!'); };
     window.copyMarkdownQuote = function() { const t = normalizeText(input.value).trim(); if (!t) return showToast('Workspace is empty!', 'warning'); copyValue(t.split('\n').map(l => `> ${l}`).join('\n'), 'Markdown quote copied!'); };
+
+    window.preparePrintAndPrint = function() {
+      ensureStatsFresh();
+      const s = lastStats;
+      const hdr = document.getElementById('printHeader');
+      if (hdr) hdr.textContent = `PanchalTools v${BUILD_VERSION} • ${s.words} words • ${s.chars} chars • ${s.grade} (${s.readability}) • ${new Date().toLocaleString()}`;
+      window.print();
+    };
 
     window.speakText = function() {
       if (!('speechSynthesis' in window)) return showToast('Speech synthesis not supported.', 'warning');
       const t = normalizeText(input.value).trim(); if (!t) return showToast('Enter text to listen.', 'warning');
-      window.speechSynthesis.cancel(); window.speechSynthesis.speak(new SpeechSynthesisUtterance(t.slice(0, 4000))); showToast('Playing audio');
+      try {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(t.slice(0, 4000));
+        window.speechSynthesis.speak(utter);
+        showToast(t.length > 4000 ? 'Playing first 4,000 chars' : 'Playing audio');
+      } catch (e) { showToast('Audio playback failed.', 'warning'); }
+    };
+
+    window.stopSpeech = function() {
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+        showToast('Audio stopped');
+      }
     };
 
     window.toggleVoiceInput = function() {
       const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
       if (!SR) return showToast('Voice dictation not supported here.', 'warning');
       if (recognition) { recognition.stop(); recognition = null; return; }
-      recognition = new SR(); recognition.interimResults = false;
-      recognition.onresult = (ev) => {
-        const spoken = ev.results[0][0].transcript || '';
-        pushHistory(normalizeText(input.value), true);
-        input.value = (input.value ? input.value + ' ' : '') + spoken;
-        pushHistory(normalizeText(input.value), true); safeStorageSet(DRAFT_KEY, input.value); updateStats(); showToast('Dictation added');
-      };
-      recognition.onend = () => { recognition = null; }; recognition.start(); showToast('Listening...');
+      try {
+        recognition = new SR();
+        recognition.interimResults = false;
+        recognition.lang = document.documentElement.lang || 'en-US';
+        recognition.onresult = (ev) => {
+          const spoken = ev.results[0][0].transcript || '';
+          pushHistory(normalizeText(input.value), true);
+          const start = input.selectionStart ?? input.value.length;
+          const end = input.selectionEnd ?? start;
+          const spacer = (start > 0 && !/\s$/.test(input.value.slice(0, start))) ? ' ' : '';
+          const next = input.value.slice(0, start) + spacer + spoken + input.value.slice(end);
+          input.value = next;
+          input.setSelectionRange(start + spacer.length + spoken.length, start + spacer.length + spoken.length);
+          pushHistory(next, true); persistDraft(next); updateStats(); showToast('Dictation added');
+        };
+        recognition.onerror = () => { recognition = null; showToast('Dictation interrupted.', 'warning'); };
+        recognition.onend = () => { recognition = null; };
+        recognition.start();
+        showToast('Listening...');
+      } catch (e) { recognition = null; showToast('Microphone unavailable.', 'warning'); }
     };
 
     window.loadSampleText = function() {
-      const sample = 'PanchalTools Case Converter Pro Studio helps writers, coders, and editors clean drafts fast.\n\nTry UPPERCASE, camelCase, Dedupe Lines, or export JSON with zero backend!';
-      pushHistory(normalizeText(input.value), true); input.value = sample; pushHistory(sample, true); safeStorageSet(DRAFT_KEY, sample); updateStats(); showToast('Sample loaded');
+      const sample = 'PanchalTools Case Converter Pro Studio helps writers, coders, and editors clean drafts fast.\n\nTry Title Case for API & SEO docs, CONSTANT_CASE, Natural Sort (Item 2, Item 10), JSON Pretty, or export JSON at https://panchaltools.com!';
+      pushHistory(normalizeText(input.value), true); input.value = sample; pushHistory(sample, true); persistDraft(sample); updateStats(); showToast('Sample loaded');
     };
 
     window.toggleSelectionMode = function() { selectionOnly = !selectionOnly; const b = document.getElementById('selModeBtn'); b.textContent = selectionOnly ? '✂️ Sel-Only: ON' : '✂️ Sel-Only: OFF'; b.setAttribute('aria-pressed', String(selectionOnly)); b.classList.toggle('active-toggle', selectionOnly); };
     window.toggleWrap = function() { const nw = input.classList.toggle('nowrap'); const b = document.getElementById('wrapBtn'); b.textContent = nw ? '↵ Wrap: OFF' : '↵ Wrap: ON'; b.setAttribute('aria-pressed', String(!nw)); };
     window.toggleMono = function() { const m = input.classList.toggle('mono'); const b = document.getElementById('monoBtn'); b.setAttribute('aria-pressed', String(m)); b.classList.toggle('active-toggle', m); };
+    window.toggleSpellcheck = function() {
+      const next = !input.spellcheck;
+      input.spellcheck = next;
+      const b = document.getElementById('spellBtn');
+      b.textContent = next ? '✓ Spell: ON' : '✕ Spell: OFF';
+      b.setAttribute('aria-pressed', String(next));
+      b.classList.toggle('active-toggle', next);
+    };
     window.adjustFontSize = function(d) { fontPx = Math.max(12, Math.min(26, fontPx + d)); input.style.fontSize = fontPx + 'px'; showToast(`Font: ${fontPx}px`); };
     window.toggleZenMode = function() { const z = document.body.classList.toggle('zen-mode'); input.classList.toggle('tall', z); const b = document.getElementById('zenBtn'); b.setAttribute('aria-pressed', String(z)); b.classList.toggle('active-toggle', z); };
-    window.toggleTheme = function() { const l = document.body.classList.toggle('light-mode'); const b = document.getElementById('themeBtn'); b.textContent = l ? '🌙 Dark' : '☀️ Light'; b.setAttribute('aria-pressed', String(l)); safeStorageSet(THEME_KEY, l ? 'light' : 'dark'); };
+    window.toggleTheme = function() {
+      const l = document.body.classList.toggle('light-mode');
+      const b = document.getElementById('themeBtn');
+      b.textContent = l ? '🌙 Dark' : '☀️ Light';
+      b.setAttribute('aria-pressed', String(l));
+      safeStorageSet(THEME_KEY, l ? 'light' : 'dark');
+      const metaTheme = document.querySelector('meta[name="theme-color"]');
+      if (metaTheme) metaTheme.setAttribute('content', l ? '#f1f5f9' : '#0b0f17');
+    };
 
     function loadTxtFile(file) {
       if (!file) return;
       if (file.size > MAX_FILE_BYTES) return showToast('File exceeds 10MB limit.', 'warning');
+      showToast(`Reading ${file.name}...`);
       const reader = new FileReader();
-      reader.onload = () => { const c = normalizeText(reader.result); pushHistory(normalizeText(input.value), true); input.value = c; pushHistory(c, true); safeStorageSet(DRAFT_KEY, c); updateStats(); showToast(`Loaded ${file.name}`); };
+      reader.onerror = () => showToast('Could not read file.', 'warning');
+      reader.onload = () => { const c = normalizeText(reader.result); pushHistory(normalizeText(input.value), true); input.value = c; pushHistory(c, true); persistDraft(c); updateStats(); showToast(`Loaded ${file.name}`); };
       reader.readAsText(file);
     }
 
-    txtFileInput.addEventListener('change', (e) => loadTxtFile(e.target.files && e.target.files[0]));
-    input.addEventListener('dragover', (e) => e.preventDefault());
-    input.addEventListener('drop', (e) => { const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]; if (f && (f.type.startsWith('text/') || /\.(txt|md)$/i.test(f.name))) { e.preventDefault(); loadTxtFile(f); } });
+    txtFileInput.addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      loadTxtFile(file);
+      e.target.value = '';
+    });
+    input.addEventListener('dragover', (e) => { e.preventDefault(); input.classList.add('drag-over'); });
+    input.addEventListener('dragleave', () => input.classList.remove('drag-over'));
+    input.addEventListener('drop', (e) => {
+      input.classList.remove('drag-over');
+      const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+      if (f && (f.type.startsWith('text/') || /\.(txt|md|csv|json)$/i.test(f.name))) { e.preventDefault(); loadTxtFile(f); }
+    });
+
+    window.addEventListener('storage', (e) => {
+      if (e.key === DRAFT_KEY && typeof e.newValue === 'string' && e.newValue !== input.value) {
+        input.value = e.newValue;
+        document.getElementById('draftStatus').textContent = 'Synced';
+        updateStats();
+      }
+    });
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden && isDirty) {
+        persistDraft(normalizeText(input.value));
+      }
+    });
 
     document.addEventListener('keydown', (e) => {
       const k = (e.key || '').toUpperCase();
-      if ((e.ctrlKey || e.metaKey) && e.shiftKey && k === 'C') { e.preventDefault(); copyText(); }
+      if (e.key === 'Escape') {
+        document.getElementById('linksDrawer').classList.remove('open');
+        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      } else if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') { e.preventDefault(); copyText(); }
+      else if ((e.ctrlKey || e.metaKey) && e.shiftKey && k === 'V') { e.preventDefault(); pasteFromClipboard(true); }
+      else if ((e.ctrlKey || e.metaKey) && e.shiftKey && k === 'C') { e.preventDefault(); copyText(); }
       else if ((e.ctrlKey || e.metaKey) && e.altKey && k === 'Z') { e.preventDefault(); undo(); }
       else if ((e.ctrlKey || e.metaKey) && e.altKey && k === 'Y') { e.preventDefault(); redo(); }
     });
 
-    window.addEventListener('beforeunload', (e) => { if (isDirtyLarge) { e.preventDefault(); e.returnValue = ''; } });
+    window.addEventListener('beforeunload', (e) => {
+      if (isDirty && input.value.length > 2000) { e.preventDefault(); e.returnValue = ''; }
+    });
 
     const savedTheme = safeStorageGet(THEME_KEY);
-    if (savedTheme === 'light') { document.body.classList.add('light-mode'); const b = document.getElementById('themeBtn'); b.textContent = '🌙 Dark'; b.setAttribute('aria-pressed', 'true'); }
+    if (savedTheme === 'light') {
+      document.body.classList.add('light-mode');
+      const b = document.getElementById('themeBtn');
+      b.textContent = '🌙 Dark'; b.setAttribute('aria-pressed', 'true');
+      const metaTheme = document.querySelector('meta[name="theme-color"]');
+      if (metaTheme) metaTheme.setAttribute('content', '#f1f5f9');
+    }
     const savedDraft = safeStorageGet(DRAFT_KEY);
     if (savedDraft) { input.value = savedDraft; document.getElementById('draftStatus').textContent = 'Restored'; }
-    pushHistory(normalizeText(input.value), true);
+    historyStack = [{ text: normalizeText(input.value), start: 0, end: 0 }];
+    syncHistoryButtons();
     updateStatsNow();
+
+    Object.defineProperty(window, '__PANCHAL_STUDIO__', {
+      value: Object.freeze({ version: BUILD_VERSION, getStats: () => ({ ...lastStats }), getAudit: () => [...auditIssues] }),
+      configurable: false,
+      writable: false
+    });
   })();
   </script>
 
@@ -1004,12 +1507,12 @@
       <h3>
         🔢 सम्बंधित Calculator & Utility Tools (Related Tools):
       </h3>
-      <div style="display: flex; flex-wrap: wrap; gap: 10px;">
-        <a href="age-calculator.html" style="padding: 8px 14px; background: rgba(147, 51, 234, 0.14); color: #c084fc; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600;">🎂 Age Calculator</a>
-        <a href="word-counter.html" style="padding: 8px 14px; background: rgba(147, 51, 234, 0.14); color: #c084fc; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600;">📊 Word Counter</a>
-        <a href="days-calculator.html" style="padding: 8px 14px; background: rgba(147, 51, 234, 0.14); color: #c084fc; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600;">📅 Days Calculator</a>
-        <a href="unit-converter.html" style="padding: 8px 14px; background: rgba(147, 51, 234, 0.14); color: #c084fc; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600;">⚖️ Unit Converter</a>
-        <a href="index.html" style="padding: 8px 14px; background: #9333ea; color: #ffffff; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600;">← All Tools</a>
+      <div class="related-links">
+        <a href="age-calculator.html" class="related-link">🎂 Age Calculator</a>
+        <a href="word-counter.html" class="related-link">📊 Word Counter</a>
+        <a href="days-calculator.html" class="related-link">📅 Days Calculator</a>
+        <a href="unit-converter.html" class="related-link">⚖️ Unit Converter</a>
+        <a href="index.html" class="related-link primary">← All Tools</a>
       </div>
     </div>
   </div>
