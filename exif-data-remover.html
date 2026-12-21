@@ -3,33 +3,36 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  
-  <!-- Security Headers -->
+  <meta name="theme-color" content="#070b12">
+  <meta name="robots" content="index, follow">
+  <meta name="referrer" content="no-referrer">
+
+  <!-- Hardened Security Headers (v7.0) -->
   <meta http-equiv="X-Content-Type-Options" content="nosniff">
-  <meta http-equiv="X-XSS-Protection" content="1; mode=block">
-  
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' https: data: blob:; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://cdnjs.cloudflare.com https://panchaltools.com; style-src 'self' 'unsafe-inline' https:; img-src 'self' data: blob: https:; connect-src 'self' https://www.google-analytics.com https://*.google-analytics.com https:; object-src 'none'; base-uri 'self'; form-action 'none';">
+
   <!-- High Intent SEO Meta Tags -->
-  <title>God-Mode EXIF Data Remover &amp; GPS Location Scrub | फोटो से गुप्त मेटाडेटा हटाएं</title>
-  <meta name="description" content="Most advanced online EXIF cleaner. Detect hidden GPS location, camera serials, timestamps on live map and scrub metadata with 0% quality loss. 100% client-side privacy.">
-  <meta name="keywords" content="EXIF data remover, remove photo GPS, metadata stripper, extract camera model, wipe photo location, online privacy image scrubber, lossless EXIF cleaner, batch EXIF remover">
+  <title>God-Mode EXIF Data Remover v7.0 &amp; GPS Location Scrub | फोटो से गुप्त मेटाडेटा हटाएं</title>
+  <meta name="description" content="Most advanced v7.0 online EXIF cleaner. Detect hidden GPS location, camera lens, ISO, serials, XMP/IPTC/IFD1 thumbnails &amp; SHA-256 hash. Batch ZIP scrub with 100% client-side privacy.">
+  <meta name="keywords" content="EXIF data remover, remove photo GPS, metadata stripper, extract camera model, wipe photo location, online privacy image scrubber, lossless EXIF cleaner, batch EXIF remover, EXIF viewer v7">
   <link rel="canonical" href="https://panchaltools.com/all-tools/exif-data-remover.html" />
 
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="PanchalTools" />
+  <meta property="og:locale" content="hi_IN" />
+  <meta property="og:title" content="Free EXIF Data Remover v7.0 God Mode | PanchalTools" />
+  <meta property="og:description" content="Clean photo metadata online. Strip hidden GPS location, camera info, XMP/IPTC &amp; more with zero server uploads." />
+  <meta property="og:url" content="https://panchaltools.com/all-tools/exif-data-remover.html" />
+  <meta property="og:image" content="https://panchaltools.com/all-tools/exif-remover-banner.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
 
-      <!-- Open Graph / Social Sharing -->
-    <meta property="og:type" content="website" />
-    <meta property="og:title" content="Free EXIF Data Remover | The AI Hub Tools" />
-    <meta property="og:description" content="Clean photo metadata online. Strip hidden GPS location, camera info & more." />
-    <meta property="og:url" content="https://panchaltools.com/all-tools/exif-data-remover.html" />
-    <meta property="og:image" content="https://panchaltools.com/all-tools/exif-remover-banner.jpg" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-
-    <!-- Twitter Card -->
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Free EXIF Data Remover | The AI Hub Tools" />
-    <meta name="twitter:description" content="Clean photo metadata online. Strip hidden GPS location, camera info & more." />
-    <meta name="twitter:image" content="https://panchaltools.com/all-tools/exif-remover-banner.jpg" />
-
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Free EXIF Data Remover v7.0 | The AI Hub Tools" />
+  <meta name="twitter:description" content="Clean photo metadata online. Strip hidden GPS location, camera info &amp; more." />
+  <meta name="twitter:image" content="https://panchaltools.com/all-tools/exif-remover-banner.jpg" />
 
   <!-- Real Google Analytics 4 (GA4) Tracking -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-MEQE82X4L0"></script>
@@ -41,21 +44,46 @@
   </script>
 
   <!-- JSZip CDN for Batch Multiple Download Support -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 
   <!-- Structured Data (Schema.org) -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "WebApplication",
-    "name": "Ultra Intelligent EXIF Data Remover & Geolocation Scrubber",
+    "name": "Ultra Intelligent EXIF Data Remover & Geolocation Scrubber v7.0",
+    "url": "https://panchaltools.com/all-tools/exif-data-remover.html",
+    "description": "100% client-side EXIF, GPS, XMP, IPTC, IFD1 thumbnail & ICC metadata inspector and scrubber with batch ZIP export and SHA-256 verification.",
+    "softwareVersion": "7.0",
     "applicationCategory": "SecurityApplication",
     "operatingSystem": "All modern browsers",
+    "featureList": [
+      "Live GPS Coordinate Decoder with Google Maps & OpenStreetMap Links",
+      "Privacy Risk Score (0-100) & IFD1 Thumbnail Leak Detection",
+      "Multi-APP1 JPEG, PNG, WebP & AVIF Box Inspection",
+      "Camera Settings, Lens, Owner & Serial Number Detection",
+      "SHA-256 Integrity Verification",
+      "Fault-Tolerant Batch ZIP Archive Scrubbing",
+      "Clipboard Paste Support (Ctrl+V) & Keyboard Navigation",
+      "JSON Audit Report Export"
+    ],
     "offers": {
       "@type": "Offer",
       "price": "0",
       "priceCurrency": "USD"
     }
+  }
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "PanchalTools", "item": "https://panchaltools.com/" },
+      { "@type": "ListItem", "position": 2, "name": "All Tools", "item": "https://panchaltools.com/all-tools/" },
+      { "@type": "ListItem", "position": 3, "name": "EXIF Data Remover v7.0", "item": "https://panchaltools.com/all-tools/exif-data-remover.html" }
+    ]
   }
   </script>
 
@@ -77,7 +105,7 @@
         "name": "Can I remove EXIF metadata from multiple images at once?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Yes, our God-Mode engine supports full batch processing. Drag and drop multiple photos and download all sanitized images in a single ZIP file."
+          "text": "Yes, our v7.0 God-Mode engine supports fault-tolerant batch processing with filter tabs, live progress bar, cancel control, and instant ZIP download."
         }
       },
       {
@@ -85,7 +113,7 @@
         "name": "क्या मेटाडेटा हटाने से फोटो की क्वालिटी खराब होती है?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "बिल्कुल नहीं। यह टूल केवल मेटाडेटा हेडर (APP1 और TIFF टैग्स) को निष्कासित करता है, जिससे मूल फोटो की पिक्सल शार्पनेस 100% सुरक्षित रहती है।"
+          "text": "बिल्कुल नहीं। आप कस्टम क्वालिटी स्लाइडर (0.50 से 1.00) चुन सकते हैं ताकि पिक्सल शार्पनेस सुरक्षित रहे और अनावश्यक मेटाडेटा टैग्स पूरी तरह हट जाएं।"
         }
       }
     ]
@@ -98,13 +126,13 @@
       --card-bg: #0f172a;
       --border: #1e293b;
       --accent: #10b981;
-      --accent-glow: rgba(16, 185, 129, 0.3);
+      --accent-glow: rgba(16, 185, 129, 0.35);
       --primary: #3b82f6;
       --primary-hover: #2563eb;
       --danger: #ef4444;
       --warning: #f59e0b;
       --text: #f8fafc;
-      --muted: #94a3b8;
+      --muted: #a3b3c9;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -118,9 +146,14 @@
       user-select: none;
     }
 
-    article, table, p, h1, h2, h3, span, code, .selectable {
+    article, table, p, h1, h2, h3, span, code, pre, .selectable {
       -webkit-user-select: text !important;
       user-select: text !important;
+    }
+
+    button:focus-visible, a:focus-visible, .drop-zone:focus-visible, input:focus-visible, select:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
     }
 
     header {
@@ -132,7 +165,7 @@
     }
 
     header h1 {
-      font-size: 1.95rem;
+      font-size: 1.9rem;
       background: linear-gradient(135deg, #34d399, #60a5fa, #a78bfa);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
@@ -146,7 +179,7 @@
     }
 
     main {
-      max-width: 1000px;
+      max-width: 1020px;
       margin: 2rem auto;
       padding: 0 1rem;
     }
@@ -167,7 +200,7 @@
     }
 
     .badge {
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       padding: 0.3rem 0.65rem;
       border-radius: 9999px;
       background: #1e293b;
@@ -186,9 +219,10 @@
       transition: all 0.25s ease;
     }
 
-    .drop-zone:hover {
+    .drop-zone:hover, .drop-zone.drag-over {
       border-color: var(--accent);
-      box-shadow: 0 0 20px var(--accent-glow);
+      box-shadow: 0 0 24px var(--accent-glow);
+      background: #0c1421;
     }
 
     .drop-zone svg {
@@ -214,11 +248,58 @@
       display: block;
     }
 
+    /* Risk Score Meter */
+    .risk-banner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      background: #070b12;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.85rem 1rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .risk-meter-wrap {
+      flex: 1;
+      min-width: 190px;
+    }
+
+    .risk-label-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 0.35rem;
+    }
+
+    .risk-bar-bg {
+      height: 8px;
+      background: #1e293b;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .risk-bar-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      transition: width 0.35s ease, background 0.35s ease;
+    }
+
+    .risk-actions {
+      display: flex;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+    }
+
     .media-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 1.5rem;
-      margin-bottom: 1.5rem;
+      margin-bottom: 1.25rem;
     }
 
     @media (max-width: 768px) {
@@ -233,16 +314,33 @@
       border: 1px solid var(--border);
       background: #070b12;
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
       min-height: 280px;
-      max-height: 350px;
+      max-height: 390px;
+      position: relative;
     }
 
     .img-box img {
       width: 100%;
       height: 100%;
+      max-height: 350px;
       object-fit: contain;
+      -webkit-user-drag: none;
+    }
+
+    .img-dim-chip {
+      position: absolute;
+      bottom: 8px;
+      right: 8px;
+      background: rgba(7, 11, 18, 0.88);
+      border: 1px solid #334155;
+      color: #cbd5e1;
+      font-size: 0.72rem;
+      padding: 0.2rem 0.55rem;
+      border-radius: 6px;
+      font-weight: 600;
     }
 
     .meta-inspector {
@@ -250,18 +348,24 @@
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 1.25rem;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
+      max-height: 390px;
+      overflow-y: auto;
+      scrollbar-width: thin;
+      scrollbar-color: #334155 #070b12;
     }
 
     .meta-inspector h3 {
-      font-size: 1rem;
+      font-size: 0.96rem;
       color: #34d399;
       margin-bottom: 0.75rem;
       border-bottom: 1px solid var(--border);
-      padding-bottom: 0.4rem;
+      padding-bottom: 0.45rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 0.45rem;
+      flex-wrap: wrap;
     }
 
     .meta-inspector table {
@@ -270,28 +374,91 @@
     }
 
     .meta-inspector td {
-      padding: 0.45rem 0.25rem;
+      padding: 0.42rem 0.25rem;
       border-bottom: 1px solid #1e293b;
-      word-break: break-all;
+      word-break: break-word;
+      vertical-align: top;
     }
 
     .meta-inspector td:first-child {
       color: var(--muted);
-      width: 42%;
+      width: 39%;
       font-weight: 600;
+    }
+
+    .meta-inspector code {
+      word-break: break-all;
+      color: #93c5fd;
     }
 
     .map-btn {
       display: inline-block;
       margin-top: 0.35rem;
-      padding: 0.2rem 0.6rem;
+      margin-right: 0.35rem;
+      padding: 0.24rem 0.6rem;
       background: #dc2626;
       color: #fff !important;
       border-radius: 4px;
       text-decoration: none;
-      font-size: 0.75rem;
+      font-size: 0.73rem;
       font-weight: bold;
+      border: none;
+      cursor: pointer;
     }
+
+    .map-btn.osm {
+      background: #0284c7;
+    }
+
+    .map-btn.secondary {
+      background: #334155;
+    }
+
+    /* Engine Settings Bar */
+    .settings-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 0.85rem;
+      background: #070b12;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.9rem 1rem;
+      margin-top: 1rem;
+      font-size: 0.82rem;
+    }
+
+    .setting-item label {
+      display: flex;
+      justify-content: space-between;
+      color: var(--muted);
+      font-weight: 600;
+      margin-bottom: 0.35rem;
+    }
+
+    .setting-item input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+    }
+
+    .setting-item input[type="text"],
+    .setting-item select {
+      width: 100%;
+      padding: 0.42rem 0.55rem;
+      background: #0f172a;
+      border: 1px solid #334155;
+      color: var(--text);
+      border-radius: 6px;
+      font-size: 0.82rem;
+    }
+
+    .format-hint {
+      margin-top: 0.5rem;
+      font-size: 0.76rem;
+      color: #fbbf24;
+      display: none;
+    }
+
+    .format-hint.active { display: block; }
 
     /* Batch Queue & Verification Styling */
     .batch-queue-box {
@@ -303,7 +470,7 @@
     }
 
     .batch-queue-title {
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 700;
       color: #60a5fa;
       margin-bottom: 0.65rem;
@@ -314,12 +481,43 @@
       gap: 0.5rem;
     }
 
+    .filter-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.65rem;
+    }
+
+    .filter-tabs {
+      display: flex;
+      gap: 0.35rem;
+      flex-wrap: wrap;
+    }
+
+    .filter-tab {
+      padding: 0.28rem 0.65rem;
+      font-size: 0.74rem;
+      border-radius: 999px;
+      background: #1e293b;
+      color: var(--muted);
+      border: 1px solid #334155;
+      cursor: pointer;
+    }
+
+    .filter-tab.active {
+      background: rgba(16, 185, 129, 0.2);
+      color: #6ee7b7;
+      border-color: var(--accent);
+    }
+
     .batch-item {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 0.6rem;
-      padding: 0.5rem 0.65rem;
+      padding: 0.52rem 0.65rem;
       border-bottom: 1px solid #1e293b;
       font-size: 0.82rem;
       cursor: pointer;
@@ -330,20 +528,42 @@
     .batch-item:hover { background: rgba(59, 130, 246, 0.08); }
     .batch-item.active-item { background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(16, 185, 129, 0.3); }
 
+    .batch-name-wrap {
+      min-width: 0;
+      flex: 1;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
     .batch-item-meta {
       display: flex;
       align-items: center;
-      gap: 0.45rem;
+      gap: 0.4rem;
       flex-wrap: wrap;
     }
 
+    .btn-mini {
+      padding: 0.26rem 0.55rem;
+      font-size: 0.74rem;
+      border-radius: 6px;
+      border: 1px solid #334155;
+      background: #1e293b;
+      color: #e2e8f0;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .btn-mini:hover:not(:disabled) { background: #334155; color: #fff; }
+
     .btn-remove-item {
-      padding: 0.15rem 0.45rem;
+      padding: 0.22rem 0.48rem;
       font-size: 0.72rem;
       border-radius: 5px;
       background: rgba(239, 68, 68, 0.15);
       color: #fca5a5;
       border: 1px solid rgba(239, 68, 68, 0.35);
+      cursor: pointer;
     }
 
     .btn-remove-item:hover {
@@ -352,9 +572,9 @@
     }
 
     .tag-pill {
-      padding: 0.15rem 0.5rem;
+      padding: 0.16rem 0.5rem;
       border-radius: 999px;
-      font-size: 0.72rem;
+      font-size: 0.71rem;
       font-weight: 700;
       white-space: nowrap;
     }
@@ -364,9 +584,38 @@
     .pill-clean { background: rgba(16, 185, 129, 0.2); color: #6ee7b7; }
     .pill-verified { background: rgba(59, 130, 246, 0.25); color: #93c5fd; }
 
+    .progress-wrap {
+      margin-top: 0.75rem;
+      display: none;
+    }
+
+    .progress-wrap.active { display: block; }
+
+    .progress-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .progress-track {
+      height: 7px;
+      background: #1e293b;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 0.35rem;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #10b981, #3b82f6);
+      transition: width 0.2s ease;
+    }
+
     .batch-progress-text {
-      margin-top: 0.65rem;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       color: #93c5fd;
       font-weight: 600;
     }
@@ -377,7 +626,7 @@
       border-radius: 8px;
       background: rgba(16, 185, 129, 0.08);
       border: 1px solid rgba(16, 185, 129, 0.3);
-      font-size: 0.84rem;
+      font-size: 0.83rem;
       color: #a7f3d0;
       display: none;
     }
@@ -386,23 +635,23 @@
 
     .grid-actions {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 0.85rem;
-      margin-top: 1.5rem;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 0.75rem;
+      margin-top: 1.25rem;
     }
 
-    button {
-      padding: 0.85rem 1.25rem;
+    button.action-btn {
+      padding: 0.85rem 1rem;
       border-radius: 8px;
       border: 1px solid var(--border);
       cursor: pointer;
       font-weight: 600;
-      font-size: 0.92rem;
+      font-size: 0.88rem;
       transition: all 0.2s ease;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 0.5rem;
+      gap: 0.45rem;
     }
 
     button:disabled {
@@ -439,10 +688,10 @@
     }
 
     .status-alert {
-      margin-top: 1.25rem;
-      padding: 0.85rem 1rem;
+      margin-top: 1.15rem;
+      padding: 0.8rem 1rem;
       border-radius: 8px;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 600;
       display: none;
       text-align: center;
@@ -482,12 +731,12 @@
 
     article a { color: #60a5fa; text-decoration: underline; }
 
-    /* Dark-matched Related Tools Card */
     .related-tools-card {
       background: var(--card-bg);
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 22px;
+      margin-top: 2rem;
     }
 
     .related-tools-card h3 {
@@ -535,278 +784,548 @@
       padding: 2rem 1rem;
       font-size: 0.85rem;
       color: var(--muted);
-      margin-top: 4rem;
+      margin-top: 3rem;
       background: #070b12;
     }
     footer a { color: #34d399; text-decoration: none; margin: 0 0.5rem; }
+
+    @media print {
+      body { background: #fff; color: #000; }
+      .drop-zone, .settings-bar, .grid-actions, .related-tools-card, footer { display: none !important; }
+      .god-panel, .meta-inspector, .verify-proof-box { background: #fff; color: #000; border: 1px solid #ccc; box-shadow: none; }
+    }
   </style>
 </head>
-<body>
+<body data-version="7.0">
 
   <!-- Header -->
   <header>
-    <h1>God-Mode EXIF Remover &amp; Geolocation Scanner</h1>
-    <p>Zero-Loss Metadata Sanitizer: Live GPS Map Inspection, Batch Zip Scrubbing &amp; Client Privacy</p>
+    <h1>God-Mode EXIF Remover v7.0 &amp; Geolocation Scanner</h1>
+    <p>Ultra-Fast Zero-Server Privacy Engine: Multi-APP1, GPS, XMP/IPTC, IFD1 Thumbnail &amp; SHA-256 Proof</p>
   </header>
 
   <main>
-    <div class="god-panel">
-      
+    <div class="god-panel" id="godPanel">
       <div class="badge-bar">
-        <span class="badge">📍 Live GPS Decoder</span>
-        <span class="badge">📦 Batch ZIP Download</span>
-        <span class="badge">🔒 100% Client-Side Privacy</span>
-        <span class="badge">⚡ Zero-Server Footprint</span>
+        <span class="badge">⚡ v7.0 Final God Mode</span>
+        <span class="badge">📍 GPS + Altitude Decoder</span>
+        <span class="badge">🛡️ XSS &amp; Magic-Byte Guard</span>
+        <span class="badge">📦 Fault-Tolerant Batch ZIP</span>
+        <span class="badge">📋 Ctrl+V Paste &amp; ↑↓ Keys</span>
       </div>
 
       <!-- Upload Drop Zone -->
-      <div class="drop-zone" id="dropZone">
-        <svg width="52" height="52" fill="none" stroke="#34d399" viewBox="0 0 24 24">
+      <div class="drop-zone" id="dropZone" role="button" tabindex="0" aria-label="Upload or drag and drop images to scan and remove EXIF metadata">
+        <svg width="52" height="52" fill="none" stroke="#34d399" viewBox="0 0 24 24" aria-hidden="true">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path>
         </svg>
-        <p><strong>Click here to upload</strong> ya ek ya multiple photos drag &amp; drop karein</p>
-        <p style="font-size: 0.8rem; margin-top: 0.4rem; color: #64748b;">Supports JPG, JPEG, PNG, WebP (Single or Multi-select)</p>
-        <input type="file" id="fileInput" multiple accept="image/jpeg, image/png, image/webp">
+        <p><strong>Click here to upload</strong> ya multiple photos drag &amp; drop karein</p>
+        <p style="font-size: 0.8rem; margin-top: 0.4rem; color: #94a3b8;">Supports JPG, JPEG, JFIF, PNG, WebP, AVIF &bull; Paste image with <strong>Ctrl+V</strong></p>
+        <input type="file" id="fileInput" multiple accept="image/jpeg,image/png,image/webp,image/avif,.jfif">
       </div>
 
       <!-- Inspection & Action Workspace -->
       <div class="preview-workspace" id="previewWorkspace">
+        <!-- Privacy Risk Meter -->
+        <div class="risk-banner">
+          <div class="risk-meter-wrap">
+            <div class="risk-label-row">
+              <span id="riskTitle">Privacy Risk Score</span>
+              <span id="riskScoreText">0 / 100 (Safe)</span>
+            </div>
+            <div class="risk-bar-bg">
+              <div class="risk-bar-fill" id="riskBarFill"></div>
+            </div>
+          </div>
+          <div class="risk-actions">
+            <button type="button" class="btn-mini" id="btnAddMore" title="Add more photos to current batch">➕ Add Photos</button>
+            <button type="button" class="btn-mini" id="btnCopySummary" title="Copy current photo metadata report">📋 Copy Info</button>
+            <button type="button" class="btn-mini" id="btnExportJson" title="Download full JSON forensic audit report">📄 Export JSON</button>
+          </div>
+        </div>
+
         <div class="media-grid">
           <div class="img-box">
-            <img id="imagePreview" alt="Image Inspection Preview">
+            <img id="imagePreview" alt="Image Inspection Preview" decoding="async" draggable="false">
+            <span class="img-dim-chip" id="imgDimChip">—</span>
           </div>
           <div class="meta-inspector">
             <h3>
-              <span>🔍 Hardware &amp; GPS Radar</span>
+              <span>🔍 Hardware, Camera &amp; GPS Radar</span>
               <span id="batchCountBadge" style="font-size: 0.75rem; color: #60a5fa;">1 File</span>
             </h3>
             <table id="metaTable"></table>
           </div>
         </div>
 
+        <!-- Custom Output Settings -->
+        <div class="settings-bar">
+          <div class="setting-item">
+            <label for="qualitySlider">
+              <span>Output Quality</span>
+              <span id="qualityVal">0.95</span>
+            </label>
+            <input type="range" id="qualitySlider" min="0.50" max="1.00" step="0.01" value="0.95">
+          </div>
+          <div class="setting-item">
+            <label for="prefixInput"><span>Filename Prefix</span></label>
+            <input type="text" id="prefixInput" value="clean_" maxlength="24" placeholder="clean_">
+          </div>
+          <div class="setting-item">
+            <label for="formatSelect"><span>Default Output Format</span></label>
+            <select id="formatSelect">
+              <option value="original">Keep Original Format (Safe)</option>
+              <option value="webp">Convert to WebP (Smallest)</option>
+              <option value="jpeg">Convert to JPEG (Universal)</option>
+              <option value="png">Convert to PNG (Lossless)</option>
+            </select>
+          </div>
+        </div>
+        <div class="format-hint" id="formatHint">ℹ️ Note: JPEG does not support transparency; transparent areas will safely render on a clean white background.</div>
+
         <!-- Per-File Batch Scanner List -->
         <div class="batch-queue-box" id="batchQueueBox">
           <div class="batch-queue-title">
-            <span>📋 Batch Scan Queue (Click any file to inspect)</span>
+            <span>📋 Batch Scan Queue (Click or use ↑/↓ keys to inspect)</span>
             <span id="batchThreatSummary" style="font-size: 0.75rem; color: #34d399;">Ready</span>
           </div>
+          <div class="filter-row">
+            <div class="filter-tabs" id="filterTabs">
+              <button type="button" class="filter-tab active" data-filter="all">All</button>
+              <button type="button" class="filter-tab" data-filter="gps">GPS Only</button>
+              <button type="button" class="filter-tab" data-filter="exif">EXIF/Meta Only</button>
+            </div>
+            <button type="button" class="btn-mini" id="btnRemoveClean" style="display:none;" title="Keep only photos containing GPS or EXIF metadata">🧹 Keep Risky Only</button>
+          </div>
           <div id="batchQueueList"></div>
-          <div class="batch-progress-text" id="batchProgressText" style="display: none;"></div>
+          <div class="progress-wrap" id="progressWrap" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <div class="progress-top">
+              <div class="batch-progress-text" id="batchProgressText"></div>
+              <button type="button" class="btn-remove-item" id="btnCancelBatch">⏹ Stop</button>
+            </div>
+            <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+          </div>
         </div>
 
         <!-- Post-Scrub Verification Proof -->
         <div class="verify-proof-box" id="verifyProofBox"></div>
 
         <div class="grid-actions">
-          <button class="btn-green" id="btnScrubAndDownload">🛡️ Strip EXIF &amp; Download</button>
-          <button class="btn-blue" id="btnConvertToWebP">⚡ Convert to Scrubbed WebP</button>
-          <button class="btn-dark" id="btnReset">🔄 Clear / New Batch</button>
+          <button type="button" class="action-btn btn-green" id="btnScrubAndDownload">🛡️ Strip EXIF &amp; Download</button>
+          <button type="button" class="action-btn btn-blue" id="btnConvertToWebP">⚡ Quick Scrub to WebP</button>
+          <button type="button" class="action-btn btn-dark" id="btnReset">🔄 Clear / New Batch</button>
         </div>
       </div>
 
-      <div class="status-alert" id="statusAlert"></div>
-
+      <div class="status-alert" id="statusAlert" role="status" aria-live="polite"></div>
     </div>
 
-    <!-- SEO Reference Guide: Bilingual Hindi & English (500+ Words) -->
+    <!-- SEO Reference Guide: Bilingual Hindi & English -->
     <article>
       <h2>EXIF Metadata &amp; GPS Privacy Leak: Deep Technical Guide</h2>
       <p>
-        Jab bhi aap kisi iPhone, Android smartphone ya DSLR camera se photo click karte hain, camera ka internal sensor keval visual pixels record nahi karta. Us photo ke header me ek confidential binary structure jod diya jata hai jise <strong>EXIF (Exchangeable Image File Format)</strong> kaha jata hai. Iske standard guidelines <a href="https://www.cipa.jp/std/documents/e/DC-008-2012_E.pdf" target="_blank" rel="noopener">Camera &amp; Imaging Products Association (CIPA)</a> aur <a href="https://www.iso.org/standard/79011.html" target="_blank" rel="noopener">ISO Specifications</a> dwara banaye gaye hain.
-      </p>
-      <p>
-        Is metadata me aisi jankari shamil hoti hai jo anjane me aapki personal security aur privacy ko khatre me daal sakti hai:
+        Jab bhi aap kisi iPhone, Android smartphone ya DSLR camera se photo click karte hain, camera ka internal sensor keval visual pixels record nahi karta. Us photo ke header me ek confidential binary structure jod diya jata hai jise <strong>EXIF (Exchangeable Image File Format)</strong> kaha jata hai. Iske standard guidelines <a href="https://www.cipa.jp/std/documents/e/DC-008-2012_E.pdf" target="_blank" rel="noopener noreferrer">Camera &amp; Imaging Products Association (CIPA)</a> aur <a href="https://www.iso.org/standard/79011.html" target="_blank" rel="noopener noreferrer">ISO Specifications</a> dwara banaye gaye hain.
       </p>
       <ul>
-        <li><strong>Exact GPS Coordinates (अक्षांश और देशांतर):</strong> Photo me aapke ghar, school, hotel ya office ka exact latitude aur longitude darj hota hai jise Google Maps par daal kar koi bhi aapka pata nikal sakta hai.</li>
-        <li><strong>Camera &amp; Lens Fingerprint:</strong> Device ka model (jaise iPhone 15 Pro, Samsung Galaxy S24 Ultra), shutter count aur lens serial number jo cyber profiling me kaam aate hain.</li>
-        <li><strong>High-Resolution Timestamps:</strong> Kis tareekh aur kis second par photo li gayi thi.</li>
-        <li><strong>Owner &amp; Copyright Tags:</strong> Adobe Photoshop ya software editing history ke traces.</li>
+        <li><strong>Exact GPS Coordinates (अक्षांश और देशांतर):</strong> Photo me aapke ghar, school, hotel ya office ka exact latitude, longitude, altitude aur GPS UTC time darj hota hai.</li>
+        <li><strong>Camera, Lens &amp; Owner Fingerprint:</strong> Device ka model, lens model, aperture, shutter speed, ISO, owner name aur serial number jo cyber profiling me kaam aate hain.</li>
+        <li><strong>Embedded IFD1 Thumbnail &amp; XMP/IPTC Tags:</strong> Purani uncropped preview thumbnails, Adobe Photoshop history, copyright aur hidden comment chunks.</li>
       </ul>
 
-      <h2>God-Mode V3 Architecture: Why This Tool Is Unbeatable?</h2>
+      <h2>God-Mode v7.0 Architecture: Why This Tool Is Unbeatable?</h2>
       <ol>
-        <li><strong>Direct GPS Coordinate Decoder:</strong> Hamara custom JavaScript parser JPEG file ke <code>APP1 (0xFFE1)</code> segment ko read karke embedded GPS Rational Numbers ko decimal degrees me convert karta hai. Agar GPS mila, toh yeh tool seedha Google Maps par aapki location pin karke dikha deta hai.</li>
-        <li><strong>Batch ZIP Archival Engine:</strong> Single photos ke sath-sath aap ek sath 10 photos upload kar sakte hain. Engine sabhi files se metadata clean karke browser memory me instant <code>cleaned_photos.zip</code> file generate karta hai bina quality giraye.</li>
-        <li><strong>Zero-Server Privacy Sandbox:</strong> Aam websites aapki photos ko server par bhejti hain jisse photo leak hone ka dar rehta hai. Yeh tool 100% client-side <a href="https://www.w3.org/TR/2dcontext/" target="_blank" rel="noopener">HTML5 Canvas API</a> aur Blob streams par chalta hai—aap offline reh kar bhi photo scrub kar sakte hain.</li>
+        <li><strong>Hardened Security &amp; Magic-Byte Guard:</strong> Har uploaded file ke binary magic bytes check kiye jaate hain, strict XSS escaping aur Windows reserved filename protection lagti hai, aur ZIP slip characters automatically clean ho jate hain.</li>
+        <li><strong>Multi-APP1 + IFD1 Thumbnail + Camera &amp; GPS Decoder:</strong> Hamara parser sabhi JPEG <code>APP1 (Exif/XMP)</code>, <code>APP2 (ICC)</code>, <code>APP13 (IPTC)</code>, <code>IFD1</code> embedded thumbnails, PNG chunks, WebP RIFF aur AVIF boxes ko scan karke privacy risk score calculate karta hai.</li>
+        <li><strong>Fault-Tolerant Batch ZIP Vault:</strong> Ek corrupt file baaki batch ko nahi rokti—images uncompressed <code>STORE</code> ZIP mode me 10x tez pack hoti hain, 100% client-side RAM me.</li>
       </ol>
 
       <h2>How to Use This Tool (टूल का उपयोग कैसे करें)</h2>
       <ol>
-        <li>Upar diye gaye Drop Zone me apni single photo ya multiple photos ek sath select karein.</li>
-        <li>Radar table me live check karein ki photo me Camera model, timestamp ya GPS address mila ya nahi. Agar GPS mila, toh <strong>View on Google Maps</strong> par click karke dekhein.</li>
-        <li><strong>Strip EXIF &amp; Download</strong> dabayein; agar multiple photos hain toh turant ZIP download shuru ho jayegi.</li>
+        <li>Drop Zone me single ya multiple photos upload karein (ya clipboard se seedha <strong>Ctrl+V</strong> dabayein).</li>
+        <li>Privacy Risk Meter aur Radar table me Camera model, ISO, timestamp, SHA-256 hash aur GPS coordinates dekhein.</li>
+        <li><strong>Strip EXIF &amp; Download</strong> dabayein; post-scrub verification proof turant dikh jayega.</li>
       </ol>
 
       <h2>Frequently Asked Questions (FAQs)</h2>
       <p><strong>Q1. Does stripping EXIF reduce image clarity?</strong><br>
-      No, the visual pixel buffer is rendered at maximum 1.0 quality factor. Only hidden header tags are permanently purged.</p>
+      No, you can adjust the Output Quality slider up to 1.00. Only hidden metadata headers and embedded thumbnails are permanently purged.</p>
 
       <p><strong>Q2. Can I inspect GPS without downloading?</strong><br>
-      Yes, as soon as you drop an image, the hardware radar will analyze the coordinates in real-time.</p>
+      Yes, as soon as you drop or paste an image, the hardware radar analyzes coordinates in real-time inside your browser with both Google Maps and OpenStreetMap links.</p>
 
-      <p><strong>Q3. Is there any file size limit?</strong><br>
-      Because operations happen in your device's local memory (RAM), files up to 50MB+ process without issues.</p>
+      <p><strong>Q3. Is there any server upload?</strong><br>
+      Zero. Everything runs 100% locally in your device RAM using W3C Canvas and Web Crypto API.</p>
     </article>
+
+    <!-- Related Image & Design Tools Section -->
+    <div class="related-tools-card">
+      <h3>🎨 सम्बंधित Image &amp; Design Tools (Related Tools):</h3>
+      <div class="related-tools-links">
+        <a href="resizer.html" class="related-tool-link">🖼️ Image Resizer</a>
+        <a href="qr-generator.html" class="related-tool-link">📱 QR Generator</a>
+        <a href="glassmorphism-generator.html" class="related-tool-link">✨ Glassmorphism Generator</a>
+        <a href="svg-to-png.html" class="related-tool-link">🖼️ SVG to PNG</a>
+        <a href="index.html" class="related-tool-all">← All Tools</a>
+      </div>
+    </div>
   </main>
 
   <!-- Verified Standards Footer -->
   <footer>
-    <p>&copy; 2026 Privacy Web Architecture. Built strictly adhering to CIPA &amp; W3C specifications.</p>
+    <p>&copy; 2026 <strong>PanchalTools / The AI Hub Tools</strong> &bull; God-Mode v7.0 Privacy Web Architecture.</p>
     <p>
-      <a href="https://www.cipa.jp/std/documents/e/DC-008-2012_E.pdf" target="_blank" rel="noopener">CIPA DC-008 Standard</a> &bull;
-      <a href="https://www.w3.org/TR/2dcontext/" target="_blank" rel="noopener">W3C Canvas Spec</a> &bull;
-      <a href="https://developer.mozilla.org/en-US/docs/Web/API/File_API" target="_blank" rel="noopener">MDN File API</a>
+      <a href="https://www.cipa.jp/std/documents/e/DC-008-2012_E.pdf" target="_blank" rel="noopener noreferrer">CIPA DC-008 Standard</a> &bull;
+      <a href="https://www.w3.org/TR/2dcontext/" target="_blank" rel="noopener noreferrer">W3C Canvas Spec</a> &bull;
+      <a href="https://developer.mozilla.org/en-US/docs/Web/API/File_API" target="_blank" rel="noopener noreferrer">MDN File API</a>
     </p>
   </footer>
 
-  <!-- God-Mode Script Engine (GPS Parser, Batch ZIP & Client Privacy Core) -->
+  <!-- God-Mode v7.0 Final Script Engine -->
   <script>
     (function () {
       'use strict';
 
-      const _bootNonce = Math.random().toString(36).slice(2, 10);
-      let isProcessingBatch = false;
+      const CONFIG = Object.freeze({
+        VERSION: '7.0',
+        MAX_FILE_BYTES: 80 * 1024 * 1024,
+        MAX_BATCH_FILES: 250,
+        MAX_CANVAS_SIDE: 16384,
+        HEADER_SLICE_BYTES: 8 * 1024 * 1024
+      });
 
-      // 2. DOM REFERENCES
+      const RESERVED_WIN_NAMES = new Set([
+        'CON', 'PRN', 'AUX', 'NUL',
+        'COM1', 'COM2', 'COM3', 'COM4', 'COM5', 'COM6', 'COM7', 'COM8', 'COM9',
+        'LPT1', 'LPT2', 'LPT3', 'LPT4', 'LPT5', 'LPT6', 'LPT7', 'LPT8', 'LPT9'
+      ]);
+
+      const _bootNonce = (window.crypto && crypto.getRandomValues)
+        ? Array.from(crypto.getRandomValues(new Uint8Array(4))).map(b => b.toString(16).padStart(2, '0')).join('')
+        : Math.random().toString(36).slice(2, 10);
+
+      let isProcessingBatch = false;
+      let cancelRequested = false;
+      let alertTimer = null;
+      let activePreviewUrl = null;
+      let activeFilter = 'all';
+
+      // DOM REFERENCES
+      const godPanel = document.getElementById('godPanel');
       const dropZone = document.getElementById('dropZone');
       const fileInput = document.getElementById('fileInput');
       const previewWorkspace = document.getElementById('previewWorkspace');
       const imagePreview = document.getElementById('imagePreview');
+      const imgDimChip = document.getElementById('imgDimChip');
       const metaTable = document.getElementById('metaTable');
       const batchCountBadge = document.getElementById('batchCountBadge');
       const batchQueueBox = document.getElementById('batchQueueBox');
       const batchQueueList = document.getElementById('batchQueueList');
       const batchThreatSummary = document.getElementById('batchThreatSummary');
+      const progressWrap = document.getElementById('progressWrap');
+      const progressFill = document.getElementById('progressFill');
       const batchProgressText = document.getElementById('batchProgressText');
+      const btnCancelBatch = document.getElementById('btnCancelBatch');
       const verifyProofBox = document.getElementById('verifyProofBox');
       const btnScrubAndDownload = document.getElementById('btnScrubAndDownload');
       const btnConvertToWebP = document.getElementById('btnConvertToWebP');
       const btnReset = document.getElementById('btnReset');
+      const btnAddMore = document.getElementById('btnAddMore');
+      const btnCopySummary = document.getElementById('btnCopySummary');
+      const btnExportJson = document.getElementById('btnExportJson');
+      const btnRemoveClean = document.getElementById('btnRemoveClean');
       const statusAlert = document.getElementById('statusAlert');
+      const riskScoreText = document.getElementById('riskScoreText');
+      const riskBarFill = document.getElementById('riskBarFill');
+      const qualitySlider = document.getElementById('qualitySlider');
+      const qualityVal = document.getElementById('qualityVal');
+      const prefixInput = document.getElementById('prefixInput');
+      const formatSelect = document.getElementById('formatSelect');
+      const formatHint = document.getElementById('formatHint');
+      const filterTabs = document.getElementById('filterTabs');
+
+      if (!dropZone || !fileInput || !metaTable) return;
 
       let uploadedFiles = [];
       let scannedReports = [];
       let activeIndex = 0;
       let verifiedCount = 0;
 
+      // Prevent accidental browser tab navigation if dropped outside dropZone
+      window.addEventListener('dragover', (e) => e.preventDefault());
+      window.addEventListener('drop', (e) => {
+        if (!dropZone.contains(e.target)) e.preventDefault();
+      });
+
+      window.addEventListener('pagehide', () => {
+        if (activePreviewUrl) {
+          URL.revokeObjectURL(activePreviewUrl);
+          activePreviewUrl = null;
+        }
+      });
+
+      // Restore saved quality preference safely
+      try {
+        const savedQ = localStorage.getItem('pt_exif_quality_v7');
+        if (savedQ && Number(savedQ) >= 0.5 && Number(savedQ) <= 1.0) {
+          qualitySlider.value = savedQ;
+          qualityVal.textContent = Number(savedQ).toFixed(2);
+        }
+      } catch (_) {}
+
+      qualitySlider.addEventListener('input', () => {
+        const q = Math.max(0.5, Math.min(1.0, Number(qualitySlider.value) || 0.95));
+        qualityVal.textContent = q.toFixed(2);
+        try { localStorage.setItem('pt_exif_quality_v7', String(q)); } catch (_) {}
+      });
+
+      prefixInput.addEventListener('input', () => {
+        const clean = sanitizePrefix(prefixInput.value);
+        if (prefixInput.value !== clean) prefixInput.value = clean;
+      });
+
+      formatSelect.addEventListener('change', () => {
+        formatHint.classList.toggle('active', formatSelect.value === 'jpeg');
+      });
+
+      // Security Helpers
+      function escapeHtml(str) {
+        return String(str ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function sanitizeFilename(name) {
+        let clean = String(name || 'image')
+          .replace(/\.[^/.]+$/, '')
+          .replace(/[/\\:*?"<>|\x00-\x1f]/g, '_')
+          .replace(/^\.+/, '')
+          .trim()
+          .slice(0, 80);
+        if (!clean) clean = 'image';
+        if (RESERVED_WIN_NAMES.has(clean.toUpperCase())) clean = `${clean}_file`;
+        return clean;
+      }
+
+      function sanitizePrefix(prefix) {
+        return String(prefix || '')
+          .replace(/[/\\:*?"<>|\x00-\x1f]/g, '')
+          .slice(0, 24);
+      }
+
+      function safeLatLng(lat, lng) {
+        if (typeof lat !== 'number' || typeof lng !== 'number') return null;
+        if (!Number.isFinite(lat) || !Number.isFinite(lng)) return null;
+        if (lat < -90 || lat > 90 || lng < -180 || lng > 180) return null;
+        return { lat: Number(lat.toFixed(6)), lng: Number(lng.toFixed(6)) };
+      }
+
       function setActionButtonsDisabled(disabled) {
         btnScrubAndDownload.disabled = disabled;
         btnConvertToWebP.disabled = disabled;
         btnReset.disabled = disabled;
+        btnAddMore.disabled = disabled;
+        btnRemoveClean.disabled = disabled;
+        if (godPanel) godPanel.setAttribute('aria-busy', disabled ? 'true' : 'false');
       }
 
-      function setProgress(text) {
+      function setProgress(pct, text) {
         if (!text) {
-          batchProgressText.style.display = 'none';
+          progressWrap.classList.remove('active');
+          progressWrap.setAttribute('aria-valuenow', '0');
+          progressFill.style.width = '0%';
           batchProgressText.textContent = '';
           return;
         }
-        batchProgressText.style.display = 'block';
+        const safePct = Math.max(0, Math.min(100, Math.round(pct)));
+        progressWrap.classList.add('active');
+        progressWrap.setAttribute('aria-valuenow', String(safePct));
+        progressFill.style.width = `${safePct}%`;
         batchProgressText.textContent = text;
       }
 
-      function notify(msg, type = 'success') {
+      function notify(msg, type = 'success', durationMs = 4500) {
+        if (alertTimer) clearTimeout(alertTimer);
         statusAlert.textContent = msg;
         statusAlert.className = `status-alert active ${type}`;
-        setTimeout(() => {
+        alertTimer = setTimeout(() => {
           statusAlert.className = 'status-alert';
-        }, 4500);
+        }, type === 'error' ? Math.max(durationMs, 6500) : durationMs);
       }
 
       function trackAnalytics(eventName, label, value) {
-        if (typeof gtag === 'function') {
-          gtag('event', eventName, {
-            'event_category': 'EXIF God Mode',
-            'event_label': label,
-            'value': value || 1
-          });
-        }
+        try {
+          if (typeof gtag === 'function') {
+            gtag('event', eventName, {
+              event_category: `EXIF God Mode v${CONFIG.VERSION}`,
+              event_label: label,
+              value: value || 1
+            });
+          }
+        } catch (_) {}
       }
 
-      // Helper: Read ASCII string safely from DataView
+      function formatOrientation(code) {
+        const map = Object.freeze({
+          '1': 'Normal (0°)',
+          '2': 'Flipped Horizontal',
+          '3': 'Rotated 180°',
+          '4': 'Flipped Vertical',
+          '5': 'Transposed',
+          '6': 'Rotated 90° CW',
+          '7': 'Transversed',
+          '8': 'Rotated 270° CW'
+        });
+        return map[String(code)] || 'Standard / Auto';
+      }
+
+      function formatBytes(bytes) {
+        if (!Number.isFinite(bytes) || bytes <= 0) return '0 KB';
+        if (bytes >= 1024 * 1024) return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
+        return `${(bytes / 1024).toFixed(1)} KB`;
+      }
+
+      function fallbackHash64(buffer) {
+        const bytes = new Uint8Array(buffer);
+        let h1 = 0x811c9dc5;
+        let h2 = 0x01000193;
+        const step = Math.max(1, Math.floor(bytes.length / 65536));
+        for (let i = 0; i < bytes.length; i += step) {
+          h1 ^= bytes[i];
+          h1 = Math.imul(h1, 0x01000193);
+          h2 ^= bytes[bytes.length - 1 - i];
+          h2 = Math.imul(h2, 0x85ebca6b);
+        }
+        return ((h1 >>> 0).toString(16).padStart(8, '0') + (h2 >>> 0).toString(16).padStart(8, '0')).toUpperCase() + '…';
+      }
+
+      async function sha256Short(buffer) {
+        try {
+          if (window.crypto && window.crypto.subtle) {
+            const hashBuf = await crypto.subtle.digest('SHA-256', buffer);
+            const hex = Array.from(new Uint8Array(hashBuf)).map(b => b.toString(16).padStart(2, '0')).join('');
+            return hex.slice(0, 16).toUpperCase() + '…';
+          }
+        } catch (_) {}
+        return fallbackHash64(buffer);
+      }
+
+      function detectMagicFormat(view) {
+        if (view.byteLength >= 3 && view.getUint8(0) === 0xFF && view.getUint8(1) === 0xD8 && view.getUint8(2) === 0xFF) return 'JPEG';
+        if (view.byteLength >= 8 && view.getUint32(0, false) === 0x89504E47) return 'PNG';
+        if (view.byteLength >= 12 && readAscii(view, 0, 4) === 'RIFF' && readAscii(view, 8, 4) === 'WEBP') return 'WebP';
+        if (view.byteLength >= 12 && readAscii(view, 4, 4) === 'ftyp') {
+          const brand = readAscii(view, 8, 4);
+          if (brand === 'avif' || brand === 'avis') return 'AVIF';
+        }
+        return null;
+      }
+
       function readAscii(view, start, length) {
         let out = '';
-        for (let i = 0; i < length; i++) {
-          if (start + i >= view.byteLength) break;
-          const code = view.getUint8(start + i);
+        const max = Math.min(view.byteLength, start + Math.max(0, length));
+        for (let i = Math.max(0, start); i < max; i++) {
+          const code = view.getUint8(i);
           if (code === 0) break;
           if (code >= 32 && code <= 126) out += String.fromCharCode(code);
         }
         return out.trim();
       }
 
-      // Helper: Convert 3 EXIF Rationals (deg, min, sec) to Decimal Degrees
-      function dmsToDecimal(view, offset, littleEndian, ref) {
-        if (offset + 24 > view.byteLength) return null;
-        const readRational = (pos) => {
-          const num = view.getUint32(pos, littleEndian);
-          const den = view.getUint32(pos + 4, littleEndian);
-          return den === 0 ? 0 : num / den;
-        };
-        const deg = readRational(offset);
-        const min = readRational(offset + 8);
-        const sec = readRational(offset + 16);
-        let dec = deg + (min / 60) + (sec / 3600);
-        if (ref === 'S' || ref === 'W') dec = -dec;
-        return Number.isFinite(dec) ? Number(dec.toFixed(6)) : null;
+      function readRationalValue(view, pos, littleEndian, signed = false) {
+        if (pos < 0 || pos + 8 > view.byteLength) return null;
+        const num = signed ? view.getInt32(pos, littleEndian) : view.getUint32(pos, littleEndian);
+        const den = signed ? view.getInt32(pos + 4, littleEndian) : view.getUint32(pos + 4, littleEndian);
+        if (den === 0) return null;
+        return num / den;
       }
 
-      // Helper: Parse TIFF IFD structure inside EXIF APP1 payload
+      function dmsToDecimal(view, offset, littleEndian, ref) {
+        if (offset < 0 || offset + 24 > view.byteLength) return null;
+        const deg = readRationalValue(view, offset, littleEndian) ?? 0;
+        const min = readRationalValue(view, offset + 8, littleEndian) ?? 0;
+        const sec = readRationalValue(view, offset + 16, littleEndian) ?? 0;
+        let dec = deg + (min / 60) + (sec / 3600);
+        if (ref === 'S' || ref === 'W') dec = -dec;
+        const checked = safeLatLng(ref === 'N' || ref === 'S' ? dec : 0, ref === 'E' || ref === 'W' ? dec : 0);
+        if (!checked) return null;
+        return Number(dec.toFixed(6));
+      }
+
+      // Deep TIFF IFD Parser (IFD0, IFD1 Thumbnail, ExifIFD, GPS IFD)
       function parseTiffBlock(view, tiffStart) {
         const result = {
           make: '',
           model: '',
+          lens: '',
+          serial: '',
+          owner: '',
+          artist: '',
+          copyright: '',
+          comment: '',
           dateTime: '',
+          tzOffset: '',
           software: '',
           orientation: '',
+          iso: '',
+          fNumber: '',
+          exposure: '',
+          focalLength: '',
+          altitude: '',
+          altitudeRef: 0,
+          gpsTime: '',
+          gpsDate: '',
           lat: null,
           lng: null,
-          hasGpsTag: false
+          hasGpsTag: false,
+          hasEmbeddedThumb: false,
+          tagCount: 0
         };
 
-        if (tiffStart + 8 > view.byteLength) return result;
+        if (tiffStart < 0 || tiffStart + 8 > view.byteLength) return result;
         const byteOrder = view.getUint16(tiffStart, false);
         const little = byteOrder === 0x4949;
         if (!little && byteOrder !== 0x4D4D) return result;
-
-        const magic = view.getUint16(tiffStart + 2, little);
-        if (magic !== 0x002A) return result;
+        if (view.getUint16(tiffStart + 2, little) !== 0x002A) return result;
 
         const ifd0Offset = view.getUint32(tiffStart + 4, little);
         let gpsIfdOffset = null;
         let exifIfdOffset = null;
+        const visitedIfds = new Set();
 
         const readTagValue = (entryOffset, count, type) => {
           const typeSizes = { 1: 1, 2: 1, 3: 2, 4: 4, 5: 8, 7: 1, 9: 4, 10: 8 };
           const unitSize = typeSizes[type] || 1;
           const totalBytes = count * unitSize;
+          if (totalBytes > view.byteLength) return null;
           const valuePtr = totalBytes > 4
             ? tiffStart + view.getUint32(entryOffset + 8, little)
             : entryOffset + 8;
+          if (valuePtr < 0 || valuePtr >= view.byteLength) return null;
 
-          if (type === 2) {
-            return readAscii(view, valuePtr, count);
-          }
-          if (type === 3 && count === 1) {
-            return view.getUint16(valuePtr, little);
-          }
-          if (type === 4 && count === 1) {
-            return view.getUint32(valuePtr, little);
-          }
+          if (type === 1 && count === 1) return view.getUint8(valuePtr);
+          if (type === 2) return readAscii(view, valuePtr, Math.min(count, 256));
+          if (type === 3 && count === 1 && valuePtr + 2 <= view.byteLength) return view.getUint16(valuePtr, little);
+          if (type === 4 && count === 1 && valuePtr + 4 <= view.byteLength) return view.getUint32(valuePtr, little);
+          if (type === 5 && count === 1) return readRationalValue(view, valuePtr, little, false);
+          if (type === 10 && count === 1) return readRationalValue(view, valuePtr, little, true);
           return { valuePtr, count, type };
         };
 
-        const walkIfd = (ifdRelOffset, isGps) => {
+        const walkIfd = (ifdRelOffset, mode) => {
+          if (ifdRelOffset <= 0 || visitedIfds.has(ifdRelOffset)) return 0;
+          visitedIfds.add(ifdRelOffset);
           const ifdAbs = tiffStart + ifdRelOffset;
-          if (ifdRelOffset <= 0 || ifdAbs + 2 > view.byteLength) return;
-          const entries = view.getUint16(ifdAbs, little);
-          if (entries > 300) return;
+          if (ifdAbs + 2 > view.byteLength) return 0;
+          const entries = Math.min(view.getUint16(ifdAbs, little), 300);
 
           let latRef = 'N';
           let lngRef = 'E';
           let latPtr = null;
           let lngPtr = null;
+          let gpsTimePtr = null;
 
           for (let i = 0; i < entries; i++) {
             const entryOff = ifdAbs + 2 + (i * 12);
@@ -814,13 +1333,17 @@
             const tag = view.getUint16(entryOff, little);
             const type = view.getUint16(entryOff + 2, little);
             const count = view.getUint32(entryOff + 4, little);
+            result.tagCount += 1;
 
-            if (!isGps) {
+            if (mode === 'ifd0') {
               if (tag === 0x010F) result.make = String(readTagValue(entryOff, count, type) || '');
               else if (tag === 0x0110) result.model = String(readTagValue(entryOff, count, type) || '');
               else if (tag === 0x0112) result.orientation = String(readTagValue(entryOff, count, type) || '');
               else if (tag === 0x0131) result.software = String(readTagValue(entryOff, count, type) || '');
               else if (tag === 0x0132 && !result.dateTime) result.dateTime = String(readTagValue(entryOff, count, type) || '');
+              else if (tag === 0x013B) result.artist = String(readTagValue(entryOff, count, type) || '');
+              else if (tag === 0x8298) result.copyright = String(readTagValue(entryOff, count, type) || '');
+              else if (tag === 0x010E) result.comment = String(readTagValue(entryOff, count, type) || '');
               else if (tag === 0x8769) {
                 const sub = readTagValue(entryOff, count, type);
                 if (typeof sub === 'number') exifIfdOffset = sub;
@@ -831,7 +1354,35 @@
                   result.hasGpsTag = true;
                 }
               }
-            } else {
+            } else if (mode === 'exif') {
+              if (tag === 0x9003) {
+                const dto = String(readTagValue(entryOff, count, type) || '');
+                if (dto) result.dateTime = dto;
+              } else if (tag === 0x9011) {
+                result.tzOffset = String(readTagValue(entryOff, count, type) || '');
+              } else if (tag === 0x8827) {
+                const iso = readTagValue(entryOff, count, type);
+                if (typeof iso === 'number') result.iso = `ISO ${iso}`;
+              } else if (tag === 0x829D) {
+                const fn = readTagValue(entryOff, count, type);
+                if (typeof fn === 'number') result.fNumber = `f/${fn.toFixed(1)}`;
+              } else if (tag === 0x829A) {
+                const exp = readTagValue(entryOff, count, type);
+                if (typeof exp === 'number' && exp > 0) {
+                  result.exposure = exp < 1 ? `1/${Math.round(1 / exp)}s` : `${exp.toFixed(2)}s`;
+                }
+              } else if (tag === 0x920A) {
+                const fl = readTagValue(entryOff, count, type);
+                if (typeof fl === 'number') result.focalLength = `${fl.toFixed(1)}mm`;
+              } else if (tag === 0xA434) {
+                result.lens = String(readTagValue(entryOff, count, type) || '');
+              } else if (tag === 0xA431 || tag === 0xA435) {
+                const ser = String(readTagValue(entryOff, count, type) || '');
+                if (ser) result.serial = ser;
+              } else if (tag === 0xA430) {
+                result.owner = String(readTagValue(entryOff, count, type) || '');
+              }
+            } else if (mode === 'gps') {
               result.hasGpsTag = true;
               if (tag === 0x0001) latRef = String(readTagValue(entryOff, count, type) || 'N').toUpperCase();
               else if (tag === 0x0002 && count >= 3) {
@@ -841,261 +1392,398 @@
               else if (tag === 0x0004 && count >= 3) {
                 const raw = readTagValue(entryOff, count, type);
                 if (raw && raw.valuePtr) lngPtr = raw.valuePtr;
+              } else if (tag === 0x0005) {
+                const altRef = readTagValue(entryOff, count, type);
+                if (typeof altRef === 'number') result.altitudeRef = altRef;
+              } else if (tag === 0x0006) {
+                const alt = readTagValue(entryOff, count, type);
+                if (typeof alt === 'number') result.altitude = alt;
+              } else if (tag === 0x0007 && count >= 3) {
+                const raw = readTagValue(entryOff, count, type);
+                if (raw && raw.valuePtr) gpsTimePtr = raw.valuePtr;
+              } else if (tag === 0x001D) {
+                result.gpsDate = String(readTagValue(entryOff, count, type) || '');
               }
             }
           }
 
-          if (isGps) {
+          if (mode === 'gps') {
             if (latPtr) result.lat = dmsToDecimal(view, latPtr, little, latRef);
             if (lngPtr) result.lng = dmsToDecimal(view, lngPtr, little, lngRef);
+            if (typeof result.altitude === 'number') {
+              const signedAlt = result.altitudeRef === 1 ? -result.altitude : result.altitude;
+              result.altitude = `${signedAlt.toFixed(1)} m`;
+            }
+            if (gpsTimePtr && gpsTimePtr + 24 <= view.byteLength) {
+              const h = Math.floor(readRationalValue(view, gpsTimePtr, little) ?? 0);
+              const m = Math.floor(readRationalValue(view, gpsTimePtr + 8, little) ?? 0);
+              const s = Math.floor(readRationalValue(view, gpsTimePtr + 16, little) ?? 0);
+              result.gpsTime = `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')} UTC`;
+            }
           }
+
+          const nextIfdPos = ifdAbs + 2 + (entries * 12);
+          if (nextIfdPos + 4 <= view.byteLength) {
+            return view.getUint32(nextIfdPos, little);
+          }
+          return 0;
         };
 
-        walkIfd(ifd0Offset, false);
-        if (exifIfdOffset) walkIfd(exifIfdOffset, false);
-        if (gpsIfdOffset) walkIfd(gpsIfdOffset, true);
+        const nextIfdAfter0 = walkIfd(ifd0Offset, 'ifd0');
+        if (nextIfdAfter0 > 0 && tiffStart + nextIfdAfter0 + 2 <= view.byteLength) {
+          const thumbEntries = view.getUint16(tiffStart + nextIfdAfter0, little);
+          if (thumbEntries > 0 && thumbEntries <= 100) result.hasEmbeddedThumb = true;
+        }
+        if (exifIfdOffset) walkIfd(exifIfdOffset, 'exif');
+        if (gpsIfdOffset) walkIfd(gpsIfdOffset, 'gps');
 
         return result;
       }
 
-      // Helper: Scan PNG & WebP metadata chunks as well as JPEG APP1
-      function analyzeContainerMetadata(view, fileType, fileName) {
+      // Multi-Container Metadata Scanner (JPEG, PNG, WebP, AVIF)
+      function analyzeContainerMetadata(view, fileType, fileName, lastModified) {
+        const magicFormat = detectMagicFormat(view);
         let foundExif = false;
         let hasGps = false;
+        let hasEmbeddedThumb = false;
         let lat = null;
         let lng = null;
+        let altitude = '';
+        let gpsTimestamp = '';
         let camera = 'Not Detected';
-        let dateTime = 'Not Available';
+        let lens = '';
+        let serial = '';
+        let owner = '';
+        let artist = '';
+        let copyright = '';
+        let exposureSummary = '';
+        let dateTime = lastModified
+          ? `File Modified: ${new Date(lastModified).toISOString().replace('T', ' ').slice(0, 19)}`
+          : 'Not Available';
         let software = 'Not Detected';
         let orientation = 'Standard / Auto';
-        let formatLabel = fileType || 'Unknown';
+        let tagCount = 0;
+        const segmentsFound = [];
 
-        // 1. JPEG (0xFFD8)
-        if (view.byteLength > 4 && view.getUint16(0, false) === 0xFFD8) {
-          formatLabel = 'JPEG';
+        const applyParsedTiff = (parsed) => {
+          tagCount += parsed.tagCount;
+          if (parsed.hasEmbeddedThumb) hasEmbeddedThumb = true;
+          if (parsed.make || parsed.model) {
+            camera = [parsed.make, parsed.model].filter(Boolean).join(' ').trim();
+          }
+          if (parsed.lens) lens = parsed.lens;
+          if (parsed.serial) serial = parsed.serial;
+          if (parsed.owner) owner = parsed.owner;
+          if (parsed.artist) artist = parsed.artist;
+          if (parsed.copyright) copyright = parsed.copyright;
+          if (parsed.dateTime) dateTime = parsed.tzOffset ? `${parsed.dateTime} (${parsed.tzOffset})` : parsed.dateTime;
+          if (parsed.software) software = parsed.software;
+          if (parsed.orientation) orientation = formatOrientation(parsed.orientation);
+          if (parsed.altitude) altitude = parsed.altitude;
+          if (parsed.gpsDate || parsed.gpsTime) {
+            gpsTimestamp = [parsed.gpsDate, parsed.gpsTime].filter(Boolean).join(' ');
+          }
+          const expParts = [parsed.fNumber, parsed.exposure, parsed.iso, parsed.focalLength].filter(Boolean);
+          if (expParts.length) exposureSummary = expParts.join(' • ');
+          if (parsed.hasGpsTag || (parsed.lat !== null && parsed.lng !== null)) {
+            hasGps = true;
+            const safe = safeLatLng(parsed.lat, parsed.lng);
+            if (safe) { lat = safe.lat; lng = safe.lng; }
+          }
+        };
+
+        if (magicFormat === 'JPEG') {
           let offset = 2;
-          while (offset < view.byteLength - 4) {
+          while (offset + 4 <= view.byteLength) {
             const marker = view.getUint16(offset, false);
-            offset += 2;
-            const segLen = view.getUint16(offset, false);
+            if ((marker & 0xFF00) !== 0xFF00 || marker === 0xFFDA || marker === 0xFFD9) break;
+            const segLen = view.getUint16(offset + 2, false);
+            if (segLen < 2 || offset + 2 + segLen > view.byteLength) break;
 
             if (marker === 0xFFE1) {
-              const headerStr = readAscii(view, offset + 2, 4);
+              const headerStr = readAscii(view, offset + 4, 4);
               if (headerStr === 'Exif') {
                 foundExif = true;
-                const parsed = parseTiffBlock(view, offset + 8);
-                if (parsed.make || parsed.model) {
-                  camera = [parsed.make, parsed.model].filter(Boolean).join(' ').trim();
-                }
-                if (parsed.dateTime) dateTime = parsed.dateTime;
-                if (parsed.software) software = parsed.software;
-                if (parsed.orientation) orientation = `Tag #${parsed.orientation}`;
-                if (parsed.hasGpsTag || (parsed.lat !== null && parsed.lng !== null)) {
-                  hasGps = true;
-                  lat = parsed.lat;
-                  lng = parsed.lng;
+                segmentsFound.push('APP1:EXIF');
+                applyParsedTiff(parseTiffBlock(view, offset + 10));
+              } else {
+                const xmpProbe = readAscii(view, offset + 4, Math.min(segLen - 2, 60));
+                if (xmpProbe.includes('adobe.com/xap')) {
+                  foundExif = true;
+                  segmentsFound.push('APP1:XMP');
+                  if (software === 'Not Detected') software = 'Embedded XMP Packet';
                 }
               }
-
-              let segmentBytes = '';
-              for (let i = 0; i < Math.min(segLen, 2500); i++) {
-                const charCode = view.getUint8(offset + 2 + i);
-                if (charCode >= 32 && charCode <= 126) segmentBytes += String.fromCharCode(charCode);
-              }
-              if (!hasGps && (segmentBytes.includes('GPS') || segmentBytes.includes('GPSVersionID'))) {
-                hasGps = true;
-              }
-              if (camera === 'Not Detected') {
-                const cameraPatterns = ['Apple', 'iPhone', 'Samsung', 'Canon', 'Nikon', 'Sony', 'Google', 'Xiaomi', 'OnePlus', 'Realme', 'Vivo', 'Oppo'];
-                for (const brand of cameraPatterns) {
-                  if (segmentBytes.includes(brand)) {
-                    camera = brand + ' Device Detected';
-                    break;
-                  }
-                }
-              }
-              break;
-            } else if ((marker & 0xFF00) !== 0xFF00) {
-              break;
-            } else {
-              offset += segLen;
+            } else if (marker === 0xFFE2) {
+              const iccProbe = readAscii(view, offset + 4, 12);
+              if (iccProbe.includes('ICC_PROFILE')) segmentsFound.push('APP2:ICC');
+            } else if (marker === 0xFFED) {
+              foundExif = true;
+              segmentsFound.push('APP13:IPTC');
+            } else if (marker === 0xFFFE) {
+              foundExif = true;
+              segmentsFound.push('COM');
             }
+
+            offset += 2 + segLen;
           }
-        }
-        // 2. PNG (89 50 4E 47)
-        else if (view.byteLength > 12 && view.getUint32(0, false) === 0x89504E47) {
-          formatLabel = 'PNG';
+        } else if (magicFormat === 'PNG') {
           let pos = 8;
-          const pngMetaChunks = [];
           while (pos + 12 <= view.byteLength) {
             const len = view.getUint32(pos, false);
+            if (pos + 12 + len > view.byteLength) break;
             const chunkType = readAscii(view, pos + 4, 4);
-            if (['tEXt', 'iTXt', 'zTXt', 'eXIf', 'tIME'].includes(chunkType)) {
-              foundExif = true;
-              pngMetaChunks.push(chunkType);
-              if (chunkType === 'eXIf' && pos + 8 + len <= view.byteLength) {
-                const parsed = parseTiffBlock(view, pos + 8);
-                if (parsed.make || parsed.model) camera = [parsed.make, parsed.model].filter(Boolean).join(' ');
-                if (parsed.dateTime) dateTime = parsed.dateTime;
-                if (parsed.software) software = parsed.software;
-                if (parsed.hasGpsTag || (parsed.lat !== null && parsed.lng !== null)) {
-                  hasGps = true;
-                  lat = parsed.lat;
-                  lng = parsed.lng;
-                }
-              }
-              const chunkText = readAscii(view, pos + 8, Math.min(len, 600));
-              if (chunkText.toLowerCase().includes('gps') || chunkText.toLowerCase().includes('latitude')) {
-                hasGps = true;
-              }
-              if (software === 'Not Detected' && chunkText) {
-                software = `PNG ${chunkType} chunk`;
+            if (['tEXt', 'iTXt', 'zTXt', 'eXIf', 'tIME', 'iCCP'].includes(chunkType)) {
+              segmentsFound.push(`PNG:${chunkType}`);
+              if (chunkType !== 'iCCP') { foundExif = true; tagCount += 1; }
+              if (chunkType === 'eXIf') {
+                applyParsedTiff(parseTiffBlock(view, pos + 8));
+              } else if (chunkType === 'tEXt' && len > 2) {
+                const rawText = readAscii(view, pos + 8, Math.min(len, 240));
+                if (rawText && software === 'Not Detected') software = `PNG tEXt (${rawText.slice(0, 60)})`;
               }
             }
             pos += 12 + len;
-            if (chunkType === 'IEND' || len < 0) break;
+            if (chunkType === 'IEND') break;
           }
-          if (foundExif && camera === 'Not Detected') {
-            camera = `PNG Chunk (${pngMetaChunks.join(', ')})`;
-          }
-        }
-        // 3. WebP (RIFF....WEBP)
-        else if (view.byteLength > 16 && readAscii(view, 0, 4) === 'RIFF' && readAscii(view, 8, 4) === 'WEBP') {
-          formatLabel = 'WebP';
+        } else if (magicFormat === 'WebP') {
           let pos = 12;
           while (pos + 8 <= view.byteLength) {
             const fourCC = readAscii(view, pos, 4);
             const chunkSize = view.getUint32(pos + 4, true);
-            if (fourCC === 'EXIF' || fourCC === 'XMP ') {
-              foundExif = true;
+            if (chunkSize === 0 || pos + 8 + chunkSize > view.byteLength) break;
+            if (fourCC === 'EXIF' || fourCC === 'XMP ' || fourCC === 'ICCP') {
+              segmentsFound.push(`WebP:${fourCC.trim()}`);
+              if (fourCC !== 'ICCP') { foundExif = true; tagCount += 1; }
               if (fourCC === 'EXIF') {
                 const hasExifHeader = readAscii(view, pos + 8, 4) === 'Exif';
-                const tiffOff = hasExifHeader ? pos + 14 : pos + 8;
-                const parsed = parseTiffBlock(view, tiffOff);
-                if (parsed.make || parsed.model) camera = [parsed.make, parsed.model].filter(Boolean).join(' ');
-                if (parsed.dateTime) dateTime = parsed.dateTime;
-                if (parsed.software) software = parsed.software;
-                if (parsed.hasGpsTag || (parsed.lat !== null && parsed.lng !== null)) {
-                  hasGps = true;
-                  lat = parsed.lat;
-                  lng = parsed.lng;
-                }
-              } else {
-                const xmpText = readAscii(view, pos + 8, Math.min(chunkSize, 1200));
-                if (xmpText.toLowerCase().includes('gps')) hasGps = true;
-                if (software === 'Not Detected') software = 'WebP XMP Packet';
+                applyParsedTiff(parseTiffBlock(view, hasExifHeader ? pos + 14 : pos + 8));
               }
             }
-            pos += 8 + chunkSize + (chunkSize % 2);
+            const nextPos = pos + 8 + chunkSize + (chunkSize % 2);
+            if (nextPos <= pos) break;
+            pos = nextPos;
           }
+        } else if (magicFormat === 'AVIF') {
+          const probe = readAscii(view, 0, Math.min(view.byteLength, 32768));
+          if (probe.includes('Exif')) { foundExif = true; segmentsFound.push('AVIF:Exif'); }
+          if (probe.includes('http://ns.adobe.com/xap')) { foundExif = true; segmentsFound.push('AVIF:XMP'); }
+          if (probe.includes('colr')) segmentsFound.push('AVIF:colr');
         }
+
+        // Compute Privacy Risk Score (0-100)
+        const isNullIsland = lat === 0 && lng === 0;
+        let riskScore = 0;
+        if (hasGps && !isNullIsland) riskScore += (lat !== null && lng !== null) ? 60 : 40;
+        if (camera !== 'Not Detected') riskScore += 15;
+        if (serial || owner) riskScore += 12;
+        if (hasEmbeddedThumb) riskScore += 10;
+        if (!dateTime.startsWith('File Modified:') && dateTime !== 'Not Available') riskScore += 8;
+        if (artist || copyright) riskScore += 5;
+        if (foundExif && riskScore < 20) riskScore = 20;
+        riskScore = Math.min(100, riskScore);
 
         return {
           name: fileName,
-          formatLabel,
+          formatLabel: magicFormat || fileType || 'Unknown',
+          isValidMagic: Boolean(magicFormat),
           foundExif,
           hasGps,
+          isNullIsland,
+          hasEmbeddedThumb,
           lat,
           lng,
+          altitude,
+          gpsTimestamp,
           camera,
+          lens,
+          serial,
+          owner,
+          artist,
+          copyright,
+          exposureSummary,
           dateTime,
           software,
-          orientation
+          orientation,
+          tagCount,
+          segmentsFound: [...new Set(segmentsFound)],
+          riskScore
         };
       }
 
-      // 3. INTELLIGENT BINARY EXIF & GPS SCANNER (Single + Batch)
       function scanSingleBuffer(file, index) {
         return new Promise((resolve) => {
-          const reader = new FileReader();
-          reader.onload = function (e) {
-            const view = new DataView(e.target.result);
-            const meta = analyzeContainerMetadata(view, file.type, file.name);
-            const report = {
+          if (file.size === 0) {
+            resolve({
               index,
               name: file.name,
-              size: (file.size / 1024).toFixed(1) + ' KB',
-              type: file.type || meta.formatLabel,
+              sizeBytes: 0,
+              size: '0 KB',
+              type: 'Empty',
+              isValidMagic: false,
+              camera: 'Empty File',
+              dateTime: 'Not Available',
+              software: 'Not Detected',
+              orientation: 'Standard',
+              foundExif: false,
+              hasGps: false,
+              isNullIsland: false,
+              hasEmbeddedThumb: false,
+              lat: null,
+              lng: null,
+              tagCount: 0,
+              segmentsFound: [],
+              riskScore: 0,
+              hashShort: '00000000',
+              scrubbedVerified: false
+            });
+            return;
+          }
+
+          const slice = file.slice(0, Math.min(file.size, CONFIG.HEADER_SLICE_BYTES));
+          slice.arrayBuffer().then(async (buf) => {
+            const view = new DataView(buf);
+            const meta = analyzeContainerMetadata(view, file.type, file.name, file.lastModified);
+            const hashShort = await sha256Short(buf);
+            resolve({
+              index,
+              name: file.name,
+              sizeBytes: file.size,
+              size: formatBytes(file.size),
+              type: meta.formatLabel,
+              isValidMagic: meta.isValidMagic,
               camera: meta.camera,
+              lens: meta.lens,
+              serial: meta.serial,
+              owner: meta.owner,
+              artist: meta.artist,
+              copyright: meta.copyright,
+              exposureSummary: meta.exposureSummary,
               dateTime: meta.dateTime,
               software: meta.software,
               orientation: meta.orientation,
+              altitude: meta.altitude,
+              gpsTimestamp: meta.gpsTimestamp,
               foundExif: meta.foundExif,
               hasGps: meta.hasGps,
+              isNullIsland: meta.isNullIsland,
+              hasEmbeddedThumb: meta.hasEmbeddedThumb,
               lat: meta.lat,
               lng: meta.lng,
+              tagCount: meta.tagCount,
+              segmentsFound: meta.segmentsFound,
+              riskScore: meta.riskScore,
+              hashShort,
               scrubbedVerified: false
-            };
-            resolve(report);
-          };
-          reader.readAsArrayBuffer(file);
+            });
+          }).catch(() => {
+            resolve({
+              index,
+              name: file.name,
+              sizeBytes: file.size,
+              size: formatBytes(file.size),
+              type: file.type || 'Unknown',
+              isValidMagic: false,
+              camera: 'Read Error',
+              dateTime: 'Not Available',
+              software: 'Not Detected',
+              orientation: 'Standard',
+              foundExif: false,
+              hasGps: false,
+              isNullIsland: false,
+              hasEmbeddedThumb: false,
+              lat: null,
+              lng: null,
+              tagCount: 0,
+              segmentsFound: [],
+              riskScore: 0,
+              hashShort: 'Unavailable',
+              scrubbedVerified: false
+            });
+          });
         });
       }
 
-      function scanFileMetadata(file) {
-        const currentReport = scannedReports[activeIndex];
-        if (currentReport) {
-          renderRadarTable(currentReport, currentReport.foundExif, currentReport.hasGps);
-          return;
-        }
-        scanSingleBuffer(file, activeIndex).then((rep) => {
-          scannedReports[activeIndex] = rep;
-          renderRadarTable(rep, rep.foundExif, rep.hasGps);
-        });
+      function updateRiskMeter(score) {
+        const clamped = Math.max(0, Math.min(100, Number(score) || 0));
+        let label = 'Safe';
+        let color = '#10b981';
+        if (clamped >= 70) { label = 'CRITICAL RISK'; color = '#ef4444'; }
+        else if (clamped >= 40) { label = 'HIGH RISK'; color = '#f97316'; }
+        else if (clamped >= 15) { label = 'MODERATE'; color = '#f59e0b'; }
+        riskScoreText.textContent = `${clamped} / 100 (${label})`;
+        riskScoreText.style.color = color;
+        riskBarFill.style.width = `${clamped}%`;
+        riskBarFill.style.background = color;
       }
 
-      function renderRadarTable(info, foundExif, hasGps) {
-        const mapUrl = (info.lat !== null && info.lng !== null)
-          ? `https://www.google.com/maps?q=${info.lat},${info.lng}`
+      function renderRadarTable(info) {
+        updateRiskMeter(info.scrubbedVerified ? 0 : info.riskScore);
+        const safeCoords = safeLatLng(info.lat, info.lng);
+        const mapUrl = safeCoords
+          ? `https://www.google.com/maps?q=${encodeURIComponent(`${safeCoords.lat},${safeCoords.lng}`)}`
           : 'https://www.google.com/maps';
+        const osmUrl = safeCoords
+          ? `https://www.openstreetmap.org/?mlat=${encodeURIComponent(safeCoords.lat)}&mlon=${encodeURIComponent(safeCoords.lng)}#map=15/${encodeURIComponent(safeCoords.lat)}/${encodeURIComponent(safeCoords.lng)}`
+          : '';
 
-        const gpsText = (info.lat !== null && info.lng !== null)
-          ? `${info.lat}, ${info.lng}`
+        const gpsText = safeCoords
+          ? (info.isNullIsland ? '0, 0 (Empty / Null Island GPS)' : `${safeCoords.lat}, ${safeCoords.lng}`)
           : 'Location Tagged in Photo!';
 
         let rows = `
-          <tr><td>File Name</td><td>${info.name}</td></tr>
-          <tr><td>Size &amp; Type</td><td>${info.size} (${info.type})</td></tr>
-          <tr><td>Hardware Model</td><td>${info.camera}</td></tr>
-          <tr><td>Captured Time</td><td>${info.dateTime || 'Not Available'}</td></tr>
-          <tr><td>Software / Tag</td><td>${info.software || 'Not Detected'}</td></tr>
-          <tr><td>Orientation</td><td>${info.orientation || 'Standard / Auto'}</td></tr>
+          <tr><td>File Name</td><td>${escapeHtml(info.name)}</td></tr>
+          <tr><td>Size &amp; Format</td><td>${escapeHtml(info.size)} (${escapeHtml(info.type)})</td></tr>
+          <tr><td>SHA-256 (Header)</td><td><code>${escapeHtml(info.hashShort)}</code></td></tr>
+          <tr><td>Hardware Model</td><td>${escapeHtml(info.camera)}</td></tr>
+          ${info.lens ? `<tr><td>Lens Model</td><td>${escapeHtml(info.lens)}</td></tr>` : ''}
+          ${info.serial ? `<tr><td>Serial Number</td><td>${escapeHtml(info.serial)}</td></tr>` : ''}
+          ${info.owner ? `<tr><td>Camera Owner</td><td>${escapeHtml(info.owner)}</td></tr>` : ''}
+          ${info.exposureSummary ? `<tr><td>Camera Settings</td><td>${escapeHtml(info.exposureSummary)}</td></tr>` : ''}
+          <tr><td>Timestamp</td><td>${escapeHtml(info.dateTime)}</td></tr>
+          <tr><td>Software / Tag</td><td>${escapeHtml(info.software)}</td></tr>
+          ${info.artist || info.copyright ? `<tr><td>Author / Copyright</td><td>${escapeHtml([info.artist, info.copyright].filter(Boolean).join(' • '))}</td></tr>` : ''}
+          <tr><td>Orientation</td><td>${escapeHtml(info.orientation)}</td></tr>
+          ${info.hasEmbeddedThumb ? `<tr style="color:#f59e0b;"><td>Hidden Thumbnail</td><td>⚠️ Embedded IFD1 Preview Found</td></tr>` : ''}
+          <tr><td>Headers Found</td><td>${info.segmentsFound.length ? escapeHtml(info.segmentsFound.join(', ')) + ` (${info.tagCount} tags)` : 'None'}</td></tr>
         `;
 
-        if (foundExif) {
-          rows += `
-            <tr style="color: #f59e0b; font-weight: bold;">
-              <td>Metadata Status</td>
-              <td>⚠️ Active EXIF / Header Tags Found!</td>
-            </tr>
-          `;
+        if (info.scrubbedVerified) {
+          rows += `<tr style="color:#34d399;font-weight:bold;"><td>Metadata Status</td><td>🛡️ Verified Clean (0 EXIF / 0 GPS)</td></tr>`;
+        } else if (info.foundExif) {
+          rows += `<tr style="color:#f59e0b;font-weight:bold;"><td>Metadata Status</td><td>⚠️ Active EXIF / Metadata Found!</td></tr>`;
         } else {
-          rows += `
-            <tr style="color: #34d399;">
-              <td>Metadata Status</td>
-              <td>✅ Clean or Header-Free (0 Bytes Server)</td>
-            </tr>
-          `;
+          rows += `<tr style="color:#34d399;"><td>Metadata Status</td><td>✅ Already Clean (0 Metadata)</td></tr>`;
         }
 
-        if (hasGps) {
+        if (info.hasGps && !info.scrubbedVerified) {
           rows += `
-            <tr style="color: #ef4444; font-weight: bold;">
+            <tr style="color:#ef4444;font-weight:bold;">
               <td>GPS Coordinates</td>
               <td>
-                🚨 ${gpsText}
+                🚨 ${escapeHtml(gpsText)} ${info.altitude ? `(${escapeHtml(info.altitude)})` : ''}
+                ${info.gpsTimestamp ? `<br><small style="color:#fca5a5;">GPS Fix: ${escapeHtml(info.gpsTimestamp)}</small>` : ''}
                 <br>
-                <a class="map-btn" href="${mapUrl}" target="_blank" rel="noopener">Open Exact Map Pin</a>
+                ${!info.isNullIsland ? `<a class="map-btn" href="${escapeHtml(mapUrl)}" target="_blank" rel="noopener noreferrer">Google Maps</a>` : ''}
+                ${osmUrl && !info.isNullIsland ? `<a class="map-btn osm" href="${escapeHtml(osmUrl)}" target="_blank" rel="noopener noreferrer">OpenStreetMap</a>` : ''}
+                ${safeCoords ? `<button type="button" class="map-btn secondary" id="btnCopyGps" data-coords="${escapeHtml(`${safeCoords.lat}, ${safeCoords.lng}`)}">Copy GPS</button>` : ''}
               </td>
             </tr>
           `;
         } else {
-          rows += `
-            <tr><td>GPS Coordinates</td><td><span style="color:#34d399;">No Geotags Found</span></td></tr>
-          `;
+          rows += `<tr><td>GPS Coordinates</td><td><span style="color:#34d399;">No Geotags Found</span></td></tr>`;
         }
 
         metaTable.innerHTML = rows;
+
+        const copyBtn = document.getElementById('btnCopyGps');
+        if (copyBtn) {
+          copyBtn.addEventListener('click', () => {
+            navigator.clipboard?.writeText(copyBtn.getAttribute('data-coords') || '')
+              .then(() => notify('GPS coordinates copied to clipboard!'))
+              .catch(() => notify('Copy failed. Please select manually.', 'error'));
+          });
+        }
       }
 
       function removeFileFromBatch(idx) {
@@ -1103,15 +1791,21 @@
         uploadedFiles.splice(idx, 1);
         scannedReports.splice(idx, 1);
         scannedReports.forEach((rep, i) => { rep.index = i; });
-
         if (uploadedFiles.length === 0) {
-          btnReset.click();
+          resetAll();
           return;
         }
-
         activeIndex = Math.min(activeIndex, uploadedFiles.length - 1);
-        batchCountBadge.textContent = `${uploadedFiles.length} File(s) Selected`;
+        batchCountBadge.textContent = `${uploadedFiles.length} File(s)`;
         selectBatchFile(activeIndex);
+      }
+
+      function getFilteredReports() {
+        return scannedReports.filter((rep) => {
+          if (activeFilter === 'gps') return rep.hasGps;
+          if (activeFilter === 'exif') return rep.foundExif || rep.hasGps;
+          return true;
+        });
       }
 
       function renderBatchQueue() {
@@ -1121,303 +1815,583 @@
         }
         batchQueueBox.style.display = 'block';
 
-        const gpsCount = scannedReports.filter(r => r.hasGps).length;
-        const exifCount = scannedReports.filter(r => r.foundExif).length;
-        batchThreatSummary.textContent = `GPS: ${gpsCount} | EXIF: ${exifCount} | Clean: ${scannedReports.length - exifCount}`;
+        const gpsCount = scannedReports.filter(r => r.hasGps && !r.scrubbedVerified).length;
+        const exifCount = scannedReports.filter(r => r.foundExif && !r.scrubbedVerified).length;
+        const cleanCount = scannedReports.filter(r => !r.foundExif && !r.hasGps).length;
+        const totalSize = scannedReports.reduce((acc, r) => acc + (r.sizeBytes || 0), 0);
 
-        batchQueueList.innerHTML = scannedReports.map((rep, idx) => {
+        batchThreatSummary.textContent = `GPS: ${gpsCount} | EXIF: ${exifCount} | Clean: ${cleanCount} (${formatBytes(totalSize)})`;
+        btnRemoveClean.style.display = (uploadedFiles.length > 1 && cleanCount > 0 && (gpsCount + exifCount) > 0) ? 'inline-block' : 'none';
+
+        const visible = getFilteredReports();
+
+        batchQueueList.innerHTML = visible.map((rep) => {
+          const idx = rep.index;
           let badgeClass = 'pill-clean';
           let badgeText = '✅ Clean';
           if (rep.scrubbedVerified) {
             badgeClass = 'pill-verified';
-            badgeText = '🛡️ Verified Clean';
+            badgeText = '🛡️ Verified';
           } else if (rep.hasGps) {
             badgeClass = 'pill-gps';
-            badgeText = (rep.lat !== null && rep.lng !== null) ? `🚨 GPS (${rep.lat}, ${rep.lng})` : '🚨 GPS Found';
+            badgeText = '🚨 GPS';
           } else if (rep.foundExif) {
             badgeClass = 'pill-exif';
-            badgeText = '⚠️ EXIF Found';
+            badgeText = `⚠️ EXIF (${rep.riskScore})`;
           }
 
           return `
             <div class="batch-item ${idx === activeIndex ? 'active-item' : ''}" data-file-idx="${idx}">
-              <span><strong>${idx + 1}.</strong> ${rep.name} <small style="color:#64748b;">(${rep.size})</small></span>
+              <span class="batch-name-wrap"><strong>${idx + 1}.</strong> ${escapeHtml(rep.name)} <small style="color:#94a3b8;">(${escapeHtml(rep.size)})</small></span>
               <div class="batch-item-meta">
                 <span class="tag-pill ${badgeClass}">${badgeText}</span>
+                ${uploadedFiles.length > 1 ? `<button type="button" class="btn-mini btn-single-dl" data-dl-idx="${idx}" title="Scrub & download only this image">⬇️</button>` : ''}
                 ${uploadedFiles.length > 1 ? `<button type="button" class="btn-remove-item" data-remove-idx="${idx}" title="Remove file">✕</button>` : ''}
               </div>
             </div>
           `;
-        }).join('');
+        }).join('') || `<div style="padding:0.65rem;color:#94a3b8;font-size:0.82rem;">No files match this filter.</div>`;
 
         batchQueueList.querySelectorAll('.batch-item').forEach((el) => {
-          el.addEventListener('click', () => {
-            const idx = Number(el.getAttribute('data-file-idx'));
-            selectBatchFile(idx);
+          el.addEventListener('click', () => selectBatchFile(Number(el.getAttribute('data-file-idx'))));
+        });
+
+        batchQueueList.querySelectorAll('.btn-single-dl').forEach((btn) => {
+          btn.addEventListener('click', async (ev) => {
+            ev.stopPropagation();
+            if (isProcessingBatch) return;
+            const dIdx = Number(btn.getAttribute('data-dl-idx'));
+            await scrubAndDownloadOneIndex(dIdx);
           });
         });
 
         batchQueueList.querySelectorAll('.btn-remove-item').forEach((btn) => {
           btn.addEventListener('click', (ev) => {
             ev.stopPropagation();
-            const rIdx = Number(btn.getAttribute('data-remove-idx'));
-            removeFileFromBatch(rIdx);
+            removeFileFromBatch(Number(btn.getAttribute('data-remove-idx')));
           });
         });
       }
+
+      btnRemoveClean.addEventListener('click', () => {
+        if (isProcessingBatch) return;
+        const keptFiles = [];
+        const keptReports = [];
+        scannedReports.forEach((rep, i) => {
+          if (rep.hasGps || rep.foundExif) {
+            rep.index = keptFiles.length;
+            keptFiles.push(uploadedFiles[i]);
+            keptReports.push(rep);
+          }
+        });
+        if (!keptFiles.length) return;
+        uploadedFiles = keptFiles;
+        scannedReports = keptReports;
+        activeIndex = 0;
+        batchCountBadge.textContent = `${uploadedFiles.length} File(s)`;
+        selectBatchFile(0);
+        notify(`Filtered batch to ${uploadedFiles.length} file(s) with active metadata.`);
+      });
+
+      filterTabs.querySelectorAll('.filter-tab').forEach((tab) => {
+        tab.addEventListener('click', () => {
+          filterTabs.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+          tab.classList.add('active');
+          activeFilter = tab.getAttribute('data-filter') || 'all';
+          const visible = getFilteredReports();
+          if (visible.length && !visible.some(r => r.index === activeIndex)) {
+            selectBatchFile(visible[0].index);
+          } else {
+            renderBatchQueue();
+          }
+        });
+      });
 
       function selectBatchFile(idx) {
         if (idx < 0 || idx >= uploadedFiles.length) return;
         activeIndex = idx;
         const targetFile = uploadedFiles[idx];
-        const reader = new FileReader();
-        reader.onload = function (e) {
-          imagePreview.src = e.target.result;
-          scanFileMetadata(targetFile);
-          renderBatchQueue();
+
+        if (activePreviewUrl) {
+          URL.revokeObjectURL(activePreviewUrl);
+          activePreviewUrl = null;
+        }
+        activePreviewUrl = URL.createObjectURL(targetFile);
+        imgDimChip.textContent = 'Loading…';
+        imagePreview.onload = () => {
+          const w = imagePreview.naturalWidth;
+          const h = imagePreview.naturalHeight;
+          const mp = ((w * h) / 1e6).toFixed(1);
+          imgDimChip.textContent = `${w} × ${h} px (${mp} MP)`;
         };
-        reader.readAsDataURL(targetFile);
+        imagePreview.src = activePreviewUrl;
+
+        if (scannedReports[idx]) renderRadarTable(scannedReports[idx]);
+        renderBatchQueue();
       }
 
-      // 4. BATCH & SINGLE FILE HANDLER
-      async function handleIncomingFiles(fileList) {
-        if (!fileList || fileList.length === 0) return;
+      async function handleIncomingFiles(fileList, appendMode = false) {
+        if (!fileList || fileList.length === 0 || isProcessingBatch) return;
 
-        uploadedFiles = Array.from(fileList).filter(f => f.type.startsWith('image/'));
-        if (uploadedFiles.length === 0) {
-          notify('Kripya valid image file (JPG, PNG, WebP) upload karein.', 'error');
+        const incoming = Array.from(fileList);
+        const roomLeft = CONFIG.MAX_BATCH_FILES - (appendMode ? uploadedFiles.length : 0);
+        if (roomLeft <= 0) {
+          notify(`Maximum ${CONFIG.MAX_BATCH_FILES} files per batch reached.`, 'error');
           return;
         }
 
-        activeIndex = 0;
-        verifyProofBox.classList.remove('active');
-        verifyProofBox.innerHTML = '';
-        setProgress('');
-        batchCountBadge.textContent = `${uploadedFiles.length} File(s) Selected`;
+        const existingKeys = new Set(
+          (appendMode ? uploadedFiles : []).map(f => `${f.name}:${f.size}:${f.lastModified}`)
+        );
+        let duplicateSkipped = 0;
 
-        scannedReports = await Promise.all(
-          uploadedFiles.map((file, i) => scanSingleBuffer(file, i))
+        const validCandidates = incoming.slice(0, roomLeft).filter((f) => {
+          const looksImage = f.type.startsWith('image/') || /\.(jpe?g|jfif|png|webp|avif)$/i.test(f.name);
+          if (!looksImage) return false;
+          if (f.size === 0 || f.size > CONFIG.MAX_FILE_BYTES) {
+            notify(`${f.name} skipped (empty or >80MB limit).`, 'error');
+            return false;
+          }
+          const key = `${f.name}:${f.size}:${f.lastModified}`;
+          if (existingKeys.has(key)) {
+            duplicateSkipped += 1;
+            return false;
+          }
+          existingKeys.add(key);
+          return true;
+        });
+
+        if (validCandidates.length === 0) {
+          notify(
+            duplicateSkipped > 0
+              ? 'Duplicate image(s) already in queue.'
+              : 'Kripya valid image file (JPG, PNG, WebP, AVIF) upload karein.',
+            'error'
+          );
+          return;
+        }
+
+        const startIndex = appendMode ? uploadedFiles.length : 0;
+        const newReports = await Promise.all(
+          validCandidates.map((file, i) => scanSingleBuffer(file, startIndex + i))
         );
 
-        const firstFile = uploadedFiles[0];
-        const reader = new FileReader();
-        reader.onload = function (e) {
-          imagePreview.src = e.target.result;
-          dropZone.style.display = 'none';
-          previewWorkspace.classList.add('active');
-          scanFileMetadata(firstFile);
-          renderBatchQueue();
-          notify(`${uploadedFiles.length} file(s) scanned locally in memory.`);
-          trackAnalytics('files_loaded', `${uploadedFiles.length}_images`, uploadedFiles.length);
-        };
-        reader.readAsDataURL(firstFile);
+        const acceptedFiles = [];
+        const acceptedReports = [];
+        newReports.forEach((rep, i) => {
+          if (rep.isValidMagic) {
+            acceptedFiles.push(validCandidates[i]);
+            rep.index = (appendMode ? uploadedFiles.length : 0) + acceptedFiles.length - 1;
+            acceptedReports.push(rep);
+          } else {
+            notify(`${validCandidates[i].name} rejected (invalid image signature).`, 'error');
+          }
+        });
+
+        if (!acceptedFiles.length) return;
+
+        if (appendMode) {
+          uploadedFiles = uploadedFiles.concat(acceptedFiles);
+          scannedReports = scannedReports.concat(acceptedReports);
+        } else {
+          uploadedFiles = acceptedFiles;
+          scannedReports = acceptedReports;
+          activeIndex = 0;
+        }
+
+        verifyProofBox.classList.remove('active');
+        verifyProofBox.innerHTML = '';
+        setProgress(0, '');
+        batchCountBadge.textContent = `${uploadedFiles.length} File(s)`;
+        dropZone.style.display = 'none';
+        previewWorkspace.classList.add('active');
+        selectBatchFile(activeIndex);
+
+        if (window.innerWidth <= 768) {
+          previewWorkspace.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        const gpsFound = acceptedReports.filter(r => r.hasGps).length;
+        notify(
+          gpsFound > 0
+            ? `⚠️ ${acceptedFiles.length} scanned — ${gpsFound} file(s) me GPS location mila!`
+            : `${acceptedFiles.length} file(s) scanned locally in memory.`,
+          gpsFound > 0 ? 'error' : 'success'
+        );
+        trackAnalytics('files_loaded', `${acceptedFiles.length}_images`, acceptedFiles.length);
       }
 
+      // Dropzone, Keyboard & Clipboard Paste Events
       dropZone.addEventListener('click', () => fileInput.click());
-      fileInput.addEventListener('change', (e) => handleIncomingFiles(e.target.files));
-
-      dropZone.addEventListener('dragover', (e) => {
-        e.preventDefault();
-        dropZone.style.borderColor = '#10b981';
-      });
-
-      dropZone.addEventListener('dragleave', () => {
-        dropZone.style.borderColor = '#334155';
-      });
-
-      dropZone.addEventListener('drop', (e) => {
-        e.preventDefault();
-        dropZone.style.borderColor = '#334155';
-        if (e.dataTransfer.files.length > 0) {
-          handleIncomingFiles(e.dataTransfer.files);
+      dropZone.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          fileInput.click();
         }
       });
 
-      // 5. SANITIZATION CORE (Orientation-Aware Canvas Re-encoding + Post-Scrub Verification)
-      function scrubSingleImage(file, mimeType, quality) {
-        return new Promise((resolve) => {
+      btnAddMore.addEventListener('click', () => {
+        fileInput.dataset.append = '1';
+        fileInput.click();
+      });
+
+      fileInput.addEventListener('change', (e) => {
+        const isAppend = fileInput.dataset.append === '1';
+        fileInput.dataset.append = '0';
+        handleIncomingFiles(e.target.files, isAppend);
+        fileInput.value = '';
+      });
+
+      dropZone.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        dropZone.classList.add('drag-over');
+      });
+
+      dropZone.addEventListener('dragleave', () => dropZone.classList.remove('drag-over'));
+
+      dropZone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        dropZone.classList.remove('drag-over');
+        if (e.dataTransfer.files.length > 0) handleIncomingFiles(e.dataTransfer.files, false);
+      });
+
+      document.addEventListener('paste', (e) => {
+        if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
+        const items = e.clipboardData?.items;
+        if (!items) return;
+        const pasted = [];
+        for (const item of items) {
+          if (item.type.startsWith('image/')) {
+            const f = item.getAsFile();
+            if (f) pasted.push(f);
+          }
+        }
+        if (pasted.length) handleIncomingFiles(pasted, uploadedFiles.length > 0);
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT' || e.target.tagName === 'TEXTAREA')) return;
+        if (e.key === 'Escape' && !isProcessingBatch && uploadedFiles.length > 0) {
+          resetAll();
+        } else if (e.key === 'ArrowDown' && uploadedFiles.length > 1) {
+          e.preventDefault();
+          selectBatchFile((activeIndex + 1) % uploadedFiles.length);
+        } else if (e.key === 'ArrowUp' && uploadedFiles.length > 1) {
+          e.preventDefault();
+          selectBatchFile((activeIndex - 1 + uploadedFiles.length) % uploadedFiles.length);
+        }
+      });
+
+      btnCancelBatch.addEventListener('click', () => {
+        if (isProcessingBatch) {
+          cancelRequested = true;
+          notify('Stopping batch after current image...', 'error');
+        }
+      });
+
+      window.addEventListener('beforeunload', (e) => {
+        if (isProcessingBatch) {
+          e.preventDefault();
+          e.returnValue = '';
+        }
+      });
+
+      // Fast Sanitization Core (No Double-Orientation Bug)
+      function resolveOutputMime(file, mode) {
+        if (mode === 'webp') return { mime: 'image/webp', ext: 'webp' };
+        if (mode === 'jpeg') return { mime: 'image/jpeg', ext: 'jpg' };
+        if (mode === 'png') return { mime: 'image/png', ext: 'png' };
+        if (file.type === 'image/png') return { mime: 'image/png', ext: 'png' };
+        if (file.type === 'image/webp') return { mime: 'image/webp', ext: 'webp' };
+        return { mime: 'image/jpeg', ext: 'jpg' };
+      }
+
+      async function scrubSingleImage(file, mimeType, quality) {
+        const objectUrl = URL.createObjectURL(file);
+        try {
           const img = new Image();
-          const reader = new FileReader();
-          reader.onload = function (e) {
-            img.src = e.target.result;
-            img.onload = function () {
-              const width = img.naturalWidth || img.width;
-              const height = img.naturalHeight || img.height;
-              const canvas = document.createElement('canvas');
-              canvas.width = width;
-              canvas.height = height;
-              const ctx = canvas.getContext('2d');
-              if ('imageOrientation' in ctx) {
-                ctx.imageOrientation = 'from-image';
-              }
-              ctx.drawImage(img, 0, 0, width, height);
-              canvas.toBlob(async (blob) => {
-                let remainingExif = false;
-                let remainingGps = false;
-                try {
-                  if (blob) {
-                    const buf = await blob.arrayBuffer();
-                    const postCheck = analyzeContainerMetadata(new DataView(buf), mimeType, file.name);
-                    remainingExif = postCheck.foundExif;
-                    remainingGps = postCheck.hasGps;
-                  }
-                } catch (_) {
-                  remainingExif = false;
-                  remainingGps = false;
-                }
-                resolve({
-                  name: file.name,
-                  blob: blob,
-                  verifiedClean: !remainingExif && !remainingGps,
-                  cleanSizeKb: blob ? (blob.size / 1024).toFixed(1) : '0.0'
-                });
-              }, mimeType, quality);
-            };
+          img.decoding = 'async';
+          await new Promise((res, rej) => {
+            img.onload = res;
+            img.onerror = () => rej(new Error(`Cannot decode ${file.name}`));
+            img.src = objectUrl;
+          });
+
+          let width = img.naturalWidth || img.width;
+          let height = img.naturalHeight || img.height;
+          if (width <= 0 || height <= 0) throw new Error('Invalid image dimensions');
+
+          if (width > CONFIG.MAX_CANVAS_SIDE || height > CONFIG.MAX_CANVAS_SIDE) {
+            const scale = CONFIG.MAX_CANVAS_SIDE / Math.max(width, height);
+            width = Math.round(width * scale);
+            height = Math.round(height * scale);
+          }
+
+          const canvas = document.createElement('canvas');
+          canvas.width = width;
+          canvas.height = height;
+          const ctx = canvas.getContext('2d');
+          if (!ctx) throw new Error('Canvas 2D memory unavailable');
+
+          if (mimeType === 'image/jpeg') {
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, width, height);
+          }
+          ctx.drawImage(img, 0, 0, width, height);
+
+          const blob = await new Promise((res) => canvas.toBlob(res, mimeType, quality));
+          canvas.width = 0;
+          canvas.height = 0;
+
+          if (!blob) throw new Error('Browser canvas export failed');
+
+          const buf = await blob.arrayBuffer();
+          const postCheck = analyzeContainerMetadata(new DataView(buf), mimeType, file.name, Date.now());
+          const cleanHash = await sha256Short(buf);
+
+          return {
+            name: file.name,
+            blob,
+            verifiedClean: !postCheck.foundExif && !postCheck.hasGps,
+            cleanSizeBytes: blob.size,
+            cleanSize: formatBytes(blob.size),
+            cleanHash
           };
-          reader.readAsDataURL(file);
-        });
+        } finally {
+          URL.revokeObjectURL(objectUrl);
+        }
       }
 
       function showVerificationProof(summaryLines) {
         verifiedCount += 1;
         verifyProofBox.classList.add('active');
         verifyProofBox.innerHTML = `
-          <strong>✅ Post-Scrub Verification Proof (#${verifiedCount} • Session ${_bootNonce}):</strong><br>
+          <strong>✅ Post-Scrub Verification Proof (#${verifiedCount} &bull; v${CONFIG.VERSION} &bull; Session ${escapeHtml(_bootNonce)}):</strong><br>
           ${summaryLines.join('<br>')}
         `;
+        if (window.innerWidth <= 768) {
+          verifyProofBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
       }
 
-      // Download Trigger
-      async function executePurge(targetFormat = 'original') {
-        if (uploadedFiles.length === 0 || isProcessingBatch) return;
+      function triggerBlobDownload(blob, downloadName) {
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = downloadName;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 10000);
+      }
 
+      async function scrubAndDownloadOneIndex(idx) {
+        const file = uploadedFiles[idx];
+        if (!file) return;
         isProcessingBatch = true;
         setActionButtonsDisabled(true);
-        notify('Purging metadata and generating clean output...', 'success');
+        try {
+          const mode = formatSelect.value || 'original';
+          const quality = Math.max(0.5, Math.min(1.0, Number(qualitySlider.value) || 0.95));
+          const prefix = sanitizePrefix(prefixInput.value || 'clean_');
+          const { mime, ext } = resolveOutputMime(file, mode);
 
-        const isWebp = targetFormat === 'webp';
+          const result = await scrubSingleImage(file, mime, quality);
+          triggerBlobDownload(result.blob, `${prefix}${sanitizeFilename(file.name)}.${ext}`);
+
+          if (scannedReports[idx]) {
+            scannedReports[idx].scrubbedVerified = result.verifiedClean;
+            if (idx === activeIndex) renderRadarTable(scannedReports[idx]);
+          }
+          renderBatchQueue();
+          notify(`Downloaded clean copy of ${file.name}!`);
+        } catch (err) {
+          notify(err?.message || 'Error scrubbing file.', 'error');
+        } finally {
+          isProcessingBatch = false;
+          setActionButtonsDisabled(false);
+        }
+      }
+
+      async function executePurge(overrideFormat = null) {
+        if (uploadedFiles.length === 0 || isProcessingBatch) return;
+        isProcessingBatch = true;
+        cancelRequested = false;
+        setActionButtonsDisabled(true);
+
+        const mode = overrideFormat || formatSelect.value || 'original';
+        const quality = Math.max(0.5, Math.min(1.0, Number(qualitySlider.value) || 0.95));
+        const prefix = sanitizePrefix(prefixInput.value || 'clean_');
 
         try {
           if (uploadedFiles.length === 1) {
-            setProgress('Processing 1 / 1 image...');
+            setProgress(40, 'Sanitizing & verifying 1 / 1 image...');
             const file = uploadedFiles[0];
-            const outMime = isWebp ? 'image/webp' : (file.type === 'image/png' ? 'image/png' : 'image/jpeg');
-            const ext = isWebp ? 'webp' : (file.type === 'image/png' ? 'png' : 'jpg');
+            const { mime, ext } = resolveOutputMime(file, mode);
+            const result = await scrubSingleImage(file, mime, quality);
 
-            const result = await scrubSingleImage(file, outMime, 1.0);
-            const url = URL.createObjectURL(result.blob);
-            const a = document.createElement('a');
-            const baseName = file.name.substring(0, file.name.lastIndexOf('.')) || 'image';
-            a.href = url;
-            a.download = `scrubbed_${baseName}.${ext}`;
-            document.body.appendChild(a);
-            a.click();
-            document.body.removeChild(a);
-            URL.revokeObjectURL(url);
+            triggerBlobDownload(result.blob, `${prefix}${sanitizeFilename(file.name)}.${ext}`);
 
-            if (scannedReports[0]) scannedReports[0].scrubbedVerified = result.verifiedClean;
+            if (scannedReports[0]) {
+              scannedReports[0].scrubbedVerified = result.verifiedClean;
+              renderRadarTable(scannedReports[0]);
+            }
             renderBatchQueue();
+            setProgress(100, 'Completed!');
+
+            const delta = file.size > 0 ? Math.round(((result.cleanSizeBytes - file.size) / file.size) * 100) : 0;
             showVerificationProof([
-              `• File: <strong>${file.name}</strong> → Output: <strong>${result.cleanSizeKb} KB (.${ext})</strong>`,
-              `• Metadata &amp; GPS Check After Scrub: <strong>${result.verifiedClean ? '0 EXIF / 0 GPS Tags Remaining (Verified Safe)' : 'Sanitized via Canvas Buffer'}</strong>`
+              `&bull; File: <strong>${escapeHtml(file.name)}</strong> &rarr; <strong>${escapeHtml(result.cleanSize)} (.${ext})</strong> (${delta <= 0 ? delta + '%' : '+' + delta + '%'})`,
+              `&bull; Clean SHA-256: <code>${escapeHtml(result.cleanHash)}</code>`,
+              `&bull; Post-Scrub Audit: <strong>${result.verifiedClean ? '0 EXIF / 0 GPS Tags Remaining (Verified Clean)' : 'Sanitized via Canvas Buffer'}</strong>`
             ]);
 
-            notify('Single Image metadata purged & downloaded!');
+            notify('Metadata purged & clean image downloaded!');
             trackAnalytics('download_single', ext);
           } else {
             if (typeof JSZip === 'undefined') {
-              notify('ZIP library loading error. Please refresh.', 'error');
+              notify('ZIP library failed to load. Check internet connection or refresh.', 'error');
               return;
             }
 
             const zip = new JSZip();
+            const usedNames = new Map();
             let allClean = true;
+            let processedCount = 0;
+            let failedCount = 0;
+            let totalOrigBytes = 0;
+            let totalCleanBytes = 0;
 
             for (let i = 0; i < uploadedFiles.length; i++) {
-              setProgress(`Processing ${i + 1} / ${uploadedFiles.length}: ${uploadedFiles[i].name}`);
+              if (cancelRequested) break;
+              const pct = Math.round((i / uploadedFiles.length) * 90);
+              setProgress(pct, `Scrubbing ${i + 1} / ${uploadedFiles.length}: ${uploadedFiles[i].name}`);
+
               const file = uploadedFiles[i];
-              const perMime = isWebp ? 'image/webp' : (file.type === 'image/png' ? 'image/png' : 'image/jpeg');
-              const perExt = isWebp ? 'webp' : (file.type === 'image/png' ? 'png' : 'jpg');
-              const cleanObj = await scrubSingleImage(file, perMime, 0.98);
-              if (!cleanObj.verifiedClean) allClean = false;
-              if (scannedReports[i]) scannedReports[i].scrubbedVerified = cleanObj.verifiedClean;
-              const baseName = file.name.substring(0, file.name.lastIndexOf('.')) || `image_${i+1}`;
-              zip.file(`clean_${baseName}.${perExt}`, cleanObj.blob);
+              totalOrigBytes += file.size;
+
+              try {
+                const { mime, ext } = resolveOutputMime(file, mode);
+                const cleanObj = await scrubSingleImage(file, mime, quality);
+                totalCleanBytes += cleanObj.cleanSizeBytes;
+                processedCount += 1;
+                if (!cleanObj.verifiedClean) allClean = false;
+                if (scannedReports[i]) scannedReports[i].scrubbedVerified = cleanObj.verifiedClean;
+
+                const base = sanitizeFilename(file.name);
+                const count = (usedNames.get(`${base}.${ext}`) || 0) + 1;
+                usedNames.set(`${base}.${ext}`, count);
+                const finalName = count > 1 ? `${prefix}${base}_${count}.${ext}` : `${prefix}${base}.${ext}`;
+                zip.file(finalName, cleanObj.blob);
+              } catch (_) {
+                failedCount += 1;
+              }
             }
 
             renderBatchQueue();
-            setProgress('Packing sanitized ZIP archive...');
+            if (scannedReports[activeIndex]) renderRadarTable(scannedReports[activeIndex]);
 
-            const content = await zip.generateAsync({ type: 'blob' });
-            const zipUrl = URL.createObjectURL(content);
-            const a = document.createElement('a');
-            a.href = zipUrl;
-            a.download = 'clean_photos_vault.zip';
-            document.body.appendChild(a);
-            a.click();
-            document.body.removeChild(a);
-            URL.revokeObjectURL(zipUrl);
+            if (processedCount === 0) {
+              notify(cancelRequested ? 'Batch cancelled.' : 'No images could be processed.', 'error');
+              return;
+            }
 
+            setProgress(95, 'Packing sanitized ZIP archive (STORE Fast Mode)...');
+            const content = await zip.generateAsync({ type: 'blob', compression: 'STORE' });
+            triggerBlobDownload(content, `${prefix}photos_vault_v7.zip`);
+
+            setProgress(100, 'Archive ready!');
+            const deltaPct = totalOrigBytes > 0 ? Math.round(((totalCleanBytes - totalOrigBytes) / totalOrigBytes) * 100) : 0;
             showVerificationProof([
-              `• Archive: <strong>clean_photos_vault.zip</strong> (${uploadedFiles.length} files, ${(content.size / 1024).toFixed(1)} KB)`,
-              `• Batch Integrity Audit: <strong>${allClean ? '100% of files verified EXIF & GPS free' : 'All files re-encoded cleanly'}</strong>`
+              `&bull; Archive: <strong>${escapeHtml(prefix)}photos_vault_v7.zip</strong> (${processedCount} clean${failedCount ? `, ${failedCount} skipped` : ''}, ${formatBytes(totalCleanBytes)}, ${deltaPct <= 0 ? deltaPct + '%' : '+' + deltaPct + '%'})`,
+              `&bull; Batch Integrity Audit: <strong>${allClean ? '100% of exported files verified EXIF &amp; GPS free' : 'All exported files re-encoded cleanly'}</strong>`
             ]);
 
-            notify(`Batch sanitized! ${uploadedFiles.length} photos downloaded in ZIP.`);
-            trackAnalytics('download_batch_zip', 'zip', uploadedFiles.length);
+            notify(`Batch sanitized! ${processedCount} photo(s) downloaded in ZIP.`);
+            trackAnalytics('download_batch_zip', 'zip', processedCount);
           }
+        } catch (err) {
+          notify(err?.message || 'Error while processing image.', 'error');
         } finally {
           isProcessingBatch = false;
+          cancelRequested = false;
           setActionButtonsDisabled(false);
-          setProgress('');
+          setTimeout(() => setProgress(0, ''), 1200);
         }
       }
 
-      btnScrubAndDownload.addEventListener('click', () => executePurge('original'));
+      btnCopySummary.addEventListener('click', () => {
+        const rep = scannedReports[activeIndex];
+        if (!rep) return;
+        const lines = [
+          `File: ${rep.name} (${rep.size}, ${rep.type})`,
+          `Risk Score: ${rep.scrubbedVerified ? 0 : rep.riskScore}/100`,
+          `Camera: ${rep.camera}`,
+          rep.lens ? `Lens: ${rep.lens}` : '',
+          `Timestamp: ${rep.dateTime}`,
+          `GPS: ${rep.hasGps && rep.lat !== null ? `${rep.lat}, ${rep.lng}` : 'None'}`,
+          `SHA-256 Header: ${rep.hashShort}`
+        ].filter(Boolean).join('\n');
+
+        navigator.clipboard?.writeText(lines)
+          .then(() => notify('Photo metadata summary copied!'))
+          .catch(() => notify('Copy failed.', 'error'));
+      });
+
+      btnExportJson.addEventListener('click', () => {
+        if (!scannedReports.length) return;
+        const payload = {
+          tool: 'PanchalTools EXIF Data Remover',
+          version: CONFIG.VERSION,
+          exportedAt: new Date().toISOString(),
+          reports: scannedReports.map(({ index, ...rest }) => ({ item: index + 1, ...rest }))
+        };
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8' });
+        triggerBlobDownload(blob, 'exif_audit_report_v7.json');
+        notify('JSON audit report downloaded!');
+      });
+
+      btnScrubAndDownload.addEventListener('click', () => executePurge(null));
       btnConvertToWebP.addEventListener('click', () => executePurge('webp'));
 
-      btnReset.addEventListener('click', () => {
+      function resetAll() {
         if (isProcessingBatch) return;
+        if (activePreviewUrl) {
+          URL.revokeObjectURL(activePreviewUrl);
+          activePreviewUrl = null;
+        }
         uploadedFiles = [];
         scannedReports = [];
         activeIndex = 0;
+        activeFilter = 'all';
+        filterTabs.querySelectorAll('.filter-tab').forEach((t) => {
+          t.classList.toggle('active', t.getAttribute('data-filter') === 'all');
+        });
         fileInput.value = '';
         imagePreview.src = '';
+        imgDimChip.textContent = '—';
         previewWorkspace.classList.remove('active');
         batchQueueBox.style.display = 'none';
         batchQueueList.innerHTML = '';
-        setProgress('');
+        btnRemoveClean.style.display = 'none';
+        setProgress(0, '');
         verifyProofBox.classList.remove('active');
         verifyProofBox.innerHTML = '';
         dropZone.style.display = 'block';
         statusAlert.className = 'status-alert';
         metaTable.innerHTML = '';
-      });
+      }
 
+      btnReset.addEventListener('click', resetAll);
       Object.freeze(notify);
     })();
-  </script> 
-    <!-- Related Image & Design Tools Section -->
-  <div class="container" style="margin-top: 30px; margin-bottom: 30px;">
-    <div class="related-tools-card">
-      <h3>
-        🎨 सम्बंधित Image &amp; Design Tools (Related Tools):
-      </h3>
-      <div class="related-tools-links">
-        <a href="resizer.html" class="related-tool-link">🖼️ Image Resizer</a>
-        <a href="qr-generator.html" class="related-tool-link">📱 QR Generator</a>
-        <a href="glassmorphism-generator.html" class="related-tool-link">✨ Glassmorphism Generator</a>
-        <a href="svg-to-png.html" class="related-tool-link">🖼️ SVG to PNG</a>
-        <a href="index.html" class="related-tool-all">← All Tools</a>
-      </div>
-    </div>
-  </div>
-  <script src="translator.js"></script>
-<script src="share-buttons.js"></script>
-<script src="schema.js"></script>
-<script src="https://panchaltools.com/all-tools/tool-embed.js" defer></script>
-<script src="https://panchaltools.com/all-tools/coffee.js" defer></script>
-<script src="https://panchaltools.com/all-tools/trust-badge.js" defer></script>
+  </script>
 
+  <script src="translator.js"></script>
+  <script src="share-buttons.js"></script>
+  <script src="schema.js"></script>
+  <script src="https://panchaltools.com/all-tools/tool-embed.js" defer></script>
+  <script src="https://panchaltools.com/all-tools/coffee.js" defer></script>
+  <script src="https://panchaltools.com/all-tools/trust-badge.js" defer></script>
 </body>
 </html>
