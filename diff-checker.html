@@ -3,6 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#2563eb">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' https: data: blob:; img-src 'self' https: data: blob:; style-src 'self' 'unsafe-inline' https:; script-src 'self' 'unsafe-inline' blob: https:; font-src 'self' https: data:; connect-src 'self' https:;">
 
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-MEQE82X4L0"></script>
@@ -42,14 +45,14 @@
   <meta name="twitter:image" content="https://panchaltools.com/all-tools/diff-checker-banner.jpg">
 
   <!-- Fonts & Icons -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous">
 
   <!-- Core Diff Engine Library & URL Compressor -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/jsdiff/5.2.0/diff.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/lz-string/1.5.0/lz-string.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jsdiff/5.2.0/diff.min.js" crossorigin="anonymous"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/lz-string/1.5.0/lz-string.min.js" crossorigin="anonymous"></script>
 
   <!-- Complete JSON-LD Structured Data (SEO Rich Results) -->
   <script type="application/ld+json">
@@ -63,6 +66,8 @@
         "url": "https://panchaltools.com/all-tools/diff-checker.html",
         "applicationCategory": "DeveloperApplication",
         "operatingSystem": "All",
+        "softwareVersion": "6.1",
+        "dateModified": "2026-12-21",
         "browserRequirements": "Requires JavaScript. HTML5 Compatible.",
         "offers": {
           "@type": "Offer",
@@ -180,6 +185,11 @@
       --add-bg: #dcfce7;
       --add-text: #166534;
       --add-word-bg: #86efac;
+      --move-bg: #fef3c7;
+      --move-text: #92400e;
+      --risk-low: #16a34a;
+      --risk-med: #d97706;
+      --risk-high: #dc2626;
       --radius: 12px;
       --code-font: 'JetBrains Mono', monospace;
     }
@@ -198,6 +208,8 @@
       --add-bg: #052e16;
       --add-text: #86efac;
       --add-word-bg: #14532d;
+      --move-bg: #451a03;
+      --move-text: #fcd34d;
     }
 
     * {
@@ -205,7 +217,17 @@
       margin: 0;
       padding: 0;
       font-family: 'Plus Jakarta Sans', sans-serif;
-      transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+
+    body, .app-card, .site-header, .site-footer, .seo-section, textarea, .select-input, .search-input, .btn, .btn-mini, .icon-btn {
+      transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition: none !important;
+        scroll-behavior: auto !important;
+      }
     }
 
     :focus-visible {
@@ -216,8 +238,12 @@
     body {
       background-color: var(--bg);
       color: var(--text);
-      line-height: 1.6;
+      line-height: 1.65;
       padding: 0;
+    }
+
+    body.lock-scroll {
+      overflow: hidden;
     }
 
     .container {
@@ -265,7 +291,6 @@
       color: var(--text);
       font-size: 14px;
       font-weight: 500;
-      transition: color 0.2s;
     }
 
     .nav-links a:hover, .nav-links a.active {
@@ -296,14 +321,10 @@
       border-color: var(--primary);
     }
 
-    .mobile-menu-btn {
-      display: none;
-    }
+    .mobile-menu-btn { display: none; }
 
     @media (max-width: 868px) {
-      .mobile-menu-btn {
-        display: flex;
-      }
+      .mobile-menu-btn { display: flex; }
       .nav-links {
         display: none;
         flex-direction: column;
@@ -316,9 +337,7 @@
         padding: 15px 20px;
         gap: 12px;
       }
-      .nav-links.active-menu {
-        display: flex;
-      }
+      .nav-links.active-menu { display: flex; }
     }
 
     section.hero {
@@ -332,19 +351,30 @@
       margin-bottom: 8px;
     }
 
-    section.hero p {
-      color: var(--muted);
-      font-size: 15px;
-    }
+    section.hero p { color: var(--muted); font-size: 15px; }
 
     .shortcut-badge {
       display: inline-block;
       font-size: 11px;
-      background: rgba(0, 0, 0, 0.05);
+      background: rgba(37, 99, 235, 0.08);
       border: 1px solid var(--border);
-      padding: 2px 6px;
+      padding: 2px 7px;
       border-radius: 4px;
       color: var(--muted);
+      margin-left: 6px;
+    }
+
+    .god-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(37, 99, 235, 0.16), rgba(16, 185, 129, 0.16));
+      color: var(--primary);
+      border: 1px solid rgba(37, 99, 235, 0.35);
       margin-left: 6px;
     }
 
@@ -359,8 +389,7 @@
 
     .app-card.fullscreen-mode {
       position: fixed;
-      top: 0;
-      left: 0;
+      inset: 0;
       width: 100vw;
       height: 100vh;
       z-index: 9999;
@@ -373,43 +402,38 @@
     .controls-bar {
       display: flex;
       flex-wrap: wrap;
-      gap: 14px;
+      gap: 12px;
       justify-content: space-between;
       align-items: center;
-      padding-bottom: 18px;
+      padding-bottom: 16px;
       border-bottom: 1px solid var(--border);
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
 
     .control-group {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 10px;
+      gap: 9px;
     }
 
-    .control-label {
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--muted);
-    }
+    .control-label { font-size: 13px; font-weight: 600; color: var(--muted); }
 
-    .select-input {
-      padding: 8px 12px;
+    .select-input, .search-input {
+      padding: 7px 11px;
       border: 1px solid var(--border);
       border-radius: 6px;
       background: var(--surface);
       font-size: 13px;
       color: var(--text);
       outline: none;
-      cursor: pointer;
     }
 
     .checkbox-label {
       display: flex;
       align-items: center;
-      gap: 6px;
-      font-size: 13px;
+      gap: 5px;
+      font-size: 12.5px;
       color: var(--muted);
       cursor: pointer;
       user-select: none;
@@ -419,50 +443,37 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 20px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
-    @media (max-width: 768px) {
-      .input-grid {
-        grid-template-columns: 1fr;
-      }
-    }
+    @media (max-width: 768px) { .input-grid { grid-template-columns: 1fr; } }
 
     .pane-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
       margin-bottom: 8px;
+      gap: 8px;
+      flex-wrap: wrap;
     }
 
-    .pane-title {
-      font-weight: 600;
-      font-size: 14px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
+    .pane-title { font-weight: 600; font-size: 14px; display: flex; align-items: center; gap: 6px; }
+    .pane-tools { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
 
     .file-upload-btn {
       font-size: 12px;
       color: var(--primary);
       cursor: pointer;
-      display: flex;
+      display: inline-flex;
       align-items: center;
       gap: 4px;
       background: rgba(37, 99, 235, 0.08);
       padding: 4px 10px;
       border-radius: 5px;
-      font-weight: 500;
+      font-weight: 600;
     }
 
-    .file-upload-btn input {
-      display: none;
-    }
-
-    .textarea-wrapper {
-      position: relative;
-    }
+    .file-upload-btn input { display: none; }
 
     textarea {
       width: 100%;
@@ -472,7 +483,7 @@
       border-radius: 8px;
       font-family: var(--code-font);
       font-size: 13px;
-      line-height: 1.5;
+      line-height: 1.55;
       background-color: var(--surface);
       color: var(--text);
       resize: vertical;
@@ -486,22 +497,34 @@
 
     textarea.dragover {
       border-color: var(--primary);
-      background: rgba(37, 99, 235, 0.05);
+      background: rgba(37, 99, 235, 0.1);
+      outline: 2px dashed var(--primary);
     }
 
     .input-stats {
       font-size: 11px;
       color: var(--muted);
-      text-align: right;
+      display: flex;
+      justify-content: space-between;
       margin-top: 4px;
+      gap: 8px;
+      flex-wrap: wrap;
     }
 
-    .action-row {
+    .action-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 14px; }
+
+    .vault-row {
       display: flex;
       flex-wrap: wrap;
-      justify-content: center;
+      justify-content: space-between;
+      align-items: center;
       gap: 10px;
+      background: rgba(37, 99, 235, 0.04);
+      border: 1px dashed var(--border);
+      border-radius: 8px;
+      padding: 8px 12px;
       margin-bottom: 14px;
+      font-size: 12px;
     }
 
     .notice-bar {
@@ -509,110 +532,95 @@
       text-align: center;
       font-size: 13px;
       font-weight: 600;
-      padding: 8px 14px;
+      padding: 9px 14px;
       border-radius: 8px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
       background: rgba(37, 99, 235, 0.1);
       color: var(--primary);
       border: 1px solid rgba(37, 99, 235, 0.25);
     }
 
+    .notice-bar.warn {
+      background: rgba(245, 158, 11, 0.14);
+      color: #b45309;
+      border-color: rgba(245, 158, 11, 0.35);
+    }
+
+    [data-theme="dark"] .notice-bar.warn { color: #fcd34d; }
+
     .btn {
-      padding: 9px 20px;
+      padding: 9px 16px;
       border-radius: 6px;
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 600;
       cursor: pointer;
       border: none;
       display: inline-flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
     }
 
-    .btn:active {
-      transform: scale(0.98);
-    }
-
-    .btn-primary {
-      background-color: var(--primary);
-      color: #fff;
-    }
-
-    .btn-primary:hover {
-      background-color: var(--primary-dark);
-    }
-
-    .btn-outline {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--text);
-    }
-
-    .btn-outline:hover {
-      border-color: var(--muted);
-    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background-color: var(--primary); color: #fff; }
+    .btn-primary:hover { background-color: var(--primary-dark); }
+    .btn-outline { background: var(--surface); border: 1px solid var(--border); color: var(--text); }
+    .btn-outline:hover { border-color: var(--primary); }
 
     .stats-bar {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
-      gap: 12px;
+      grid-template-columns: repeat(auto-fit, minmax(115px, 1fr));
+      gap: 10px;
       background: rgba(0, 0, 0, 0.02);
       border: 1px solid var(--border);
       padding: 14px;
       border-radius: 8px;
-      margin-bottom: 22px;
+      margin-bottom: 12px;
     }
 
-    [data-theme="dark"] .stats-bar {
-      background: rgba(255, 255, 255, 0.02);
-    }
-
-    .stat-item {
-      text-align: center;
-    }
-
-    .stat-val {
-      font-size: 18px;
-      font-weight: 700;
-    }
-
+    [data-theme="dark"] .stats-bar { background: rgba(255, 255, 255, 0.02); }
+    .stat-item { text-align: center; }
+    .stat-val { font-size: 17px; font-weight: 700; }
     .stat-val.add { color: var(--add-text); }
     .stat-val.del { color: var(--del-text); }
+    .stat-val.move { color: var(--move-text); }
+    .stat-lbl { font-size: 11px; color: var(--muted); margin-top: 2px; }
 
-    .stat-lbl {
-      font-size: 12px;
-      color: var(--muted);
-      margin-top: 2px;
-    }
-
-    .output-section {
-      border-top: 1px solid var(--border);
-      padding-top: 22px;
-    }
-
-    .output-header {
-      display: flex;
+    .audit-strip {
+      display: none;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-
-    .diff-nav-controls {
-      display: flex;
-      gap: 6px;
-      align-items: center;
-    }
-
-    .export-btns {
-      display: flex;
-      flex-wrap: wrap;
       gap: 8px;
+      font-size: 11.5px;
+      font-family: var(--code-font);
+      color: var(--muted);
+      background: rgba(15, 23, 42, 0.03);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 6px 12px;
+      margin-bottom: 12px;
     }
+
+    [data-theme="dark"] .audit-strip { background: rgba(255, 255, 255, 0.03); }
+
+    .minimap-bar {
+      display: none;
+      height: 12px;
+      width: 100%;
+      border-radius: 6px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: rgba(148, 163, 184, 0.12);
+      margin-bottom: 16px;
+      cursor: pointer;
+    }
+
+    .output-section { border-top: 1px solid var(--border); padding-top: 20px; }
+    .output-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+    .diff-nav-controls, .export-btns { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 
     .btn-mini {
-      padding: 6px 12px;
+      padding: 5px 10px;
       font-size: 12px;
       border-radius: 5px;
       border: 1px solid var(--border);
@@ -621,30 +629,30 @@
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
+      font-weight: 600;
     }
 
-    .btn-mini:hover {
-      border-color: var(--primary);
+    .btn-mini:hover { border-color: var(--primary); }
+
+    .merge-btn {
+      padding: 1px 5px;
+      font-size: 10px;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      opacity: 0.78;
+      margin-left: 6px;
+      vertical-align: middle;
     }
 
-    .legend-box {
-      display: flex;
-      gap: 14px;
-      font-size: 12px;
-    }
+    .merge-btn:hover { opacity: 1; border-color: var(--primary); color: var(--primary); }
 
-    .legend-tag {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .legend-color {
-      width: 12px;
-      height: 12px;
-      border-radius: 3px;
-    }
+    .legend-box { display: flex; flex-wrap: wrap; gap: 12px; font-size: 12px; }
+    .legend-tag { display: flex; align-items: center; gap: 5px; }
+    .legend-color { width: 12px; height: 12px; border-radius: 3px; }
 
     .view-container {
       background: var(--surface);
@@ -662,38 +670,26 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       width: 100%;
+      min-width: 680px;
       height: 580px;
     }
 
-    .sync-pane {
-      overflow-y: scroll;
-      overflow-x: auto;
-      height: 100%;
-      position: relative;
-    }
+    .sync-pane { overflow-y: scroll; overflow-x: auto; height: 100%; position: relative; }
+    .sync-pane:first-child { border-right: 2px solid var(--border); }
 
-    .sync-pane:first-child {
-      border-right: 2px solid var(--border);
-    }
-
-    .pane-table {
-      width: 100%;
-      border-collapse: collapse;
-      table-layout: fixed;
-    }
-
+    .pane-table { width: 100%; border-collapse: collapse; table-layout: fixed; }
     .pane-table td {
       padding: 3px 8px;
       vertical-align: top;
       font-size: 12.5px;
       line-height: 1.5;
       white-space: pre-wrap;
-      word-break: break-all;
+      overflow-wrap: anywhere;
     }
 
     .line-no {
-      width: 46px;
-      min-width: 46px;
+      width: 48px;
+      min-width: 48px;
       text-align: right;
       color: var(--muted);
       user-select: none;
@@ -702,210 +698,69 @@
       padding-right: 8px;
     }
 
-    [data-theme="dark"] .line-no {
-      background: rgba(255, 255, 255, 0.02);
-    }
+    [data-theme="dark"] .line-no { background: rgba(255, 255, 255, 0.02); }
 
-    .inline-view {
-      padding: 16px;
-      white-space: pre-wrap;
-      word-break: break-word;
-      line-height: 1.7;
-    }
+    .inline-view { padding: 16px; white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.7; }
+    .unified-line { padding: 2px 10px; white-space: pre-wrap; overflow-wrap: anywhere; border-bottom: 1px solid rgba(148, 163, 184, 0.08); display: flex; justify-content: space-between; gap: 8px; }
+    .unified-line.add { background: var(--add-bg); color: var(--add-text); }
+    .unified-line.del { background: var(--del-bg); color: var(--del-text); }
+    .unified-line.hunk { background: rgba(37, 99, 235, 0.09); color: var(--primary); font-weight: 600; }
+
+    .long-line-flag { font-size: 10px; color: var(--risk-med); font-weight: 700; margin-left: 6px; }
 
     tr.del-row td { background-color: var(--del-bg); color: var(--del-text); }
     tr.add-row td { background-color: var(--add-bg); color: var(--add-text); }
-    tr.empty-row td { background-color: rgba(0, 0, 0, 0.01); }
+    tr.move-row td { background-color: var(--move-bg); color: var(--move-text); }
+    tr.empty-row td { background-color: rgba(0, 0, 0, 0.015); }
+    tr.unchanged-hidden { display: none; }
 
-    del {
-      background-color: var(--del-bg);
-      color: var(--del-text);
-      text-decoration: line-through;
-      padding: 1px 4px;
-      border-radius: 3px;
-    }
+    del { background-color: var(--del-bg); color: var(--del-text); text-decoration: line-through; padding: 1px 4px; border-radius: 3px; }
+    ins { background-color: var(--add-bg); color: var(--add-text); text-decoration: none; padding: 1px 4px; border-radius: 3px; font-weight: 600; }
+    .word-del { background-color: var(--del-word-bg); border-radius: 2px; padding: 1px 2px; text-decoration: line-through; }
+    .word-add { background-color: var(--add-word-bg); border-radius: 2px; padding: 1px 2px; font-weight: 600; }
+    .search-hit { background: #facc15; color: #0f172a; border-radius: 2px; padding: 0 2px; }
+    .diff-active-focus { outline: 2px solid var(--primary); box-shadow: inset 0 0 0 1px var(--primary); }
+    .empty-placeholder { text-align: center; padding: 70px 20px; color: var(--muted); }
 
-    ins {
-      background-color: var(--add-bg);
-      color: var(--add-text);
-      text-decoration: none;
-      padding: 1px 4px;
-      border-radius: 3px;
-      font-weight: 600;
-    }
+    .seo-section { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 35px; margin-bottom: 40px; }
+    .seo-section h2 { font-size: 22px; margin-bottom: 16px; color: var(--text); }
+    .seo-section h3 { font-size: 17px; margin: 24px 0 10px 0; color: var(--text); }
+    .seo-section p { font-size: 14.5px; color: var(--muted); margin-bottom: 14px; line-height: 1.8; }
+    .seo-section ul, .seo-section ol { margin-left: 20px; margin-bottom: 16px; font-size: 14.5px; color: var(--muted); }
+    .seo-section li { margin-bottom: 8px; }
 
-    .word-del {
-      background-color: var(--del-word-bg);
-      border-radius: 2px;
-      padding: 1px 2px;
-      text-decoration: line-through;
-    }
-
-    .word-add {
-      background-color: var(--add-word-bg);
-      border-radius: 2px;
-      padding: 1px 2px;
-      font-weight: 600;
-    }
-
-    .diff-active-focus {
-      outline: 2px solid var(--primary);
-    }
-
-    .empty-placeholder {
-      text-align: center;
-      padding: 70px 20px;
-      color: var(--muted);
-    }
-
-    .seo-section {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 35px;
-      margin-bottom: 40px;
-    }
-
-    .seo-section h2 {
-      font-size: 22px;
-      margin-bottom: 16px;
-      color: var(--text);
-    }
-
-    .seo-section h3 {
-      font-size: 17px;
-      margin: 24px 0 10px 0;
-      color: var(--text);
-    }
-
-    .seo-section p {
-      font-size: 14.5px;
-      color: var(--muted);
-      margin-bottom: 14px;
-      line-height: 1.8;
-    }
-
-    .seo-section ul, .seo-section ol {
-      margin-left: 20px;
-      margin-bottom: 16px;
-      font-size: 14.5px;
-      color: var(--muted);
-    }
-
-    .seo-section li {
-      margin-bottom: 8px;
-    }
-
-    .faq-item {
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      margin-bottom: 10px;
-      overflow: hidden;
-    }
-
-    .faq-q {
-      padding: 14px 18px;
-      font-weight: 600;
-      font-size: 15px;
-      background: rgba(0, 0, 0, 0.02);
-      cursor: pointer;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    [data-theme="dark"] .faq-q {
-      background: rgba(255, 255, 255, 0.02);
-    }
-
-    .faq-a {
-      padding: 14px 18px;
-      font-size: 14px;
-      color: var(--muted);
-      display: none;
-      background: var(--surface);
-      line-height: 1.7;
-    }
-
+    .faq-item { border: 1px solid var(--border); border-radius: 6px; margin-bottom: 10px; overflow: hidden; }
+    .faq-q { padding: 14px 18px; font-weight: 600; font-size: 15px; background: rgba(0, 0, 0, 0.02); cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
+    [data-theme="dark"] .faq-q { background: rgba(255, 255, 255, 0.02); }
+    .faq-a { padding: 14px 18px; font-size: 14px; color: var(--muted); display: none; background: var(--surface); line-height: 1.7; }
     .faq-item.open .faq-a { display: block; }
     .faq-item.open .faq-q i { transform: rotate(180deg); }
 
-    .site-footer {
-      background: var(--surface);
-      border-top: 1px solid var(--border);
-      padding: 40px 16px 20px 16px;
-      margin-top: 50px;
-    }
-
-    .footer-grid {
-      max-width: 1320px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: 2fr 1fr 1fr;
-      gap: 30px;
-      margin-bottom: 30px;
-    }
-
-    @media (max-width: 768px) {
-      .footer-grid {
-        grid-template-columns: 1fr;
-        gap: 20px;
-      }
-    }
-
-    .footer-col h4 {
-      font-size: 16px;
-      margin-bottom: 12px;
-      color: var(--text);
-    }
-
-    .footer-col p {
-      font-size: 13.5px;
-      color: var(--muted);
-      line-height: 1.6;
-    }
-
-    .footer-links {
-      list-style: none;
-    }
-
-    .footer-links li {
-      margin-bottom: 8px;
-    }
-
-    .footer-links a {
-      color: var(--muted);
-      text-decoration: none;
-      font-size: 13.5px;
-      transition: color 0.2s;
-    }
-
-    .footer-links a:hover {
-      color: var(--primary);
-    }
-
-    .footer-bottom {
-      max-width: 1320px;
-      margin: 0 auto;
-      text-align: center;
-      padding-top: 20px;
-      border-top: 1px solid var(--border);
-      font-size: 13px;
-      color: var(--muted);
-    }
+    .site-footer { background: var(--surface); border-top: 1px solid var(--border); padding: 40px 16px 20px 16px; margin-top: 50px; }
+    .footer-grid { max-width: 1320px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 30px; margin-bottom: 30px; }
+    @media (max-width: 768px) { .footer-grid { grid-template-columns: 1fr; gap: 20px; } }
+    .footer-col h4 { font-size: 16px; margin-bottom: 12px; color: var(--text); }
+    .footer-col p { font-size: 13.5px; color: var(--muted); line-height: 1.6; }
+    .footer-links { list-style: none; }
+    .footer-links li { margin-bottom: 8px; }
+    .footer-links a { color: var(--muted); text-decoration: none; font-size: 13.5px; }
+    .footer-links a:hover { color: var(--primary); }
+    .footer-bottom { max-width: 1320px; margin: 0 auto; text-align: center; padding-top: 20px; border-top: 1px solid var(--border); font-size: 13px; color: var(--muted); }
 
     @media print {
-      .site-header, .controls-bar, .action-row, .diff-nav-controls, .export-btns, .file-upload-btn, .site-footer {
+      .site-header, .controls-bar, .action-row, .vault-row, .diff-nav-controls, .export-btns, .file-upload-btn, .pane-tools, .minimap-bar, .merge-btn, .site-footer {
         display: none !important;
       }
-      body {
-        background: #ffffff !important;
-        color: #000000 !important;
+      body, [data-theme="dark"] body { background: #ffffff !important; color: #000000 !important; }
+      body::before {
+        content: "PanchalTools Diff Checker Pro v6.1 — Printed Report";
+        display: block;
+        font-size: 12px;
+        color: #475569;
+        margin-bottom: 10px;
       }
-      .app-card, .seo-section {
-        border: 1px solid #cccccc !important;
-        box-shadow: none !important;
-      }
+      .app-card, .seo-section { border: 1px solid #cccccc !important; box-shadow: none !important; }
+      .view-container, .sync-split-wrapper, .sync-pane { max-height: none !important; height: auto !important; overflow: visible !important; }
     }
   </style>
 </head>
@@ -937,10 +792,12 @@
   <div class="container">
 
     <section class="hero">
-      <h1>ऑनलाइन टेक्स्ट डिफ चेकर प्रो / Ultimate Text Diff Checker</h1>
+      <h1>ऑनलाइन टेक्स्ट डिफ चेकर प्रो / Ultimate Text Diff Checker <span class="god-pill"><i class="fa-solid fa-shield-halved"></i> GOD MODE v6.1</span></h1>
       <p>
         दो फाइलों, लेखों या कोड के बीच का अंतर शब्द-दर-शब्द पहचानें
         <span class="shortcut-badge">Ctrl + Enter to Compare</span>
+        <span class="shortcut-badge" id="engineBadge">Zero-Trust Worker v6.1</span>
+        <span class="shortcut-badge" id="netBadge">Online</span>
       </p>
     </section>
 
@@ -949,27 +806,59 @@
       <div class="controls-bar">
         <div class="control-group">
           <label class="control-label" for="diffMode">तुलना मोड (Mode):</label>
-          <select id="diffMode" class="select-input" onchange="runDiff()">
+          <select id="diffMode" class="select-input" aria-label="Diff Comparison Mode" onchange="runDiff()">
             <option value="words" selected>शब्द-दर-शब्द (Words)</option>
             <option value="lines">पंक्ति-दर-पंक्ति (Lines)</option>
             <option value="chars">अक्षर स्तर पर (Characters)</option>
           </select>
-        </div>
 
-        <div class="control-group">
           <label class="control-label" for="viewType">दृश्य (View):</label>
-          <select id="viewType" class="select-input" onchange="runDiff()">
+          <select id="viewType" class="select-input" aria-label="Diff View Type" onchange="runDiff()">
             <option value="split" selected>True Sync Split (Side-by-Side)</option>
+            <option value="unified">Unified Git Patch View</option>
             <option value="inline">इनलाइन व्यू (Inline)</option>
+          </select>
+
+          <select id="smartNormalize" class="select-input" aria-label="Smart Normalization" onchange="runDiff()">
+            <option value="none" selected>Smart Norm: Off</option>
+            <option value="json">JSON Canonical Sort</option>
+            <option value="code">Code Trim / Clean</option>
+            <option value="sort">Sort Lines (A→Z)</option>
+            <option value="dedupe">Deduplicate Lines</option>
+          </select>
+
+          <select id="contextLines" class="select-input" aria-label="Unified Context Lines" onchange="runDiff()">
+            <option value="3" selected>Context: 3</option>
+            <option value="0">Context: 0</option>
+            <option value="6">Context: 6</option>
+            <option value="12">Context: 12</option>
           </select>
         </div>
 
         <div class="control-group">
           <label class="checkbox-label">
-            <input type="checkbox" id="ignoreCase" onchange="runDiff()"> केस अनदेखा करें (Ignore Case)
+            <input type="checkbox" id="ignoreCase" onchange="runDiff()"> केस अनदेखा करें
           </label>
           <label class="checkbox-label">
-            <input type="checkbox" id="ignoreSpace" onchange="runDiff()"> अतिरिक्त स्पेस हटाएं (Trim Space)
+            <input type="checkbox" id="ignoreSpace" onchange="runDiff()"> अतिरिक्त स्पेस हटाएं
+          </label>
+          <label class="checkbox-label">
+            <input type="checkbox" id="ignoreBlankLines" onchange="runDiff()"> खाली पंक्तियाँ छोड़ें
+          </label>
+          <label class="checkbox-label">
+            <input type="checkbox" id="detectMoves" checked onchange="runDiff()"> Move Detection
+          </label>
+          <label class="checkbox-label">
+            <input type="checkbox" id="showInvisibles" onchange="runDiff()"> Invisibles (·↵)
+          </label>
+          <label class="checkbox-label">
+            <input type="checkbox" id="syncScroll" checked> Sync Scroll
+          </label>
+          <label class="checkbox-label">
+            <input type="checkbox" id="changesOnly" onchange="toggleChangesOnly()"> Changes Only
+          </label>
+          <label class="checkbox-label">
+            <input type="checkbox" id="liveDiff"> Live Diff
           </label>
         </div>
       </div>
@@ -978,38 +867,70 @@
         <div class="input-col">
           <div class="pane-header">
             <span class="pane-title"><i class="fa-regular fa-file-lines"></i> मूल टेक्स्ट (Original)</span>
-            <label class="file-upload-btn">
-              <i class="fa-solid fa-arrow-up-from-bracket"></i> फ़ाइल चुनें
-              <input type="file" id="fileOrig" accept=".txt,.js,.py,.html,.css,.json,.md,.csv,.sql,.patch" onchange="loadFile(event, 'originalText')">
-            </label>
+            <div class="pane-tools">
+              <button type="button" class="btn-mini" onclick="pasteFromClipboard('originalText')" title="Paste"><i class="fa-regular fa-paste"></i> Paste</button>
+              <button type="button" class="btn-mini" onclick="formatPaneText('originalText')" title="Format JSON/SQL/Code"><i class="fa-solid fa-wand-sparkles"></i> Clean</button>
+              <label class="file-upload-btn">
+                <i class="fa-solid fa-arrow-up-from-bracket"></i> फ़ाइल चुनें
+                <input type="file" id="fileOrig" aria-label="Upload Original File" accept=".txt,.js,.ts,.jsx,.tsx,.py,.html,.css,.json,.md,.csv,.sql,.patch,.env,.yaml,.yml,.xml,.log" onchange="loadFile(event, 'originalText')">
+              </label>
+            </div>
           </div>
           <div class="textarea-wrapper">
-            <textarea id="originalText" placeholder="पुराना टेक्स्ट पेस्ट करें या फ़ाइल ड्रैग करें..." oninput="updateWordCounts()"></textarea>
+            <textarea id="originalText" aria-label="Original Text Input" placeholder="पुराना टेक्स्ट पेस्ट करें या फ़ाइल ड्रैग करें..." oninput="handleInputChange()"></textarea>
           </div>
-          <div class="input-stats" id="origStats">शब्द: 0 | अक्षर: 0 | पंक्तियाँ: 0</div>
+          <div class="input-stats" id="origStats">शब्द: 0 | अक्षर: 0 | पंक्तियाँ: 0 | EOL: LF</div>
         </div>
 
         <div class="input-col">
           <div class="pane-header">
             <span class="pane-title"><i class="fa-regular fa-file-code"></i> बदला हुआ टेक्स्ट (Modified)</span>
-            <label class="file-upload-btn">
-              <i class="fa-solid fa-arrow-up-from-bracket"></i> फ़ाइल चुनें
-              <input type="file" id="fileMod" accept=".txt,.js,.py,.html,.css,.json,.md,.csv,.sql,.patch" onchange="loadFile(event, 'modifiedText')">
-            </label>
+            <div class="pane-tools">
+              <button type="button" class="btn-mini" onclick="pasteFromClipboard('modifiedText')" title="Paste"><i class="fa-regular fa-paste"></i> Paste</button>
+              <button type="button" class="btn-mini" onclick="formatPaneText('modifiedText')" title="Format JSON/SQL/Code"><i class="fa-solid fa-wand-sparkles"></i> Clean</button>
+              <label class="file-upload-btn">
+                <i class="fa-solid fa-arrow-up-from-bracket"></i> फ़ाइल चुनें
+                <input type="file" id="fileMod" aria-label="Upload Modified File" accept=".txt,.js,.ts,.jsx,.tsx,.py,.html,.css,.json,.md,.csv,.sql,.patch,.env,.yaml,.yml,.xml,.log" onchange="loadFile(event, 'modifiedText')">
+              </label>
+            </div>
           </div>
           <div class="textarea-wrapper">
-            <textarea id="modifiedText" placeholder="नया टेक्स्ट पेस्ट करें या फ़ाइल ड्रैग करें..." oninput="updateWordCounts()"></textarea>
+            <textarea id="modifiedText" aria-label="Modified Text Input" placeholder="नया टेक्स्ट पेस्ट करें या फ़ाइल ड्रैग करें..." oninput="handleInputChange()"></textarea>
           </div>
-          <div class="input-stats" id="modStats">शब्द: 0 | अक्षर: 0 | पंक्तियाँ: 0</div>
+          <div class="input-stats" id="modStats">शब्द: 0 | अक्षर: 0 | पंक्तियाँ: 0 | EOL: LF</div>
         </div>
       </div>
 
       <div class="action-row">
         <button type="button" class="btn btn-primary" onclick="runDiff()"><i class="fa-solid fa-bolt"></i> अंतर खोजें (Compare)</button>
         <button type="button" class="btn btn-outline" onclick="swapTexts()" title="Shortcut: Ctrl+Shift+S"><i class="fa-solid fa-right-left"></i> स्वैप (Swap)</button>
+        <button type="button" class="btn btn-outline" onclick="undoEdit()" title="Undo (Ctrl+Z fallback)"><i class="fa-solid fa-rotate-left"></i> Undo</button>
+        <button type="button" class="btn btn-outline" onclick="redoEdit()" title="Redo"><i class="fa-solid fa-rotate-right"></i> Redo</button>
+        <button type="button" class="btn btn-outline" onclick="acceptAll('toMod')" title="Copy Original to Modified"><i class="fa-solid fa-arrow-right"></i> All → Mod</button>
+        <button type="button" class="btn btn-outline" onclick="acceptAll('toOrig')" title="Copy Modified to Original"><i class="fa-solid fa-arrow-left"></i> All → Orig</button>
+        <button type="button" class="btn btn-outline" onclick="redactSecrets()" title="Mask API keys, tokens, DB URIs & emails"><i class="fa-solid fa-user-secret"></i> Redact Secrets</button>
         <button type="button" class="btn btn-outline" onclick="shareDiffLink()"><i class="fa-solid fa-share-nodes"></i> शेयर लिंक (Share)</button>
-        <button type="button" class="btn btn-outline" onclick="loadSample()"><i class="fa-solid fa-wand-magic-sparkles"></i> उदाहरण लोड करें</button>
+        <button type="button" class="btn btn-outline" onclick="shareEncryptedLink()" title="AES-256 Encrypted Password Link"><i class="fa-solid fa-lock"></i> Encrypted Share</button>
+        <button type="button" class="btn btn-outline" onclick="loadSample('code')"><i class="fa-solid fa-wand-magic-sparkles"></i> कोड उदाहरण</button>
+        <button type="button" class="btn btn-outline" onclick="loadSample('json')"><i class="fa-solid fa-brackets-curly"></i> JSON उदाहरण</button>
         <button type="button" class="btn btn-outline" onclick="clearAll()"><i class="fa-solid fa-trash-can"></i> साफ करें</button>
+      </div>
+
+      <div class="vault-row">
+        <div class="control-group">
+          <span style="font-weight:700; color:var(--text);"><i class="fa-solid fa-vault"></i> Local Snapshot Vault:</span>
+          <button type="button" class="btn-mini" onclick="saveSnapshotSlot()"><i class="fa-solid fa-floppy-disk"></i> Save Snapshot</button>
+          <select id="snapshotSelect" class="select-input" aria-label="Saved Snapshots" style="padding:4px 8px; font-size:12px;">
+            <option value="">-- Select Saved Snapshot --</option>
+          </select>
+          <button type="button" class="btn-mini" onclick="loadSnapshotSlot()"><i class="fa-solid fa-folder-open"></i> Load</button>
+          <button type="button" class="btn-mini" onclick="exportVaultJson()" title="Backup Vault"><i class="fa-solid fa-download"></i></button>
+          <button type="button" class="btn-mini" onclick="deleteSnapshotSlot()" title="Delete"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div style="color:var(--muted); display:flex; gap:10px; flex-wrap:wrap;">
+          <span><i class="fa-solid fa-brain"></i> Type: <strong id="changeCategoryBadge">Ready</strong></span>
+          <span><i class="fa-solid fa-triangle-exclamation"></i> Risk: <strong id="riskScoreBadge">LOW</strong></span>
+        </div>
       </div>
 
       <div id="noticeBar" class="notice-bar" role="status" aria-live="polite"></div>
@@ -1028,18 +949,38 @@
           <div class="stat-lbl">नया जोड़ा गया (Added)</div>
         </div>
         <div class="stat-item">
+          <div class="stat-val move" id="statMoved">0</div>
+          <div class="stat-lbl">मूव्ड (Moved)</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-val" id="statHunks">0</div>
+          <div class="stat-lbl">Hunks</div>
+        </div>
+        <div class="stat-item">
           <div class="stat-val" id="statDifferences">0</div>
           <div class="stat-lbl">कुल बदलाव बिंदु (Diff Points)</div>
         </div>
+        <div class="stat-item">
+          <div class="stat-val" id="statSpeed">0ms</div>
+          <div class="stat-lbl">Engine Time</div>
+        </div>
       </div>
+
+      <div class="audit-strip" id="auditStrip">
+        <span><i class="fa-solid fa-fingerprint"></i> SHA-256 Audit Proof: <strong id="auditHashText">-</strong></span>
+        <button type="button" class="btn-mini" onclick="copyAuditHash()"><i class="fa-regular fa-copy"></i> Copy Proof</button>
+      </div>
+
+      <div id="minimapBar" class="minimap-bar" title="Click to jump to diff region" onclick="jumpMinimap(event)"></div>
 
       <div class="output-section">
         <div class="output-header">
           <span class="pane-title"><i class="fa-solid fa-chart-simple"></i> तुलना परिणाम:</span>
 
           <div class="diff-nav-controls" id="diffNavControls" style="display: none;">
+            <input type="search" id="diffSearch" class="search-input" aria-label="Search inside diff output" placeholder="Search in diff..." oninput="applyDiffSearch()">
             <button type="button" class="btn-mini" onclick="navigateDiff(-1)" title="Shortcut: K या Up"><i class="fa-solid fa-chevron-up"></i> पिछला (K)</button>
-            <span id="diffCounter" style="font-size: 12px; color: var(--muted); font-weight: 700;">0/0</span>
+            <span id="diffCounter" aria-live="polite" style="font-size: 12px; color: var(--muted); font-weight: 700;">0/0</span>
             <button type="button" class="btn-mini" onclick="navigateDiff(1)" title="Shortcut: J या Down">अगला (J) <i class="fa-solid fa-chevron-down"></i></button>
           </div>
 
@@ -1047,6 +988,8 @@
             <button type="button" class="btn-mini" onclick="copyResult()" title="रिजल्ट कॉपी करें"><i class="fa-regular fa-copy"></i> कॉपी</button>
             <button type="button" class="btn-mini" onclick="downloadGitPatch()" title="Git Patch File (.patch) डाउनलोड"><i class="fa-brands fa-git-alt"></i> .PATCH</button>
             <button type="button" class="btn-mini" onclick="downloadTxtReport()" title="टेक्स्ट रिपोर्ट डाउनलोड"><i class="fa-regular fa-file-lines"></i> .TXT</button>
+            <button type="button" class="btn-mini" onclick="downloadMarkdownReport()" title="Markdown रिपोर्ट डाउनलोड"><i class="fa-brands fa-markdown"></i> .MD</button>
+            <button type="button" class="btn-mini" onclick="downloadJsonReport()" title="JSON रिपोर्ट डाउनलोड"><i class="fa-solid fa-brackets-curly"></i> .JSON</button>
             <button type="button" class="btn-mini" onclick="downloadHtmlReport()" title="HTML रिपोर्ट डाउनलोड"><i class="fa-solid fa-file-code"></i> .HTML</button>
             <button type="button" class="btn-mini" onclick="window.print()" title="प्रिंट या PDF सेव करें"><i class="fa-solid fa-print"></i> प्रिंट</button>
           </div>
@@ -1054,6 +997,7 @@
           <div class="legend-box">
             <div class="legend-tag"><span class="legend-color" style="background: var(--del-bg); border: 1px solid var(--del-word-bg);"></span> हटाया गया (Removed)</div>
             <div class="legend-tag"><span class="legend-color" style="background: var(--add-bg); border: 1px solid var(--add-word-bg);"></span> नया जोड़ा गया (Added)</div>
+            <div class="legend-tag"><span class="legend-color" style="background: var(--move-bg); border: 1px solid var(--move-text);"></span> मूव्ड (Moved)</div>
           </div>
         </div>
 
@@ -1092,7 +1036,7 @@
         <h3 style="margin-top: 24px;">अक्सर पूछे जाने वाले सवाल / Frequently Asked Questions (FAQs)</h3>
 
         <div class="faq-item open">
-          <div class="faq-q" onclick="toggleFaq(this)">
+          <div class="faq-q" role="button" tabindex="0" aria-expanded="true" onclick="toggleFaq(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleFaq(this);}">
             <span>डिफ चेकर कैसे काम करता है? / How does the diff checker work?</span>
             <i class="fa-solid fa-chevron-down"></i>
           </div>
@@ -1102,7 +1046,7 @@
         </div>
 
         <div class="faq-item">
-          <div class="faq-q" onclick="toggleFaq(this)">
+          <div class="faq-q" role="button" tabindex="0" aria-expanded="false" onclick="toggleFaq(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleFaq(this);}">
             <span>क्या मेरा गोपनीय कोड या डेटा सुरक्षित है? / Is my sensitive data safe?</span>
             <i class="fa-solid fa-chevron-down"></i>
           </div>
@@ -1112,7 +1056,7 @@
         </div>
 
         <div class="faq-item">
-          <div class="faq-q" onclick="toggleFaq(this)">
+          <div class="faq-q" role="button" tabindex="0" aria-expanded="false" onclick="toggleFaq(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleFaq(this);}">
             <span>गिट पैच (.patch) क्या होता है? / What is Git Patch?</span>
             <i class="fa-solid fa-chevron-down"></i>
           </div>
@@ -1163,28 +1107,154 @@
   (function() {
     "use strict";
 
+    const SECURITY_CONFIG = Object.freeze({
+      VERSION: "6.1",
+      MAX_FILE_BYTES: 15 * 1024 * 1024,
+      MAX_HASH_CHARS: 250000,
+      MAX_WORD_DIFF_CHARS: 350000,
+      LONG_LINE_LIMIT: 120,
+      VAULT_KEY: "pt_diff_vault_v6",
+      MAX_VAULT_ITEMS: 8,
+      NOTICE_MS: 4800,
+      LIVE_DEBOUNCE_MS: 240
+    });
+
     let currentDiffTargets = [];
     let currentDiffIndex = -1;
+    let lastDiffSnapshot = null;
+    let lastAuditHash = "";
+    let undoStack = [];
+    let redoStack = [];
+    let liveTimer = null;
+    let noticeTimer = null;
+    let workerInstance = null;
+    let workerBlobUrl = "";
+    let workerReqId = 0;
+    let activeJobId = 0;
 
-    function $(id) {
-      return document.getElementById(id);
+    function $(id) { return document.getElementById(id); }
+
+    function sanitizeFilename(name) {
+      return String(name || "report").replace(/[^a-zA-Z0-9._-]/g, "_").slice(0, 80);
     }
 
-    function showNotice(msg) {
+    function escapeRegExp(s) {
+      return String(s).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    }
+
+    function showNotice(msg, isWarn) {
       const el = $("noticeBar");
       if (!el) return;
       el.textContent = msg;
+      el.classList.toggle("warn", Boolean(isWarn));
       el.style.display = "block";
+      clearTimeout(noticeTimer);
+      noticeTimer = setTimeout(function() { el.style.display = "none"; }, SECURITY_CONFIG.NOTICE_MS);
+    }
+
+    function detectSecretWarning(text) {
+      if (!text) return false;
+      return /(AKIA[0-9A-Z]{16}|AIza[0-9A-Za-z\-_]{35}|sk-[A-Za-z0-9]{20,}|ghp_[A-Za-z0-9]{36}|eyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}|Bearer\s+[A-Za-z0-9\-._~+/]+=*|-----BEGIN [A-Z ]*PRIVATE KEY-----|(mongodb|postgres|mysql):\/\/[^\s]+)/i.test(text);
+    }
+
+    function redactSecretPatterns(text) {
+      return String(text || "")
+        .replace(/AKIA[0-9A-Z]{16}/g, "[REDACTED_AWS_KEY]")
+        .replace(/AIza[0-9A-Za-z\-_]{35}/g, "[REDACTED_GOOGLE_KEY]")
+        .replace(/sk-[A-Za-z0-9]{20,}/g, "[REDACTED_API_KEY]")
+        .replace(/ghp_[A-Za-z0-9]{36}/g, "[REDACTED_GH_TOKEN]")
+        .replace(/eyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}/g, "[REDACTED_JWT]")
+        .replace(/-----BEGIN [A-Z ]*PRIVATE KEY-----[\s\S]*?-----END [A-Z ]*PRIVATE KEY-----/g, "[REDACTED_PRIVATE_KEY]")
+        .replace(/(mongodb|postgres|mysql):\/\/[^\s]+/gi, "$1://[REDACTED_URI]")
+        .replace(/(password|secret|token|api_key)\s*[:=]\s*["']?[^\s"']+["']?/gi, "$1=[REDACTED]");
+    }
+
+    function redactSecrets() {
+      const o = $("originalText");
+      const m = $("modifiedText");
+      if (!o || !m) return;
+      pushUndoSnapshot();
+      o.value = redactSecretPatterns(o.value);
+      m.value = redactSecretPatterns(m.value);
+      updateWordCounts();
+      runDiff();
+      showNotice("संवेदनशील keys / tokens / DB URIs / passwords सुरक्षित रूप से [REDACTED] कर दिए गए हैं।");
+    }
+
+    async function computeSha256Hex(str) {
+      try {
+        if (window.crypto && window.crypto.subtle && typeof TextEncoder !== "undefined") {
+          const buf = new TextEncoder().encode(str);
+          const digest = await window.crypto.subtle.digest("SHA-256", buf);
+          return Array.from(new Uint8Array(digest)).map(function(b) { return b.toString(16).padStart(2, "0"); }).join("");
+        }
+      } catch (e) {}
+      let h = 2166136261;
+      for (let i = 0; i < str.length; i++) {
+        h ^= str.charCodeAt(i);
+        h += (h << 1) + (h << 4) + (h << 7) + (h << 8) + (h << 24);
+      }
+      return ("00000000" + (h >>> 0).toString(16)).slice(-8);
+    }
+
+    function copyAuditHash() {
+      if (!lastAuditHash) return;
+      safeCopy(lastAuditHash, function() { showNotice("SHA-256 Audit Fingerprint कॉपी हो गया है!"); });
+    }
+
+    function pushUndoSnapshot() {
+      const o = $("originalText") ? $("originalText").value : "";
+      const m = $("modifiedText") ? $("modifiedText").value : "";
+      const last = undoStack[undoStack.length - 1];
+      if (!last || last.o !== o || last.m !== m) {
+        undoStack.push({ o: o, m: m });
+        if (undoStack.length > 40) undoStack.shift();
+        redoStack = [];
+      }
+    }
+
+    function undoEdit() {
+      if (!undoStack.length) return;
+      redoStack.push({
+        o: $("originalText") ? $("originalText").value : "",
+        m: $("modifiedText") ? $("modifiedText").value : ""
+      });
+      const prev = undoStack.pop();
+      if ($("originalText")) $("originalText").value = prev.o;
+      if ($("modifiedText")) $("modifiedText").value = prev.m;
+      updateWordCounts();
+      runDiff();
+    }
+
+    function redoEdit() {
+      if (!redoStack.length) return;
+      undoStack.push({
+        o: $("originalText") ? $("originalText").value : "",
+        m: $("modifiedText") ? $("modifiedText").value : ""
+      });
+      const next = redoStack.pop();
+      if ($("originalText")) $("originalText").value = next.o;
+      if ($("modifiedText")) $("modifiedText").value = next.m;
+      updateWordCounts();
+      runDiff();
+    }
+
+    function acceptAll(dir) {
+      const o = $("originalText");
+      const m = $("modifiedText");
+      if (!o || !m) return;
+      pushUndoSnapshot();
+      if (dir === "toMod") m.value = o.value;
+      else o.value = m.value;
+      updateWordCounts();
+      runDiff();
+      showNotice(dir === "toMod" ? "Original → Modified मर्ज पूरा हुआ।" : "Modified → Original मर्ज पूरा हुआ।");
     }
 
     function safeCopy(text, onOk) {
       if (!text) return;
       if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
-        navigator.clipboard.writeText(text).then(function() {
-          if (onOk) onOk();
-        }).catch(function() {
-          fallbackCopy(text, onOk);
-        });
+        navigator.clipboard.writeText(text).then(function() { if (onOk) onOk(); }).catch(function() { fallbackCopy(text, onOk); });
       } else {
         fallbackCopy(text, onOk);
       }
@@ -1202,21 +1272,62 @@
         const ok = document.execCommand("copy");
         document.body.removeChild(ta);
         if (ok && onOk) onOk();
-        else showNotice("क्लिपबोर्ड में कॉपी नहीं हो सका।");
+        else showNotice("क्लिपबोर्ड में कॉपी नहीं हो सका।", true);
       } catch (e) {
-        showNotice("क्लिपबोर्ड में कॉपी नहीं हो सका।");
+        showNotice("क्लिपबोर्ड में कॉपी नहीं हो सका।", true);
       }
+    }
+
+    function pasteFromClipboard(targetId) {
+      if (!navigator.clipboard || !navigator.clipboard.readText) {
+        showNotice("ब्राउज़र में सीधे Paste अनुमति नहीं है। Ctrl+V करें।", true);
+        return;
+      }
+      navigator.clipboard.readText().then(function(txt) {
+        const el = $(targetId);
+        if (!el) return;
+        pushUndoSnapshot();
+        el.value = txt;
+        handleInputChange();
+        if (detectSecretWarning(txt)) {
+          showNotice("चेतावनी: पेस्ट किए गए टेक्स्ट में secret/token मिला है।", true);
+        }
+      }).catch(function() {
+        showNotice("क्लिपबोर्ड पढ़ने की अनुमति नहीं मिली।", true);
+      });
+    }
+
+    function formatPaneText(targetId) {
+      const el = $(targetId);
+      if (!el || !el.value.trim()) return;
+      pushUndoSnapshot();
+      const raw = el.value;
+      try {
+        const parsed = JSON.parse(raw);
+        el.value = JSON.stringify(sortJsonCanonical(parsed), null, 2);
+        showNotice("JSON Canonical Sort & Pretty Format पूरा हुआ।");
+      } catch (e) {
+        el.value = raw.replace(/\r\n/g, "\n").split("\n").map(function(l) { return l.replace(/\s+$/g, ""); }).join("\n");
+        showNotice("Trailing whitespace और EOL साफ कर दिए गए हैं।");
+      }
+      handleInputChange();
     }
 
     function logGA4Event(eventName, params) {
       if (typeof gtag === "function") {
-        gtag("event", eventName, params);
+        gtag("event", eventName, Object.assign({ engine_version: SECURITY_CONFIG.VERSION }, params || {}));
       }
     }
 
     function toggleMobileNav() {
       const nav = $("siteNavLinks");
       if (nav) nav.classList.toggle("active-menu");
+    }
+
+    function detectEOL(val) {
+      if (val.indexOf("\r\n") !== -1) return "CRLF";
+      if (val.indexOf("\r") !== -1) return "CR";
+      return "LF";
     }
 
     function updateWordCounts() {
@@ -1226,170 +1337,420 @@
         const val = el.value;
         const words = val.trim() ? val.trim().split(/\s+/).length : 0;
         const chars = val.length;
-        const lines = val ? val.split("\n").length : 0;
+        const lines = val ? val.split(/\r\n|\r|\n/).length : 0;
+        const eol = detectEOL(val);
         const target = id === "originalText" ? "origStats" : "modStats";
         const statEl = $(target);
-        if (statEl) statEl.textContent = `शब्द: ${words} | अक्षर: ${chars} | पंक्तियाँ: ${lines}`;
+        if (statEl) statEl.textContent = `शब्द: ${words} | अक्षर: ${chars} | पंक्तियाँ: ${lines} | EOL: ${eol}`;
       });
+    }
+
+    function handleInputChange() {
+      updateWordCounts();
+      const live = $("liveDiff") && $("liveDiff").checked;
+      if (live) {
+        clearTimeout(liveTimer);
+        liveTimer = setTimeout(runDiff, SECURITY_CONFIG.LIVE_DEBOUNCE_MS);
+      }
+    }
+
+    function sortJsonCanonical(obj) {
+      if (Array.isArray(obj)) return obj.map(sortJsonCanonical);
+      if (obj && typeof obj === "object") {
+        const out = {};
+        Object.keys(obj).sort().forEach(function(k) {
+          if (k === "__proto__" || k === "constructor" || k === "prototype") return;
+          out[k] = sortJsonCanonical(obj[k]);
+        });
+        return out;
+      }
+      return obj;
+    }
+
+    function normalizeInput(text, opts) {
+      let s = String(text || "").replace(/\r\n/g, "\n").replace(/\r/g, "\n");
+      if (opts.smartNorm === "json") {
+        try { s = JSON.stringify(sortJsonCanonical(JSON.parse(s)), null, 2); } catch (e) {}
+      } else if (opts.smartNorm === "code") {
+        s = s.split("\n").map(function(l) { return l.replace(/\s+$/g, ""); }).join("\n");
+      } else if (opts.smartNorm === "sort") {
+        s = s.split("\n").sort().join("\n");
+      } else if (opts.smartNorm === "dedupe") {
+        s = Array.from(new Set(s.split("\n"))).join("\n");
+      }
+      if (opts.ignoreSpace) {
+        s = s.replace(/[ \t]+/g, " ").split("\n").map(function(l) { return l.trim(); }).join("\n");
+      }
+      if (opts.ignoreBlankLines) {
+        s = s.split("\n").filter(function(l) { return l.trim().length > 0; }).join("\n");
+      }
+      return s;
+    }
+
+    function classifyDiffSemantics(diff) {
+      let addedText = "";
+      let removedText = "";
+      diff.forEach(function(p) {
+        if (p.added) addedText += p.value;
+        else if (p.removed) removedText += p.value;
+      });
+      const combined = (addedText + " " + removedText).trim();
+      if (!combined) return "Identical (No Changes)";
+      if (/^[\s\r\n]+$/.test(addedText + removedText)) return "Whitespace / Formatting Only";
+      if (/(function|const|let|var|return|if|else|import|export|class|SELECT|FROM|WHERE|\{|\})/i.test(combined)) return "Code / Logic Modification";
+      if (/(\/\/|\/\*|\*\/|#\s|<!--)/.test(combined)) return "Comments / Documentation";
+      if (/^[0-9.\-+\s,%$₹]+$/.test(combined)) return "Numeric / Values Update";
+      return "Prose / Content Edit";
+    }
+
+    function computeRiskScore(added, removed, moved, hasSecrets) {
+      if (hasSecrets) return "HIGH (Secret)";
+      const total = added + removed;
+      if (total > 2000 || (moved > 25 && total > 500)) return "HIGH";
+      if (total > 200) return "MEDIUM";
+      return "LOW";
+    }
+
+    function readTextFileSafe(file, onDone) {
+      if (!file) return;
+      if (file.size > SECURITY_CONFIG.MAX_FILE_BYTES) {
+        showNotice("फ़ाइल 15MB से बड़ी है। कृपया छोटी फ़ाइल चुनें।", true);
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = function(evt) {
+        const raw = evt.target && typeof evt.target.result === "string" ? evt.target.result : "";
+        if (raw.indexOf("\u0000") !== -1) {
+          showNotice("Binary फ़ाइल समर्थित नहीं है।", true);
+          return;
+        }
+        onDone(raw);
+      };
+      reader.readAsText(file);
     }
 
     function setupDragAndDrop(textareaId) {
       const textarea = $(textareaId);
       if (!textarea) return;
       ["dragenter", "dragover"].forEach(function(name) {
-        textarea.addEventListener(name, function(e) {
-          e.preventDefault();
-          textarea.classList.add("dragover");
-        });
+        textarea.addEventListener(name, function(e) { e.preventDefault(); textarea.classList.add("dragover"); });
       });
       ["dragleave", "drop"].forEach(function(name) {
-        textarea.addEventListener(name, function(e) {
-          e.preventDefault();
-          textarea.classList.remove("dragover");
-        });
+        textarea.addEventListener(name, function(e) { e.preventDefault(); textarea.classList.remove("dragover"); });
       });
       textarea.addEventListener("drop", function(e) {
         const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
-        if (file) {
-          const reader = new FileReader();
-          reader.onload = function(evt) {
-            textarea.value = evt.target.result || "";
-            updateWordCounts();
-            runDiff();
-            logGA4Event("file_upload", { method: "drag_and_drop", file_name: file.name });
-          };
-          reader.readAsText(file);
-        }
+        if (!file) return;
+        readTextFileSafe(file, function(content) {
+          pushUndoSnapshot();
+          textarea.value = content;
+          updateWordCounts();
+          runDiff();
+          logGA4Event("file_upload", { method: "drag_and_drop", file_name: sanitizeFilename(file.name) });
+        });
       });
     }
 
     function loadFile(e, targetId) {
       const file = e.target && e.target.files && e.target.files[0];
       if (!file) return;
-      const reader = new FileReader();
-      reader.onload = function(evt) {
+      readTextFileSafe(file, function(content) {
         const target = $(targetId);
-        if (target) target.value = evt.target.result || "";
+        if (target) {
+          pushUndoSnapshot();
+          target.value = content;
+        }
         updateWordCounts();
         runDiff();
-        logGA4Event("file_upload", { method: "input_button", file_name: file.name });
-      };
-      reader.readAsText(file);
+        logGA4Event("file_upload", { method: "input_button", file_name: sanitizeFilename(file.name) });
+      });
       e.target.value = "";
+    }
+
+    function ensureDiffWorker() {
+      if (workerInstance || typeof Worker === "undefined" || typeof Diff === "undefined") return workerInstance;
+      try {
+        const code = `
+          importScripts("https://cdnjs.cloudflare.com/ajax/libs/jsdiff/5.2.0/diff.min.js");
+          self.onmessage = function(e) {
+            const { id, mode, orig, mod, options } = e.data;
+            let diff;
+            if (mode === "lines") diff = Diff.diffLines(orig, mod, options);
+            else if (mode === "chars") diff = Diff.diffChars(orig, mod, options);
+            else diff = Diff.diffWordsWithSpace(orig, mod, options);
+            const lineDiff = Diff.diffLines(orig, mod, options);
+            self.postMessage({ id: id, diff: diff, lineDiff: lineDiff });
+          };
+        `;
+        const blob = new Blob([code], { type: "application/javascript" });
+        workerBlobUrl = URL.createObjectURL(blob);
+        workerInstance = new Worker(workerBlobUrl);
+        if ($("engineBadge")) $("engineBadge").textContent = "Zero-Trust Worker v6.1";
+      } catch (e) {
+        workerInstance = null;
+        if ($("engineBadge")) $("engineBadge").textContent = "Main Thread Fallback";
+      }
+      return workerInstance;
+    }
+
+    function computeDiffAsync(mode, orig, mod, options, jobId, cb) {
+      const w = ensureDiffWorker();
+      if (!w) {
+        const diff = mode === "lines" ? Diff.diffLines(orig, mod, options) : mode === "chars" ? Diff.diffChars(orig, mod, options) : Diff.diffWordsWithSpace(orig, mod, options);
+        const lineDiff = Diff.diffLines(orig, mod, options);
+        if (jobId === activeJobId) cb(diff, lineDiff);
+        return;
+      }
+      const id = ++workerReqId;
+      const timer = setTimeout(function() {
+        if (jobId !== activeJobId) return;
+        const diff = Diff.diffLines(orig, mod, options);
+        cb(diff, diff);
+      }, 6000);
+      const handler = function(ev) {
+        if (!ev.data || ev.data.id !== id) return;
+        clearTimeout(timer);
+        w.removeEventListener("message", handler);
+        if (jobId === activeJobId) cb(ev.data.diff, ev.data.lineDiff);
+      };
+      w.addEventListener("message", handler);
+      w.postMessage({ id: id, mode: mode, orig: orig, mod: mod, options: options });
+    }
+
+    function visualizeInvisibles(str) {
+      if (!($("showInvisibles") && $("showInvisibles").checked)) return str;
+      return String(str).replace(/ /g, "·").replace(/\t/g, "→   ");
     }
 
     function runDiff() {
       if (typeof Diff === "undefined") {
-        showNotice("Diff engine library load नहीं हो सकी। पेज रीफ्रेश करके देखें।");
+        showNotice("Diff engine library load नहीं हो सकी। पेज रीफ्रेश करके देखें।", true);
         return;
       }
 
+      const jobId = ++activeJobId;
+      const t0 = performance.now();
       const origEl = $("originalText");
       const modEl = $("modifiedText");
       const orig = origEl ? origEl.value : "";
       const mod = modEl ? modEl.value : "";
-      const mode = $("diffMode") ? $("diffMode").value : "words";
+      let mode = $("diffMode") ? $("diffMode").value : "words";
       const view = $("viewType") ? $("viewType").value : "split";
+      const smartNorm = $("smartNormalize") ? $("smartNormalize").value : "none";
       const ignoreCase = $("ignoreCase") ? $("ignoreCase").checked : false;
       const ignoreSpace = $("ignoreSpace") ? $("ignoreSpace").checked : false;
+      const ignoreBlankLines = $("ignoreBlankLines") ? $("ignoreBlankLines").checked : false;
+      const detectMoves = $("detectMoves") ? $("detectMoves").checked : true;
+
+      if (mode === "words" && (orig.length + mod.length) > SECURITY_CONFIG.MAX_WORD_DIFF_CHARS) {
+        mode = "lines";
+        showNotice("बड़ी फ़ाइल के लिए Turbo Line-Diff auto-selected।", true);
+      }
 
       const container = $("diffContainer");
       const statsBar = $("statsBar");
+      const auditStrip = $("auditStrip");
+      const minimap = $("minimapBar");
       const exportControls = $("exportControls");
       const diffNavControls = $("diffNavControls");
       if (!container) return;
 
       if (!orig && !mod) {
-        container.innerHTML = `
-          <div class="empty-placeholder">
-            <i class="fa-solid fa-code-compare" style="font-size: 36px; color: var(--muted); margin-bottom: 12px; display: block; opacity: 0.5;"></i>
-            ऊपर दोनों बॉक्स में टेक्स्ट पेस्ट करके <b>"अंतर खोजें"</b> पर क्लिक करें। (Shortcut: <code>Ctrl + Enter</code>)
-          </div>`;
+        container.innerHTML = `<div class="empty-placeholder"><i class="fa-solid fa-code-compare" style="font-size: 36px; color: var(--muted); margin-bottom: 12px; display: block; opacity: 0.5;"></i>ऊपर दोनों बॉक्स में टेक्स्ट पेस्ट करके <b>"अंतर खोजें"</b> पर क्लिक करें। (Shortcut: <code>Ctrl + Enter</code>)</div>`;
         if (statsBar) statsBar.style.display = "none";
+        if (auditStrip) auditStrip.style.display = "none";
+        if (minimap) minimap.style.display = "none";
         if (exportControls) exportControls.style.display = "none";
         if (diffNavControls) diffNavControls.style.display = "none";
+        if ($("changeCategoryBadge")) $("changeCategoryBadge").textContent = "Ready";
+        if ($("riskScoreBadge")) $("riskScoreBadge").textContent = "LOW";
+        lastDiffSnapshot = null;
         return;
       }
 
-      let compOrig = orig.replace(/\r\n/g, "\n");
-      let compMod = mod.replace(/\r\n/g, "\n");
-
-      if (ignoreSpace) {
-        compOrig = compOrig.replace(/[ \t]+/g, " ");
-        compMod = compMod.replace(/[ \t]+/g, " ");
+      const hasSecrets = detectSecretWarning(orig) || detectSecretWarning(mod);
+      if (hasSecrets) {
+        showNotice("सुरक्षा चेतावनी: API key / JWT / DB URI / secret detect हुआ है!", true);
       }
 
+      const compOrig = normalizeInput(orig, { smartNorm, ignoreSpace, ignoreBlankLines });
+      const compMod = normalizeInput(mod, { smartNorm, ignoreSpace, ignoreBlankLines });
       const options = { ignoreCase: ignoreCase };
-      let diff;
 
-      if (mode === "lines") {
-        diff = Diff.diffLines(compOrig, compMod, options);
-      } else if (mode === "chars") {
-        diff = Diff.diffChars(compOrig, compMod, options);
-      } else {
-        diff = Diff.diffWordsWithSpace(compOrig, compMod, options);
-      }
+      computeDiffAsync(mode, compOrig, compMod, options, jobId, async function(diff, lineDiff) {
+        if (jobId !== activeJobId) return;
 
-      let added = 0;
-      let removed = 0;
-      let unchanged = 0;
-      let diffPoints = 0;
+        let added = 0;
+        let removed = 0;
+        let unchanged = 0;
+        let diffPoints = 0;
+        let hunks = 0;
+        let prevWasChange = false;
 
-      diff.forEach(function(part) {
-        const count = part.value.length;
-        if (part.added) {
-          added += count;
-          diffPoints++;
-        } else if (part.removed) {
-          removed += count;
-          diffPoints++;
+        diff.forEach(function(part) {
+          const count = part.value.length;
+          if (part.added || part.removed) {
+            if (part.added) added += count;
+            else removed += count;
+            diffPoints++;
+            if (!prevWasChange) hunks++;
+            prevWasChange = true;
+          } else {
+            unchanged += count;
+            prevWasChange = false;
+          }
+        });
+
+        const totalChars = added + removed + (unchanged * 2);
+        const similarity = totalChars === 0 ? 100 : Math.max(0, Math.round(((unchanged * 2) / totalChars) * 100));
+
+        let movedCount = 0;
+        if (view === "split") {
+          movedCount = renderTrueSyncSplitView(lineDiff, options, detectMoves).movedCount;
+        } else if (view === "unified") {
+          renderUnifiedGitView(compOrig, compMod);
         } else {
-          unchanged += count;
+          renderInlineView(diff);
         }
+
+        const elapsed = Math.max(1, Math.round(performance.now() - t0));
+        const category = classifyDiffSemantics(diff);
+        const risk = computeRiskScore(added, removed, movedCount, hasSecrets);
+
+        if ($("statSimilarity")) $("statSimilarity").textContent = similarity + "%";
+        if ($("statRemoved")) $("statRemoved").textContent = "-" + removed;
+        if ($("statAdded")) $("statAdded").textContent = "+" + added;
+        if ($("statMoved")) $("statMoved").textContent = String(movedCount);
+        if ($("statHunks")) $("statHunks").textContent = String(hunks);
+        if ($("statDifferences")) $("statDifferences").textContent = String(diffPoints);
+        if ($("statSpeed")) $("statSpeed").textContent = elapsed + "ms";
+        if ($("changeCategoryBadge")) $("changeCategoryBadge").textContent = category;
+        if ($("riskScoreBadge")) $("riskScoreBadge").textContent = risk;
+
+        if (statsBar) statsBar.style.display = "grid";
+        if (exportControls) exportControls.style.display = "flex";
+
+        const fullHash = await computeSha256Hex(compOrig + "\n<<<PT_V61>>>\n" + compMod);
+        lastAuditHash = fullHash;
+        if ($("auditHashText")) $("auditHashText").textContent = fullHash.slice(0, 24) + "…";
+        if (auditStrip) auditStrip.style.display = "flex";
+
+        currentDiffTargets = Array.from(container.querySelectorAll("ins, del, .del-row, .add-row, .move-row, .unified-line.add, .unified-line.del"));
+        currentDiffIndex = -1;
+        if (diffNavControls) {
+          if (currentDiffTargets.length > 0) {
+            diffNavControls.style.display = "flex";
+            if ($("diffCounter")) $("diffCounter").textContent = `0/${currentDiffTargets.length}`;
+          } else {
+            diffNavControls.style.display = "none";
+          }
+        }
+
+        renderMinimap(lineDiff);
+        toggleChangesOnly();
+        applyDiffSearch();
+
+        lastDiffSnapshot = {
+          engine: "PanchalTools Diff Checker Pro GOD MODE v6.1",
+          generatedAt: new Date().toISOString(),
+          sha256Proof: fullHash,
+          category: category,
+          riskLevel: risk,
+          hunks: hunks,
+          mode: mode,
+          view: view,
+          similarity: similarity,
+          addedChars: added,
+          removedChars: removed,
+          movedLines: movedCount,
+          diffPoints: diffPoints,
+          engineMs: elapsed,
+          original: compOrig,
+          modified: compMod
+        };
+
+        logGA4Event("tool_usage", { tool_name: "diff_checker_pro", mode: mode, view: view });
       });
+    }
 
-      const totalChars = added + removed + (unchanged * 2);
-      const similarity = totalChars === 0 ? 100 : Math.max(0, Math.round(((unchanged * 2) / totalChars) * 100));
+    function toggleChangesOnly() {
+      const only = $("changesOnly") && $("changesOnly").checked;
+      const container = $("diffContainer");
+      if (!container) return;
+      container.querySelectorAll("tr").forEach(function(tr) {
+        const isChange = tr.classList.contains("del-row") || tr.classList.contains("add-row") || tr.classList.contains("move-row");
+        tr.classList.toggle("unchanged-hidden", Boolean(only && !isChange));
+      });
+    }
 
-      if ($("statSimilarity")) $("statSimilarity").textContent = similarity + "%";
-      if ($("statRemoved")) $("statRemoved").textContent = "-" + removed;
-      if ($("statAdded")) $("statAdded").textContent = "+" + added;
-      if ($("statDifferences")) $("statDifferences").textContent = String(diffPoints);
+    function renderUnifiedGitView(orig, mod) {
+      const container = $("diffContainer");
+      if (!container) return;
+      const ctx = Number($("contextLines") ? $("contextLines").value : 3);
+      const patch = Diff.createPatch("file.txt", orig, mod, "Original", "Modified", { context: ctx });
+      const lines = patch.split("\n");
+      const div = document.createElement("div");
 
-      if (statsBar) statsBar.style.display = "grid";
-      if (exportControls) exportControls.style.display = "flex";
+      lines.forEach(function(line) {
+        const row = document.createElement("div");
+        row.className = "unified-line";
+        const span = document.createElement("span");
+        if (line.startsWith("+") && !line.startsWith("+++")) { row.classList.add("add"); span.textContent = visualizeInvisibles(line); }
+        else if (line.startsWith("-") && !line.startsWith("---")) { row.classList.add("del"); span.textContent = visualizeInvisibles(line); }
+        else if (line.startsWith("@@")) { row.classList.add("hunk"); span.textContent = line; }
+        else { span.textContent = visualizeInvisibles(line || " "); }
+        row.appendChild(span);
 
-      if (view === "split") {
-        renderTrueSyncSplitView(compOrig, compMod, options);
-      } else {
-        renderInlineView(diff);
-      }
-
-      currentDiffTargets = Array.from(container.querySelectorAll("ins, del, .del-row, .add-row"));
-      currentDiffIndex = -1;
-      if (diffNavControls) {
-        if (currentDiffTargets.length > 0) {
-          diffNavControls.style.display = "flex";
-          if ($("diffCounter")) $("diffCounter").textContent = `0/${currentDiffTargets.length}`;
-        } else {
-          diffNavControls.style.display = "none";
+        if (line.startsWith("@@")) {
+          const copyBtn = document.createElement("button");
+          copyBtn.type = "button";
+          copyBtn.className = "btn-mini";
+          copyBtn.textContent = "Copy Hunk";
+          copyBtn.addEventListener("click", function() {
+            const idx = lines.indexOf(line);
+            const hunkSlice = lines.slice(idx, idx + 14).join("\n");
+            safeCopy(hunkSlice, function() { showNotice("Hunk कॉपी हो गया!"); });
+          });
+          row.appendChild(copyBtn);
         }
-      }
+        div.appendChild(row);
+      });
+      container.replaceChildren(div);
+    }
 
-      logGA4Event("tool_usage", { tool_name: "diff_checker_pro", mode: mode, view: view });
+    function renderMinimap(lineDiff) {
+      const bar = $("minimapBar");
+      if (!bar) return;
+      const chunks = [];
+      let total = 0;
+      lineDiff.forEach(function(part) {
+        const len = Math.max(1, part.value.split("\n").length - 1);
+        total += len;
+        chunks.push({ len: len, added: part.added, removed: part.removed });
+      });
+      if (!total) { bar.style.display = "none"; return; }
+      bar.innerHTML = chunks.map(function(c) {
+        const pct = (c.len / total) * 100;
+        const color = c.added ? "var(--add-word-bg)" : (c.removed ? "var(--del-word-bg)" : "transparent");
+        return `<span style="display:inline-block;width:${pct.toFixed(2)}%;height:100%;background:${color};"></span>`;
+      }).join("");
+      bar.style.display = "block";
+    }
+
+    function jumpMinimap(e) {
+      if (!currentDiffTargets.length) return;
+      const rect = e.currentTarget.getBoundingClientRect();
+      const ratio = Math.min(1, Math.max(0, (e.clientX - rect.left) / rect.width));
+      currentDiffIndex = Math.floor(ratio * currentDiffTargets.length) - 1;
+      navigateDiff(1);
     }
 
     function navigateDiff(direction) {
       if (!currentDiffTargets.length) return;
-
-      if (currentDiffIndex >= 0 && currentDiffTargets[currentDiffIndex]) {
-        currentDiffTargets[currentDiffIndex].classList.remove("diff-active-focus");
-      }
-
+      if (currentDiffIndex >= 0 && currentDiffTargets[currentDiffIndex]) currentDiffTargets[currentDiffIndex].classList.remove("diff-active-focus");
       currentDiffIndex += direction;
       if (currentDiffIndex >= currentDiffTargets.length) currentDiffIndex = 0;
       if (currentDiffIndex < 0) currentDiffIndex = currentDiffTargets.length - 1;
-
       const target = currentDiffTargets[currentDiffIndex];
       if (!target) return;
       target.classList.add("diff-active-focus");
@@ -1397,45 +1758,107 @@
       if ($("diffCounter")) $("diffCounter").textContent = `${currentDiffIndex + 1}/${currentDiffTargets.length}`;
     }
 
+    function applyDiffSearch() {
+      const q = $("diffSearch") ? $("diffSearch").value.trim() : "";
+      const container = $("diffContainer");
+      if (!container) return;
+      container.querySelectorAll(".search-hit").forEach(function(h) { h.replaceWith(document.createTextNode(h.textContent)); });
+      if (!q) return;
+      const rx = new RegExp(escapeRegExp(q), "gi");
+      const walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT);
+      const nodes = [];
+      let n;
+      while ((n = walker.nextNode())) {
+        if (n.parentElement && !["SCRIPT", "STYLE", "BUTTON"].includes(n.parentElement.tagName) && rx.test(n.nodeValue)) {
+          rx.lastIndex = 0;
+          nodes.push(n);
+        }
+      }
+      nodes.forEach(function(node) {
+        const text = node.nodeValue;
+        const frag = document.createDocumentFragment();
+        let pos = 0;
+        rx.lastIndex = 0;
+        let m;
+        while ((m = rx.exec(text)) !== null) {
+          if (m.index > pos) frag.appendChild(document.createTextNode(text.slice(pos, m.index)));
+          const mark = document.createElement("span");
+          mark.className = "search-hit";
+          mark.textContent = m[0];
+          frag.appendChild(mark);
+          pos = m.index + m[0].length;
+        }
+        if (pos < text.length) frag.appendChild(document.createTextNode(text.slice(pos)));
+        node.parentNode.replaceChild(frag, node);
+      });
+    }
+
     function renderInlineView(diff) {
       const container = $("diffContainer");
       if (!container) return;
       const div = document.createElement("div");
       div.className = "inline-view";
-
       diff.forEach(function(part) {
+        const txt = visualizeInvisibles(part.value);
         let node;
-        if (part.added) {
-          node = document.createElement("ins");
-          node.appendChild(document.createTextNode(part.value));
-        } else if (part.removed) {
-          node = document.createElement("del");
-          node.appendChild(document.createTextNode(part.value));
-        } else {
-          node = document.createTextNode(part.value);
-        }
+        if (part.added) { node = document.createElement("ins"); node.appendChild(document.createTextNode(txt)); }
+        else if (part.removed) { node = document.createElement("del"); node.appendChild(document.createTextNode(txt)); }
+        else { node = document.createTextNode(txt); }
         div.appendChild(node);
       });
-
       container.replaceChildren(div);
     }
 
-    function renderTrueSyncSplitView(orig, mod, options) {
+    function cherryPickLine(direction, lineIdx, replacementText) {
+      const origEl = $("originalText");
+      const modEl = $("modifiedText");
+      if (!origEl || !modEl) return;
+      pushUndoSnapshot();
+      const origLines = origEl.value.replace(/\r\n/g, "\n").split("\n");
+      const modLines = modEl.value.replace(/\r\n/g, "\n").split("\n");
+      if (direction === "toMod") {
+        if (lineIdx < modLines.length) modLines[lineIdx] = replacementText;
+        else modLines.push(replacementText);
+        modEl.value = modLines.join("\n");
+      } else {
+        if (lineIdx < origLines.length) origLines[lineIdx] = replacementText;
+        else origLines.push(replacementText);
+        origEl.value = origLines.join("\n");
+      }
+      updateWordCounts();
+      runDiff();
+      showNotice("लाइन मर्ज (Cherry-Pick) हो गई!");
+    }
+
+    function renderTrueSyncSplitView(lineDiff, options, detectMoves) {
       const container = $("diffContainer");
-      if (!container) return;
-      const lineDiff = Diff.diffLines(orig, mod, options);
+      if (!container) return { movedCount: 0 };
 
       const leftLines = [];
       const rightLines = [];
+      const removedCounts = new Map();
+      const addedCounts = new Map();
 
       lineDiff.forEach(function(part) {
-        const lines = part.value.replace(/\n$/, "").split("\n");
+        const clean = part.value.replace(/\n$/, "");
+        const lines = clean ? clean.split("\n") : [];
         lines.forEach(function(line) {
-          if (part.added) {
-            rightLines.push({ type: "add", text: line });
-          } else if (part.removed) {
-            leftLines.push({ type: "del", text: line });
-          } else {
+          const t = line.trim();
+          if (t.length < 8) return;
+          if (part.added) addedCounts.set(t, (addedCounts.get(t) || 0) + 1);
+          else if (part.removed) removedCounts.set(t, (removedCounts.get(t) || 0) + 1);
+        });
+      });
+
+      lineDiff.forEach(function(part) {
+        const clean = part.value.replace(/\n$/, "");
+        const lines = clean ? clean.split("\n") : [];
+        lines.forEach(function(line) {
+          const trimmed = line.trim();
+          const isMoved = detectMoves && trimmed.length >= 8 && removedCounts.get(trimmed) === 1 && addedCounts.get(trimmed) === 1;
+          if (part.added) rightLines.push({ type: isMoved ? "move" : "add", text: line });
+          else if (part.removed) leftLines.push({ type: isMoved ? "move" : "del", text: line });
+          else {
             while (leftLines.length < rightLines.length) leftLines.push({ type: "empty", text: "" });
             while (rightLines.length < leftLines.length) rightLines.push({ type: "empty", text: "" });
             leftLines.push({ type: "same", text: line });
@@ -1449,81 +1872,81 @@
 
       let leftTable = '<table class="pane-table"><tbody>';
       let rightTable = '<table class="pane-table"><tbody>';
-
       let leftNum = 1;
       let rightNum = 1;
+      let movedCount = 0;
 
       for (let i = 0; i < leftLines.length; i++) {
         const l = leftLines[i];
         const r = rightLines[i];
+        if (l.type === "move" || r.type === "move") movedCount++;
 
-        const lClass = l.type === "del" ? "del-row" : (l.type === "empty" ? "empty-row" : "");
-        const rClass = r.type === "add" ? "add-row" : (r.type === "empty" ? "empty-row" : "");
+        const lClass = l.type === "del" ? "del-row" : (l.type === "move" ? "move-row" : (l.type === "empty" ? "empty-row" : ""));
+        const rClass = r.type === "add" ? "add-row" : (r.type === "move" ? "move-row" : (r.type === "empty" ? "empty-row" : ""));
 
-        let lHtml = escapeHtml(l.text);
-        let rHtml = escapeHtml(r.text);
+        let lHtml = escapeHtml(visualizeInvisibles(l.text));
+        let rHtml = escapeHtml(visualizeInvisibles(r.text));
 
-        if (l.type === "del" && r.type === "add") {
+        if ((l.type === "del" && r.type === "add") || (l.type === "move" && r.type === "move")) {
           const wordDiff = Diff.diffWordsWithSpace(l.text, r.text, options);
           lHtml = "";
           rHtml = "";
           wordDiff.forEach(function(w) {
-            if (w.removed) lHtml += `<span class="word-del">${escapeHtml(w.value)}</span>`;
-            else if (w.added) rHtml += `<span class="word-add">${escapeHtml(w.value)}</span>`;
-            else {
-              lHtml += escapeHtml(w.value);
-              rHtml += escapeHtml(w.value);
-            }
+            const wt = escapeHtml(visualizeInvisibles(w.value));
+            if (w.removed) lHtml += `<span class="word-del">${wt}</span>`;
+            else if (w.added) rHtml += `<span class="word-add">${wt}</span>`;
+            else { lHtml += wt; rHtml += wt; }
           });
         }
 
-        leftTable += `<tr class="${lClass}"><td class="line-no">${l.type !== "empty" ? leftNum++ : ""}</td><td>${lHtml || "&nbsp;"}</td></tr>`;
-        rightTable += `<tr class="${rClass}"><td class="line-no">${r.type !== "empty" ? rightNum++ : ""}</td><td>${rHtml || "&nbsp;"}</td></tr>`;
+        if (l.text.length > SECURITY_CONFIG.LONG_LINE_LIMIT) lHtml += `<span class="long-line-flag">[${l.text.length}c]</span>`;
+        if (r.text.length > SECURITY_CONFIG.LONG_LINE_LIMIT) rHtml += `<span class="long-line-flag">[${r.text.length}c]</span>`;
+
+        const curLeftIdx = leftNum - 1;
+        const curRightIdx = rightNum - 1;
+        const leftMerge = l.type === "del" ? `<button type="button" class="merge-btn" data-dir="toMod" data-idx="${curRightIdx}" data-val="${escapeHtml(l.text)}" title="Copy line to Modified">→</button>` : "";
+        const rightMerge = r.type === "add" ? `<button type="button" class="merge-btn" data-dir="toOrig" data-idx="${curLeftIdx}" data-val="${escapeHtml(r.text)}" title="Copy line to Original">←</button>` : "";
+
+        leftTable += `<tr class="${lClass}"><td class="line-no">${l.type !== "empty" ? leftNum++ : ""}</td><td>${lHtml || "&nbsp;"}${leftMerge}</td></tr>`;
+        rightTable += `<tr class="${rClass}"><td class="line-no">${r.type !== "empty" ? rightNum++ : ""}</td><td>${rHtml || "&nbsp;"}${rightMerge}</td></tr>`;
       }
 
       leftTable += "</tbody></table>";
       rightTable += "</tbody></table>";
 
-      container.innerHTML = `
-        <div class="sync-split-wrapper">
-          <div class="sync-pane" id="paneLeft">${leftTable}</div>
-          <div class="sync-pane" id="paneRight">${rightTable}</div>
-        </div>`;
+      container.innerHTML = `<div class="sync-split-wrapper"><div class="sync-pane" id="paneLeft">${leftTable}</div><div class="sync-pane" id="paneRight">${rightTable}</div></div>`;
+
+      container.querySelectorAll(".merge-btn").forEach(function(btn) {
+        btn.addEventListener("click", function() {
+          cherryPickLine(btn.getAttribute("data-dir"), Number(btn.getAttribute("data-idx")), btn.getAttribute("data-val") || "");
+        });
+      });
 
       const pLeft = $("paneLeft");
       const pRight = $("paneRight");
-      if (!pLeft || !pRight) return;
+      if (!pLeft || !pRight) return { movedCount: movedCount };
 
       let isSyncingLeft = false;
       let isSyncingRight = false;
 
       pLeft.onscroll = function() {
-        if (!isSyncingLeft) {
-          isSyncingRight = true;
-          pRight.scrollTop = this.scrollTop;
-          pRight.scrollLeft = this.scrollLeft;
-        }
+        if (!($("syncScroll") && $("syncScroll").checked)) return;
+        if (!isSyncingLeft) { isSyncingRight = true; pRight.scrollTop = this.scrollTop; pRight.scrollLeft = this.scrollLeft; }
         isSyncingLeft = false;
       };
 
       pRight.onscroll = function() {
-        if (!isSyncingRight) {
-          isSyncingLeft = true;
-          pLeft.scrollTop = this.scrollTop;
-          pLeft.scrollLeft = this.scrollLeft;
-        }
+        if (!($("syncScroll") && $("syncScroll").checked)) return;
+        if (!isSyncingRight) { isSyncingLeft = true; pLeft.scrollTop = this.scrollTop; pLeft.scrollLeft = this.scrollLeft; }
         isSyncingRight = false;
       };
+
+      return { movedCount: movedCount };
     }
 
     function escapeHtml(str) {
       if (!str) return "";
-      return String(str)
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;")
-        .replace(/'/g, "&#039;");
+      return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#039;");
     }
 
     function downloadBlob(content, filename, mimeType) {
@@ -1531,7 +1954,7 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = filename;
+      a.download = sanitizeFilename(filename);
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
@@ -1540,57 +1963,162 @@
 
     function downloadGitPatch() {
       if (typeof Diff === "undefined") return;
-      const orig = $("originalText") ? $("originalText").value : "";
-      const mod = $("modifiedText") ? $("modifiedText").value : "";
+      const orig = ($("originalText") ? $("originalText").value : "").replace(/\r\n/g, "\n");
+      const mod = ($("modifiedText") ? $("modifiedText").value : "").replace(/\r\n/g, "\n");
       const patch = Diff.createPatch("file.txt", orig, mod, "Original File", "Modified File");
       downloadBlob(patch, "changes.patch", "text/x-diff;charset=utf-8");
       logGA4Event("report_download", { format: "git_patch" });
     }
 
     function shareDiffLink() {
-      if (typeof LZString === "undefined") {
-        showNotice("Link compression library उपलब्ध नहीं है।");
-        return;
-      }
+      if (typeof LZString === "undefined") { showNotice("Link compression library उपलब्ध नहीं है।", true); return; }
       const orig = $("originalText") ? $("originalText").value : "";
       const mod = $("modifiedText") ? $("modifiedText").value : "";
+      if (!orig && !mod) { showNotice("शेयर लिंक बनाने के लिए पहले टेक्स्ट डालें।", true); return; }
+      const compressed = LZString.compressToEncodedURIComponent(JSON.stringify({ o: orig, m: mod }));
+      const url = window.location.origin + window.location.pathname + "#" + compressed;
+      if (url.length > SECURITY_CONFIG.MAX_HASH_CHARS) { showNotice("डेटा बहुत बड़ा है — .PATCH या .JSON एक्सपोर्ट करें।", true); return; }
+      safeCopy(url, function() { showNotice("शेयर लिंक कॉपी हो गया है!"); logGA4Event("share_link_created", { length: url.length }); });
+    }
 
-      if (!orig && !mod) {
-        showNotice("शेयर लिंक बनाने के लिए पहले टेक्स्ट डालें।");
+    async function deriveAesKey(pass, salt) {
+      const enc = new TextEncoder();
+      const keyMaterial = await crypto.subtle.importKey("raw", enc.encode(pass), "PBKDF2", false, ["deriveKey"]);
+      return crypto.subtle.deriveKey({ name: "PBKDF2", salt: salt, iterations: 100000, hash: "SHA-256" }, keyMaterial, { name: "AES-GCM", length: 256 }, false, ["encrypt", "decrypt"]);
+    }
+
+    function bytesToB64Url(bytes) {
+      let bin = "";
+      for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+      return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+    }
+
+    function b64UrlToBytes(b64u) {
+      const b64 = b64u.replace(/-/g, "+").replace(/_/g, "/");
+      const bin = atob(b64);
+      const arr = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+      return arr;
+    }
+
+    async function shareEncryptedLink() {
+      if (!window.crypto || !window.crypto.subtle) { showNotice("WebCrypto AES उपलब्ध नहीं है।", true); return; }
+      const orig = $("originalText") ? $("originalText").value : "";
+      const mod = $("modifiedText") ? $("modifiedText").value : "";
+      if (!orig && !mod) { showNotice("Encrypted link के लिए पहले टेक्स्ट डालें।", true); return; }
+      const pass = window.prompt("Encrypted Share के लिए पासवर्ड दर्ज करें (कम से कम 4 अक्षर):");
+      if (!pass || pass.length < 4) { showNotice("पासवर्ड रद्द किया गया या बहुत छोटा है।", true); return; }
+      try {
+        const salt = crypto.getRandomValues(new Uint8Array(16));
+        const iv = crypto.getRandomValues(new Uint8Array(12));
+        const key = await deriveAesKey(pass, salt);
+        const cipherBuf = await crypto.subtle.encrypt({ name: "AES-GCM", iv: iv }, key, new TextEncoder().encode(JSON.stringify({ v: "6.1", o: orig, m: mod })));
+        const token = [bytesToB64Url(salt), bytesToB64Url(iv), bytesToB64Url(new Uint8Array(cipherBuf))].join(".");
+        const url = window.location.origin + window.location.pathname + "#enc1:" + token;
+        if (url.length > SECURITY_CONFIG.MAX_HASH_CHARS) { showNotice("डेटा बहुत बड़ा है। कृपया फाइल एक्सपोर्ट करें।", true); return; }
+        safeCopy(url, function() { showNotice("AES-256 Encrypted शेयर लिंक कॉपी हो गया है!"); });
+      } catch (e) { showNotice("Encryption विफल रहा।", true); }
+    }
+
+    async function restoreFromHash() {
+      if (!window.location.hash || window.location.hash.length <= 1 || window.location.hash.length > SECURITY_CONFIG.MAX_HASH_CHARS) return;
+      const rawHash = window.location.hash.substring(1);
+
+      if ((rawHash.startsWith("enc1:") || rawHash.startsWith("enc:")) && window.crypto && window.crypto.subtle) {
+        try {
+          const payload = rawHash.startsWith("enc1:") ? rawHash.slice(5) : rawHash.slice(4);
+          const parts = payload.split(".");
+          if (parts.length !== 3) return;
+          const pass = window.prompt("यह Encrypted Diff Link है। अनलॉक करने के लिए पासवर्ड डालें:");
+          if (!pass) return;
+          const key = await deriveAesKey(pass, b64UrlToBytes(parts[0]));
+          const plainBuf = await crypto.subtle.decrypt({ name: "AES-GCM", iv: b64UrlToBytes(parts[1]) }, key, b64UrlToBytes(parts[2]));
+          const data = JSON.parse(new TextDecoder().decode(plainBuf));
+          if (typeof data.o === "string" && $("originalText")) $("originalText").value = data.o;
+          if (typeof data.m === "string" && $("modifiedText")) $("modifiedText").value = data.m;
+          updateWordCounts();
+          runDiff();
+          showNotice("Encrypted Diff सफलतापूर्वक अनलॉक हो गया!");
+        } catch (e) { showNotice("गलत पासवर्ड या tampered encrypted link।", true); }
         return;
       }
 
-      const payload = JSON.stringify({ o: orig, m: mod });
-      const compressed = LZString.compressToEncodedURIComponent(payload);
-      const url = window.location.origin + window.location.pathname + "#" + compressed;
+      if (typeof LZString === "undefined") return;
+      try {
+        const decompressed = LZString.decompressFromEncodedURIComponent(rawHash);
+        if (decompressed && decompressed.length <= SECURITY_CONFIG.MAX_HASH_CHARS * 4) {
+          const data = JSON.parse(decompressed);
+          if (typeof data.o === "string" && $("originalText")) $("originalText").value = data.o;
+          if (typeof data.m === "string" && $("modifiedText")) $("modifiedText").value = data.m;
+          updateWordCounts();
+          runDiff();
+        }
+      } catch (e) {}
+    }
 
-      safeCopy(url, function() {
-        showNotice("शेयर लिंक कॉपी हो गया है!");
-        logGA4Event("share_link_created", { length: url.length });
+    function getVaultItems() {
+      try {
+        const arr = JSON.parse(localStorage.getItem(SECURITY_CONFIG.VAULT_KEY) || "[]");
+        return Array.isArray(arr) ? arr : [];
+      } catch (e) { return []; }
+    }
+
+    function refreshVaultDropdown() {
+      const sel = $("snapshotSelect");
+      if (!sel) return;
+      const items = getVaultItems();
+      sel.innerHTML = '<option value="">-- Select Saved Snapshot (' + items.length + ') --</option>';
+      items.forEach(function(item, idx) {
+        const opt = document.createElement("option");
+        opt.value = String(idx);
+        opt.textContent = item.name + " (" + item.time + ")";
+        sel.appendChild(opt);
       });
     }
 
-    function restoreFromHash() {
-      if (typeof LZString === "undefined") return;
-      if (window.location.hash && window.location.hash.length > 1) {
-        try {
-          const compressed = window.location.hash.substring(1);
-          const decompressed = LZString.decompressFromEncodedURIComponent(compressed);
-          if (decompressed) {
-            const data = JSON.parse(decompressed);
-            if (data.o !== undefined && $("originalText")) $("originalText").value = String(data.o);
-            if (data.m !== undefined && $("modifiedText")) $("modifiedText").value = String(data.m);
-            updateWordCounts();
-            runDiff();
-          }
-        } catch (e) {}
-      }
+    function saveSnapshotSlot() {
+      const o = $("originalText") ? $("originalText").value : "";
+      const m = $("modifiedText") ? $("modifiedText").value : "";
+      if (!o && !m) { showNotice("Snapshot सेव करने के लिए पहले टेक्स्ट डालें।", true); return; }
+      const name = window.prompt("Snapshot का नाम दें:", "Snapshot #" + (getVaultItems().length + 1));
+      if (!name) return;
+      const items = getVaultItems();
+      items.unshift({ name: name.slice(0, 40), time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }), o: o, m: m });
+      if (items.length > SECURITY_CONFIG.MAX_VAULT_ITEMS) items.pop();
+      try { localStorage.setItem(SECURITY_CONFIG.VAULT_KEY, JSON.stringify(items)); refreshVaultDropdown(); showNotice("Local Snapshot Vault में सेव हो गया!"); }
+      catch (e) { showNotice("Storage limit के कारण Snapshot सेव नहीं हो सका।", true); }
+    }
+
+    function loadSnapshotSlot() {
+      const sel = $("snapshotSelect");
+      if (!sel || sel.value === "") return;
+      const item = getVaultItems()[Number(sel.value)];
+      if (!item) return;
+      pushUndoSnapshot();
+      if ($("originalText")) $("originalText").value = item.o || "";
+      if ($("modifiedText")) $("modifiedText").value = item.m || "";
+      updateWordCounts();
+      runDiff();
+      showNotice("Snapshot लोड हो गया: " + item.name);
+    }
+
+    function exportVaultJson() {
+      downloadBlob(JSON.stringify(getVaultItems(), null, 2), "panchaltools-diff-vault.json", "application/json;charset=utf-8");
+    }
+
+    function deleteSnapshotSlot() {
+      const sel = $("snapshotSelect");
+      if (!sel || sel.value === "") return;
+      const items = getVaultItems();
+      items.splice(Number(sel.value), 1);
+      try { localStorage.setItem(SECURITY_CONFIG.VAULT_KEY, JSON.stringify(items)); refreshVaultDropdown(); showNotice("Snapshot हटा दिया गया।"); } catch (e) {}
     }
 
     function swapTexts() {
       const o = $("originalText");
       const m = $("modifiedText");
       if (!o || !m) return;
+      pushUndoSnapshot();
       const temp = o.value;
       o.value = m.value;
       m.value = temp;
@@ -1599,32 +2127,25 @@
     }
 
     function clearAll() {
+      pushUndoSnapshot();
       if ($("originalText")) $("originalText").value = "";
       if ($("modifiedText")) $("modifiedText").value = "";
       if ($("fileOrig")) $("fileOrig").value = "";
       if ($("fileMod")) $("fileMod").value = "";
-      if (window.location.hash) {
-        try { history.replaceState(null, "", window.location.pathname + window.location.search); } catch (e) {}
-      }
+      if ($("diffSearch")) $("diffSearch").value = "";
+      if (window.location.hash) { try { history.replaceState(null, "", window.location.pathname + window.location.search); } catch (e) {} }
       updateWordCounts();
       runDiff();
     }
 
-    function loadSample() {
-      if ($("originalText")) {
-        $("originalText").value =
-`function calculateDiscount(price) {
-  let discount = price * 0.10;
-  return price - discount;
-}`;
-      }
-      if ($("modifiedText")) {
-        $("modifiedText").value =
-`function calculateDiscount(price, isVipMember) {
-  let rate = isVipMember ? 0.20 : 0.10;
-  let discount = price * rate;
-  return price - discount;
-}`;
+    function loadSample(kind) {
+      pushUndoSnapshot();
+      if (kind === "json") {
+        if ($("originalText")) $("originalText").value = JSON.stringify({ tool: "diff-checker", version: 6, features: ["split", "patch"], secure: false }, null, 2);
+        if ($("modifiedText")) $("modifiedText").value = JSON.stringify({ secure: true, version: 6.1, features: ["split", "patch", "aes-share", "cherry-pick", "sha256-audit", "invisibles"], tool: "diff-checker-pro" }, null, 2);
+      } else {
+        if ($("originalText")) $("originalText").value = "function calculateDiscount(price) {\n  let discount = price * 0.10;\n  return price - discount;\n}";
+        if ($("modifiedText")) $("modifiedText").value = "function calculateDiscount(price, isVipMember) {\n  let rate = isVipMember ? 0.20 : 0.10;\n  let discount = price * rate;\n  return price - discount;\n}";
       }
       updateWordCounts();
       runDiff();
@@ -1634,54 +2155,38 @@
       const c = $("diffContainer");
       const text = c ? c.innerText : "";
       if (!text) return;
-      safeCopy(text, function() {
-        showNotice("तुलना परिणाम कॉपी हो गया है!");
-        logGA4Event("report_download", { format: "clipboard_copy" });
-      });
+      safeCopy(text, function() { showNotice("तुलना परिणाम कॉपी हो गया है!"); logGA4Event("report_download", { format: "clipboard_copy" }); });
     }
 
     function downloadTxtReport() {
-      const orig = $("originalText") ? $("originalText").value : "";
-      const mod = $("modifiedText") ? $("modifiedText").value : "";
+      const orig = ($("originalText") ? $("originalText").value : "").replace(/\r\n/g, "\n");
+      const mod = ($("modifiedText") ? $("modifiedText").value : "").replace(/\r\n/g, "\n");
       const sim = $("statSimilarity") ? $("statSimilarity").textContent : "";
-
-      const report = `===========================================
-      TEXT DIFF COMPARISON REPORT PRO
-===========================================
-समानता प्रतिशत: ${sim}
--------------------------------------------
-[मूल टेक्स्ट / ORIGINAL]
-${orig}
-
--------------------------------------------
-[बदला हुआ टेक्स्ट / MODIFIED]
-${mod}
-===========================================`;
-
+      const report = `===========================================\n   TEXT DIFF COMPARISON REPORT PRO v6.1\n===========================================\nसमानता प्रतिशत: ${sim}\nSHA-256 Audit Proof: ${lastAuditHash}\n-------------------------------------------\n[मूल टेक्स्ट / ORIGINAL]\n${orig}\n\n-------------------------------------------\n[बदला हुआ टेक्स्ट / MODIFIED]\n${mod}\n===========================================`;
       downloadBlob(report, "diff-report.txt", "text/plain;charset=utf-8");
       logGA4Event("report_download", { format: "txt" });
     }
 
+    function downloadMarkdownReport() {
+      const orig = ($("originalText") ? $("originalText").value : "").replace(/\r\n/g, "\n");
+      const mod = ($("modifiedText") ? $("modifiedText").value : "").replace(/\r\n/g, "\n");
+      const patch = typeof Diff !== "undefined" ? Diff.createPatch("file.txt", orig, mod) : "";
+      const sim = $("statSimilarity") ? $("statSimilarity").textContent : "N/A";
+      const md = `# PanchalTools Diff Report (GOD MODE v6.1)\n\n- **Similarity:** ${sim}\n- **SHA-256 Audit Proof:** \`${lastAuditHash}\`\n- **Generated:** ${new Date().toISOString()}\n\n\`\`\`diff\n${patch}\n\`\`\`\n`;
+      downloadBlob(md, "diff-report.md", "text/markdown;charset=utf-8");
+      logGA4Event("report_download", { format: "md" });
+    }
+
+    function downloadJsonReport() {
+      const payload = lastDiffSnapshot || { generatedAt: new Date().toISOString(), sha256Proof: lastAuditHash };
+      downloadBlob(JSON.stringify(payload, null, 2), "diff-report.json", "application/json;charset=utf-8");
+      logGA4Event("report_download", { format: "json" });
+    }
+
     function downloadHtmlReport() {
       const c = $("diffContainer");
-      const diffContent = c ? c.innerHTML : "";
-      const htmlDoc = `<!DOCTYPE html>
-<html lang="hi">
-<head>
-  <meta charset="UTF-8">
-  <title>Diff Comparison Report</title>
-  <style>
-    body { font-family: monospace; padding: 20px; line-height: 1.5; }
-    del { background: #fee2e2; color: #991b1b; }
-    ins { background: #dcfce7; color: #166534; font-weight: bold; }
-  </style>
-</head>
-<body>
-  <h2>Text Diff Report Pro</h2>
-  <div>${diffContent}</div>
-</body>
-</html>`;
-
+      const diffContent = escapeHtml(c ? c.innerText : "");
+      const htmlDoc = `<!DOCTYPE html>\n<html lang="hi">\n<head>\n  <meta charset="UTF-8">\n  <title>Diff Comparison Report v6.1</title>\n  <style>body { font-family: monospace; padding: 20px; line-height: 1.5; white-space: pre-wrap; } .proof { background: #f1f5f9; padding: 8px 12px; border-radius: 6px; margin-bottom: 14px; font-size: 12px; }</style>\n</head>\n<body>\n  <h2>Text Diff Report Pro v6.1</h2>\n  <div class="proof">SHA-256 Audit Proof: ${escapeHtml(lastAuditHash)}</div>\n  <div>${diffContent}</div>\n</body>\n</html>`;
       downloadBlob(htmlDoc, "diff-report.html", "text/html;charset=utf-8");
       logGA4Event("report_download", { format: "html" });
     }
@@ -1704,63 +2209,100 @@ ${mod}
       const card = $("appCard");
       const icon = $("fullIcon");
       if (!card) return;
-      card.classList.toggle("fullscreen-mode");
-      if (icon) {
-        icon.className = card.classList.contains("fullscreen-mode") ? "fa-solid fa-compress" : "fa-solid fa-expand";
-      }
+      const active = card.classList.toggle("fullscreen-mode");
+      document.body.classList.toggle("lock-scroll", active);
+      if (icon) icon.className = active ? "fa-solid fa-compress" : "fa-solid fa-expand";
     }
 
     function toggleFaq(el) {
-      if (el && el.parentElement) el.parentElement.classList.toggle("open");
+      if (el && el.parentElement) {
+        const isOpen = el.parentElement.classList.toggle("open");
+        el.setAttribute("aria-expanded", String(isOpen));
+      }
     }
+
+    function updateNetBadge() {
+      const el = $("netBadge");
+      if (!el) return;
+      el.textContent = navigator.onLine === false ? "Offline Mode" : "Online";
+    }
+
+    window.addEventListener("online", updateNetBadge);
+    window.addEventListener("offline", updateNetBadge);
+    window.addEventListener("error", function(e) {
+      if (e && e.message) showNotice("Runtime Guard: " + e.message, true);
+    });
+    window.addEventListener("beforeunload", function() {
+      if (workerInstance) { try { workerInstance.terminate(); } catch (e) {} }
+      if (workerBlobUrl) { try { URL.revokeObjectURL(workerBlobUrl); } catch (e) {} }
+    });
 
     window.toggleMobileNav = toggleMobileNav;
     window.updateWordCounts = updateWordCounts;
+    window.handleInputChange = handleInputChange;
+    window.pasteFromClipboard = pasteFromClipboard;
+    window.formatPaneText = formatPaneText;
+    window.undoEdit = undoEdit;
+    window.redoEdit = redoEdit;
+    window.acceptAll = acceptAll;
+    window.redactSecrets = redactSecrets;
+    window.copyAuditHash = copyAuditHash;
     window.loadFile = loadFile;
     window.runDiff = runDiff;
+    window.toggleChangesOnly = toggleChangesOnly;
     window.navigateDiff = navigateDiff;
+    window.applyDiffSearch = applyDiffSearch;
+    window.jumpMinimap = jumpMinimap;
     window.downloadGitPatch = downloadGitPatch;
     window.shareDiffLink = shareDiffLink;
+    window.shareEncryptedLink = shareEncryptedLink;
+    window.saveSnapshotSlot = saveSnapshotSlot;
+    window.loadSnapshotSlot = loadSnapshotSlot;
+    window.exportVaultJson = exportVaultJson;
+    window.deleteSnapshotSlot = deleteSnapshotSlot;
     window.swapTexts = swapTexts;
     window.clearAll = clearAll;
     window.loadSample = loadSample;
     window.copyResult = copyResult;
     window.downloadTxtReport = downloadTxtReport;
+    window.downloadMarkdownReport = downloadMarkdownReport;
+    window.downloadJsonReport = downloadJsonReport;
     window.downloadHtmlReport = downloadHtmlReport;
     window.toggleDarkMode = toggleDarkMode;
     window.toggleFullscreen = toggleFullscreen;
     window.toggleFaq = toggleFaq;
+    window.PanchalDiffDiagnostics = function() {
+      return {
+        version: SECURITY_CONFIG.VERSION,
+        workerActive: Boolean(workerInstance),
+        snapshotReady: Boolean(lastDiffSnapshot),
+        auditHash: lastAuditHash
+      };
+    };
 
     document.addEventListener("keydown", function(e) {
-      if ((e.ctrlKey || e.metaKey) && e.key === "Enter") {
-        e.preventDefault();
-        runDiff();
-      } else if ((e.ctrlKey || e.metaKey) && e.shiftKey && (e.key === "S" || e.key === "s")) {
-        e.preventDefault();
-        swapTexts();
-      } else if (document.activeElement && document.activeElement.tagName !== "TEXTAREA") {
-        if (e.key === "j" || e.key === "J" || e.key === "ArrowDown") {
-          navigateDiff(1);
-        } else if (e.key === "k" || e.key === "K" || e.key === "ArrowUp") {
-          navigateDiff(-1);
-        }
+      if (e.key === "Escape") {
+        const card = $("appCard");
+        if (card && card.classList.contains("fullscreen-mode")) { toggleFullscreen(); return; }
+      }
+      if ((e.ctrlKey || e.metaKey) && e.key === "Enter") { e.preventDefault(); runDiff(); }
+      else if ((e.ctrlKey || e.metaKey) && e.shiftKey && (e.key === "S" || e.key === "s")) { e.preventDefault(); swapTexts(); }
+      else if (document.activeElement && document.activeElement.tagName !== "TEXTAREA" && document.activeElement.tagName !== "INPUT") {
+        if (e.key === "j" || e.key === "J" || e.key === "ArrowDown") navigateDiff(1);
+        else if (e.key === "k" || e.key === "K" || e.key === "ArrowUp") navigateDiff(-1);
       }
     });
 
     setupDragAndDrop("originalText");
     setupDragAndDrop("modifiedText");
 
-    try {
-      if (localStorage.getItem("diffTheme") === "dark") {
-        toggleDarkMode();
-      }
-    } catch (e) {}
+    try { if (localStorage.getItem("diffTheme") === "dark") toggleDarkMode(); } catch (e) {}
 
     const yearEl = $("footerYear");
-    if (yearEl) {
-      yearEl.textContent = String(new Date().getFullYear());
-    }
+    if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 
+    updateNetBadge();
+    refreshVaultDropdown();
     updateWordCounts();
     restoreFromHash();
   })();
