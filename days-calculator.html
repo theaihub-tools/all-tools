@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-MEQE82X4L0"></script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-MEQE82X4L0" referrerpolicy="no-referrer-when-downgrade"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
@@ -12,42 +12,55 @@
   </script>
 
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0d1117">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' https: data: blob:; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://theaihub-tools.github.io; style-src 'self' 'unsafe-inline'; img-src 'self' https: data: blob:; connect-src 'self' https://www.google-analytics.com https://analytics.google.com; object-src 'none'; base-uri 'self'; upgrade-insecure-requests;">
 
   <!-- Primary SEO Meta Tags -->
   <title>Days Calculator - Calculate Duration Between Dates & Business Days | The AI Hub Tools</title>
-  <meta name="description" content="Free online Days Calculator to calculate exact duration between dates, count business working days, or add/subtract days, weeks, months, and years. Export .ics calendar events.">
+  <meta name="description" content="Free online Days Calculator to calculate exact duration between dates, count business working days with holidays, milestones, live countdowns, or add/subtract days, weeks, months, and years. Export .ics, CSV, JSON, and Markdown.">
   <meta name="keywords" content="days calculator, date difference calculator, date duration calculator, add days to date, subtract days from date, business days calculator, working days counter, calendar countdown, days between dates">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://theaihub-tools.github.io/all-tools/day-calculator.html">
 
-      <!-- Open Graph / Social Sharing -->
-    <meta property="og:type" content="website" />
-    <meta property="og:title" content="Free Online Days Calculator | Calculate Days Between Dates" />
-    <meta property="og:description" content="Calculate total days, weeks, and months between two dates online for free. Fast, accurate, and 100% free tool." />
-    <meta property="og:url" content="https://theaihub-tools.github.io/all-tools/days-calculator.html" />
-    <meta property="og:image" content="https://theaihub-tools.github.io/all-tools/days-calculator-banner.jpg" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="The AI Hub Tools" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:title" content="Free Online Days Calculator | Calculate Days Between Dates" />
+  <meta property="og:description" content="Calculate total days, weeks, and months between two dates online for free. Fast, accurate, and 100% free tool." />
+  <meta property="og:url" content="https://theaihub-tools.github.io/all-tools/day-calculator.html" />
+  <meta property="og:image" content="https://theaihub-tools.github.io/all-tools/days-calculator-banner.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
 
-    <!-- Twitter Card -->
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Free Online Days Calculator | Calculate Days Between Dates" />
-    <meta name="twitter:description" content="Calculate total days, weeks, and months between two dates online for free. Fast, accurate, and 100% free tool." />
-    <meta name="twitter:image" content="https://theaihub-tools.github.io/all-tools/days-calculator-banner.jpg" />
-
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Free Online Days Calculator | Calculate Days Between Dates" />
+  <meta name="twitter:description" content="Calculate total days, weeks, and months between two dates online for free. Fast, accurate, and 100% free tool." />
+  <meta name="twitter:image" content="https://theaihub-tools.github.io/all-tools/days-calculator-banner.jpg" />
 
   <!-- Schema Markup (WebApplication) -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "WebApplication",
-    "name": "Days Calculator & Date Duration Suite",
+    "name": "Days Calculator & Date Duration Suite APEX God Mode",
     "url": "https://theaihub-tools.github.io/all-tools/day-calculator.html",
     "applicationCategory": "UtilityApplication",
     "operatingSystem": "All",
     "browserRequirements": "Requires JavaScript",
-    "description": "Calculate date differences, business working days, calendar countdowns, and add or subtract days, weeks, or months."
+    "softwareVersion": "4.0.0",
+    "dateModified": "2026-12-21",
+    "featureList": [
+      "UTC-safe date difference & multi-unit add/subtract",
+      "Business working days with custom weekend masks & India/US holiday exclusions",
+      "ISO week, day-of-year, fiscal quarter, timezone & milestone intelligence",
+      "Batch date span analyzer with sort, totals, Markdown table & live countdown ticker",
+      "RFC-folded ICS calendar export with VALARM, integrity-stamped JSON, CSV, and Markdown exports"
+    ],
+    "description": "Calculate date differences, business working days, calendar countdowns, milestones, and add or subtract days, weeks, or months."
   }
   </script>
 
@@ -92,7 +105,7 @@
         "name": "How does the business days calculation work?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "The business days calculation excludes Saturdays and Sundays from the total day count. When using the 'Add / Subtract' mode with 'Business days only' enabled, the tool automatically skips weekend days."
+          "text": "The business days calculation excludes configured weekend days (default Saturdays and Sundays) plus optional public holidays or custom dates from the total day count. When using the 'Add / Subtract' mode with 'Business days only' enabled, the tool automatically skips non-working days."
         }
       },
       {
@@ -124,6 +137,32 @@
   </script>
 
   <style>
+    :root {
+      --bg: #0d1117;
+      --surface: #161b22;
+      --surface-2: #21262d;
+      --border: #30363d;
+      --text: #c9d1d9;
+      --text-strong: #f0f6fc;
+      --muted: #8b949e;
+      --accent: #58a6ff;
+      --green: #3fb950;
+      --btn-green: #238636;
+      --chip-bg: rgba(88, 166, 255, 0.12);
+    }
+    body.light-mode {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-2: #f8fafc;
+      --border: #cbd5e1;
+      --text: #1e293b;
+      --text-strong: #0f172a;
+      --muted: #475569;
+      --accent: #0284c7;
+      --green: #16a34a;
+      --btn-green: #15803d;
+      --chip-bg: rgba(2, 132, 199, 0.1);
+    }
     * {
       box-sizing: border-box;
       margin: 0;
@@ -131,18 +170,15 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     }
     body {
-      background-color: #0d1117;
-      color: #c9d1d9;
+      background-color: var(--bg);
+      color: var(--text);
       display: flex;
       flex-direction: column;
       align-items: center;
       min-height: 100vh;
-      padding: 24px 14px;
+      padding: max(20px, env(safe-area-inset-top)) max(14px, env(safe-area-inset-right)) max(24px, env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left));
     }
-    .container {
-      max-width: 860px;
-      width: 100%;
-    }
+    .container { max-width: 920px; width: 100%; }
     header.site-header {
       width: 100%;
       margin-bottom: 20px;
@@ -150,10 +186,12 @@
       justify-content: space-between;
       align-items: center;
       padding-bottom: 12px;
-      border-bottom: 1px solid #30363d;
+      border-bottom: 1px solid var(--border);
+      gap: 10px;
+      flex-wrap: wrap;
     }
     .brand-link {
-      color: #58a6ff;
+      color: var(--accent);
       text-decoration: none;
       font-weight: 700;
       font-size: 16px;
@@ -161,68 +199,63 @@
       align-items: center;
       gap: 6px;
     }
-    .brand-link:hover {
-      text-decoration: underline;
-    }
+    .brand-link:hover { text-decoration: underline; }
+    .header-controls { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
     .header-badge {
-      background: #21262d;
-      border: 1px solid #30363d;
-      color: #8b949e;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
       font-size: 12px;
       padding: 4px 8px;
       border-radius: 4px;
     }
+    .theme-toggle {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text-strong);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
     .calculator-card {
-      background: #161b22;
-      border: 1px solid #30363d;
+      background: var(--surface);
+      border: 1px solid var(--border);
       padding: 28px 24px;
       border-radius: 12px;
       width: 100%;
-      box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.45);
       margin-bottom: 24px;
       position: relative;
     }
-    h1 {
-      text-align: center;
-      margin-bottom: 8px;
-      color: #58a6ff;
-      font-size: 26px;
-      font-weight: 700;
-    }
-    .subtitle {
-      text-align: center;
-      color: #8b949e;
-      font-size: 14px;
-      margin-bottom: 20px;
-    }
+    h1 { text-align: center; margin-bottom: 8px; color: var(--accent); font-size: 26px; font-weight: 700; }
+    .subtitle { text-align: center; color: var(--muted); font-size: 14px; margin-bottom: 20px; }
 
-    /* Tabs */
     .tabs-nav {
       display: flex;
-      background: #0d1117;
-      border: 1px solid #30363d;
+      background: var(--bg);
+      border: 1px solid var(--border);
       border-radius: 8px;
       padding: 4px;
       margin-bottom: 20px;
       gap: 4px;
+      flex-wrap: wrap;
     }
     .tab-btn {
       flex: 1;
+      min-width: 130px;
       padding: 10px;
-      border: none;
+      border: 1px solid transparent;
       background: transparent;
-      color: #8b949e;
+      color: var(--muted);
       font-weight: 600;
-      font-size: 14px;
+      font-size: 13.5px;
       border-radius: 6px;
       cursor: pointer;
       transition: all 0.2s;
     }
-    .tab-btn.active {
-      background: #21262d;
-      color: #58a6ff;
-      border: 1px solid #30363d;
-    }
+    .tab-btn.active { background: var(--surface-2); color: var(--accent); border-color: var(--border); }
 
     .grid-dates {
       display: grid;
@@ -232,46 +265,34 @@
       margin-bottom: 16px;
     }
     @media (max-width: 600px) {
-      .grid-dates {
-        grid-template-columns: 1fr;
-      }
+      .grid-dates { grid-template-columns: 1fr; }
+      .swap-btn { width: 100%; }
     }
-    .form-group {
-      margin-bottom: 0;
-      width: 100%;
-    }
-    label {
-      display: block;
-      font-size: 13px;
-      font-weight: 600;
-      margin-bottom: 6px;
-      color: #8b949e;
-    }
-    .day-badge {
-      font-size: 12px;
-      color: #58a6ff;
-      margin-left: 6px;
-      font-weight: normal;
-    }
-    input[type="date"], input[type="number"], select {
+    .form-group { margin-bottom: 0; width: 100%; }
+    label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; color: var(--muted); }
+    .day-badge { font-size: 12px; color: var(--accent); margin-left: 6px; font-weight: normal; }
+    input[type="date"], input[type="number"], input[type="text"], select, textarea.batch-area {
       width: 100%;
       padding: 12px 14px;
-      background-color: #0d1117;
-      border: 1px solid #30363d;
+      background-color: var(--bg);
+      border: 1px solid var(--border);
       border-radius: 8px;
       font-size: 15px;
-      color: #f0f6fc;
+      color: var(--text-strong);
       outline: none;
       color-scheme: dark;
     }
-    input[type="date"]:focus, input[type="number"]:focus, select:focus {
-      border-color: #58a6ff;
+    body.light-mode input, body.light-mode select, body.light-mode textarea.batch-area { color-scheme: light; }
+    input:focus-visible, select:focus-visible, textarea:focus-visible, button:focus-visible, summary:focus-visible {
+      border-color: var(--accent);
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
     }
     .swap-btn {
-      background: #21262d;
-      border: 1px solid #30363d;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
       border-radius: 8px;
-      color: #58a6ff;
+      color: var(--accent);
       font-size: 16px;
       padding: 11px 14px;
       cursor: pointer;
@@ -281,58 +302,45 @@
       align-items: center;
       justify-content: center;
     }
-    .swap-btn:hover {
-      background: #30363d;
-      transform: scale(1.05);
-    }
-    .presets-row {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 16px;
-    }
+    .swap-btn:hover { background: var(--border); transform: scale(1.04); }
+    .presets-row { display: flex; gap: 7px; flex-wrap: wrap; margin-bottom: 14px; }
     .preset-btn {
-      background: #21262d;
-      border: 1px solid #30363d;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
       border-radius: 6px;
-      color: #8b949e;
+      color: var(--muted);
       font-size: 12px;
       font-weight: 600;
-      padding: 6px 10px;
+      padding: 7px 10px;
       cursor: pointer;
       transition: all 0.2s ease;
     }
-    .preset-btn:hover {
-      background: #30363d;
-      color: #58a6ff;
-      border-color: #58a6ff;
+    .preset-btn:hover, .preset-btn.active { background: var(--border); color: var(--accent); border-color: var(--accent); }
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+      align-items: center;
     }
     .checkbox-row {
       display: flex;
       align-items: center;
       gap: 8px;
-      margin-bottom: 18px;
       font-size: 13px;
-      color: #c9d1d9;
+      color: var(--text);
       cursor: pointer;
       user-select: none;
     }
-    .checkbox-row input {
-      accent-color: #238636;
-      width: 16px;
-      height: 16px;
-      cursor: pointer;
-    }
+    .checkbox-row input { accent-color: var(--btn-green); width: 16px; height: 16px; cursor: pointer; }
 
-    .btn-row {
-      display: flex;
-      gap: 10px;
-    }
+    .btn-row { display: flex; gap: 10px; flex-wrap: wrap; }
     .btn-calc {
       flex: 1;
+      min-width: 150px;
       padding: 12px;
-      background-color: #238636;
-      border: 1px solid #238636;
+      background-color: var(--btn-green);
+      border: 1px solid var(--btn-green);
       border-radius: 8px;
       color: #ffffff;
       font-size: 16px;
@@ -340,31 +348,26 @@
       cursor: pointer;
       transition: background-color 0.2s;
     }
-    .btn-calc:hover {
-      background-color: #2ea043;
-    }
+    .btn-calc:hover { filter: brightness(1.08); }
     .btn-reset {
-      background-color: #21262d;
-      border: 1px solid #30363d;
+      background-color: var(--surface-2);
+      border: 1px solid var(--border);
       border-radius: 8px;
-      color: #8b949e;
-      padding: 12px 18px;
+      color: var(--muted);
+      padding: 12px 16px;
       font-size: 14px;
       font-weight: 600;
       cursor: pointer;
       transition: all 0.2s;
     }
-    .btn-reset:hover {
-      color: #f0f6fc;
-      border-color: #8b949e;
-    }
+    .btn-reset:hover:not(:disabled) { color: var(--text-strong); border-color: var(--muted); }
+    .btn-reset:disabled { opacity: 0.45; cursor: not-allowed; }
 
-    /* Results */
     .result-box {
       margin-top: 22px;
       padding: 20px;
-      background-color: #21262d;
-      border: 1px solid #30363d;
+      background-color: var(--surface-2);
+      border: 1px solid var(--border);
       border-radius: 8px;
       text-align: center;
       position: relative;
@@ -378,38 +381,27 @@
       border-radius: 4px;
       margin-bottom: 8px;
     }
-    .status-future { background: rgba(56, 139, 253, 0.2); color: #58a6ff; border: 1px solid #388bfd; }
+    .status-future { background: rgba(56, 139, 253, 0.2); color: var(--accent); border: 1px solid #388bfd; }
     .status-past { background: rgba(218, 54, 51, 0.2); color: #f85149; border: 1px solid #da3633; }
-    .status-today { background: rgba(46, 160, 67, 0.2); color: #3fb950; border: 1px solid #2ea043; }
+    .status-today { background: rgba(46, 160, 67, 0.2); color: var(--green); border: 1px solid #2ea043; }
 
-    .result-box .days-count {
-      font-size: 34px;
-      font-weight: 700;
-      color: #3fb950;
-      margin-bottom: 6px;
-    }
-    .months-breakdown {
-      font-size: 15px;
-      color: #f0f6fc;
-      margin-bottom: 16px;
-    }
+    .result-box .days-count { font-size: 34px; font-weight: 700; color: var(--green); margin-bottom: 6px; }
+    .months-breakdown { font-size: 15px; color: var(--text-strong); margin-bottom: 6px; }
+    .meta-line { font-size: 12px; color: var(--muted); margin-bottom: 8px; }
+    .ticker-line { font-size: 12.5px; font-weight: 600; color: var(--accent); margin-bottom: 12px; }
 
-    /* Progress Bar */
+    .progress-label { font-size: 12px; color: var(--muted); text-align: left; margin-bottom: 4px; }
     .progress-wrapper {
-      margin: 14px 0 16px;
-      background: #0d1117;
-      border: 1px solid #30363d;
+      margin: 4px 0 12px;
+      background: var(--bg);
+      border: 1px solid var(--border);
       border-radius: 20px;
-      height: 14px;
+      height: 12px;
       overflow: hidden;
       display: flex;
     }
-    .progress-bar {
-      background: #238636;
-      height: 100%;
-      width: 0%;
-      transition: width 0.4s ease;
-    }
+    .progress-bar { background: var(--btn-green); height: 100%; width: 0%; transition: width 0.35s ease; }
+    .progress-bar.span-bar { background: var(--accent); }
 
     .stats-breakdown-grid {
       display: grid;
@@ -417,65 +409,50 @@
       gap: 10px;
       margin-top: 14px;
     }
-    .breakdown-card {
-      background: #161b22;
-      border: 1px solid #30363d;
+    .breakdown-card { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 10px 8px; }
+    .breakdown-card span { display: block; font-size: 11px; color: var(--muted); margin-bottom: 4px; }
+    .breakdown-card strong { font-size: 14px; color: var(--text-strong); }
+
+    .milestones-box {
+      margin-top: 12px;
+      padding: 10px 12px;
       border-radius: 6px;
-      padding: 10px 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--muted);
+      text-align: left;
     }
-    .breakdown-card span {
-      display: block;
-      font-size: 11px;
-      color: #8b949e;
-      margin-bottom: 4px;
-    }
-    .breakdown-card strong {
-      font-size: 15px;
-      color: #f0f6fc;
-    }
-    
-    .action-btns-row {
-      display: flex;
-      gap: 10px;
-      justify-content: center;
-      margin-top: 16px;
-      flex-wrap: wrap;
-    }
+    .milestones-box strong { color: var(--text-strong); }
+
+    .ics-title-row { margin-top: 14px; display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+    .ics-title-row input { max-width: 245px; padding: 8px 12px; font-size: 13px; }
+
+    .action-btns-row { display: flex; gap: 8px; justify-content: center; margin-top: 12px; flex-wrap: wrap; }
     .action-btn {
       background: #1f6feb;
       border: 1px solid #1f6feb;
       border-radius: 6px;
       color: #fff;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 600;
-      padding: 8px 16px;
+      padding: 8px 14px;
       cursor: pointer;
       transition: all 0.2s;
     }
-    .action-btn:hover {
-      background: #388bfd;
-    }
+    .action-btn:hover { filter: brightness(1.1); }
 
-    /* Multi-Unit Inputs */
-    .multi-unit-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
-      margin: 12px 0;
-    }
-    @media (max-width: 600px) {
-      .multi-unit-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-    }
-    .unit-input-group label {
-      font-size: 11px;
-      margin-bottom: 2px;
-    }
-    .unit-input-group input {
-      padding: 8px 10px;
-      font-size: 14px;
-    }
+    .multi-unit-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 12px 0; }
+    @media (max-width: 600px) { .multi-unit-grid { grid-template-columns: repeat(2, 1fr); } }
+    .unit-input-group label { font-size: 11px; margin-bottom: 2px; }
+    .unit-input-group input { padding: 8px 10px; font-size: 14px; }
+
+    .batch-toolbar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 10px; }
+    .batch-table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 13px; }
+    .batch-table th, .batch-table td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; }
+    .batch-table th { background: var(--surface-2); color: var(--text-strong); }
+    .batch-row-clickable { cursor: pointer; }
+    .batch-row-clickable:hover td { background: var(--surface-2); }
 
     #statusToast {
       display: none;
@@ -486,124 +463,57 @@
       font-size: 13px;
       font-weight: 600;
     }
-    .toast-success { background: rgba(46, 160, 67, 0.2); color: #3fb950; border: 1px solid #2ea043; }
+    .toast-success { background: rgba(46, 160, 67, 0.2); color: var(--green); border: 1px solid #2ea043; }
     .toast-warning { background: rgba(218, 54, 51, 0.2); color: #f85149; border: 1px solid #da3633; }
 
-    /* Ad Container Placeholder */
-    .ad-placeholder {
-      margin: 20px 0;
-      min-height: 90px;
-      background: transparent;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
+    .ad-placeholder { margin: 20px 0; min-height: 90px; background: transparent; display: flex; align-items: center; justify-content: center; }
+    .content-section { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 24px; margin-bottom: 24px; line-height: 1.7; }
+    .content-section h2 { color: var(--accent); font-size: 1.35rem; margin-top: 18px; margin-bottom: 12px; border-bottom: 1px solid var(--border); padding-bottom: 8px; }
+    .content-section h2:first-child { margin-top: 0; }
+    .content-section p, .content-section ol, .content-section ul { color: var(--muted); margin-bottom: 14px; }
+    .content-section ol, .content-section ul { padding-left: 20px; }
+    .content-section li { margin-bottom: 6px; }
+    .content-section strong { color: var(--text-strong); }
 
-    /* Content & Documentation */
-    .content-section {
-      background: #161b22;
-      border: 1px solid #30363d;
-      border-radius: 12px;
-      padding: 24px;
-      margin-bottom: 24px;
-      line-height: 1.7;
-    }
-    .content-section h2 {
-      color: #58a6ff;
-      font-size: 1.35rem;
-      margin-top: 18px;
-      margin-bottom: 12px;
-      border-bottom: 1px solid #30363d;
-      padding-bottom: 8px;
-    }
-    .content-section h2:first-child {
-      margin-top: 0;
-    }
-    .content-section p, .content-section ol, .content-section ul {
-      color: #8b949e;
-      margin-bottom: 14px;
-    }
-    .content-section ol, .content-section ul {
-      padding-left: 20px;
-    }
-    .content-section li {
-      margin-bottom: 6px;
-    }
-    .content-section strong {
-      color: #c9d1d9;
-    }
+    .info-table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 14px; }
+    .info-table th, .info-table td { border: 1px solid var(--border); padding: 10px 12px; text-align: left; }
+    .info-table th { background-color: var(--surface-2); color: var(--text-strong); }
 
-    .info-table {
-      width: 100%;
-      border-collapse: collapse;
-      margin: 16px 0;
-      font-size: 14px;
-    }
-    .info-table th, .info-table td {
-      border: 1px solid #30363d;
-      padding: 10px 12px;
-      text-align: left;
-    }
-    .info-table th {
-      background-color: #21262d;
-      color: #f0f6fc;
-    }
+    details { border-bottom: 1px solid var(--border); padding: 14px 0; }
+    details:last-child { border-bottom: none; }
+    summary { font-weight: 600; color: var(--text-strong); cursor: pointer; font-size: 1rem; outline: none; list-style: none; display: flex; justify-content: space-between; align-items: center; }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: '+'; font-size: 1.25rem; color: var(--accent); }
+    details[open] summary::after { content: '−'; }
+    details p { margin-top: 10px; color: var(--muted); font-size: 0.95rem; }
 
-    /* Accordion FAQ */
-    details {
-      border-bottom: 1px solid #30363d;
-      padding: 14px 0;
-    }
-    details:last-child {
-      border-bottom: none;
-    }
-    summary {
-      font-weight: 600;
-      color: #f0f6fc;
-      cursor: pointer;
-      font-size: 1rem;
-      outline: none;
-      list-style: none;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    summary::-webkit-details-marker {
-      display: none;
-    }
-    summary::after {
-      content: '+';
-      font-size: 1.25rem;
-      color: #58a6ff;
-    }
-    details[open] summary::after {
-      content: '−';
-    }
-    details p {
-      margin-top: 10px;
-      color: #8b949e;
-      font-size: 0.95rem;
-    }
+    .related-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 22px; }
+    .related-card h3 { font-size: 16px; font-weight: 700; margin-bottom: 14px; color: var(--text-strong); }
+    .related-links { display: flex; flex-wrap: wrap; gap: 10px; }
+    .related-link { padding: 8px 14px; background: var(--chip-bg); color: var(--accent); text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600; border: 1px solid rgba(88, 166, 255, 0.28); }
+    .related-link:hover { border-color: var(--accent); }
+    .related-link.primary { background: var(--accent); color: #0d1117; border-color: var(--accent); }
 
+    .print-footer { display: none; margin-top: 14px; font-size: 11px; color: #334155; border-top: 1px solid #cbd5e1; padding-top: 6px; }
     footer {
       width: 100%;
       text-align: center;
       padding: 25px 15px;
-      border-top: 1px solid #30363d;
-      background-color: #161b22;
+      border-top: 1px solid var(--border);
+      background-color: var(--surface);
       font-size: 14px;
       line-height: 1.8;
       border-radius: 12px;
       margin-bottom: 20px;
     }
-    footer a {
-      color: #58a6ff;
-      text-decoration: none;
-      margin: 0 8px;
+    footer a { color: var(--accent); text-decoration: none; margin: 0 8px; }
+    footer a:hover { text-decoration: underline; }
+    @media print {
+      header.site-header, .tabs-nav, .presets-row, .options-grid, .btn-row, .ics-title-row, .action-btns-row, .ad-placeholder, .content-section, .related-card, footer, #statusToast { display: none !important; }
+      .print-footer { display: block; }
+      .calculator-card { box-shadow: none; border: none; padding: 0; }
     }
-    footer a:hover {
-      text-decoration: underline;
-    }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
   </style>
 </head>
 <body>
@@ -611,17 +521,22 @@
   <div class="container">
     <header class="site-header">
       <a href="https://theaihub-tools.github.io/all-tools/" class="brand-link">← All Tools</a>
-      <span class="header-badge">The AI Hub Tools Suite</span>
+      <div class="header-controls">
+        <span class="header-badge" id="offlineBadge">⚡ Client-Side Ready</span>
+        <span class="header-badge">The AI Hub Tools Suite • v4.0 APEX</span>
+        <button type="button" class="theme-toggle" id="themeToggleBtn" aria-pressed="false" onclick="toggleTheme()">☀️ Light</button>
+      </div>
     </header>
 
     <main class="calculator-card">
       <h1>Days Calculator</h1>
-      <p class="subtitle">Calculate duration between dates, working days, or project future and past deadlines.</p>
+      <p class="subtitle">Calculate duration between dates, working days with holidays, milestones, batch spans, or project deadlines.</p>
 
       <!-- Tabs Navigation -->
-      <div class="tabs-nav">
-        <button class="tab-btn active" id="tabDiff" onclick="switchMode('diff')">Date Difference</button>
-        <button class="tab-btn" id="tabAddSub" onclick="switchMode('addsub')">Add / Subtract Days</button>
+      <div class="tabs-nav" role="tablist" id="modeTabs">
+        <button type="button" role="tab" aria-selected="true" class="tab-btn active" id="tabDiff" onclick="switchMode('diff')">Date Difference</button>
+        <button type="button" role="tab" aria-selected="false" class="tab-btn" id="tabAddSub" onclick="switchMode('addsub')">Add / Subtract Days</button>
+        <button type="button" role="tab" aria-selected="false" class="tab-btn" id="tabBatch" onclick="switchMode('batch')">Batch Dates</button>
       </div>
 
       <!-- Mode 1: Date Difference -->
@@ -629,97 +544,163 @@
         <div class="grid-dates">
           <div class="form-group">
             <label for="startDate">Start Date: <span class="day-badge" id="startDayName"></span></label>
-            <input type="date" id="startDate" onchange="updateDayNames(); calculateDays();">
+            <input type="date" id="startDate" onchange="onDateChange('diff')">
           </div>
 
-          <button class="swap-btn" onclick="swapDates()" title="Swap dates">⇄</button>
+          <button type="button" class="swap-btn" onclick="swapDates()" title="Swap dates (Alt+S)" aria-label="Swap start and end dates">⇄</button>
 
           <div class="form-group">
             <label for="endDate">End Date: <span class="day-badge" id="endDayName"></span></label>
-            <input type="date" id="endDate" onchange="updateDayNames(); calculateDays();">
+            <input type="date" id="endDate" onchange="onDateChange('diff')">
           </div>
         </div>
 
         <div class="presets-row">
-          <button class="preset-btn" onclick="setPreset(7)">+7 Days</button>
-          <button class="preset-btn" onclick="setPreset(30)">+30 Days</button>
-          <button class="preset-btn" onclick="setPreset(90)">+90 Days</button>
-          <button class="preset-btn" onclick="setEndOfMonth()">End of Month</button>
-          <button class="preset-btn" onclick="setEndOfYear()">End of Year</button>
+          <button type="button" class="preset-btn" onclick="setTodayStart()">Today Start</button>
+          <button type="button" class="preset-btn" onclick="setPreset(7)">+7 Days</button>
+          <button type="button" class="preset-btn" onclick="setPreset(14)">+14d Sprint</button>
+          <button type="button" class="preset-btn" onclick="setPreset(30)">+30 Days</button>
+          <button type="button" class="preset-btn" onclick="setPreset(90)">+90 Days</button>
+          <button type="button" class="preset-btn" onclick="setEndOfMonth()">End of Month</button>
+          <button type="button" class="preset-btn" onclick="setQuarterEnd()">Quarter End</button>
+          <button type="button" class="preset-btn" onclick="setEndOfYear()">End of Year</button>
+          <button type="button" class="preset-btn" onclick="setNoticePeriod(60)">60d Notice</button>
+          <button type="button" class="preset-btn" onclick="setFinancialYearEnd()">FY End (Mar 31)</button>
         </div>
 
-        <label class="checkbox-row">
-          <input type="checkbox" id="includeEndDay" onchange="calculateDays()"> Include End Date in calculation (adds 1 day)
-        </label>
+        <div class="options-grid">
+          <label class="checkbox-row">
+            <input type="checkbox" id="includeEndDay" onchange="onDateChange('diff')"> Include End Date in calculation (adds 1 day)
+          </label>
+          <div class="form-group">
+            <label for="weekendRuleSelect" style="margin-bottom:4px;">Weekend Rule:</label>
+            <select id="weekendRuleSelect" onchange="onDateChange('diff')">
+              <option value="sat_sun">Sat &amp; Sun (Standard)</option>
+              <option value="sun_only">Sun Only (6-Day Week)</option>
+              <option value="fri_sat">Fri &amp; Sat</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="holidayPackSelect" style="margin-bottom:4px;">Holiday Exclusion Pack:</label>
+            <select id="holidayPackSelect" onchange="onDateChange('diff')">
+              <option value="none">None (Weekends Only)</option>
+              <option value="india">India Major Public Holidays</option>
+              <option value="us">US Federal Holidays</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="customHolidaysInput" style="margin-bottom:4px;">Custom Holidays (YYYY-MM-DD, comma-sep):</label>
+            <input type="text" id="customHolidaysInput" placeholder="2026-12-25, 2027-01-01" onchange="onDateChange('diff')">
+          </div>
+        </div>
       </div>
 
       <!-- Mode 2: Multi-Unit Add/Subtract -->
       <div id="modeAddSubSection" style="display: none;">
-        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px;">
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-bottom: 12px;">
           <div class="form-group">
             <label for="baseDate">Starting Date: <span class="day-badge" id="baseDayName"></span></label>
-            <input type="date" id="baseDate" onchange="updateDayNames(); calculateAddSub();">
+            <input type="date" id="baseDate" onchange="onDateChange('addsub')">
           </div>
 
           <div class="form-group">
             <label for="operationSelect">Operation:</label>
-            <select id="operationSelect" onchange="calculateAddSub()">
+            <select id="operationSelect" onchange="onDateChange('addsub')">
               <option value="add">Add (+)</option>
               <option value="sub">Subtract (-)</option>
             </select>
           </div>
+
+          <div class="form-group" style="display:flex; align-items:flex-end; gap:6px;">
+            <button type="button" class="btn-reset" style="flex:1;" onclick="setBaseToday()">Today</button>
+            <button type="button" class="btn-reset" style="flex:1;" onclick="flipOperation()">⇄ Flip</button>
+          </div>
         </div>
 
-        <!-- Years, Months, Weeks, Days Inputs -->
         <div class="multi-unit-grid">
           <div class="unit-input-group">
-            <label>Years</label>
-            <input type="number" id="addYears" value="0" min="0" oninput="calculateAddSub()">
+            <label for="addYears">Years</label>
+            <input type="number" id="addYears" value="0" min="0" max="5000" oninput="onDateChange('addsub')">
           </div>
           <div class="unit-input-group">
-            <label>Months</label>
-            <input type="number" id="addMonths" value="0" min="0" oninput="calculateAddSub()">
+            <label for="addMonths">Months</label>
+            <input type="number" id="addMonths" value="0" min="0" max="60000" oninput="onDateChange('addsub')">
           </div>
           <div class="unit-input-group">
-            <label>Weeks</label>
-            <input type="number" id="addWeeks" value="0" min="0" oninput="calculateAddSub()">
+            <label for="addWeeks">Weeks</label>
+            <input type="number" id="addWeeks" value="0" min="0" max="200000" oninput="onDateChange('addsub')">
           </div>
           <div class="unit-input-group">
-            <label>Days</label>
-            <input type="number" id="addDays" value="30" min="0" oninput="calculateAddSub()">
+            <label for="addDays">Days</label>
+            <input type="number" id="addDays" value="30" min="0" max="1000000" oninput="onDateChange('addsub')">
           </div>
         </div>
 
         <label class="checkbox-row">
-          <input type="checkbox" id="businessOnlyCheck" onchange="calculateAddSub()"> Business days only (Skip weekends - applies to Days input)
+          <input type="checkbox" id="businessOnlyCheck" onchange="onDateChange('addsub')"> Business days only (Skip active weekend rule &amp; holiday pack - applies to Days input)
         </label>
       </div>
 
-      <div class="btn-row">
-        <button class="btn-calc" onclick="runCurrentCalculation()">Calculate</button>
-        <button class="btn-reset" onclick="initDefaults()" title="Reset to default 30 days">Reset</button>
+      <!-- Mode 3: Batch Dates -->
+      <div id="modeBatchSection" style="display: none;">
+        <div class="form-group" style="margin-bottom:8px;">
+          <label for="batchDatesInput">Target Dates (one YYYY-MM-DD per line or comma-separated, compared from Start Date): <span class="day-badge" id="batchCountBadge">0 dates</span></label>
+          <textarea id="batchDatesInput" class="batch-area" rows="4" placeholder="2027-01-01&#10;2027-03-31&#10;2027-08-15&#10;2027-12-31" oninput="calculateBatch()"></textarea>
+        </div>
+        <div class="batch-toolbar">
+          <button type="button" class="preset-btn" onclick="loadBatchSample()">Load Sample</button>
+          <button type="button" class="preset-btn" onclick="sortBatchBySpan()">Sort by Span</button>
+          <button type="button" class="preset-btn" onclick="copyBatchMarkdown()">Copy MD Table</button>
+          <button type="button" class="preset-btn" onclick="downloadBatchCsv()">Export Batch CSV</button>
+          <button type="button" class="preset-btn" onclick="clearBatchDates()">Clear Batch</button>
+        </div>
+        <div style="overflow-x:auto;">
+          <table class="batch-table" id="batchTable">
+            <thead>
+              <tr><th>Date</th><th>Day</th><th>Calendar Days</th><th>Business Days</th><th>Relative</th></tr>
+            </thead>
+            <tbody id="batchTableBody">
+              <tr><td colspan="5">Enter dates above to analyze spans.</td></tr>
+            </tbody>
+          </table>
+        </div>
       </div>
 
-      <div id="statusToast"></div>
+      <div class="btn-row">
+        <button type="button" class="btn-calc" onclick="runCurrentCalculation()" title="Ctrl+Enter">Calculate</button>
+        <button type="button" class="btn-reset" id="undoStateBtn" onclick="undoSnapshot()" disabled title="Undo state">Undo</button>
+        <button type="button" class="btn-reset" id="redoStateBtn" onclick="redoSnapshot()" disabled title="Redo state">Redo</button>
+        <button type="button" class="btn-reset" onclick="initDefaults()" title="Reset to default 30 days">Reset</button>
+      </div>
+
+      <div id="statusToast" role="status" aria-live="polite"></div>
 
       <!-- Output Results Box -->
       <div class="result-box" id="resultBox">
         <div id="statusTag" class="status-tag">Timeline</div>
         <div class="days-count" id="totalDaysText">0 Days</div>
         <div class="months-breakdown" id="calendarBreakdownText"></div>
+        <div class="ticker-line" id="liveCountdownText">Live Countdown: Calculating...</div>
+        <div class="meta-line" id="leapMetaText"></div>
 
         <div id="progressContainer" style="display: none;">
-          <div style="font-size: 12px; color: #8b949e; text-align: left; margin-bottom: 4px;">
-            Elapsed Year Progress: <span id="progressPercent" style="color: #3fb950; font-weight: bold;">0%</span>
+          <div class="progress-label">
+            Elapsed Year Progress: <span id="progressPercent" style="color: var(--green); font-weight: bold;">0%</span>
           </div>
           <div class="progress-wrapper">
             <div class="progress-bar" id="progressBar"></div>
+          </div>
+          <div class="progress-label">
+            Span Progress vs 1-Year Window: <span id="spanPercent" style="color: var(--accent); font-weight: bold;">0%</span>
+          </div>
+          <div class="progress-wrapper">
+            <div class="progress-bar span-bar" id="spanBar"></div>
           </div>
         </div>
 
         <div class="stats-breakdown-grid" id="statsGrid">
           <div class="breakdown-card">
-            <span>Weeks & Days</span>
+            <span>Weeks &amp; Days</span>
             <strong id="weeksDaysText">0w 0d</strong>
           </div>
           <div class="breakdown-card">
@@ -727,19 +708,56 @@
             <strong id="businessDaysText">0 Days</strong>
           </div>
           <div class="breakdown-card">
-            <span>Weekend Days</span>
+            <span>Weekend / Holiday</span>
             <strong id="weekendDaysText">0 Days</strong>
           </div>
           <div class="breakdown-card">
             <span>Total Hours</span>
             <strong id="hoursText">0 Hours</strong>
           </div>
+          <div class="breakdown-card">
+            <span>ISO Week &amp; DOY</span>
+            <strong id="isoMetaText">W01 • D1</strong>
+          </div>
+          <div class="breakdown-card">
+            <span>Effort (~8h/d)</span>
+            <strong id="effortText">0 hrs</strong>
+          </div>
+          <div class="breakdown-card">
+            <span>Total Months</span>
+            <strong id="totalMonthsText">0.0m</strong>
+          </div>
+          <div class="breakdown-card">
+            <span>Calendar Note</span>
+            <strong id="altCalText">Vikram ~</strong>
+          </div>
+        </div>
+
+        <div class="milestones-box" id="milestonesBox">
+          <strong>Smart Milestones:</strong> <span id="milestonesText">-</span>
+        </div>
+
+        <div class="ics-title-row">
+          <label for="eventTitleInput" style="position:absolute;left:-9999px;">Calendar event summary</label>
+          <input type="text" id="eventTitleInput" placeholder="Event title for .ics" value="Deadline / Event Reminder">
+          <label for="exportBaseInput" style="position:absolute;left:-9999px;">Export base file name</label>
+          <input type="text" id="exportBaseInput" placeholder="File base name (e.g. sprint-plan)" value="days-report">
+          <label class="checkbox-row" style="margin:0;">
+            <input type="checkbox" id="icsAlarmCheck" checked> 1-Day Reminder
+          </label>
         </div>
 
         <div class="action-btns-row">
-          <button class="action-btn" id="copyResultBtn" onclick="copyFullResult()">Copy Summary</button>
-          <button class="action-btn" id="downloadIcsBtn" onclick="downloadCalendarEvent()" style="background: #238636; border-color: #238636;">Add to Calendar (.ics)</button>
+          <button type="button" class="action-btn" id="copyResultBtn" onclick="copyFullResult()">Copy Summary</button>
+          <button type="button" class="action-btn" id="copyLinkBtn" onclick="copyShareLink()" style="background: var(--surface-2); color: var(--text-strong); border-color: var(--border);">Copy Link</button>
+          <button type="button" class="action-btn" onclick="downloadReport('csv')" style="background: #0284c7; border-color: #0284c7;">.CSV</button>
+          <button type="button" class="action-btn" onclick="downloadReport('json')" style="background: #0284c7; border-color: #0284c7;">.JSON</button>
+          <button type="button" class="action-btn" onclick="downloadReport('md')" style="background: #0284c7; border-color: #0284c7;">.MD</button>
+          <button type="button" class="action-btn" onclick="window.print()" style="background: #475569; border-color: #475569;">🖨️ Print</button>
+          <button type="button" class="action-btn" id="downloadIcsBtn" onclick="downloadCalendarEvent()" style="background: var(--btn-green); border-color: var(--btn-green);">Add to Calendar (.ics)</button>
         </div>
+
+        <div class="print-footer" id="printFooter">The AI Hub Tools • Days Calculator APEX v4.0</div>
       </div>
     </main>
 
@@ -750,16 +768,16 @@
 
     <!-- SEO & Detailed Guide Section -->
     <section class="content-section">
-      <h2>Complete Date Calculation & Business Days Guide</h2>
+      <h2>Complete Date Calculation &amp; Business Days Guide</h2>
       <p>Whether you are calculating notice periods, project milestones, legal filing limits, financial billing cycles, or simply counting down days to an event, date mathematics can become complicated due to varying month lengths and leap years. This tool handles Gregorian calendar calculations directly in your browser with zero server delay.</p>
 
       <h2>How to Use This Calculator</h2>
       <ol>
-        <li><strong>Mode Selection:</strong> Use <strong>Date Difference</strong> to count time between two specific dates, or switch to <strong>Add / Subtract Days</strong> to project future deadlines.</li>
+        <li><strong>Mode Selection:</strong> Use <strong>Date Difference</strong> to count time between two specific dates, <strong>Add / Subtract Days</strong> to project future deadlines, or <strong>Batch Dates</strong> to compare multiple milestones at once.</li>
         <li><strong>Pick Dates:</strong> Pick any calendar dates via the dropdown datepicker. The day of the week is automatically labeled beside each input.</li>
-        <li><strong>Presets:</strong> Use the one-click preset buttons (+7, +30, +90, End of Month, End of Year) for fast standard projections.</li>
-        <li><strong>Exclude Weekends:</strong> Toggle <em>Business days only</em> to remove Saturdays and Sundays from schedules.</li>
-        <li><strong>Save & Export:</strong> Copy the text summary directly to your clipboard, or click <em>Add to Calendar (.ics)</em> to generate a universal calendar import file.</li>
+        <li><strong>Presets:</strong> Use the one-click preset buttons (Today Start, +7, +14d Sprint, +30, +90, End of Month, Quarter End, End of Year, 60d Notice, FY End) for fast standard projections.</li>
+        <li><strong>Exclude Weekends &amp; Holidays:</strong> Choose a weekend rule, toggle <em>Business days only</em>, or select an India/US holiday pack and custom dates.</li>
+        <li><strong>Save &amp; Export:</strong> Copy the text summary or shareable link, export <strong>.csv</strong>/<strong>.json</strong>/<strong>.md</strong>, print, or click <em>Add to Calendar (.ics)</em>.</li>
       </ol>
 
       <h2>Comparison: Calendar Days vs. Business Working Days</h2>
@@ -775,7 +793,7 @@
           <tr>
             <td><strong>Definition</strong></td>
             <td>Consecutive 24-hour periods including all 7 days of the week.</td>
-            <td>Working days excluding Saturdays and Sundays.</td>
+            <td>Working days excluding configured weekends and selected holidays.</td>
           </tr>
           <tr>
             <td><strong>Common Use Case</strong></td>
@@ -793,11 +811,11 @@
       <h2>Frequently Asked Questions (FAQs)</h2>
       <details>
         <summary>How do I calculate days between two dates?</summary>
-        <p>Select the "Date Difference" mode, choose your start date and end date, and click "Calculate". The tool will display the exact number of days, full calendar breakdown (years, months, days), weeks, business days, and total hours.</p>
+        <p>Select the "Date Difference" mode, choose your start date and end date, and click "Calculate". The tool will display the exact number of days, full calendar breakdown (years, months, days), weeks, business days, milestones, and total hours.</p>
       </details>
       <details>
         <summary>Can I add only working business days to a date?</summary>
-        <p>Yes. Select the "Add / Subtract Days" tab, input your start date and number of days, and check the "Business days only" checkbox. Saturdays and Sundays will be skipped automatically.</p>
+        <p>Yes. Select the "Add / Subtract Days" tab, input your start date and number of days, and check the "Business days only" checkbox. Active weekend rules and holidays will be skipped automatically.</p>
       </details>
       <details>
         <summary>Can I add weeks, months, or years together?</summary>
@@ -813,9 +831,25 @@
       </details>
     </section>
 
+    <!-- Related Calculator & Utility Tools Section -->
+    <div class="container" style="margin-top: 10px; margin-bottom: 24px;">
+      <div class="related-card">
+        <h3>
+          🔢 सम्बंधित Calculator &amp; Utility Tools (Related Tools):
+        </h3>
+        <div class="related-links">
+          <a href="age-calculator.html" class="related-link">🎂 Age Calculator</a>
+          <a href="word-counter.html" class="related-link">📊 Word Counter</a>
+          <a href="case-word-counter.html" class="related-link">🔤 Case Word Counter</a>
+          <a href="unit-converter.html" class="related-link">⚖️ Unit Converter</a>
+          <a href="index.html" class="related-link primary">← All Tools</a>
+        </div>
+      </div>
+    </div>
+
     <!-- Site Footer with Complete Policy Links -->
     <footer>
-      <p>© 2026 The AI Hub Tools. All rights reserved.</p>
+      <p>© <span id="footerYear">2026</span> The AI Hub Tools. All rights reserved.</p>
       <div>
         <a href="about.html">About</a> |
         <a href="contact.html">Contact</a> |
@@ -826,26 +860,245 @@
   </div>
 
   <script>
+  (function() {
+    'use strict';
+
+    const BUILD_VERSION = '4.0.0';
+    const STATE_KEY = 'aihub_day_calc_state_v4';
+    const LEGACY_KEYS = ['aihub_day_calc_state_v3', 'aihub_day_calc_state_v2'];
+    const THEME_KEY = 'aihub_theme';
+    const ONE_DAY_MS = 86400000;
+    const RESERVED_NAMES = new Set(['CON','PRN','AUX','NUL','COM1','COM2','COM3','COM4','LPT1','LPT2','LPT3']);
+    const weekdayNames = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+    const WEEKEND_MASKS = Object.freeze({
+      sat_sun: new Set([0, 6]),
+      sun_only: new Set([0]),
+      fri_sat: new Set([5, 6])
+    });
+    const HOLIDAY_PACKS = Object.freeze({
+      none: new Set(),
+      india: new Set([
+        '2026-01-26','2026-08-15','2026-10-02','2026-12-25',
+        '2027-01-26','2027-08-15','2027-10-02','2027-12-25',
+        '2028-01-26','2028-08-15','2028-10-02','2028-12-25'
+      ]),
+      us: new Set([
+        '2026-01-01','2026-01-19','2026-05-25','2026-06-19','2026-07-04','2026-09-07','2026-11-11','2026-11-26','2026-12-25',
+        '2027-01-01','2027-01-18','2027-05-31','2027-06-19','2027-07-04','2027-09-06','2027-11-11','2027-11-25','2027-12-25'
+      ])
+    });
+
+    const rtf = (typeof Intl !== 'undefined' && Intl.RelativeTimeFormat) ? new Intl.RelativeTimeFormat(undefined, { numeric: 'auto' }) : null;
+
     let currentMode = 'diff';
     let lastTargetDate = null;
+    let lastSnapshot = null;
+    let lastBatchRows = [];
+    let undoStack = [], redoStack = [];
+    let lastSummaryText = '', lastCalculatedAt = '';
+    let toastTimer = null, saveTimer = null, tickerTimer = null, rafCalcId = null, lastErrorToastAt = 0;
+    let memoHolidaySig = '', memoHolidaySet = new Set();
+    let icsSeq = 0;
 
-    const weekdayNames = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+    const yearEl = document.getElementById('footerYear');
+    if (yearEl) yearEl.textContent = String(Math.max(2026, new Date().getFullYear()));
 
-    // UTC-safe date parser to prevent timezone shifts
+    function updateOfflineBadge() {
+      const b = document.getElementById('offlineBadge');
+      if (!b) return;
+      b.textContent = navigator.onLine === false ? '📴 Offline Mode' : '⚡ Client-Side Ready';
+    }
+    updateOfflineBadge();
+    window.addEventListener('online', updateOfflineBadge);
+    window.addEventListener('offline', updateOfflineBadge);
+
+    window.addEventListener('error', (ev) => {
+      if (ev && ev.message && /Script error/i.test(ev.message)) return;
+      const now = Date.now();
+      if (now - lastErrorToastAt > 4000) {
+        lastErrorToastAt = now;
+        showToast('Handled a runtime issue safely.', 'warning');
+      }
+    });
+
+    function clampInt(v, min, max, fallback) {
+      const n = parseInt(v, 10);
+      if (!Number.isFinite(n)) return fallback;
+      return Math.min(max, Math.max(min, n));
+    }
+
+    function isLeapYear(y) { return (y % 4 === 0 && y % 100 !== 0) || (y % 400 === 0); }
+
     function parseISODate(dateStr) {
-      if (!dateStr) return null;
-      const parts = dateStr.split('-').map(Number);
-      return new Date(Date.UTC(parts[0], parts[1] - 1, parts[2]));
+      if (typeof dateStr !== 'string') return null;
+      const clean = dateStr.trim();
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(clean)) return null;
+      const parts = clean.split('-').map(Number);
+      if (parts[0] < 1000 || parts[0] > 9999) return null;
+      const d = new Date(Date.UTC(parts[0], parts[1] - 1, parts[2]));
+      if (d.getUTCFullYear() !== parts[0] || d.getUTCMonth() !== parts[1] - 1 || d.getUTCDate() !== parts[2]) return null;
+      return d;
     }
 
     function formatISODate(d) {
-      const year = d.getUTCFullYear();
-      const month = String(d.getUTCMonth() + 1).padStart(2, '0');
-      const day = String(d.getUTCDate()).padStart(2, '0');
-      return `${year}-${month}-${day}`;
+      return `${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, '0')}-${String(d.getUTCDate()).padStart(2, '0')}`;
     }
 
-    function initDefaults() {
+    function getWeekendSet() {
+      const rule = document.getElementById('weekendRuleSelect').value || 'sat_sun';
+      return Object.prototype.hasOwnProperty.call(WEEKEND_MASKS, rule) ? WEEKEND_MASKS[rule] : WEEKEND_MASKS.sat_sun;
+    }
+
+    function getActiveHolidaySet() {
+      const pack = document.getElementById('holidayPackSelect').value || 'none';
+      const customRaw = (document.getElementById('customHolidaysInput').value || '').slice(0, 1200);
+      const sig = `${pack}|${customRaw}`;
+      if (sig === memoHolidaySig) return memoHolidaySet;
+      const set = new Set(Object.prototype.hasOwnProperty.call(HOLIDAY_PACKS, pack) ? HOLIDAY_PACKS[pack] : []);
+      for (const item of customRaw.split(',')) {
+        const parsed = parseISODate(item.trim());
+        if (parsed) set.add(formatISODate(parsed));
+      }
+      memoHolidaySig = sig;
+      memoHolidaySet = set;
+      return set;
+    }
+
+    function getIsoWeekAndDoy(d) {
+      const startYear = new Date(Date.UTC(d.getUTCFullYear(), 0, 1));
+      const doy = Math.floor((d.getTime() - startYear.getTime()) / ONE_DAY_MS) + 1;
+      const temp = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()));
+      const dayNum = temp.getUTCDay() || 7;
+      temp.setUTCDate(temp.getUTCDate() + 4 - dayNum);
+      const yearStart = new Date(Date.UTC(temp.getUTCFullYear(), 0, 1));
+      const weekNo = Math.ceil((((temp.getTime() - yearStart.getTime()) / ONE_DAY_MS) + 1) / 7);
+      const fy = d.getUTCMonth() >= 3 ? `FY${String(d.getUTCFullYear() + 1).slice(-2)}` : `FY${String(d.getUTCFullYear()).slice(-2)}`;
+      const vsApprox = d.getUTCFullYear() + (d.getUTCMonth() >= 3 ? 57 : 56);
+      return { weekNo, doy, fy, vsApprox };
+    }
+
+    function safeStorageGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+    function safeStorageSet(k, v) { try { localStorage.setItem(k, v); return true; } catch (e) { return false; } }
+
+    function loadSavedStateWithMigration() {
+      const keys = [STATE_KEY, ...LEGACY_KEYS];
+      for (const k of keys) {
+        const raw = safeStorageGet(k);
+        if (!raw) continue;
+        try {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') return parsed;
+        } catch (e) {}
+      }
+      return null;
+    }
+
+    function captureState() {
+      return {
+        mode: currentMode,
+        start: document.getElementById('startDate').value,
+        end: document.getElementById('endDate').value,
+        base: document.getElementById('baseDate').value,
+        op: document.getElementById('operationSelect').value,
+        years: clampInt(document.getElementById('addYears').value, 0, 5000, 0),
+        months: clampInt(document.getElementById('addMonths').value, 0, 60000, 0),
+        weeks: clampInt(document.getElementById('addWeeks').value, 0, 200000, 0),
+        days: clampInt(document.getElementById('addDays').value, 0, 1000000, 30),
+        incEnd: Boolean(document.getElementById('includeEndDay').checked),
+        bizOnly: Boolean(document.getElementById('businessOnlyCheck').checked),
+        weekendRule: document.getElementById('weekendRuleSelect').value,
+        pack: document.getElementById('holidayPackSelect').value,
+        customHolidays: document.getElementById('customHolidaysInput').value,
+        batch: document.getElementById('batchDatesInput').value
+      };
+    }
+
+    function syncUndoRedoButtons() {
+      const u = document.getElementById('undoStateBtn');
+      const r = document.getElementById('redoStateBtn');
+      if (u) u.disabled = undoStack.length <= 1;
+      if (r) r.disabled = redoStack.length === 0;
+    }
+
+    function pushUndoSnapshot() {
+      const snap = captureState();
+      const prev = undoStack[undoStack.length - 1];
+      if (!prev || JSON.stringify(prev) !== JSON.stringify(snap)) {
+        undoStack.push(snap);
+        if (undoStack.length > 40) undoStack.shift();
+        redoStack = [];
+      }
+      syncUndoRedoButtons();
+    }
+
+    function applyState(st) {
+      if (!st || typeof st !== 'object') return;
+      if (parseISODate(st.start)) document.getElementById('startDate').value = st.start;
+      if (parseISODate(st.end)) document.getElementById('endDate').value = st.end;
+      if (parseISODate(st.base)) document.getElementById('baseDate').value = st.base;
+      if (st.op === 'add' || st.op === 'sub') document.getElementById('operationSelect').value = st.op;
+      document.getElementById('addYears').value = clampInt(st.years, 0, 5000, 0);
+      document.getElementById('addMonths').value = clampInt(st.months, 0, 60000, 0);
+      document.getElementById('addWeeks').value = clampInt(st.weeks, 0, 200000, 0);
+      document.getElementById('addDays').value = clampInt(st.days, 0, 1000000, 30);
+      document.getElementById('includeEndDay').checked = Boolean(st.incEnd);
+      document.getElementById('businessOnlyCheck').checked = Boolean(st.bizOnly);
+      if (st.weekendRule && Object.prototype.hasOwnProperty.call(WEEKEND_MASKS, st.weekendRule)) document.getElementById('weekendRuleSelect').value = st.weekendRule;
+      if (st.pack && Object.prototype.hasOwnProperty.call(HOLIDAY_PACKS, st.pack)) document.getElementById('holidayPackSelect').value = st.pack;
+      if (typeof st.customHolidays === 'string') document.getElementById('customHolidaysInput').value = st.customHolidays.slice(0, 1200);
+      if (typeof st.batch === 'string') document.getElementById('batchDatesInput').value = st.batch.slice(0, 8000);
+      updateDayNames();
+      switchMode(st.mode === 'addsub' || st.mode === 'batch' ? st.mode : 'diff', false);
+    }
+
+    window.undoSnapshot = function() {
+      if (undoStack.length <= 1) return;
+      redoStack.push(undoStack.pop());
+      applyState(undoStack[undoStack.length - 1]);
+      syncUndoRedoButtons();
+      showToast('Previous state restored', 'success');
+    };
+
+    window.redoSnapshot = function() {
+      if (!redoStack.length) return;
+      const next = redoStack.pop();
+      undoStack.push(next);
+      applyState(next);
+      syncUndoRedoButtons();
+      showToast('State redone', 'success');
+    };
+
+    function scheduleSaveState() {
+      clearTimeout(saveTimer);
+      saveTimer = setTimeout(() => { safeStorageSet(STATE_KEY, JSON.stringify(captureState())); }, 120);
+    }
+
+    function applyUrlParamsIfPresent() {
+      try {
+        const rawSearch = (window.location.search || '').slice(0, 512);
+        const q = new URLSearchParams(rawSearch);
+        const s = parseISODate(q.get('start'));
+        const e = parseISODate(q.get('end'));
+        const b = parseISODate(q.get('base'));
+        if (s) document.getElementById('startDate').value = formatISODate(s);
+        if (e) document.getElementById('endDate').value = formatISODate(e);
+        if (b) document.getElementById('baseDate').value = formatISODate(b);
+        if (q.get('inc') === '1') document.getElementById('includeEndDay').checked = true;
+        if (q.get('biz') === '1') document.getElementById('businessOnlyCheck').checked = true;
+        if (q.get('op') === 'sub') document.getElementById('operationSelect').value = 'sub';
+        if (q.has('y')) document.getElementById('addYears').value = clampInt(q.get('y'), 0, 5000, 0);
+        if (q.has('m')) document.getElementById('addMonths').value = clampInt(q.get('m'), 0, 60000, 0);
+        if (q.has('w')) document.getElementById('addWeeks').value = clampInt(q.get('w'), 0, 200000, 0);
+        if (q.has('d')) document.getElementById('addDays').value = clampInt(q.get('d'), 0, 1000000, 30);
+        const mode = q.get('mode');
+        if (mode === 'addsub' || mode === 'batch' || mode === 'diff') return mode;
+        if (s || e) return 'diff';
+      } catch (err) {}
+      return null;
+    }
+
+    window.initDefaults = function() {
+      pushUndoSnapshot();
       const now = new Date();
       const today = new Date(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()));
       const thirtyDaysLater = new Date(today);
@@ -854,40 +1107,57 @@
       document.getElementById('startDate').value = formatISODate(today);
       document.getElementById('endDate').value = formatISODate(thirtyDaysLater);
       document.getElementById('baseDate').value = formatISODate(today);
+      document.getElementById('operationSelect').value = 'add';
       document.getElementById('addYears').value = 0;
       document.getElementById('addMonths').value = 0;
       document.getElementById('addWeeks').value = 0;
       document.getElementById('addDays').value = 30;
       document.getElementById('includeEndDay').checked = false;
       document.getElementById('businessOnlyCheck').checked = false;
+      document.getElementById('weekendRuleSelect').value = 'sat_sun';
+      document.getElementById('holidayPackSelect').value = 'none';
+      document.getElementById('customHolidaysInput').value = '';
 
+      switchMode('diff', false);
       updateDayNames();
       calculateDays();
-    }
+      scheduleSaveState();
+    };
 
-    function switchMode(mode) {
-      currentMode = mode;
-      const tabDiff = document.getElementById('tabDiff');
-      const tabAddSub = document.getElementById('tabAddSub');
-      const modeDiff = document.getElementById('modeDiffSection');
-      const modeAddSub = document.getElementById('modeAddSubSection');
+    window.switchMode = function(mode, recordUndo = true) {
+      if (recordUndo) pushUndoSnapshot();
+      currentMode = (mode === 'addsub' || mode === 'batch') ? mode : 'diff';
+      const tabs = { diff: 'tabDiff', addsub: 'tabAddSub', batch: 'tabBatch' };
+      const secs = { diff: 'modeDiffSection', addsub: 'modeAddSubSection', batch: 'modeBatchSection' };
 
-      if (mode === 'diff') {
-        tabDiff.classList.add('active');
-        tabAddSub.classList.remove('active');
-        modeDiff.style.display = 'block';
-        modeAddSub.style.display = 'none';
-        calculateDays();
-      } else {
-        tabAddSub.classList.add('active');
-        tabDiff.classList.remove('active');
-        modeAddSub.style.display = 'block';
-        modeDiff.style.display = 'none';
-        calculateAddSub();
-      }
-    }
+      Object.keys(tabs).forEach(k => {
+        const active = k === currentMode;
+        const btn = document.getElementById(tabs[k]);
+        const sec = document.getElementById(secs[k]);
+        btn.classList.toggle('active', active);
+        btn.setAttribute('aria-selected', String(active));
+        sec.style.display = active ? 'block' : 'none';
+      });
 
-    function updateDayNames() {
+      if (currentMode === 'diff') calculateDays();
+      else if (currentMode === 'addsub') calculateAddSub();
+      else { calculateDays(); calculateBatch(); }
+      scheduleSaveState();
+    };
+
+    window.onDateChange = function(source) {
+      pushUndoSnapshot();
+      updateDayNames();
+      if (rafCalcId) cancelAnimationFrame(rafCalcId);
+      rafCalcId = requestAnimationFrame(() => {
+        if (source === 'addsub') calculateAddSub();
+        else calculateDays();
+        if (currentMode === 'batch') calculateBatch();
+      });
+      scheduleSaveState();
+    };
+
+    window.updateDayNames = function() {
       const s = parseISODate(document.getElementById('startDate').value);
       const e = parseISODate(document.getElementById('endDate').value);
       const b = parseISODate(document.getElementById('baseDate').value);
@@ -895,290 +1165,537 @@
       document.getElementById('startDayName').textContent = s ? `(${weekdayNames[s.getUTCDay()]})` : '';
       document.getElementById('endDayName').textContent = e ? `(${weekdayNames[e.getUTCDay()]})` : '';
       document.getElementById('baseDayName').textContent = b ? `(${weekdayNames[b.getUTCDay()]})` : '';
-    }
+    };
 
-    function swapDates() {
+    window.swapDates = function() {
+      pushUndoSnapshot();
       const s = document.getElementById('startDate').value;
       const e = document.getElementById('endDate').value;
       document.getElementById('startDate').value = e;
       document.getElementById('endDate').value = s;
-      updateDayNames();
-      calculateDays();
-    }
+      updateDayNames(); calculateDays(); scheduleSaveState();
+    };
 
-    function setPreset(days) {
+    window.flipOperation = function() {
+      pushUndoSnapshot();
+      const sel = document.getElementById('operationSelect');
+      sel.value = sel.value === 'add' ? 'sub' : 'add';
+      calculateAddSub(); scheduleSaveState();
+    };
+
+    window.setBaseToday = function() {
+      pushUndoSnapshot();
+      const now = new Date();
+      document.getElementById('baseDate').value = formatISODate(new Date(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate())));
+      updateDayNames(); calculateAddSub(); scheduleSaveState();
+    };
+
+    window.setTodayStart = function() {
+      pushUndoSnapshot();
+      const now = new Date();
+      document.getElementById('startDate').value = formatISODate(new Date(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate())));
+      updateDayNames(); calculateDays(); scheduleSaveState();
+    };
+
+    window.setPreset = function(days) {
+      pushUndoSnapshot();
       const s = parseISODate(document.getElementById('startDate').value) || new Date();
-      const target = new Date(s);
-      target.setUTCDate(target.getUTCDate() + days);
+      const target = new Date(s); target.setUTCDate(target.getUTCDate() + days);
       document.getElementById('endDate').value = formatISODate(target);
-      updateDayNames();
-      calculateDays();
-    }
+      updateDayNames(); calculateDays(); scheduleSaveState();
+    };
 
-    function setEndOfMonth() {
-      const s = parseISODate(document.getElementById('startDate').value) || new Date();
-      const target = new Date(Date.UTC(s.getUTCFullYear(), s.getUTCMonth() + 1, 0));
-      document.getElementById('endDate').value = formatISODate(target);
-      updateDayNames();
-      calculateDays();
-    }
+    window.setNoticePeriod = function(days) { setPreset(days); showToast(`${days}-day notice period set`, 'success'); };
+    window.setEndOfMonth = function() { pushUndoSnapshot(); const s = parseISODate(document.getElementById('startDate').value) || new Date(); document.getElementById('endDate').value = formatISODate(new Date(Date.UTC(s.getUTCFullYear(), s.getUTCMonth() + 1, 0))); updateDayNames(); calculateDays(); scheduleSaveState(); };
+    window.setQuarterEnd = function() { pushUndoSnapshot(); const s = parseISODate(document.getElementById('startDate').value) || new Date(); const qEndMonth = (Math.floor(s.getUTCMonth() / 3) + 1) * 3; document.getElementById('endDate').value = formatISODate(new Date(Date.UTC(s.getUTCFullYear(), qEndMonth, 0))); updateDayNames(); calculateDays(); scheduleSaveState(); };
+    window.setEndOfYear = function() { pushUndoSnapshot(); const s = parseISODate(document.getElementById('startDate').value) || new Date(); document.getElementById('endDate').value = formatISODate(new Date(Date.UTC(s.getUTCFullYear(), 11, 31))); updateDayNames(); calculateDays(); scheduleSaveState(); };
+    window.setFinancialYearEnd = function() { pushUndoSnapshot(); const s = parseISODate(document.getElementById('startDate').value) || new Date(); const yr = s.getUTCMonth() >= 3 ? s.getUTCFullYear() + 1 : s.getUTCFullYear(); document.getElementById('endDate').value = formatISODate(new Date(Date.UTC(yr, 2, 31))); updateDayNames(); calculateDays(); scheduleSaveState(); };
 
-    function setEndOfYear() {
-      const s = parseISODate(document.getElementById('startDate').value) || new Date();
-      const target = new Date(Date.UTC(s.getUTCFullYear(), 11, 31));
-      document.getElementById('endDate').value = formatISODate(target);
-      updateDayNames();
-      calculateDays();
-    }
+    function countBusinessAndWeekends(d1, d2, includeEnd, holidays) {
+      const weekendSet = getWeekendSet();
+      let businessDays = 0, nonWorkingDays = 0;
+      const diffSpan = Math.round((d2.getTime() - d1.getTime()) / ONE_DAY_MS);
+      const countSpan = includeEnd ? diffSpan + 1 : diffSpan;
+      if (countSpan <= 0) return { businessDays: 0, nonWorkingDays: 0 };
 
-    function calculateDays() {
-      const start = parseISODate(document.getElementById('startDate').value);
-      const end = parseISODate(document.getElementById('endDate').value);
-      const includeEnd = document.getElementById('includeEndDay').checked;
-
-      if (!start || !end) return;
-
-      lastTargetDate = end;
-
-      const diffMs = end.getTime() - start.getTime();
-      const isReverse = diffMs < 0;
-      let d1 = isReverse ? end : start;
-      let d2 = isReverse ? start : end;
-
-      const oneDay = 1000 * 60 * 60 * 24;
-      let totalDays = Math.round((d2.getTime() - d1.getTime()) / oneDay);
-      if (includeEnd) totalDays += 1;
-
-      let businessDays = 0;
-      let weekendDays = 0;
-      let cur = new Date(d1);
-      let limit = new Date(d2);
-      if (!includeEnd) {
-        limit.setUTCDate(limit.getUTCDate() - 1);
-      }
-
-      while (cur <= limit) {
-        const day = cur.getUTCDay();
-        if (day === 0 || day === 6) weekendDays++;
+      const cur = new Date(d1);
+      const maxSteps = Math.min(countSpan, 200000);
+      for (let i = 0; i < maxSteps; i++) {
+        const dw = cur.getUTCDay();
+        const iso = formatISODate(cur);
+        if (weekendSet.has(dw) || holidays.has(iso)) nonWorkingDays++;
         else businessDays++;
         cur.setUTCDate(cur.getUTCDate() + 1);
       }
-
-      const statusTag = document.getElementById('statusTag');
-      if (diffMs > 0) {
-        statusTag.textContent = 'Future Date';
-        statusTag.className = 'status-tag status-future';
-      } else if (diffMs < 0) {
-        statusTag.textContent = 'Past Date';
-        statusTag.className = 'status-tag status-past';
-      } else {
-        statusTag.textContent = 'Same Day';
-        statusTag.className = 'status-tag status-today';
+      if (countSpan > maxSteps) {
+        const rem = countSpan - maxSteps;
+        const ratio = (7 - weekendSet.size) / 7;
+        const estBiz = Math.round(rem * ratio);
+        businessDays += estBiz;
+        nonWorkingDays += (rem - estBiz);
       }
-
-      document.getElementById('totalDaysText').textContent = `${totalDays} Day${totalDays === 1 ? '' : 's'}`;
-
-      const weeks = Math.floor(totalDays / 7);
-      const remDays = totalDays % 7;
-      document.getElementById('weeksDaysText').textContent = `${weeks}w ${remDays}d`;
-      document.getElementById('businessDaysText').textContent = `${businessDays} Days`;
-      document.getElementById('weekendDaysText').textContent = `${weekendDays} Days`;
-      document.getElementById('hoursText').textContent = `${(totalDays * 24).toLocaleString()} Hours`;
-
-      document.getElementById('calendarBreakdownText').textContent = getDetailedBreakdown(d1, d2);
-      updateYearProgress(end);
+      return { businessDays, nonWorkingDays };
     }
 
     function getDetailedBreakdown(d1, d2) {
       let y1 = d1.getUTCFullYear(), m1 = d1.getUTCMonth(), day1 = d1.getUTCDate();
       let y2 = d2.getUTCFullYear(), m2 = d2.getUTCMonth(), day2 = d2.getUTCDate();
-
-      let years = y2 - y1;
-      let months = m2 - m1;
-      let days = day2 - day1;
-
-      if (days < 0) {
-        months -= 1;
-        const prevMonthLastDay = new Date(Date.UTC(y2, m2, 0)).getUTCDate();
-        days += prevMonthLastDay;
-      }
-      if (months < 0) {
-        years -= 1;
-        months += 12;
-      }
-
+      let years = y2 - y1, months = m2 - m1, days = day2 - day1;
+      if (days < 0) { months -= 1; days += new Date(Date.UTC(y2, m2, 0)).getUTCDate(); }
+      if (months < 0) { years -= 1; months += 12; }
       const parts = [];
       if (years > 0) parts.push(`${years} Year${years > 1 ? 's' : ''}`);
       if (months > 0) parts.push(`${months} Month${months > 1 ? 's' : ''}`);
       if (days > 0) parts.push(`${days} Day${days > 1 ? 's' : ''}`);
-
       return parts.length ? parts.join(', ') : '0 Days';
     }
 
-    function calculateAddSub() {
+    function renderMilestones(start, totalDays) {
+      const targets = [100, 500, 1000, 5000, 10000].filter(m => m > totalDays).slice(0, 3);
+      if (!targets.length) {
+        document.getElementById('milestonesText').textContent = `${totalDays.toLocaleString()} days completed`;
+        return;
+      }
+      const list = targets.map(m => {
+        const d = new Date(start); d.setUTCDate(d.getUTCDate() + m);
+        return `${m.toLocaleString()}d on ${formatISODate(d)}`;
+      });
+      document.getElementById('milestonesText').textContent = list.join(' • ');
+    }
+
+    function formatTzOffset() {
+      const min = -new Date().getTimezoneOffset();
+      const sign = min >= 0 ? '+' : '-';
+      const abs = Math.abs(min);
+      return `UTC${sign}${String(Math.floor(abs / 60)).padStart(2, '0')}:${String(abs % 60).padStart(2, '0')}`;
+    }
+
+    function updateLiveCountdown() {
+      const el = document.getElementById('liveCountdownText');
+      if (!el || !lastTargetDate) return;
+      const now = new Date();
+      const targetMidnight = new Date(Date.UTC(lastTargetDate.getUTCFullYear(), lastTargetDate.getUTCMonth(), lastTargetDate.getUTCDate()));
+      const deltaMs = targetMidnight.getTime() - now.getTime();
+      const absDays = Math.round(Math.abs(deltaMs) / ONE_DAY_MS);
+      const rel = rtf ? rtf.format(deltaMs >= 0 ? absDays : -absDays, 'day') : `${absDays} days`;
+      const remHrs = Math.floor((Math.abs(deltaMs) % ONE_DAY_MS) / 3600000);
+      const remMins = Math.floor((Math.abs(deltaMs) % 3600000) / 60000);
+      el.textContent = `Live Countdown: ${rel} (${remHrs}h ${remMins}m from now • ${formatTzOffset()})`;
+    }
+
+    function commitSnapshot(snap, summary) {
+      lastSnapshot = snap;
+      lastSummaryText = summary;
+      lastCalculatedAt = new Date().toISOString();
+      const pf = document.getElementById('printFooter');
+      if (pf) pf.textContent = `The AI Hub Tools • Days Calculator APEX v${BUILD_VERSION} • ${summary} • ${new Date().toLocaleString()}`;
+    }
+
+    window.calculateDays = function() {
+      const start = parseISODate(document.getElementById('startDate').value);
+      const end = parseISODate(document.getElementById('endDate').value);
+      const includeEnd = document.getElementById('includeEndDay').checked;
+      if (!start || !end) return showToast('Please enter valid start and end dates.', 'warning');
+      lastTargetDate = end;
+
+      const holidays = getActiveHolidaySet();
+      const diffMs = end.getTime() - start.getTime();
+      const isReverse = diffMs < 0;
+      const d1 = isReverse ? end : start;
+      const d2 = isReverse ? start : end;
+
+      let totalDays = Math.round((d2.getTime() - d1.getTime()) / ONE_DAY_MS);
+      if (includeEnd) totalDays += 1;
+
+      const { businessDays, nonWorkingDays } = countBusinessAndWeekends(d1, d2, includeEnd, holidays);
+      const statusTag = document.getElementById('statusTag');
+      if (diffMs > 0) { statusTag.textContent = 'Future Date'; statusTag.className = 'status-tag status-future'; }
+      else if (diffMs < 0) { statusTag.textContent = 'Past Date'; statusTag.className = 'status-tag status-past'; }
+      else { statusTag.textContent = 'Same Day'; statusTag.className = 'status-tag status-today'; }
+
+      document.getElementById('totalDaysText').textContent = `${totalDays.toLocaleString()} Day${totalDays === 1 ? '' : 's'}`;
+      const weeks = Math.floor(totalDays / 7), remDays = totalDays % 7;
+      document.getElementById('weeksDaysText').textContent = `${weeks}w ${remDays}d`;
+      document.getElementById('businessDaysText').textContent = `${businessDays.toLocaleString()} Days`;
+      document.getElementById('weekendDaysText').textContent = `${nonWorkingDays.toLocaleString()} Days`;
+      document.getElementById('hoursText').textContent = `${(totalDays * 24).toLocaleString()} Hours`;
+      document.getElementById('totalMonthsText').textContent = `${(totalDays / 30.4375).toFixed(1)}m`;
+
+      const { weekNo, doy, fy, vsApprox } = getIsoWeekAndDoy(end);
+      document.getElementById('isoMetaText').textContent = `W${String(weekNo).padStart(2, '0')} • D${doy}`;
+      document.getElementById('effortText').textContent = `${(businessDays * 8).toLocaleString()} hrs`;
+      document.getElementById('altCalText').textContent = `VS ~${vsApprox}`;
+
+      const breakdown = getDetailedBreakdown(d1, d2);
+      document.getElementById('calendarBreakdownText').textContent = breakdown;
+      const leapInfo = isLeapYear(start.getUTCFullYear()) || isLeapYear(end.getUTCFullYear()) ? 'Leap-aware' : 'Gregorian';
+      document.getElementById('leapMetaText').textContent = `${isReverse ? 'Reversed ' : ''}${formatISODate(start)} → ${formatISODate(end)} • ${fy} • ${leapInfo}`;
+
+      const summary = `Result: ${totalDays} Days (${breakdown}) | Weeks/Days: ${weeks}w ${remDays}d | Business Days: ${businessDays} | ${fy}`;
+      commitSnapshot({ mode: 'diff', start: formatISODate(start), end: formatISODate(end), totalDays, businessDays, nonWorkingDays, breakdown, fy }, summary);
+      renderMilestones(start, totalDays);
+      updateYearProgress(end, totalDays);
+      updateLiveCountdown();
+    };
+
+    window.calculateAddSub = function() {
       const base = parseISODate(document.getElementById('baseDate').value);
-      if (!base) return;
+      if (!base) return showToast('Please enter a valid starting date.', 'warning');
 
       const op = document.getElementById('operationSelect').value;
       const factor = op === 'add' ? 1 : -1;
-
-      const years = (parseInt(document.getElementById('addYears').value, 10) || 0) * factor;
-      const months = (parseInt(document.getElementById('addMonths').value, 10) || 0) * factor;
-      const weeks = (parseInt(document.getElementById('addWeeks').value, 10) || 0) * factor;
-      const days = (parseInt(document.getElementById('addDays').value, 10) || 0);
+      const years = clampInt(document.getElementById('addYears').value, 0, 5000, 0) * factor;
+      const months = clampInt(document.getElementById('addMonths').value, 0, 60000, 0) * factor;
+      const weeks = clampInt(document.getElementById('addWeeks').value, 0, 200000, 0) * factor;
+      const days = clampInt(document.getElementById('addDays').value, 0, 1000000, 0);
       const businessOnly = document.getElementById('businessOnlyCheck').checked;
+      const holidays = getActiveHolidaySet();
+      const weekendSet = getWeekendSet();
 
-      let resultDate = new Date(base);
+      const resultDate = new Date(base);
       resultDate.setUTCFullYear(resultDate.getUTCFullYear() + years);
       resultDate.setUTCMonth(resultDate.getUTCMonth() + months);
       resultDate.setUTCDate(resultDate.getUTCDate() + (weeks * 7));
 
       if (businessOnly && days > 0) {
-        let addedDays = 0;
-        while (addedDays < days) {
-          resultDate.setUTCDate(resultDate.getUTCDate() + (1 * factor));
+        let remaining = days, guard = 0;
+        while (remaining > 0 && guard < 2000000) {
+          resultDate.setUTCDate(resultDate.getUTCDate() + factor);
           const dw = resultDate.getUTCDay();
-          if (dw !== 0 && dw !== 6) {
-            addedDays++;
-          }
+          const iso = formatISODate(resultDate);
+          if (!weekendSet.has(dw) && !holidays.has(iso)) remaining--;
+          guard++;
         }
       } else {
         resultDate.setUTCDate(resultDate.getUTCDate() + (days * factor));
       }
 
       lastTargetDate = resultDate;
-
       const statusTag = document.getElementById('statusTag');
       statusTag.textContent = op === 'add' ? 'Projected Future' : 'Projected Past';
       statusTag.className = op === 'add' ? 'status-tag status-future' : 'status-tag status-past';
 
-      const dateString = resultDate.toUTCString().split(' ').slice(0, 4).join(' ');
+      const targetIso = formatISODate(resultDate);
+      const dateString = `${resultDate.toUTCString().split(' ').slice(0, 4).join(' ')} (${weekdayNames[resultDate.getUTCDay()]})`;
       document.getElementById('totalDaysText').textContent = dateString;
-      document.getElementById('calendarBreakdownText').textContent = `Target Date: ${formatISODate(resultDate)}`;
+      document.getElementById('calendarBreakdownText').textContent = `Target Date: ${targetIso}`;
 
-      const oneDay = 1000 * 60 * 60 * 24;
-      const diffTotal = Math.abs(Math.round((resultDate.getTime() - base.getTime()) / oneDay));
-      const w = Math.floor(diffTotal / 7);
-      const remD = diffTotal % 7;
+      const d1 = resultDate >= base ? base : resultDate;
+      const d2 = resultDate >= base ? resultDate : base;
+      const diffTotal = Math.round((d2.getTime() - d1.getTime()) / ONE_DAY_MS);
+      const { businessDays, nonWorkingDays } = countBusinessAndWeekends(d1, d2, false, holidays);
+      const w = Math.floor(diffTotal / 7), remD = diffTotal % 7;
 
       document.getElementById('weeksDaysText').textContent = `${w}w ${remD}d`;
-      document.getElementById('businessDaysText').textContent = `${businessOnly ? days : '-'} Working`;
-      document.getElementById('weekendDaysText').textContent = `${Math.floor(diffTotal * (2/7))} Approx`;
+      document.getElementById('businessDaysText').textContent = `${businessDays.toLocaleString()} Working`;
+      document.getElementById('weekendDaysText').textContent = `${nonWorkingDays.toLocaleString()} Days`;
       document.getElementById('hoursText').textContent = `${(diffTotal * 24).toLocaleString()} Hours`;
+      document.getElementById('totalMonthsText').textContent = `${(diffTotal / 30.4375).toFixed(1)}m`;
 
-      updateYearProgress(resultDate);
+      const { weekNo, doy, fy, vsApprox } = getIsoWeekAndDoy(resultDate);
+      document.getElementById('isoMetaText').textContent = `W${String(weekNo).padStart(2, '0')} • D${doy}`;
+      document.getElementById('effortText').textContent = `${(businessDays * 8).toLocaleString()} hrs`;
+      document.getElementById('altCalText').textContent = `VS ~${vsApprox}`;
+      document.getElementById('leapMetaText').textContent = `Base: ${formatISODate(base)} • Span: ${diffTotal.toLocaleString()} calendar days • ${fy}`;
+
+      const summary = `Target Date: ${dateString} (${targetIso}) | Span: ${diffTotal} Days (${w}w ${remD}d) | Business Days: ${businessDays}`;
+      commitSnapshot({ mode: 'addsub', base: formatISODate(base), target: targetIso, totalDays: diffTotal, businessDays, nonWorkingDays, fy }, summary);
+      renderMilestones(base, diffTotal);
+      updateYearProgress(resultDate, diffTotal);
+      updateLiveCountdown();
+    };
+
+    function renderBatchRows(rows) {
+      const tbody = document.getElementById('batchTableBody');
+      const badge = document.getElementById('batchCountBadge');
+      if (!tbody) return;
+      if (badge) badge.textContent = `${rows.filter(r => r.valid).length} valid dates`;
+      if (!rows.length) {
+        tbody.innerHTML = '<tr><td colspan="5">Enter dates above to analyze spans.</td></tr>';
+        return;
+      }
+      const frag = document.createDocumentFragment();
+      rows.forEach(r => {
+        const tr = document.createElement('tr');
+        if (!r.valid) {
+          tr.innerHTML = `<td>${r.raw}</td><td colspan="4">Invalid date</td>`;
+          frag.appendChild(tr);
+          return;
+        }
+        tr.className = 'batch-row-clickable';
+        tr.title = 'Click to set as End Date';
+        tr.addEventListener('click', () => {
+          document.getElementById('endDate').value = r.iso;
+          switchMode('diff');
+          showToast(`End Date set to ${r.iso}`, 'success');
+        });
+        [r.iso, r.day, `${r.diffDays >= 0 ? '+' : ''}${r.diffDays}`, String(r.biz), r.rel].forEach(txt => {
+          const td = document.createElement('td'); td.textContent = txt; tr.appendChild(td);
+        });
+        frag.appendChild(tr);
+      });
+      tbody.replaceChildren(frag);
     }
 
-    function updateYearProgress(d) {
+    window.calculateBatch = function() {
+      const start = parseISODate(document.getElementById('startDate').value);
+      const holidays = getActiveHolidaySet();
+      const tokens = (document.getElementById('batchDatesInput').value || '').split(/[\r\n,]+/).map(s => s.trim()).filter(Boolean).slice(0, 150);
+      if (!start || !tokens.length) { lastBatchRows = []; renderBatchRows([]); return; }
+      lastBatchRows = tokens.map(raw => {
+        const d = parseISODate(raw);
+        if (!d) return { raw, valid: false };
+        const diffDays = Math.round((d.getTime() - start.getTime()) / ONE_DAY_MS);
+        const d1 = d >= start ? start : d, d2 = d >= start ? d : start;
+        const biz = countBusinessAndWeekends(d1, d2, false, holidays).businessDays;
+        const rel = rtf ? rtf.format(diffDays, 'day') : `${diffDays}d`;
+        return { raw, valid: true, iso: formatISODate(d), day: weekdayNames[d.getUTCDay()], diffDays, biz, rel };
+      });
+      renderBatchRows(lastBatchRows);
+    };
+
+    window.loadBatchSample = function() {
+      const s = parseISODate(document.getElementById('startDate').value) || new Date();
+      const add = (n) => { const d = new Date(s); d.setUTCDate(d.getUTCDate() + n); return formatISODate(d); };
+      document.getElementById('batchDatesInput').value = [add(7), add(30), add(90), add(180), add(365)].join('\n');
+      calculateBatch(); scheduleSaveState();
+    };
+    window.sortBatchBySpan = function() { lastBatchRows = [...lastBatchRows].sort((a, b) => (a.valid ? a.diffDays : 1e9) - (b.valid ? b.diffDays : 1e9)); renderBatchRows(lastBatchRows); };
+    window.clearBatchDates = function() { document.getElementById('batchDatesInput').value = ''; calculateBatch(); scheduleSaveState(); };
+    window.copyBatchMarkdown = function() {
+      const valid = lastBatchRows.filter(r => r.valid);
+      if (!valid.length) return showToast('No valid batch dates.', 'warning');
+      const md = ['| Date | Day | Calendar Days | Business Days | Relative |','|---|---|---|---|---|', ...valid.map(r => `| ${r.iso} | ${r.day} | ${r.diffDays} | ${r.biz} | ${r.rel} |`)].join('\n');
+      copyTextSafe(md, 'Batch Markdown table copied!');
+    };
+    window.downloadBatchCsv = function() {
+      const valid = lastBatchRows.filter(r => r.valid);
+      if (!valid.length) return showToast('No valid batch dates.', 'warning');
+      const csv = ['date,day,calendar_days,business_days,relative', ...valid.map(r => `${r.iso},${r.day},${r.diffDays},${r.biz},"${r.rel}"`)].join('\n');
+      triggerDownload(`${safeBaseName()}-batch.csv`, csv, 'text/csv;charset=utf-8');
+    };
+
+    function updateYearProgress(d, spanDays) {
       const container = document.getElementById('progressContainer');
       const startOfYear = new Date(Date.UTC(d.getUTCFullYear(), 0, 1));
       const endOfYear = new Date(Date.UTC(d.getUTCFullYear() + 1, 0, 1));
-      const totalYearMs = endOfYear.getTime() - startOfYear.getTime();
-      const elapsedMs = d.getTime() - startOfYear.getTime();
-      const percent = Math.min(100, Math.max(0, Math.round((elapsedMs / totalYearMs) * 100)));
-
+      const percent = Math.min(100, Math.max(0, Math.round(((d.getTime() - startOfYear.getTime()) / (endOfYear.getTime() - startOfYear.getTime())) * 100)));
+      const spanPct = Math.min(100, Math.max(0, Math.round((spanDays / 365) * 100)));
       container.style.display = 'block';
       document.getElementById('progressPercent').textContent = `${percent}%`;
       document.getElementById('progressBar').style.width = `${percent}%`;
+      document.getElementById('spanPercent').textContent = `${spanPct}%`;
+      document.getElementById('spanBar').style.width = `${spanPct}%`;
     }
 
-    function runCurrentCalculation() {
+    window.runCurrentCalculation = function() {
       if (currentMode === 'diff') calculateDays();
-      else calculateAddSub();
+      else if (currentMode === 'addsub') calculateAddSub();
+      else { calculateDays(); calculateBatch(); }
+      scheduleSaveState();
       showToast('Calculated successfully!', 'success');
-    }
+    };
 
     function showToast(msg, type) {
       const toast = document.getElementById('statusToast');
+      if (toastTimer) clearTimeout(toastTimer);
       toast.textContent = msg;
       toast.className = type === 'success' ? 'toast-success' : 'toast-warning';
       toast.style.display = 'block';
-      setTimeout(() => { toast.style.display = 'none'; }, 2200);
+      toastTimer = setTimeout(() => { toast.style.display = 'none'; }, 2200);
     }
 
-    function copyFullResult() {
+    function copyTextSafe(text, successMsg) {
+      const done = () => showToast(successMsg, 'success');
+      const fallback = () => {
+        const ta = document.createElement('textarea');
+        ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.focus(); ta.select();
+        try { document.execCommand('copy'); done(); } catch (e) { showToast('Use Ctrl+C to copy.', 'warning'); }
+        document.body.removeChild(ta);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        Promise.race([navigator.clipboard.writeText(text), new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), 1500))]).then(done).catch(fallback);
+      } else fallback();
+    }
+
+    window.copyFullResult = function() {
       const headline = document.getElementById('totalDaysText').textContent;
       const breakdown = document.getElementById('calendarBreakdownText').textContent;
       const weeksDays = document.getElementById('weeksDaysText').textContent;
       const bDays = document.getElementById('businessDaysText').textContent;
+      const milestones = document.getElementById('milestonesText').textContent;
+      const text = `Calculation Summary:\n- Result: ${headline}\n- Span: ${breakdown}\n- Weeks/Days: ${weeksDays}\n- Business Days: ${bDays}\n- Milestones: ${milestones}\nCalculated via The AI Hub Tools (https://theaihub-tools.github.io/all-tools/day-calculator.html)`;
+      copyTextSafe(text, 'Summary copied to clipboard!');
+    };
 
-      const text = `Calculation Summary:\n- Result: ${headline}\n- Span: ${breakdown}\n- Weeks/Days: ${weeksDays}\n- Business Days: ${bDays}\nCalculated via The AI Hub Tools (https://theaihub-tools.github.io/all-tools/day-calculator.html)`;
+    window.copyShareLink = function() {
+      const st = captureState();
+      const url = new URL('https://theaihub-tools.github.io/all-tools/day-calculator.html');
+      url.searchParams.set('mode', st.mode); url.searchParams.set('start', st.start); url.searchParams.set('end', st.end);
+      url.searchParams.set('base', st.base); url.searchParams.set('op', st.op);
+      url.searchParams.set('y', String(st.years)); url.searchParams.set('m', String(st.months));
+      url.searchParams.set('w', String(st.weeks)); url.searchParams.set('d', String(st.days));
+      if (st.incEnd) url.searchParams.set('inc', '1');
+      if (st.bizOnly) url.searchParams.set('biz', '1');
+      copyTextSafe(url.toString(), 'Shareable link copied!');
+    };
 
-      if (navigator.clipboard && window.isSecureContext) {
-        navigator.clipboard.writeText(text).then(() => {
-          showToast('Summary copied to clipboard!', 'success');
-        });
-      } else {
-        const textArea = document.createElement("textarea");
-        textArea.value = text;
-        textArea.style.position = "fixed";
-        textArea.style.left = "-999999px";
-        document.body.appendChild(textArea);
-        textArea.focus();
-        textArea.select();
-        try {
-          document.execCommand('copy');
-          showToast('Summary copied to clipboard!', 'success');
-        } catch (err) {
-          showToast('Failed to copy', 'warning');
-        }
-        document.body.removeChild(textArea);
-      }
+    function safeBaseName() {
+      let clean = (document.getElementById('exportBaseInput').value || 'days-report').trim().replace(/[^a-zA-Z0-9._-]/g, '_') || 'days-report';
+      if (RESERVED_NAMES.has(clean.toUpperCase())) clean = `report_${clean}`;
+      return clean;
     }
 
-    function downloadCalendarEvent() {
+    function triggerDownload(filename, content, mime) {
+      const blob = new Blob([content], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = filename;
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 2500);
+      showToast(`Downloaded ${filename}`, 'success');
+    }
+
+    function computeFingerprint(str) {
+      let h = 2166136261 >>> 0;
+      for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; }
+      return h.toString(16).padStart(8, '0');
+    }
+
+    window.downloadReport = function(fmt) {
+      if (!lastSnapshot) calculateDays();
+      const base = safeBaseName();
+      if (fmt === 'json') {
+        const body = JSON.stringify({ version: BUILD_VERSION, exportedAt: new Date().toISOString(), snapshot: lastSnapshot, summary: lastSummaryText });
+        const payload = JSON.stringify({ version: BUILD_VERSION, exportedAt: new Date().toISOString(), checksum: computeFingerprint(body), snapshot: lastSnapshot, summary: lastSummaryText }, null, 2);
+        triggerDownload(`${base}.json`, payload, 'application/json;charset=utf-8');
+      } else if (fmt === 'csv') {
+        const keys = Object.keys(lastSnapshot);
+        triggerDownload(`${base}.csv`, `${keys.join(',')}\n${keys.map(k => `"${String(lastSnapshot[k]).replace(/"/g, '""')}"`).join(',')}\n`, 'text/csv;charset=utf-8');
+      } else {
+        triggerDownload(`${base}.md`, `# Days Calculator Report (v${BUILD_VERSION})\n\n${lastSummaryText}\n\n- Milestones: ${document.getElementById('milestonesText').textContent}\n`, 'text/markdown;charset=utf-8');
+      }
+    };
+
+    function escapeAndFoldIcs(prop, val) {
+      const escaped = String(val || '').replace(/[\x00-\x1F\x7F]/g, ' ').replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\r?\n/g, '\\n');
+      const full = `${prop}:${escaped}`;
+      const chunks = [];
+      for (let i = 0; i < full.length; i += 72) chunks.push(i === 0 ? full.slice(i, i + 72) : ` ${full.slice(i, i + 72)}`);
+      return chunks.join('\r\n');
+    }
+
+    window.downloadCalendarEvent = function() {
       if (!lastTargetDate) return;
-      const y = lastTargetDate.getUTCFullYear();
-      const m = String(lastTargetDate.getUTCMonth() + 1).padStart(2, '0');
-      const d = String(lastTargetDate.getUTCDate()).padStart(2, '0');
+      icsSeq++;
+      const y = lastTargetDate.getUTCFullYear(), m = String(lastTargetDate.getUTCMonth() + 1).padStart(2, '0'), d = String(lastTargetDate.getUTCDate()).padStart(2, '0');
       const dtStr = `${y}${m}${d}`;
+      const nextDay = new Date(Date.UTC(y, lastTargetDate.getUTCMonth(), lastTargetDate.getUTCDate() + 1));
+      const dtEndStr = `${nextDay.getUTCFullYear()}${String(nextDay.getUTCMonth() + 1).padStart(2, '0')}${String(nextDay.getUTCDate()).padStart(2, '0')}`;
+      const stamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d{3}Z$/, 'Z');
+      const summary = (document.getElementById('eventTitleInput').value || '').trim() || 'Deadline / Event Reminder';
+      const alarmBlock = document.getElementById('icsAlarmCheck').checked ? ['BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:Reminder','TRIGGER:-P1D','END:VALARM'] : [];
 
       const ics = [
-        'BEGIN:VCALENDAR',
-        'VERSION:2.0',
-        'PRODID:-//The AI Hub Tools//Day Calculator//EN',
+        'BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//The AI Hub Tools//Day Calculator v4//EN',
         'BEGIN:VEVENT',
-        `UID:${Date.now()}@theaihub-tools`,
-        `DTSTAMP:${dtStr}T000000Z`,
+        `UID:${Date.now()}-${icsSeq}@theaihub-tools`,
+        `DTSTAMP:${stamp}`,
         `DTSTART;VALUE=DATE:${dtStr}`,
-        `DTEND;VALUE=DATE:${dtStr}`,
-        'SUMMARY:Deadline / Event Reminder',
-        'DESCRIPTION:Scheduled with The AI Hub Tools Day Calculator.',
-        'END:VEVENT',
-        'END:VCALENDAR'
+        `DTEND;VALUE=DATE:${dtEndStr}`,
+        escapeAndFoldIcs('SUMMARY', summary),
+        escapeAndFoldIcs('DESCRIPTION', lastSummaryText || 'Scheduled with The AI Hub Tools Day Calculator.'),
+        ...alarmBlock,
+        'END:VEVENT','END:VCALENDAR'
       ].join('\r\n');
 
-      const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
-      const link = document.createElement('a');
-      link.href = URL.createObjectURL(blob);
-      link.download = `event-${dtStr}.ics`;
-      link.click();
-      showToast('Calendar (.ics) file downloaded!', 'success');
+      triggerDownload(`${safeBaseName()}-${dtStr}.ics`, ics, 'text/calendar;charset=utf-8');
+    };
+
+    window.toggleTheme = function() {
+      const isLight = document.body.classList.toggle('light-mode');
+      const btn = document.getElementById('themeToggleBtn');
+      btn.textContent = isLight ? '🌙 Dark' : '☀️ Light';
+      btn.setAttribute('aria-pressed', String(isLight));
+      safeStorageSet(THEME_KEY, isLight ? 'light' : 'dark');
+      const meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute('content', isLight ? '#f1f5f9' : '#0d1117');
+    };
+
+    const tabList = document.getElementById('modeTabs');
+    if (tabList) {
+      tabList.addEventListener('keydown', (e) => {
+        if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+        const order = ['diff', 'addsub', 'batch'];
+        const next = order[(order.indexOf(currentMode) + (e.key === 'ArrowRight' ? 1 : -1) + order.length) % order.length];
+        e.preventDefault();
+        switchMode(next);
+        document.getElementById(next === 'diff' ? 'tabDiff' : (next === 'addsub' ? 'tabAddSub' : 'tabBatch')).focus();
+      });
     }
 
-    window.onload = initDefaults;
-  </script> 
-    <!-- Related Calculator & Utility Tools Section -->
-  <div class="container" style="margin-top: 30px; margin-bottom: 30px;">
-    <div style="background: #ffffff; border: 1px solid #cbd5e1; border-radius: 12px; padding: 22px;">
-      <h3 style="font-size: 16px; font-weight: 700; margin-bottom: 14px; color: #0f172a;">
-        🔢 सम्बंधित Calculator & Utility Tools (Related Tools):
-      </h3>
-      <div style="display: flex; flex-wrap: wrap; gap: 10px;">
-        <a href="age-calculator.html" style="padding: 8px 14px; background: rgba(147, 51, 234, 0.08); color: #9333ea; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600;">🎂 Age Calculator</a>
-        <a href="word-counter.html" style="padding: 8px 14px; background: rgba(147, 51, 234, 0.08); color: #9333ea; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600;">📊 Word Counter</a>
-        <a href="case-word-counter.html" style="padding: 8px 14px; background: rgba(147, 51, 234, 0.08); color: #9333ea; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600;">🔤 Case Word Counter</a>
-        <a href="unit-converter.html" style="padding: 8px 14px; background: rgba(147, 51, 234, 0.08); color: #9333ea; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600;">⚖️ Unit Converter</a>
-        <a href="index.html" style="padding: 8px 14px; background: #9333ea; color: #ffffff; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600;">← All Tools</a>
-      </div>
-    </div>
-  </div>
-  <script src="translator.js"></script>
-<script src="share-buttons.js"></script>
-<script src="schema.js"></script>
-<script src="https://theaihub-tools.github.io/all-tools/tool-embed.js" defer></script>
-<script src="https://theaihub-tools.github.io/all-tools/coffee.js" defer></script>
-<script src="https://theaihub-tools.github.io/all-tools/trust-badge.js" defer></script>
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') { const toast = document.getElementById('statusToast'); if (toast) toast.style.display = 'none'; }
+      else if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') { e.preventDefault(); runCurrentCalculation(); }
+      else if (e.altKey && (e.key || '').toLowerCase() === 's') { e.preventDefault(); swapDates(); }
+    });
 
+    window.addEventListener('storage', (e) => {
+      if (e.key !== STATE_KEY || !e.newValue) return;
+      try { applyState(JSON.parse(e.newValue)); } catch (err) {}
+    });
+
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) updateLiveCountdown(); });
+
+    (function boot() {
+      const savedTheme = safeStorageGet(THEME_KEY);
+      const prefersLight = !savedTheme && window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+      if (savedTheme === 'light' || prefersLight) {
+        document.body.classList.add('light-mode');
+        const btn = document.getElementById('themeToggleBtn');
+        btn.textContent = '🌙 Dark'; btn.setAttribute('aria-pressed', 'true');
+        const meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute('content', '#f1f5f9');
+      }
+      const saved = loadSavedStateWithMigration();
+      if (saved) applyState(saved);
+      const paramMode = applyUrlParamsIfPresent();
+      if (!document.getElementById('startDate').value || !document.getElementById('endDate').value || !document.getElementById('baseDate').value) {
+        initDefaults();
+      } else {
+        updateDayNames();
+        switchMode(paramMode || currentMode, false);
+        calculateBatch();
+      }
+      pushUndoSnapshot();
+      tickerTimer = setInterval(() => { if (!document.hidden) updateLiveCountdown(); }, 60000);
+    })();
+
+    Object.defineProperty(window, '__PANCHAL_DAY_CALC__', {
+      value: Object.freeze({
+        version: BUILD_VERSION,
+        getMode: () => currentMode,
+        getTargetDate: () => lastTargetDate ? formatISODate(lastTargetDate) : null,
+        getSummary: () => lastSummaryText,
+        getCalculatedAt: () => lastCalculatedAt,
+        getSnapshot: () => lastSnapshot ? { ...lastSnapshot } : null,
+        verifyMath: () => {
+          const a = parseISODate('2024-02-01'), b = parseISODate('2024-03-01');
+          return Math.round((b.getTime() - a.getTime()) / ONE_DAY_MS) === 29;
+        }
+      }),
+      configurable: false,
+      writable: false
+    });
+  })();
+  </script>
+
+  <script src="translator.js" referrerpolicy="no-referrer-when-downgrade"></script>
+  <script src="share-buttons.js" referrerpolicy="no-referrer-when-downgrade"></script>
+  <script src="schema.js" referrerpolicy="no-referrer-when-downgrade"></script>
+  <script src="https://theaihub-tools.github.io/all-tools/tool-embed.js" defer referrerpolicy="no-referrer-when-downgrade"></script>
+  <script src="https://theaihub-tools.github.io/all-tools/coffee.js" defer referrerpolicy="no-referrer-when-downgrade"></script>
+  <script src="https://theaihub-tools.github.io/all-tools/trust-badge.js" defer referrerpolicy="no-referrer-when-downgrade"></script>
 </body>
 </html>
