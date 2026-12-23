@@ -96,12 +96,78 @@
       min-height: 100dvh;
       margin: 0;
       padding: 18px 12px;
+      top: 0 !important;
+      position: static !important;
       -webkit-font-smoothing: antialiased;
     }
 
     .container {
       max-width: 1060px;
       width: 100%;
+    }
+
+    /* Top Header & Language Switcher */
+    .pt-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 16px;
+      margin-bottom: 16px;
+    }
+
+    .pt-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--bright);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 15px;
+    }
+
+    .pt-brand span {
+      color: var(--accent);
+    }
+
+    .pt-lang-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pt-lang-label {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    #site-lang-picker {
+      background: var(--bg-surface) !important;
+      border: 1px solid var(--border) !important;
+      color: var(--bright) !important;
+      padding: 7px 12px !important;
+      border-radius: 8px !important;
+      font-size: 12.5px !important;
+      font-weight: 600 !important;
+      cursor: pointer;
+      min-width: 195px;
+      box-shadow: none !important;
+    }
+
+    /* Hide duplicate translator.js wrapper and Google Translate banner */
+    .pt-extra-translator-wrap,
+    .goog-te-banner-frame,
+    .goog-te-menu-frame,
+    .skiptranslate:not(#site-lang-picker),
+    body > .skiptranslate,
+    #google_translate_element {
+      display: none !important;
     }
 
     .error-banner {
@@ -581,7 +647,7 @@
     .matrix-large { color: var(--warn); font-weight: 700; }
     .matrix-fail { color: #f85149; }
 
-    .section, .related-box { padding: 20px; line-height: 1.65; }
+    .section, .related-box, footer { padding: 20px; line-height: 1.65; }
 
     .section h2 {
       color: var(--accent);
@@ -663,6 +729,45 @@
 </head>
 <body>
   <div class="container">
+    <header class="pt-topbar" aria-label="Site header">
+      <a class="pt-brand" href="https://panchaltools.com/all-tools/index.html" rel="noopener noreferrer">
+        Panchal<span>Tools</span>
+      </a>
+      <div class="pt-lang-wrap" id="pt-lang-slot">
+        <label class="pt-lang-label" for="site-lang-picker">🌐 Language</label>
+        <select id="site-lang-picker" class="notranslate" aria-label="Select site language">
+          <option value="en">English (US/UK)</option>
+          <optgroup label="भारतीय भाषाएँ (Indian Languages)">
+            <option value="hi">हिन्दी (Hindi)</option>
+            <option value="bn">বাংলা (Bengali)</option>
+            <option value="mr">मराठी (Marathi)</option>
+            <option value="te">తెలుగు (Telugu)</option>
+            <option value="ta">தமிழ் (Tamil)</option>
+            <option value="gu">ગુજરાતી (Gujarati)</option>
+            <option value="ur">اردو (Urdu)</option>
+            <option value="pa">ਪੰਜਾਬੀ (Punjabi)</option>
+            <option value="kn">ಕನ್ನಡ (Kannada)</option>
+            <option value="ml">മലയാളം (Malayalam)</option>
+            <option value="or">ଓଡ଼ିଆ (Odia)</option>
+            <option value="ne">नेपाली (Nepali)</option>
+          </optgroup>
+          <optgroup label="वैश्विक भाषाएँ (Global Languages)">
+            <option value="es">Español (Spanish)</option>
+            <option value="ar">العربية (Arabic)</option>
+            <option value="pt">Português (Portuguese)</option>
+            <option value="ru">Русский (Russian)</option>
+            <option value="fr">Français (French)</option>
+            <option value="de">Deutsch (German)</option>
+            <option value="zh-CN">中文 (Simplified Chinese)</option>
+            <option value="ja">日本語 (Japanese)</option>
+            <option value="id">Bahasa Indonesia</option>
+            <option value="ko">한국어 (Korean)</option>
+            <option value="vi">Tiếng Việt (Vietnamese)</option>
+          </optgroup>
+        </select>
+      </div>
+    </header>
+
     <div id="errorBanner" class="error-banner" role="alert">
       <span id="errorBannerText">Something went wrong in the browser.</span>
       <button type="button" id="errorReloadBtn" class="ghost-btn">Reload</button>
@@ -684,7 +789,7 @@
         <input type="color" id="colorPicker" value="#58a6ff" aria-label="Pick base color" />
         <div class="hex-wrap">
           <span>#</span>
-          <input type="text" id="hexInput" value="58A6FF" maxlength="7" placeholder="58A6FF" aria-label="Hex color input" />
+          <input type="text" id="hexInput" value="58A6FF" maxlength="7" placeholder="58A6FF" aria-label="Hex color input" class="notranslate" />
         </div>
         <button type="button" id="eyeDropperBtn" class="util-btn">🎨 Pick Color</button>
       </div>
@@ -692,7 +797,7 @@
         Firefox/Safari fallback: screen eyedropper automatically uses the built-in color picker &amp; HEX/RGB/HSL input.
       </p>
 
-      <div class="code-badges">
+      <div class="code-badges notranslate">
         <button type="button" class="badge" id="hexValue" title="Click to copy HEX">#58A6FF</button>
         <button type="button" class="badge" id="rgbValue" title="Click to copy RGB">rgb(88, 166, 255)</button>
         <button type="button" class="badge" id="hslValue" title="Click to copy HSL">hsl(212, 100%, 67%)</button>
@@ -714,11 +819,11 @@
         <div class="contrast-row">
           <div class="contrast-card" style="color: #000000; background-color: #58a6ff;">
             <span class="sample-mirror" title="Readable Sample Text">Readable Sample Text</span>
-            <span class="score-badge" id="blackScore" title="WCAG 2.1 & APCA contrast vs black">8.2:1 • AAA</span>
+            <span class="score-badge notranslate" id="blackScore" title="WCAG 2.1 & APCA contrast vs black">8.2:1 • AAA</span>
           </div>
           <div class="contrast-card" style="color: #ffffff; background-color: #58a6ff;">
             <span class="sample-mirror" title="Readable Sample Text">Readable Sample Text</span>
-            <span class="score-badge" id="whiteScore" title="WCAG 2.1 & APCA contrast vs white">2.6:1 • Fail</span>
+            <span class="score-badge notranslate" id="whiteScore" title="WCAG 2.1 & APCA contrast vs white">2.6:1 • Fail</span>
           </div>
         </div>
       </div>
@@ -822,7 +927,7 @@
 
       <div class="sub-panel">
         <h3>♿ Live Swatch-to-Swatch WCAG 2.1 Contrast Matrix (All Colors)</h3>
-        <div class="matrix-wrap" id="contrastMatrix"></div>
+        <div class="matrix-wrap notranslate" id="contrastMatrix"></div>
       </div>
     </main>
 
@@ -1121,7 +1226,6 @@
         };
       }
 
-      // sRGB-linearized CVD simulation matrices (better perceptual accuracy)
       function simulateVision(hex, mode) {
         if (!mode || mode === "normal") return hex;
         const { r, g, b } = hexToRgb(hex);
@@ -1153,7 +1257,6 @@
         return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
       }
 
-      // Approximate APCA Lc estimate for quick perceptual reference
       function approxApca(fgHex, bgHex) {
         const yTxt = luminance(hexToRgb(fgHex));
         const yBg = luminance(hexToRgb(bgHex));
@@ -1544,7 +1647,7 @@
           nameEl.textContent = colorName(hsl);
 
           const hexEl = document.createElement("span");
-          hexEl.className = "hex-tag";
+          hexEl.className = "hex-tag notranslate";
           hexEl.style.background = bg;
           hexEl.style.color = fg;
           hexEl.textContent = item.hex;
@@ -2146,6 +2249,113 @@
         renderPalette();
         updateHistoryButtons();
       })();
+    })();
+  </script>
+
+  <!-- Sync translator.js picker into top header & apply googtrans site-wide -->
+  <script>
+    (() => {
+      "use strict";
+      const ALLOWED = ["en","hi","bn","mr","te","ta","gu","ur","pa","kn","ml","or","ne","es","ar","pt","ru","fr","de","zh-CN","ja","id","ko","vi"];
+      const slot = document.getElementById("pt-lang-slot");
+      const headerPicker = document.getElementById("site-lang-picker");
+
+      function getCookie(name) {
+        const m = document.cookie.match(new RegExp("(^|;) ?" + name + "=([^;]*)(;|$)"));
+        return m ? decodeURIComponent(m[2]) : null;
+      }
+
+      function clearGoogTransCookies() {
+        const host = window.location.hostname;
+        const domains = ["", host];
+        if (host && host.includes(".")) {
+          const root = host.replace(/^www\./, "");
+          domains.push(root, "." + root);
+        }
+        domains.forEach((d) => {
+          const domPart = d ? `; domain=${d}` : "";
+          document.cookie = `googtrans=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/${domPart}`;
+        });
+      }
+
+      function setGoogTransCookie(lang) {
+        clearGoogTransCookies();
+        if (!lang || lang === "en") return;
+        const val = `/en/${lang}`;
+        const host = window.location.hostname;
+        document.cookie = `googtrans=${val}; path=/; max-age=31536000`;
+        if (host && host.includes(".")) {
+          const root = host.replace(/^www\./, "");
+          document.cookie = `googtrans=${val}; path=/; domain=.${root}; max-age=31536000`;
+        }
+      }
+
+      function applyLanguage(lang) {
+        if (!ALLOWED.includes(lang)) return;
+        document.documentElement.setAttribute("lang", lang);
+        document.documentElement.setAttribute("dir", lang === "ar" || lang === "ur" ? "rtl" : "ltr");
+        setGoogTransCookie(lang);
+
+        const gtCombo = document.querySelector("select.goog-te-combo");
+        if (gtCombo) {
+          gtCombo.value = lang === "en" ? "en" : lang;
+          gtCombo.dispatchEvent(new Event("change"));
+          setTimeout(() => {
+            if (lang === "en" && document.body.classList.contains("translated-ltr")) {
+              window.location.reload();
+            }
+          }, 250);
+          return;
+        }
+        window.location.reload();
+      }
+
+      function cleanupDuplicatePickers() {
+        if (!slot || !headerPicker) return;
+        const all = Array.from(document.querySelectorAll("#site-lang-picker"));
+        all.forEach((el) => {
+          if (el === headerPicker) return;
+          const wrap = el.closest("div");
+          if (wrap && wrap !== slot && !wrap.contains(headerPicker)) {
+            wrap.classList.add("pt-extra-translator-wrap");
+            wrap.remove();
+          } else {
+            el.remove();
+          }
+        });
+      }
+
+      function syncSelectedLang() {
+        if (!headerPicker) return;
+        const cookieVal = getCookie("googtrans");
+        let active = "en";
+        if (cookieVal) {
+          const parts = cookieVal.split("/");
+          const last = parts[parts.length - 1];
+          if (ALLOWED.includes(last)) active = last;
+        }
+        headerPicker.value = active;
+        document.documentElement.setAttribute("dir", active === "ar" || active === "ur" ? "rtl" : "ltr");
+      }
+
+      if (headerPicker) {
+        headerPicker.addEventListener("change", (e) => applyLanguage(e.target.value));
+      }
+
+      const obs = new MutationObserver(() => {
+        cleanupDuplicatePickers();
+      });
+      obs.observe(document.body, { childList: true, subtree: true });
+
+      window.addEventListener("DOMContentLoaded", () => {
+        cleanupDuplicatePickers();
+        syncSelectedLang();
+      });
+      window.addEventListener("load", () => {
+        cleanupDuplicatePickers();
+        syncSelectedLang();
+        setTimeout(() => obs.disconnect(), 8000);
+      });
     })();
   </script>
 
