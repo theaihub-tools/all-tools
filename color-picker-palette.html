@@ -160,8 +160,8 @@
       box-shadow: none !important;
     }
 
-    /* Hide duplicate translator.js wrapper and Google Translate banner */
-    .pt-extra-translator-wrap,
+    /* translator.js का बाहरी wrapper छुपाएँ, हेडर वाला #site-lang-picker दिखता रहे */
+    body > div:has(#site-lang-picker),
     .goog-te-banner-frame,
     .goog-te-menu-frame,
     .skiptranslate:not(#site-lang-picker),
@@ -2249,113 +2249,6 @@
         renderPalette();
         updateHistoryButtons();
       })();
-    })();
-  </script>
-
-  <!-- Sync translator.js picker into top header & apply googtrans site-wide -->
-  <script>
-    (() => {
-      "use strict";
-      const ALLOWED = ["en","hi","bn","mr","te","ta","gu","ur","pa","kn","ml","or","ne","es","ar","pt","ru","fr","de","zh-CN","ja","id","ko","vi"];
-      const slot = document.getElementById("pt-lang-slot");
-      const headerPicker = document.getElementById("site-lang-picker");
-
-      function getCookie(name) {
-        const m = document.cookie.match(new RegExp("(^|;) ?" + name + "=([^;]*)(;|$)"));
-        return m ? decodeURIComponent(m[2]) : null;
-      }
-
-      function clearGoogTransCookies() {
-        const host = window.location.hostname;
-        const domains = ["", host];
-        if (host && host.includes(".")) {
-          const root = host.replace(/^www\./, "");
-          domains.push(root, "." + root);
-        }
-        domains.forEach((d) => {
-          const domPart = d ? `; domain=${d}` : "";
-          document.cookie = `googtrans=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/${domPart}`;
-        });
-      }
-
-      function setGoogTransCookie(lang) {
-        clearGoogTransCookies();
-        if (!lang || lang === "en") return;
-        const val = `/en/${lang}`;
-        const host = window.location.hostname;
-        document.cookie = `googtrans=${val}; path=/; max-age=31536000`;
-        if (host && host.includes(".")) {
-          const root = host.replace(/^www\./, "");
-          document.cookie = `googtrans=${val}; path=/; domain=.${root}; max-age=31536000`;
-        }
-      }
-
-      function applyLanguage(lang) {
-        if (!ALLOWED.includes(lang)) return;
-        document.documentElement.setAttribute("lang", lang);
-        document.documentElement.setAttribute("dir", lang === "ar" || lang === "ur" ? "rtl" : "ltr");
-        setGoogTransCookie(lang);
-
-        const gtCombo = document.querySelector("select.goog-te-combo");
-        if (gtCombo) {
-          gtCombo.value = lang === "en" ? "en" : lang;
-          gtCombo.dispatchEvent(new Event("change"));
-          setTimeout(() => {
-            if (lang === "en" && document.body.classList.contains("translated-ltr")) {
-              window.location.reload();
-            }
-          }, 250);
-          return;
-        }
-        window.location.reload();
-      }
-
-      function cleanupDuplicatePickers() {
-        if (!slot || !headerPicker) return;
-        const all = Array.from(document.querySelectorAll("#site-lang-picker"));
-        all.forEach((el) => {
-          if (el === headerPicker) return;
-          const wrap = el.closest("div");
-          if (wrap && wrap !== slot && !wrap.contains(headerPicker)) {
-            wrap.classList.add("pt-extra-translator-wrap");
-            wrap.remove();
-          } else {
-            el.remove();
-          }
-        });
-      }
-
-      function syncSelectedLang() {
-        if (!headerPicker) return;
-        const cookieVal = getCookie("googtrans");
-        let active = "en";
-        if (cookieVal) {
-          const parts = cookieVal.split("/");
-          const last = parts[parts.length - 1];
-          if (ALLOWED.includes(last)) active = last;
-        }
-        headerPicker.value = active;
-        document.documentElement.setAttribute("dir", active === "ar" || active === "ur" ? "rtl" : "ltr");
-      }
-
-      if (headerPicker) {
-        headerPicker.addEventListener("change", (e) => applyLanguage(e.target.value));
-      }
-
-      const obs = new MutationObserver(() => {
-        cleanupDuplicatePickers();
-      });
-      obs.observe(document.body, { childList: true, subtree: true });
-
-      window.addEventListener("DOMContentLoaded", () => {
-        cleanupDuplicatePickers();
-        syncSelectedLang();
-      });
-      window.addEventListener("load", () => {
-        cleanupDuplicatePickers();
-        syncSelectedLang();
-        setTimeout(() => obs.disconnect(), 8000);
-      });
     })();
   </script>
 
