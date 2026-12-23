@@ -21,7 +21,7 @@
 
   <!-- Primary SEO Meta Tags -->
   <title>Online Text Diff Checker Pro - Compare Files, Code &amp; Text | Panchal Tools</title>
-  <meta name="description" content="Free online text and code comparison tool. Git Unified Patch export, side-by-side split view, synchronized scrolling, shareable links, and 100% client-side privacy.">
+  <meta name="description" content="Free online text and code comparison tool. Git Unified Patch export, GitHub-style side-by-side split view, live synchronized scrolling, shareable links, and 100% data privacy.">
   <meta name="keywords" content="diff checker pro, text comparison online, code diff tool, git patch generator, github style diff, compare two files online, line by line diff, free text compare tool, panchal tools">
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
   <meta name="author" content="Panchal Tools">
@@ -31,7 +31,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Panchal Tools">
   <meta property="og:title" content="Online Text Diff Checker Pro - Compare Text &amp; Code Side-by-Side">
-  <meta property="og:description" content="GitHub style side-by-side &amp; inline text comparison with Git Patch Export, Syntax Highlighting, and URL sharing. Fast, accurate, and completely free.">
+  <meta property="og:description" content="GitHub-style side-by-side &amp; inline text comparison with Git Patch Export, Syntax Highlighting, and URL sharing. Fast, accurate, and completely free.">
   <meta property="og:url" content="https://panchaltools.com/all-tools/diff-checker.html">
   <meta property="og:image" content="https://panchaltools.com/all-tools/diff-checker-banner.jpg">
   <meta property="og:image:width" content="1200">
@@ -108,7 +108,7 @@
         "@type": "HowTo",
         "@id": "https://panchaltools.com/all-tools/diff-checker.html#howto",
         "name": "How to Compare Texts or Files Online?",
-        "description": "Step-by-step guide to finding differences between two documents using Text Diff Checker Pro.",
+        "description": "Step-by-step process to find differences between two documents using Text Diff Checker Pro.",
         "step": [
           {
             "@type": "HowToStep",
@@ -142,18 +142,18 @@
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "Is my data secure?",
+            "name": "Is my confidential data or code secure?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. This tool runs client-side in your browser, so no text or file is uploaded to an external server."
+              "text": "Yes. This tool runs completely client-side in your browser. No data is sent to an external server, and all computations happen locally in your browser runtime."
             }
           },
           {
             "@type": "Question",
-            "name": "What is a Git Patch file?",
+            "name": "What is a Git Patch (.patch) file?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "A Git patch is a unified diff file recording changes so developers can apply them directly via Git."
+              "text": "A Git patch is a unified diff file that records changes in source code so developers can apply them directly via the Git command line."
             }
           },
           {
@@ -161,7 +161,7 @@
             "name": "Are there keyboard shortcuts?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. Press Ctrl + Enter to compare, J and K to jump between changes, and Ctrl + Shift + S to swap inputs."
+              "text": "Yes. Press Ctrl + Enter to compare immediately, J and K to jump between changes, and Ctrl + Shift + S to swap texts."
             }
           }
         ]
@@ -197,11 +197,11 @@
     [data-theme="dark"] {
       --primary: #3b82f6;
       --primary-dark: #60a5fa;
-      --bg: #0d1117;
-      --surface: #161b22;
-      --border: #30363d;
-      --text: #f0f6fc;
-      --muted: #8b949e;
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
       --del-bg: #450a0a;
       --del-text: #fca5a5;
       --del-word-bg: #7f1d1d;
@@ -240,7 +240,6 @@
       color: var(--text);
       line-height: 1.65;
       padding: 0;
-      overflow-x: hidden;
     }
 
     body.lock-scroll {
@@ -279,7 +278,6 @@
       display: flex;
       align-items: center;
       gap: 8px;
-      white-space: nowrap;
     }
 
     .nav-links {
@@ -303,20 +301,8 @@
     .nav-actions {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
       flex-wrap: wrap;
-    }
-
-    #site-lang-picker, .lang-select {
-      height: 36px;
-      padding: 0 10px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
     }
 
     .icon-btn {
@@ -331,7 +317,6 @@
       justify-content: center;
       cursor: pointer;
       font-size: 14px;
-      flex-shrink: 0;
     }
 
     .icon-btn:hover {
@@ -341,6 +326,9 @@
     .mobile-menu-btn { display: none; }
 
     @media (max-width: 868px) {
+      .nav-wrapper { flex-wrap: wrap; gap: 8px; }
+      .nav-actions { flex-wrap: wrap; gap: 6px; }
+      #site-lang-picker { max-width: 155px; }
       .mobile-menu-btn { display: flex; }
       .nav-links {
         display: none;
@@ -359,34 +347,26 @@
 
     section.hero {
       text-align: center;
-      margin: 22px 0 18px 0;
+      margin: 25px 0 20px 0;
     }
 
     section.hero h1 {
-      font-size: clamp(22px, 4vw, 30px);
+      font-size: 30px;
       font-weight: 800;
       margin-bottom: 8px;
-      overflow-wrap: anywhere;
     }
 
-    section.hero p {
-      color: var(--muted);
-      font-size: 14.5px;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      align-items: center;
-      gap: 6px;
-    }
+    section.hero p { color: var(--muted); font-size: 15px; }
 
     .shortcut-badge {
       display: inline-block;
       font-size: 11px;
       background: rgba(37, 99, 235, 0.08);
       border: 1px solid var(--border);
-      padding: 2px 8px;
+      padding: 2px 7px;
       border-radius: 4px;
       color: var(--muted);
+      margin-left: 6px;
     }
 
     .god-pill {
@@ -400,7 +380,7 @@
       background: linear-gradient(135deg, rgba(37, 99, 235, 0.16), rgba(16, 185, 129, 0.16));
       color: var(--primary);
       border: 1px solid rgba(37, 99, 235, 0.35);
-      vertical-align: middle;
+      margin-left: 6px;
     }
 
     .app-card {
@@ -408,7 +388,7 @@
       border: 1px solid var(--border);
       border-radius: var(--radius);
       box-shadow: 0 4px 25px rgba(0, 0, 0, 0.04);
-      padding: 20px;
+      padding: 24px;
       margin-bottom: 35px;
     }
 
@@ -439,9 +419,7 @@
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 8px;
-      min-width: 0;
-      max-width: 100%;
+      gap: 9px;
     }
 
     .control-label { font-size: 13px; font-weight: 600; color: var(--muted); }
@@ -454,8 +432,6 @@
       font-size: 13px;
       color: var(--text);
       outline: none;
-      min-width: 0;
-      max-width: 100%;
     }
 
     .checkbox-label {
@@ -466,7 +442,6 @@
       color: var(--muted);
       cursor: pointer;
       user-select: none;
-      white-space: nowrap;
     }
 
     .input-grid {
@@ -812,7 +787,32 @@
       </ul>
 
       <div class="nav-actions">
-        <select id="site-lang-picker" class="lang-select" aria-label="Language Selector"></select>
+        <select id="site-lang-picker" class="select-input" aria-label="Language Selector" style="height:36px;padding:0 10px;border-radius:8px;font-size:12px;font-weight:600;max-width:175px;">
+          <option value="en">English (US/UK)</option>
+          <optgroup label="Indian Languages">
+            <option value="hi">Hindi</option>
+            <option value="bn">Bengali</option>
+            <option value="mr">Marathi</option>
+            <option value="te">Telugu</option>
+            <option value="ta">Tamil</option>
+            <option value="gu">Gujarati</option>
+            <option value="ur">Urdu</option>
+            <option value="pa">Punjabi</option>
+            <option value="kn">Kannada</option>
+            <option value="ml">Malayalam</option>
+            <option value="or">Odia</option>
+          </optgroup>
+          <optgroup label="Other Languages">
+            <option value="es">Spanish</option>
+            <option value="fr">French</option>
+            <option value="de">German</option>
+            <option value="ru">Russian</option>
+            <option value="ja">Japanese</option>
+            <option value="ko">Korean</option>
+            <option value="ar">Arabic</option>
+            <option value="zh-CN">Chinese (Simplified)</option>
+          </optgroup>
+        </select>
         <button type="button" class="icon-btn" onclick="toggleDarkMode()" title="Toggle dark/light mode" aria-label="Toggle Dark Mode"><i class="fa-solid fa-moon" id="themeIcon"></i></button>
         <button type="button" class="icon-btn" onclick="toggleFullscreen()" title="Toggle fullscreen mode" aria-label="Toggle Fullscreen"><i class="fa-solid fa-expand" id="fullIcon"></i></button>
         <button type="button" class="icon-btn mobile-menu-btn" onclick="toggleMobileNav()" title="Menu" aria-label="Toggle Menu"><i class="fa-solid fa-bars"></i></button>
@@ -825,7 +825,7 @@
     <section class="hero">
       <h1>Ultimate Text Diff Checker Pro <span class="god-pill"><i class="fa-solid fa-shield-halved"></i> GOD MODE v6.1</span></h1>
       <p>
-        Compare two files, articles, or code snippets side by side
+        Compare differences between two files, articles, or code snippets word by word
         <span class="shortcut-badge">Ctrl + Enter to Compare</span>
         <span class="shortcut-badge" id="engineBadge">Zero-Trust Worker v6.1</span>
         <span class="shortcut-badge" id="netBadge">Online</span>
@@ -1006,7 +1006,7 @@
 
       <div class="output-section">
         <div class="output-header">
-          <span class="pane-title"><i class="fa-solid fa-chart-simple"></i> Diff Output:</span>
+          <span class="pane-title"><i class="fa-solid fa-chart-simple"></i> Comparison Results:</span>
 
           <div class="diff-nav-controls" id="diffNavControls" style="display: none;">
             <input type="search" id="diffSearch" class="search-input" aria-label="Search inside diff output" placeholder="Search in diff..." oninput="applyDiffSearch()">
@@ -1017,7 +1017,7 @@
 
           <div class="export-btns" id="exportControls" style="display: none;">
             <button type="button" class="btn-mini" onclick="copyResult()" title="Copy result"><i class="fa-regular fa-copy"></i> Copy</button>
-            <button type="button" class="btn-mini" onclick="downloadGitPatch()" title="Download Git Patch (.patch)"><i class="fa-brands fa-git-alt"></i> .PATCH</button>
+            <button type="button" class="btn-mini" onclick="downloadGitPatch()" title="Download Git Patch File (.patch)"><i class="fa-brands fa-git-alt"></i> .PATCH</button>
             <button type="button" class="btn-mini" onclick="downloadTxtReport()" title="Download text report"><i class="fa-regular fa-file-lines"></i> .TXT</button>
             <button type="button" class="btn-mini" onclick="downloadMarkdownReport()" title="Download Markdown report"><i class="fa-brands fa-markdown"></i> .MD</button>
             <button type="button" class="btn-mini" onclick="downloadJsonReport()" title="Download JSON report"><i class="fa-solid fa-brackets-curly"></i> .JSON</button>
@@ -1043,7 +1043,7 @@
     </main>
 
     <article class="seo-section">
-      <section>
+      <section class="lang-block-en" style="border-bottom: 2px dashed var(--border); padding-bottom: 30px; margin-bottom: 30px;">
         <h2>Online Text Diff Checker &amp; Code Comparison Tool</h2>
         <p>
           <strong>Panchal Tools Online Diff Checker Pro</strong> is a client-side web utility engineered to find differences between two text documents, code scripts, articles, or datasets.
@@ -1056,8 +1056,13 @@
           <li><strong>Keyboard Shortcut Engine:</strong> Run diffs with <code>Ctrl + Enter</code>, jump between changes with <code>J</code> / <code>K</code>, and swap text with <code>Ctrl + Shift + S</code>.</li>
           <li><strong>Zero Server Uploads (100% Client-Side Privacy):</strong> All processing runs locally inside your browser.</li>
         </ul>
+      </section>
 
-        <h3 style="margin-top: 24px;">Frequently Asked Questions (FAQs)</h3>
+      <section class="lang-block-hi">
+        <h2>Usage &amp; Frequently Asked Questions (FAQs)</h2>
+        <p>
+          <strong>Text Diff Checker Pro</strong> is a client-side online utility for comparing two documents, articles, code files, or datasets.
+        </p>
 
         <div class="faq-item open">
           <div class="faq-q" role="button" tabindex="0" aria-expanded="true" onclick="toggleFaq(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleFaq(this);}">
@@ -1065,17 +1070,17 @@
             <i class="fa-solid fa-chevron-down"></i>
           </div>
           <div class="faq-a">
-            It compares two inputs and highlights removed, added, and moved lines or tokens in distinct colors.
+            This tool compares both inputs and highlights removed, added, and moved segments in distinct colors.
           </div>
         </div>
 
         <div class="faq-item">
           <div class="faq-q" role="button" tabindex="0" aria-expanded="false" onclick="toggleFaq(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleFaq(this);}">
-            <span>Is my sensitive data safe?</span>
+            <span>Is my sensitive code or data safe?</span>
             <i class="fa-solid fa-chevron-down"></i>
           </div>
           <div class="faq-a">
-            Yes. Everything executes locally inside your browser with zero server uploads.
+            Yes. This tool runs client-side in your browser and your data is never uploaded to an external server.
           </div>
         </div>
 
@@ -1085,7 +1090,7 @@
             <i class="fa-solid fa-chevron-down"></i>
           </div>
           <div class="faq-a">
-            A unified diff summary of changes that can be reviewed or applied in Git workflows.
+            A Git patch is a unified summary of changes in code that can be applied directly in Git workflows.
           </div>
         </div>
       </section>
@@ -1097,7 +1102,7 @@
     <div class="footer-grid">
       <div class="footer-col">
         <h4>Panchal Tools</h4>
-        <p>Fast, free, and privacy-first browser utilities engineered for zero server uploads.</p>
+        <p>A collection of fast, free, and secure online web utilities running directly in your browser.</p>
       </div>
 
       <div class="footer-col">
@@ -1304,7 +1309,7 @@
 
     function pasteFromClipboard(targetId) {
       if (!navigator.clipboard || !navigator.clipboard.readText) {
-        showNotice("Direct paste is blocked by browser. Use Ctrl+V.", true);
+        showNotice("Direct paste is not permitted by the browser. Use Ctrl+V.", true);
         return;
       }
       navigator.clipboard.readText().then(function(txt) {
@@ -1314,10 +1319,10 @@
         el.value = txt;
         handleInputChange();
         if (detectSecretWarning(txt)) {
-          showNotice("Warning: Possible secret or token detected in pasted text.", true);
+          showNotice("Warning: A secret or token was detected in the pasted text.", true);
         }
       }).catch(function() {
-        showNotice("Clipboard read permission denied.", true);
+        showNotice("Clipboard read permission was denied.", true);
       });
     }
 
@@ -1438,7 +1443,7 @@
     function readTextFileSafe(file, onDone) {
       if (!file) return;
       if (file.size > SECURITY_CONFIG.MAX_FILE_BYTES) {
-        showNotice("File exceeds 15MB limit. Choose a smaller file.", true);
+        showNotice("File exceeds 15MB. Please choose a smaller file.", true);
         return;
       }
       const reader = new FileReader();
@@ -1548,7 +1553,7 @@
 
     function runDiff() {
       if (typeof Diff === "undefined") {
-        showNotice("Diff engine failed to load. Refresh the page and try again.", true);
+        showNotice("Diff engine library failed to load. Please refresh the page.", true);
         return;
       }
 
@@ -1594,7 +1599,7 @@
 
       const hasSecrets = detectSecretWarning(orig) || detectSecretWarning(mod);
       if (hasSecrets) {
-        showNotice("Security warning: API key, JWT, DB URI, or secret detected.", true);
+        showNotice("Security warning: API key, JWT, DB URI, or secret detected!", true);
       }
 
       const compOrig = normalizeInput(orig, { smartNorm, ignoreSpace, ignoreBlankLines });
@@ -1851,7 +1856,7 @@
       }
       updateWordCounts();
       runDiff();
-      showNotice("Line merged.");
+      showNotice("Line merged (cherry-picked).");
     }
 
     function renderTrueSyncSplitView(lineDiff, options, detectMoves) {
@@ -1998,10 +2003,10 @@
       if (typeof LZString === "undefined") { showNotice("Link compression library is unavailable.", true); return; }
       const orig = $("originalText") ? $("originalText").value : "";
       const mod = $("modifiedText") ? $("modifiedText").value : "";
-      if (!orig && !mod) { showNotice("Enter text first to create a share link.", true); return; }
+      if (!orig && !mod) { showNotice("Enter text first to generate a share link.", true); return; }
       const compressed = LZString.compressToEncodedURIComponent(JSON.stringify({ o: orig, m: mod }));
       const url = window.location.origin + window.location.pathname + "#" + compressed;
-      if (url.length > SECURITY_CONFIG.MAX_HASH_CHARS) { showNotice("Input is too large for URL share. Export .PATCH or .JSON.", true); return; }
+      if (url.length > SECURITY_CONFIG.MAX_HASH_CHARS) { showNotice("Data is too large for a URL link. Export .PATCH or .JSON instead.", true); return; }
       safeCopy(url, function() { showNotice("Share link copied."); logGA4Event("share_link_created", { length: url.length }); });
     }
 
@@ -2030,8 +2035,8 @@
       const orig = $("originalText") ? $("originalText").value : "";
       const mod = $("modifiedText") ? $("modifiedText").value : "";
       if (!orig && !mod) { showNotice("Enter text first to create an encrypted link.", true); return; }
-      const pass = window.prompt("Enter a password for encrypted share (at least 4 characters):");
-      if (!pass || pass.length < 4) { showNotice("Encrypted share cancelled or password too short.", true); return; }
+      const pass = window.prompt("Enter a password for Encrypted Share (at least 4 characters):");
+      if (!pass || pass.length < 4) { showNotice("Share cancelled or password too short.", true); return; }
       try {
         const salt = crypto.getRandomValues(new Uint8Array(16));
         const iv = crypto.getRandomValues(new Uint8Array(12));
@@ -2039,7 +2044,7 @@
         const cipherBuf = await crypto.subtle.encrypt({ name: "AES-GCM", iv: iv }, key, new TextEncoder().encode(JSON.stringify({ v: "6.1", o: orig, m: mod })));
         const token = [bytesToB64Url(salt), bytesToB64Url(iv), bytesToB64Url(new Uint8Array(cipherBuf))].join(".");
         const url = window.location.origin + window.location.pathname + "#enc1:" + token;
-        if (url.length > SECURITY_CONFIG.MAX_HASH_CHARS) { showNotice("Input is too large for URL share. Export a file instead.", true); return; }
+        if (url.length > SECURITY_CONFIG.MAX_HASH_CHARS) { showNotice("Data is too large for a URL link. Export a file instead.", true); return; }
         safeCopy(url, function() { showNotice("AES-256 encrypted share link copied."); });
       } catch (e) { showNotice("Encryption failed.", true); }
     }
@@ -2053,7 +2058,7 @@
           const payload = rawHash.startsWith("enc1:") ? rawHash.slice(5) : rawHash.slice(4);
           const parts = payload.split(".");
           if (parts.length !== 3) return;
-          const pass = window.prompt("Encrypted diff link detected. Enter password to unlock:");
+          const pass = window.prompt("This is an encrypted diff link. Enter the password to unlock:");
           if (!pass) return;
           const key = await deriveAesKey(pass, b64UrlToBytes(parts[0]));
           const plainBuf = await crypto.subtle.decrypt({ name: "AES-GCM", iv: b64UrlToBytes(parts[1]) }, key, b64UrlToBytes(parts[2]));
@@ -2104,7 +2109,7 @@
       const o = $("originalText") ? $("originalText").value : "";
       const m = $("modifiedText") ? $("modifiedText").value : "";
       if (!o && !m) { showNotice("Enter text first to save a snapshot.", true); return; }
-      const name = window.prompt("Name this snapshot:", "Snapshot #" + (getVaultItems().length + 1));
+      const name = window.prompt("Enter a snapshot name:", "Snapshot #" + (getVaultItems().length + 1));
       if (!name) return;
       const items = getVaultItems();
       items.unshift({ name: name.slice(0, 40), time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }), o: o, m: m });
@@ -2179,7 +2184,7 @@
       const c = $("diffContainer");
       const text = c ? c.innerText : "";
       if (!text) return;
-      safeCopy(text, function() { showNotice("Diff result copied."); logGA4Event("report_download", { format: "clipboard_copy" }); });
+      safeCopy(text, function() { showNotice("Comparison result copied."); logGA4Event("report_download", { format: "clipboard_copy" }); });
     }
 
     function downloadTxtReport() {
@@ -2320,14 +2325,7 @@
     setupDragAndDrop("originalText");
     setupDragAndDrop("modifiedText");
 
-    try {
-      const savedTheme = localStorage.getItem("diffTheme");
-      if (savedTheme === "dark" || !savedTheme) {
-        document.body.setAttribute("data-theme", "dark");
-        const icon = $("themeIcon");
-        if (icon) icon.className = "fa-solid fa-sun";
-      }
-    } catch (e) {}
+    try { if (localStorage.getItem("diffTheme") === "dark") toggleDarkMode(); } catch (e) {}
 
     const yearEl = $("footerYear");
     if (yearEl) yearEl.textContent = String(new Date().getFullYear());
@@ -2363,6 +2361,28 @@
   <script src="https://panchaltools.com/all-tools/tool-embed.js" defer></script>
   <script src="https://panchaltools.com/all-tools/coffee.js" defer></script>
   <script src="https://panchaltools.com/all-tools/trust-badge.js" defer></script>
+
+  <script>
+  (function() {
+    var picker = document.getElementById("site-lang-picker");
+    if (!picker) return;
+    picker.addEventListener("change", function() {
+      var v = picker.value;
+      if (!v) return;
+      document.documentElement.setAttribute("lang", v);
+      try { localStorage.setItem("pt_lang", v); } catch (e) {}
+    });
+    setTimeout(function() {
+      try {
+        var saved = localStorage.getItem("pt_lang");
+        if (saved && Array.prototype.some.call(picker.options, function(o){ return o.value === saved; })) {
+          picker.value = saved;
+          document.documentElement.setAttribute("lang", saved);
+        }
+      } catch (e) {}
+    }, 800);
+  })();
+  </script>
 
 </body>
 </html>
