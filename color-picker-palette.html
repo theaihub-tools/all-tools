@@ -1,507 +1,569 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#0d1117" />
-  <title>Color Picker | PanchalTools</title>
-  <style>
-    :root {
-      --bg: #0d1117;
-      --card: #161b22;
-      --surface: #21262d;
-      --border: #30363d;
-      --text: #c9d1d9;
-      --bright: #f0f6fc;
-      --muted: #8b949e;
-      --accent: #58a6ff;
-      --green: #238636;
-    }
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-MEQE82X4L0"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
 
-    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+      gtag('config', 'G-MEQE82X4L0');
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" id="themeColorMeta" content="#3182ce">
+    <title>Free Color Picker & Palette Generator | Panchal Tools</title>
+    <meta name="description" content="Pick colors, copy HEX, RGB, and HSL codes, generate color palettes, and export CSS or PNG locally on Panchal Tools.">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="https://panchaltools.com/color-picker-palette.html">
+    <link rel="icon" href="favicon.ico" sizes="any">
 
-    body {
-      margin: 0;
-      padding: 16px 12px;
-      background: var(--bg);
-      color: var(--text);
-      display: flex;
-      justify-content: center;
-      top: 0 !important;
-      position: static !important;
-    }
+    <style>
+        :root {
+            --bg: #f0f2f5;
+            --surface: #ffffff;
+            --surface-alt: #f8fafc;
+            --result-bg: #ebf8ff;
+            --result-border: #bee3f8;
+            --ink: #1a202c;
+            --body: #2d3748;
+            --muted: #4a5568;
+            --subtle: #718096;
+            --border: #e2e8f0;
+            --control-border: #cbd5e0;
+            --primary: #3182ce;
+            --primary-dark: #2b6cb0;
+            --accent-text: #2b6cb0;
+        }
 
-    .wrap { width: 100%; max-width: 920px; }
+        [data-theme="dark"] {
+            --bg: #0b1120;
+            --surface: #111827;
+            --surface-alt: #1e293b;
+            --result-bg: #172554;
+            --result-border: #1d4ed8;
+            --ink: #f8fafc;
+            --body: #e2e8f0;
+            --muted: #cbd5e1;
+            --subtle: #94a3b8;
+            --border: #334155;
+            --control-border: #475569;
+            --primary: #3b82f6;
+            --primary-dark: #2563eb;
+            --accent-text: #93c5fd;
+        }
 
-    /* Top Header with Language Switcher */
-    .topbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px 14px;
-      margin-bottom: 16px;
-    }
+        * {
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+        }
 
-    .brand {
-      color: var(--bright);
-      text-decoration: none;
-      font-weight: 700;
-      font-size: 15px;
-    }
-    .brand span { color: var(--accent); }
+        body {
+            background: var(--bg);
+            margin: 0;
+            padding: 18px 10px;
+            color: var(--body);
+            line-height: 1.6;
+        }
 
-    .lang-box { display: flex; align-items: center; gap: 8px; }
-    .lang-box label { font-size: 12.5px; color: var(--muted); font-weight: 600; }
+        .main-container {
+            max-width: 880px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 22px;
+        }
 
-    #site-lang-picker {
-      background: var(--surface) !important;
-      color: var(--bright) !important;
-      border: 1px solid var(--border) !important;
-      border-radius: 8px !important;
-      padding: 7px 10px !important;
-      font-size: 12.5px !important;
-      font-weight: 600 !important;
-      cursor: pointer;
-      min-width: 190px;
-      box-shadow: none !important;
-    }
+        .top-strip {
+            max-width: 540px;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 8px 14px;
+            font-size: 12.5px;
+        }
 
-    /* Hide Google Translate top bar & duplicate wrapper */
-    .goog-te-banner-frame,
-    .goog-te-menu-frame,
-    #google_translate_element,
-    body > .skiptranslate { display: none !important; }
+        .top-strip a {
+            color: var(--accent-text);
+            font-weight: 600;
+            text-decoration: none;
+        }
 
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 20px;
-      text-align: center;
-      margin-bottom: 16px;
-    }
+        .mini-action-btn {
+            padding: 5px 10px;
+            border-radius: 6px;
+            border: 1px solid var(--control-border);
+            background: var(--surface-alt);
+            color: var(--body);
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+        }
 
-    h1 { margin: 0 0 6px; color: var(--accent); font-size: 26px; }
-    .sub { margin: 0 0 16px; color: var(--muted); font-size: 14px; }
+        .card {
+            background: var(--surface);
+            max-width: 540px;
+            width: 100%;
+            padding: 24px;
+            border-radius: 14px;
+            border: 1px solid var(--border);
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+            text-align: center;
+        }
 
-    .picker-row {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-bottom: 14px;
-    }
+        h1 { font-size: 22px; color: var(--ink); margin: 0 0 6px 0; }
+        p.subtitle { color: var(--muted); font-size: 13px; margin: 0 0 18px 0; }
 
-    input[type="color"] {
-      width: 56px;
-      height: 56px;
-      border: 2px solid var(--border);
-      border-radius: 10px;
-      background: none;
-      padding: 0;
-      cursor: pointer;
-    }
+        .picker-row {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 14px;
+            flex-wrap: wrap;
+        }
 
-    .hex-input {
-      background: var(--surface);
-      color: var(--bright);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 10px 12px;
-      font-size: 15px;
-      font-weight: 700;
-      width: 130px;
-      text-transform: uppercase;
-    }
+        input[type="color"] {
+            width: 54px;
+            height: 44px;
+            border: 1px solid var(--control-border);
+            border-radius: 8px;
+            background: var(--surface);
+            padding: 2px;
+            cursor: pointer;
+        }
 
-    .btn {
-      background: var(--surface);
-      color: var(--bright);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 9px 13px;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .btn.primary { background: var(--green); border-color: var(--green); color: #fff; }
+        input[type="text"],
+        select {
+            padding: 10px 12px;
+            border: 1px solid var(--control-border);
+            border-radius: 8px;
+            font-size: 14px;
+            background: var(--surface);
+            color: var(--ink);
+        }
 
-    .badges { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+        input[type="text"] {
+            width: 140px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
 
-    .shades {
-      display: grid;
-      grid-template-columns: repeat(9, 1fr);
-      gap: 6px;
-      max-width: 720px;
-      margin: 0 auto 14px;
-    }
-    .shade { height: 30px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.2); cursor: pointer; }
+        .btn-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-top: 10px;
+        }
 
-    .controls { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
-    select.opt {
-      background: var(--surface);
-      color: var(--bright);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 8px 10px;
-      font-size: 13px;
-    }
+        button.btn-calc {
+            width: 100%;
+            background: var(--primary);
+            color: #ffffff;
+            border: none;
+            border-radius: 8px;
+            padding: 11px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+        }
 
-    .palette {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
-      gap: 10px;
-      margin-top: 12px;
-    }
-    .swatch {
-      min-height: 110px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      display: flex;
-      align-items: flex-end;
-      justify-content: center;
-      padding: 8px;
-      cursor: pointer;
-      font-weight: 700;
-      font-size: 12px;
-    }
+        button.btn-calc:hover { background: var(--primary-dark); }
 
-    .toast { min-height: 22px; margin-top: 10px; color: #3fb950; font-size: 13px; font-weight: 600; }
+        .result-box {
+            margin-top: 18px;
+            padding: 16px;
+            background: var(--result-bg);
+            border: 1px solid var(--result-border);
+            border-radius: 10px;
+            text-align: left;
+        }
 
-    .guide {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 18px;
-      line-height: 1.65;
-    }
-    .guide h2 { margin: 0 0 8px; color: var(--accent); font-size: 19px; }
-    .guide p, .guide li { color: var(--muted); font-size: 14px; }
+        .code-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
 
-    @media (max-width: 600px) { .shades { grid-template-columns: repeat(5, 1fr); } }
-  </style>
+        .code-btn {
+            flex: 1 1 120px;
+            padding: 8px 10px;
+            border-radius: 7px;
+            border: 1px solid var(--control-border);
+            background: var(--surface);
+            color: var(--ink);
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .shades-grid {
+            display: grid;
+            grid-template-columns: repeat(9, 1fr);
+            gap: 5px;
+            margin-bottom: 12px;
+        }
+
+        .shade-btn {
+            height: 28px;
+            border-radius: 5px;
+            border: 1px solid rgba(0, 0, 0, 0.15);
+            cursor: pointer;
+        }
+
+        .palette-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 6px;
+        }
+
+        .swatch-btn {
+            height: 64px;
+            border-radius: 8px;
+            border: 1px solid rgba(0, 0, 0, 0.15);
+            cursor: pointer;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            padding: 5px;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .status-text {
+            margin-top: 10px;
+            font-size: 12.5px;
+            font-weight: 600;
+            color: var(--accent-text);
+            min-height: 18px;
+        }
+
+        .content-section {
+            width: 100%;
+            padding: 24px;
+            border-radius: 12px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            line-height: 1.7;
+        }
+
+        .content-section h2 { font-size: 1.25rem; margin-top: 0; color: var(--ink); }
+        .content-section ol { padding-left: 20px; }
+
+        footer {
+            width: 100%;
+            text-align: center;
+            padding: 22px 15px;
+            border-top: 1px solid var(--border);
+            background-color: var(--surface);
+            font-size: 14px;
+        }
+
+        footer a {
+            color: var(--primary);
+            text-decoration: none;
+            margin: 0 8px;
+        }
+    </style>
 </head>
-<body>
-  <div class="wrap">
-    <header class="topbar">
-      <a class="brand" href="https://panchaltools.com/">Panchal<span>Tools</span></a>
-      <div class="lang-box" id="pt-lang-slot">
-        <label for="site-lang-picker">Language</label>
-        <select id="site-lang-picker" aria-label="Select site language">
-          <option value="en">English (US/UK)</option>
-          <optgroup label="भारतीय भाषाएँ (Indian Languages)">
-            <option value="hi">हिन्दी (Hindi)</option>
-            <option value="bn">বাংলা (Bengali)</option>
-            <option value="mr">मराठी (Marathi)</option>
-            <option value="te">తెలుగు (Telugu)</option>
-            <option value="ta">தமிழ் (Tamil)</option>
-            <option value="gu">ગુજરાતી (Gujarati)</option>
-            <option value="ur">اردو (Urdu)</option>
-            <option value="pa">ਪੰਜਾਬੀ (Punjabi)</option>
-            <option value="kn">ಕನ್ನಡ (Kannada)</option>
-            <option value="ml">മലയാളം (Malayalam)</option>
-            <option value="or">ଓଡ଼ିଆ (Odia)</option>
-            <option value="ne">नेपाली (Nepali)</option>
-          </optgroup>
-          <optgroup label="वैश्विक भाषाएँ (Global Languages)">
-            <option value="es">Español (Spanish)</option>
-            <option value="ar">العربية (Arabic)</option>
-            <option value="pt">Português (Portuguese)</option>
-            <option value="ru">Русский (Russian)</option>
-            <option value="fr">Français (French)</option>
-            <option value="de">Deutsch (German)</option>
-            <option value="zh-CN">中文 (Simplified Chinese)</option>
-            <option value="ja">日本語 (Japanese)</option>
-            <option value="id">Bahasa Indonesia</option>
-            <option value="ko">한국어 (Korean)</option>
-            <option value="vi">Tiếng Việt (Vietnamese)</option>
-          </optgroup>
-        </select>
-      </div>
-    </header>
+<body id="top">
+<div class="main-container" id="main-content">
 
-    <main class="card">
-      <h1>Color Picker & Palette Generator</h1>
-      <p class="sub">Pick a base color, copy HEX/RGB/HSL, generate palettes, and export SVG or PNG.</p>
+    <div class="top-strip">
+        <a href="index.html">← All Tools (Panchal Tools)</a>
+        <div>
+            <button type="button" class="mini-action-btn" id="btnRandomColor">Random</button>
+            <button type="button" class="mini-action-btn" id="btnResetColor">Reset</button>
+            <button type="button" class="mini-action-btn" id="btnThemeToggle" aria-pressed="false">Dark Mode</button>
+        </div>
+    </div>
 
-      <div class="picker-row">
-        <input type="color" id="colorPicker" value="#58a6ff" aria-label="Pick base color" />
-        <input type="text" id="hexInput" class="hex-input notranslate" value="#58A6FF" maxlength="7" aria-label="HEX input" />
-        <button type="button" class="btn primary" id="genBtn">Generate</button>
-        <button type="button" class="btn" id="copyCssBtn">Copy CSS</button>
-        <button type="button" class="btn" id="exportSvgBtn">Download SVG</button>
-        <button type="button" class="btn" id="exportPngBtn">Download PNG</button>
-      </div>
+    <div class="card">
+        <h1>Color Picker & Palette Generator</h1>
+        <p class="subtitle">Pick a color, copy HEX/RGB/HSL values, and generate matching palettes</p>
 
-      <div class="badges notranslate">
-        <button type="button" class="btn" id="hexBadge">#58A6FF</button>
-        <button type="button" class="btn" id="rgbBadge">rgb(88, 166, 255)</button>
-        <button type="button" class="btn" id="hslBadge">hsl(212, 100%, 67%)</button>
-      </div>
+        <div class="picker-row">
+            <input type="color" id="colorInput" value="#3182ce" aria-label="Pick base color">
+            <input type="text" id="hexInput" class="notranslate" value="#3182CE" maxlength="7" aria-label="HEX color code">
+            <select id="paletteMode" aria-label="Palette harmony mode">
+                <option value="analogous">Analogous</option>
+                <option value="monochromatic">Monochromatic</option>
+                <option value="triadic">Triadic</option>
+                <option value="complementary">Complementary</option>
+            </select>
+        </div>
 
-      <div class="shades" id="shadesStrip"></div>
+        <div class="btn-row">
+            <button type="button" class="btn-calc" id="btnGenerate">Generate Palette</button>
+            <button type="button" class="mini-action-btn" id="btnExportPng">Download PNG</button>
+        </div>
 
-      <div class="controls">
-        <select id="modeSelect" class="opt" aria-label="Palette mode">
-          <option value="analogous">Analogous</option>
-          <option value="monochromatic">Monochromatic</option>
-          <option value="triadic">Triadic</option>
-          <option value="complementary">Complementary</option>
-          <option value="random">Random</option>
-        </select>
-        <select id="countSelect" class="opt" aria-label="Swatch count">
-          <option value="3">3 Colors</option>
-          <option value="5" selected>5 Colors</option>
-          <option value="6">6 Colors</option>
-          <option value="8">8 Colors</option>
-        </select>
-      </div>
+        <div class="result-box">
+            <div class="code-row notranslate">
+                <button type="button" class="code-btn" id="btnCopyHex">#3182CE</button>
+                <button type="button" class="code-btn" id="btnCopyRgb">rgb(49, 130, 206)</button>
+                <button type="button" class="code-btn" id="btnCopyHsl">hsl(209, 62%, 50%)</button>
+                <button type="button" class="code-btn" id="btnCopyCss">Copy CSS</button>
+            </div>
 
-      <div class="palette" id="paletteBox"></div>
-      <div class="toast" id="toastMsg" role="status" aria-live="polite"></div>
-    </main>
+            <div class="shades-grid" id="shadesGrid" aria-label="Shades and tints"></div>
+            <div class="palette-grid" id="paletteGrid" aria-label="Generated color palette"></div>
+            <div class="status-text" id="statusMsg" role="status" aria-live="polite"></div>
+        </div>
+    </div>
 
-    <section class="guide">
-      <h2>How to Use</h2>
-      <ol>
-        <li>Select any color using the picker or HEX box.</li>
-        <li>Click any badge or swatch to copy its code.</li>
-        <li>Switch the top Language dropdown to translate the page.</li>
-      </ol>
+    <section class="content-section">
+        <h2>How to Use Color Picker</h2>
+        <ol>
+            <li><strong>Pick a Color:</strong> Use the color wheel or type a HEX code.</li>
+            <li><strong>Choose Harmony:</strong> Select Analogous, Monochromatic, Triadic, or Complementary.</li>
+            <li><strong>Copy or Export:</strong> Click any code button or swatch to copy, or download a PNG palette.</li>
+        </ol>
     </section>
-  </div>
 
-  <script>
-    (() => {
-      "use strict";
-      const picker = document.getElementById("colorPicker");
-      const hexInput = document.getElementById("hexInput");
-      const hexBadge = document.getElementById("hexBadge");
-      const rgbBadge = document.getElementById("rgbBadge");
-      const hslBadge = document.getElementById("hslBadge");
-      const shadesStrip = document.getElementById("shadesStrip");
-      const modeSelect = document.getElementById("modeSelect");
-      const countSelect = document.getElementById("countSelect");
-      const paletteBox = document.getElementById("paletteBox");
-      const toastMsg = document.getElementById("toastMsg");
-      let colors = ["#58A6FF", "#388BFD", "#1F6FEB", "#238636", "#2EA043"];
+</div>
 
-      function showToast(msg) {
-        toastMsg.textContent = msg;
-        clearTimeout(showToast._t);
-        showToast._t = setTimeout(() => { toastMsg.textContent = ""; }, 2200);
+<footer>
+    <p style="margin: 0 0 10px 0; color: var(--subtle);">
+        &copy; <span id="footerYear">2026</span> <strong>Panchal Tools</strong>. All rights reserved.
+    </p>
+    <p style="margin: 0;">
+        <a href="index.html">Home</a> |
+        <a href="about.html">About Us</a> |
+        <a href="contact.html">Contact Us</a> |
+        <a href="privacy-policy.html">Privacy Policy</a> |
+        <a href="terms.html">Terms &amp; Conditions</a>
+    </p>
+</footer>
+
+<script>
+(function() {
+  'use strict';
+
+  var yearEl = document.getElementById("footerYear");
+  if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+
+  // Theme sync (same pattern as Age Calculator)
+  var root = document.documentElement;
+  var themeBtn = document.getElementById("btnThemeToggle");
+  var themeMeta = document.getElementById("themeColorMeta");
+  function setTheme(mode) {
+    var isDark = mode === "dark";
+    root.setAttribute("data-theme", isDark ? "dark" : "light");
+    if (themeBtn) {
+      themeBtn.setAttribute("aria-pressed", String(isDark));
+      themeBtn.textContent = isDark ? "Light Mode" : "Dark Mode";
+    }
+    if (themeMeta) themeMeta.setAttribute("content", isDark ? "#0b1120" : "#3182ce");
+    try { localStorage.setItem("panchal_theme", mode); } catch (e) {}
+  }
+  try {
+    var savedTheme = localStorage.getItem("panchal_theme");
+    if (savedTheme === "dark" || savedTheme === "light") setTheme(savedTheme);
+  } catch (e) {}
+  if (themeBtn) {
+    themeBtn.addEventListener("click", function() {
+      var cur = root.getAttribute("data-theme") === "dark" ? "dark" : "light";
+      setTheme(cur === "dark" ? "light" : "dark");
+    });
+  }
+
+  var colorInput = document.getElementById("colorInput");
+  var hexInput = document.getElementById("hexInput");
+  var paletteMode = document.getElementById("paletteMode");
+  var shadesGrid = document.getElementById("shadesGrid");
+  var paletteGrid = document.getElementById("paletteGrid");
+  var statusMsg = document.getElementById("statusMsg");
+  var btnCopyHex = document.getElementById("btnCopyHex");
+  var btnCopyRgb = document.getElementById("btnCopyRgb");
+  var btnCopyHsl = document.getElementById("btnCopyHsl");
+  var currentPalette = [];
+
+  function notify(msg) {
+    if (statusMsg) statusMsg.textContent = msg;
+  }
+
+  function normHex(val) {
+    var s = String(val || "").replace(/[^0-9A-Fa-f]/g, "").toUpperCase();
+    if (s.length === 3) return "#" + s.split("").map(function(c) { return c + c; }).join("");
+    if (s.length === 6) return "#" + s;
+    return null;
+  }
+
+  function hexToRgb(hex) {
+    var n = parseInt(hex.slice(1), 16);
+    return { r: (n >> 16) & 255, g: (n >> 8) & 255, b: n & 255 };
+  }
+
+  function rgbToHex(r, g, b) {
+    var c = function(x) { return Math.max(0, Math.min(255, Math.round(x))).toString(16).padStart(2, "0"); };
+    return ("#" + c(r) + c(g) + c(b)).toUpperCase();
+  }
+
+  function rgbToHsl(r, g, b) {
+    r /= 255; g /= 255; b /= 255;
+    var max = Math.max(r, g, b), min = Math.min(r, g, b);
+    var h = 0, s = 0, l = (max + min) / 2;
+    if (max !== min) {
+      var d = max - min;
+      s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+      if (max === r) h = (g - b) / d + (g < b ? 6 : 0);
+      else if (max === g) h = (b - r) / d + 2;
+      else h = (r - g) / d + 4;
+      h /= 6;
+    }
+    return { h: Math.round(h * 360), s: Math.round(s * 100), l: Math.round(l * 100) };
+  }
+
+  function hslToHex(h, s, l) {
+    h = (((h % 360) + 360) % 360) / 360;
+    s /= 100; l /= 100;
+    var f = function(n) {
+      var k = (n + h * 12) % 12;
+      var a = s * Math.min(l, 1 - l);
+      return (l - a * Math.max(-1, Math.min(k - 3, 9 - k, 1))) * 255;
+    };
+    return rgbToHex(f(0), f(8), f(4));
+  }
+
+  function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function() { notify("Copied: " + text); }).catch(function() { notify("Copied: " + text); });
+    } else {
+      notify("Copied: " + text);
+    }
+  }
+
+  function renderShades(hsl) {
+    if (!shadesGrid) return;
+    shadesGrid.innerHTML = "";
+    [15, 25, 35, 45, 55, 65, 75, 85, 92].forEach(function(l) {
+      var hex = hslToHex(hsl.h, hsl.s, l);
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "shade-btn";
+      btn.style.background = hex;
+      btn.title = hex;
+      btn.addEventListener("click", function() { applyColor(hex); });
+      shadesGrid.appendChild(btn);
+    });
+  }
+
+  function generatePalette() {
+    var base = normHex(colorInput ? colorInput.value : "#3182CE") || "#3182CE";
+    var rgb = hexToRgb(base);
+    var hsl = rgbToHsl(rgb.r, rgb.g, rgb.b);
+    var mode = paletteMode ? paletteMode.value : "analogous";
+    var offsets = {
+      analogous: [-30, -15, 0, 15, 30],
+      monochromatic: [0, 0, 0, 0, 0],
+      triadic: [0, 120, 240, 60, 180],
+      complementary: [0, 180, 25, 205, 335]
+    };
+    var list = offsets[mode] || offsets.analogous;
+
+    currentPalette = list.map(function(off, i) {
+      if (mode === "monochromatic") {
+        return hslToHex(hsl.h, hsl.s, 22 + i * 14);
       }
+      return hslToHex(hsl.h + off, hsl.s || 65, Math.max(22, Math.min(82, hsl.l + (i % 2 ? 6 : -4))));
+    });
 
-      function normHex(v) {
-        const s = String(v || "").replace(/[^0-9A-Fa-f]/g, "").toUpperCase();
-        if (s.length === 3) return "#" + s.split("").map((c) => c + c).join("");
-        if (s.length === 6) return "#" + s;
-        return null;
-      }
-
-      function hexToRgb(hex) {
-        const n = parseInt(hex.slice(1), 16);
-        return { r: (n >> 16) & 255, g: (n >> 8) & 255, b: n & 255 };
-      }
-
-      function rgbToHex(r, g, b) {
-        const c = (x) => Math.max(0, Math.min(255, Math.round(x))).toString(16).padStart(2, "0");
-        return ("#" + c(r) + c(g) + c(b)).toUpperCase();
-      }
-
-      function rgbToHsl(r, g, b) {
-        r /= 255; g /= 255; b /= 255;
-        const max = Math.max(r, g, b), min = Math.min(r, g, b);
-        let h = 0, s = 0;
-        const l = (max + min) / 2;
-        if (max !== min) {
-          const d = max - min;
-          s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
-          if (max === r) h = (g - b) / d + (g < b ? 6 : 0);
-          else if (max === g) h = (b - r) / d + 2;
-          else h = (r - g) / d + 4;
-          h /= 6;
-        }
-        return { h: Math.round(h * 360), s: Math.round(s * 100), l: Math.round(l * 100) };
-      }
-
-      function hslToHex(h, s, l) {
-        h = (((h % 360) + 360) % 360) / 360;
-        s /= 100; l /= 100;
-        const f = (n) => {
-          const k = (n + h * 12) % 12;
-          const a = s * Math.min(l, 1 - l);
-          return (l - a * Math.max(-1, Math.min(k - 3, 9 - k, 1))) * 255;
-        };
-        return rgbToHex(f(0), f(8), f(4));
-      }
-
-      function copy(txt) {
-        if (navigator.clipboard && window.isSecureContext) {
-          navigator.clipboard.writeText(txt).catch(() => {});
-        }
-        showToast("Copied " + txt);
-      }
-
-      function renderShades(hsl) {
-        shadesStrip.innerHTML = "";
-        [15, 25, 35, 45, 55, 65, 75, 85, 92].forEach((l) => {
-          const hex = hslToHex(hsl.h, hsl.s, l);
-          const btn = document.createElement("button");
-          btn.type = "button";
-          btn.className = "shade";
-          btn.style.background = hex;
-          btn.title = hex;
-          btn.onclick = () => setBase(hex, true);
-          shadesStrip.appendChild(btn);
-        });
-      }
-
-      function generate() {
-        const base = normHex(picker.value) || "#58A6FF";
-        const { r, g, b } = hexToRgb(base);
-        const hsl = rgbToHsl(r, g, b);
-        const count = Number(countSelect.value);
-        const mode = modeSelect.value;
-
-        const offsets = {
-          analogous: [-30, -15, 0, 15, 30, 45, -45, 60],
-          monochromatic: [0, 0, 0, 0, 0, 0, 0, 0],
-          triadic: [0, 120, 240, 30, 150, 270, 60, 180],
-          complementary: [0, 180, 20, 200, 340, 160, 40, 220]
-        };
-
-        colors = Array.from({ length: count }, (_, i) => {
-          if (mode === "random") {
-            return "#" + Math.floor(Math.random() * 16777215).toString(16).padStart(6, "0").toUpperCase();
-          }
-          if (mode === "monochromatic") {
-            const l = 20 + Math.round((i / Math.max(1, count - 1)) * 65);
-            return hslToHex(hsl.h, hsl.s, l);
-          }
-          const off = (offsets[mode] || offsets.analogous)[i % 8];
-          return hslToHex(hsl.h + off, hsl.s || 65, Math.max(20, Math.min(82, hsl.l + (i % 2 ? 6 : -4))));
-        });
-
-        paletteBox.innerHTML = "";
-        colors.forEach((hex) => {
-          const rgb = hexToRgb(hex);
-          const bright = (rgb.r * 299 + rgb.g * 587 + rgb.b * 114) / 1000 > 140;
-          const sw = document.createElement("div");
-          sw.className = "swatch notranslate";
-          sw.style.background = hex;
-          sw.style.color = bright ? "#000" : "#fff";
-          sw.textContent = hex;
-          sw.onclick = () => copy(hex);
-          paletteBox.appendChild(sw);
-        });
-      }
-
-      function setBase(hex, regen) {
-        const valid = normHex(hex);
-        if (!valid) return;
-        const { r, g, b } = hexToRgb(valid);
-        const hsl = rgbToHsl(r, g, b);
-        picker.value = valid;
-        hexInput.value = valid;
-        hexBadge.textContent = valid;
-        rgbBadge.textContent = `rgb(${r}, ${g}, ${b})`;
-        hslBadge.textContent = `hsl(${hsl.h}, ${hsl.s}%, ${hsl.l}%)`;
-        renderShades(hsl);
-        if (regen) generate();
-      }
-
-      picker.addEventListener("input", (e) => setBase(e.target.value, true));
-      hexInput.addEventListener("input", (e) => setBase(e.target.value, true));
-      document.getElementById("genBtn").addEventListener("click", generate);
-      modeSelect.addEventListener("change", generate);
-      countSelect.addEventListener("change", generate);
-      hexBadge.addEventListener("click", () => copy(hexBadge.textContent));
-      rgbBadge.addEventListener("click", () => copy(rgbBadge.textContent));
-      hslBadge.addEventListener("click", () => copy(hslBadge.textContent));
-
-      document.getElementById("copyCssBtn").addEventListener("click", () => {
-        copy(":root {\n" + colors.map((c, i) => `  --color-${i + 1}: ${c};`).join("\n") + "\n}");
+    if (!paletteGrid) return;
+    paletteGrid.innerHTML = "";
+    currentPalette.forEach(function(hex) {
+      var c = hexToRgb(hex);
+      var isLight = (c.r * 299 + c.g * 587 + c.b * 114) / 1000 > 140;
+      var sw = document.createElement("button");
+      sw.type = "button";
+      sw.className = "swatch-btn notranslate";
+      sw.style.background = hex;
+      sw.style.color = isLight ? "#000000" : "#ffffff";
+      sw.textContent = hex;
+      sw.addEventListener("click", function() {
+        applyColor(hex);
+        copyText(hex);
       });
+      paletteGrid.appendChild(sw);
+    });
+  }
 
-      document.getElementById("exportSvgBtn").addEventListener("click", () => {
-        const w = 120;
-        const rects = colors.map((c, i) => `<rect x="${i * w}" y="0" width="${w}" height="120" fill="${c}"/>`).join("");
-        const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${colors.length * w}" height="120">${rects}</svg>`;
-        const a = document.createElement("a");
-        a.href = URL.createObjectURL(new Blob([svg], { type: "image/svg+xml" }));
-        a.download = "palette.svg";
-        a.click();
-      });
+  function applyColor(hex) {
+    var valid = normHex(hex);
+    if (!valid) return;
+    var rgb = hexToRgb(valid);
+    var hsl = rgbToHsl(rgb.r, rgb.g, rgb.b);
+    if (colorInput) colorInput.value = valid;
+    if (hexInput) hexInput.value = valid;
+    if (btnCopyHex) btnCopyHex.textContent = valid;
+    if (btnCopyRgb) btnCopyRgb.textContent = "rgb(" + rgb.r + ", " + rgb.g + ", " + rgb.b + ")";
+    if (btnCopyHsl) btnCopyHsl.textContent = "hsl(" + hsl.h + ", " + hsl.s + "%, " + hsl.l + "%)";
+    renderShades(hsl);
+    generatePalette();
+  }
 
-      document.getElementById("exportPngBtn").addEventListener("click", () => {
-        const canvas = document.createElement("canvas");
-        canvas.width = colors.length * 140;
-        canvas.height = 180;
-        const ctx = canvas.getContext("2d");
-        colors.forEach((c, i) => { ctx.fillStyle = c; ctx.fillRect(i * 140, 0, 140, 180); });
-        const a = document.createElement("a");
-        a.href = canvas.toDataURL("image/png");
-        a.download = "palette.png";
-        a.click();
-      });
+  if (colorInput) colorInput.addEventListener("input", function(e) { applyColor(e.target.value); });
+  if (hexInput) hexInput.addEventListener("input", function(e) {
+    var v = normHex(e.target.value);
+    if (v) applyColor(v);
+  });
+  if (paletteMode) paletteMode.addEventListener("change", generatePalette);
+  document.getElementById("btnGenerate").addEventListener("click", generatePalette);
 
-      setBase("#58A6FF", true);
-    })();
-  </script>
+  document.getElementById("btnRandomColor").addEventListener("click", function() {
+    var rnd = "#" + Math.floor(Math.random() * 16777215).toString(16).padStart(6, "0").toUpperCase();
+    applyColor(rnd);
+  });
 
-  <!-- Sync header #site-lang-picker with googtrans cookie & hide duplicate translator wrapper -->
-  <script>
-    (() => {
-      "use strict";
-      const picker = document.getElementById("site-lang-picker");
-      const slot = document.getElementById("pt-lang-slot");
-      if (!picker) return;
+  document.getElementById("btnResetColor").addEventListener("click", function() {
+    if (paletteMode) paletteMode.value = "analogous";
+    applyColor("#3182CE");
+    notify("Reset to #3182CE");
+  });
 
-      const m = document.cookie.match(/(?:^|; )googtrans=([^;]*)/);
-      if (m) {
-        const parts = decodeURIComponent(m[1]).split("/");
-        const cur = parts[parts.length - 1];
-        if (cur && Array.from(picker.options).some((o) => o.value === cur)) {
-          picker.value = cur;
-        }
-      }
+  btnCopyHex.addEventListener("click", function() { copyText(btnCopyHex.textContent); });
+  btnCopyRgb.addEventListener("click", function() { copyText(btnCopyRgb.textContent); });
+  btnCopyHsl.addEventListener("click", function() { copyText(btnCopyHsl.textContent); });
+  document.getElementById("btnCopyCss").addEventListener("click", function() {
+    var css = ":root {\n" + currentPalette.map(function(c, i) { return "  --color-" + (i + 1) + ": " + c + ";"; }).join("\n") + "\n}";
+    copyText(css);
+  });
 
-      picker.addEventListener("change", () => {
-        const lang = picker.value;
-        const host = location.hostname;
-        const root = host.includes(".") ? host.replace(/^www\./, "") : "";
-        const domains = ["", host, root, root ? "." + root : ""].filter((v, i, a) => v !== undefined && a.indexOf(v) === i);
-        domains.forEach((d) => {
-          const dom = d ? `; domain=${d}` : "";
-          document.cookie = `googtrans=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/${dom}`;
-          if (lang !== "en") {
-            document.cookie = `googtrans=/en/${lang}; path=/; max-age=31536000${dom}`;
-          }
-        });
-        location.reload();
-      });
+  document.getElementById("btnExportPng").addEventListener("click", function() {
+    var canvas = document.createElement("canvas");
+    canvas.width = currentPalette.length * 140;
+    canvas.height = 180;
+    var ctx = canvas.getContext("2d");
+    currentPalette.forEach(function(hex, i) {
+      ctx.fillStyle = hex;
+      ctx.fillRect(i * 140, 0, 140, 180);
+    });
+    var a = document.createElement("a");
+    a.href = canvas.toDataURL("image/png");
+    a.download = "palette.png";
+    a.click();
+    notify("Downloaded palette.png");
+  });
 
-      const hideDupes = () => {
-        document.querySelectorAll("#site-lang-picker").forEach((el) => {
-          if (el === picker) return;
-          const box = el.closest("div");
-          if (box && box !== slot) box.style.display = "none";
-          else el.style.display = "none";
-        });
-      };
-      const obs = new MutationObserver(hideDupes);
-      obs.observe(document.body, { childList: true, subtree: true });
-      window.addEventListener("load", () => { hideDupes(); setTimeout(() => obs.disconnect(), 6000); });
-    })();
-  </script>
+  applyColor("#3182CE");
+})();
+</script>
 
-  <script src="https://panchaltools.com/all-tools/translator.js" defer></script>
+<!-- All Pre-existing Scripts Preserved -->
+<script src="translator.js" defer></script>
+<script src="share-buttons.js" defer></script>
+<script src="schema.js" defer></script>
+<script src="tool-embed.js" defer></script>
+<script src="coffee.js" defer></script>
+<script src="trust-badge.js" defer></script>
 </body>
 </html>
