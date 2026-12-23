@@ -1,289 +1,299 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://panchaltools.com/all-tools/</loc>
-    <lastmod>2026-11-30</lastmod>
+    <loc>https://panchaltools.com/</loc>
+    <lastmod>2026-12-23</lastmod>
     <priority>1.00</priority>
   </url>
   <url>
-    <loc>https://panchaltools.com/all-tools/about.html</loc>
+    <loc>https://panchaltools.com/about.html</loc>
     <lastmod>2026-10-05</lastmod>
     <priority>0.80</priority>
   </url>
   <url>
-    <loc>https://panchaltools.com/all-tools/contact.html</loc>
+    <loc>https://panchaltools.com/contact.html</loc>
     <lastmod>2026-10-05</lastmod>
     <priority>0.80</priority>
   </url>
   <url>
-    <loc>https://panchaltools.com/all-tools/privacy-policy.html</loc>
+    <loc>https://panchaltools.com/privacy-policy.html</loc>
     <lastmod>2026-10-05</lastmod>
     <priority>0.80</priority>
   </url>
   <url>
-    <loc>https://panchaltools.com/all-tools/terms.html</loc>
+    <loc>https://panchaltools.com/terms.html</loc>
     <lastmod>2026-10-05</lastmod>
     <priority>0.80</priority>
   </url>
   <url>
-    <loc>https://panchaltools.com/all-tools/age-calculator.html</loc>
+    <loc>https://panchaltools.com/age-calculator.html</loc>
     <lastmod>2026-10-05</lastmod>
     <priority>0.90</priority>
   </url>
   <url>
-    <loc>https://panchaltools.com/all-tools/base64-converter.html</loc>
+    <loc>https://panchaltools.com/base64-converter.html</loc>
     <lastmod>2026-10-07</lastmod>
     <priority>0.90</priority>
   </url>
   <url>
-    <loc>https://panchaltools.com/all-tools/case-word-counter.html</loc>
+    <loc>https://panchaltools.com/bulk-image-resizer.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <priority>0.90</priority>
+  </url>
+  <url>
+    <loc>https://panchaltools.com/case-word-counter.html</loc>
     <lastmod>2026-10-05</lastmod>
     <priority>0.90</priority>
   </url>
   <url>
-    <loc>https://panchaltools.com/all-tools/color-picker-palette.html</loc>
+    <loc>https://panchaltools.com/color-picker-palette.html</loc>
     <lastmod>2026-10-05</lastmod>
     <priority>0.90</priority>
   </url>
   <url>
-    <loc>https://panchaltools.com/all-tools/days-calculator.html</loc>
+    <loc>https://panchaltools.com/days-calculator.html</loc>
     <lastmod>2026-10-05</lastmod>
     <priority>0.90</priority>
   </url>
   <url>
-    <loc>https://panchaltools.com/all-tools/diff-checker.html</loc>
+    <loc>https://panchaltools.com/diff-checker.html</loc>
     <lastmod>2026-10-27</lastmod>
     <priority>0.90</priority>
   </url>
   <url>
-    <loc>https://panchaltools.com/all-tools/exif-data-remover.html</loc>
+    <loc>https://panchaltools.com/exif-data-remover.html</loc>
     <lastmod>2026-10-27</lastmod>
     <priority>0.90</priority>
   </url>
   <url>
-    <loc>https://panchaltools.com/all-tools/font-generator.html</loc>
+    <loc>https://panchaltools.com/font-generator.html</loc>
     <lastmod>2026-10-05</lastmod>
     <priority>0.90</priority>
   </url>
   <url>
-    <loc>https://panchaltools.com/all-tools/format-converter.html</loc>
+    <loc>https://panchaltools.com/format-converter.html</loc>
     <lastmod>2026-10-05</lastmod>
     <priority>0.90</priority>
   </url>
   <url>
-    <loc>https://panchaltools.com/all-tools/glassmorphism-generator.html</loc>
+    <loc>https://panchaltools.com/glassmorphism-generator.html</loc>
     <lastmod>2026-10-27</lastmod>
     <priority>0.90</priority>
   </url>
   <url>
-    <loc>https://panchaltools.com/all-tools/hash-generator.html</loc>
+    <loc>https://panchaltools.com/hash-generator.html</loc>
     <lastmod>2026-10-27</lastmod>
     <priority>0.90</priority>
   </url>
   <url>
-    <loc>https://panchaltools.com/all-tools/json-formatter.html</loc>
+    <loc>https://panchaltools.com/json-formatter.html</loc>
     <lastmod>2026-10-07</lastmod>
     <priority>0.90</priority>
   </url>
   <url>
-    <loc>https://panchaltools.com/all-tools/password-generator.html</loc>
+    <loc>https://panchaltools.com/jwt-decoder.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <priority>0.90</priority>
+  </url>
+  <url>
+    <loc>https://panchaltools.com/password-generator.html</loc>
     <lastmod>2026-10-05</lastmod>
     <priority>0.90</priority>
   </url>
   <url>
-    <loc>https://panchaltools.com/all-tools/prompt-generator.html</loc>
+    <loc>https://panchaltools.com/prompt-generator.html</loc>
     <lastmod>2026-10-07</lastmod>
     <priority>0.90</priority>
   </url>
   <url>
-    <loc>https://panchaltools.com/all-tools/qr-generator.html</loc>
+    <loc>https://panchaltools.com/qr-generator.html</loc>
     <lastmod>2026-10-05</lastmod>
     <priority>0.90</priority>
   </url>
   <url>
-    <loc>https://panchaltools.com/all-tools/regex-tester.html</loc>
+    <loc>https://panchaltools.com/regex-tester.html</loc>
     <lastmod>2026-10-27</lastmod>
     <priority>0.90</priority>
   </url>
   <url>
-    <loc>https://panchaltools.com/all-tools/resizer.html</loc>
+    <loc>https://panchaltools.com/resizer.html</loc>
     <lastmod>2026-10-05</lastmod>
     <priority>0.90</priority>
   </url>
   <url>
-    <loc>https://panchaltools.com/all-tools/sip-calculator.html</loc>
+    <loc>https://panchaltools.com/sip-calculator.html</loc>
     <lastmod>2026-11-11</lastmod>
     <priority>0.90</priority>
   </url>
   <url>
-    <loc>https://panchaltools.com/all-tools/speech-to-text.html</loc>
+    <loc>https://panchaltools.com/speech-to-text.html</loc>
     <lastmod>2026-10-05</lastmod>
     <priority>0.90</priority>
   </url>
   <url>
-    <loc>https://panchaltools.com/all-tools/svg-to-png.html</loc>
+    <loc>https://panchaltools.com/svg-to-png.html</loc>
     <lastmod>2026-11-27</lastmod>
     <priority>0.90</priority>
   </url>
   <url>
-    <loc>https://panchaltools.com/all-tools/unit-converter.html</loc>
+    <loc>https://panchaltools.com/unit-converter.html</loc>
     <lastmod>2026-10-05</lastmod>
     <priority>0.90</priority>
   </url>
   <url>
-    <loc>https://panchaltools.com/all-tools/url-encoder-decoder.html</loc>
+    <loc>https://panchaltools.com/url-encoder-decoder.html</loc>
     <lastmod>2026-10-27</lastmod>
     <priority>0.90</priority>
   </url>
   <url>
-    <loc>https://panchaltools.com/all-tools/word-counter.html</loc>
+    <loc>https://panchaltools.com/word-counter.html</loc>
     <lastmod>2026-10-05</lastmod>
     <priority>0.90</priority>
   </url>
 
   <!-- AI Tool 1: AI Alt Text & SEO Meta Tag Generator -->
   <url>
-    <loc>https://panchaltools.com/all-tools/ai-tools/ai-alt-text-and-seo-meta-tag-generator.html</loc>
+    <loc>https://panchaltools.com/ai-tools/ai-alt-text-and-seo-meta-tag-generator.html</loc>
     <lastmod>2026-11-30</lastmod>
     <priority>0.85</priority>
   </url>
 
   <!-- AI Tool 2: AI Audio to Text -->
   <url>
-    <loc>https://panchaltools.com/all-tools/ai-tools/ai-audio-to-text.html</loc>
+    <loc>https://panchaltools.com/ai-tools/ai-audio-to-text.html</loc>
     <lastmod>2026-11-30</lastmod>
     <priority>0.85</priority>
   </url>
 
   <!-- AI Tool 3: AI Background Remover -->
   <url>
-    <loc>https://panchaltools.com/all-tools/ai-tools/ai-background-remover.html</loc>
+    <loc>https://panchaltools.com/ai-tools/ai-background-remover.html</loc>
     <lastmod>2026-11-30</lastmod>
     <priority>0.85</priority>
   </url>
 
   <!-- AI Tool 4: AI ChatGPT & Claude Conversation Exporter -->
   <url>
-    <loc>https://panchaltools.com/all-tools/ai-tools/ai-chatgpt-claude-conversation-exporter.html</loc>
+    <loc>https://panchaltools.com/ai-tools/ai-chatgpt-claude-conversation-exporter.html</loc>
     <lastmod>2026-11-30</lastmod>
     <priority>0.85</priority>
   </url>
 
   <!-- AI Tool 5: AI Colour Palette & Brand Kit Generator -->
   <url>
-    <loc>https://panchaltools.com/all-tools/ai-tools/ai-colour-palette-and-brand-kit-generator.html</loc>
+    <loc>https://panchaltools.com/ai-tools/ai-colour-palette-and-brand-kit-generator.html</loc>
     <lastmod>2026-11-30</lastmod>
     <priority>0.85</priority>
   </url>
 
   <!-- AI Tool 6: AI Face Blur -->
   <url>
-    <loc>https://panchaltools.com/all-tools/ai-tools/ai-face-blur.html</loc>
+    <loc>https://panchaltools.com/ai-tools/ai-face-blur.html</loc>
     <lastmod>2026-11-30</lastmod>
     <priority>0.85</priority>
   </url>
 
   <!-- AI Tool 7: AI Image to Prompt Generator -->
   <url>
-    <loc>https://panchaltools.com/all-tools/ai-tools/ai-image-to-prompt-generator.html</loc>
+    <loc>https://panchaltools.com/ai-tools/ai-image-to-prompt-generator.html</loc>
     <lastmod>2026-11-30</lastmod>
     <priority>0.85</priority>
   </url>
 
   <!-- AI Tool 8: AI Image Upscaler -->
   <url>
-    <loc>https://panchaltools.com/all-tools/ai-tools/ai-image-upscaler.html</loc>
+    <loc>https://panchaltools.com/ai-tools/ai-image-upscaler.html</loc>
     <lastmod>2026-11-30</lastmod>
     <priority>0.85</priority>
   </url>
 
   <!-- AI Tool 9: AI OCR -->
   <url>
-    <loc>https://panchaltools.com/all-tools/ai-tools/ai-ocr.html</loc>
+    <loc>https://panchaltools.com/ai-tools/ai-ocr.html</loc>
     <lastmod>2026-11-30</lastmod>
     <priority>0.85</priority>
   </url>
 
   <!-- AI Tool 10: AI Prompt Builder -->
   <url>
-    <loc>https://panchaltools.com/all-tools/ai-tools/ai-prompt-builder.html</loc>
+    <loc>https://panchaltools.com/ai-tools/ai-prompt-builder.html</loc>
     <lastmod>2026-11-30</lastmod>
     <priority>0.85</priority>
   </url>
 
   <!-- AI Tool 11: AI Prompt Library & Variable Replacer -->
   <url>
-    <loc>https://panchaltools.com/all-tools/ai-tools/ai-prompt-library-and-variable-replacer.html</loc>
+    <loc>https://panchaltools.com/ai-tools/ai-prompt-library-and-variable-replacer.html</loc>
     <lastmod>2026-11-30</lastmod>
     <priority>0.85</priority>
   </url>
 
   <!-- AI Tool 12: AI Regex & SQL Query Builder -->
   <url>
-    <loc>https://panchaltools.com/all-tools/ai-tools/ai-regex-and-sql-query-builder.html</loc>
+    <loc>https://panchaltools.com/ai-tools/ai-regex-and-sql-query-builder.html</loc>
     <lastmod>2026-11-30</lastmod>
     <priority>0.85</priority>
   </url>
 
   <!-- AI Tool 13: AI Resume Bullet Point & Bio Optimizer -->
   <url>
-    <loc>https://panchaltools.com/all-tools/ai-tools/ai-resume-bullet-point-and-bio-optimizer.html</loc>
+    <loc>https://panchaltools.com/ai-tools/ai-resume-bullet-point-and-bio-optimizer.html</loc>
     <lastmod>2026-11-30</lastmod>
     <priority>0.85</priority>
   </url>
 
   <!-- AI Tool 14: AI Social Media Carousel & Thread Splitter -->
   <url>
-    <loc>https://panchaltools.com/all-tools/ai-tools/ai-social-media-carousel-and-thread-splitter.html</loc>
+    <loc>https://panchaltools.com/ai-tools/ai-social-media-carousel-and-thread-splitter.html</loc>
     <lastmod>2026-11-30</lastmod>
     <priority>0.85</priority>
   </url>
 
   <!-- AI Tool 15: AI Text Humanizer -->
   <url>
-    <loc>https://panchaltools.com/all-tools/ai-tools/ai-text-humanizer.html</loc>
+    <loc>https://panchaltools.com/ai-tools/ai-text-humanizer.html</loc>
     <lastmod>2026-11-30</lastmod>
     <priority>0.85</priority>
   </url>
 
   <!-- AI Tool 16: AI Text to Speech -->
   <url>
-    <loc>https://panchaltools.com/all-tools/ai-tools/ai-text-to-speech.html</loc>
+    <loc>https://panchaltools.com/ai-tools/ai-text-to-speech.html</loc>
     <lastmod>2026-11-30</lastmod>
     <priority>0.85</priority>
   </url>
 
   <!-- AI Tool 17: AI Token Cost Calculator -->
   <url>
-    <loc>https://panchaltools.com/all-tools/ai-tools/ai-token-cost-calculator.html</loc>
+    <loc>https://panchaltools.com/ai-tools/ai-token-cost-calculator.html</loc>
     <lastmod>2026-11-30</lastmod>
     <priority>0.85</priority>
   </url>
 
   <!-- AI Tool 18: AI Video Script Generator -->
   <url>
-    <loc>https://panchaltools.com/all-tools/ai-tools/ai-video-script-generator.html</loc>
+    <loc>https://panchaltools.com/ai-tools/ai-video-script-generator.html</loc>
     <lastmod>2026-11-30</lastmod>
     <priority>0.85</priority>
   </url>
 
   <!-- AI Tool 19: AI Watermark Cleaner -->
   <url>
-    <loc>https://panchaltools.com/all-tools/ai-tools/ai-watermark-cleaner.html</loc>
+    <loc>https://panchaltools.com/ai-tools/ai-watermark-cleaner.html</loc>
     <lastmod>2026-11-30</lastmod>
     <priority>0.85</priority>
   </url>
 
   <!-- AI Tool 20: AI YouTube Title, Tag & Hashtag Generator -->
   <url>
-    <loc>https://panchaltools.com/all-tools/ai-tools/ai-youtube-title-tag-hashtag-generator.html</loc>
+    <loc>https://panchaltools.com/ai-tools/ai-youtube-title-tag-hashtag-generator.html</loc>
     <lastmod>2026-11-30</lastmod>
     <priority>0.85</priority>
   </url>
 
   <!-- Russian Tool 1: Age Calculator -->
   <url>
-    <loc>https://panchaltools.com/all-tools/ru-tools/age-calculator.html</loc>
+    <loc>https://panchaltools.com/ru-tools/age-calculator.html</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.85</priority>
   </url>
