@@ -108,6 +108,11 @@
             cursor: pointer;
         }
 
+        .mini-action-btn.is-active {
+            border-color: var(--primary);
+            color: var(--accent-text);
+        }
+
         .card {
             background: var(--surface);
             max-width: 540px;
@@ -234,20 +239,33 @@
         }
 
         .swatch-btn {
+            position: relative;
             min-width: 0;
             height: 64px;
             border-radius: 8px;
             border: 1px solid rgba(0, 0, 0, 0.15);
             cursor: pointer;
             display: flex;
-            align-items: flex-end;
-            justify-content: center;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-end;
             padding: 5px 3px;
             font-size: 10.5px;
             font-weight: 700;
             overflow: hidden;
             text-overflow: ellipsis;
             white-space: nowrap;
+        }
+
+        .swatch-lock {
+            position: absolute;
+            top: 4px;
+            right: 4px;
+            font-size: 10px;
+            padding: 1px 4px;
+            border-radius: 4px;
+            background: rgba(0, 0, 0, 0.45);
+            color: #fff;
         }
 
         .contrast-line {
@@ -265,6 +283,34 @@
             flex-wrap: wrap;
             gap: 6px;
             margin-top: 10px;
+        }
+
+        .history-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 10px;
+        }
+
+        .history-chip {
+            min-width: 0;
+            padding: 4px 8px;
+            border-radius: 999px;
+            border: 1px solid var(--control-border);
+            background: var(--surface);
+            color: var(--ink);
+            font-size: 11px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .pair-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            align-items: center;
+            margin-top: 10px;
+            font-size: 12px;
         }
 
         .status-text {
@@ -361,11 +407,28 @@
                 <span id="contrastWhite">White text: -</span>
             </div>
 
+            <div class="pair-row notranslate">
+                <label for="pairBg">BG</label>
+                <select id="pairBg" aria-label="Background swatch"></select>
+                <label for="pairFg">FG</label>
+                <select id="pairFg" aria-label="Foreground swatch"></select>
+                <span id="pairResult">-</span>
+            </div>
+
             <div class="export-row">
                 <button type="button" class="mini-action-btn" id="btnExportSvg">Download SVG</button>
                 <button type="button" class="mini-action-btn" id="btnCopyTailwind">Copy Tailwind</button>
                 <button type="button" class="mini-action-btn" id="btnCopyJson">Copy JSON</button>
+                <button type="button" class="mini-action-btn" id="btnCopyScss">Copy SCSS</button>
+                <button type="button" class="mini-action-btn" id="btnCopyGradient">Copy Gradient</button>
+                <button type="button" class="mini-action-btn" id="btnCopyLink">Copy Link</button>
+                <button type="button" class="mini-action-btn" id="btnCopyAllHex">Copy All HEX</button>
+                <button type="button" class="mini-action-btn" id="btnLockMode" aria-pressed="false">Lock Mode: Off</button>
+                <button type="button" class="mini-action-btn" id="btnPickImage">Pick From Image</button>
+                <input type="file" id="imageColorFile" accept="image/*" style="display:none;">
             </div>
+
+            <div class="history-row notranslate" id="historyRow" aria-label="Recent colors"></div>
 
             <div class="status-text" id="statusMsg" role="status" aria-live="polite"></div>
         </div>
@@ -399,6 +462,7 @@
 (function() {
   'use strict';
 
+  var STORAGE_KEY = "panchal_color_state_v1";
   var yearEl = document.getElementById("footerYear");
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 
@@ -435,11 +499,20 @@
   var paletteGrid = document.getElementById("paletteGrid");
   var contrastBlack = document.getElementById("contrastBlack");
   var contrastWhite = document.getElementById("contrastWhite");
+  var pairBg = document.getElementById("pairBg");
+  var pairFg = document.getElementById("pairFg");
+  var pairResult = document.getElementById("pairResult");
+  var historyRow = document.getElementById("historyRow");
   var statusMsg = document.getElementById("statusMsg");
   var btnCopyHex = document.getElementById("btnCopyHex");
   var btnCopyRgb = document.getElementById("btnCopyRgb");
   var btnCopyHsl = document.getElementById("btnCopyHsl");
+  var btnLockMode = document.getElementById("btnLockMode");
   var currentPalette = [];
+  var lockedColors = {};
+  var historyColors = [];
+  var lockModeEnabled = false;
+  var svgRevokeTimer = null;
 
   function notify(msg) {
     if (statusMsg) statusMsg.textContent = msg;
@@ -474,6 +547,36 @@
     return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
   }
 
+  function wcagBadge(ratio) {
+    if (ratio >= 7) return "AAA";
+    if (ratio >= 4.5) return "AA";
+    return "Low";
+  }
+
+  function updatePairContrast() {
+    if (!pairBg || !pairFg || !pairResult) return;
+    var bg = normHex(pairBg.value);
+    var fg = normHex(pairFg.value);
+    if (!bg || !fg) return;
+    var r = contrastRatio(bg, fg);
+    pairResult.textContent = r.toFixed(1) + ":1 (" + wcagBadge(r) + ")";
+  }
+
+  function syncPairSelects() {
+    if (!pairBg || !pairFg) return;
+    var prevBg = pairBg.value;
+    var prevFg = pairFg.value;
+    var opts = currentPalette.map(function(hex) {
+      return '<option value="' + hex + '">' + hex + '</option>';
+    }).join("");
+    pairBg.innerHTML = opts;
+    pairFg.innerHTML = opts;
+    if (currentPalette.indexOf(prevBg) !== -1) pairBg.value = prevBg;
+    if (currentPalette.indexOf(prevFg) !== -1) pairFg.value = prevFg;
+    else if (currentPalette.length > 1) pairFg.value = currentPalette[currentPalette.length - 1];
+    updatePairContrast();
+  }
+
   function rgbToHsl(r, g, b) {
     r /= 255; g /= 255; b /= 255;
     var max = Math.max(r, g, b), min = Math.min(r, g, b);
@@ -501,16 +604,68 @@
   }
 
   function copyText(text) {
+    var payload = String(text || "");
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(function() { notify("Copied: " + text); }).catch(function() { notify("Copied: " + text); });
+      navigator.clipboard.writeText(payload)
+        .then(function() { notify("Copied: " + payload); })
+        .catch(function() { fallbackCopy(payload); });
     } else {
-      notify("Copied: " + text);
+      fallbackCopy(payload);
     }
+  }
+
+  function fallbackCopy(payload) {
+    try {
+      var ta = document.createElement("textarea");
+      ta.value = payload;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+      notify("Copied: " + payload);
+    } catch (e) {
+      notify("Copy failed");
+    }
+  }
+
+  function pushHistory(hex) {
+    historyColors = [hex].concat(historyColors.filter(function(c) { return c !== hex; })).slice(0, 5);
+    renderHistory();
+  }
+
+  function renderHistory() {
+    if (!historyRow) return;
+    var frag = document.createDocumentFragment();
+    historyColors.forEach(function(hex) {
+      var chip = document.createElement("button");
+      chip.type = "button";
+      chip.className = "history-chip";
+      chip.style.borderLeft = "10px solid " + hex;
+      chip.textContent = hex;
+      chip.addEventListener("click", function() { applyColor(hex); });
+      frag.appendChild(chip);
+    });
+    historyRow.replaceChildren(frag);
+  }
+
+  function saveState() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({
+        base: normHex(colorInput ? colorInput.value : "#3182CE") || "#3182CE",
+        mode: paletteMode ? paletteMode.value : "analogous",
+        count: swatchCount ? Number(swatchCount.value) : 5,
+        locked: lockedColors,
+        history: historyColors
+      }));
+    } catch (e) {}
   }
 
   function renderShades(hsl) {
     if (!shadesGrid) return;
-    shadesGrid.innerHTML = "";
+    var frag = document.createDocumentFragment();
     [15, 25, 35, 45, 55, 65, 75, 85, 92].forEach(function(l) {
       var hex = hslToHex(hsl.h, hsl.s, l);
       var btn = document.createElement("button");
@@ -519,8 +674,17 @@
       btn.style.background = hex;
       btn.title = hex;
       btn.addEventListener("click", function() { applyColor(hex); });
-      shadesGrid.appendChild(btn);
+      frag.appendChild(btn);
     });
+    shadesGrid.replaceChildren(frag);
+  }
+
+  function toggleLockSlot(idx, hex) {
+    if (lockedColors[idx]) delete lockedColors[idx];
+    else lockedColors[idx] = hex;
+    generatePalette();
+    saveState();
+    notify(lockedColors[idx] ? "Locked " + hex : "Unlocked slot " + (idx + 1));
   }
 
   function generatePalette() {
@@ -538,6 +702,7 @@
     var list = offsets[mode] || offsets.analogous;
 
     currentPalette = Array.from({ length: count }, function(_, i) {
+      if (lockedColors[i] && normHex(lockedColors[i])) return normHex(lockedColors[i]);
       if (mode === "monochromatic") {
         return hslToHex(hsl.h, hsl.s, 22 + Math.round((i / Math.max(1, count - 1)) * 60));
       }
@@ -546,8 +711,8 @@
     });
 
     if (!paletteGrid) return;
-    paletteGrid.innerHTML = "";
-    currentPalette.forEach(function(hex) {
+    var frag = document.createDocumentFragment();
+    currentPalette.forEach(function(hex, idx) {
       var c = hexToRgb(hex);
       var isLight = (c.r * 299 + c.g * 587 + c.b * 114) / 1000 > 140;
       var sw = document.createElement("button");
@@ -555,13 +720,30 @@
       sw.className = "swatch-btn notranslate";
       sw.style.background = hex;
       sw.style.color = isLight ? "#000000" : "#ffffff";
+      sw.title = lockModeEnabled ? "Click to lock/unlock " + hex : "Click to copy " + hex + " (Shift+Click to lock)";
       sw.textContent = hex;
-      sw.addEventListener("click", function() {
+
+      if (lockedColors[idx]) {
+        var lockTag = document.createElement("span");
+        lockTag.className = "swatch-lock";
+        lockTag.textContent = "LOCK";
+        sw.appendChild(lockTag);
+      }
+
+      sw.addEventListener("click", function(ev) {
+        if (ev.shiftKey || lockModeEnabled) {
+          toggleLockSlot(idx, hex);
+          return;
+        }
         applyColor(hex);
         copyText(hex);
       });
-      paletteGrid.appendChild(sw);
+      frag.appendChild(sw);
     });
+    paletteGrid.replaceChildren(frag);
+    syncPairSelects();
+    try { history.replaceState(null, "", "#hex=" + base.slice(1)); } catch (e) {}
+    saveState();
   }
 
   function applyColor(hex) {
@@ -574,80 +756,230 @@
     if (btnCopyHex) btnCopyHex.textContent = valid;
     if (btnCopyRgb) btnCopyRgb.textContent = "rgb(" + rgb.r + ", " + rgb.g + ", " + rgb.b + ")";
     if (btnCopyHsl) btnCopyHsl.textContent = "hsl(" + hsl.h + ", " + hsl.s + "%, " + hsl.l + "%)";
-    var cb = contrastRatio(valid, "#000000").toFixed(1);
-    var cw = contrastRatio(valid, "#FFFFFF").toFixed(1);
-    if (contrastBlack) contrastBlack.textContent = "Black: " + cb + ":1";
-    if (contrastWhite) contrastWhite.textContent = "White: " + cw + ":1";
+    var rBlack = contrastRatio(valid, "#000000");
+    var rWhite = contrastRatio(valid, "#FFFFFF");
+    if (contrastBlack) contrastBlack.textContent = "Black: " + rBlack.toFixed(1) + ":1 (" + wcagBadge(rBlack) + ")";
+    if (contrastWhite) contrastWhite.textContent = "White: " + rWhite.toFixed(1) + ":1 (" + wcagBadge(rWhite) + ")";
+    pushHistory(valid);
     renderShades(hsl);
     generatePalette();
   }
 
   if (colorInput) colorInput.addEventListener("input", function(e) { applyColor(e.target.value); });
-  if (hexInput) hexInput.addEventListener("input", function(e) {
-    var v = normHex(e.target.value);
-    if (v) applyColor(v);
-  });
+  if (hexInput) {
+    hexInput.addEventListener("input", function(e) {
+      var v = normHex(e.target.value);
+      if (v) applyColor(v);
+    });
+    hexInput.addEventListener("keydown", function(e) {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        var v = normHex(e.target.value);
+        if (v) applyColor(v);
+        else notify("Enter valid 3 or 6 digit HEX");
+      }
+    });
+  }
   if (paletteMode) paletteMode.addEventListener("change", generatePalette);
   if (swatchCount) swatchCount.addEventListener("change", generatePalette);
-  document.getElementById("btnGenerate").addEventListener("click", generatePalette);
+  if (pairBg) pairBg.addEventListener("change", updatePairContrast);
+  if (pairFg) pairFg.addEventListener("change", updatePairContrast);
 
-  document.getElementById("btnRandomColor").addEventListener("click", function() {
-    var rnd = "#" + Math.floor(Math.random() * 16777215).toString(16).padStart(6, "0").toUpperCase();
-    applyColor(rnd);
-  });
-
-  document.getElementById("btnResetColor").addEventListener("click", function() {
-    if (paletteMode) paletteMode.value = "analogous";
-    if (swatchCount) swatchCount.value = "5";
-    applyColor("#3182CE");
-    notify("Reset to #3182CE");
-  });
-
-  btnCopyHex.addEventListener("click", function() { copyText(btnCopyHex.textContent); });
-  btnCopyRgb.addEventListener("click", function() { copyText(btnCopyRgb.textContent); });
-  btnCopyHsl.addEventListener("click", function() { copyText(btnCopyHsl.textContent); });
-  document.getElementById("btnCopyCss").addEventListener("click", function() {
-    var css = ":root {\n" + currentPalette.map(function(c, i) { return "  --color-" + (i + 1) + ": " + c + ";"; }).join("\n") + "\n}";
-    copyText(css);
-  });
-
-  document.getElementById("btnCopyTailwind").addEventListener("click", function() {
-    var tw = "colors: {\n" + currentPalette.map(function(c, i) { return "  palette" + (i + 1) + ": '" + c + "',"; }).join("\n") + "\n}";
-    copyText(tw);
-  });
-
-  document.getElementById("btnCopyJson").addEventListener("click", function() {
-    copyText(JSON.stringify({ palette: currentPalette }, null, 2));
-  });
-
-  document.getElementById("btnExportSvg").addEventListener("click", function() {
-    var w = 120;
-    var rects = currentPalette.map(function(c, i) { return '<rect x="' + (i * w) + '" y="0" width="' + w + '" height="120" fill="' + c + '"/>'; }).join("");
-    var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="' + (currentPalette.length * w) + '" height="120">' + rects + '</svg>';
-    var a = document.createElement("a");
-    a.href = URL.createObjectURL(new Blob([svg], { type: "image/svg+xml" }));
-    a.download = "palette.svg";
-    a.click();
-    notify("Downloaded palette.svg");
-  });
-
-  document.getElementById("btnExportPng").addEventListener("click", function() {
-    var canvas = document.createElement("canvas");
-    canvas.width = currentPalette.length * 140;
-    canvas.height = 180;
-    var ctx = canvas.getContext("2d");
-    currentPalette.forEach(function(hex, i) {
-      ctx.fillStyle = hex;
-      ctx.fillRect(i * 140, 0, 140, 180);
+  if (btnLockMode) {
+    btnLockMode.addEventListener("click", function() {
+      lockModeEnabled = !lockModeEnabled;
+      btnLockMode.setAttribute("aria-pressed", String(lockModeEnabled));
+      btnLockMode.textContent = lockModeEnabled ? "Lock Mode: On" : "Lock Mode: Off";
+      btnLockMode.classList.toggle("is-active", lockModeEnabled);
+      generatePalette();
+      notify(lockModeEnabled ? "Tap any swatch to lock/unlock" : "Tap any swatch to copy");
     });
-    var a = document.createElement("a");
-    a.href = canvas.toDataURL("image/png");
-    a.download = "palette.png";
-    a.click();
-    notify("Downloaded palette.png");
-  });
+  }
 
-  applyColor("#3182CE");
+  var btnCopyAllHex = document.getElementById("btnCopyAllHex");
+  if (btnCopyAllHex) {
+    btnCopyAllHex.addEventListener("click", function() {
+      copyText(currentPalette.join(", "));
+    });
+  }
+
+  var btnPickImage = document.getElementById("btnPickImage");
+  var imageColorFile = document.getElementById("imageColorFile");
+  if (btnPickImage && imageColorFile) {
+    btnPickImage.addEventListener("click", function() { imageColorFile.click(); });
+    imageColorFile.addEventListener("change", function(e) {
+      var file = e.target.files && e.target.files[0];
+      if (!file) return;
+      var reader = new FileReader();
+      reader.onload = function(ev) {
+        var img = new Image();
+        img.onload = function() {
+          var c = document.createElement("canvas");
+          c.width = 48;
+          c.height = 48;
+          var ctx = c.getContext("2d");
+          if (!ctx) return;
+          ctx.drawImage(img, 0, 0, 48, 48);
+          var data = ctx.getImageData(0, 0, 48, 48).data;
+          var buckets = {};
+          for (var i = 0; i < data.length; i += 16) {
+            if (data[i + 3] < 128) continue;
+            var r = Math.round(data[i] / 32) * 32;
+            var g = Math.round(data[i + 1] / 32) * 32;
+            var b = Math.round(data[i + 2] / 32) * 32;
+            var key = rgbToHex(r, g, b);
+            buckets[key] = (buckets[key] || 0) + 1;
+          }
+          var best = Object.keys(buckets).sort(function(a, b) { return buckets[b] - buckets[a]; })[0];
+          if (best) {
+            applyColor(best);
+            notify("Picked from image: " + best);
+          }
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+      e.target.value = "";
+    });
+  }
+
+  var btnGenerate = document.getElementById("btnGenerate");
+  if (btnGenerate) btnGenerate.addEventListener("click", generatePalette);
+
+  var btnRandom = document.getElementById("btnRandomColor");
+  if (btnRandom) {
+    btnRandom.addEventListener("click", function() {
+      var rnd = "#" + Math.floor(Math.random() * 16777215).toString(16).padStart(6, "0").toUpperCase();
+      applyColor(rnd);
+    });
+  }
+
+  var btnReset = document.getElementById("btnResetColor");
+  if (btnReset) {
+    btnReset.addEventListener("click", function() {
+      lockedColors = {};
+      historyColors = [];
+      lockModeEnabled = false;
+      if (btnLockMode) {
+        btnLockMode.setAttribute("aria-pressed", "false");
+        btnLockMode.textContent = "Lock Mode: Off";
+        btnLockMode.classList.remove("is-active");
+      }
+      if (paletteMode) paletteMode.value = "analogous";
+      if (swatchCount) swatchCount.value = "5";
+      try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+      applyColor("#3182CE");
+      notify("Reset to #3182CE");
+    });
+  }
+
+  if (btnCopyHex) btnCopyHex.addEventListener("click", function() { copyText(btnCopyHex.textContent); });
+  if (btnCopyRgb) btnCopyRgb.addEventListener("click", function() { copyText(btnCopyRgb.textContent); });
+  if (btnCopyHsl) btnCopyHsl.addEventListener("click", function() { copyText(btnCopyHsl.textContent); });
+
+  var btnCopyCss = document.getElementById("btnCopyCss");
+  if (btnCopyCss) {
+    btnCopyCss.addEventListener("click", function() {
+      var css = ":root {\n" + currentPalette.map(function(c, i) { return "  --color-" + (i + 1) + ": " + c + ";"; }).join("\n") + "\n}";
+      copyText(css);
+    });
+  }
+
+  var btnCopyTailwind = document.getElementById("btnCopyTailwind");
+  if (btnCopyTailwind) {
+    btnCopyTailwind.addEventListener("click", function() {
+      var tw = "colors: {\n" + currentPalette.map(function(c, i) { return "  palette" + (i + 1) + ": '" + c + "',"; }).join("\n") + "\n}";
+      copyText(tw);
+    });
+  }
+
+  var btnCopyJson = document.getElementById("btnCopyJson");
+  if (btnCopyJson) {
+    btnCopyJson.addEventListener("click", function() {
+      copyText(JSON.stringify({ palette: currentPalette }, null, 2));
+    });
+  }
+
+  var btnCopyScss = document.getElementById("btnCopyScss");
+  if (btnCopyScss) {
+    btnCopyScss.addEventListener("click", function() {
+      var scss = currentPalette.map(function(c, i) { return "$color-" + (i + 1) + ": " + c + ";"; }).join("\n");
+      copyText(scss);
+    });
+  }
+
+  var btnCopyGradient = document.getElementById("btnCopyGradient");
+  if (btnCopyGradient) {
+    btnCopyGradient.addEventListener("click", function() {
+      copyText("background: linear-gradient(135deg, " + currentPalette.join(", ") + ");");
+    });
+  }
+
+  var btnCopyLink = document.getElementById("btnCopyLink");
+  if (btnCopyLink) {
+    btnCopyLink.addEventListener("click", function() {
+      var base = normHex(colorInput ? colorInput.value : "#3182CE") || "#3182CE";
+      var url = location.origin + location.pathname + "#hex=" + base.slice(1);
+      copyText(url);
+    });
+  }
+
+  var btnExportSvg = document.getElementById("btnExportSvg");
+  if (btnExportSvg) {
+    btnExportSvg.addEventListener("click", function() {
+      var w = 120;
+      var rects = currentPalette.map(function(c, i) { return '<rect x="' + (i * w) + '" y="0" width="' + w + '" height="120" fill="' + c + '"/>'; }).join("");
+      var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="' + (currentPalette.length * w) + '" height="120">' + rects + '</svg>';
+      var url = URL.createObjectURL(new Blob([svg], { type: "image/svg+xml" }));
+      var a = document.createElement("a");
+      a.href = url;
+      a.download = "palette.svg";
+      a.click();
+      if (svgRevokeTimer) clearTimeout(svgRevokeTimer);
+      svgRevokeTimer = setTimeout(function() { URL.revokeObjectURL(url); }, 1000);
+      notify("Downloaded palette.svg");
+    });
+  }
+
+  var btnExportPng = document.getElementById("btnExportPng");
+  if (btnExportPng) {
+    btnExportPng.addEventListener("click", function() {
+      var canvas = document.createElement("canvas");
+      canvas.width = currentPalette.length * 140;
+      canvas.height = 180;
+      var ctx = canvas.getContext("2d");
+      if (!ctx) return;
+      currentPalette.forEach(function(hex, i) {
+        ctx.fillStyle = hex;
+        ctx.fillRect(i * 140, 0, 140, 180);
+      });
+      var a = document.createElement("a");
+      a.href = canvas.toDataURL("image/png");
+      a.download = "palette.png";
+      a.click();
+      notify("Downloaded palette.png");
+    });
+  }
+
+  var initialHex = "#3182CE";
+  try {
+    var raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      var parsed = JSON.parse(raw);
+      if (parsed && typeof parsed === "object") {
+        if (normHex(parsed.base)) initialHex = normHex(parsed.base);
+        if (paletteMode && parsed.mode) paletteMode.value = parsed.mode;
+        if (swatchCount && parsed.count) swatchCount.value = String(parsed.count);
+        if (parsed.locked && typeof parsed.locked === "object") lockedColors = parsed.locked;
+        if (Array.isArray(parsed.history)) historyColors = parsed.history.filter(normHex).slice(0, 5);
+      }
+    }
+  } catch (e) {}
+
+  var hashMatch = (location.hash || "").match(/hex=([0-9A-Fa-f]{3}|[0-9A-Fa-f]{6})/);
+  if (hashMatch && normHex(hashMatch[1])) initialHex = normHex(hashMatch[1]);
+
+  applyColor(initialHex);
 })();
 </script>
 
