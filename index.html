@@ -1016,7 +1016,7 @@
             <button type="button" class="folder-card" data-category="all" style="--folder-accent: linear-gradient(90deg, #e11d48, #fb923c); --folder-glow: rgba(225, 29, 72, 0.12); --folder-icon-bg: rgba(225, 29, 72, 0.11);">
                 <div class="folder-top">
                     <div class="folder-icon-box">🚀</div>
-                    <span class="folder-count" id="allFolderCount">44 Tools</span>
+                    <span class="folder-count" data-count-for="all" id="allFolderCount">44 Tools</span>
                 </div>
                 <div class="folder-name">Browse All Tools</div>
                 <div class="folder-sub">View every single utility and AI tool together in one complete list</div>
@@ -1773,18 +1773,24 @@
                 if (allFolderCountEl) {
                     allFolderCountEl.textContent = `${totalTools} Tools`;
                 }
+                document.querySelectorAll('[data-count-for="all"]').forEach(el => {
+                    el.textContent = `${totalTools} Tools`;
+                });
                 if (searchInput) {
                     searchInput.placeholder = `Search ${totalTools} tools (e.g., Image, QR, SIP, JSON, OCR)...`;
                 }
 
                 folderCountBadges.forEach(badge => {
                     const targetCat = badge.getAttribute('data-count-for');
+                    if (!targetCat || targetCat === 'all') return;
                     const n = counts[targetCat] || 0;
                     badge.textContent = `${n} ${n === 1 ? 'Tool' : 'Tools'}`;
                 });
             }
 
             syncCounts();
+            window.addEventListener('DOMContentLoaded', syncCounts);
+            window.addEventListener('load', syncCounts);
 
             // State: null = Folder Home View; 'ai' | 'image' | 'developer' | 'text' | 'calculator' | 'ru' | 'all' = Inside Folder View
             let activeFolder = null;
