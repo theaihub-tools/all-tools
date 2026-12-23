@@ -15,7 +15,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#0b0f17">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self' https: data: blob:; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://panchaltools.com; style-src 'self' 'unsafe-inline'; img-src 'self' https: data: blob:; connect-src 'self' https://www.google-analytics.com https://analytics.google.com; object-src 'none'; base-uri 'self';">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' https: data: blob:; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://panchaltools.com https://translate.google.com https://translate.googleapis.com; style-src 'self' 'unsafe-inline' https:; img-src 'self' https: data: blob:; connect-src 'self' https://www.google-analytics.com https://analytics.google.com https://www.googletagmanager.com; object-src 'none'; base-uri 'self';">
 
   <!-- SEO Meta Tags -->
   <title>Case Converter & Word Counter Online | PanchalTools Pro Studio</title>
@@ -426,6 +426,13 @@
     .related-link:hover { border-color: var(--accent); }
     .related-link.primary { background: var(--accent); color: #081018; border-color: var(--accent); }
 
+    .skiptranslate,
+    .goog-te-banner-frame,
+    #google_translate_element {
+      max-width: 100% !important;
+      overflow: hidden !important;
+    }
+
     body.zen-mode .content-section, body.zen-mode footer, body.zen-mode .related-wrap, body.zen-mode .limits-grid { display: none !important; }
     @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
     @media (max-width: 640px) {
@@ -434,10 +441,11 @@
       textarea { height: 215px; }
     }
     @media print {
+      body { background: #fff !important; color: #000 !important; }
       .top-bar, .action-tabs, .tab-panel, .mini-toolbar, .limits-grid, .export-row, .drawer-box, #statusToast, .related-card, footer, .content-section { display: none !important; }
-      .print-header { display: block; }
-      .converter-card { box-shadow: none; border: none; padding: 0; }
-      textarea { border: none; height: auto; }
+      .print-header { display: block; color: #000; }
+      .converter-card { box-shadow: none; border: none; padding: 0; background: #fff; }
+      textarea { border: none; height: auto; color: #000; background: #fff; }
     }
     .in-iframe-mode .content-section, .in-iframe-mode footer, .in-iframe-mode .related-wrap { display: none !important; }
   </style>
@@ -695,7 +703,7 @@
   (function() {
     'use strict';
 
-    const BUILD_VERSION = '6.0.0';
+    const BUILD_VERSION = '6.0.1';
     const DRAFT_KEY = 'panchaltools_case_draft_v6';
     const THEME_KEY = 'aihub_theme';
     const MAX_FILE_BYTES = 10 * 1024 * 1024;
@@ -751,6 +759,12 @@
       showToast('Handled a runtime issue safely.', 'warning');
     });
 
+    ['dragover', 'drop'].forEach(evt => {
+      window.addEventListener(evt, (e) => {
+        if (e.target !== input) e.preventDefault();
+      });
+    });
+
     function syncHistoryButtons() {
       undoBtn.disabled = historyStack.length <= 1;
       redoBtn.disabled = redoStack.length === 0;
@@ -801,8 +815,12 @@
           return count;
         }
       } catch (e) {}
-      const matches = text.match(/\p{Extended_Pictographic}/gu);
-      return matches ? matches.length : 0;
+      try {
+        const matches = text.match(/\p{Extended_Pictographic}/gu);
+        return matches ? matches.length : 0;
+      } catch (e) {
+        return 0;
+      }
     }
 
     function estimateSyllables(word) {
@@ -1146,7 +1164,7 @@
         case 'urlencode': return encodeURIComponent(current);
         case 'urldecode': return decodeURIComponent(current);
         case 'escapehtml': return current.replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
-        case 'unescapehtml': return current.replace(/&amp;|&lt;|&gt;|&quot;|&#39;/g, c => ({ '&amp;':'&','&lt;':'<','&gt;':'>','&quot;':'"','&#39;':"'" }[c]));
+        case 'unescapehtml': return current.replace(/&amp;|&lt;|&gt;|&quot;|&#39;|&#x27;|&apos;/g, c => ({ '&amp;':'&','&lt;':'<','&gt;':'>','&quot;':'"','&#39;':"'",'&#x27;':"'",'&apos;':"'" }[c]));
         case 'jsonformat': return JSON.stringify(JSON.parse(current), null, 2);
         case 'jsonminify': return JSON.stringify(JSON.parse(current));
         case 'cleanspaces': return current.replace(/[ \t]+/g, ' ').replace(/\n{3,}/g, '\n\n').trim();
@@ -1336,8 +1354,16 @@
           throw new Error('fallback');
         }
       } catch (err) {
-        const ta = document.createElement('textarea'); ta.value = val; ta.style.position = 'fixed'; ta.style.opacity = '0';
-        document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta);
+        const ta = document.createElement('textarea');
+        ta.value = val;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        ta.setSelectionRange(0, val.length);
+        try { document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(ta);
       }
       showToast(label);
     }
@@ -1489,6 +1515,13 @@
     }
     const savedDraft = safeStorageGet(DRAFT_KEY);
     if (savedDraft) { input.value = savedDraft; document.getElementById('draftStatus').textContent = 'Restored'; }
+
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('sample') === '1' && !input.value.trim()) {
+      input.value = 'PanchalTools Case Converter Pro Studio helps writers, coders, and editors clean drafts fast.\n\nTry Title Case for API & SEO docs, CONSTANT_CASE, Natural Sort (Item 2, Item 10), JSON Pretty, or export JSON at https://panchaltools.com!';
+      document.getElementById('draftStatus').textContent = 'Sample';
+    }
+
     historyStack = [{ text: normalizeText(input.value), start: 0, end: 0 }];
     syncHistoryButtons();
     updateStatsNow();
@@ -1508,10 +1541,10 @@
         🔢 सम्बंधित Calculator & Utility Tools (Related Tools):
       </h3>
       <div class="related-links">
-        <a href="age-calculator.html" class="related-link">🎂 Age Calculator</a>
+        <a href="jwt-decoder.html" class="related-link">🔑 JWT Decoder Pro</a>
+        <a href="json-formatter.html" class="related-link">🛠️ JSON Formatter</a>
+        <a href="base64-converter.html" class="related-link">🔐 Base64 Converter</a>
         <a href="word-counter.html" class="related-link">📊 Word Counter</a>
-        <a href="days-calculator.html" class="related-link">📅 Days Calculator</a>
-        <a href="unit-converter.html" class="related-link">⚖️ Unit Converter</a>
         <a href="index.html" class="related-link primary">← All Tools</a>
       </div>
     </div>
