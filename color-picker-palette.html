@@ -14,7 +14,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" id="themeColorMeta" content="#3182ce">
     <title>Free Color Picker & Palette Generator | Panchal Tools</title>
-    <meta name="description" content="Pick colors, copy HEX, RGB, and HSL codes, generate color palettes, and export CSS or PNG locally on Panchal Tools.">
+    <meta name="description" content="Pick colors, check contrast, copy HEX/RGB/HSL/CSS/Tailwind/JSON, and export PNG or SVG locally on Panchal Tools.">
     <meta name="robots" content="index, follow, max-image-preview:large">
     <link rel="canonical" href="https://panchaltools.com/color-picker-palette.html">
     <link rel="icon" href="favicon.ico" sizes="any">
@@ -117,6 +117,7 @@
             border: 1px solid var(--border);
             box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
             text-align: center;
+            overflow: hidden;
         }
 
         h1 { font-size: 22px; color: var(--ink); margin: 0 0 6px 0; }
@@ -124,10 +125,10 @@
 
         .picker-row {
             display: flex;
-            gap: 10px;
+            gap: 8px;
             align-items: center;
             justify-content: center;
-            margin-bottom: 14px;
+            margin-bottom: 12px;
             flex-wrap: wrap;
         }
 
@@ -149,10 +150,11 @@
             font-size: 14px;
             background: var(--surface);
             color: var(--ink);
+            max-width: 100%;
         }
 
         input[type="text"] {
-            width: 140px;
+            width: 124px;
             font-weight: 700;
             text-transform: uppercase;
         }
@@ -180,22 +182,23 @@
 
         .result-box {
             margin-top: 18px;
-            padding: 16px;
+            padding: 14px;
             background: var(--result-bg);
             border: 1px solid var(--result-border);
             border-radius: 10px;
             text-align: left;
+            overflow: hidden;
         }
 
         .code-row {
-            display: flex;
-            flex-wrap: wrap;
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
             gap: 8px;
             margin-bottom: 12px;
         }
 
         .code-btn {
-            flex: 1 1 120px;
+            min-width: 0;
             padding: 8px 10px;
             border-radius: 7px;
             border: 1px solid var(--control-border);
@@ -204,16 +207,20 @@
             font-size: 12px;
             font-weight: 700;
             cursor: pointer;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
         }
 
         .shades-grid {
             display: grid;
-            grid-template-columns: repeat(9, 1fr);
+            grid-template-columns: repeat(9, minmax(0, 1fr));
             gap: 5px;
             margin-bottom: 12px;
         }
 
         .shade-btn {
+            min-width: 0;
             height: 28px;
             border-radius: 5px;
             border: 1px solid rgba(0, 0, 0, 0.15);
@@ -222,11 +229,12 @@
 
         .palette-grid {
             display: grid;
-            grid-template-columns: repeat(5, 1fr);
+            grid-template-columns: repeat(auto-fit, minmax(76px, 1fr));
             gap: 6px;
         }
 
         .swatch-btn {
+            min-width: 0;
             height: 64px;
             border-radius: 8px;
             border: 1px solid rgba(0, 0, 0, 0.15);
@@ -234,9 +242,29 @@
             display: flex;
             align-items: flex-end;
             justify-content: center;
-            padding: 5px;
-            font-size: 11px;
+            padding: 5px 3px;
+            font-size: 10.5px;
             font-weight: 700;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .contrast-line {
+            margin-top: 10px;
+            font-size: 12px;
+            color: var(--muted);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            justify-content: space-between;
+        }
+
+        .export-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 10px;
         }
 
         .status-text {
@@ -273,6 +301,11 @@
             text-decoration: none;
             margin: 0 8px;
         }
+
+        @media (max-width: 520px) {
+            .shades-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+            .card { padding: 18px 14px; }
+        }
     </style>
 </head>
 <body id="top">
@@ -289,7 +322,7 @@
 
     <div class="card">
         <h1>Color Picker & Palette Generator</h1>
-        <p class="subtitle">Pick a color, copy HEX/RGB/HSL values, and generate matching palettes</p>
+        <p class="subtitle">Pick a color, check contrast, copy HEX/RGB/HSL/CSS, and export palettes</p>
 
         <div class="picker-row">
             <input type="color" id="colorInput" value="#3182ce" aria-label="Pick base color">
@@ -299,6 +332,11 @@
                 <option value="monochromatic">Monochromatic</option>
                 <option value="triadic">Triadic</option>
                 <option value="complementary">Complementary</option>
+            </select>
+            <select id="swatchCount" aria-label="Number of colors">
+                <option value="3">3 Colors</option>
+                <option value="5" selected>5 Colors</option>
+                <option value="6">6 Colors</option>
             </select>
         </div>
 
@@ -317,6 +355,18 @@
 
             <div class="shades-grid" id="shadesGrid" aria-label="Shades and tints"></div>
             <div class="palette-grid" id="paletteGrid" aria-label="Generated color palette"></div>
+
+            <div class="contrast-line notranslate">
+                <span id="contrastBlack">Black text: -</span>
+                <span id="contrastWhite">White text: -</span>
+            </div>
+
+            <div class="export-row">
+                <button type="button" class="mini-action-btn" id="btnExportSvg">Download SVG</button>
+                <button type="button" class="mini-action-btn" id="btnCopyTailwind">Copy Tailwind</button>
+                <button type="button" class="mini-action-btn" id="btnCopyJson">Copy JSON</button>
+            </div>
+
             <div class="status-text" id="statusMsg" role="status" aria-live="polite"></div>
         </div>
     </div>
@@ -325,8 +375,8 @@
         <h2>How to Use Color Picker</h2>
         <ol>
             <li><strong>Pick a Color:</strong> Use the color wheel or type a HEX code.</li>
-            <li><strong>Choose Harmony:</strong> Select Analogous, Monochromatic, Triadic, or Complementary.</li>
-            <li><strong>Copy or Export:</strong> Click any code button or swatch to copy, or download a PNG palette.</li>
+            <li><strong>Choose Harmony &amp; Count:</strong> Select mode and 3, 5, or 6 colors.</li>
+            <li><strong>Copy or Export:</strong> Click any code, contrast check, or export PNG/SVG/Tailwind/JSON.</li>
         </ol>
     </section>
 
@@ -352,7 +402,7 @@
   var yearEl = document.getElementById("footerYear");
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 
-  // Theme sync (same pattern as Age Calculator)
+  // Theme sync
   var root = document.documentElement;
   var themeBtn = document.getElementById("btnThemeToggle");
   var themeMeta = document.getElementById("themeColorMeta");
@@ -380,8 +430,11 @@
   var colorInput = document.getElementById("colorInput");
   var hexInput = document.getElementById("hexInput");
   var paletteMode = document.getElementById("paletteMode");
+  var swatchCount = document.getElementById("swatchCount");
   var shadesGrid = document.getElementById("shadesGrid");
   var paletteGrid = document.getElementById("paletteGrid");
+  var contrastBlack = document.getElementById("contrastBlack");
+  var contrastWhite = document.getElementById("contrastWhite");
   var statusMsg = document.getElementById("statusMsg");
   var btnCopyHex = document.getElementById("btnCopyHex");
   var btnCopyRgb = document.getElementById("btnCopyRgb");
@@ -407,6 +460,18 @@
   function rgbToHex(r, g, b) {
     var c = function(x) { return Math.max(0, Math.min(255, Math.round(x))).toString(16).padStart(2, "0"); };
     return ("#" + c(r) + c(g) + c(b)).toUpperCase();
+  }
+
+  function srgbLin(c) {
+    var v = c / 255;
+    return v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
+  }
+
+  function contrastRatio(hexA, hexB) {
+    var a = hexToRgb(hexA), b = hexToRgb(hexB);
+    var l1 = 0.2126 * srgbLin(a.r) + 0.7152 * srgbLin(a.g) + 0.0722 * srgbLin(a.b);
+    var l2 = 0.2126 * srgbLin(b.r) + 0.7152 * srgbLin(b.g) + 0.0722 * srgbLin(b.b);
+    return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
   }
 
   function rgbToHsl(r, g, b) {
@@ -463,18 +528,20 @@
     var rgb = hexToRgb(base);
     var hsl = rgbToHsl(rgb.r, rgb.g, rgb.b);
     var mode = paletteMode ? paletteMode.value : "analogous";
+    var count = swatchCount ? Number(swatchCount.value) : 5;
     var offsets = {
-      analogous: [-30, -15, 0, 15, 30],
-      monochromatic: [0, 0, 0, 0, 0],
-      triadic: [0, 120, 240, 60, 180],
-      complementary: [0, 180, 25, 205, 335]
+      analogous: [-30, -15, 0, 15, 30, 45],
+      monochromatic: [0, 0, 0, 0, 0, 0],
+      triadic: [0, 120, 240, 60, 180, 300],
+      complementary: [0, 180, 25, 205, 335, 155]
     };
     var list = offsets[mode] || offsets.analogous;
 
-    currentPalette = list.map(function(off, i) {
+    currentPalette = Array.from({ length: count }, function(_, i) {
       if (mode === "monochromatic") {
-        return hslToHex(hsl.h, hsl.s, 22 + i * 14);
+        return hslToHex(hsl.h, hsl.s, 22 + Math.round((i / Math.max(1, count - 1)) * 60));
       }
+      var off = list[i % list.length];
       return hslToHex(hsl.h + off, hsl.s || 65, Math.max(22, Math.min(82, hsl.l + (i % 2 ? 6 : -4))));
     });
 
@@ -507,6 +574,10 @@
     if (btnCopyHex) btnCopyHex.textContent = valid;
     if (btnCopyRgb) btnCopyRgb.textContent = "rgb(" + rgb.r + ", " + rgb.g + ", " + rgb.b + ")";
     if (btnCopyHsl) btnCopyHsl.textContent = "hsl(" + hsl.h + ", " + hsl.s + "%, " + hsl.l + "%)";
+    var cb = contrastRatio(valid, "#000000").toFixed(1);
+    var cw = contrastRatio(valid, "#FFFFFF").toFixed(1);
+    if (contrastBlack) contrastBlack.textContent = "Black: " + cb + ":1";
+    if (contrastWhite) contrastWhite.textContent = "White: " + cw + ":1";
     renderShades(hsl);
     generatePalette();
   }
@@ -517,6 +588,7 @@
     if (v) applyColor(v);
   });
   if (paletteMode) paletteMode.addEventListener("change", generatePalette);
+  if (swatchCount) swatchCount.addEventListener("change", generatePalette);
   document.getElementById("btnGenerate").addEventListener("click", generatePalette);
 
   document.getElementById("btnRandomColor").addEventListener("click", function() {
@@ -526,6 +598,7 @@
 
   document.getElementById("btnResetColor").addEventListener("click", function() {
     if (paletteMode) paletteMode.value = "analogous";
+    if (swatchCount) swatchCount.value = "5";
     applyColor("#3182CE");
     notify("Reset to #3182CE");
   });
@@ -536,6 +609,26 @@
   document.getElementById("btnCopyCss").addEventListener("click", function() {
     var css = ":root {\n" + currentPalette.map(function(c, i) { return "  --color-" + (i + 1) + ": " + c + ";"; }).join("\n") + "\n}";
     copyText(css);
+  });
+
+  document.getElementById("btnCopyTailwind").addEventListener("click", function() {
+    var tw = "colors: {\n" + currentPalette.map(function(c, i) { return "  palette" + (i + 1) + ": '" + c + "',"; }).join("\n") + "\n}";
+    copyText(tw);
+  });
+
+  document.getElementById("btnCopyJson").addEventListener("click", function() {
+    copyText(JSON.stringify({ palette: currentPalette }, null, 2));
+  });
+
+  document.getElementById("btnExportSvg").addEventListener("click", function() {
+    var w = 120;
+    var rects = currentPalette.map(function(c, i) { return '<rect x="' + (i * w) + '" y="0" width="' + w + '" height="120" fill="' + c + '"/>'; }).join("");
+    var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="' + (currentPalette.length * w) + '" height="120">' + rects + '</svg>';
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([svg], { type: "image/svg+xml" }));
+    a.download = "palette.svg";
+    a.click();
+    notify("Downloaded palette.svg");
   });
 
   document.getElementById("btnExportPng").addEventListener("click", function() {
