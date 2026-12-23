@@ -106,7 +106,6 @@
       width: 100%;
     }
 
-    /* Top Header & Language Switcher */
     .pt-topbar {
       display: flex;
       align-items: center;
@@ -148,25 +147,20 @@
     }
 
     #site-lang-picker {
-      background: var(--bg-surface) !important;
-      border: 1px solid var(--border) !important;
-      color: var(--bright) !important;
-      padding: 7px 12px !important;
-      border-radius: 8px !important;
-      font-size: 12.5px !important;
-      font-weight: 600 !important;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      color: var(--bright);
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 600;
       cursor: pointer;
       min-width: 195px;
-      box-shadow: none !important;
     }
 
-    /* translator.js का बाहरी wrapper छुपाएँ, हेडर वाला #site-lang-picker दिखता रहे */
-    body > div:has(#site-lang-picker),
     .goog-te-banner-frame,
     .goog-te-menu-frame,
-    .skiptranslate:not(#site-lang-picker),
-    body > .skiptranslate,
-    #google_translate_element {
+    body > .skiptranslate {
       display: none !important;
     }
 
@@ -735,7 +729,7 @@
       </a>
       <div class="pt-lang-wrap" id="pt-lang-slot">
         <label class="pt-lang-label" for="site-lang-picker">🌐 Language</label>
-        <select id="site-lang-picker" class="notranslate" aria-label="Select site language">
+        <select id="site-lang-picker" aria-label="Select site language">
           <option value="en">English (US/UK)</option>
           <optgroup label="भारतीय भाषाएँ (Indian Languages)">
             <option value="hi">हिन्दी (Hindi)</option>
@@ -2249,6 +2243,64 @@
         renderPalette();
         updateHistoryButtons();
       })();
+    })();
+  </script>
+
+  <!-- Simple googtrans switcher synced with header picker -->
+  <script>
+    (() => {
+      "use strict";
+      const picker = document.getElementById("site-lang-picker");
+      const slot = document.getElementById("pt-lang-slot");
+      if (!picker) return;
+
+      function getCookie(name) {
+        const m = document.cookie.match(new RegExp("(^|;) ?" + name + "=([^;]*)(;|$)"));
+        return m ? decodeURIComponent(m[2]) : null;
+      }
+
+      function setGoogTrans(lang) {
+        const host = window.location.hostname;
+        const root = host && host.includes(".") ? host.replace(/^www\./, "") : "";
+        const domains = ["", host, root, root ? "." + root : ""].filter((v, i, a) => a.indexOf(v) === i);
+        domains.forEach((d) => {
+          const dom = d ? `; domain=${d}` : "";
+          document.cookie = `googtrans=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/${dom}`;
+          if (lang && lang !== "en") {
+            document.cookie = `googtrans=/en/${lang}; path=/; max-age=31536000${dom}`;
+          }
+        });
+      }
+
+      const saved = getCookie("googtrans");
+      if (saved) {
+        const parts = saved.split("/");
+        const active = parts[parts.length - 1];
+        if (active && Array.from(picker.options).some((o) => o.value === active)) {
+          picker.value = active;
+        }
+      }
+
+      picker.addEventListener("change", () => {
+        setGoogTrans(picker.value);
+        window.location.reload();
+      });
+
+      const hideDuplicatePickers = () => {
+        document.querySelectorAll("#site-lang-picker").forEach((el) => {
+          if (el === picker) return;
+          const wrap = el.closest("div");
+          if (wrap && wrap !== slot) wrap.style.display = "none";
+          else el.style.display = "none";
+        });
+      };
+
+      const obs = new MutationObserver(hideDuplicatePickers);
+      obs.observe(document.body, { childList: true, subtree: true });
+      window.addEventListener("load", () => {
+        hideDuplicatePickers();
+        setTimeout(() => obs.disconnect(), 8000);
+      });
     })();
   </script>
 
