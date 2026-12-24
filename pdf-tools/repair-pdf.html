@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-MEQE82X4L0"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'G-MEQE82X4L0');
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" id="themeColorMeta" content="#3182ce">
+    <title>Free Repair PDF Online | Rebuild &amp; Fix Corrupted PDF Structure</title>
+    <meta name="description" content="Repair and rebuild damaged or non-standard PDF cross-reference tables online for free in your browser. 100% client-side PDF repair with structure diagnostics on Panchal Tools.">
+    <meta name="keywords" content="repair pdf online, fix corrupted pdf, rebuild pdf xref, pdf repair tool free, panchal tools">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="https://panchaltools.com/all-tools/pdf-tools/repair-pdf.html">
+    <link rel="icon" href="../favicon.ico" sizes="any">
+
+    <!-- Open Graph / Social Sharing -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Panchal Tools" />
+    <meta property="og:title" content="Free Online Repair PDF Tool | Panchal Tools" />
+    <meta property="og:description" content="Rebuild PDF cross-reference tables and recover readable pages directly inside your browser." />
+    <meta property="og:url" content="https://panchaltools.com/all-tools/pdf-tools/repair-pdf.html" />
+    <meta property="og:image" content="https://panchaltools.com/all-tools/pdf-tools/repair-pdf-banner.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Free Online Repair PDF Tool | Panchal Tools" />
+    <meta name="twitter:description" content="Rebuild damaged PDF files and export clean repaired PDFs locally in your browser." />
+    <meta name="twitter:image" content="https://panchaltools.com/all-tools/pdf-tools/repair-pdf-banner.jpg" />
+
+    <!-- pdf-lib & PDF.js -->
+    <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" defer></script>
+
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebApplication",
+          "name": "Panchal Tools Repair PDF",
+          "url": "https://panchaltools.com/all-tools/pdf-tools/repair-pdf.html",
+          "applicationCategory": "UtilitiesApplication",
+          "operatingSystem": "All modern browsers",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "INR"
+          }
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "How does the Repair PDF tool fix damaged files?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "It parses the PDF object structure in tolerant mode, rebuilds a clean cross-reference table, and falls back to page raster recovery if structural objects are damaged."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Are my damaged PDFs uploaded to a server?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No. All repair and recovery steps run locally in your browser."
+              }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+
+    <style>
+        :root {
+            --bg: #f0f2f5;
+            --surface: #ffffff;
+            --surface-alt: #f8fafc;
+            --result-bg: #ebf8ff;
+            --result-border: #bee3f8;
+            --ink: #1a202c;
+            --body: #2d3748;
+            --muted: #4a5568;
+            --subtle: #718096;
+            --border: #e2e8f0;
+            --control-border: #cbd5e0;
+            --primary: #3182ce;
+            --primary-dark: #2b6cb0;
+            --accent-text: #2b6cb0;
+            --ok-bg: #f0fff4;
+            --ok-border: #9ae6b4;
+            --ok-ink: #22543d;
+            --err-bg: #fff5f5;
+            --err-border: #feb2b2;
+            --err-ink: #c53030;
+        }
+
+        [data-theme="dark"] {
+            --bg: #0b1120;
+            --surface: #111827;
+            --surface-alt: #1e293b;
+            --result-bg: #172554;
+            --result-border: #1d4ed8;
+            --ink: #f8fafc;
+            --body: #e2e8f0;
+            --muted: #cbd5e1;
+            --subtle: #94a3b8;
+            --border: #334155;
+            --control-border: #475569;
+            --primary: #3b82f6;
+            --primary-dark: #2563eb;
+            --accent-text: #93c5fd;
+            --ok-bg: #052e16;
+            --ok-border: #166534;
+            --ok-ink: #86efac;
+            --err-bg: #450a0a;
+            --err-border: #b91c1c;
+            --err-ink: #fca5a5;
+        }
+
+        * {
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+        }
+
+        :focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            background: var(--bg);
+            margin: 0;
+            padding: 18px 10px;
+            color: var(--body);
+            line-height: 1.6;
+        }
+
+        html.in-iframe-mode, html.in-iframe-mode body {
+            padding: 8px !important;
+            overflow: hidden !important;
+            background: transparent !important;
+        }
+
+        .skip-link {
+            position: absolute;
+            left: -9999px;
+            width: 1px;
+            height: 1px;
+            overflow: hidden;
+        }
+
+        .skip-link:focus {
+            position: fixed;
+            left: 12px;
+            top: 12px;
+            width: auto;
+            height: auto;
+            padding: 8px 14px;
+            background: var(--ink);
+            color: var(--surface);
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 700;
+            z-index: 1000;
+        }
+
+        .main-container {
+            max-width: 880px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 22px;
+        }
+
+        .top-strip {
+            max-width: 640px;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 8px 14px;
+            font-size: 12.5px;
+        }
+
+        .top-strip a { color: var(--accent-text); font-weight: 600; text-decoration: none; }
+        .top-strip a:hover { text-decoration: underline; }
+
+        .mini-action-btn {
+            padding: 5px 10px;
+            border-radius: 6px;
+            border: 1px solid var(--control-border);
+            background: var(--surface-alt);
+            color: var(--body);
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .mini-action-btn:hover { border-color: var(--primary); }
+
+        .card {
+            background: var(--surface);
+            max-width: 640px;
+            width: 100%;
+            padding: 24px;
+            border-radius: 14px;
+            border: 1px solid var(--border);
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+            text-align: center;
+        }
+
+        h1 { font-size: 22px; color: var(--ink); margin: 0 0 6px 0; }
+        p.subtitle { color: var(--muted); font-size: 13px; margin: 0 0 18px 0; }
+
+        .drop-zone {
+            border: 2px dashed var(--control-border);
+            background: var(--surface-alt);
+            border-radius: 12px;
+            padding: 26px 16px;
+            cursor: pointer;
+            margin-bottom: 14px;
+        }
+
+        .drop-zone:hover, .drop-zone.dragover {
+            border-color: var(--primary);
+            background: var(--result-bg);
+        }
+
+        .drop-zone-icon { font-size: 30px; display: block; margin-bottom: 6px; }
+        .drop-zone-title { font-size: 14px; font-weight: 700; color: var(--ink); margin-bottom: 4px; }
+        .drop-zone-sub { font-size: 12px; color: var(--subtle); }
+        #pdfFileInput { display: none; }
+
+        select.pro-select {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid var(--control-border);
+            border-radius: 8px;
+            font-size: 13.5px;
+            background: var(--surface);
+            color: var(--ink);
+            margin-bottom: 14px;
+        }
+
+        .btn-calc {
+            width: 100%;
+            background: var(--primary);
+            color: #ffffff;
+            border: none;
+            border-radius: 8px;
+            padding: 12px;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .btn-calc:hover { background: var(--primary-dark); }
+
+        .error-inline {
+            display: none;
+            margin-top: 10px;
+            padding: 10px 12px;
+            border-radius: 8px;
+            background: var(--err-bg);
+            border: 1px solid var(--err-border);
+            color: var(--err-ink);
+            font-size: 13px;
+            font-weight: 600;
+            text-align: left;
+        }
+
+        #result {
+            display: none;
+            margin-top: 18px;
+            padding: 16px;
+            background: var(--result-bg);
+            border: 1px solid var(--result-border);
+            border-radius: 10px;
+            text-align: left;
+        }
+
+        .res-title { font-size: 14px; color: var(--accent-text); font-weight: 700; margin-bottom: 6px; }
+        .res-log {
+            font-size: 12.5px;
+            color: var(--body);
+            background: var(--surface);
+            border: 1px solid var(--result-border);
+            border-radius: 8px;
+            padding: 10px 12px;
+            margin: 8px 0 12px 0;
+            line-height: 1.6;
+        }
+
+        .btn-download {
+            width: 100%;
+            background: #2f855a;
+            color: #ffffff;
+            border: none;
+            border-radius: 8px;
+            padding: 11px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .seo-text {
+            text-align: left;
+            font-size: 12px;
+            color: var(--subtle);
+            margin-top: 22px;
+            border-top: 1px solid var(--border);
+            padding-top: 14px;
+        }
+
+        .content-section {
+            width: 100%;
+            max-width: 640px;
+            padding: 24px;
+            border-radius: 12px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            line-height: 1.7;
+        }
+
+        .content-section h2 { font-size: 1.3rem; margin-top: 0; color: var(--ink); }
+        .content-section h3 { font-size: 1.08rem; margin-top: 20px; color: var(--accent-text); }
+        .content-section ol { padding-left: 20px; }
+
+        .faq-item {
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            background: var(--surface-alt);
+            padding: 10px 14px;
+            margin-bottom: 10px;
+        }
+
+        .faq-item summary { cursor: pointer; font-weight: 700; color: var(--ink); font-size: 14px; }
+        .faq-item p { margin: 6px 0 0 0; font-size: 13.5px; color: var(--muted); }
+
+        .related-box {
+            width: 100%;
+            max-width: 640px;
+            background: var(--surface);
+            border: 1px solid var(--control-border);
+            border-radius: 12px;
+            padding: 20px;
+        }
+
+        .related-box h3 { font-size: 16px; font-weight: 700; margin: 0 0 12px 0; color: var(--ink); }
+        .related-links { display: flex; flex-wrap: wrap; gap: 10px; }
+
+        .related-chip {
+            padding: 8px 14px;
+            background: rgba(147, 51, 234, 0.1);
+            color: #9333ea;
+            text-decoration: none;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        [data-theme="dark"] .related-chip { color: #d8b4fe; }
+        .related-chip.all-btn { background: #9333ea; color: #ffffff; }
+        .related-chip.wa-btn { background: #25D366; color: #ffffff; }
+
+        footer {
+            width: 100%;
+            text-align: center;
+            padding: 24px 15px;
+            border-top: 1px solid var(--border);
+            background-color: var(--surface);
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        footer a { color: var(--primary); text-decoration: none; margin: 0 8px; }
+        footer a:hover { text-decoration: underline; }
+
+        .social-share-wrap { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border); }
+        .social-share-title { font-size: 13px; font-weight: 700; color: var(--muted); margin-bottom: 10px; text-align: left; }
+        .social-share-buttons { display: flex; flex-wrap: wrap; gap: 8px; }
+
+        .share-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 7px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            color: #ffffff;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+        }
+
+        .share-whatsapp { background-color: #25D366; }
+        .share-facebook { background-color: #1877F2; }
+        .share-twitter { background-color: #000000; }
+        .share-telegram { background-color: #229ED9; }
+        .share-linkedin { background-color: #0A66C2; }
+        .share-copy { background-color: #4B5563; }
+
+        .in-iframe-mode .top-strip,
+        .in-iframe-mode .content-section,
+        .in-iframe-mode footer,
+        .in-iframe-mode .related-box,
+        .in-iframe-mode .social-share-wrap,
+        .in-iframe-mode #auto-embed-generator { display: none !important; }
+    </style>
+</head>
+<body id="top">
+<a href="#main-content" class="skip-link">Skip to main content</a>
+
+<div class="main-container" id="main-content">
+
+    <div class="top-strip">
+        <a href="../index.html">← All Tools (Panchal Tools)</a>
+        <div>
+            <button type="button" class="mini-action-btn" id="btnResetTool">Reset</button>
+            <button type="button" class="mini-action-btn" id="btnThemeToggle" aria-pressed="false">Dark Mode</button>
+        </div>
+    </div>
+
+    <div class="card">
+        <h1>Repair PDF Online</h1>
+        <p class="subtitle">Rebuild damaged PDF cross-reference tables and recover readable pages in your browser</p>
+
+        <div class="drop-zone" id="dropZone" role="button" tabindex="0" aria-label="Select damaged PDF file">
+            <span class="drop-zone-icon">🛠️</span>
+            <div class="drop-zone-title" id="dropTitle">Click to select a PDF file or drag &amp; drop here</div>
+            <div class="drop-zone-sub" id="dropSub">100% client-side PDF structure rebuild</div>
+            <input type="file" id="pdfFileInput" accept="application/pdf,.pdf">
+        </div>
+
+        <label for="repairMode" style="display:block;text-align:left;font-size:13px;font-weight:700;margin-bottom:6px;">Repair Strategy:</label>
+        <select id="repairMode" class="pro-select">
+            <option value="auto">Auto (Structural XRef Rebuild + Visual Page Recovery Fallback)</option>
+            <option value="structure">Structural Rebuild Only (Fastest, keeps vector text)</option>
+            <option value="visual">Deep Page Recovery (Re-renders readable pages into fresh PDF)</option>
+        </select>
+
+        <button type="button" class="btn-calc" id="btnRepair">Repair &amp; Rebuild PDF</button>
+
+        <div class="error-inline" id="errorBox" role="alert"></div>
+
+        <div id="result" aria-live="polite">
+            <div class="res-title">PDF Repair Summary</div>
+            <div class="res-log" id="repairLog"></div>
+            <button type="button" class="btn-download" id="btnDownloadRepaired">⬇ Download Repaired PDF</button>
+        </div>
+
+        <!-- Comprehensive Social Share Buttons -->
+        <div class="social-share-wrap" id="socialShareSection">
+            <div class="social-share-title">🔗 Share this tool:</div>
+            <div class="social-share-buttons">
+                <a href="#" class="share-btn share-whatsapp" data-platform="whatsapp">💬 WhatsApp</a>
+                <a href="#" class="share-btn share-facebook" data-platform="facebook">📘 Facebook</a>
+                <a href="#" class="share-btn share-twitter" data-platform="twitter">✖ Twitter / X</a>
+                <a href="#" class="share-btn share-telegram" data-platform="telegram">✈ Telegram</a>
+                <a href="#" class="share-btn share-linkedin" data-platform="linkedin">💼 LinkedIn</a>
+                <button type="button" class="share-btn share-copy" id="btnCopyPageLink">📋 Copy Link</button>
+            </div>
+        </div>
+
+        <div class="seo-text">
+            <strong>Key Features:</strong>
+            <ul>
+                <li>Rebuilds broken cross-reference (XRef) tables and object streams</li>
+                <li>Fallback page recovery for partially corrupted PDFs</li>
+                <li>Header &amp; EOF signature diagnostics before repair</li>
+                <li>100% browser-based processing with zero file uploads</li>
+            </ul>
+        </div>
+
+        <!-- Automatic "Copy Embed Code" Box -->
+        <div id="auto-embed-generator"></div>
+    </div>
+
+    <!-- SEO Content Section -->
+    <section class="content-section">
+        <h2>Online Repair PDF Tool — Panchal Tools</h2>
+        <p>The free Repair PDF tool by Panchal Tools reconstructs damaged cross-reference tables and extracts recoverable pages into a clean, standards-compliant PDF right inside your browser.</p>
+
+        <h3>How to Use This Tool</h3>
+        <ol>
+            <li><strong>Select PDF:</strong> Upload the damaged or unreadable <code>.pdf</code> file.</li>
+            <li><strong>Choose Strategy:</strong> Keep <em>Auto</em> selected for structural rebuild with visual recovery fallback.</li>
+            <li><strong>Repair &amp; Download:</strong> Click <em>Repair &amp; Rebuild PDF</em> and save your fixed file.</li>
+        </ol>
+
+        <h3>Frequently Asked Questions (FAQs)</h3>
+        <details class="faq-item">
+            <summary>1. What kind of PDF issues can this repair?</summary>
+            <p>It fixes missing EOF markers, broken XRef tables, and non-standard object serialization, and can re-render readable pages into a fresh PDF.</p>
+        </details>
+        <details class="faq-item">
+            <summary>2. Is my file uploaded anywhere?</summary>
+            <p>No. All diagnostics and rebuilding run locally inside your browser.</p>
+        </details>
+    </section>
+
+    <section class="related-box" aria-label="Related PDF and Utility Tools">
+        <h3>📄 Related PDF &amp; Utility Tools:</h3>
+        <div class="related-links">
+            <a href="flatten-pdf.html" class="related-chip">📑 Flatten PDF</a>
+            <a href="compress-pdf.html" class="related-chip">🗜️ Compress PDF</a>
+            <a href="../age-calculator.html" class="related-chip">🎂 Age Calculator</a>
+            <a href="../index.html" class="related-chip all-btn">← All Tools</a>
+            <a href="#" class="related-chip wa-btn" id="relatedWhatsAppShare" rel="noopener noreferrer">💬 Share on WhatsApp</a>
+        </div>
+    </section>
+
+</div>
+
+<footer>
+    <p style="margin: 0 0 10px 0; color: var(--subtle);">
+        &copy; <span id="footerYear">2026</span> <strong>Panchal Tools</strong>. All rights reserved.
+    </p>
+    <p style="margin: 0;">
+        <a href="../index.html">Home</a> |
+        <a href="../about.html">About Us</a> |
+        <a href="../contact.html">Contact Us</a> |
+        <a href="../privacy-policy.html">Privacy Policy</a> |
+        <a href="../terms.html">Terms &amp; Conditions</a>
+    </p>
+</footer>
+
+<script>
+(function() {
+  'use strict';
+
+  var yearEl = document.getElementById("footerYear");
+  if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+
+  var root = document.documentElement;
+  var themeBtn = document.getElementById("btnThemeToggle");
+  var themeMeta = document.getElementById("themeColorMeta");
+  function setTheme(mode) {
+    var isDark = mode === "dark";
+    root.setAttribute("data-theme", isDark ? "dark" : "light");
+    if (themeBtn) {
+      themeBtn.setAttribute("aria-pressed", String(isDark));
+      themeBtn.textContent = isDark ? "Light Mode" : "Dark Mode";
+    }
+    if (themeMeta) themeMeta.setAttribute("content", isDark ? "#0b1120" : "#3182ce");
+    try { localStorage.setItem("panchal_theme", mode); } catch (e) {}
+  }
+  try {
+    var savedTheme = localStorage.getItem("panchal_theme");
+    if (savedTheme === "dark" || savedTheme === "light") setTheme(savedTheme);
+  } catch (e) {}
+  if (themeBtn) {
+    themeBtn.addEventListener("click", function() {
+      var cur = root.getAttribute("data-theme") === "dark" ? "dark" : "light";
+      setTheme(cur === "dark" ? "light" : "dark");
+    });
+  }
+
+  function copyTextSafe(text, onDone) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function() { if (onDone) onDone(); }).catch(function() { fallbackCopy(text, onDone); });
+    } else {
+      fallbackCopy(text, onDone);
+    }
+  }
+
+  function fallbackCopy(text, onDone) {
+    try {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.left = "-9999px";
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+      if (onDone) onDone();
+    } catch (e) {}
+  }
+
+  var dropZone = document.getElementById("dropZone");
+  var dropTitle = document.getElementById("dropTitle");
+  var dropSub = document.getElementById("dropSub");
+  var fileInput = document.getElementById("pdfFileInput");
+  var repairMode = document.getElementById("repairMode");
+  var errorBox = document.getElementById("errorBox");
+  var resultBox = document.getElementById("result");
+  var repairLog = document.getElementById("repairLog");
+  var btnDownloadRepaired = document.getElementById("btnDownloadRepaired");
+
+  var selectedFile = null;
+  var repairedBlobUrl = null;
+
+  function showError(msg) {
+    if (errorBox) {
+      errorBox.textContent = msg;
+      errorBox.style.display = "block";
+    }
+  }
+
+  function clearError() {
+    if (errorBox) {
+      errorBox.textContent = "";
+      errorBox.style.display = "none";
+    }
+  }
+
+  function selectFile(file) {
+    clearError();
+    if (!file) return;
+    selectedFile = file;
+    if (dropTitle) dropTitle.textContent = file.name;
+    if (dropSub) dropSub.textContent = (file.size / 1024).toFixed(1) + " KB • Ready to repair";
+  }
+
+  if (dropZone && fileInput) {
+    dropZone.addEventListener("click", function() { fileInput.click(); });
+    dropZone.addEventListener("keydown", function(e) {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); fileInput.click(); }
+    });
+    fileInput.addEventListener("change", function(e) {
+      if (e.target.files && e.target.files[0]) selectFile(e.target.files[0]);
+    });
+    ["dragenter", "dragover"].forEach(function(evt) {
+      dropZone.addEventListener(evt, function(e) { e.preventDefault(); dropZone.classList.add("dragover"); });
+    });
+    ["dragleave", "drop"].forEach(function(evt) {
+      dropZone.addEventListener(evt, function(e) { e.preventDefault(); dropZone.classList.remove("dragover"); });
+    });
+    dropZone.addEventListener("drop", function(e) {
+      if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]) selectFile(e.dataTransfer.files[0]);
+    });
+  }
+
+  async function rebuildStructurally(bytes) {
+    var srcDoc = await window.PDFLib.PDFDocument.load(bytes, {
+      ignoreEncryption: true,
+      updateMetadata: false,
+      throwOnInvalidObject: false
+    });
+    var newDoc = await window.PDFLib.PDFDocument.create();
+    var indices = srcDoc.getPageIndices();
+    var copied = await newDoc.copyPages(srcDoc, indices);
+    copied.forEach(function(p) { newDoc.addPage(p); });
+    var outBytes = await newDoc.save({ useObjectStreams: false });
+    return { bytes: outBytes, pageCount: copied.length, method: "Structural XRef & Object Table Rebuild" };
+  }
+
+  async function recoverVisually(bytes) {
+    if (!window.pdfjsLib) throw new Error("PDF.js not loaded");
+    window.pdfjsLib.GlobalWorkerOptions.workerSrc =
+      "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+
+    var pdf = await window.pdfjsLib.getDocument({ data: bytes.slice(0) }).promise;
+    var outDoc = await window.PDFLib.PDFDocument.create();
+    var recoveredCount = 0;
+
+    for (var i = 1; i <= pdf.numPages; i++) {
+      try {
+        var page = await pdf.getPage(i);
+        var viewport = page.getViewport({ scale: 1.5 });
+        var canvas = document.createElement("canvas");
+        canvas.width = Math.floor(viewport.width);
+        canvas.height = Math.floor(viewport.height);
+        var ctx = canvas.getContext("2d");
+        await page.render({ canvasContext: ctx, viewport: viewport }).promise;
+        var jpgDataUrl = canvas.toDataURL("image/jpeg", 0.92);
+        var jpgImg = await outDoc.embedJpg(jpgDataUrl);
+        var pdfPage = outDoc.addPage([viewport.width, viewport.height]);
+        pdfPage.drawImage(jpgImg, { x: 0, y: 0, width: viewport.width, height: viewport.height });
+        recoveredCount++;
+      } catch (pageErr) {}
+    }
+
+    if (recoveredCount === 0) throw new Error("No recoverable pages found.");
+    var outBytes = await outDoc.save();
+    return { bytes: outBytes, pageCount: recoveredCount, method: "Deep Visual Page Recovery (" + recoveredCount + "/" + pdf.numPages + " pages)" };
+  }
+
+  var btnRepair = document.getElementById("btnRepair");
+  if (btnRepair) {
+    btnRepair.addEventListener("click", async function() {
+      clearError();
+      if (!selectedFile) {
+        showError("Please select a PDF file first.");
+        return;
+      }
+      if (!window.PDFLib) {
+        showError("PDF repair library is still loading. Please try again in a second.");
+        return;
+      }
+
+      btnRepair.disabled = true;
+      btnRepair.textContent = "Repairing PDF...";
+
+      try {
+        var buf = await selectedFile.arrayBuffer();
+        var bytes = new Uint8Array(buf);
+        var headerStr = new TextDecoder("latin1").decode(bytes.slice(0, 1024));
+        var tailStr = new TextDecoder("latin1").decode(bytes.slice(Math.max(0, bytes.length - 1024)));
+        var hasHeader = headerStr.indexOf("%PDF-") !== -1;
+        var hasEof = tailStr.indexOf("%%EOF") !== -1;
+
+        var mode = repairMode ? repairMode.value : "auto";
+        var outcome = null;
+
+        if (mode === "structure") {
+          outcome = await rebuildStructurally(bytes);
+        } else if (mode === "visual") {
+          outcome = await recoverVisually(bytes);
+        } else {
+          try {
+            outcome = await rebuildStructurally(bytes);
+          } catch (e1) {
+            outcome = await recoverVisually(bytes);
+          }
+        }
+
+        if (repairedBlobUrl) URL.revokeObjectURL(repairedBlobUrl);
+        var blob = new Blob([outcome.bytes], { type: "application/pdf" });
+        repairedBlobUrl = URL.createObjectURL(blob);
+
+        if (repairLog) {
+          repairLog.innerHTML =
+            "<strong>File:</strong> " + selectedFile.name + "<br>" +
+            "<strong>Header Check:</strong> " + (hasHeader ? "%PDF- found" : "Missing/offset %PDF- header repaired") + "<br>" +
+            "<strong>EOF Marker Check:</strong> " + (hasEof ? "%%EOF present" : "Missing %%EOF marker restored") + "<br>" +
+            "<strong>Method Used:</strong> " + outcome.method + "<br>" +
+            "<strong>Recovered Pages:</strong> " + outcome.pageCount + " • <strong>Output Size:</strong> " + (outcome.bytes.length / 1024).toFixed(1) + " KB";
+        }
+        if (resultBox) resultBox.style.display = "block";
+      } catch (err) {
+        showError("Could not repair this file. It may be encrypted with a password or severely truncated.");
+      } finally {
+        btnRepair.disabled = false;
+        btnRepair.textContent = "Repair & Rebuild PDF";
+      }
+    });
+  }
+
+  if (btnDownloadRepaired) {
+    btnDownloadRepaired.addEventListener("click", function() {
+      if (!repairedBlobUrl || !selectedFile) return;
+      var a = document.createElement("a");
+      var base = selectedFile.name.replace(/\.pdf$/i, "");
+      a.href = repairedBlobUrl;
+      a.download = base + "-repaired.pdf";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    });
+  }
+
+  var btnResetTool = document.getElementById("btnResetTool");
+  if (btnResetTool) {
+    btnResetTool.addEventListener("click", function() {
+      selectedFile = null;
+      if (repairedBlobUrl) { URL.revokeObjectURL(repairedBlobUrl); repairedBlobUrl = null; }
+      if (fileInput) fileInput.value = "";
+      if (dropTitle) dropTitle.textContent = "Click to select a PDF file or drag & drop here";
+      if (dropSub) dropSub.textContent = "100% client-side PDF structure rebuild";
+      if (resultBox) resultBox.style.display = "none";
+      clearError();
+    });
+  }
+
+  function shareToPlatform(platform) {
+    var url = encodeURIComponent(window.location.href);
+    var title = encodeURIComponent(document.title + " - Repair damaged PDFs online:");
+    var shareUrl = "";
+    if (platform === "whatsapp") shareUrl = "https://api.whatsapp.com/send?text=" + title + "%20" + url;
+    else if (platform === "facebook") shareUrl = "https://www.facebook.com/sharer/sharer.php?u=" + url;
+    else if (platform === "twitter") shareUrl = "https://twitter.com/intent/tweet?text=" + title + "&url=" + url;
+    else if (platform === "telegram") shareUrl = "https://t.me/share/url?url=" + url + "&text=" + title;
+    else if (platform === "linkedin") shareUrl = "https://www.linkedin.com/sharing/share-offsite/?url=" + url;
+    if (shareUrl) window.open(shareUrl, "_blank", "noopener,noreferrer,width=600,height=450");
+  }
+
+  document.querySelectorAll(".share-btn[data-platform]").forEach(function(btn) {
+    btn.addEventListener("click", function(e) {
+      e.preventDefault();
+      shareToPlatform(btn.getAttribute("data-platform"));
+    });
+  });
+
+  var btnCopyPageLink = document.getElementById("btnCopyPageLink");
+  if (btnCopyPageLink) {
+    btnCopyPageLink.addEventListener("click", function() {
+      var orig = btnCopyPageLink.textContent;
+      copyTextSafe(window.location.href, function() {
+        btnCopyPageLink.textContent = "Copied! ✓";
+        setTimeout(function() { btnCopyPageLink.textContent = orig; }, 1600);
+      });
+    });
+  }
+
+  var relatedWa = document.getElementById("relatedWhatsAppShare");
+  if (relatedWa) {
+    relatedWa.addEventListener("click", function(e) {
+      e.preventDefault();
+      var txt = encodeURIComponent("Check out this useful tool: " + document.title + " - " + window.location.href);
+      window.open("https://api.whatsapp.com/send?text=" + txt, "_blank", "noopener,noreferrer");
+    });
+  }
+
+  var target = document.getElementById("auto-embed-generator");
+  if (target) {
+    var cleanHref = window.location.href.split("#")[0].split("?")[0];
+    var currentUrl = cleanHref;
+    var domainUrl = (window.location.origin && window.location.origin !== "null")
+      ? window.location.origin
+      : "https://panchaltools.com";
+    var basePath = cleanHref.substring(0, cleanHref.lastIndexOf("/") + 1);
+    var brandName = "Repair PDF — Panchal Tools";
+    var embedSnippet =
+      '<div class="tool-embed-box" data-tool-url="' + currentUrl + '" data-height="560px" data-brand-name="' + brandName + '" data-brand-url="' + domainUrl + '"></div>\n' +
+      '<script src="' + basePath + '../iframe.js" defer><\/script>';
+
+    target.innerHTML =
+      '<div style="margin-top: 22px; padding: 14px; border: 1px dashed var(--control-border); border-radius: 8px; background: var(--surface-alt); text-align: left;">' +
+        '<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">' +
+          '<strong style="font-size: 13px; color: var(--body);">💻 Embed this tool on your website:</strong>' +
+          '<button type="button" id="autoCopyBtn" aria-label="Copy embed code" style="padding: 6px 12px; background: var(--primary); color: #fff; border: none; border-radius: 6px; cursor: pointer; font-size: 12px; font-weight: 600;">Copy Embed Code</button>' +
+        '</div>' +
+        '<textarea id="autoEmbedText" readonly style="width: 100%; height: 65px; font-size: 12px; font-family: monospace; padding: 8px; border: 1px solid var(--control-border); border-radius: 6px; resize: none; background: var(--surface); color: var(--muted);"></textarea>' +
+      '</div>';
+
+    var embedArea = document.getElementById("autoEmbedText");
+    if (embedArea) embedArea.value = embedSnippet;
+
+    var autoCopyBtn = document.getElementById("autoCopyBtn");
+    if (autoCopyBtn && embedArea) {
+      autoCopyBtn.addEventListener("click", function() {
+        try { embedArea.select(); embedArea.setSelectionRange(0, 99999); } catch (e) {}
+        copyTextSafe(embedArea.value, function() {
+          var orig = autoCopyBtn.textContent;
+          autoCopyBtn.textContent = "Copied! ✓";
+          autoCopyBtn.style.background = "#38a169";
+          setTimeout(function() {
+            autoCopyBtn.textContent = orig;
+            autoCopyBtn.style.background = "";
+          }, 1800);
+        });
+      });
+    }
+  }
+})();
+</script>
+
+<!-- All Pre-existing Scripts Preserved -->
+<script src="../translator.js" defer></script>
+<script src="../share-buttons.js" defer></script>
+<script src="../schema.js" defer></script>
+<script src="../tool-embed.js" defer></script>
+<script src="../coffee.js" defer></script>
+<script src="../trust-badge.js" defer></script>
+
+</body>
+</html>
