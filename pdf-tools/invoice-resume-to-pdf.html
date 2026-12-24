@@ -1,0 +1,1254 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-MEQE82X4L0"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'G-MEQE82X4L0');
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" id="themeColorMeta" content="#3182ce">
+    <title>Free Invoice &amp; Resume to PDF Converter Online | Panchal Tools</title>
+    <meta name="description" content="Create clean invoices and resumes with live preview and export them to PDF online for free. 100% client-side builder with tax, discount, and print support on Panchal Tools.">
+    <meta name="keywords" content="invoice to pdf converter, resume to pdf maker, free invoice generator, resume builder online, panchal tools pdf tools">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="https://panchaltools.com/all-tools/pdf-tools/invoice-resume-to-pdf.html">
+    <link rel="icon" href="../favicon.ico" sizes="any">
+
+    <!-- Open Graph / Social Sharing -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Panchal Tools" />
+    <meta property="og:title" content="Free Invoice &amp; Resume to PDF Converter | Panchal Tools" />
+    <meta property="og:description" content="Build invoices and resumes with live preview and save as PDF right in your browser." />
+    <meta property="og:url" content="https://panchaltools.com/all-tools/pdf-tools/invoice-resume-to-pdf.html" />
+    <meta property="og:image" content="https://panchaltools.com/all-tools/pdf-tools/invoice-resume-to-pdf-banner.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Free Invoice &amp; Resume to PDF Converter | Panchal Tools" />
+    <meta name="twitter:description" content="Create and export clean Invoice or Resume PDFs locally in your browser." />
+    <meta name="twitter:image" content="https://panchaltools.com/all-tools/pdf-tools/invoice-resume-to-pdf-banner.jpg" />
+
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebApplication",
+          "name": "Panchal Tools Invoice & Resume to PDF Converter",
+          "url": "https://panchaltools.com/all-tools/pdf-tools/invoice-resume-to-pdf.html",
+          "applicationCategory": "UtilitiesApplication",
+          "operatingSystem": "All modern browsers",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "INR"
+          }
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "How do I download the invoice or resume as a PDF?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Fill in your details, check the live preview, and click Save / Print PDF to choose Save as PDF in your browser print dialog."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Does it calculate invoice tax and totals automatically?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Subtotal, discount, tax percentage, and grand total recalculate automatically as you edit line items."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Is my invoice or resume data uploaded anywhere?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No. Everything runs locally inside your browser with optional local draft saving."
+              }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+
+    <style>
+        :root {
+            --bg: #f0f2f5;
+            --surface: #ffffff;
+            --surface-alt: #f8fafc;
+            --result-bg: #ebf8ff;
+            --result-border: #bee3f8;
+            --ink: #1a202c;
+            --body: #2d3748;
+            --muted: #4a5568;
+            --subtle: #718096;
+            --border: #e2e8f0;
+            --control-border: #cbd5e0;
+            --primary: #3182ce;
+            --primary-dark: #2b6cb0;
+            --accent-text: #2b6cb0;
+            --ok-bg: #f0fff4;
+            --ok-border: #9ae6b4;
+            --ok-ink: #22543d;
+            --err-bg: #fff5f5;
+            --err-border: #feb2b2;
+            --err-ink: #c53030;
+        }
+
+        [data-theme="dark"] {
+            --bg: #0b1120;
+            --surface: #111827;
+            --surface-alt: #1e293b;
+            --result-bg: #172554;
+            --result-border: #1d4ed8;
+            --ink: #f8fafc;
+            --body: #e2e8f0;
+            --muted: #cbd5e1;
+            --subtle: #94a3b8;
+            --border: #334155;
+            --control-border: #475569;
+            --primary: #3b82f6;
+            --primary-dark: #2563eb;
+            --accent-text: #93c5fd;
+            --ok-bg: #052e16;
+            --ok-border: #166534;
+            --ok-ink: #86efac;
+            --err-bg: #450a0a;
+            --err-border: #b91c1c;
+            --err-ink: #fca5a5;
+        }
+
+        * {
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+        }
+
+        :focus-visible {
+            outline: 2px solid var(--primary);
+            outline-offset: 2px;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            *, *::before, *::after { transition: none !important; animation: none !important; }
+        }
+
+        body {
+            background: var(--bg);
+            margin: 0;
+            padding: 18px 10px;
+            color: var(--body);
+            line-height: 1.6;
+            transition: background-color 0.15s ease, color 0.15s ease;
+        }
+
+        html.in-iframe-mode, html.in-iframe-mode body {
+            padding: 8px !important;
+            overflow: hidden !important;
+            background: transparent !important;
+        }
+
+        .skip-link {
+            position: absolute;
+            left: -9999px;
+            top: auto;
+            width: 1px;
+            height: 1px;
+            overflow: hidden;
+            z-index: 1000;
+        }
+
+        .skip-link:focus {
+            position: fixed;
+            left: 12px;
+            top: 12px;
+            width: auto;
+            height: auto;
+            padding: 8px 14px;
+            background: var(--ink);
+            color: var(--surface);
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .main-container {
+            max-width: 960px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 22px;
+        }
+
+        .top-strip {
+            max-width: 880px;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 8px 14px;
+            font-size: 12.5px;
+        }
+
+        .top-strip a {
+            color: var(--accent-text);
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .top-strip a:hover { text-decoration: underline; }
+
+        .mini-action-btn {
+            padding: 5px 10px;
+            border-radius: 6px;
+            border: 1px solid var(--control-border);
+            background: var(--surface-alt);
+            color: var(--body);
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .mini-action-btn:hover { border-color: var(--primary); }
+
+        .card {
+            background: var(--surface);
+            max-width: 880px;
+            width: 100%;
+            padding: 24px;
+            border-radius: 14px;
+            border: 1px solid var(--border);
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+            text-align: center;
+            contain: layout style;
+        }
+
+        h1 { font-size: 22px; color: var(--ink); margin: 0 0 6px 0; }
+        p.subtitle { color: var(--muted); font-size: 13px; margin: 0 0 18px 0; }
+
+        .mode-tabs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+
+        .mode-tab {
+            padding: 10px 14px;
+            border-radius: 8px;
+            border: 1px solid var(--control-border);
+            background: var(--surface-alt);
+            color: var(--body);
+            font-size: 13.5px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .mode-tab.active {
+            background: var(--primary);
+            color: #ffffff;
+            border-color: var(--primary);
+        }
+
+        .form-panel {
+            display: none;
+            text-align: left;
+        }
+
+        .form-panel.active {
+            display: block;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 10px;
+        }
+
+        @media (max-width: 600px) {
+            .grid-2, .grid-3 { grid-template-columns: 1fr; }
+        }
+
+        label {
+            display: block;
+            font-size: 12.5px;
+            font-weight: 700;
+            margin-bottom: 4px;
+            color: var(--body);
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="date"],
+        input[type="number"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 9px 11px;
+            border: 1px solid var(--control-border);
+            border-radius: 8px;
+            font-size: 13.5px;
+            background: var(--surface);
+            color: var(--ink);
+            margin-bottom: 10px;
+            outline: none;
+        }
+
+        textarea {
+            min-height: 76px;
+            resize: vertical;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            border-color: var(--primary);
+        }
+
+        .items-box {
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 12px;
+            background: var(--surface-alt);
+            margin-bottom: 12px;
+        }
+
+        .item-row {
+            display: grid;
+            grid-template-columns: 2.5fr 0.8fr 1fr auto;
+            gap: 8px;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+
+        @media (max-width: 600px) {
+            .item-row { grid-template-columns: 1fr 1fr; }
+        }
+
+        .item-row input { margin-bottom: 0; }
+
+        .btn-calc {
+            background: var(--primary);
+            color: #ffffff;
+            border: none;
+            border-radius: 8px;
+            padding: 11px 16px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .btn-calc:hover { background: var(--primary-dark); }
+
+        .action-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .preview-wrap {
+            margin-top: 18px;
+            border: 1px solid var(--result-border);
+            background: var(--result-bg);
+            border-radius: 12px;
+            padding: 16px;
+            text-align: left;
+        }
+
+        .preview-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 10px;
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--accent-text);
+        }
+
+        .doc-sheet {
+            background: #ffffff;
+            color: #1a202c;
+            border: 1px solid #cbd5e0;
+            border-radius: 8px;
+            padding: 26px;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+        }
+
+        .doc-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 16px;
+            border-bottom: 2px solid #2b6cb0;
+            padding-bottom: 14px;
+            margin-bottom: 18px;
+        }
+
+        .doc-title {
+            font-size: 24px;
+            font-weight: 800;
+            color: #1a202c;
+            margin: 0;
+        }
+
+        .doc-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 14px 0;
+            font-size: 13px;
+        }
+
+        .doc-table th, .doc-table td {
+            border: 1px solid #e2e8f0;
+            padding: 8px 10px;
+            text-align: left;
+        }
+
+        .doc-table th {
+            background: #f8fafc;
+            color: #1a202c;
+        }
+
+        .doc-totals {
+            max-width: 280px;
+            margin-left: auto;
+            font-size: 13.5px;
+        }
+
+        .doc-totals div {
+            display: flex;
+            justify-content: space-between;
+            padding: 5px 0;
+            border-bottom: 1px solid #edf2f7;
+        }
+
+        .doc-totals .grand {
+            font-size: 16px;
+            font-weight: 800;
+            color: #2b6cb0;
+            border-bottom: 2px solid #2b6cb0;
+        }
+
+        .resume-section-title {
+            font-size: 13px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: #2b6cb0;
+            border-bottom: 1px solid #cbd5e0;
+            padding-bottom: 4px;
+            margin: 16px 0 8px 0;
+        }
+
+        .seo-text {
+            text-align: left;
+            font-size: 12px;
+            color: var(--subtle);
+            margin-top: 22px;
+            border-top: 1px solid var(--border);
+            padding-top: 14px;
+        }
+
+        .content-section {
+            width: 100%;
+            max-width: 880px;
+            padding: 24px;
+            border-radius: 12px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            line-height: 1.7;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+        }
+
+        .content-section h2 { font-size: 1.3rem; margin-top: 0; color: var(--ink); }
+        .content-section h3 { font-size: 1.08rem; margin-top: 20px; color: var(--accent-text); }
+        .content-section ol { padding-left: 20px; }
+
+        .faq-item {
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            background: var(--surface-alt);
+            padding: 10px 14px;
+            margin-bottom: 10px;
+        }
+
+        .faq-item summary {
+            cursor: pointer;
+            font-weight: 700;
+            color: var(--ink);
+            font-size: 14px;
+        }
+
+        .faq-item p { margin: 6px 0 0 0; font-size: 13.5px; color: var(--muted); }
+
+        .related-box {
+            width: 100%;
+            max-width: 880px;
+            background: var(--surface);
+            border: 1px solid var(--control-border);
+            border-radius: 12px;
+            padding: 20px;
+        }
+
+        .related-box h3 {
+            font-size: 16px;
+            font-weight: 700;
+            margin: 0 0 12px 0;
+            color: var(--ink);
+        }
+
+        .related-links { display: flex; flex-wrap: wrap; gap: 10px; }
+
+        .related-chip {
+            padding: 8px 14px;
+            background: rgba(147, 51, 234, 0.1);
+            color: #9333ea;
+            text-decoration: none;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        [data-theme="dark"] .related-chip { color: #d8b4fe; }
+
+        .related-chip.all-btn { background: #9333ea; color: #ffffff; }
+        .related-chip.wa-btn { background: #25D366; color: #ffffff; }
+
+        footer {
+            width: 100%;
+            text-align: center;
+            padding: 24px 15px;
+            border-top: 1px solid var(--border);
+            background-color: var(--surface);
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        footer a {
+            color: var(--primary);
+            text-decoration: none;
+            margin: 0 8px;
+        }
+
+        footer a:hover { text-decoration: underline; }
+
+        .social-share-wrap {
+            margin-top: 16px;
+            padding-top: 14px;
+            border-top: 1px solid var(--border);
+        }
+
+        .social-share-title {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--muted);
+            margin-bottom: 10px;
+            text-align: left;
+        }
+
+        .social-share-buttons { display: flex; flex-wrap: wrap; gap: 8px; }
+
+        .share-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 7px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            color: #ffffff;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            transition: opacity 0.12s ease, transform 0.1s ease;
+        }
+
+        .share-btn:hover { opacity: 0.92; transform: translateY(-1px); }
+        .share-whatsapp { background-color: #25D366; }
+        .share-facebook { background-color: #1877F2; }
+        .share-twitter { background-color: #000000; }
+        .share-telegram { background-color: #229ED9; }
+        .share-linkedin { background-color: #0A66C2; }
+        .share-copy { background-color: #4B5563; }
+
+        .in-iframe-mode .top-strip,
+        .in-iframe-mode .content-section,
+        .in-iframe-mode footer,
+        .in-iframe-mode .related-box,
+        .in-iframe-mode .social-share-wrap,
+        .in-iframe-mode #auto-embed-generator { display: none !important; }
+
+        @media print {
+            body { background: #ffffff; color: #000000; padding: 0; }
+            .top-strip, .mode-tabs, .form-panel, .preview-header, .social-share-wrap, .seo-text, #auto-embed-generator, .content-section, .related-box, footer, .skip-link {
+                display: none !important;
+            }
+            .card, .preview-wrap {
+                border: none !important;
+                box-shadow: none !important;
+                background: #ffffff !important;
+                padding: 0 !important;
+                margin: 0 !important;
+                max-width: 100% !important;
+            }
+            .doc-sheet {
+                border: none !important;
+                box-shadow: none !important;
+                padding: 0 !important;
+            }
+        }
+    </style>
+</head>
+<body id="top">
+<a href="#main-content" class="skip-link">Skip to main content</a>
+
+<div class="main-container" id="main-content">
+
+    <div class="top-strip">
+        <a href="../index.html">← All Tools (Panchal Tools)</a>
+        <div>
+            <button type="button" class="mini-action-btn" id="btnLoadSample">Load Sample</button>
+            <button type="button" class="mini-action-btn" id="btnResetDraft">Reset</button>
+            <button type="button" class="mini-action-btn" id="btnThemeToggle" aria-pressed="false">Dark Mode</button>
+        </div>
+    </div>
+
+    <div class="card">
+        <h1>Invoice &amp; Resume to PDF Converter</h1>
+        <p class="subtitle">Build a clean invoice or resume with live preview and export as PDF in your browser</p>
+
+        <div class="mode-tabs" role="tablist">
+            <button type="button" class="mode-tab active" role="tab" aria-selected="true" data-mode="invoice">🧾 Invoice to PDF</button>
+            <button type="button" class="mode-tab" role="tab" aria-selected="false" data-mode="resume">📄 Resume to PDF</button>
+        </div>
+
+        <!-- Invoice Form -->
+        <div class="form-panel active" id="panel-invoice">
+            <div class="grid-2">
+                <div>
+                    <label for="invFromName">From (Business / Name)</label>
+                    <input type="text" id="invFromName" placeholder="e.g., Panchal Studio">
+                </div>
+                <div>
+                    <label for="invToName">Bill To (Client / Company)</label>
+                    <input type="text" id="invToName" placeholder="e.g., Client Name">
+                </div>
+            </div>
+
+            <div class="grid-2">
+                <div>
+                    <label for="invFromAddr">Sender Address / Contact</label>
+                    <textarea id="invFromAddr" placeholder="Address, email, phone"></textarea>
+                </div>
+                <div>
+                    <label for="invToAddr">Client Address / Contact</label>
+                    <textarea id="invToAddr" placeholder="Client address, email, GST/tax ID"></textarea>
+                </div>
+            </div>
+
+            <div class="grid-3">
+                <div>
+                    <label for="invNumber">Invoice #</label>
+                    <input type="text" id="invNumber" value="INV-001">
+                </div>
+                <div>
+                    <label for="invDate">Invoice Date</label>
+                    <input type="date" id="invDate">
+                </div>
+                <div>
+                    <label for="invCurrency">Currency</label>
+                    <select id="invCurrency">
+                        <option value="₹">INR (₹)</option>
+                        <option value="$">USD ($)</option>
+                        <option value="€">EUR (€)</option>
+                        <option value="£">GBP (£)</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="items-box">
+                <label>Line Items</label>
+                <div id="invoiceItemsList"></div>
+                <button type="button" class="mini-action-btn" id="btnAddItem">+ Add Item</button>
+            </div>
+
+            <div class="grid-2">
+                <div>
+                    <label for="invTax">Tax (%)</label>
+                    <input type="number" id="invTax" min="0" max="100" step="0.5" value="18">
+                </div>
+                <div>
+                    <label for="invDiscount">Discount (Amount)</label>
+                    <input type="number" id="invDiscount" min="0" step="1" value="0">
+                </div>
+            </div>
+
+            <div>
+                <label for="invNotes">Notes / Payment Terms</label>
+                <textarea id="invNotes" placeholder="Payment due within 15 days, bank/UPI details..."></textarea>
+            </div>
+        </div>
+
+        <!-- Resume Form -->
+        <div class="form-panel" id="panel-resume">
+            <div class="grid-2">
+                <div>
+                    <label for="resName">Full Name</label>
+                    <input type="text" id="resName" placeholder="e.g., Dikshit Panchal">
+                </div>
+                <div>
+                    <label for="resRole">Target Role / Headline</label>
+                    <input type="text" id="resRole" placeholder="e.g., Frontend & Web Tools Developer">
+                </div>
+            </div>
+
+            <div class="grid-3">
+                <div>
+                    <label for="resEmail">Email</label>
+                    <input type="email" id="resEmail" placeholder="name@example.com">
+                </div>
+                <div>
+                    <label for="resPhone">Phone</label>
+                    <input type="text" id="resPhone" placeholder="+91 98765 43210">
+                </div>
+                <div>
+                    <label for="resLocation">Location</label>
+                    <input type="text" id="resLocation" placeholder="City, State">
+                </div>
+            </div>
+
+            <div>
+                <label for="resSummary">Professional Summary</label>
+                <textarea id="resSummary" placeholder="Short summary of your strengths and experience..."></textarea>
+            </div>
+
+            <div>
+                <label for="resExperience">Experience (One per line or paragraph)</label>
+                <textarea id="resExperience" placeholder="Role — Company (Year–Year): Key achievements..."></textarea>
+            </div>
+
+            <div class="grid-2">
+                <div>
+                    <label for="resEducation">Education</label>
+                    <textarea id="resEducation" placeholder="Degree — University (Year)"></textarea>
+                </div>
+                <div>
+                    <label for="resSkills">Skills (Comma separated)</label>
+                    <textarea id="resSkills" placeholder="HTML, CSS, JavaScript, SEO, Git"></textarea>
+                </div>
+            </div>
+        </div>
+
+        <div class="action-bar">
+            <button type="button" class="btn-calc" id="btnSavePdf">🖨 Save / Print PDF</button>
+            <button type="button" class="mini-action-btn" id="btnCopyJson">📋 Copy JSON</button>
+        </div>
+
+        <!-- Live Preview -->
+        <div class="preview-wrap">
+            <div class="preview-header">
+                <span id="previewBadge">Live Invoice Preview</span>
+                <span>Print → Save as PDF</span>
+            </div>
+            <div class="doc-sheet" id="docPreview"></div>
+        </div>
+
+        <!-- Comprehensive Social Share Buttons -->
+        <div class="social-share-wrap" id="socialShareSection">
+            <div class="social-share-title">🔗 Share this tool:</div>
+            <div class="social-share-buttons">
+                <a href="#" class="share-btn share-whatsapp" data-platform="whatsapp">💬 WhatsApp</a>
+                <a href="#" class="share-btn share-facebook" data-platform="facebook">📘 Facebook</a>
+                <a href="#" class="share-btn share-twitter" data-platform="twitter">✖ Twitter / X</a>
+                <a href="#" class="share-btn share-telegram" data-platform="telegram">✈ Telegram</a>
+                <a href="#" class="share-btn share-linkedin" data-platform="linkedin">💼 LinkedIn</a>
+                <button type="button" class="share-btn share-copy" id="btnCopyPageLink">📋 Copy Link</button>
+            </div>
+        </div>
+
+        <div class="seo-text">
+            <strong>Key Features:</strong>
+            <ul>
+                <li>Switch between Invoice Builder and Resume Builder in one page</li>
+                <li>Automatic subtotal, discount, tax, and grand total math for invoices</li>
+                <li>Clean print stylesheet for crisp Save as PDF output</li>
+                <li>100% client-side with local draft saving</li>
+            </ul>
+        </div>
+
+        <!-- Automatic "Copy Embed Code" Box -->
+        <div id="auto-embed-generator"></div>
+    </div>
+
+    <!-- SEO Content Section -->
+    <section class="content-section">
+        <h2>Invoice &amp; Resume to PDF Converter — Panchal Tools</h2>
+        <p>Create professional invoices and clean resumes with instant live preview and export them to PDF without installing desktop software or uploading files to external servers.</p>
+
+        <h3>How to Use This Tool</h3>
+        <ol>
+            <li><strong>Choose Mode:</strong> Select <em>Invoice to PDF</em> or <em>Resume to PDF</em>.</li>
+            <li><strong>Enter Details:</strong> Fill in your info, add invoice line items (or resume sections), and check the live preview.</li>
+            <li><strong>Export PDF:</strong> Click <em>Save / Print PDF</em> and choose <strong>Save as PDF</strong> in your browser dialog.</li>
+        </ol>
+
+        <h3>Frequently Asked Questions (FAQs)</h3>
+        <details class="faq-item">
+            <summary>1. How do I download the invoice or resume as a PDF?</summary>
+            <p>Click "Save / Print PDF" and pick "Save as PDF" as the destination in your browser's print window.</p>
+        </details>
+        <details class="faq-item">
+            <summary>2. Does it calculate invoice tax and totals automatically?</summary>
+            <p>Yes. Subtotal, discount, tax percentage, and grand total update automatically as you type.</p>
+        </details>
+        <details class="faq-item">
+            <summary>3. Is my data uploaded to any server?</summary>
+            <p>No. Everything runs locally in your browser.</p>
+        </details>
+    </section>
+
+    <section class="related-box" aria-label="Related PDF and Utility Tools">
+        <h3>📄 Related PDF &amp; Utility Tools:</h3>
+        <div class="related-links">
+            <a href="pdf-reader-viewer.html" class="related-chip">📖 PDF Reader / Viewer</a>
+            <a href="pdf-password-protector.html" class="related-chip">🔒 Protect PDF</a>
+            <a href="../age-calculator.html" class="related-chip">🎂 Age Calculator</a>
+            <a href="../index.html" class="related-chip all-btn">← All Tools</a>
+            <a href="#" class="related-chip wa-btn" id="relatedWhatsAppShare" rel="noopener noreferrer">💬 Share on WhatsApp</a>
+        </div>
+    </section>
+
+</div>
+
+<footer>
+    <p style="margin: 0 0 10px 0; color: var(--subtle);">
+        &copy; <span id="footerYear">2026</span> <strong>Panchal Tools</strong>. All rights reserved.
+    </p>
+    <p style="margin: 0;">
+        <a href="../index.html">Home</a> |
+        <a href="../about.html">About Us</a> |
+        <a href="../contact.html">Contact Us</a> |
+        <a href="../privacy-policy.html">Privacy Policy</a> |
+        <a href="../terms.html">Terms &amp; Conditions</a>
+    </p>
+</footer>
+
+<script>
+(function() {
+  'use strict';
+
+  var yearEl = document.getElementById("footerYear");
+  if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+
+  // Theme sync
+  var root = document.documentElement;
+  var themeBtn = document.getElementById("btnThemeToggle");
+  var themeMeta = document.getElementById("themeColorMeta");
+  function setTheme(mode) {
+    var isDark = mode === "dark";
+    root.setAttribute("data-theme", isDark ? "dark" : "light");
+    if (themeBtn) {
+      themeBtn.setAttribute("aria-pressed", String(isDark));
+      themeBtn.textContent = isDark ? "Light Mode" : "Dark Mode";
+    }
+    if (themeMeta) themeMeta.setAttribute("content", isDark ? "#0b1120" : "#3182ce");
+    try { localStorage.setItem("panchal_theme", mode); } catch (e) {}
+  }
+  try {
+    var savedTheme = localStorage.getItem("panchal_theme");
+    if (savedTheme === "dark" || savedTheme === "light") setTheme(savedTheme);
+  } catch (e) {}
+  if (themeBtn) {
+    themeBtn.addEventListener("click", function() {
+      var cur = root.getAttribute("data-theme") === "dark" ? "dark" : "light";
+      setTheme(cur === "dark" ? "light" : "dark");
+    });
+  }
+
+  function escapeHtml(str) {
+    return String(str || "").replace(/[&<>"']/g, function(ch) {
+      return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" })[ch];
+    });
+  }
+
+  function copyTextSafe(text, onDone) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function() { if (onDone) onDone(); }).catch(function() { fallbackCopy(text, onDone); });
+    } else {
+      fallbackCopy(text, onDone);
+    }
+  }
+
+  function fallbackCopy(text, onDone) {
+    try {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.left = "-9999px";
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+      if (onDone) onDone();
+    } catch (e) {}
+  }
+
+  var currentMode = "invoice";
+  var itemsList = document.getElementById("invoiceItemsList");
+  var docPreview = document.getElementById("docPreview");
+  var previewBadge = document.getElementById("previewBadge");
+
+  var invDateEl = document.getElementById("invDate");
+  if (invDateEl && !invDateEl.value) {
+    var now = new Date();
+    invDateEl.value = now.getFullYear() + "-" +
+      String(now.getMonth() + 1).padStart(2, "0") + "-" +
+      String(now.getDate()).padStart(2, "0");
+  }
+
+  function addItemRow(desc, qty, rate) {
+    if (!itemsList) return;
+    var row = document.createElement("div");
+    row.className = "item-row";
+    row.innerHTML =
+      '<input type="text" class="item-desc" placeholder="Item / Service description" value="' + escapeHtml(desc || "") + '">' +
+      '<input type="number" class="item-qty" min="1" step="1" placeholder="Qty" value="' + (qty || 1) + '">' +
+      '<input type="number" class="item-rate" min="0" step="0.01" placeholder="Rate" value="' + (rate || 0) + '">' +
+      '<button type="button" class="mini-action-btn item-del" title="Remove item">✕</button>';
+    row.querySelectorAll("input").forEach(function(inp) {
+      inp.addEventListener("input", renderPreview);
+    });
+    row.querySelector(".item-del").addEventListener("click", function() {
+      if (itemsList.children.length > 1) {
+        row.remove();
+        renderPreview();
+      }
+    });
+    itemsList.appendChild(row);
+  }
+
+  function collectInvoiceData() {
+    var rows = [];
+    var subtotal = 0;
+    if (itemsList) {
+      Array.prototype.forEach.call(itemsList.querySelectorAll(".item-row"), function(row) {
+        var desc = (row.querySelector(".item-desc").value || "Item").trim();
+        var qty = Math.max(0, Number(row.querySelector(".item-qty").value) || 0);
+        var rate = Math.max(0, Number(row.querySelector(".item-rate").value) || 0);
+        var total = qty * rate;
+        subtotal += total;
+        rows.push({ desc: desc, qty: qty, rate: rate, total: total });
+      });
+    }
+    var taxPct = Math.max(0, Number(document.getElementById("invTax").value) || 0);
+    var discount = Math.max(0, Number(document.getElementById("invDiscount").value) || 0);
+    var taxable = Math.max(0, subtotal - discount);
+    var taxAmt = (taxable * taxPct) / 100;
+    var grandTotal = taxable + taxAmt;
+
+    return {
+      mode: "invoice",
+      fromName: document.getElementById("invFromName").value || "Your Business",
+      toName: document.getElementById("invToName").value || "Client Name",
+      fromAddr: document.getElementById("invFromAddr").value || "",
+      toAddr: document.getElementById("invToAddr").value || "",
+      invNumber: document.getElementById("invNumber").value || "INV-001",
+      invDate: document.getElementById("invDate").value || "",
+      currency: document.getElementById("invCurrency").value || "₹",
+      rows: rows,
+      subtotal: subtotal,
+      discount: discount,
+      taxPct: taxPct,
+      taxAmt: taxAmt,
+      grandTotal: grandTotal,
+      notes: document.getElementById("invNotes").value || ""
+    };
+  }
+
+  function collectResumeData() {
+    return {
+      mode: "resume",
+      name: document.getElementById("resName").value || "Your Name",
+      role: document.getElementById("resRole").value || "Professional Title",
+      email: document.getElementById("resEmail").value || "",
+      phone: document.getElementById("resPhone").value || "",
+      location: document.getElementById("resLocation").value || "",
+      summary: document.getElementById("resSummary").value || "",
+      experience: document.getElementById("resExperience").value || "",
+      education: document.getElementById("resEducation").value || "",
+      skills: document.getElementById("resSkills").value || ""
+    };
+  }
+
+  function renderPreview() {
+    if (!docPreview) return;
+    if (currentMode === "invoice") {
+      var d = collectInvoiceData();
+      if (previewBadge) previewBadge.textContent = "Live Invoice Preview";
+      var rowsHtml = d.rows.map(function(r) {
+        return "<tr>" +
+          "<td>" + escapeHtml(r.desc) + "</td>" +
+          "<td>" + r.qty + "</td>" +
+          "<td>" + escapeHtml(d.currency) + r.rate.toFixed(2) + "</td>" +
+          "<td>" + escapeHtml(d.currency) + r.total.toFixed(2) + "</td>" +
+          "</tr>";
+      }).join("");
+
+      docPreview.innerHTML =
+        '<div class="doc-top">' +
+          '<div><h2 class="doc-title">INVOICE</h2><div style="font-size:13px;color:#4a5568;">#' + escapeHtml(d.invNumber) + '</div></div>' +
+          '<div style="text-align:right;font-size:13px;color:#4a5568;"><strong>Date:</strong> ' + escapeHtml(d.invDate) + '</div>' +
+        '</div>' +
+        '<div class="grid-2" style="margin-bottom:14px;font-size:13px;">' +
+          '<div><strong>From:</strong><br>' + escapeHtml(d.fromName) + '<br><span style="color:#4a5568;white-space:pre-line;">' + escapeHtml(d.fromAddr) + '</span></div>' +
+          '<div><strong>Bill To:</strong><br>' + escapeHtml(d.toName) + '<br><span style="color:#4a5568;white-space:pre-line;">' + escapeHtml(d.toAddr) + '</span></div>' +
+        '</div>' +
+        '<table class="doc-table"><thead><tr><th>Description</th><th>Qty</th><th>Rate</th><th>Amount</th></tr></thead><tbody>' + rowsHtml + '</tbody></table>' +
+        '<div class="doc-totals">' +
+          '<div><span>Subtotal</span><span>' + escapeHtml(d.currency) + d.subtotal.toFixed(2) + '</span></div>' +
+          '<div><span>Discount</span><span>-' + escapeHtml(d.currency) + d.discount.toFixed(2) + '</span></div>' +
+          '<div><span>Tax (' + d.taxPct + '%)</span><span>' + escapeHtml(d.currency) + d.taxAmt.toFixed(2) + '</span></div>' +
+          '<div class="grand"><span>Total</span><span>' + escapeHtml(d.currency) + d.grandTotal.toFixed(2) + '</span></div>' +
+        '</div>' +
+        (d.notes ? '<div style="margin-top:16px;font-size:12.5px;color:#4a5568;white-space:pre-line;"><strong>Notes:</strong><br>' + escapeHtml(d.notes) + '</div>' : '');
+    } else {
+      var r = collectResumeData();
+      if (previewBadge) previewBadge.textContent = "Live Resume Preview";
+      var contactParts = [r.email, r.phone, r.location].filter(Boolean).map(escapeHtml).join(" • ");
+      docPreview.innerHTML =
+        '<div class="doc-top" style="display:block;">' +
+          '<h2 class="doc-title">' + escapeHtml(r.name) + '</h2>' +
+          '<div style="font-size:14px;font-weight:600;color:#2b6cb0;margin-top:2px;">' + escapeHtml(r.role) + '</div>' +
+          (contactParts ? '<div style="font-size:12.5px;color:#4a5568;margin-top:6px;">' + contactParts + '</div>' : '') +
+        '</div>' +
+        (r.summary ? '<div class="resume-section-title">Summary</div><p style="font-size:13px;margin:0;white-space:pre-line;">' + escapeHtml(r.summary) + '</p>' : '') +
+        (r.experience ? '<div class="resume-section-title">Experience</div><p style="font-size:13px;margin:0;white-space:pre-line;">' + escapeHtml(r.experience) + '</p>' : '') +
+        (r.education ? '<div class="resume-section-title">Education</div><p style="font-size:13px;margin:0;white-space:pre-line;">' + escapeHtml(r.education) + '</p>' : '') +
+        (r.skills ? '<div class="resume-section-title">Skills</div><p style="font-size:13px;margin:0;">' + escapeHtml(r.skills) + '</p>' : '');
+    }
+  }
+
+  // Tabs
+  document.querySelectorAll(".mode-tab").forEach(function(tab) {
+    tab.addEventListener("click", function() {
+      currentMode = tab.getAttribute("data-mode");
+      document.querySelectorAll(".mode-tab").forEach(function(t) {
+        t.classList.remove("active");
+        t.setAttribute("aria-selected", "false");
+      });
+      tab.classList.add("active");
+      tab.setAttribute("aria-selected", "true");
+      document.querySelectorAll(".form-panel").forEach(function(p) { p.classList.remove("active"); });
+      var panel = document.getElementById("panel-" + currentMode);
+      if (panel) panel.classList.add("active");
+      renderPreview();
+    });
+  });
+
+  // Live input listeners
+  document.querySelectorAll(".form-panel input, .form-panel select, .form-panel textarea").forEach(function(el) {
+    el.addEventListener("input", renderPreview);
+    el.addEventListener("change", renderPreview);
+  });
+
+  var btnAddItem = document.getElementById("btnAddItem");
+  if (btnAddItem) {
+    btnAddItem.addEventListener("click", function() {
+      addItemRow("", 1, 0);
+      renderPreview();
+    });
+  }
+
+  var btnSavePdf = document.getElementById("btnSavePdf");
+  if (btnSavePdf) {
+    btnSavePdf.addEventListener("click", function() {
+      renderPreview();
+      window.print();
+    });
+  }
+
+  var btnCopyJson = document.getElementById("btnCopyJson");
+  if (btnCopyJson) {
+    btnCopyJson.addEventListener("click", function() {
+      var data = currentMode === "invoice" ? collectInvoiceData() : collectResumeData();
+      copyTextSafe(JSON.stringify(data, null, 2), function() {
+        var orig = btnCopyJson.textContent;
+        btnCopyJson.textContent = "Copied! ✓";
+        setTimeout(function() { btnCopyJson.textContent = orig; }, 1600);
+      });
+    });
+  }
+
+  var btnLoadSample = document.getElementById("btnLoadSample");
+  if (btnLoadSample) {
+    btnLoadSample.addEventListener("click", function() {
+      if (currentMode === "invoice") {
+        document.getElementById("invFromName").value = "Panchal Tools Studio";
+        document.getElementById("invToName").value = "Acme Digital Pvt Ltd";
+        document.getElementById("invFromAddr").value = "Udaipur, Rajasthan\nhello@panchaltools.com";
+        document.getElementById("invToAddr").value = "Mumbai, Maharashtra\nbilling@acmedigital.in";
+        document.getElementById("invTax").value = "18";
+        document.getElementById("invDiscount").value = "500";
+        document.getElementById("invNotes").value = "Thank you for your business. Payable via bank transfer or UPI.";
+        itemsList.innerHTML = "";
+        addItemRow("Custom Web Utility Development", 1, 8500);
+        addItemRow("SEO & Schema Audit", 1, 2500);
+      } else {
+        document.getElementById("resName").value = "Dikshit Panchal";
+        document.getElementById("resRole").value = "Frontend & Client-Side Web Tools Developer";
+        document.getElementById("resEmail").value = "hello@panchaltools.com";
+        document.getElementById("resPhone").value = "+91 98765 43210";
+        document.getElementById("resLocation").value = "Udaipur, Rajasthan";
+        document.getElementById("resSummary").value = "Self-driven web developer building fast, zero-server-cost HTML, CSS, and JavaScript utilities with strong SEO and accessibility focus.";
+        document.getElementById("resExperience").value = "Founder & Developer — Panchal Tools (2026–Present): Built 40+ browser-based tools with GA4, JSON-LD schema, and embed support.";
+        document.getElementById("resEducation").value = "Bachelor's Degree — Rajasthan";
+        document.getElementById("resSkills").value = "HTML5, CSS3, JavaScript, PDF.js, Technical SEO, GitHub Pages";
+      }
+      renderPreview();
+    });
+  }
+
+  var btnResetDraft = document.getElementById("btnResetDraft");
+  if (btnResetDraft) {
+    btnResetDraft.addEventListener("click", function() {
+      document.querySelectorAll(".form-panel input[type='text'], .form-panel input[type='email'], .form-panel textarea").forEach(function(el) {
+        el.value = "";
+      });
+      document.getElementById("invNumber").value = "INV-001";
+      document.getElementById("invTax").value = "0";
+      document.getElementById("invDiscount").value = "0";
+      itemsList.innerHTML = "";
+      addItemRow("", 1, 0);
+      renderPreview();
+    });
+  }
+
+  // Social sharing
+  function shareToPlatform(platform) {
+    var url = encodeURIComponent(window.location.href);
+    var title = encodeURIComponent(document.title + " - Create Invoice & Resume PDFs online:");
+    var shareUrl = "";
+    if (platform === "whatsapp") shareUrl = "https://api.whatsapp.com/send?text=" + title + "%20" + url;
+    else if (platform === "facebook") shareUrl = "https://www.facebook.com/sharer/sharer.php?u=" + url;
+    else if (platform === "twitter") shareUrl = "https://twitter.com/intent/tweet?text=" + title + "&url=" + url;
+    else if (platform === "telegram") shareUrl = "https://t.me/share/url?url=" + url + "&text=" + title;
+    else if (platform === "linkedin") shareUrl = "https://www.linkedin.com/sharing/share-offsite/?url=" + url;
+    if (shareUrl) window.open(shareUrl, "_blank", "noopener,noreferrer,width=600,height=450");
+  }
+
+  document.querySelectorAll(".share-btn[data-platform]").forEach(function(btn) {
+    btn.addEventListener("click", function(e) {
+      e.preventDefault();
+      shareToPlatform(btn.getAttribute("data-platform"));
+    });
+  });
+
+  var btnCopyPageLink = document.getElementById("btnCopyPageLink");
+  if (btnCopyPageLink) {
+    btnCopyPageLink.addEventListener("click", function() {
+      var orig = btnCopyPageLink.textContent;
+      copyTextSafe(window.location.href, function() {
+        btnCopyPageLink.textContent = "Copied! ✓";
+        setTimeout(function() { btnCopyPageLink.textContent = orig; }, 1600);
+      });
+    });
+  }
+
+  var relatedWa = document.getElementById("relatedWhatsAppShare");
+  if (relatedWa) {
+    relatedWa.addEventListener("click", function(e) {
+      e.preventDefault();
+      var txt = encodeURIComponent("Check out this useful tool: " + document.title + " - " + window.location.href);
+      window.open("https://api.whatsapp.com/send?text=" + txt, "_blank", "noopener,noreferrer");
+    });
+  }
+
+  // Embed generator
+  var target = document.getElementById("auto-embed-generator");
+  if (target) {
+    var cleanHref = window.location.href.split("#")[0].split("?")[0];
+    var currentUrl = cleanHref;
+    var domainUrl = (window.location.origin && window.location.origin !== "null")
+      ? window.location.origin
+      : "https://panchaltools.com";
+    var basePath = cleanHref.substring(0, cleanHref.lastIndexOf("/") + 1);
+    var brandName = "Invoice & Resume to PDF Converter — Panchal Tools";
+    var embedSnippet =
+      '<div class="tool-embed-box" data-tool-url="' + currentUrl + '" data-height="680px" data-brand-name="' + brandName + '" data-brand-url="' + domainUrl + '"></div>\n' +
+      '<script src="' + basePath + '../iframe.js" defer><\/script>';
+
+    target.innerHTML =
+      '<div style="margin-top: 22px; padding: 14px; border: 1px dashed var(--control-border); border-radius: 8px; background: var(--surface-alt); text-align: left;">' +
+        '<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">' +
+          '<strong style="font-size: 13px; color: var(--body);">💻 Embed this tool on your website:</strong>' +
+          '<button type="button" id="autoCopyBtn" aria-label="Copy embed code" style="padding: 6px 12px; background: var(--primary); color: #fff; border: none; border-radius: 6px; cursor: pointer; font-size: 12px; font-weight: 600;">Copy Embed Code</button>' +
+        '</div>' +
+        '<textarea id="autoEmbedText" readonly style="width: 100%; height: 65px; font-size: 12px; font-family: monospace; padding: 8px; border: 1px solid var(--control-border); border-radius: 6px; resize: none; background: var(--surface); color: var(--muted);"></textarea>' +
+      '</div>';
+
+    var embedArea = document.getElementById("autoEmbedText");
+    if (embedArea) embedArea.value = embedSnippet;
+
+    var autoCopyBtn = document.getElementById("autoCopyBtn");
+    if (autoCopyBtn && embedArea) {
+      autoCopyBtn.addEventListener("click", function() {
+        try { embedArea.select(); embedArea.setSelectionRange(0, 99999); } catch (e) {}
+        copyTextSafe(embedArea.value, function() {
+          var orig = autoCopyBtn.textContent;
+          autoCopyBtn.textContent = "Copied! ✓";
+          autoCopyBtn.style.background = "#38a169";
+          setTimeout(function() {
+            autoCopyBtn.textContent = orig;
+            autoCopyBtn.style.background = "";
+          }, 1800);
+        });
+      });
+    }
+  }
+
+  addItemRow("", 1, 0);
+  renderPreview();
+})();
+</script>
+
+<!-- All Pre-existing Scripts Preserved -->
+<script src="../translator.js" defer></script>
+<script src="../share-buttons.js" defer></script>
+<script src="../schema.js" defer></script>
+<script src="../tool-embed.js" defer></script>
+<script src="../coffee.js" defer></script>
+<script src="../trust-badge.js" defer></script>
+
+</body>
+</html>
