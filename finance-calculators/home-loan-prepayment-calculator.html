@@ -1,0 +1,931 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-MEQE82X4L0"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'G-MEQE82X4L0');
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" id="themeColorMeta" content="#3182ce">
+    <title>Free Home Loan Prepayment Calculator Online | Save Interest &amp; Tenure</title>
+    <meta name="description" content="Calculate how much interest and tenure you save with extra monthly EMI or lump-sum prepayment on your home loan. 100% client-side calculator on Panchal Tools.">
+    <meta name="keywords" content="home loan prepayment calculator, mortgage prepayment calculator, loan part payment interest saved, tenure reduction calculator, panchal tools">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="https://panchaltools.com/finance-calculators/home-loan-prepayment-calculator.html">
+    <link rel="icon" href="../favicon.ico" sizes="any">
+
+    <!-- Open Graph / Social Sharing -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Panchal Tools" />
+    <meta property="og:title" content="Free Home Loan Prepayment Calculator | Panchal Tools" />
+    <meta property="og:description" content="See exact interest savings and reduced loan tenure with extra monthly EMI or lump-sum prepayments." />
+    <meta property="og:url" content="https://panchaltools.com/finance-calculators/home-loan-prepayment-calculator.html" />
+    <meta property="og:image" content="https://panchaltools.com/finance-calculators/home-loan-prepayment-calculator-banner.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Free Home Loan Prepayment Calculator | Panchal Tools" />
+    <meta name="twitter:description" content="Calculate home loan prepayment savings locally in your browser for free." />
+    <meta name="twitter:image" content="https://panchaltools.com/finance-calculators/home-loan-prepayment-calculator-banner.jpg" />
+
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebApplication",
+          "name": "Panchal Tools Home Loan Prepayment Calculator",
+          "url": "https://panchaltools.com/finance-calculators/home-loan-prepayment-calculator.html",
+          "applicationCategory": "FinanceApplication",
+          "operatingSystem": "All modern browsers",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "INR"
+          }
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "How does extra monthly payment reduce home loan interest?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Extra payments go directly toward principal reduction, lowering the monthly interest accrued in subsequent installments."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Does lump-sum prepayment work with extra monthly EMI?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. You can enter both an extra monthly amount and an annual/one-time lump-sum prepayment to compare before vs after payoff."
+              }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+
+    <style>
+        :root {
+            --bg: #f0f2f5;
+            --surface: #ffffff;
+            --surface-alt: #f8fafc;
+            --result-bg: #ebf8ff;
+            --result-border: #bee3f8;
+            --ink: #1a202c;
+            --body: #2d3748;
+            --muted: #4a5568;
+            --subtle: #718096;
+            --border: #e2e8f0;
+            --control-border: #cbd5e0;
+            --primary: #3182ce;
+            --primary-dark: #2b6cb0;
+            --accent-text: #2b6cb0;
+            --ok-bg: #f0fff4;
+            --ok-border: #9ae6b4;
+            --ok-ink: #22543d;
+            --err-bg: #fff5f5;
+            --err-border: #feb2b2;
+            --err-ink: #c53030;
+        }
+
+        [data-theme="dark"] {
+            --bg: #0b1120;
+            --surface: #111827;
+            --surface-alt: #1e293b;
+            --result-bg: #172554;
+            --result-border: #1d4ed8;
+            --ink: #f8fafc;
+            --body: #e2e8f0;
+            --muted: #cbd5e1;
+            --subtle: #94a3b8;
+            --border: #334155;
+            --control-border: #475569;
+            --primary: #3b82f6;
+            --primary-dark: #2563eb;
+            --accent-text: #93c5fd;
+            --ok-bg: #052e16;
+            --ok-border: #166534;
+            --ok-ink: #86efac;
+            --err-bg: #450a0a;
+            --err-border: #b91c1c;
+            --err-ink: #fca5a5;
+        }
+
+        * {
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+        }
+
+        :focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            background: var(--bg);
+            margin: 0;
+            padding: 18px 10px;
+            color: var(--body);
+            line-height: 1.6;
+            transition: background-color 0.15s ease, color 0.15s ease;
+        }
+
+        html.in-iframe-mode, html.in-iframe-mode body {
+            padding: 8px !important;
+            overflow: hidden !important;
+            background: transparent !important;
+        }
+
+        .skip-link {
+            position: absolute;
+            left: -9999px;
+            width: 1px;
+            height: 1px;
+            overflow: hidden;
+        }
+
+        .skip-link:focus {
+            position: fixed;
+            left: 12px;
+            top: 12px;
+            width: auto;
+            height: auto;
+            padding: 8px 14px;
+            background: var(--ink);
+            color: var(--surface);
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 700;
+            z-index: 1000;
+        }
+
+        .main-container {
+            max-width: 880px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 22px;
+        }
+
+        .top-strip {
+            max-width: 620px;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 8px 14px;
+            font-size: 12.5px;
+        }
+
+        .top-strip a { color: var(--accent-text); font-weight: 600; text-decoration: none; }
+        .top-strip a:hover { text-decoration: underline; }
+
+        .mini-action-btn {
+            padding: 5px 10px;
+            border-radius: 6px;
+            border: 1px solid var(--control-border);
+            background: var(--surface-alt);
+            color: var(--body);
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .mini-action-btn:hover { border-color: var(--primary); }
+
+        .card {
+            background: var(--surface);
+            max-width: 620px;
+            width: 100%;
+            padding: 24px;
+            border-radius: 14px;
+            border: 1px solid var(--border);
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+            text-align: center;
+        }
+
+        h1 { font-size: 22px; color: var(--ink); margin: 0 0 6px 0; }
+        p.subtitle { color: var(--muted); font-size: 13px; margin: 0 0 18px 0; }
+
+        label {
+            display: block;
+            text-align: left;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 6px;
+            color: var(--body);
+        }
+
+        input[type="number"] {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid var(--control-border);
+            border-radius: 8px;
+            font-size: 14px;
+            background: var(--surface);
+            color: var(--ink);
+            margin-bottom: 12px;
+            outline: none;
+        }
+
+        input[type="number"]:focus { border-color: var(--primary); }
+
+        .row-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        @media (max-width: 480px) {
+            .row-2 { grid-template-columns: 1fr; }
+        }
+
+        .preset-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin: -2px 0 14px 0;
+        }
+
+        .preset-chip {
+            padding: 4px 9px;
+            border-radius: 999px;
+            border: 1px solid var(--control-border);
+            background: var(--surface-alt);
+            color: var(--body);
+            font-size: 11.5px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .preset-chip:hover { border-color: var(--primary); color: var(--accent-text); }
+
+        .btn-row-main {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 8px;
+        }
+
+        button.btn-calc {
+            width: 100%;
+            background: var(--primary);
+            color: #ffffff;
+            border: none;
+            border-radius: 8px;
+            padding: 12px;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        button.btn-calc:hover { background: var(--primary-dark); }
+
+        .error-inline {
+            display: none;
+            margin-top: 10px;
+            padding: 10px 12px;
+            border-radius: 8px;
+            background: var(--err-bg);
+            border: 1px solid var(--err-border);
+            color: var(--err-ink);
+            font-size: 13px;
+            font-weight: 600;
+            text-align: left;
+        }
+
+        #result {
+            display: none;
+            margin-top: 18px;
+            padding: 16px;
+            background: var(--result-bg);
+            border: 1px solid var(--result-border);
+            border-radius: 10px;
+            text-align: left;
+        }
+
+        .res-title { font-size: 13.5px; color: var(--accent-text); font-weight: 700; margin-bottom: 4px; }
+        .res-value { font-size: 23px; color: var(--ok-ink); font-weight: 800; line-height: 1.3; }
+        [data-theme="dark"] .res-value { color: #86efac; }
+
+        .pro-stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin-top: 12px;
+        }
+
+        @media (max-width: 480px) {
+            .pro-stats-grid { grid-template-columns: 1fr; }
+        }
+
+        .pro-stat-item {
+            background: var(--surface);
+            border: 1px solid var(--result-border);
+            border-radius: 7px;
+            padding: 9px 8px;
+            text-align: center;
+        }
+
+        .pro-stat-val { font-size: 13.5px; font-weight: 700; color: var(--accent-text); }
+        .pro-stat-lbl { font-size: 10.5px; color: var(--subtle); text-transform: uppercase; }
+
+        .compare-box {
+            margin-top: 12px;
+            background: var(--surface);
+            border: 1px solid var(--result-border);
+            border-radius: 8px;
+            padding: 10px 12px;
+            font-size: 12.5px;
+            line-height: 1.65;
+        }
+
+        .share-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 12px;
+        }
+
+        .btn-share-mini {
+            flex: 1 1 120px;
+            padding: 7px 10px;
+            border: 1px solid var(--control-border);
+            background: var(--surface);
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--body);
+        }
+
+        .btn-share-mini:hover { background: var(--surface-alt); }
+
+        .seo-text {
+            text-align: left;
+            font-size: 12px;
+            color: var(--subtle);
+            margin-top: 22px;
+            border-top: 1px solid var(--border);
+            padding-top: 14px;
+        }
+
+        .content-section {
+            width: 100%;
+            max-width: 620px;
+            padding: 24px;
+            border-radius: 12px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            line-height: 1.7;
+        }
+
+        .content-section h2 { font-size: 1.3rem; margin-top: 0; color: var(--ink); }
+        .content-section h3 { font-size: 1.08rem; margin-top: 20px; color: var(--accent-text); }
+        .content-section ol { padding-left: 20px; }
+
+        .faq-item {
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            background: var(--surface-alt);
+            padding: 10px 14px;
+            margin-bottom: 10px;
+        }
+
+        .faq-item summary { cursor: pointer; font-weight: 700; color: var(--ink); font-size: 14px; }
+        .faq-item p { margin: 6px 0 0 0; font-size: 13.5px; color: var(--muted); }
+
+        .related-box {
+            width: 100%;
+            max-width: 620px;
+            background: var(--surface);
+            border: 1px solid var(--control-border);
+            border-radius: 12px;
+            padding: 20px;
+        }
+
+        .related-box h3 { font-size: 16px; font-weight: 700; margin: 0 0 12px 0; color: var(--ink); }
+        .related-links { display: flex; flex-wrap: wrap; gap: 10px; }
+
+        .related-chip {
+            padding: 8px 14px;
+            background: rgba(147, 51, 234, 0.1);
+            color: #9333ea;
+            text-decoration: none;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        [data-theme="dark"] .related-chip { color: #d8b4fe; }
+        .related-chip.all-btn { background: #9333ea; color: #ffffff; }
+        .related-chip.wa-btn { background: #25D366; color: #ffffff; }
+
+        footer {
+            width: 100%;
+            text-align: center;
+            padding: 24px 15px;
+            border-top: 1px solid var(--border);
+            background-color: var(--surface);
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        footer a { color: var(--primary); text-decoration: none; margin: 0 8px; }
+        footer a:hover { text-decoration: underline; }
+
+        .social-share-wrap { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border); }
+        .social-share-title { font-size: 13px; font-weight: 700; color: var(--muted); margin-bottom: 10px; text-align: left; }
+        .social-share-buttons { display: flex; flex-wrap: wrap; gap: 8px; }
+
+        .share-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 7px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            color: #ffffff;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+        }
+
+        .share-whatsapp { background-color: #25D366; }
+        .share-facebook { background-color: #1877F2; }
+        .share-twitter { background-color: #000000; }
+        .share-telegram { background-color: #229ED9; }
+        .share-linkedin { background-color: #0A66C2; }
+        .share-copy { background-color: #4B5563; }
+
+        .in-iframe-mode .top-strip,
+        .in-iframe-mode .content-section,
+        .in-iframe-mode footer,
+        .in-iframe-mode .related-box,
+        .in-iframe-mode .social-share-wrap,
+        .in-iframe-mode #auto-embed-generator { display: none !important; }
+
+        @media print {
+            body { background: #ffffff; color: #000000; padding: 0; }
+            .top-strip, .preset-chips, .btn-row-main, .share-actions, .social-share-wrap, #auto-embed-generator, .related-box, .skip-link {
+                display: none !important;
+            }
+            .card, .content-section, footer { box-shadow: none; border: 1px solid #cbd5e1; background: #ffffff; color: #000000; }
+        }
+    </style>
+</head>
+<body id="top">
+<a href="#main-content" class="skip-link">Skip to main content</a>
+
+<div class="main-container" id="main-content">
+
+    <div class="top-strip">
+        <a href="../index.html">← Panchal Tools</a>
+        <div>
+            <button type="button" class="mini-action-btn" id="btnResetForm">Reset</button>
+            <button type="button" class="mini-action-btn" id="btnThemeToggle" aria-pressed="false">Dark Mode</button>
+        </div>
+    </div>
+
+    <div class="card">
+        <h1>Home Loan Prepayment Calculator</h1>
+        <p class="subtitle">See how much interest and loan tenure you save with extra monthly payments or lump-sum prepayments</p>
+
+        <div class="preset-chips" role="group" aria-label="Prepayment presets">
+            <button type="button" class="preset-chip" data-loan="3500000" data-rate="8.5" data-yrs="20" data-extra="5000" data-lump="0">+₹5k/mo Extra</button>
+            <button type="button" class="preset-chip" data-loan="3500000" data-rate="8.5" data-yrs="20" data-extra="0" data-lump="200000">₹2L Yearly Lump Sum</button>
+            <button type="button" class="preset-chip" data-loan="5000000" data-rate="8.75" data-yrs="25" data-extra="10000" data-lump="100000">₹50L Combo Plan</button>
+        </div>
+
+        <div class="row-2">
+            <div>
+                <label for="loanBalance">Outstanding Loan (₹)</label>
+                <input type="number" id="loanBalance" min="10000" step="10000" value="3500000">
+            </div>
+            <div>
+                <label for="annualRate">Interest Rate (% p.a.)</label>
+                <input type="number" id="annualRate" min="0" max="30" step="0.1" value="8.5">
+            </div>
+        </div>
+
+        <div class="row-2">
+            <div>
+                <label for="tenureYears">Remaining Tenure (Years)</label>
+                <input type="number" id="tenureYears" min="1" max="40" step="1" value="20">
+            </div>
+            <div>
+                <label for="extraMonthly">Extra Monthly Payment (₹)</label>
+                <input type="number" id="extraMonthly" min="0" step="500" value="5000">
+            </div>
+        </div>
+
+        <div class="row-2">
+            <div>
+                <label for="lumpSumAnnual">Annual Lump-Sum Prepayment (₹)</label>
+                <input type="number" id="lumpSumAnnual" min="0" step="10000" value="0">
+            </div>
+            <div>
+                <label for="lumpStartYear">Start Lump-Sum From Year</label>
+                <input type="number" id="lumpStartYear" min="1" max="40" step="1" value="1">
+            </div>
+        </div>
+
+        <div class="btn-row-main">
+            <button type="button" class="btn-calc" id="btnCalculate">Calculate Prepayment Savings</button>
+            <button type="button" class="mini-action-btn" id="btnPrintReport">Print</button>
+        </div>
+
+        <div class="error-inline" id="errorBox" role="alert"></div>
+
+        <div id="result" aria-live="polite">
+            <div class="res-title">Estimated Interest Saved:</div>
+            <div class="res-value" id="savedInterestOutput">₹0</div>
+
+            <div class="pro-stats-grid">
+                <div class="pro-stat-item">
+                    <div class="pro-stat-val" id="baseEmiStat">₹0</div>
+                    <div class="pro-stat-lbl">Base Monthly EMI</div>
+                </div>
+                <div class="pro-stat-item">
+                    <div class="pro-stat-val" id="timeSavedStat">0 mos</div>
+                    <div class="pro-stat-lbl">Tenure Reduced</div>
+                </div>
+                <div class="pro-stat-item">
+                    <div class="pro-stat-val" id="newTenureStat">0 yrs</div>
+                    <div class="pro-stat-lbl">New Payoff Time</div>
+                </div>
+            </div>
+
+            <div class="compare-box" id="compareBox"></div>
+
+            <div class="share-actions">
+                <button type="button" class="btn-share-mini" id="btnCopySummary">📋 Copy Summary</button>
+                <button type="button" class="btn-share-mini" id="btnShareWaResult">💬 Share on WhatsApp</button>
+            </div>
+        </div>
+
+        <!-- Comprehensive Social Share Buttons -->
+        <div class="social-share-wrap" id="socialShareSection">
+            <div class="social-share-title">🔗 Share this tool:</div>
+            <div class="social-share-buttons">
+                <a href="#" class="share-btn share-whatsapp" data-platform="whatsapp">💬 WhatsApp</a>
+                <a href="#" class="share-btn share-facebook" data-platform="facebook">📘 Facebook</a>
+                <a href="#" class="share-btn share-twitter" data-platform="twitter">✖ Twitter / X</a>
+                <a href="#" class="share-btn share-telegram" data-platform="telegram">✈ Telegram</a>
+                <a href="#" class="share-btn share-linkedin" data-platform="linkedin">💼 LinkedIn</a>
+                <button type="button" class="share-btn share-copy" id="btnCopyPageLink">📋 Copy Link</button>
+            </div>
+        </div>
+
+        <div class="seo-text">
+            <strong>Key Features:</strong>
+            <ul>
+                <li>Combines extra monthly EMI and annual lump-sum prepayments</li>
+                <li>Shows exact interest saved and months/years cut from tenure</li>
+                <li>Side-by-side before vs after total interest comparison</li>
+                <li>100% browser-based math with zero data upload</li>
+            </ul>
+        </div>
+
+        <!-- Automatic "Copy Embed Code" Box -->
+        <div id="auto-embed-generator"></div>
+    </div>
+
+    <!-- SEO Content Section -->
+    <section class="content-section">
+        <h2>Home Loan Prepayment Calculator — Panchal Tools</h2>
+        <p>Even a small extra monthly installment or yearly part-payment can cut years off a home loan. This calculator models reducing-balance interest month by month so you can see realistic savings.</p>
+
+        <h3>How to Use This Tool</h3>
+        <ol>
+            <li><strong>Enter Loan Details:</strong> Add your outstanding balance, annual interest rate, and remaining tenure.</li>
+            <li><strong>Add Prepayment Plan:</strong> Enter extra monthly payments, an annual lump sum, or choose a preset.</li>
+            <li><strong>Compare Results:</strong> Check total interest saved, reduced tenure, and before/after repayment totals.</li>
+        </ol>
+
+        <h3>Frequently Asked Questions (FAQs)</h3>
+        <details class="faq-item">
+            <summary>1. Does this assume zero prepayment penalty?</summary>
+            <p>Yes. Floating-rate home loans in India generally do not carry prepayment penalties for individuals; verify your bank terms before paying.</p>
+        </details>
+        <details class="faq-item">
+            <summary>2. How is New Payoff Time calculated?</summary>
+            <p>It simulates monthly interest plus extra principal and annual lump sums until the remaining loan balance reaches zero.</p>
+        </details>
+    </section>
+
+    <section class="related-box" aria-label="Related Finance Tools">
+        <h3>📊 Related Finance Tools:</h3>
+        <div class="related-links">
+            <a href="loan-emi-calculator.html" class="related-chip">🏦 Loan EMI Calculator</a>
+            <a href="../sip-calculator.html" class="related-chip">📈 SIP Calculator</a>
+            <a href="../index.html" class="related-chip all-btn">← Home</a>
+            <a href="#" class="related-chip wa-btn" id="relatedWhatsAppShare" rel="noopener noreferrer">💬 Share on WhatsApp</a>
+        </div>
+    </section>
+
+</div>
+
+<footer>
+    <p style="margin: 0 0 10px 0; color: var(--subtle);">
+        &copy; <span id="footerYear">2026</span> <strong>Panchal Tools</strong>. All rights reserved.
+    </p>
+    <p style="margin: 0;">
+        <a href="../index.html">Home</a> |
+        <a href="../about.html">About Us</a> |
+        <a href="../contact.html">Contact Us</a> |
+        <a href="../privacy-policy.html">Privacy Policy</a> |
+        <a href="../terms.html">Terms &amp; Conditions</a>
+    </p>
+</footer>
+
+<script>
+(function() {
+  'use strict';
+
+  var yearEl = document.getElementById("footerYear");
+  if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+
+  var root = document.documentElement;
+  var themeBtn = document.getElementById("btnThemeToggle");
+  var themeMeta = document.getElementById("themeColorMeta");
+  function setTheme(mode) {
+    var isDark = mode === "dark";
+    root.setAttribute("data-theme", isDark ? "dark" : "light");
+    if (themeBtn) {
+      themeBtn.setAttribute("aria-pressed", String(isDark));
+      themeBtn.textContent = isDark ? "Light Mode" : "Dark Mode";
+    }
+    if (themeMeta) themeMeta.setAttribute("content", isDark ? "#0b1120" : "#3182ce");
+    try { localStorage.setItem("panchal_theme", mode); } catch (e) {}
+  }
+  try {
+    var savedTheme = localStorage.getItem("panchal_theme");
+    if (savedTheme === "dark" || savedTheme === "light") setTheme(savedTheme);
+  } catch (e) {}
+  if (themeBtn) {
+    themeBtn.addEventListener("click", function() {
+      var cur = root.getAttribute("data-theme") === "dark" ? "dark" : "light";
+      setTheme(cur === "dark" ? "light" : "dark");
+    });
+  }
+
+  function formatINR(num) {
+    return "₹" + Math.round(num).toLocaleString("en-IN");
+  }
+
+  function copyTextSafe(text, onDone) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function() { if (onDone) onDone(); }).catch(function() { fallbackCopy(text, onDone); });
+    } else {
+      fallbackCopy(text, onDone);
+    }
+  }
+
+  function fallbackCopy(text, onDone) {
+    try {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.left = "-9999px";
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+      if (onDone) onDone();
+    } catch (e) {}
+  }
+
+  var loanEl = document.getElementById("loanBalance");
+  var rateEl = document.getElementById("annualRate");
+  var yrsEl = document.getElementById("tenureYears");
+  var extraEl = document.getElementById("extraMonthly");
+  var lumpEl = document.getElementById("lumpSumAnnual");
+  var lumpStartEl = document.getElementById("lumpStartYear");
+  var errorBox = document.getElementById("errorBox");
+  var resultDiv = document.getElementById("result");
+  var lastSummary = "";
+
+  function showError(msg) {
+    if (errorBox) { errorBox.textContent = msg; errorBox.style.display = "block"; }
+    if (resultDiv) resultDiv.style.display = "none";
+  }
+
+  function clearError() {
+    if (errorBox) { errorBox.textContent = ""; errorBox.style.display = "none"; }
+  }
+
+  function calculatePrepayment() {
+    var P = Number(loanEl.value);
+    var annualRate = Number(rateEl.value);
+    var yrs = Number(yrsEl.value);
+    var extraMonthly = Math.max(0, Number(extraEl.value) || 0);
+    var lumpAnnual = Math.max(0, Number(lumpEl.value) || 0);
+    var lumpStartYr = Math.max(1, Math.floor(Number(lumpStartEl.value) || 1));
+
+    if (!isFinite(P) || P <= 0) { showError("Please enter a valid outstanding loan amount."); return; }
+    if (!isFinite(annualRate) || annualRate < 0 || annualRate > 30) { showError("Please enter an interest rate between 0% and 30%."); return; }
+    if (!isFinite(yrs) || yrs <= 0 || yrs > 40) { showError("Please enter a tenure between 1 and 40 years."); return; }
+
+    clearError();
+
+    var n = Math.round(yrs * 12);
+    var r = annualRate / 12 / 100;
+    var baseEmi = r === 0 ? P / n : (P * r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1);
+    var baseTotalInterest = Math.max(0, baseEmi * n - P);
+
+    // Simulate with prepayment
+    var bal = P;
+    var newInterest = 0;
+    var monthsTaken = 0;
+    var maxMonths = n * 2;
+
+    while (bal > 0.01 && monthsTaken < maxMonths) {
+      monthsTaken++;
+      var interest = bal * r;
+      newInterest += interest;
+      var payment = baseEmi + extraMonthly;
+      var principalPaid = payment - interest;
+      if (principalPaid <= 0) {
+        showError("Extra payment is too small to cover monthly interest.");
+        return;
+      }
+      bal -= principalPaid;
+
+      if (bal > 0.01 && lumpAnnual > 0 && monthsTaken % 12 === 0) {
+        var yrIdx = monthsTaken / 12;
+        if (yrIdx >= lumpStartYr) {
+          bal = Math.max(0, bal - lumpAnnual);
+        }
+      }
+    }
+
+    var interestSaved = Math.max(0, baseTotalInterest - newInterest);
+    var monthsSaved = Math.max(0, n - monthsTaken);
+    var newYrs = (monthsTaken / 12).toFixed(1);
+
+    document.getElementById("savedInterestOutput").textContent = formatINR(interestSaved);
+    document.getElementById("baseEmiStat").textContent = formatINR(baseEmi);
+    document.getElementById("timeSavedStat").textContent = monthsSaved + " mos";
+    document.getElementById("newTenureStat").textContent = newYrs + " yrs (" + monthsTaken + "m)";
+
+    document.getElementById("compareBox").innerHTML =
+      "<strong>Original Interest:</strong> " + formatINR(baseTotalInterest) + " (" + n + " months)<br>" +
+      "<strong>With Prepayment Interest:</strong> " + formatINR(newInterest) + " (" + monthsTaken + " months)<br>" +
+      "<strong>Net Savings:</strong> " + formatINR(interestSaved) + " saved • " + monthsSaved + " months faster payoff";
+
+    lastSummary = "Home Loan Prepayment: Interest Saved " + formatINR(interestSaved) +
+      " | Tenure Reduced by " + monthsSaved + " months (New payoff: " + newYrs + " yrs)" +
+      " | " + window.location.href;
+
+    if (resultDiv) resultDiv.style.display = "block";
+    if (window.self !== window.top && typeof window.__sendHeightToParent === "function") {
+      setTimeout(window.__sendHeightToParent, 25);
+    }
+  }
+
+  document.getElementById("btnCalculate").addEventListener("click", calculatePrepayment);
+  document.getElementById("btnPrintReport").addEventListener("click", function() { window.print(); });
+  document.getElementById("btnResetForm").addEventListener("click", function() {
+    loanEl.value = "3500000";
+    rateEl.value = "8.5";
+    yrsEl.value = "20";
+    extraEl.value = "5000";
+    lumpEl.value = "0";
+    lumpStartEl.value = "1";
+    clearError();
+    calculatePrepayment();
+  });
+
+  document.querySelectorAll(".preset-chip").forEach(function(chip) {
+    chip.addEventListener("click", function() {
+      loanEl.value = chip.getAttribute("data-loan");
+      rateEl.value = chip.getAttribute("data-rate");
+      yrsEl.value = chip.getAttribute("data-yrs");
+      extraEl.value = chip.getAttribute("data-extra");
+      lumpEl.value = chip.getAttribute("data-lump");
+      calculatePrepayment();
+    });
+  });
+
+  document.getElementById("btnCopySummary").addEventListener("click", function() {
+    var btn = this;
+    copyTextSafe(lastSummary, function() {
+      var orig = btn.textContent;
+      btn.textContent = "Copied! ✓";
+      setTimeout(function() { btn.textContent = orig; }, 1600);
+    });
+  });
+
+  document.getElementById("btnShareWaResult").addEventListener("click", function() {
+    window.open("https://api.whatsapp.com/send?text=" + encodeURIComponent(lastSummary), "_blank", "noopener,noreferrer");
+  });
+
+  function shareToPlatform(platform) {
+    var url = encodeURIComponent(window.location.href);
+    var title = encodeURIComponent(document.title + " - Calculate home loan prepayment savings:");
+    var shareUrl = "";
+    if (platform === "whatsapp") shareUrl = "https://api.whatsapp.com/send?text=" + title + "%20" + url;
+    else if (platform === "facebook") shareUrl = "https://www.facebook.com/sharer/sharer.php?u=" + url;
+    else if (platform === "twitter") shareUrl = "https://twitter.com/intent/tweet?text=" + title + "&url=" + url;
+    else if (platform === "telegram") shareUrl = "https://t.me/share/url?url=" + url + "&text=" + title;
+    else if (platform === "linkedin") shareUrl = "https://www.linkedin.com/sharing/share-offsite/?url=" + url;
+    if (shareUrl) window.open(shareUrl, "_blank", "noopener,noreferrer,width=600,height=450");
+  }
+
+  document.querySelectorAll(".share-btn[data-platform]").forEach(function(btn) {
+    btn.addEventListener("click", function(e) {
+      e.preventDefault();
+      shareToPlatform(btn.getAttribute("data-platform"));
+    });
+  });
+
+  document.getElementById("btnCopyPageLink").addEventListener("click", function() {
+    var btn = this;
+    var orig = btn.textContent;
+    copyTextSafe(window.location.href, function() {
+      btn.textContent = "Copied! ✓";
+      setTimeout(function() { btn.textContent = orig; }, 1600);
+    });
+  });
+
+  document.getElementById("relatedWhatsAppShare").addEventListener("click", function(e) {
+    e.preventDefault();
+    var txt = encodeURIComponent("Check out this useful tool: " + document.title + " - " + window.location.href);
+    window.open("https://api.whatsapp.com/send?text=" + txt, "_blank", "noopener,noreferrer");
+  });
+
+  var target = document.getElementById("auto-embed-generator");
+  if (target) {
+    var cleanHref = window.location.href.split("#")[0].split("?")[0];
+    var currentUrl = cleanHref;
+    var domainUrl = (window.location.origin && window.location.origin !== "null")
+      ? window.location.origin
+      : "https://panchaltools.com";
+    var basePath = cleanHref.substring(0, cleanHref.lastIndexOf("/") + 1);
+    var brandName = "Home Loan Prepayment Calculator — Panchal Tools";
+    var embedSnippet =
+      '<div class="tool-embed-box" data-tool-url="' + currentUrl + '" data-height="580px" data-brand-name="' + brandName + '" data-brand-url="' + domainUrl + '"></div>\n' +
+      '<script src="' + basePath + '../iframe.js" defer><\/script>';
+
+    target.innerHTML =
+      '<div style="margin-top: 22px; padding: 14px; border: 1px dashed var(--control-border); border-radius: 8px; background: var(--surface-alt); text-align: left;">' +
+        '<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">' +
+          '<strong style="font-size: 13px; color: var(--body);">💻 Embed this tool on your website:</strong>' +
+          '<button type="button" id="autoCopyBtn" aria-label="Copy embed code" style="padding: 6px 12px; background: var(--primary); color: #fff; border: none; border-radius: 6px; cursor: pointer; font-size: 12px; font-weight: 600;">Copy Embed Code</button>' +
+        '</div>' +
+        '<textarea id="autoEmbedText" readonly style="width: 100%; height: 65px; font-size: 12px; font-family: monospace; padding: 8px; border: 1px solid var(--control-border); border-radius: 6px; resize: none; background: var(--surface); color: var(--muted);"></textarea>' +
+      '</div>';
+
+    var embedArea = document.getElementById("autoEmbedText");
+    if (embedArea) embedArea.value = embedSnippet;
+
+    var autoCopyBtn = document.getElementById("autoCopyBtn");
+    if (autoCopyBtn && embedArea) {
+      autoCopyBtn.addEventListener("click", function() {
+        try { embedArea.select(); embedArea.setSelectionRange(0, 99999); } catch (e) {}
+        copyTextSafe(embedArea.value, function() {
+          var orig = autoCopyBtn.textContent;
+          autoCopyBtn.textContent = "Copied! ✓";
+          autoCopyBtn.style.background = "#38a169";
+          setTimeout(function() {
+            autoCopyBtn.textContent = orig;
+            autoCopyBtn.style.background = "";
+          }, 1800);
+        });
+      });
+    }
+  }
+
+  calculatePrepayment();
+})();
+</script>
+
+<!-- All Pre-existing Scripts Preserved -->
+<script src="../translator.js" defer></script>
+<script src="../share-buttons.js" defer></script>
+<script src="../schema.js" defer></script>
+<script src="../tool-embed.js" defer></script>
+<script src="../coffee.js" defer></script>
+<script src="../trust-badge.js" defer></script>
+
+</body>
+</html>
