@@ -14,7 +14,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-Content-Type-Options" content="nosniff">
     <meta name="referrer" content="strict-origin-when-cross-origin">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self' https://panchaltools.com https://www.panchaltools.com https://theaihub-tools.github.io blob: data:; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://unpkg.com https://cdnjs.cloudflare.com https://panchaltools.com https://www.panchaltools.com https://theaihub-tools.github.io; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data: https:; connect-src 'self' https://www.google-analytics.com https://region1.google-analytics.com https://cdnjs.cloudflare.com https://unpkg.com https://panchaltools.com https://www.panchaltools.com https://theaihub-tools.github.io; worker-src 'self' blob: https://cdnjs.cloudflare.com;">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self' https://panchaltools.com https://www.panchaltools.com https://theaihub-tools.github.io blob: data:; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://unpkg.com https://cdnjs.cloudflare.com https://panchaltools.com https://www.panchaltools.com https://theaihub-tools.github.io https://translate.google.com https://translate.googleapis.com https://translate-pa.googleapis.com; style-src 'self' 'unsafe-inline' https://translate.googleapis.com; img-src 'self' blob: data: https:; frame-src 'self' https://translate.google.com https://translate.googleapis.com; connect-src 'self' https://www.google-analytics.com https://region1.google-analytics.com https://cdnjs.cloudflare.com https://unpkg.com https://panchaltools.com https://www.panchaltools.com https://theaihub-tools.github.io https://translate.googleapis.com https://translate-pa.googleapis.com; worker-src 'self' blob: https://cdnjs.cloudflare.com;">
     <title>Free Compress PDF Online | Reduce PDF File Size in Browser</title>
     <meta name="description" content="Compress PDF files online for free and reduce PDF size to exact KB or MB without uploading to any server. Fast, secure client-side PDF optimizer for forms and emails.">
     <meta name="keywords" content="compress pdf, reduce pdf size, pdf compressor online free, shrink pdf file size, compress pdf to 200kb, client side pdf compressor">
@@ -1471,6 +1471,63 @@
 
 <!-- All 6 External Scripts Linked Consistently -->
 <script src="../translator.js"></script>
+<script>
+(function () {
+  var lastLang = "";
+  var lastSwitchAt = 0;
+
+  function setGoogTransCookies(lang) {
+    var cookieVal = "/en/" + lang;
+    var host = location.hostname;
+    var expires = "; max-age=31536000";
+
+    document.cookie = "googtrans=" + cookieVal + expires + "; path=/";
+    document.cookie = "googtrans=" + cookieVal + expires + "; path=/pdf-tools";
+    if (host && host.indexOf(".") !== -1) {
+      var rootDomain = host.replace(/^www\./, "");
+      document.cookie = "googtrans=" + cookieVal + expires + "; path=/; domain=." + rootDomain;
+    }
+  }
+
+  function applyLanguage(lang) {
+    if (!lang) return;
+    var now = Date.now();
+    if (lang === lastLang && now - lastSwitchAt < 800) return;
+    lastLang = lang;
+    lastSwitchAt = now;
+
+    setGoogTransCookies(lang);
+
+    var combo = document.querySelector("select.goog-te-combo");
+    if (combo) {
+      combo.value = lang;
+      combo.dispatchEvent(new Event("change"));
+    }
+  }
+
+  function bindPicker() {
+    var picker = document.getElementById("site-lang-picker");
+    if (!picker || picker.dataset.ptSyncBound) return;
+    picker.dataset.ptSyncBound = "1";
+
+    picker.addEventListener("change", function () {
+      applyLanguage((picker.value || "").trim());
+    });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", function () {
+      bindPicker();
+      setTimeout(bindPicker, 600);
+      setTimeout(bindPicker, 1800);
+    });
+  } else {
+    bindPicker();
+    setTimeout(bindPicker, 600);
+    setTimeout(bindPicker, 1800);
+  }
+})();
+</script>
 <script src="../share-buttons.js"></script>
 <script src="../schema.js"></script>
 <script src="../tool-embed.js" defer></script>
