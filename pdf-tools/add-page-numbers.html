@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <!-- Client-Side Content Security Policy -->
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self' https: data: blob:; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://unpkg.com https://cdnjs.cloudflare.com https://panchaltools.com https://www.panchaltools.com https://theaihub-tools.github.io; worker-src 'self' blob: https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; connect-src 'self' https://www.google-analytics.com https://analytics.google.com;">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self' https: data: blob:; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://unpkg.com https://cdnjs.cloudflare.com https://panchaltools.com https://www.panchaltools.com https://theaihub-tools.github.io https://translate.google.com https://translate.googleapis.com https://translate-pa.googleapis.com; worker-src 'self' blob: https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://translate.googleapis.com; img-src 'self' data: blob: https:; frame-src 'self' https://translate.google.com https://translate.googleapis.com; connect-src 'self' https://www.google-analytics.com https://analytics.google.com https://translate.googleapis.com https://translate-pa.googleapis.com;">
 
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-MEQE82X4L0"></script>
@@ -1296,6 +1296,63 @@
 
 <!-- All 6 External Scripts Linked Consistently -->
 <script src="../translator.js"></script>
+<script>
+(function () {
+  var lastLang = "";
+  var lastSwitchAt = 0;
+
+  function setGoogTransCookies(lang) {
+    var cookieVal = "/en/" + lang;
+    var host = location.hostname;
+    var expires = "; max-age=31536000";
+
+    document.cookie = "googtrans=" + cookieVal + expires + "; path=/";
+    document.cookie = "googtrans=" + cookieVal + expires + "; path=/pdf-tools";
+    if (host && host.indexOf(".") !== -1) {
+      var rootDomain = host.replace(/^www\./, "");
+      document.cookie = "googtrans=" + cookieVal + expires + "; path=/; domain=." + rootDomain;
+    }
+  }
+
+  function applyLanguage(lang) {
+    if (!lang) return;
+    var now = Date.now();
+    if (lang === lastLang && now - lastSwitchAt < 800) return;
+    lastLang = lang;
+    lastSwitchAt = now;
+
+    setGoogTransCookies(lang);
+
+    var combo = document.querySelector("select.goog-te-combo");
+    if (combo) {
+      combo.value = lang;
+      combo.dispatchEvent(new Event("change"));
+    }
+  }
+
+  function bindPicker() {
+    var picker = document.getElementById("site-lang-picker");
+    if (!picker || picker.dataset.ptSyncBound) return;
+    picker.dataset.ptSyncBound = "1";
+
+    picker.addEventListener("change", function () {
+      applyLanguage((picker.value || "").trim());
+    });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", function () {
+      bindPicker();
+      setTimeout(bindPicker, 600);
+      setTimeout(bindPicker, 1800);
+    });
+  } else {
+    bindPicker();
+    setTimeout(bindPicker, 600);
+    setTimeout(bindPicker, 1800);
+  }
+})();
+</script>
 <script src="../share-buttons.js"></script>
 <script src="../schema.js"></script>
 <script src="../tool-embed.js" defer></script>
