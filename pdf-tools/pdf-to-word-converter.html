@@ -150,6 +150,25 @@
             padding: 18px 10px;
             color: var(--body);
             line-height: 1.6;
+            top: 0 !important;
+        }
+
+        .goog-te-banner-frame.skiptranslate,
+        iframe.goog-te-banner-frame,
+        .goog-te-balloon-frame,
+        #goog-gt-tt {
+            display: none !important;
+        }
+        .goog-text-highlight {
+            background: transparent !important;
+            box-shadow: none !important;
+        }
+        #google_translate_element {
+            position: fixed;
+            left: -9999px;
+            top: -9999px;
+            opacity: 0;
+            pointer-events: none;
         }
 
         html.in-iframe-mode, html.in-iframe-mode body {
@@ -205,10 +224,17 @@
             font-size: 12.5px;
         }
 
+        .top-controls {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
         .top-strip a { color: var(--accent-text); font-weight: 600; text-decoration: none; }
         .top-strip a:hover { text-decoration: underline; }
 
-        .mini-action-btn {
+        .mini-action-btn, .lang-select {
             padding: 5px 10px;
             border-radius: 6px;
             border: 1px solid var(--control-border);
@@ -219,7 +245,7 @@
             cursor: pointer;
         }
 
-        .mini-action-btn:hover { border-color: var(--primary); }
+        .mini-action-btn:hover, .lang-select:hover { border-color: var(--primary); }
 
         .card {
             background: var(--surface);
@@ -261,9 +287,47 @@
             justify-content: space-between;
             align-items: center;
             gap: 10px;
-            margin-bottom: 14px;
+            margin-bottom: 12px;
             font-size: 13px;
             text-align: left;
+        }
+
+        .range-input {
+            width: 140px;
+            padding: 5px 8px;
+            border-radius: 6px;
+            border: 1px solid var(--control-border);
+            background: var(--surface-alt);
+            color: var(--ink);
+            font-size: 12.5px;
+        }
+
+        .progress-wrap {
+            display: none;
+            margin-top: 10px;
+            text-align: left;
+        }
+
+        .progress-bar-bg {
+            width: 100%;
+            height: 8px;
+            border-radius: 999px;
+            background: var(--surface-alt);
+            border: 1px solid var(--border);
+            overflow: hidden;
+        }
+
+        .progress-bar-fill {
+            width: 0%;
+            height: 100%;
+            background: var(--primary);
+            transition: width 0.2s ease;
+        }
+
+        .progress-label {
+            font-size: 12px;
+            color: var(--muted);
+            margin-top: 4px;
         }
 
         .btn-calc {
@@ -304,6 +368,13 @@
         }
 
         .res-title { font-size: 14px; color: var(--accent-text); font-weight: 700; margin-bottom: 6px; }
+
+        .editor-toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 8px;
+        }
 
         .preview-editor {
             width: 100%;
@@ -453,11 +524,34 @@
 <body id="top">
 <a href="#main-content" class="skip-link">Skip to main content</a>
 
+<div id="google_translate_element" aria-hidden="true"></div>
+
 <div class="main-container" id="main-content">
 
     <div class="top-strip">
         <a href="../index.html">← All Tools (Panchal Tools)</a>
-        <div>
+        <div class="top-controls">
+            <select id="site-lang-picker" class="lang-select" aria-label="Translate page language">
+                <option value="en">🌐 English</option>
+                <option value="hi">🇮🇳 हिन्दी</option>
+                <option value="ta">தமிழ்</option>
+                <option value="te">తెలుగు</option>
+                <option value="mr">मराठी</option>
+                <option value="bn">বাংলা</option>
+                <option value="gu">ગુજરાતી</option>
+                <option value="kn">ಕನ್ನಡ</option>
+                <option value="ml">മലയാളം</option>
+                <option value="pa">ਪੰਜਾਬੀ</option>
+                <option value="ur">اردو</option>
+                <option value="ar">العربية</option>
+                <option value="es">Español</option>
+                <option value="fr">Français</option>
+                <option value="de">Deutsch</option>
+                <option value="ja">日本語</option>
+                <option value="ko">한국어</option>
+                <option value="ru">Русский</option>
+                <option value="zh-CN">中文</option>
+            </select>
             <button type="button" class="mini-action-btn" id="btnResetTool">Reset</button>
             <button type="button" class="mini-action-btn" id="btnThemeToggle" aria-pressed="false">Dark Mode</button>
         </div>
@@ -481,14 +575,36 @@
             <span id="fileBadge" style="font-size:12px;color:var(--accent-text);font-weight:600;">No file selected</span>
         </div>
 
+        <div class="opt-row">
+            <label style="display:flex;align-items:center;gap:6px;margin:0;">
+                Pages:
+                <input type="text" id="pageRangeInput" class="range-input" placeholder="All (e.g. 1-5)" aria-label="Page range">
+            </label>
+            <label style="display:flex;align-items:center;gap:6px;cursor:pointer;margin:0;">
+                <input type="checkbox" id="chkAutoOcr" checked> Auto OCR if scanned
+            </label>
+        </div>
+
         <button type="button" class="btn-calc" id="btnConvert">Convert PDF to Word (.doc)</button>
+
+        <div class="progress-wrap" id="progressWrap">
+            <div class="progress-bar-bg"><div class="progress-bar-fill" id="progressFill"></div></div>
+            <div class="progress-label" id="progressLabel">Preparing...</div>
+        </div>
 
         <div class="error-inline" id="errorBox" role="alert"></div>
 
         <div id="result" aria-live="polite">
             <div class="res-title" id="resultStats">Conversion Ready</div>
             <div style="font-size:12px;color:var(--muted);">You can edit the extracted text below before downloading:</div>
-            <textarea id="extractedEditor" class="preview-editor" aria-label="Extracted Word content"></textarea>
+
+            <div class="editor-toolbar">
+                <button type="button" class="mini-action-btn" id="btnCleanLines">Clean Extra Blank Lines</button>
+                <button type="button" class="mini-action-btn" id="btnFixHyphens">Fix Line-Break Hyphens</button>
+                <button type="button" class="mini-action-btn" id="btnClearEditor">Clear Text</button>
+            </div>
+
+            <textarea id="extractedEditor" class="preview-editor" dir="auto" aria-label="Extracted Word content"></textarea>
 
             <div class="share-actions">
                 <button type="button" class="btn-share-mini primary" id="btnDownloadDoc">⬇ Download Word (.doc)</button>
@@ -514,8 +630,8 @@
             <strong>Key Features:</strong>
             <ul>
                 <li>Convert multi-page PDF files to editable Word (.doc) format</li>
-                <li>Live text editor before exporting your document</li>
-                <li>Compatible with MS Word, Google Docs, and LibreOffice</li>
+                <li>Page range selection + client-side OCR fallback for scanned PDFs</li>
+                <li>Live text editor with cleanup tools before exporting</li>
                 <li>100% private browser-side processing</li>
             </ul>
         </div>
@@ -532,7 +648,7 @@
         <h3>How to Use This Tool</h3>
         <ol>
             <li><strong>Upload PDF:</strong> Choose or drag your <code>.pdf</code> file into the upload box.</li>
-            <li><strong>Convert:</strong> Click <em>Convert PDF to Word (.doc)</em> to extract all pages.</li>
+            <li><strong>Convert:</strong> Click <em>Convert PDF to Word (.doc)</em> to extract pages (with optional OCR for scans).</li>
             <li><strong>Edit &amp; Download:</strong> Review or edit text in the preview box and click <em>Download Word (.doc)</em>.</li>
         </ol>
 
@@ -640,7 +756,24 @@
   var resultStats = document.getElementById("resultStats");
   var extractedEditor = document.getElementById("extractedEditor");
   var chkPageHeaders = document.getElementById("chkPageHeaders");
+  var chkAutoOcr = document.getElementById("chkAutoOcr");
+  var pageRangeInput = document.getElementById("pageRangeInput");
+  var progressWrap = document.getElementById("progressWrap");
+  var progressFill = document.getElementById("progressFill");
+  var progressLabel = document.getElementById("progressLabel");
   var selectedFile = null;
+
+  function setProgress(pct, label) {
+    if (!progressWrap) return;
+    progressWrap.style.display = "block";
+    if (progressFill) progressFill.style.width = Math.max(0, Math.min(100, pct)) + "%";
+    if (progressLabel) progressLabel.textContent = label || "";
+  }
+
+  function hideProgress() {
+    if (progressWrap) progressWrap.style.display = "none";
+    if (progressFill) progressFill.style.width = "0%";
+  }
 
   function showError(msg) {
     if (errorBox) {
@@ -654,6 +787,57 @@
       errorBox.textContent = "";
       errorBox.style.display = "none";
     }
+  }
+
+  function parsePageRange(input, totalPages) {
+    var raw = String(input || "").trim();
+    if (!raw) {
+      var all = [];
+      for (var p = 1; p <= totalPages; p++) all.push(p);
+      return all;
+    }
+    var set = {};
+    raw.split(",").forEach(function(part) {
+      var token = part.trim();
+      if (!token) return;
+      if (token.indexOf("-") !== -1) {
+        var bounds = token.split("-");
+        var start = parseInt(bounds[0], 10);
+        var end = parseInt(bounds[1], 10);
+        if (!isNaN(start) && !isNaN(end)) {
+          var minP = Math.max(1, Math.min(start, end));
+          var maxP = Math.min(totalPages, Math.max(start, end));
+          for (var k = minP; k <= maxP; k++) set[k] = true;
+        }
+      } else {
+        var n = parseInt(token, 10);
+        if (!isNaN(n) && n >= 1 && n <= totalPages) set[n] = true;
+      }
+    });
+    var pages = Object.keys(set).map(Number).sort(function(a, b) { return a - b; });
+    return pages.length ? pages : [1];
+  }
+
+  function ensureTesseract() {
+    return new Promise(function(resolve, reject) {
+      if (window.Tesseract) { resolve(window.Tesseract); return; }
+      var s = document.createElement("script");
+      s.src = "https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js";
+      s.onload = function() { window.Tesseract ? resolve(window.Tesseract) : reject(new Error("OCR load failed")); };
+      s.onerror = function() { reject(new Error("OCR script blocked")); };
+      document.head.appendChild(s);
+    });
+  }
+
+  async function ocrPage(page, tesseractLib) {
+    var viewport = page.getViewport({ scale: 1.5 });
+    var canvas = document.createElement("canvas");
+    canvas.width = viewport.width;
+    canvas.height = viewport.height;
+    var ctx = canvas.getContext("2d");
+    await page.render({ canvasContext: ctx, viewport: viewport }).promise;
+    var res = await tesseractLib.recognize(canvas, "eng");
+    return (res && res.data && res.data.text) ? res.data.text.trim() : "";
   }
 
   function selectFile(file) {
@@ -703,6 +887,7 @@
 
       btnConvert.disabled = true;
       btnConvert.textContent = "Converting...";
+      setProgress(5, "Loading PDF...");
 
       var reader = new FileReader();
       reader.onload = async function() {
@@ -710,9 +895,16 @@
           var typedArray = new Uint8Array(this.result);
           var pdf = await window.pdfjsLib.getDocument({ data: typedArray }).promise;
           var includeHeaders = chkPageHeaders && chkPageHeaders.checked;
+          var useAutoOcr = chkAutoOcr && chkAutoOcr.checked;
+          var pagesToProcess = parsePageRange(pageRangeInput ? pageRangeInput.value : "", pdf.numPages);
           var pagesText = [];
+          var ocrUsed = false;
 
-          for (var i = 1; i <= pdf.numPages; i++) {
+          for (var idx = 0; idx < pagesToProcess.length; idx++) {
+            var i = pagesToProcess[idx];
+            var pct = Math.round(((idx + 1) / pagesToProcess.length) * 90);
+            setProgress(pct, "Extracting page " + i + " of " + pdf.numPages + "...");
+
             var page = await pdf.getPage(i);
             var tc = await page.getTextContent();
             var lastY = null;
@@ -726,11 +918,29 @@
                 currentLine = [];
               }
               currentLine.push(item.str);
+              if (item.hasEOL) {
+                lines.push(currentLine.join(" ").trim());
+                currentLine = [];
+                lastY = null;
+                return;
+              }
               if (y !== null) lastY = y;
             });
             if (currentLine.length) lines.push(currentLine.join(" ").trim());
 
             var pageBody = lines.filter(Boolean).join("\n");
+
+            if (!pageBody && useAutoOcr) {
+              try {
+                setProgress(pct, "Running OCR on scanned page " + i + "...");
+                var tess = await ensureTesseract();
+                pageBody = await ocrPage(page, tess);
+                ocrUsed = true;
+              } catch (ocrErr) {
+                pageBody = "[Scanned page — OCR unavailable in this browser.]";
+              }
+            }
+
             if (includeHeaders) {
               pagesText.push("--- Page " + i + " ---\n" + pageBody);
             } else {
@@ -740,26 +950,54 @@
 
           var finalOutput = pagesText.join("\n\n").trim();
           if (!finalOutput) {
-            finalOutput = "[No selectable text found in this PDF — it may be a scanned image-only PDF.]";
+            finalOutput = "[No selectable text found in this PDF — try enabling Auto OCR or check the page range.]";
           }
 
           if (extractedEditor) extractedEditor.value = finalOutput;
           var wordCount = finalOutput.split(/\s+/).filter(Boolean).length;
+          var charCount = finalOutput.length;
           if (resultStats) {
-            resultStats.textContent = "Extracted " + pdf.numPages + " page(s) • ~" + wordCount.toLocaleString("en-US") + " words";
+            resultStats.textContent =
+              "Extracted " + pagesToProcess.length + " page(s) • " +
+              wordCount.toLocaleString("en-US") + " words • " +
+              charCount.toLocaleString("en-US") + " chars" +
+              (ocrUsed ? " • OCR used" : "");
           }
+          setProgress(100, "Done");
           if (resultBox) resultBox.style.display = "block";
         } catch (err) {
           var msg = (err && err.name === "PasswordException")
             ? "This PDF is password-protected. Unlock it first using Unlock PDF."
             : "Failed to convert PDF. Please check if the file is valid.";
           showError(msg);
+          hideProgress();
         } finally {
           btnConvert.disabled = false;
           btnConvert.textContent = "Convert PDF to Word (.doc)";
         }
       };
       reader.readAsArrayBuffer(selectedFile);
+    });
+  }
+
+  var btnCleanLines = document.getElementById("btnCleanLines");
+  if (btnCleanLines && extractedEditor) {
+    btnCleanLines.addEventListener("click", function() {
+      extractedEditor.value = extractedEditor.value.replace(/\n{3,}/g, "\n\n").trim();
+    });
+  }
+
+  var btnFixHyphens = document.getElementById("btnFixHyphens");
+  if (btnFixHyphens && extractedEditor) {
+    btnFixHyphens.addEventListener("click", function() {
+      extractedEditor.value = extractedEditor.value.replace(/([A-Za-z])-\s*\n\s*([A-Za-z])/g, "$1$2");
+    });
+  }
+
+  var btnClearEditor = document.getElementById("btnClearEditor");
+  if (btnClearEditor && extractedEditor) {
+    btnClearEditor.addEventListener("click", function() {
+      extractedEditor.value = "";
     });
   }
 
@@ -830,8 +1068,10 @@
       selectedFile = null;
       if (fileInput) fileInput.value = "";
       if (fileBadge) fileBadge.textContent = "No file selected";
+      if (pageRangeInput) pageRangeInput.value = "";
       if (extractedEditor) extractedEditor.value = "";
       if (resultBox) resultBox.style.display = "none";
+      hideProgress();
       clearError();
     });
   }
@@ -916,6 +1156,73 @@
       });
     }
   }
+
+  /* Top dropdown language switcher wiring (keeps translator.js intact) */
+  function setGoogTransCookie(lang) {
+    var host = location.hostname;
+    if (lang === "en") {
+      document.cookie = "googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";
+      if (host) document.cookie = "googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/; domain=." + host;
+    } else {
+      var val = "/en/" + lang;
+      document.cookie = "googtrans=" + val + "; path=/;";
+      if (host) document.cookie = "googtrans=" + val + "; path=/; domain=." + host;
+    }
+  }
+
+  function applyLanguageFromDropdown(lang) {
+    setGoogTransCookie(lang);
+    var combo = document.querySelector(".goog-te-combo");
+    if (combo) {
+      combo.value = lang === "en" ? "" : lang;
+      combo.dispatchEvent(new Event("change"));
+      return;
+    }
+    window.location.reload();
+  }
+
+  function initTopLangPicker() {
+    var picker = document.getElementById("site-lang-picker");
+    if (!picker) return;
+    try {
+      var m = document.cookie.match(/(?:^|;\s*)googtrans=([^;]+)/);
+      if (m && m[1]) {
+        var parts = decodeURIComponent(m[1]).split("/");
+        var active = parts[2] || parts[1] || "en";
+        if (picker.querySelector('option[value="' + active + '"]')) {
+          picker.value = active;
+        }
+      }
+    } catch (e) {}
+
+    if (!picker.dataset.bound) {
+      picker.dataset.bound = "1";
+      picker.addEventListener("change", function() {
+        applyLanguageFromDropdown(picker.value || "en");
+      });
+    }
+  }
+
+  window.googleTranslateElementInit = function() {
+    if (window.google && window.google.translate && window.google.translate.TranslateElement) {
+      new window.google.translate.TranslateElement(
+        { pageLanguage: "en", autoDisplay: false },
+        "google_translate_element"
+      );
+    }
+    initTopLangPicker();
+  };
+
+  initTopLangPicker();
+  window.addEventListener("load", function() {
+    initTopLangPicker();
+    if (!document.querySelector('script[src*="translate.google.com/translate_a/element.js"]')) {
+      var gt = document.createElement("script");
+      gt.src = "https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit";
+      gt.async = true;
+      document.body.appendChild(gt);
+    }
+  });
 })();
 </script>
 
