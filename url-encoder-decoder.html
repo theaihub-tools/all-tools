@@ -12,23 +12,23 @@
   <title>Ultra-Intelligent URL Engine &amp; Deep Decoder | गॉड मोड टूल</title>
   <meta name="description" content="Ultimate AI-assisted URL encoder, multi-pass deep decoder, and query string parameter parser. Built with anti-tamper security and RFC 3986 compliance.">
   <meta name="keywords" content="God Mode URL encoder, recursive URL decoder, deep percent decode, RFC 3986 analyzer, URL query parser, UTF-8 secure encoder">
+  <link rel="canonical" href="https://panchaltools.com/url-encoder-decoder.html" />
 
-<!-- Open Graph / Social Sharing -->
-<meta property="og:type" content="website" />
-<meta property="og:title" content="Ultra-Intelligent URL Engine & Deep Decoder | The AI Hub Tools" />
-<meta property="og:description" content="Ultimate AI-assisted URL encoder, multi-pass deep decoder, and recursive percent-encoding tool online for free." />
-<meta property="og:url" content="https://theaihub-tools.github.io/all-tools/url-encoder-decoder.html" />
-<meta property="og:image" content="https://theaihub-tools.github.io/all-tools/url-encoder-decoder-banner.jpg" />
-<meta property="og:image:width" content="1200" />
-<meta property="og:image:height" content="630" />
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Ultra-Intelligent URL Engine & Deep Decoder | PanchalTools" />
+  <meta property="og:description" content="Ultimate AI-assisted URL encoder, multi-pass deep decoder, and recursive percent-encoding tool online for free." />
+  <meta property="og:url" content="https://panchaltools.com/url-encoder-decoder.html" />
+  <meta property="og:image" content="https://panchaltools.com/url-encoder-decoder-banner.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
 
-<!-- Twitter Card -->
-<meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="Ultra-Intelligent URL Engine & Deep Decoder | The AI Hub Tools" />
-<meta name="twitter:description" content="Ultimate AI-assisted URL encoder, multi-pass deep decoder, and recursive percent-encoding tool online for free." />
-<meta name="twitter:image" content="https://theaihub-tools.github.io/all-tools/url-encoder-decoder-banner.jpg" />
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Ultra-Intelligent URL Engine & Deep Decoder | PanchalTools" />
+  <meta name="twitter:description" content="Ultimate AI-assisted URL encoder, multi-pass deep decoder, and recursive percent-encoding tool online for free." />
+  <meta name="twitter:image" content="https://panchaltools.com/url-encoder-decoder-banner.jpg" />
 
-  
   <!-- Real Google Analytics 4 (GA4) Tracking -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-MEQE82X4L0"></script>
   <script>
@@ -44,6 +44,7 @@
     "@context": "https://schema.org",
     "@type": "WebApplication",
     "name": "God Mode URL Security & Decoding Engine",
+    "url": "https://panchaltools.com/url-encoder-decoder.html",
     "applicationCategory": "DeveloperApplication",
     "operatingSystem": "All modern browsers",
     "offers": {
@@ -388,7 +389,7 @@
 
   <!-- Official Standards Footer -->
   <footer>
-    <p>&copy; 2026 Web Engineering Architecture. Built strictly adhering to IETF &amp; W3C URI guidelines.</p>
+    <p>&copy; 2026 PanchalTools. Built strictly adhering to IETF &amp; W3C URI guidelines.</p>
     <p>
       <a href="https://datatracker.ietf.org/doc/html/rfc3986" target="_blank" rel="noopener">IETF RFC 3986</a> &bull;
       <a href="https://www.w3.org/Addressing/URL/uri-spec.html" target="_blank" rel="noopener">W3C URI Architecture</a> &bull;
@@ -403,17 +404,14 @@
 
       // 1. ANTI-TAMPER & CLIENT-SIDE HARDENING
       document.addEventListener('keydown', function (e) {
-        // Block F12
         if (e.keyCode === 123) {
           e.preventDefault();
           return false;
         }
-        // Block Ctrl+Shift+I, Ctrl+Shift+J, Ctrl+Shift+C
         if (e.ctrlKey && e.shiftKey && (e.keyCode === 73 || e.keyCode === 74 || e.keyCode === 67)) {
           e.preventDefault();
           return false;
         }
-        // Block Ctrl+U (View Source)
         if (e.ctrlKey && e.keyCode === 85) {
           e.preventDefault();
           return false;
@@ -439,14 +437,13 @@
 
       function updateStats() {
         const val = rawInput.value;
-        const bytes = new Blob([val]).size;
+        const bytes = new TextEncoder().encode(val).length;
         inputStats.textContent = `${val.length} chars | ${bytes} bytes`;
         outputStats.textContent = `${rawOutput.value.length} chars`;
       }
 
       rawInput.addEventListener('input', updateStats);
 
-      // Track to GA4
       function trackEvent(actionName) {
         if (typeof gtag === 'function') {
           gtag('event', actionName, {
@@ -456,26 +453,40 @@
         }
       }
 
-      // 3. SUPER-INTELLIGENT ENGINES
-      
-      // Auto Smart Process
-      document.getElementById('btnAutoProcess').addEventListener('click', () => {
-        const val = rawInput.value.trim();
-        if (!val) return notify('Please enter a valid string or URL.', 'error');
-
-        // Check if string is already percent-encoded
-        const percentRegex = /%[0-9A-Fa-f]{2}/;
-        if (percentRegex.test(val)) {
-          // Trigger Deep Decode
-          document.getElementById('btnDeepDecode').click();
-        } else {
-          // Trigger Component Encode
-          document.getElementById('btnStandardEncode').click();
+      function safeDecodeToken(token) {
+        try {
+          return decodeURIComponent(token);
+        } catch (_) {
+          return token.replace(/%([0-9A-Fa-f]{2})/g, (_, hex) => {
+            try {
+              return decodeURIComponent('%' + hex);
+            } catch (__) {
+              return '%' + hex;
+            }
+          });
         }
-      });
+      }
 
-      // Standard Component Encode
-      document.getElementById('btnStandardEncode').addEventListener('click', () => {
+      function appendInspectorRow(label, value, useCode = false) {
+        const tr = document.createElement('tr');
+        const tdLabel = document.createElement('td');
+        tdLabel.textContent = label;
+
+        const tdVal = document.createElement('td');
+        if (useCode) {
+          const code = document.createElement('code');
+          code.textContent = value;
+          tdVal.appendChild(code);
+        } else {
+          tdVal.textContent = value;
+        }
+
+        tr.appendChild(tdLabel);
+        tr.appendChild(tdVal);
+        inspectorTable.appendChild(tr);
+      }
+
+      function runStandardEncode() {
         const val = rawInput.value;
         if (!val.trim()) return notify('Input is empty.', 'error');
         try {
@@ -486,72 +497,92 @@
         } catch (e) {
           notify('Encoding error: ' + e.message, 'error');
         }
-      });
+      }
 
-      // Recursive Deep Decoder
-      document.getElementById('btnDeepDecode').addEventListener('click', () => {
+      function runDeepDecode() {
         let val = rawInput.value;
         if (!val.trim()) return notify('Input is empty.', 'error');
-        
+
         let previous = '';
         let iterations = 0;
-        const maxIterations = 10; // Prevent infinite loops
+        const maxIterations = 10;
+        let hadMalformedFallback = false;
 
-        try {
-          // Normalize plus signs
-          val = val.replace(/\+/g, '%20');
-          while (val !== previous && iterations < maxIterations) {
-            previous = val;
+        val = val.replace(/\+/g, '%20');
+        while (val !== previous && iterations < maxIterations) {
+          previous = val;
+          try {
             val = decodeURIComponent(val);
             iterations++;
+          } catch (_) {
+            hadMalformedFallback = true;
+            const decodedFallback = safeDecodeToken(val);
+            if (decodedFallback !== val) {
+              val = decodedFallback;
+              iterations++;
+            }
+            break;
           }
-          rawOutput.value = val;
-          updateStats();
+        }
+
+        rawOutput.value = val;
+        updateStats();
+        if (hadMalformedFallback) {
+          notify(`Decoded with safe partial fallback (${iterations} pass).`, 'success');
+        } else {
           notify(`Deep Decoded in ${iterations} recursive pass(es).`);
-          trackEvent('decode_recursive');
-        } catch (e) {
-          // Fallback if partial malformed sequence
-          rawOutput.value = decodeURI(val);
-          notify('Decoded with standard URI fallback.', 'success');
+        }
+        trackEvent('decode_recursive');
+      }
+
+      // 3. SUPER-INTELLIGENT ENGINES
+      document.getElementById('btnAutoProcess').addEventListener('click', () => {
+        const val = rawInput.value.trim();
+        if (!val) return notify('Please enter a valid string or URL.', 'error');
+
+        const percentRegex = /%[0-9A-Fa-f]{2}/;
+        if (percentRegex.test(val)) {
+          runDeepDecode();
+        } else {
+          runStandardEncode();
         }
       });
 
-      // Full Hexadecimal Encoder (Every char to %XX)
+      document.getElementById('btnStandardEncode').addEventListener('click', runStandardEncode);
+      document.getElementById('btnDeepDecode').addEventListener('click', runDeepDecode);
+
+      // Full Hexadecimal Encoder (UTF-8 bytes to %XX)
       document.getElementById('btnHexEncode').addEventListener('click', () => {
         const val = rawInput.value;
         if (!val.trim()) return notify('Input is empty.', 'error');
-        
+
+        const bytes = new TextEncoder().encode(val);
         let hexOut = '';
-        for (let i = 0; i < val.length; i++) {
-          const hex = val.charCodeAt(i).toString(16).toUpperCase();
-          hexOut += '%' + (hex.length < 2 ? '0' + hex : hex);
+        for (let i = 0; i < bytes.length; i++) {
+          hexOut += '%' + bytes[i].toString(16).toUpperCase().padStart(2, '0');
         }
         rawOutput.value = hexOut;
         updateStats();
-        notify('Full ASCII Hex Forced Encoding Completed.');
+        notify('Full UTF-8 Hex Encoding Completed.');
         trackEvent('encode_full_hex');
       });
 
-      // Parameter Inspector
+      // Parameter Inspector (XSS-safe)
       document.getElementById('btnParseURL').addEventListener('click', () => {
         const val = rawInput.value.trim();
         if (!val) return notify('Please enter a complete URL to inspect.', 'error');
 
         try {
           const parsed = new URL(val);
-          inspectorTable.innerHTML = `
-            <tr><td>Protocol</td><td>${parsed.protocol}</td></tr>
-            <tr><td>Hostname</td><td>${parsed.hostname}</td></tr>
-            <tr><td>Pathname</td><td>${parsed.pathname}</td></tr>
-            <tr><td>Search Query</td><td>${parsed.search || 'None'}</td></tr>
-            <tr><td>Hash Anchor</td><td>${parsed.hash || 'None'}</td></tr>
-          `;
+          inspectorTable.innerHTML = '';
+          appendInspectorRow('Protocol', parsed.protocol);
+          appendInspectorRow('Hostname', parsed.hostname);
+          appendInspectorRow('Pathname', parsed.pathname);
+          appendInspectorRow('Search Query', parsed.search || 'None');
+          appendInspectorRow('Hash Anchor', parsed.hash || 'None');
 
-          // Add individual query parameters
           parsed.searchParams.forEach((paramVal, paramKey) => {
-            const tr = document.createElement('tr');
-            tr.innerHTML = `<td>Param [${paramKey}]</td><td><code>${paramVal}</code></td>`;
-            inspectorTable.appendChild(tr);
+            appendInspectorRow(`Param [${paramKey}]`, paramVal, true);
           });
 
           inspectorBox.classList.add('visible');
@@ -590,37 +621,35 @@
           rawOutput.select();
           document.execCommand('copy');
           notify('Copied using standard fallback!');
+          trackEvent('copy_clipboard');
         }
       });
-
-      // Freeze properties to avoid script tampering
-      Object.freeze(notify);
-      Object.freeze(trackEvent);
     })();
-  </script> 
-    <!-- Related Developer Tools Section -->
+  </script>
+
+  <!-- Related Developer Tools Section -->
   <div class="container" style="margin-top: 30px; margin-bottom: 30px;">
-    <div style="background: #ffffff; border: 1px solid #cbd5e1; border-radius: 12px; padding: 22px;">
-      <h3 style="font-size: 16px; font-weight: 700; margin-bottom: 14px; color: #0f172a;">
+    <div style="background: #111827; border: 1px solid #1f2937; border-radius: 12px; padding: 22px;">
+      <h3 style="font-size: 16px; font-weight: 700; margin-bottom: 14px; color: #93c5fd;">
         🛠️ सम्पादित Developer & Text Tools (Related Tools):
       </h3>
       <div style="display: flex; flex-wrap: wrap; gap: 10px;">
-        <a href="diff-checker.html" style="padding: 8px 14px; background: rgba(37, 99, 235, 0.08); color: #2563eb; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600;">📊 Diff Checker</a>
-        <a href="regex-tester.html" style="padding: 8px 14px; background: rgba(37, 99, 235, 0.08); color: #2563eb; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600;">⚡ Regex Tester</a>
-        <a href="json-formatter.html" style="padding: 8px 14px; background: rgba(37, 99, 235, 0.08); color: #2563eb; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600;">🛠️ JSON Formatter</a>
-        <a href="hash-generator.html" style="padding: 8px 14px; background: rgba(37, 99, 235, 0.08); color: #2563eb; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600;">🔒 Hash Generator</a>
-        <a href="base64.html" style="padding: 8px 14px; background: rgba(37, 99, 235, 0.08); color: #2563eb; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600;">🔐 Base64 Tool</a>
-        <a href="case-converter.html" style="padding: 8px 14px; background: rgba(37, 99, 235, 0.08); color: #2563eb; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600;">📝 Case Converter</a>
+        <a href="diff-checker.html" style="padding: 8px 14px; background: rgba(59, 130, 246, 0.14); color: #93c5fd; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600;">📊 Diff Checker</a>
+        <a href="regex-tester.html" style="padding: 8px 14px; background: rgba(59, 130, 246, 0.14); color: #93c5fd; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600;">⚡ Regex Tester</a>
+        <a href="json-formatter.html" style="padding: 8px 14px; background: rgba(59, 130, 246, 0.14); color: #93c5fd; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600;">🛠️ JSON Formatter</a>
+        <a href="hash-generator.html" style="padding: 8px 14px; background: rgba(59, 130, 246, 0.14); color: #93c5fd; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600;">🔒 Hash Generator</a>
+        <a href="base64.html" style="padding: 8px 14px; background: rgba(59, 130, 246, 0.14); color: #93c5fd; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600;">🔐 Base64 Tool</a>
+        <a href="case-converter.html" style="padding: 8px 14px; background: rgba(59, 130, 246, 0.14); color: #93c5fd; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600;">📝 Case Converter</a>
         <a href="index.html" style="padding: 8px 14px; background: #2563eb; color: #ffffff; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600;">← All Tools</a>
       </div>
     </div>
   </div>
-  <script src="translator.js"></script>
-<script src="share-buttons.js"></script>
-<script src="schema.js"></script>
-<script src="trust-badge.js"></script>
-<script src="tool-embed.js"></script>
-<script src="coffee.js"></script>
 
+  <script src="translator.js"></script>
+  <script src="share-buttons.js"></script>
+  <script src="schema.js"></script>
+  <script src="trust-badge.js"></script>
+  <script src="tool-embed.js"></script>
+  <script src="coffee.js"></script>
 </body>
 </html>
