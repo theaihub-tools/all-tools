@@ -281,6 +281,20 @@
       gap: 8px;
       margin-top: 8px;
       flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .inline-check {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--text-muted);
+      cursor: pointer;
+      padding: 6px 10px;
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      background: #0f141c;
     }
 
     .status-note {
@@ -443,7 +457,7 @@
 
     .actions-row {
       display: grid;
-      grid-template-columns: 2fr 1fr;
+      grid-template-columns: 2fr 1fr 1fr;
       gap: 12px;
     }
 
@@ -500,6 +514,16 @@
       background-position: 0 0, 0 8px, 8px -8px, -8px 0px;
       padding: 16px;
       display: inline-block;
+    }
+
+    .preview-canvas-wrapper.bg-dark {
+      background-image: none;
+      background-color: #0d1117;
+    }
+
+    .preview-canvas-wrapper.bg-light {
+      background-image: none;
+      background-color: #f8fafc;
     }
 
     .preview-canvas-wrapper img {
@@ -577,13 +601,17 @@
     footer a { color: var(--accent-blue); text-decoration: none; margin: 0 8px; }
     footer a:hover { text-decoration: underline; }
 
-    @media (max-width: 600px) {
+    @media (max-width: 720px) {
       .actions-row { grid-template-columns: 1fr; }
     }
 
     @media print {
       .ad-banner-slot, .input-mode-tabs, .dropzone, .raw-code-box, .file-queue, .progress-wrapper, .actions-row, .preview-toolbar, .related-box, footer {
         display: none !important;
+      }
+      .preview-canvas-wrapper {
+        background-image: none !important;
+        background-color: #ffffff !important;
       }
       body {
         background: #ffffff !important;
@@ -614,8 +642,8 @@
     <!-- Converter Card -->
     <div class="converter-card">
       <div class="input-mode-tabs" role="tablist">
-        <button type="button" class="tab-btn active" id="tabUpload">📁 Upload SVG Files</button>
-        <button type="button" class="tab-btn" id="tabRawCode">📝 Paste Raw SVG Code</button>
+        <button type="button" class="tab-btn active" id="tabUpload" role="tab" aria-selected="true">📁 Upload SVG Files</button>
+        <button type="button" class="tab-btn" id="tabRawCode" role="tab" aria-selected="false">📝 Paste Raw SVG Code</button>
       </div>
 
       <!-- File Dropzone -->
@@ -635,6 +663,10 @@
           <button type="button" class="btn btn-secondary" id="applyCodeBtn" style="flex: 2; padding: 9px 14px; font-size: 13px;">Load SVG Code</button>
           <button type="button" class="btn btn-secondary" id="loadSampleSvgBtn" style="flex: 1; padding: 9px 14px; font-size: 13px;">Load Sample</button>
           <button type="button" class="btn btn-secondary" id="clearRawCodeBtn" style="flex: 1; padding: 9px 14px; font-size: 13px;">Clear Code</button>
+          <label class="inline-check">
+            <input type="checkbox" id="optimizeSvgToggle" checked>
+            Optimize SVG on Copy
+          </label>
         </div>
       </div>
 
@@ -751,6 +783,15 @@
             <option value="#000000">Pure Black (#000000)</option>
           </select>
         </div>
+
+        <div class="control-item">
+          <label for="suffixSelect">Export Filename Tag</label>
+          <select id="suffixSelect">
+            <option value="none" selected>Clean Name</option>
+            <option value="dims">Add Dimensions (_512x512)</option>
+            <option value="preset">Add Mode Tag (_hd / _preset)</option>
+          </select>
+        </div>
       </div>
 
       <!-- Action Buttons -->
@@ -760,6 +801,9 @@
         </button>
         <button type="button" class="btn btn-secondary" id="copyBtn" title="Copy preview PNG directly to clipboard">
           📋 Copy to Clipboard
+        </button>
+        <button type="button" class="btn btn-secondary" id="copySvgBtn" title="Copy sanitized SVG markup to clipboard">
+          🧩 Copy Clean SVG
         </button>
       </div>
 
@@ -771,9 +815,13 @@
           <span id="zoomLevelText">100%</span>
           <button type="button" class="tab-btn" id="zoomInBtn">+</button>
           <button type="button" class="tab-btn" id="zoomResetBtn">100%</button>
+          <span>Backdrop:</span>
+          <button type="button" class="tab-btn active" id="bgCheckBtn">Checker</button>
+          <button type="button" class="tab-btn" id="bgDarkBtn">Dark</button>
+          <button type="button" class="tab-btn" id="bgLightBtn">Light</button>
           <span id="previewMetaText" style="margin-left: 6px;"></span>
         </div>
-        <div class="preview-canvas-wrapper">
+        <div class="preview-canvas-wrapper" id="previewWrapper">
           <img id="previewImg" alt="Live Rasterized Output">
         </div>
       </div>
@@ -885,10 +933,15 @@
 
     let uploadedFiles = [];
     let lastRenderedCanvas = null;
+    let lastSanitizedSvgString = "";
     let originalAspectRatio = 1;
     let isRatioLocked = true;
     let currentZoom = 1;
     let previewDebounceTimer = null;
+    let copyTimer = null;
+    let copySvgTimer = null;
+    const COPY_DEFAULT_TEXT = "📋 Copy to Clipboard";
+    const COPY_SVG_DEFAULT_TEXT = "🧩 Copy Clean SVG";
 
     function $(id) {
       return document.getElementById(id);
@@ -903,6 +956,7 @@
     const applyCodeBtn = $("applyCodeBtn");
     const loadSampleSvgBtn = $("loadSampleSvgBtn");
     const clearRawCodeBtn = $("clearRawCodeBtn");
+    const optimizeSvgToggle = $("optimizeSvgToggle");
     const statusNote = $("statusNote");
 
     const fileQueue = $("fileQueue");
@@ -925,6 +979,7 @@
     const customColorWrapper = $("customColorWrapper");
     const customColorPicker = $("customColorPicker");
     const bgSelect = $("bgSelect");
+    const suffixSelect = $("suffixSelect");
 
     const progressWrapper = $("progressWrapper");
     const progressBarFill = $("progressBarFill");
@@ -934,11 +989,16 @@
     const convertBtn = $("convertBtn");
     const btnText = $("btnText");
     const copyBtn = $("copyBtn");
+    const copySvgBtn = $("copySvgBtn");
     const previewBox = $("previewBox");
+    const previewWrapper = $("previewWrapper");
     const previewImg = $("previewImg");
     const zoomInBtn = $("zoomInBtn");
     const zoomOutBtn = $("zoomOutBtn");
     const zoomResetBtn = $("zoomResetBtn");
+    const bgCheckBtn = $("bgCheckBtn");
+    const bgDarkBtn = $("bgDarkBtn");
+    const bgLightBtn = $("bgLightBtn");
     const zoomLevelText = $("zoomLevelText");
     const previewMetaText = $("previewMetaText");
 
@@ -968,13 +1028,13 @@
 
     function setActiveTab(mode) {
       if (mode === "code") {
-        if (tabRawCode) tabRawCode.classList.add("active");
-        if (tabUpload) tabUpload.classList.remove("active");
+        if (tabRawCode) { tabRawCode.classList.add("active"); tabRawCode.setAttribute("aria-selected", "true"); }
+        if (tabUpload) { tabUpload.classList.remove("active"); tabUpload.setAttribute("aria-selected", "false"); }
         if (dropzone) dropzone.style.display = "none";
         if (rawCodeBox) rawCodeBox.style.display = "block";
       } else {
-        if (tabUpload) tabUpload.classList.add("active");
-        if (tabRawCode) tabRawCode.classList.remove("active");
+        if (tabUpload) { tabUpload.classList.add("active"); tabUpload.setAttribute("aria-selected", "true"); }
+        if (tabRawCode) { tabRawCode.classList.remove("active"); tabRawCode.setAttribute("aria-selected", "false"); }
         if (dropzone) dropzone.style.display = "block";
         if (rawCodeBox) rawCodeBox.style.display = "none";
       }
@@ -1005,16 +1065,20 @@
           if (customDimGroup) customDimGroup.style.display = "none";
         } else if (val.includes("x")) {
           const parts = val.split("x").map(Number);
+          const w = parts[0] || 1200;
+          const h = parts[1] || 630;
           if (scaleGroup) scaleGroup.style.display = "none";
           if (customDimGroup) customDimGroup.style.display = "grid";
-          if (customWidth) customWidth.value = String(parts[0] || 1200);
-          if (customHeight) customHeight.value = String(parts[1] || 630);
+          if (customWidth) customWidth.value = String(w);
+          if (customHeight) customHeight.value = String(h);
+          originalAspectRatio = w / h;
         } else {
           const size = parseInt(val, 10) || 512;
           if (scaleGroup) scaleGroup.style.display = "none";
           if (customDimGroup) customDimGroup.style.display = "grid";
           if (customWidth) customWidth.value = String(size);
           if (customHeight) customHeight.value = String(size);
+          originalAspectRatio = 1;
         }
         schedulePreview();
       });
@@ -1030,8 +1094,9 @@
 
     if (customWidth) {
       customWidth.addEventListener("input", function() {
-        if (isRatioLocked && originalAspectRatio > 0 && customWidth.value && customHeight) {
-          customHeight.value = String(clampDimension(Number(customWidth.value) / originalAspectRatio, 100));
+        const wVal = Number(customWidth.value);
+        if (isRatioLocked && originalAspectRatio > 0 && wVal > 0 && customHeight) {
+          customHeight.value = String(clampDimension(wVal / originalAspectRatio, 100));
         }
         schedulePreview();
       });
@@ -1039,8 +1104,9 @@
 
     if (customHeight) {
       customHeight.addEventListener("input", function() {
-        if (isRatioLocked && originalAspectRatio > 0 && customHeight.value && customWidth) {
-          customWidth.value = String(clampDimension(Number(customHeight.value) * originalAspectRatio, 100));
+        const hVal = Number(customHeight.value);
+        if (isRatioLocked && originalAspectRatio > 0 && hVal > 0 && customWidth) {
+          customWidth.value = String(clampDimension(hVal * originalAspectRatio, 100));
         }
         schedulePreview();
       });
@@ -1050,6 +1116,27 @@
       if (previewImg) previewImg.style.transform = `scale(${currentZoom})`;
       if (zoomLevelText) zoomLevelText.textContent = `${Math.round(currentZoom * 100)}%`;
     }
+
+    function setPreviewBackdrop(mode) {
+      if (!previewWrapper) return;
+      previewWrapper.classList.remove("bg-dark", "bg-light");
+      if (bgCheckBtn) bgCheckBtn.classList.remove("active");
+      if (bgDarkBtn) bgDarkBtn.classList.remove("active");
+      if (bgLightBtn) bgLightBtn.classList.remove("active");
+      if (mode === "dark") {
+        previewWrapper.classList.add("bg-dark");
+        if (bgDarkBtn) bgDarkBtn.classList.add("active");
+      } else if (mode === "light") {
+        previewWrapper.classList.add("bg-light");
+        if (bgLightBtn) bgLightBtn.classList.add("active");
+      } else {
+        if (bgCheckBtn) bgCheckBtn.classList.add("active");
+      }
+    }
+
+    if (bgCheckBtn) bgCheckBtn.addEventListener("click", function() { setPreviewBackdrop("checker"); });
+    if (bgDarkBtn) bgDarkBtn.addEventListener("click", function() { setPreviewBackdrop("dark"); });
+    if (bgLightBtn) bgLightBtn.addEventListener("click", function() { setPreviewBackdrop("light"); });
 
     if (zoomInBtn) {
       zoomInBtn.addEventListener("click", function() {
@@ -1081,7 +1168,7 @@
       });
     }
 
-    [paddingSelect, scaleSelect, bgSelect, formatSelect, qualitySelect].forEach(function(el) {
+    [paddingSelect, scaleSelect, bgSelect, formatSelect, qualitySelect, suffixSelect].forEach(function(el) {
       if (el) el.addEventListener("change", schedulePreview);
     });
     if (customColorPicker) {
@@ -1108,6 +1195,20 @@
       });
     }
 
+    function optimizeSvgDoc(svg) {
+      const walker = document.createTreeWalker(svg, NodeFilter.SHOW_COMMENT, null);
+      const comments = [];
+      let c;
+      while ((c = walker.nextNode())) comments.push(c);
+      comments.forEach(function(node) { node.remove(); });
+
+      svg.querySelectorAll("g").forEach(function(g) {
+        if (!g.attributes.length && !g.children.length && !(g.textContent || "").trim()) {
+          g.remove();
+        }
+      });
+    }
+
     function sanitizeSvgMarkup(svgText) {
       const cleanStr = String(svgText || "").trim();
       if (!cleanStr) throw new Error("Empty SVG content.");
@@ -1130,30 +1231,44 @@
         });
       });
 
-      let width = parseFloat(svg.getAttribute("width"));
-      let height = parseFloat(svg.getAttribute("height"));
+      if (!svg.getAttribute("xmlns")) {
+        svg.setAttribute("xmlns", "http://www.w3.org/2000/svg");
+      }
 
-      if (!width || !height || !Number.isFinite(width) || !Number.isFinite(height)) {
-        const viewBox = svg.getAttribute("viewBox");
-        if (viewBox) {
-          const parts = viewBox.split(/[\s,]+/).filter(Boolean);
-          if (parts.length === 4) {
-            width = parseFloat(parts[2]);
-            height = parseFloat(parts[3]);
-          }
+      const rawW = svg.getAttribute("width");
+      const rawH = svg.getAttribute("height");
+      let width = (rawW && !rawW.trim().endsWith("%")) ? parseFloat(rawW) : NaN;
+      let height = (rawH && !rawH.trim().endsWith("%")) ? parseFloat(rawH) : NaN;
+
+      const viewBox = svg.getAttribute("viewBox");
+      if (viewBox) {
+        const parts = viewBox.split(/[\s,]+/).filter(Boolean);
+        if (parts.length === 4) {
+          const vbW = parseFloat(parts[2]);
+          const vbH = parseFloat(parts[3]);
+          if (!width || !Number.isFinite(width)) width = vbW;
+          if (!height || !Number.isFinite(height)) height = vbH;
         }
       }
 
       width = (Number.isFinite(width) && width > 0) ? width : 400;
       height = (Number.isFinite(height) && height > 0) ? height : 400;
 
+      if (!viewBox) {
+        svg.setAttribute("viewBox", `0 0 ${width} ${height}`);
+      }
+      if (!svg.getAttribute("preserveAspectRatio")) {
+        svg.setAttribute("preserveAspectRatio", "xMidYMid meet");
+      }
+
       return { svg, width, height };
     }
 
     function loadRawSvgString(svgText, filename) {
       try {
-        sanitizeSvgMarkup(svgText);
-        const blob = new Blob([svgText], { type: "image/svg+xml;charset=utf-8" });
+        const parsed = sanitizeSvgMarkup(svgText);
+        lastSanitizedSvgString = new XMLSerializer().serializeToString(parsed.svg);
+        const blob = new Blob([lastSanitizedSvgString], { type: "image/svg+xml;charset=utf-8" });
         const file = new File([blob], filename, { type: "image/svg+xml" });
         handleFiles([file]);
         setActiveTab("upload");
@@ -1201,7 +1316,9 @@
     if (clearQueue) {
       clearQueue.addEventListener("click", function(e) {
         e.preventDefault();
+        clearTimeout(previewDebounceTimer);
         uploadedFiles = [];
+        lastSanitizedSvgString = "";
         renderQueue();
         if (previewBox) previewBox.style.display = "none";
         lastRenderedCanvas = null;
@@ -1211,11 +1328,13 @@
 
     function removeFileAt(idx) {
       if (idx < 0 || idx >= uploadedFiles.length) return;
+      clearTimeout(previewDebounceTimer);
       uploadedFiles.splice(idx, 1);
       renderQueue();
       if (uploadedFiles.length > 0) {
-        readInitialDimensions(uploadedFiles[0]);
+        readInitialDimensions(uploadedFiles[0], true);
       } else {
+        lastSanitizedSvgString = "";
         if (previewBox) previewBox.style.display = "none";
         lastRenderedCanvas = null;
       }
@@ -1231,16 +1350,27 @@
         return;
       }
 
-      const combined = uploadedFiles.concat(validFiles);
+      const seen = new Set(uploadedFiles.map(function(f) { return `${f.name}::${f.size}`; }));
+      let skippedDupes = 0;
+      const uniqueNew = validFiles.filter(function(f) {
+        const key = `${f.name}::${f.size}`;
+        if (seen.has(key)) { skippedDupes++; return false; }
+        seen.add(key);
+        return true;
+      });
+
+      const combined = uploadedFiles.concat(uniqueNew);
       if (combined.length > 50) {
         showStatus("Maximum 50 SVG files allowed per batch. Extra files were trimmed.", false);
+      } else if (skippedDupes > 0) {
+        showStatus(`Skipped ${skippedDupes} duplicate file(s) already in queue.`, false);
       } else {
         showStatus("", false);
       }
 
       uploadedFiles = combined.slice(0, 50);
       renderQueue();
-      readInitialDimensions(uploadedFiles[0]);
+      if (uploadedFiles.length) readInitialDimensions(uploadedFiles[0], true);
     }
 
     function renderQueue() {
@@ -1287,20 +1417,37 @@
         : "Convert & Download";
     }
 
-    function readInitialDimensions(file) {
+    function readInitialDimensions(file, syncDimsIfCustom) {
       const reader = new FileReader();
       reader.onload = function(e) {
         try {
           const parsed = sanitizeSvgMarkup(String(e.target.result || ""));
+          lastSanitizedSvgString = new XMLSerializer().serializeToString(parsed.svg);
           originalAspectRatio = parsed.height > 0 ? (parsed.width / parsed.height) : 1;
-          if (customWidth && !customWidth.value) customWidth.value = String(clampDimension(parsed.width, 400));
-          if (customHeight && !customHeight.value) customHeight.value = String(clampDimension(parsed.height, 400));
+          const isCustomPreset = presetSelect && presetSelect.value === "none";
+          if (customWidth && (!customWidth.value || (syncDimsIfCustom && isCustomPreset))) {
+            customWidth.value = String(clampDimension(parsed.width, 400));
+          }
+          if (customHeight && (!customHeight.value || (syncDimsIfCustom && isCustomPreset))) {
+            customHeight.value = String(clampDimension(parsed.height, 400));
+          }
           schedulePreview();
         } catch (err) {
           showStatus("Could not read SVG dimensions.", true);
         }
       };
       reader.readAsText(file);
+    }
+
+    function buildExportBaseName(cleanBase, width, height) {
+      const mode = suffixSelect ? suffixSelect.value : "none";
+      if (mode === "dims") return `${cleanBase}_${width}x${height}`;
+      if (mode === "preset") {
+        const p = presetSelect ? presetSelect.value : "none";
+        const tag = p !== "none" ? `preset_${p}` : `${scaleSelect ? scaleSelect.value : "2"}x`;
+        return `${cleanBase}_${tag}`;
+      }
+      return cleanBase;
     }
 
     function renderSvgToCanvas(file) {
@@ -1361,7 +1508,11 @@
                   ctx.clearRect(0, 0, finalCanvasWidth, finalCanvasHeight);
                 }
 
-                ctx.drawImage(img, padding, padding, targetWidth, targetHeight);
+                const offCanvas = document.createElement("canvas");
+                offCanvas.width = finalCanvasWidth;
+                offCanvas.height = finalCanvasHeight;
+                const offCtx = offCanvas.getContext("2d");
+                offCtx.drawImage(img, padding, padding, targetWidth, targetHeight);
 
                 const tintMode = colorTintSelect ? colorTintSelect.value : "none";
                 const tint = tintMode === "custom"
@@ -1369,14 +1520,17 @@
                   : tintMode;
 
                 if (tint && tint !== "none") {
-                  ctx.globalCompositeOperation = "source-in";
-                  ctx.fillStyle = tint;
-                  ctx.fillRect(0, 0, finalCanvasWidth, finalCanvasHeight);
-                  ctx.globalCompositeOperation = "source-over";
+                  offCtx.globalCompositeOperation = "source-in";
+                  offCtx.fillStyle = tint;
+                  offCtx.fillRect(0, 0, finalCanvasWidth, finalCanvasHeight);
+                  offCtx.globalCompositeOperation = "source-over";
                 }
 
-                const cleanBase = file.name.replace(/\.svg$/i, "").replace(/[^a-zA-Z0-9_-]/g, "_") || "vector";
-                resolve({ canvas: canvas, fileName: cleanBase });
+                ctx.drawImage(offCanvas, 0, 0);
+
+                const rawBase = file.name.replace(/\.svg$/i, "").replace(/[^a-zA-Z0-9_-]/g, "_") || "vector";
+                const exportBase = buildExportBaseName(rawBase, finalCanvasWidth, finalCanvasHeight);
+                resolve({ canvas: canvas, fileName: exportBase });
               } catch (canvasErr) {
                 reject(canvasErr);
               } finally {
@@ -1404,6 +1558,12 @@
       return "image/png";
     }
 
+    function estimateDataUrlKb(dataUrl) {
+      const base64 = (dataUrl || "").split(",")[1] || "";
+      const bytes = Math.round((base64.length * 3) / 4);
+      return `${(bytes / 1024).toFixed(1)} KB`;
+    }
+
     function schedulePreview() {
       clearTimeout(previewDebounceTimer);
       previewDebounceTimer = setTimeout(refreshPreview, 80);
@@ -1413,10 +1573,14 @@
       if (!uploadedFiles.length || !previewImg || !previewBox) return;
       try {
         const rendered = await renderSvgToCanvas(uploadedFiles[0]);
+        if (!uploadedFiles.length) return;
         lastRenderedCanvas = rendered.canvas;
-        previewImg.src = rendered.canvas.toDataURL(getMimeType(), getQualityValue());
+        const dataUrl = rendered.canvas.toDataURL(getMimeType(), getQualityValue());
+        previewImg.src = dataUrl;
         if (previewMetaText) {
-          previewMetaText.textContent = `${rendered.canvas.width} × ${rendered.canvas.height} px`;
+          const est = estimateDataUrlKb(dataUrl);
+          const batchHint = uploadedFiles.length > 1 ? ` · Batch: ${uploadedFiles.length} files` : "";
+          previewMetaText.textContent = `${rendered.canvas.width} × ${rendered.canvas.height} px · Est. ${est}${batchHint}`;
         }
         previewBox.style.display = "block";
       } catch (err) {
@@ -1456,14 +1620,16 @@
             updateProgress(50, "Rasterizing vector paths...");
             const rendered = await renderSvgToCanvas(uploadedFiles[0]);
             lastRenderedCanvas = rendered.canvas;
+            const dataUrl = rendered.canvas.toDataURL(mime, quality);
             updateProgress(100, "Complete!");
 
             const link = document.createElement("a");
             link.download = `${rendered.fileName}.${ext}`;
-            link.href = rendered.canvas.toDataURL(mime, quality);
+            link.href = dataUrl;
             document.body.appendChild(link);
             link.click();
             document.body.removeChild(link);
+            await refreshPreview();
             showStatus("Image converted and downloaded.", false);
           } else {
             if (typeof JSZip === "undefined") {
@@ -1471,15 +1637,26 @@
             }
             const zip = new JSZip();
             const usedNames = {};
+            let firstRendered = null;
             for (let i = 0; i < uploadedFiles.length; i++) {
               const pct = Math.round(((i + 1) / uploadedFiles.length) * 85);
               updateProgress(pct, `Rasterizing ${i + 1} of ${uploadedFiles.length}...`);
 
               const rendered = await renderSvgToCanvas(uploadedFiles[i]);
+              if (!firstRendered) firstRendered = rendered;
               const dataUrl = rendered.canvas.toDataURL(mime, quality);
               const base64Data = dataUrl.split(",")[1];
               const zipEntryName = uniqueZipName(rendered.fileName, ext, usedNames);
               zip.file(zipEntryName, base64Data, { base64: true });
+            }
+
+            if (firstRendered) {
+              lastRenderedCanvas = firstRendered.canvas;
+              const firstUrl = firstRendered.canvas.toDataURL(mime, quality);
+              if (previewImg && previewBox) {
+                previewImg.src = firstUrl;
+                previewBox.style.display = "block";
+              }
             }
 
             updateProgress(90, "Packing ZIP archive...");
@@ -1494,6 +1671,9 @@
             link.click();
             document.body.removeChild(link);
             setTimeout(function() { URL.revokeObjectURL(zipUrl); }, 1000);
+            if (previewMetaText && firstRendered) {
+              previewMetaText.textContent = `${firstRendered.canvas.width} × ${firstRendered.canvas.height} px · ZIP: ${(content.size / 1024).toFixed(1)} KB`;
+            }
             showStatus("ZIP archive generated and downloaded.", false);
           }
         } catch (err) {
@@ -1525,7 +1705,7 @@
         }
 
         if (!navigator.clipboard || typeof ClipboardItem === "undefined") {
-          showStatus("Clipboard image copy is not supported in this browser.", true);
+          showStatus("Clipboard image copy is unsupported here. Use Convert & Download instead.", true);
           return;
         }
 
@@ -1536,13 +1716,49 @@
           }
           try {
             await navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]);
-            const orig = copyBtn.textContent;
+            if (copyTimer) clearTimeout(copyTimer);
             copyBtn.textContent = "✅ Copied to Clipboard!";
-            setTimeout(function() { copyBtn.textContent = orig; }, 2200);
+            copyTimer = setTimeout(function() { copyBtn.textContent = COPY_DEFAULT_TEXT; }, 2200);
           } catch (err) {
-            showStatus("Clipboard permission denied or blocked by browser.", true);
+            showStatus("Clipboard blocked by browser. Use Convert & Download instead.", true);
           }
         }, "image/png");
+      });
+    }
+
+    if (copySvgBtn) {
+      copySvgBtn.addEventListener("click", async function() {
+        let svgToCopy = lastSanitizedSvgString || (rawSvgInput ? rawSvgInput.value.trim() : "");
+        if (!svgToCopy) {
+          showStatus("Load or paste an SVG first to copy clean markup.", true);
+          return;
+        }
+        if (optimizeSvgToggle && optimizeSvgToggle.checked) {
+          try {
+            const parsed = sanitizeSvgMarkup(svgToCopy);
+            optimizeSvgDoc(parsed.svg);
+            svgToCopy = new XMLSerializer().serializeToString(parsed.svg);
+          } catch (e) {}
+        }
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(svgToCopy);
+          } else {
+            const ta = document.createElement("textarea");
+            ta.value = svgToCopy;
+            ta.style.position = "fixed";
+            ta.style.opacity = "0";
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand("copy");
+            document.body.removeChild(ta);
+          }
+          if (copySvgTimer) clearTimeout(copySvgTimer);
+          copySvgBtn.textContent = "✅ SVG Copied!";
+          copySvgTimer = setTimeout(function() { copySvgBtn.textContent = COPY_SVG_DEFAULT_TEXT; }, 2200);
+        } catch (err) {
+          showStatus("Could not copy SVG markup.", true);
+        }
       });
     }
 
