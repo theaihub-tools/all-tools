@@ -240,6 +240,47 @@
     .status-alert.success { background: rgba(16, 185, 129, 0.15); color: var(--success); border: 1px solid rgba(16, 185, 129, 0.3); }
     .status-alert.error { background: rgba(239, 68, 68, 0.15); color: var(--danger); border: 1px solid rgba(239, 68, 68, 0.3); }
 
+    /* Extra Utility Controls */
+    .extra-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem 1.25rem;
+      align-items: center;
+      background: #090d16;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.75rem 1rem;
+      margin-bottom: 1.25rem;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+    .extra-bar label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      cursor: pointer;
+    }
+    .extra-bar select {
+      background: #111827;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.3rem 0.55rem;
+      font-size: 0.82rem;
+    }
+
+    .security-note {
+      font-size: 0.82rem;
+      padding: 0.6rem 0.85rem;
+      border-radius: 8px;
+      margin-bottom: 1rem;
+      display: none;
+      background: rgba(245, 158, 11, 0.12);
+      color: #fbbf24;
+      border: 1px solid rgba(245, 158, 11, 0.35);
+    }
+    .security-note.visible { display: block; }
+
     /* URL Breakdown Inspector */
     .url-inspector {
       background: #090d16;
@@ -254,6 +295,37 @@
     .url-inspector table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
     .url-inspector td { padding: 0.4rem; border-bottom: 1px solid #1f2937; word-break: break-all; }
     .url-inspector td:first-child { color: var(--text-muted); width: 28%; font-weight: 600; }
+    .param-edit-row input {
+      width: 100%;
+      background: #111827;
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 6px;
+      padding: 0.35rem 0.5rem;
+      font-size: 0.82rem;
+    }
+    .inspector-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-top: 0.85rem;
+    }
+
+    /* Lazy Diff Box */
+    .diff-box {
+      background: #090d16;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.9rem 1rem;
+      margin-top: 1rem;
+      display: none;
+      font-size: 0.84rem;
+    }
+    .diff-box.visible { display: block; }
+    .diff-box h3 { font-size: 0.92rem; color: #93c5fd; margin-bottom: 0.45rem; }
+    .diff-line { font-family: "JetBrains Mono", Consolas, monospace; word-break: break-all; margin-bottom: 0.3rem; }
+    .diff-before { color: #fca5a5; }
+    .diff-after { color: #6ee7b7; }
 
     /* Comprehensive Guide Section */
     article {
@@ -323,6 +395,23 @@
       </div>
       <textarea id="rawInput" placeholder="Enter raw string, full URL, or percent-encoded string (Auto-detects format)..."></textarea>
 
+      <!-- Extra Modes & Checks (Non-Destructive Additions) -->
+      <div class="extra-bar">
+        <label>
+          <span>Encode Mode:</span>
+          <select id="encodeMode">
+            <option value="component">encodeURIComponent (Params)</option>
+            <option value="uri">encodeURI (Full URL)</option>
+          </select>
+        </label>
+        <label>
+          <input type="checkbox" id="bulkLineMode">
+          <span>Bulk Line-by-Line</span>
+        </label>
+      </div>
+
+      <div id="securityWarning" class="security-note"></div>
+
       <!-- Advanced Engine Controls -->
       <div class="grid-actions">
         <button class="btn-blue" id="btnAutoProcess">⚡ Auto Intelligent</button>
@@ -331,6 +420,17 @@
         <button class="btn-purple" id="btnHexEncode">Full Hex (%XX)</button>
         <button class="btn-dark" id="btnParseURL">Inspect Parameters</button>
         <button class="btn-dark" id="btnClear">Clear</button>
+      </div>
+
+      <!-- Additional Useful Actions -->
+      <div class="grid-actions">
+        <button class="btn-dark" id="btnPunycode">🌐 IDN / Punycode</button>
+        <button class="btn-dark" id="btnBase64UrlEncode">🔑 Base64URL Encode</button>
+        <button class="btn-dark" id="btnBase64UrlDecode">🔓 Base64URL Decode</button>
+        <button class="btn-dark" id="btnExportJson">{ } Export JSON</button>
+        <button class="btn-dark" id="btnExportCurl">⌘ Export cURL</button>
+        <button class="btn-dark" id="btnDownloadTxt">⬇️ Download .txt</button>
+        <button class="btn-dark" id="btnDownloadJson">⬇️ Download .json</button>
       </div>
 
       <div id="statusAlert" class="status-alert"></div>
@@ -348,8 +448,20 @@
 
       <!-- Live Parameter Inspector -->
       <div class="url-inspector" id="inspectorBox">
-        <h3>🔍 Real-Time URL Breakdown</h3>
+        <h3>🔍 Real-Time URL Breakdown &amp; Param Editor</h3>
         <table id="inspectorTable"></table>
+        <div class="inspector-actions">
+          <button class="btn-dark" id="btnAddParam">+ Add Param</button>
+          <button class="btn-blue" id="btnRebuildUrl">🔧 Rebuild &amp; Output URL</button>
+          <button class="btn-dark" id="btnSafeOpenUrl">↗ Safe Open Link</button>
+        </div>
+      </div>
+
+      <!-- Lazy Before/After Diff View -->
+      <div class="diff-box" id="diffBox">
+        <h3>🔀 Before / After Diff</h3>
+        <div class="diff-line diff-before" id="diffBefore"></div>
+        <div class="diff-line diff-after" id="diffAfter"></div>
       </div>
 
     </div>
@@ -426,6 +538,15 @@
       const outputStats = document.getElementById('outputStats');
       const inspectorBox = document.getElementById('inspectorBox');
       const inspectorTable = document.getElementById('inspectorTable');
+      const encodeModeSelect = document.getElementById('encodeMode');
+      const bulkLineModeCheckbox = document.getElementById('bulkLineMode');
+      const securityWarning = document.getElementById('securityWarning');
+      const diffBox = document.getElementById('diffBox');
+      const diffBefore = document.getElementById('diffBefore');
+      const diffAfter = document.getElementById('diffAfter');
+
+      let lastParsedBase = null;
+      let lastParsedHash = '';
 
       function notify(msg, type = 'success') {
         statusAlert.textContent = msg;
@@ -442,7 +563,38 @@
         outputStats.textContent = `${rawOutput.value.length} chars`;
       }
 
-      rawInput.addEventListener('input', updateStats);
+      function renderLazyDiff(beforeText, afterText) {
+        if (!afterText || beforeText === afterText) {
+          diffBox.classList.remove('visible');
+          return;
+        }
+        diffBefore.textContent = '- ' + beforeText;
+        diffAfter.textContent = '+ ' + afterText;
+        diffBox.classList.add('visible');
+      }
+
+      function checkRedirectRisks(text) {
+        const trimmed = text.trim();
+        const flags = [];
+        if (/^\s*javascript:/i.test(trimmed)) flags.push('javascript: URI detected');
+        if (/^\s*data:/i.test(trimmed)) flags.push('data: URI detected');
+        if (/^\/\/[^/]/.test(trimmed)) flags.push('protocol-relative // open redirect pattern');
+        if (/(redirect|next|url|return|callback)=https?%3a%2f%2f/i.test(trimmed)) {
+          flags.push('encoded redirect parameter detected');
+        }
+        if (flags.length > 0) {
+          securityWarning.textContent = '⚠️ Security Check: ' + flags.join(' • ');
+          securityWarning.classList.add('visible');
+        } else {
+          securityWarning.textContent = '';
+          securityWarning.classList.remove('visible');
+        }
+      }
+
+      rawInput.addEventListener('input', () => {
+        updateStats();
+        checkRedirectRisks(rawInput.value);
+      });
 
       function trackEvent(actionName) {
         if (typeof gtag === 'function') {
@@ -451,6 +603,14 @@
             'value': rawInput.value.length
           });
         }
+      }
+
+      function applyLineTransform(text, fn) {
+        if (!bulkLineModeCheckbox.checked) return fn(text);
+        return text
+          .split(/\r?\n/)
+          .map(line => (line.trim() === '' ? line : fn(line)))
+          .join('\n');
       }
 
       function safeDecodeToken(token) {
@@ -486,29 +646,56 @@
         inspectorTable.appendChild(tr);
       }
 
+      function appendParamEditorRow(key = '', val = '') {
+        const tr = document.createElement('tr');
+        tr.className = 'param-edit-row';
+
+        const tdKey = document.createElement('td');
+        const keyInput = document.createElement('input');
+        keyInput.type = 'text';
+        keyInput.className = 'param-key-input';
+        keyInput.placeholder = 'param key';
+        keyInput.value = key;
+        tdKey.appendChild(keyInput);
+
+        const tdVal = document.createElement('td');
+        const valInput = document.createElement('input');
+        valInput.type = 'text';
+        valInput.className = 'param-val-input';
+        valInput.placeholder = 'param value';
+        valInput.value = val;
+        tdVal.appendChild(valInput);
+
+        tr.appendChild(tdKey);
+        tr.appendChild(tdVal);
+        inspectorTable.appendChild(tr);
+      }
+
+      function encodeSingle(str) {
+        return encodeModeSelect.value === 'uri' ? encodeURI(str) : encodeURIComponent(str);
+      }
+
       function runStandardEncode() {
         const val = rawInput.value;
         if (!val.trim()) return notify('Input is empty.', 'error');
         try {
-          rawOutput.value = encodeURIComponent(val);
+          rawOutput.value = applyLineTransform(val, encodeSingle);
           updateStats();
-          notify('Standard Component Encoding Completed.');
+          renderLazyDiff(val, rawOutput.value);
+          notify(`Encoding Completed (${encodeModeSelect.value === 'uri' ? 'encodeURI' : 'encodeURIComponent'}).`);
           trackEvent('encode_standard');
         } catch (e) {
           notify('Encoding error: ' + e.message, 'error');
         }
       }
 
-      function runDeepDecode() {
-        let val = rawInput.value;
-        if (!val.trim()) return notify('Input is empty.', 'error');
-
+      function decodeSingle(inputStr) {
+        let val = inputStr.replace(/\+/g, '%20');
         let previous = '';
         let iterations = 0;
         const maxIterations = 10;
         let hadMalformedFallback = false;
 
-        val = val.replace(/\+/g, '%20');
         while (val !== previous && iterations < maxIterations) {
           previous = val;
           try {
@@ -524,13 +711,30 @@
             break;
           }
         }
+        return { val, iterations, hadMalformedFallback };
+      }
 
-        rawOutput.value = val;
+      function runDeepDecode() {
+        const val = rawInput.value;
+        if (!val.trim()) return notify('Input is empty.', 'error');
+
+        let totalIterations = 0;
+        let anyFallback = false;
+
+        const output = applyLineTransform(val, line => {
+          const res = decodeSingle(line);
+          totalIterations = Math.max(totalIterations, res.iterations);
+          if (res.hadMalformedFallback) anyFallback = true;
+          return res.val;
+        });
+
+        rawOutput.value = output;
         updateStats();
-        if (hadMalformedFallback) {
-          notify(`Decoded with safe partial fallback (${iterations} pass).`, 'success');
+        renderLazyDiff(val, output);
+        if (anyFallback) {
+          notify(`Decoded with safe partial fallback (${totalIterations} pass).`, 'success');
         } else {
-          notify(`Deep Decoded in ${iterations} recursive pass(es).`);
+          notify(`Deep Decoded in ${totalIterations} recursive pass(es).`);
         }
         trackEvent('decode_recursive');
       }
@@ -556,24 +760,165 @@
         const val = rawInput.value;
         if (!val.trim()) return notify('Input is empty.', 'error');
 
-        const bytes = new TextEncoder().encode(val);
-        let hexOut = '';
-        for (let i = 0; i < bytes.length; i++) {
-          hexOut += '%' + bytes[i].toString(16).toUpperCase().padStart(2, '0');
-        }
-        rawOutput.value = hexOut;
+        const output = applyLineTransform(val, line => {
+          const bytes = new TextEncoder().encode(line);
+          let hexOut = '';
+          for (let i = 0; i < bytes.length; i++) {
+            hexOut += '%' + bytes[i].toString(16).toUpperCase().padStart(2, '0');
+          }
+          return hexOut;
+        });
+
+        rawOutput.value = output;
         updateStats();
+        renderLazyDiff(val, output);
         notify('Full UTF-8 Hex Encoding Completed.');
         trackEvent('encode_full_hex');
       });
 
-      // Parameter Inspector (XSS-safe)
+      // Punycode / IDN Preview (ASCII <-> Unicode via URL hostname)
+      document.getElementById('btnPunycode').addEventListener('click', () => {
+        const val = rawInput.value.trim();
+        if (!val) return notify('Enter a domain or URL for IDN/Punycode preview.', 'error');
+
+        const output = applyLineTransform(val, line => {
+          const candidate = /^https?:\/\//i.test(line.trim()) ? line.trim() : 'https://' + line.trim();
+          try {
+            const u = new URL(candidate);
+            return u.hostname;
+          } catch (_) {
+            return line;
+          }
+        });
+
+        rawOutput.value = output;
+        updateStats();
+        notify('IDN / Punycode hostname preview generated.');
+        trackEvent('idn_punycode_preview');
+      });
+
+      // Base64URL Encode / Decode
+      document.getElementById('btnBase64UrlEncode').addEventListener('click', () => {
+        const val = rawInput.value;
+        if (!val.trim()) return notify('Input is empty.', 'error');
+        try {
+          const output = applyLineTransform(val, line => {
+            const bytes = new TextEncoder().encode(line);
+            let bin = '';
+            for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+            return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+          });
+          rawOutput.value = output;
+          updateStats();
+          notify('Base64URL encoded.');
+          trackEvent('base64url_encode');
+        } catch (e) {
+          notify('Base64URL error: ' + e.message, 'error');
+        }
+      });
+
+      document.getElementById('btnBase64UrlDecode').addEventListener('click', () => {
+        const val = rawInput.value.trim();
+        if (!val) return notify('Input is empty.', 'error');
+        try {
+          const output = applyLineTransform(val, line => {
+            let b64 = line.trim().replace(/-/g, '+').replace(/_/g, '/');
+            while (b64.length % 4) b64 += '=';
+            const bin = atob(b64);
+            const bytes = new Uint8Array(bin.length);
+            for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+            return new TextDecoder().decode(bytes);
+          });
+          rawOutput.value = output;
+          updateStats();
+          notify('Base64URL decoded.');
+          trackEvent('base64url_decode');
+        } catch (e) {
+          notify('Invalid Base64URL input.', 'error');
+        }
+      });
+
+      // JSON & cURL Export
+      function buildParsedPayload() {
+        const raw = rawInput.value.trim();
+        try {
+          const u = new URL(raw);
+          const params = {};
+          u.searchParams.forEach((v, k) => {
+            if (Object.prototype.hasOwnProperty.call(params, k)) {
+              params[k] = Array.isArray(params[k]) ? [...params[k], v] : [params[k], v];
+            } else {
+              params[k] = v;
+            }
+          });
+          return {
+            href: u.href,
+            protocol: u.protocol,
+            hostname: u.hostname,
+            pathname: u.pathname,
+            search: u.search,
+            hash: u.hash,
+            params
+          };
+        } catch (_) {
+          return { input: raw, output: rawOutput.value };
+        }
+      }
+
+      document.getElementById('btnExportJson').addEventListener('click', () => {
+        if (!rawInput.value.trim() && !rawOutput.value) return notify('Nothing to export.', 'error');
+        rawOutput.value = JSON.stringify(buildParsedPayload(), null, 2);
+        updateStats();
+        notify('Exported as JSON.');
+        trackEvent('export_json');
+      });
+
+      document.getElementById('btnExportCurl').addEventListener('click', () => {
+        const target = rawInput.value.trim() || rawOutput.value.trim();
+        if (!target) return notify('Enter a URL first.', 'error');
+        const safeUrl = target.replace(/'/g, "'\\''");
+        rawOutput.value = `curl -L '${safeUrl}'`;
+        updateStats();
+        notify('Exported as cURL command.');
+        trackEvent('export_curl');
+      });
+
+      // Download .txt / .json
+      function downloadFile(filename, content, mime) {
+        const blob = new Blob([content], { type: mime });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+      }
+
+      document.getElementById('btnDownloadTxt').addEventListener('click', () => {
+        if (!rawOutput.value) return notify('Output is empty.', 'error');
+        downloadFile('url-engine-output.txt', rawOutput.value, 'text/plain;charset=utf-8');
+        notify('Downloaded url-engine-output.txt');
+      });
+
+      document.getElementById('btnDownloadJson').addEventListener('click', () => {
+        if (!rawInput.value.trim() && !rawOutput.value) return notify('Nothing to export.', 'error');
+        const jsonData = JSON.stringify(buildParsedPayload(), null, 2);
+        downloadFile('url-engine-report.json', jsonData, 'application/json;charset=utf-8');
+        notify('Downloaded url-engine-report.json');
+      });
+
+      // Parameter Inspector (XSS-safe + Editable)
       document.getElementById('btnParseURL').addEventListener('click', () => {
         const val = rawInput.value.trim();
         if (!val) return notify('Please enter a complete URL to inspect.', 'error');
 
         try {
           const parsed = new URL(val);
+          lastParsedBase = `${parsed.origin}${parsed.pathname}`;
+          lastParsedHash = parsed.hash || '';
+
           inspectorTable.innerHTML = '';
           appendInspectorRow('Protocol', parsed.protocol);
           appendInspectorRow('Hostname', parsed.hostname);
@@ -582,7 +927,7 @@
           appendInspectorRow('Hash Anchor', parsed.hash || 'None');
 
           parsed.searchParams.forEach((paramVal, paramKey) => {
-            appendInspectorRow(`Param [${paramKey}]`, paramVal, true);
+            appendParamEditorRow(paramKey, paramVal);
           });
 
           inspectorBox.classList.add('visible');
@@ -594,20 +939,69 @@
         }
       });
 
+      document.getElementById('btnAddParam').addEventListener('click', () => {
+        if (!inspectorBox.classList.contains('visible')) {
+          return notify('Inspect a URL first.', 'error');
+        }
+        appendParamEditorRow('', '');
+      });
+
+      document.getElementById('btnRebuildUrl').addEventListener('click', () => {
+        if (!lastParsedBase) return notify('Inspect a valid URL first.', 'error');
+        const originalUrl = rawInput.value.trim();
+        const params = new URLSearchParams();
+        inspectorTable.querySelectorAll('.param-edit-row').forEach(row => {
+          const k = row.querySelector('.param-key-input')?.value.trim();
+          const v = row.querySelector('.param-val-input')?.value ?? '';
+          if (k) params.append(k, v);
+        });
+        const query = params.toString();
+        const rebuilt = `${lastParsedBase}${query ? '?' + query : ''}${lastParsedHash}`;
+        rawOutput.value = rebuilt;
+        updateStats();
+        renderLazyDiff(originalUrl, rebuilt);
+        notify('Rebuilt URL placed in output.');
+        trackEvent('rebuild_url');
+      });
+
+      // Safe Open Link (blocks javascript:/data: schemes)
+      document.getElementById('btnSafeOpenUrl').addEventListener('click', () => {
+        const candidate = (rawOutput.value.trim() || lastParsedBase || rawInput.value.trim());
+        if (!candidate) return notify('No URL to open.', 'error');
+        try {
+          const parsed = new URL(candidate);
+          if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') {
+            return notify('Blocked unsafe protocol for opening.', 'error');
+          }
+          window.open(parsed.href, '_blank', 'noopener,noreferrer');
+          trackEvent('safe_open_url');
+        } catch (_) {
+          notify('Invalid http/https URL.', 'error');
+        }
+      });
+
       // Clear
       document.getElementById('btnClear').addEventListener('click', () => {
         rawInput.value = '';
         rawOutput.value = '';
+        lastParsedBase = null;
+        lastParsedHash = '';
+        securityWarning.textContent = '';
+        securityWarning.classList.remove('visible');
         inspectorBox.classList.remove('visible');
+        diffBox.classList.remove('visible');
         updateStats();
       });
 
       // Swap
       document.getElementById('btnSwap').addEventListener('click', () => {
         if (!rawOutput.value) return notify('No output to swap.', 'error');
+        const beforeSwap = rawInput.value;
         rawInput.value = rawOutput.value;
         rawOutput.value = '';
         updateStats();
+        checkRedirectRisks(rawInput.value);
+        renderLazyDiff(beforeSwap, rawInput.value);
       });
 
       // Copy to Clipboard
