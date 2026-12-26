@@ -1,0 +1,1010 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-MEQE82X4L0"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-MEQE82X4L0');
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" id="themeColorMeta" content="#3182ce">
+    <title>Free FD Calculator Online | Fixed Deposit Maturity &amp; Interest Calculator</title>
+    <meta name="description" content="Calculate Fixed Deposit (FD) maturity amount, total interest earned, effective annual yield (APY), senior citizen rates, maturity date, and year-wise schedule online for free on Panchal Tools.">
+    <meta name="keywords" content="fd calculator, fixed deposit calculator, fd maturity calculator, fd interest calculator, bank fd calculator, senior citizen fd calculator, panchal tools">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="https://panchaltools.com/finance-calculators/fd-calculator.html">
+    <link rel="icon" href="../favicon.ico" sizes="any">
+
+    <!-- Open Graph / Social Sharing -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Panchal Tools" />
+    <meta property="og:title" content="Free Online FD Calculator | Panchal Tools" />
+    <meta property="og:description" content="Calculate Fixed Deposit maturity value, interest earned, effective yield, and year-wise schedule locally in your browser." />
+    <meta property="og:url" content="https://panchaltools.com/finance-calculators/fd-calculator.html" />
+    <meta property="og:image" content="https://panchaltools.com/finance-calculators/fd-calculator-banner.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Free Online FD Calculator | Panchal Tools" />
+    <meta name="twitter:description" content="Calculate Fixed Deposit (FD) maturity amount and interest earned online for free." />
+    <meta name="twitter:image" content="https://panchaltools.com/finance-calculators/fd-calculator-banner.jpg" />
+
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebApplication",
+          "name": "Panchal Tools FD Calculator",
+          "url": "https://panchaltools.com/finance-calculators/fd-calculator.html",
+          "applicationCategory": "FinanceApplication",
+          "operatingSystem": "All modern browsers",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "INR"
+          }
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "How is Fixed Deposit (FD) interest calculated?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Most cumulative bank FDs compound interest quarterly using the formula A = P * (1 + r/n)^(n*t), where P is principal, r is annual rate, n is compounding frequency per year, and t is tenure in years."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "What is the difference between cumulative and non-cumulative FD?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "A cumulative FD reinvests interest until maturity for higher compounding returns. A non-cumulative FD pays out simple interest at regular intervals such as monthly or quarterly."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Is my financial data safe in this calculator?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes, all calculations run 100% locally in your browser without sending your data to any server or requiring an account."
+              }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+
+    <style>
+        :root {
+            --bg: #f0f2f5;
+            --surface: #ffffff;
+            --surface-alt: #f8fafc;
+            --result-bg: #ebf8ff;
+            --result-border: #bee3f8;
+            --ink: #1a202c;
+            --body: #2d3748;
+            --muted: #4a5568;
+            --subtle: #718096;
+            --border: #e2e8f0;
+            --control-border: #cbd5e0;
+            --primary: #3182ce;
+            --primary-dark: #2b6cb0;
+            --accent-text: #2b6cb0;
+            --ok-bg: #f0fff4;
+            --ok-border: #9ae6b4;
+            --ok-ink: #22543d;
+            --err-bg: #fff5f5;
+            --err-border: #feb2b2;
+            --err-ink: #c53030;
+        }
+
+        [data-theme="dark"] {
+            --bg: #0b1120;
+            --surface: #111827;
+            --surface-alt: #1e293b;
+            --result-bg: #172554;
+            --result-border: #1d4ed8;
+            --ink: #f8fafc;
+            --body: #e2e8f0;
+            --muted: #cbd5e1;
+            --subtle: #94a3b8;
+            --border: #334155;
+            --control-border: #475569;
+            --primary: #3b82f6;
+            --primary-dark: #2563eb;
+            --accent-text: #93c5fd;
+            --ok-bg: #052e16;
+            --ok-border: #166534;
+            --ok-ink: #86efac;
+            --err-bg: #450a0a;
+            --err-border: #b91c1c;
+            --err-ink: #fca5a5;
+        }
+
+        * {
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+        }
+
+        :focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+        html { scroll-behavior: smooth; }
+
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            *, *::before, *::after { transition: none !important; animation: none !important; }
+        }
+
+        body {
+            background: var(--bg);
+            margin: 0;
+            padding: 18px 10px;
+            color: var(--body);
+            line-height: 1.6;
+            transition: background-color 0.15s ease, color 0.15s ease;
+        }
+
+        html.in-iframe-mode, html.in-iframe-mode body {
+            padding: 8px !important;
+            overflow: hidden !important;
+            background: transparent !important;
+        }
+
+        .skip-link {
+            position: absolute; left: -9999px; top: auto; width: 1px; height: 1px; overflow: hidden; z-index: 1000;
+        }
+        .skip-link:focus {
+            position: fixed; left: 12px; top: 12px; width: auto; height: auto;
+            padding: 8px 14px; background: var(--ink); color: var(--surface);
+            border-radius: 6px; font-size: 13px; font-weight: 700; text-decoration: none;
+        }
+
+        .main-container {
+            max-width: 880px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 22px;
+        }
+
+        .top-strip {
+            max-width: 540px; width: 100%; display: flex; justify-content: space-between; align-items: center;
+            flex-wrap: wrap; gap: 8px; background: var(--surface); border: 1px solid var(--border);
+            border-radius: 10px; padding: 8px 14px; font-size: 12.5px;
+        }
+        .top-strip a { color: var(--accent-text); font-weight: 600; text-decoration: none; }
+        .top-strip a:hover { text-decoration: underline; }
+
+        .mini-action-btn {
+            padding: 5px 10px; border-radius: 6px; border: 1px solid var(--control-border);
+            background: var(--surface-alt); color: var(--body); font-size: 12px; font-weight: 600; cursor: pointer;
+        }
+        .mini-action-btn:hover { border-color: var(--primary); }
+
+        .card {
+            background: var(--surface); max-width: 540px; width: 100%; padding: 24px;
+            border-radius: 14px; border: 1px solid var(--border);
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06); text-align: center; contain: layout style;
+        }
+
+        h1 { font-size: 22px; color: var(--ink); margin: 0 0 6px 0; }
+        p.subtitle { color: var(--muted); font-size: 13px; margin: 0 0 18px 0; }
+
+        label {
+            display: block; text-align: left; font-size: 13px; font-weight: 700; margin-bottom: 6px; color: var(--body);
+        }
+
+        input[type="date"], input[type="number"], select.pro-select {
+            width: 100%; padding: 10px 12px; border: 1px solid var(--control-border);
+            border-radius: 8px; font-size: 14px; background: var(--surface); color: var(--ink);
+            margin-bottom: 12px; outline: none; transition: border-color 0.12s ease;
+        }
+        input[type="date"].input-err, input[type="number"].input-err { border-color: var(--err-border); }
+        input[type="date"]:focus, input[type="number"]:focus, select.pro-select:focus { border-color: var(--primary); }
+
+        .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        @media (max-width: 460px) { .two-col { grid-template-columns: 1fr; gap: 0; } }
+
+        .toggle-row {
+            display: flex; align-items: center; justify-content: space-between; gap: 10px;
+            padding: 9px 12px; border-radius: 8px; background: var(--surface-alt);
+            border: 1px solid var(--border); margin-bottom: 12px; font-size: 12.5px;
+        }
+        .toggle-row label { margin: 0; display: flex; align-items: center; gap: 8px; cursor: pointer; font-weight: 600; }
+        .senior-extra {
+            width: 78px !important; margin: 0 !important; padding: 5px 8px !important; font-size: 12.5px !important;
+        }
+
+        .preset-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: -4px 0 14px 0; }
+        .preset-chip {
+            padding: 4px 9px; border-radius: 999px; border: 1px solid var(--control-border);
+            background: var(--surface-alt); color: var(--body); font-size: 11.5px; font-weight: 600; cursor: pointer;
+        }
+        .preset-chip:hover { border-color: var(--primary); color: var(--accent-text); }
+
+        .btn-row-main { display: grid; grid-template-columns: 1fr auto; gap: 8px; }
+        button.btn-calc {
+            width: 100%; background: var(--primary); color: #ffffff; border: none; border-radius: 8px;
+            padding: 12px; font-size: 15px; font-weight: 700; cursor: pointer;
+            transition: background-color 0.12s ease, transform 0.08s ease;
+        }
+        button.btn-calc:hover { background: var(--primary-dark); }
+        button.btn-calc:active { transform: scale(0.99); }
+
+        .error-inline {
+            display: none; margin-top: 10px; padding: 10px 12px; border-radius: 8px;
+            background: var(--err-bg); border: 1px solid var(--err-border); color: var(--err-ink);
+            font-size: 13px; font-weight: 600; text-align: left;
+        }
+
+        @keyframes pulseHighlight {
+            0% { box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.35); }
+            100% { box-shadow: 0 0 0 0 rgba(59, 130, 246, 0); }
+        }
+
+        #result {
+            display: none; margin-top: 18px; padding: 16px; background: var(--result-bg);
+            border: 1px solid var(--result-border); border-radius: 10px; text-align: left;
+            animation: pulseHighlight 0.45s ease;
+        }
+
+        .res-title { font-size: 14px; color: var(--accent-text); font-weight: 700; margin-bottom: 6px; }
+        .res-value { font-size: 20px; color: var(--ink); font-weight: 800; line-height: 1.4; font-variant-numeric: tabular-nums; }
+        .res-sub {
+            font-size: 12.5px; color: var(--muted); border-top: 1px dashed var(--result-border);
+            padding-top: 8px; margin-top: 8px; line-height: 1.55;
+        }
+
+        .bar-wrap {
+            margin-top: 10px; height: 10px; width: 100%; border-radius: 999px;
+            background: var(--surface); border: 1px solid var(--result-border); overflow: hidden; display: flex;
+        }
+        .bar-principal { background: var(--primary); height: 100%; }
+        .bar-interest { background: #10b981; height: 100%; }
+        .bar-legend {
+            display: flex; justify-content: space-between; font-size: 11px; color: var(--subtle); margin-top: 4px;
+        }
+
+        .subtab-bar { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+        .subtab-btn {
+            padding: 5px 10px; border-radius: 6px; border: 1px solid var(--control-border);
+            background: var(--surface); color: var(--muted); font-size: 12px; font-weight: 600; cursor: pointer;
+        }
+        .subtab-btn.active { background: var(--primary); color: #ffffff; border-color: var(--primary); }
+        .subtab-panel { display: none; margin-top: 10px; }
+        .subtab-panel.active { display: block; }
+
+        .pro-stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+        .pro-stat-item {
+            background: var(--surface); border: 1px solid var(--result-border); border-radius: 7px; padding: 8px; text-align: center;
+        }
+        .pro-stat-val { font-size: 13px; font-weight: 700; color: var(--accent-text); font-variant-numeric: tabular-nums; }
+        .pro-stat-lbl { font-size: 11px; color: var(--subtle); text-transform: uppercase; }
+
+        .pro-panel {
+            background: var(--surface); border: 1px solid var(--result-border); border-radius: 8px; padding: 11px 12px; font-size: 12.5px;
+        }
+        .pro-panel h4 { margin: 0 0 6px 0; font-size: 12.5px; color: var(--ink); }
+
+        .schedule-wrap { max-height: 220px; overflow-y: auto; }
+        table.schedule-tbl { width: 100%; border-collapse: collapse; font-size: 12px; font-variant-numeric: tabular-nums; }
+        table.schedule-tbl th, table.schedule-tbl td {
+            padding: 6px; border-bottom: 1px solid var(--border); text-align: right;
+        }
+        table.schedule-tbl th:first-child, table.schedule-tbl td:first-child { text-align: left; }
+        table.schedule-tbl th { color: var(--muted); font-weight: 700; background: var(--surface-alt); position: sticky; top: 0; }
+
+        .print-slip { display: none; margin-bottom: 8px; font-size: 12px; }
+        .share-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+        .btn-share-mini {
+            flex: 1 1 120px; padding: 7px 10px; border: 1px solid var(--control-border);
+            background: var(--surface); border-radius: 6px; cursor: pointer; font-size: 12px;
+            font-weight: 600; color: var(--body); transition: background-color 0.12s ease;
+        }
+        .btn-share-mini:hover { background: var(--surface-alt); }
+
+        .seo-text {
+            text-align: left; font-size: 12px; color: var(--subtle);
+            margin-top: 22px; border-top: 1px solid var(--border); padding-top: 14px;
+        }
+
+        .content-section {
+            width: 100%; padding: 24px; border-radius: 12px; background: var(--surface);
+            border: 1px solid var(--border); line-height: 1.7; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+        }
+        .content-section h2 { font-size: 1.3rem; margin-top: 0; color: var(--ink); }
+        .content-section h3 { font-size: 1.08rem; margin-top: 20px; color: var(--accent-text); }
+        .content-section ol { padding-left: 20px; }
+
+        .faq-item {
+            border: 1px solid var(--border); border-radius: 8px; background: var(--surface-alt);
+            padding: 10px 14px; margin-bottom: 10px;
+        }
+        .faq-item summary { cursor: pointer; font-weight: 700; color: var(--ink); font-size: 14px; }
+        .faq-item p { margin: 6px 0 0 0; font-size: 13.5px; color: var(--muted); }
+
+        .related-box {
+            background: var(--surface); border: 1px solid var(--control-border); border-radius: 12px; padding: 20px; width: 100%;
+        }
+        .related-box h3 { font-size: 16px; font-weight: 700; margin: 0 0 12px 0; color: var(--ink); }
+        .related-links { display: flex; flex-wrap: wrap; gap: 10px; }
+        .related-chip {
+            padding: 8px 14px; background: rgba(147, 51, 234, 0.1); color: #9333ea;
+            text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600;
+        }
+        [data-theme="dark"] .related-chip { color: #d8b4fe; }
+        .related-chip.all-btn { background: #9333ea; color: #ffffff; }
+
+        footer {
+            width: 100%; text-align: center; padding: 24px 15px;
+            border-top: 1px solid var(--border); background-color: var(--surface); font-size: 14px; line-height: 1.8;
+        }
+        footer a { color: var(--primary); text-decoration: none; margin: 0 8px; }
+        footer a:hover { text-decoration: underline; }
+
+        .social-share-wrap { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border); }
+        .social-share-title { font-size: 13px; font-weight: 700; color: var(--muted); margin-bottom: 10px; text-align: left; }
+        .social-share-buttons { display: flex; flex-wrap: wrap; gap: 8px; }
+        .share-btn {
+            display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border-radius: 6px;
+            font-size: 12px; font-weight: 600; color: #ffffff; text-decoration: none; border: none; cursor: pointer;
+        }
+        .share-whatsapp { background-color: #25D366; }
+        .share-facebook { background-color: #1877F2; }
+        .share-twitter { background-color: #000000; }
+        .share-telegram { background-color: #229ED9; }
+        .share-linkedin { background-color: #0A66C2; }
+        .share-copy { background-color: #4B5563; }
+
+        .in-iframe-mode .top-strip,
+        .in-iframe-mode .content-section,
+        .in-iframe-mode footer,
+        .in-iframe-mode .related-box,
+        .in-iframe-mode .social-share-wrap,
+        .in-iframe-mode #auto-embed-generator { display: none !important; }
+
+        @media print {
+            body { background: #ffffff; color: #000000; padding: 0; font-size: 12pt; }
+            .top-strip, .preset-chips, .btn-row-main, .subtab-bar, .share-actions, .social-share-wrap, #auto-embed-generator, .related-box, .skip-link {
+                display: none !important;
+            }
+            .card, .content-section, footer { box-shadow: none; border: 1px solid #cbd5e1; background: #ffffff; color: #000000; }
+            #result, .print-slip { display: block !important; }
+            .subtab-panel { display: block !important; margin-top: 8px; }
+            .schedule-wrap { max-height: none; overflow: visible; }
+        }
+    </style>
+</head>
+<body id="top">
+<a href="#main-content" class="skip-link">Skip to main content</a>
+
+<div class="main-container" id="main-content">
+
+    <div class="top-strip">
+        <a href="../index.html">← All Tools (Panchal Tools)</a>
+        <div>
+            <button type="button" class="mini-action-btn" id="btnResetForm">Reset</button>
+            <button type="button" class="mini-action-btn" id="btnThemeToggle" aria-pressed="false">Dark Mode</button>
+        </div>
+    </div>
+
+    <div class="card">
+        <h1>FD Calculator Online</h1>
+        <p class="subtitle">Calculate Fixed Deposit maturity value, total interest earned, and effective yield</p>
+
+        <label for="principal">Total Investment Amount (₹):</label>
+        <input type="number" id="principal" value="100000" min="100" step="100" inputmode="decimal">
+
+        <div class="preset-chips" role="group" aria-label="Quick investment presets">
+            <button type="button" class="preset-chip" data-amt="25000">₹25k</button>
+            <button type="button" class="preset-chip" data-amt="50000">₹50k</button>
+            <button type="button" class="preset-chip" data-amt="100000">₹1L</button>
+            <button type="button" class="preset-chip" data-amt="500000">₹5L</button>
+            <button type="button" class="preset-chip" data-amt="1000000">₹10L</button>
+        </div>
+
+        <div class="two-col">
+            <div>
+                <label for="rate">Interest Rate (% p.a.):</label>
+                <input type="number" id="rate" value="7.1" min="0.1" max="30" step="0.05" inputmode="decimal">
+            </div>
+            <div>
+                <label for="compounding">Compounding Frequency:</label>
+                <select id="compounding" class="pro-select">
+                    <option value="4" selected>Quarterly (Standard)</option>
+                    <option value="12">Monthly</option>
+                    <option value="2">Half-Yearly</option>
+                    <option value="1">Yearly</option>
+                    <option value="0">Simple (Non-Cumulative)</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="toggle-row">
+            <label for="seniorToggle">
+                <input type="checkbox" id="seniorToggle">
+                Senior Citizen / Special Extra Rate (%)
+            </label>
+            <input type="number" id="seniorExtra" class="senior-extra" value="0.50" min="0" max="5" step="0.05" aria-label="Extra interest rate for senior citizen">
+        </div>
+
+        <div class="two-col">
+            <div>
+                <label for="tenure">Time Period (Tenure):</label>
+                <input type="number" id="tenure" value="5" min="1" max="1200" step="1" inputmode="numeric">
+            </div>
+            <div>
+                <label for="tenureUnit">Tenure Unit:</label>
+                <select id="tenureUnit" class="pro-select">
+                    <option value="years" selected>Years</option>
+                    <option value="months">Months</option>
+                    <option value="days">Days</option>
+                </select>
+            </div>
+        </div>
+
+        <label for="startDate">FD Start Date (Optional — For Maturity Date):</label>
+        <input type="date" id="startDate">
+
+        <div class="btn-row-main">
+            <button type="button" class="btn-calc" id="btnCalculate">Calculate FD Maturity</button>
+            <button type="button" class="mini-action-btn" id="btnPrintReport">Print Slip</button>
+        </div>
+
+        <div class="error-inline" id="errorBox" role="alert"></div>
+
+        <div id="result" aria-live="polite">
+            <div class="print-slip" id="printSlipHeader"><strong>Panchal Tools — FD Maturity Summary Slip</strong> <span id="printMetaStamp"></span></div>
+            <div class="res-title">Maturity Amount:</div>
+            <div class="res-value" id="maturityOutput">-</div>
+            <div class="res-sub" id="fdSubOutput"></div>
+
+            <div class="bar-wrap" aria-hidden="true">
+                <div class="bar-principal" id="barPrincipal" style="width: 70%"></div>
+                <div class="bar-interest" id="barInterest" style="width: 30%"></div>
+            </div>
+            <div class="bar-legend">
+                <span id="legendPrincipal">Principal</span>
+                <span id="legendInterest">Interest</span>
+            </div>
+
+            <div class="subtab-bar" role="tablist" aria-label="Result breakdown sections">
+                <button type="button" role="tab" id="fd-tab-stats" aria-selected="true" aria-controls="fd-panel-stats" class="subtab-btn active" data-subtab="fd-panel-stats">Quick Stats</button>
+                <button type="button" role="tab" id="fd-tab-schedule" aria-selected="false" aria-controls="fd-panel-schedule" class="subtab-btn" data-subtab="fd-panel-schedule">Year-Wise Schedule</button>
+                <button type="button" role="tab" id="fd-tab-tax" aria-selected="false" aria-controls="fd-panel-tax" class="subtab-btn" data-subtab="fd-panel-tax">Post-Tax View</button>
+            </div>
+
+            <div class="subtab-panel active" id="fd-panel-stats" role="tabpanel" aria-labelledby="fd-tab-stats">
+                <div class="pro-stats-grid">
+                    <div class="pro-stat-item">
+                        <div class="pro-stat-val" id="statInterest">-</div>
+                        <div class="pro-stat-lbl">Total Interest</div>
+                    </div>
+                    <div class="pro-stat-item">
+                        <div class="pro-stat-val" id="statYield">-</div>
+                        <div class="pro-stat-lbl">Effective Yield (APY)</div>
+                    </div>
+                    <div class="pro-stat-item">
+                        <div class="pro-stat-val" id="statMonthlyAvg">-</div>
+                        <div class="pro-stat-lbl">Avg Monthly Interest</div>
+                    </div>
+                    <div class="pro-stat-item">
+                        <div class="pro-stat-val" id="statMaturityDate">-</div>
+                        <div class="pro-stat-lbl">Maturity Date</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="subtab-panel" id="fd-panel-schedule" role="tabpanel" aria-labelledby="fd-tab-schedule">
+                <div class="pro-panel schedule-wrap">
+                    <table class="schedule-tbl">
+                        <thead>
+                            <tr>
+                                <th>Year</th>
+                                <th>Opening (₹)</th>
+                                <th>Interest (₹)</th>
+                                <th>Closing (₹)</th>
+                            </tr>
+                        </thead>
+                        <tbody id="scheduleBody"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="subtab-panel" id="fd-panel-tax" role="tabpanel" aria-labelledby="fd-tab-tax">
+                <div class="pro-panel">
+                    <h4>Optional Tax Bracket Estimator (On Interest)</h4>
+                    <label for="taxSlab" style="font-size: 11.5px; margin-bottom: 4px;">Income Tax Slab (%):</label>
+                    <select id="taxSlab" class="pro-select" style="margin-bottom: 8px; padding: 7px 10px; font-size: 13px;">
+                        <option value="0" selected>0% (No Tax)</option>
+                        <option value="5">5%</option>
+                        <option value="10">10%</option>
+                        <option value="15">15%</option>
+                        <option value="20">20%</option>
+                        <option value="30">30%</option>
+                    </select>
+                    <div id="taxSummaryText" style="font-size: 12.5px; color: var(--body);"></div>
+                </div>
+            </div>
+
+            <div class="share-actions">
+                <button type="button" class="btn-share-mini" id="btnCopySummary">📋 Copy Summary</button>
+                <button type="button" class="btn-share-mini" id="btnDownloadCsv">📊 Download .csv</button>
+                <button type="button" class="btn-share-mini" id="btnDownloadTxt">⬇ Download .txt</button>
+                <button type="button" class="btn-share-mini" id="btnCopyJson">{ } Copy JSON</button>
+                <button type="button" class="btn-share-mini" id="btnShareWaResult">💬 Share on WhatsApp</button>
+            </div>
+        </div>
+
+        <div class="social-share-wrap" id="socialShareSection">
+            <div class="social-share-title">🔗 Share this tool:</div>
+            <div class="social-share-buttons">
+                <a href="#" class="share-btn share-whatsapp" data-platform="whatsapp">💬 WhatsApp</a>
+                <a href="#" class="share-btn share-facebook" data-platform="facebook">📘 Facebook</a>
+                <a href="#" class="share-btn share-twitter" data-platform="twitter">✖ Twitter / X</a>
+                <a href="#" class="share-btn share-telegram" data-platform="telegram">✈ Telegram</a>
+                <a href="#" class="share-btn share-linkedin" data-platform="linkedin">💼 LinkedIn</a>
+                <button type="button" class="share-btn share-copy" id="btnCopyPageLink">📋 Copy Link</button>
+            </div>
+        </div>
+
+        <div class="seo-text">
+            <strong>Key Features:</strong>
+            <ul>
+                <li>Quarterly, Monthly, Half-Yearly, Yearly &amp; Simple interest FD modes</li>
+                <li>Senior citizen extra rate toggle &amp; maturity date estimator</li>
+                <li>Year-wise compounding schedule with CSV, TXT, and JSON export</li>
+                <li>100% client-side calculation with no account required</li>
+            </ul>
+        </div>
+
+        <div id="auto-embed-generator"></div>
+    </div>
+
+    <section class="content-section">
+        <h2>Online FD Calculator — Panchal Tools</h2>
+        <p>The free Online Fixed Deposit (FD) Calculator by Panchal Tools estimates your maturity amount, total interest earned, effective annual yield, maturity date, and optional post-tax returns in seconds. Actual bank payouts may vary slightly due to day-count conventions and rounding.</p>
+
+        <h3>How to Use This Tool</h3>
+        <ol>
+            <li><strong>Enter Principal Amount:</strong> Type your deposit amount or pick a quick preset.</li>
+            <li><strong>Set Interest Rate &amp; Compounding:</strong> Choose your bank's annual interest rate, optional senior citizen extra rate, and compounding frequency.</li>
+            <li><strong>Choose Tenure &amp; Start Date:</strong> Enter duration in years, months, or days, and optionally pick a start date.</li>
+            <li><strong>Review &amp; Export:</strong> Inspect Quick Stats, Year-Wise Schedule, and Post-Tax View, then export as CSV, TXT, or JSON.</li>
+        </ol>
+
+        <h3>Frequently Asked Questions (FAQs)</h3>
+        <details class="faq-item">
+            <summary>1. How is Fixed Deposit interest calculated?</summary>
+            <p>For cumulative FDs, maturity is computed as <code>A = P × (1 + r/n)^(n×t)</code>. For non-cumulative (simple) FDs, interest is <code>P × r × t</code>.</p>
+        </details>
+        <details class="faq-item">
+            <summary>2. What is Effective Annual Yield (APY)?</summary>
+            <p>APY reflects the actual annual return earned after accounting for compounding within the year. For example, 7.1% compounded quarterly equals about 7.29% APY.</p>
+        </details>
+        <details class="faq-item">
+            <summary>3. Does this include TDS automatically?</summary>
+            <p>No tax is deducted by default. You can use the optional "Post-Tax View" tab to estimate interest after applying your income tax slab.</p>
+        </details>
+    </section>
+
+    <section class="related-box" aria-label="Related Finance Calculators">
+        <h3>💰 Related Finance Calculators:</h3>
+        <div class="related-links">
+            <a href="loan-emi-calculator.html" class="related-chip">💳 Loan EMI Calculator</a>
+            <a href="compound-interest-calculator.html" class="related-chip">📈 Compound Interest</a>
+            <a href="simple-interest-calculator.html" class="related-chip">🧮 Simple Interest</a>
+            <a href="loan-eligibility-calculator.html" class="related-chip">🏦 Loan Eligibility</a>
+            <a href="../index.html" class="related-chip all-btn">← All Tools</a>
+        </div>
+    </section>
+
+</div>
+
+<footer>
+    <p style="margin: 0 0 10px 0; color: var(--subtle);">
+        &copy; <span id="footerYear">2026</span> <strong>Panchal Tools</strong>. All rights reserved.
+    </p>
+    <p style="margin: 0;">
+        <a href="../index.html">Home</a> |
+        <a href="../about.html">About Us</a> |
+        <a href="../contact.html">Contact Us</a> |
+        <a href="../privacy-policy.html">Privacy Policy</a> |
+        <a href="../terms.html">Terms &amp; Conditions</a>
+    </p>
+</footer>
+
+<script>
+(function() {
+  'use strict';
+
+  var yearEl = document.getElementById("footerYear");
+  if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+
+  // Theme sync
+  var root = document.documentElement;
+  var themeBtn = document.getElementById("btnThemeToggle");
+  var themeMeta = document.getElementById("themeColorMeta");
+  function setTheme(mode) {
+    var isDark = mode === "dark";
+    root.setAttribute("data-theme", isDark ? "dark" : "light");
+    if (themeBtn) {
+      themeBtn.setAttribute("aria-pressed", String(isDark));
+      themeBtn.textContent = isDark ? "Light Mode" : "Dark Mode";
+    }
+    if (themeMeta) themeMeta.setAttribute("content", isDark ? "#0b1120" : "#3182ce");
+    try { localStorage.setItem("panchal_theme", mode); } catch (e) {}
+  }
+  try {
+    var savedTheme = localStorage.getItem("panchal_theme");
+    if (savedTheme === "dark" || savedTheme === "light") setTheme(savedTheme);
+  } catch (e) {}
+  if (themeBtn) {
+    themeBtn.addEventListener("click", function() {
+      var cur = root.getAttribute("data-theme") === "dark" ? "dark" : "light";
+      setTheme(cur === "dark" ? "light" : "dark");
+    });
+  }
+
+  function formatINR(num) {
+    return "₹" + Math.round(num).toLocaleString("en-IN");
+  }
+
+  function copyTextSafe(text, onDone) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function() { if (onDone) onDone(); }).catch(function() { fallbackCopy(text, onDone); });
+    } else {
+      fallbackCopy(text, onDone);
+    }
+  }
+  function fallbackCopy(text, onDone) {
+    try {
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.left = "-9999px";
+      document.body.appendChild(ta); ta.select(); document.execCommand("copy"); document.body.removeChild(ta);
+      if (onDone) onDone();
+    } catch (e) {}
+  }
+  function downloadFileSafe(filename, content, mime) {
+    try {
+      var blob = new Blob([content], { type: mime || "text/plain;charset=utf-8" });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement("a");
+      a.href = url; a.download = filename; document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      setTimeout(function() { URL.revokeObjectURL(url); }, 1000);
+    } catch (e) {}
+  }
+
+  function parseLocalDate(str) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(str || "").trim());
+    if (!m) return null;
+    var y = Number(m[1]), mo = Number(m[2]), d = Number(m[3]);
+    var dt = new Date(y, mo - 1, d);
+    if (dt.getFullYear() !== y || dt.getMonth() !== mo - 1 || dt.getDate() !== d) return null;
+    return dt;
+  }
+
+  function addTenureToDate(startDt, tenureVal, unit) {
+    var dt = new Date(startDt.getFullYear(), startDt.getMonth(), startDt.getDate());
+    if (unit === "years") {
+      var targetM = dt.getMonth();
+      dt.setFullYear(dt.getFullYear() + Math.round(tenureVal));
+      if (dt.getMonth() !== targetM) dt.setDate(0);
+    } else if (unit === "months") {
+      var day = dt.getDate();
+      dt.setMonth(dt.getMonth() + Math.round(tenureVal));
+      if (dt.getDate() !== day) dt.setDate(0);
+    } else {
+      dt.setDate(dt.getDate() + Math.round(tenureVal));
+    }
+    return dt;
+  }
+
+  var principalInput = document.getElementById("principal");
+  var rateInput = document.getElementById("rate");
+  var compoundingSelect = document.getElementById("compounding");
+  var seniorToggle = document.getElementById("seniorToggle");
+  var seniorExtraInput = document.getElementById("seniorExtra");
+  var tenureInput = document.getElementById("tenure");
+  var tenureUnitSelect = document.getElementById("tenureUnit");
+  var startDateInput = document.getElementById("startDate");
+  var taxSlabSelect = document.getElementById("taxSlab");
+  var errorBox = document.getElementById("errorBox");
+  var resultDiv = document.getElementById("result");
+  var lastState = null;
+
+  function showError(msg) {
+    if (resultDiv) resultDiv.style.display = "none";
+    if (errorBox) { errorBox.textContent = msg; errorBox.style.display = "block"; }
+  }
+  function clearError() {
+    if (errorBox) { errorBox.textContent = ""; errorBox.style.display = "none"; }
+  }
+
+  function computeValue(P, r, n, t) {
+    if (n === 0) return P * (1 + r * t);
+    return P * Math.pow(1 + r / n, n * t);
+  }
+
+  function updateTaxView() {
+    if (!lastState) return;
+    var slab = parseFloat(taxSlabSelect ? taxSlabSelect.value : "0") || 0;
+    var tax = lastState.interest * (slab / 100);
+    var postTaxInterest = lastState.interest - tax;
+    var postTaxMaturity = lastState.principal + postTaxInterest;
+    var taxEl = document.getElementById("taxSummaryText");
+    if (taxEl) {
+      taxEl.textContent = "Estimated Tax (" + slab + "%): " + formatINR(tax) +
+        " • Post-Tax Interest: " + formatINR(postTaxInterest) +
+        " • Net Maturity: " + formatINR(postTaxMaturity);
+    }
+  }
+
+  function calculateFD() {
+    var P = parseFloat(principalInput.value);
+    var baseRate = parseFloat(rateInput.value);
+    var n = parseInt(compoundingSelect.value, 10);
+    var tenureVal = parseFloat(tenureInput.value);
+    var unit = tenureUnitSelect.value;
+    var extra = (seniorToggle && seniorToggle.checked) ? (parseFloat(seniorExtraInput.value) || 0) : 0;
+
+    if (!Number.isFinite(P) || P <= 0) return showError("Please enter a valid positive investment amount.");
+    if (!Number.isFinite(baseRate) || baseRate <= 0 || baseRate > 50) return showError("Please enter a valid interest rate between 0.1% and 50%.");
+    if (extra < 0 || extra > 10) return showError("Extra rate should be between 0% and 10%.");
+    if (!Number.isFinite(tenureVal) || tenureVal <= 0) return showError("Please enter a valid tenure.");
+
+    clearError();
+
+    var effectiveRatePct = baseRate + extra;
+    var tYears = unit === "years" ? tenureVal : (unit === "months" ? tenureVal / 12 : tenureVal / 365);
+    var r = effectiveRatePct / 100;
+    var maturity = computeValue(P, r, n, tYears);
+    var interest = maturity - P;
+    var apy = n === 0 ? effectiveRatePct : (Math.pow(1 + r / n, n) - 1) * 100;
+    var monthlyAvg = tYears > 0 ? interest / (tYears * 12) : 0;
+    var gainPct = (interest / P) * 100;
+
+    var startDt = parseLocalDate(startDateInput ? startDateInput.value : "");
+    var maturityDateLabel = "Set Start Date";
+    if (startDt) {
+      var matDt = addTenureToDate(startDt, tenureVal, unit);
+      maturityDateLabel = matDt.toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" });
+    }
+
+    document.getElementById("maturityOutput").textContent = formatINR(maturity);
+    document.getElementById("fdSubOutput").textContent =
+      "Invested: " + formatINR(P) + " • Interest Earned: " + formatINR(interest) +
+      " • Tenure: " + tenureVal + " " + unit + " @ " + effectiveRatePct.toFixed(2) + "% p.a." +
+      (extra > 0 ? " (incl. +" + extra.toFixed(2) + "% senior)" : "");
+
+    var pPct = Math.round((P / maturity) * 100);
+    document.getElementById("barPrincipal").style.width = pPct + "%";
+    document.getElementById("barInterest").style.width = (100 - pPct) + "%";
+    document.getElementById("legendPrincipal").textContent = "Principal (" + pPct + "%)";
+    document.getElementById("legendInterest").textContent = "Interest (" + (100 - pPct) + "%)";
+
+    document.getElementById("statInterest").textContent = formatINR(interest);
+    document.getElementById("statYield").textContent = apy.toFixed(2) + "%";
+    document.getElementById("statMonthlyAvg").textContent = formatINR(monthlyAvg);
+    document.getElementById("statMaturityDate").textContent = maturityDateLabel;
+
+    // Build year-wise schedule
+    var tbody = document.getElementById("scheduleBody");
+    tbody.innerHTML = "";
+    var rows = [];
+    var totalSteps = Math.max(1, Math.ceil(tYears));
+    var prevClose = P;
+    for (var yr = 1; yr <= totalSteps; yr++) {
+      var elapsed = Math.min(yr, tYears);
+      var closeVal = computeValue(P, r, n, elapsed);
+      var yrInterest = closeVal - prevClose;
+      var yrLabel = (yr === totalSteps && tYears % 1 !== 0) ? "Yr " + tYears.toFixed(2) : "Year " + yr;
+      rows.push({ label: yrLabel, open: Math.round(prevClose), interest: Math.round(yrInterest), close: Math.round(closeVal) });
+      var tr = document.createElement("tr");
+      tr.innerHTML =
+        "<td>" + yrLabel + "</td>" +
+        "<td>" + Math.round(prevClose).toLocaleString("en-IN") + "</td>" +
+        "<td>" + Math.round(yrInterest).toLocaleString("en-IN") + "</td>" +
+        "<td><strong>" + Math.round(closeVal).toLocaleString("en-IN") + "</strong></td>";
+      tbody.appendChild(tr);
+      prevClose = closeVal;
+    }
+
+    lastState = {
+      principal: P,
+      baseRate: baseRate,
+      extra: extra,
+      ratePct: effectiveRatePct,
+      compounding: n,
+      tenureVal: tenureVal,
+      unit: unit,
+      tYears: tYears,
+      maturity: maturity,
+      interest: interest,
+      gainPct: gainPct,
+      maturityDateLabel: maturityDateLabel,
+      apy: apy,
+      rows: rows,
+      summary: "FD Investment: " + formatINR(P) + " @ " + effectiveRatePct.toFixed(2) + "% for " + tenureVal + " " + unit +
+        " | Maturity: " + formatINR(maturity) + " | Interest: " + formatINR(interest) +
+        " | APY: " + apy.toFixed(2) + "% | " + window.location.href
+    };
+
+    document.getElementById("printMetaStamp").textContent = "• Printed: " + new Date().toLocaleDateString("en-IN");
+    updateTaxView();
+    resultDiv.style.display = "block";
+  }
+
+  // Subtabs
+  var subtabBtns = Array.prototype.slice.call(document.querySelectorAll(".subtab-btn"));
+  function activateSubtab(tab) {
+    var targetId = tab.getAttribute("data-subtab");
+    subtabBtns.forEach(function(b) { b.classList.remove("active"); b.setAttribute("aria-selected", "false"); });
+    document.querySelectorAll(".subtab-panel").forEach(function(p) { p.classList.remove("active"); });
+    tab.classList.add("active"); tab.setAttribute("aria-selected", "true");
+    var p = document.getElementById(targetId); if (p) p.classList.add("active");
+  }
+  subtabBtns.forEach(function(tab) { tab.addEventListener("click", function() { activateSubtab(tab); }); });
+
+  document.querySelectorAll(".preset-chip").forEach(function(chip) {
+    chip.addEventListener("click", function() {
+      principalInput.value = chip.getAttribute("data-amt");
+      calculateFD();
+    });
+  });
+
+  document.getElementById("btnCalculate").addEventListener("click", calculateFD);
+  [seniorToggle, seniorExtraInput, startDateInput, compoundingSelect, tenureUnitSelect].forEach(function(el) {
+    if (el) el.addEventListener("change", calculateFD);
+  });
+  if (taxSlabSelect) taxSlabSelect.addEventListener("change", updateTaxView);
+
+  document.getElementById("btnResetForm").addEventListener("click", function() {
+    principalInput.value = "100000";
+    rateInput.value = "7.1";
+    compoundingSelect.value = "4";
+    seniorToggle.checked = false;
+    seniorExtraInput.value = "0.50";
+    tenureInput.value = "5";
+    tenureUnitSelect.value = "years";
+    startDateInput.value = "";
+    taxSlabSelect.value = "0";
+    clearError();
+    calculateFD();
+  });
+
+  document.getElementById("btnPrintReport").addEventListener("click", function() {
+    if (!lastState) calculateFD();
+    if (lastState) window.print();
+  });
+
+  document.getElementById("btnCopySummary").addEventListener("click", function() {
+    if (!lastState) return;
+    var btn = this;
+    copyTextSafe(lastState.summary, function() {
+      var orig = btn.textContent; btn.textContent = "Copied! ✓";
+      setTimeout(function() { btn.textContent = orig; }, 1600);
+    });
+  });
+
+  document.getElementById("btnDownloadCsv").addEventListener("click", function() {
+    if (!lastState || !lastState.rows) return;
+    var lines = ["Year,Opening (INR),Interest (INR),Closing (INR)"];
+    lastState.rows.forEach(function(r) {
+      lines.push('"' + r.label + '",' + r.open + "," + r.interest + "," + r.close);
+    });
+    downloadFileSafe("fd-schedule.csv", lines.join("\n"), "text/csv;charset=utf-8");
+  });
+
+  document.getElementById("btnDownloadTxt").addEventListener("click", function() {
+    if (!lastState) return;
+    var txt = "Panchal Tools - FD Calculator Report\n" +
+      "------------------------------------\n" +
+      "Principal: " + formatINR(lastState.principal) + "\n" +
+      "Effective Rate: " + lastState.ratePct.toFixed(2) + "% p.a.\n" +
+      "Tenure: " + lastState.tenureVal + " " + lastState.unit + "\n" +
+      "Maturity Date: " + lastState.maturityDateLabel + "\n" +
+      "Maturity Amount: " + formatINR(lastState.maturity) + "\n" +
+      "Total Interest: " + formatINR(lastState.interest) + "\n" +
+      "Effective Yield (APY): " + lastState.apy.toFixed(2) + "%\n";
+    downloadFileSafe("fd-report.txt", txt, "text/plain;charset=utf-8");
+  });
+
+  document.getElementById("btnCopyJson").addEventListener("click", function() {
+    if (!lastState) return;
+    var btn = this;
+    var json = JSON.stringify({
+      tool: "Panchal Tools FD Calculator",
+      principal: lastState.principal,
+      ratePct: Number(lastState.ratePct.toFixed(2)),
+      tenure: lastState.tenureVal + " " + lastState.unit,
+      maturityDate: lastState.maturityDateLabel,
+      maturity: Math.round(lastState.maturity),
+      interest: Math.round(lastState.interest),
+      apyPct: Number(lastState.apy.toFixed(2))
+    }, null, 2);
+    copyTextSafe(json, function() {
+      var orig = btn.textContent; btn.textContent = "Copied! ✓";
+      setTimeout(function() { btn.textContent = orig; }, 1600);
+    });
+  });
+
+  document.getElementById("btnShareWaResult").addEventListener("click", function() {
+    if (!lastState) return;
+    window.open("https://api.whatsapp.com/send?text=" + encodeURIComponent(lastState.summary), "_blank", "noopener,noreferrer");
+  });
+
+  // Social share buttons
+  document.querySelectorAll(".share-btn[data-platform]").forEach(function(btn) {
+    btn.addEventListener("click", function(e) {
+      e.preventDefault();
+      var url = encodeURIComponent(window.location.href);
+      var title = encodeURIComponent(document.title);
+      var p = btn.getAttribute("data-platform");
+      var shareUrl = "";
+      if (p === "whatsapp") shareUrl = "https://api.whatsapp.com/send?text=" + title + "%20" + url;
+      else if (p === "facebook") shareUrl = "https://www.facebook.com/sharer/sharer.php?u=" + url;
+      else if (p === "twitter") shareUrl = "https://twitter.com/intent/tweet?text=" + title + "&url=" + url;
+      else if (p === "telegram") shareUrl = "https://t.me/share/url?url=" + url + "&text=" + title;
+      else if (p === "linkedin") shareUrl = "https://www.linkedin.com/sharing/share-offsite/?url=" + url;
+      if (shareUrl) window.open(shareUrl, "_blank", "noopener,noreferrer,width=600,height=450");
+    });
+  });
+
+  document.getElementById("btnCopyPageLink").addEventListener("click", function() {
+    var btn = this;
+    copyTextSafe(window.location.href, function() {
+      var orig = btn.textContent; btn.textContent = "Copied! ✓";
+      setTimeout(function() { btn.textContent = orig; }, 1600);
+    });
+  });
+
+  // Embed generator
+  var target = document.getElementById("auto-embed-generator");
+  if (target) {
+    var cleanHref = window.location.href.split("#")[0].split("?")[0];
+    var domainUrl = (window.location.origin && window.location.origin !== "null") ? window.location.origin : "https://panchaltools.com";
+    var basePath = cleanHref.substring(0, cleanHref.lastIndexOf("/") + 1);
+    var embedSnippet =
+      '<div class="tool-embed-box" data-tool-url="' + cleanHref + '" data-height="560px" data-brand-name="FD Calculator — Panchal Tools" data-brand-url="' + domainUrl + '"></div>\n' +
+      '<script src="' + basePath + '../iframe.js" defer><\/script>';
+    target.innerHTML =
+      '<div style="margin-top: 22px; padding: 14px; border: 1px dashed var(--control-border); border-radius: 8px; background: var(--surface-alt); text-align: left;">' +
+        '<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">' +
+          '<strong style="font-size: 13px; color: var(--body);">💻 Embed this tool on your website:</strong>' +
+          '<button type="button" id="autoCopyBtn" style="padding: 6px 12px; background: var(--primary); color: #fff; border: none; border-radius: 6px; cursor: pointer; font-size: 12px; font-weight: 600;">Copy Embed Code</button>' +
+        '</div>' +
+        '<textarea id="autoEmbedText" readonly style="width: 100%; height: 65px; font-size: 12px; font-family: monospace; padding: 8px; border: 1px solid var(--control-border); border-radius: 6px; resize: none; background: var(--surface); color: var(--muted);"></textarea>' +
+      '</div>';
+    var embedArea = document.getElementById("autoEmbedText");
+    if (embedArea) embedArea.value = embedSnippet;
+    document.getElementById("autoCopyBtn").addEventListener("click", function() {
+      var btn = this;
+      copyTextSafe(embedArea.value, function() {
+        var orig = btn.textContent; btn.textContent = "Copied! ✓"; btn.style.background = "#38a169";
+        setTimeout(function() { btn.textContent = orig; btn.style.background = ""; }, 1800);
+      });
+    });
+  }
+
+  // Initial calculate
+  calculateFD();
+})();
+</script>
+
+<!-- All Pre-existing Scripts Preserved -->
+<script src="../translator.js" defer></script>
+<script src="../share-buttons.js" defer></script>
+<script src="../schema.js" defer></script>
+<script src="../tool-embed.js" defer></script>
+<script src="../coffee.js" defer></script>
+<script src="../trust-badge.js" defer></script>
+
+</body>
+</html>
