@@ -1,0 +1,1316 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-MEQE82X4L0"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'G-MEQE82X4L0');
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" id="themeColorMeta" content="#3182ce">
+    <title>Free EPF Calculator Online | Provident Fund &amp; EPS Maturity Estimator</title>
+    <meta name="description" content="Calculate your Employee Provident Fund (EPF) maturity corpus, employee & employer contributions, EPS pension share, and yearly growth online for free on Panchal Tools.">
+    <meta name="keywords" content="epf calculator, provident fund calculator, epf maturity calculator, pf balance calculator india, eps calculator">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="https://panchaltools.com/finance-calculators/epf-calculator.html">
+    <link rel="icon" href="../favicon.ico" sizes="any">
+
+    <!-- Open Graph / Social Sharing -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Panchal Tools" />
+    <meta property="og:title" content="Free EPF Calculator Online | Panchal Tools" />
+    <meta property="og:description" content="Estimate your EPF retirement corpus, employer share, interest earned, and year-wise schedule." />
+    <meta property="og:url" content="https://panchaltools.com/finance-calculators/epf-calculator.html" />
+    <meta property="og:image" content="https://panchaltools.com/age-calculator-banner.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Free EPF Calculator Online | Panchal Tools" />
+    <meta name="twitter:description" content="Estimate your EPF retirement corpus and yearly growth online." />
+    <meta name="twitter:image" content="https://panchaltools.com/age-calculator-banner.jpg" />
+
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebApplication",
+          "name": "Panchal Tools EPF Calculator",
+          "url": "https://panchaltools.com/finance-calculators/epf-calculator.html",
+          "applicationCategory": "FinanceApplication",
+          "operatingSystem": "All modern browsers",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "INR"
+          }
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "How is EPF maturity corpus estimated?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "The calculator compounds your existing balance plus monthly employee and EPF-side employer contributions (excluding the EPS pension allocation) at the annual EPF interest rate."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Does it support annual salary hike and EPS capping?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes, you can enter your expected annual salary increment percentage and toggle EPS capping on ₹15,000 basic pay."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Is my salary data sent to any server?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No, all EPF projections run 100% client-side in your browser."
+              }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+
+    <style>
+        :root {
+            --bg: #f0f2f5;
+            --surface: #ffffff;
+            --surface-alt: #f8fafc;
+            --result-bg: #ebf8ff;
+            --result-border: #bee3f8;
+            --ink: #1a202c;
+            --body: #2d3748;
+            --muted: #4a5568;
+            --subtle: #718096;
+            --border: #e2e8f0;
+            --control-border: #cbd5e0;
+            --primary: #3182ce;
+            --primary-dark: #2b6cb0;
+            --accent-text: #2b6cb0;
+            --ok-bg: #f0fff4;
+            --ok-border: #9ae6b4;
+            --ok-ink: #22543d;
+            --err-bg: #fff5f5;
+            --err-border: #feb2b2;
+            --err-ink: #c53030;
+        }
+
+        [data-theme="dark"] {
+            --bg: #0b1120;
+            --surface: #111827;
+            --surface-alt: #1e293b;
+            --result-bg: #172554;
+            --result-border: #1d4ed8;
+            --ink: #f8fafc;
+            --body: #e2e8f0;
+            --muted: #cbd5e1;
+            --subtle: #94a3b8;
+            --border: #334155;
+            --control-border: #475569;
+            --primary: #3b82f6;
+            --primary-dark: #2563eb;
+            --accent-text: #93c5fd;
+            --ok-bg: #052e16;
+            --ok-border: #166534;
+            --ok-ink: #86efac;
+            --err-bg: #450a0a;
+            --err-border: #b91c1c;
+            --err-ink: #fca5a5;
+        }
+
+        * {
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+        }
+
+        :focus-visible {
+            outline: 2px solid var(--primary);
+            outline-offset: 2px;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            *, *::before, *::after { transition: none !important; animation: none !important; }
+        }
+
+        body {
+            background: var(--bg);
+            margin: 0;
+            padding: 18px 10px;
+            color: var(--body);
+            line-height: 1.6;
+            transition: background-color 0.15s ease, color 0.15s ease;
+        }
+
+        html.in-iframe-mode, html.in-iframe-mode body {
+            padding: 8px !important;
+            overflow: hidden !important;
+            background: transparent !important;
+        }
+
+        .skip-link {
+            position: absolute;
+            left: -9999px;
+            top: auto;
+            width: 1px;
+            height: 1px;
+            overflow: hidden;
+            z-index: 1000;
+        }
+
+        .skip-link:focus {
+            position: fixed;
+            left: 12px;
+            top: 12px;
+            width: auto;
+            height: auto;
+            padding: 8px 14px;
+            background: var(--ink);
+            color: var(--surface);
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .main-container {
+            max-width: 880px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 22px;
+        }
+
+        .top-strip {
+            max-width: 540px;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 8px 14px;
+            font-size: 12.5px;
+        }
+
+        .top-strip a {
+            color: var(--accent-text);
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .top-strip a:hover { text-decoration: underline; }
+
+        .mini-action-btn {
+            padding: 5px 10px;
+            border-radius: 6px;
+            border: 1px solid var(--control-border);
+            background: var(--surface-alt);
+            color: var(--body);
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .mini-action-btn:hover { border-color: var(--primary); }
+
+        .card {
+            background: var(--surface);
+            max-width: 540px;
+            width: 100%;
+            padding: 24px;
+            border-radius: 14px;
+            border: 1px solid var(--border);
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+            text-align: center;
+            contain: layout style;
+        }
+
+        h1 { font-size: 22px; color: var(--ink); margin: 0 0 6px 0; }
+        p.subtitle { color: var(--muted); font-size: 13px; margin: 0 0 18px 0; }
+
+        label {
+            display: block;
+            text-align: left;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 6px;
+            color: var(--body);
+        }
+
+        .input-grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        @media (max-width: 480px) {
+            .input-grid-2 { grid-template-columns: 1fr; }
+        }
+
+        input[type="number"],
+        select.pro-select {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid var(--control-border);
+            border-radius: 8px;
+            font-size: 14px;
+            background: var(--surface);
+            color: var(--ink);
+            margin-bottom: 12px;
+            outline: none;
+            transition: border-color 0.12s ease;
+        }
+
+        input[type="number"].input-err {
+            border-color: var(--err-border);
+        }
+
+        input[type="number"]:focus,
+        select.pro-select:focus {
+            border-color: var(--primary);
+        }
+
+        .toggle-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-align: left;
+            font-size: 12.5px;
+            color: var(--muted);
+            margin: -2px 0 12px 0;
+        }
+
+        .preset-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin: -2px 0 14px 0;
+        }
+
+        .preset-chip {
+            padding: 4px 9px;
+            border-radius: 999px;
+            border: 1px solid var(--control-border);
+            background: var(--surface-alt);
+            color: var(--body);
+            font-size: 11.5px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .preset-chip:hover {
+            border-color: var(--primary);
+            color: var(--accent-text);
+        }
+
+        .btn-row-main {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 8px;
+        }
+
+        button.btn-calc {
+            width: 100%;
+            background: var(--primary);
+            color: #ffffff;
+            border: none;
+            border-radius: 8px;
+            padding: 12px;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background-color 0.12s ease, transform 0.08s ease;
+        }
+
+        button.btn-calc:hover { background: var(--primary-dark); }
+        button.btn-calc:active { transform: scale(0.99); }
+
+        .error-inline {
+            display: none;
+            margin-top: 10px;
+            padding: 10px 12px;
+            border-radius: 8px;
+            background: var(--err-bg);
+            border: 1px solid var(--err-border);
+            color: var(--err-ink);
+            font-size: 13px;
+            font-weight: 600;
+            text-align: left;
+        }
+
+        @keyframes pulseHighlight {
+            0% { box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.35); }
+            100% { box-shadow: 0 0 0 0 rgba(59, 130, 246, 0); }
+        }
+
+        #result {
+            display: none;
+            margin-top: 18px;
+            padding: 16px;
+            background: var(--result-bg);
+            border: 1px solid var(--result-border);
+            border-radius: 10px;
+            text-align: left;
+            animation: pulseHighlight 0.45s ease;
+        }
+
+        .stale-note {
+            display: none;
+            margin-bottom: 8px;
+            padding: 5px 9px;
+            border-radius: 6px;
+            font-size: 11.5px;
+            font-weight: 600;
+            background: var(--surface);
+            border: 1px dashed var(--primary);
+            color: var(--accent-text);
+        }
+
+        .res-title {
+            font-size: 14px;
+            color: var(--accent-text);
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .res-value {
+            font-size: 18px;
+            color: var(--ink);
+            font-weight: 700;
+            line-height: 1.4;
+        }
+
+        .res-sub {
+            font-size: 12.5px;
+            color: var(--muted);
+            border-top: 1px dashed var(--result-border);
+            padding-top: 8px;
+            margin-top: 8px;
+            line-height: 1.55;
+        }
+
+        .exam-format-line {
+            margin-top: 8px;
+            padding: 8px 10px;
+            border-radius: 6px;
+            background: var(--surface);
+            border: 1px solid var(--result-border);
+            font-size: 12px;
+            color: var(--body);
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            overflow-wrap: anywhere;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .subtab-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 12px;
+        }
+
+        .subtab-btn {
+            padding: 5px 10px;
+            border-radius: 6px;
+            border: 1px solid var(--control-border);
+            background: var(--surface);
+            color: var(--muted);
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .subtab-btn.active {
+            background: var(--primary);
+            color: #ffffff;
+            border-color: var(--primary);
+        }
+
+        .subtab-panel { display: none; margin-top: 10px; }
+        .subtab-panel.active { display: block; }
+
+        .pro-stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+
+        .pro-stat-item {
+            background: var(--surface);
+            border: 1px solid var(--result-border);
+            border-radius: 7px;
+            padding: 8px;
+            text-align: center;
+        }
+
+        .pro-stat-val {
+            font-size: 13.5px;
+            font-weight: 700;
+            color: var(--accent-text);
+            font-variant-numeric: tabular-nums;
+        }
+
+        .pro-stat-lbl {
+            font-size: 11px;
+            color: var(--subtle);
+            text-transform: uppercase;
+        }
+
+        .pro-panel {
+            background: var(--surface);
+            border: 1px solid var(--result-border);
+            border-radius: 8px;
+            padding: 11px 12px;
+            font-size: 12.5px;
+        }
+
+        .schedule-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 12px;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .schedule-table th,
+        .schedule-table td {
+            padding: 6px 8px;
+            border-bottom: 1px solid var(--border);
+            text-align: left;
+        }
+
+        .schedule-table th { color: var(--ink); background: var(--surface-alt); }
+
+        .print-slip { display: none; margin-bottom: 8px; font-size: 12px; }
+
+        .share-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 12px;
+        }
+
+        .btn-share-mini {
+            flex: 1 1 120px;
+            padding: 7px 10px;
+            border: 1px solid var(--control-border);
+            background: var(--surface);
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--body);
+        }
+
+        .btn-share-mini:hover { background: var(--surface-alt); }
+
+        .seo-text {
+            text-align: left;
+            font-size: 12px;
+            color: var(--subtle);
+            margin-top: 22px;
+            border-top: 1px solid var(--border);
+            padding-top: 14px;
+        }
+
+        .content-section {
+            width: 100%;
+            padding: 24px;
+            border-radius: 12px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            line-height: 1.7;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+        }
+
+        .content-section h2 { font-size: 1.3rem; margin-top: 0; color: var(--ink); }
+        .content-section h3 { font-size: 1.08rem; margin-top: 20px; color: var(--accent-text); }
+        .content-section ol { padding-left: 20px; }
+
+        .faq-item {
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            background: var(--surface-alt);
+            padding: 10px 14px;
+            margin-bottom: 10px;
+        }
+
+        .faq-item summary { cursor: pointer; font-weight: 700; color: var(--ink); font-size: 14px; }
+        .faq-item p { margin: 6px 0 0 0; font-size: 13.5px; color: var(--muted); }
+
+        .related-box {
+            width: 100%;
+            background: var(--surface);
+            border: 1px solid var(--control-border);
+            border-radius: 12px;
+            padding: 20px;
+        }
+
+        .related-box h3 { font-size: 16px; font-weight: 700; margin: 0 0 12px 0; color: var(--ink); }
+        .related-links { display: flex; flex-wrap: wrap; gap: 10px; }
+
+        .related-chip {
+            padding: 8px 14px;
+            background: rgba(147, 51, 234, 0.1);
+            color: #9333ea;
+            text-decoration: none;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        [data-theme="dark"] .related-chip { color: #d8b4fe; }
+        .related-chip.all-btn { background: #9333ea; color: #ffffff; }
+        .related-chip.wa-btn { background: #25D366; color: #ffffff; }
+
+        footer {
+            width: 100%;
+            text-align: center;
+            padding: 24px 15px;
+            border-top: 1px solid var(--border);
+            background-color: var(--surface);
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        footer a { color: var(--primary); text-decoration: none; margin: 0 8px; }
+        footer a:hover { text-decoration: underline; }
+
+        .social-share-wrap { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border); }
+        .social-share-title { font-size: 13px; font-weight: 700; color: var(--muted); margin-bottom: 10px; text-align: left; }
+        .social-share-buttons { display: flex; flex-wrap: wrap; gap: 8px; }
+
+        .share-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 7px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            color: #ffffff;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+        }
+
+        .share-whatsapp { background-color: #25D366; }
+        .share-facebook { background-color: #1877F2; }
+        .share-twitter { background-color: #000000; }
+        .share-telegram { background-color: #229ED9; }
+        .share-linkedin { background-color: #0A66C2; }
+        .share-copy { background-color: #4B5563; }
+
+        .in-iframe-mode .top-strip,
+        .in-iframe-mode .content-section,
+        .in-iframe-mode footer,
+        .in-iframe-mode .related-box,
+        .in-iframe-mode .social-share-wrap,
+        .in-iframe-mode #auto-embed-generator { display: none !important; }
+
+        @media print {
+            body { background: #ffffff; color: #000000; padding: 0; font-size: 12pt; }
+            .top-strip, .preset-chips, .btn-row-main, .subtab-bar, .share-actions, .social-share-wrap, #auto-embed-generator, .related-box, .skip-link, .stale-note {
+                display: none !important;
+            }
+            .card, .content-section, footer { box-shadow: none; border: 1px solid #cbd5e1; background: #ffffff; color: #000000; }
+            #result, .print-slip { display: block !important; }
+            .subtab-panel { display: block !important; margin-top: 8px; }
+        }
+    </style>
+</head>
+<body id="top">
+<a href="#main-content" class="skip-link">Skip to main content</a>
+
+<div class="main-container" id="main-content">
+
+    <div class="top-strip">
+        <a href="../index.html">← All Tools (Panchal Tools)</a>
+        <div>
+            <button type="button" class="mini-action-btn" id="btnResetForm">Reset</button>
+            <button type="button" class="mini-action-btn" id="btnThemeToggle" aria-pressed="false">Dark Mode</button>
+        </div>
+    </div>
+
+    <div class="card">
+        <h1>EPF Calculator Online</h1>
+        <p class="subtitle">Estimate Employee Provident Fund corpus, employer share &amp; EPS allocation</p>
+
+        <label for="monthlyBasic">Monthly Basic Salary + DA (₹):</label>
+        <input type="number" id="monthlyBasic" min="1000" max="5000000" step="500" value="25000" inputmode="numeric">
+
+        <div class="input-grid-2">
+            <div>
+                <label for="currentAge">Current Age (Years):</label>
+                <input type="number" id="currentAge" min="18" max="59" step="1" value="27" inputmode="numeric">
+            </div>
+            <div>
+                <label for="retirementAge">Retirement Age (Years):</label>
+                <input type="number" id="retirementAge" min="20" max="60" step="1" value="58" inputmode="numeric">
+            </div>
+        </div>
+
+        <div class="input-grid-2">
+            <div>
+                <label for="existingBalance">Existing EPF Balance (₹):</label>
+                <input type="number" id="existingBalance" min="0" max="100000000" step="5000" value="100000" inputmode="numeric">
+            </div>
+            <div>
+                <label for="epfRate">EPF Interest Rate (% p.a.):</label>
+                <input type="number" id="epfRate" min="1" max="15" step="0.05" value="8.25" inputmode="decimal">
+            </div>
+        </div>
+
+        <div class="input-grid-2">
+            <div>
+                <label for="employeeShare">Employee PF Share (%):</label>
+                <input type="number" id="employeeShare" min="1" max="100" step="0.5" value="12" inputmode="decimal">
+            </div>
+            <div>
+                <label for="annualHike">Annual Salary Hike (%):</label>
+                <input type="number" id="annualHike" min="0" max="50" step="0.5" value="5" inputmode="decimal">
+            </div>
+        </div>
+
+        <label class="toggle-row">
+            <input type="checkbox" id="capEpsToggle" checked>
+            <span>Cap EPS pension allocation at 8.33% of ₹15,000/mo (remaining employer share goes to EPF)</span>
+        </label>
+
+        <div class="preset-chips" role="group" aria-label="Basic salary presets">
+            <button type="button" class="preset-chip" data-basic="15000">₹15k Basic</button>
+            <button type="button" class="preset-chip" data-basic="25000">₹25k Basic</button>
+            <button type="button" class="preset-chip" data-basic="50000">₹50k Basic</button>
+            <button type="button" class="preset-chip" data-hike="0">0% Hike</button>
+            <button type="button" class="preset-chip" data-hike="8">8% Hike</button>
+        </div>
+
+        <div class="btn-row-main">
+            <button type="button" class="btn-calc" id="btnCalculate">Calculate EPF</button>
+            <button type="button" class="mini-action-btn" id="btnPrintReport">Print Slip</button>
+        </div>
+
+        <div class="error-inline" id="errorBox" role="alert">
+            <div id="errorMsgText"></div>
+        </div>
+
+        <div id="result" aria-live="polite">
+            <div class="stale-note" id="staleNote">Inputs changed — click "Calculate EPF" to refresh the projection.</div>
+            <div class="print-slip" id="printSlipHeader"><strong>Panchal Tools — EPF Projection Slip</strong> <span id="printMetaStamp"></span></div>
+            <div class="res-title">Estimated EPF Corpus at Retirement:</div>
+            <div class="res-value" id="corpusOutput"></div>
+            <div class="res-sub" id="corpusSubOutput"></div>
+
+            <div class="exam-format-line">
+                <span id="epsSummaryText"></span>
+                <button type="button" class="mini-action-btn" id="btnToggleEpsView">Show Yearly EPS</button>
+            </div>
+
+            <div class="subtab-bar" role="tablist" aria-label="EPF breakdown sections">
+                <button type="button" role="tab" id="tab-stats" aria-selected="true" aria-controls="panel-stats" class="subtab-btn active" data-subtab="panel-stats">Breakdown</button>
+                <button type="button" role="tab" id="tab-schedule" aria-selected="false" aria-controls="panel-schedule" class="subtab-btn" data-subtab="panel-schedule">Year-Wise Table</button>
+            </div>
+
+            <div class="subtab-panel active" id="panel-stats" role="tabpanel" aria-labelledby="tab-stats">
+                <div class="pro-stats-grid">
+                    <div class="pro-stat-item">
+                        <div class="pro-stat-val" id="employeeTotalStat">-</div>
+                        <div class="pro-stat-lbl">Employee Contrib.</div>
+                    </div>
+                    <div class="pro-stat-item">
+                        <div class="pro-stat-val" id="employerEpfStat">-</div>
+                        <div class="pro-stat-lbl">Employer EPF Share</div>
+                    </div>
+                    <div class="pro-stat-item">
+                        <div class="pro-stat-val" id="interestTotalStat">-</div>
+                        <div class="pro-stat-lbl">Interest Earned</div>
+                    </div>
+                    <div class="pro-stat-item">
+                        <div class="pro-stat-val" id="epsTotalStat">-</div>
+                        <div class="pro-stat-lbl">Total EPS Allocation</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="subtab-panel" id="panel-schedule" role="tabpanel" aria-labelledby="tab-schedule">
+                <div class="pro-panel" style="max-height: 240px; overflow-y: auto;">
+                    <table class="schedule-table">
+                        <thead>
+                            <tr>
+                                <th>Year</th>
+                                <th>Age</th>
+                                <th>PF Added</th>
+                                <th>Balance</th>
+                            </tr>
+                        </thead>
+                        <tbody id="scheduleBody"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="share-actions">
+                <button type="button" class="btn-share-mini" id="btnCopySummary">📋 Copy Summary</button>
+                <button type="button" class="btn-share-mini" id="btnDownloadTxt">⬇ Download .txt</button>
+                <button type="button" class="btn-share-mini" id="btnCopyJson">{ } Copy JSON</button>
+                <button type="button" class="btn-share-mini" id="btnShareWaResult">💬 Share on WhatsApp</button>
+            </div>
+        </div>
+
+        <div class="social-share-wrap" id="socialShareSection">
+            <div class="social-share-title">🔗 Share this tool:</div>
+            <div class="social-share-buttons">
+                <a href="#" class="share-btn share-whatsapp" data-platform="whatsapp">💬 WhatsApp</a>
+                <a href="#" class="share-btn share-facebook" data-platform="facebook">📘 Facebook</a>
+                <a href="#" class="share-btn share-twitter" data-platform="twitter">✖ Twitter / X</a>
+                <a href="#" class="share-btn share-telegram" data-platform="telegram">✈ Telegram</a>
+                <a href="#" class="share-btn share-linkedin" data-platform="linkedin">💼 LinkedIn</a>
+                <button type="button" class="share-btn share-copy" id="btnCopyPageLink">📋 Copy Link</button>
+            </div>
+        </div>
+
+        <div class="seo-text">
+            <strong>Key Features:</strong>
+            <ul>
+                <li>Employee + employer EPF compounding with opening balance</li>
+                <li>Annual salary hike support &amp; EPS 8.33% allocation option</li>
+                <li>Year-wise balance schedule &amp; instant report export</li>
+                <li>100% client-side calculation with no account required</li>
+            </ul>
+        </div>
+
+        <div id="auto-embed-generator"></div>
+    </div>
+
+    <section class="content-section">
+        <h2>EPF Calculator — Panchal Tools</h2>
+        <p>The free Employee Provident Fund (EPF) Calculator by Panchal Tools estimates your maturity balance at retirement by combining your opening balance, monthly employee and employer EPF contributions, annual salary hikes, and interest compounding.</p>
+
+        <h3>How to Use This Tool</h3>
+        <ol>
+            <li><strong>Enter Basic Salary &amp; Ages:</strong> Add monthly Basic + DA, current age, and retirement age.</li>
+            <li><strong>Set Opening Balance &amp; Rate:</strong> Enter existing EPF balance, interest rate, and annual hike %.</li>
+            <li><strong>Configure EPS Option:</strong> Toggle EPS capping at ₹15,000 basic to see how employer share splits.</li>
+            <li><strong>Review &amp; Export:</strong> Inspect the year-wise table, print a slip, or download a <code>.txt</code> report.</li>
+        </ol>
+
+        <h3>Frequently Asked Questions (FAQs)</h3>
+        <details class="faq-item">
+            <summary>1. How is employer share split between EPF and EPS?</summary>
+            <p>Typically 8.33% of eligible basic pay (capped at ₹1,250/month when EPS cap is enabled) goes toward EPS, and the remaining employer share goes to EPF.</p>
+        </details>
+        <details class="faq-item">
+            <summary>2. Does salary increment affect the final corpus?</summary>
+            <p>Yes, each year your monthly basic increases by the selected hike %, raising subsequent EPF and EPS contributions.</p>
+        </details>
+        <details class="faq-item">
+            <summary>3. Is my data stored on any server?</summary>
+            <p>No, all calculations run locally inside your browser.</p>
+        </details>
+    </section>
+
+    <section class="related-box" aria-label="Related Finance Calculators">
+        <h3>🔢 Related Finance Calculators:</h3>
+        <div class="related-links">
+            <a href="nps-calculator.html" class="related-chip">🛡️ NPS Calculator</a>
+            <a href="ppf-calculator.html" class="related-chip">🏦 PPF Calculator</a>
+            <a href="rd-calculator.html" class="related-chip">💰 RD Calculator</a>
+            <a href="../index.html" class="related-chip all-btn">← All Tools</a>
+            <a href="#" class="related-chip wa-btn" id="relatedWhatsAppShare" rel="noopener noreferrer">💬 Share on WhatsApp</a>
+        </div>
+    </section>
+
+</div>
+
+<footer>
+    <p style="margin: 0 0 10px 0; color: var(--subtle);">
+        &copy; <span id="footerYear">2026</span> <strong>Panchal Tools</strong>. All rights reserved.
+    </p>
+    <p style="margin: 0;">
+        <a href="../index.html">Home</a> |
+        <a href="../about.html">About Us</a> |
+        <a href="../contact.html">Contact Us</a> |
+        <a href="../privacy-policy.html">Privacy Policy</a> |
+        <a href="../terms.html">Terms &amp; Conditions</a>
+    </p>
+</footer>
+
+<script>
+(function() {
+  'use strict';
+
+  var yearEl = document.getElementById("footerYear");
+  if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+
+  var root = document.documentElement;
+  var themeBtn = document.getElementById("btnThemeToggle");
+  var themeMeta = document.getElementById("themeColorMeta");
+  function setTheme(mode) {
+    var isDark = mode === "dark";
+    root.setAttribute("data-theme", isDark ? "dark" : "light");
+    if (themeBtn) {
+      themeBtn.setAttribute("aria-pressed", String(isDark));
+      themeBtn.textContent = isDark ? "Light Mode" : "Dark Mode";
+    }
+    if (themeMeta) themeMeta.setAttribute("content", isDark ? "#0b1120" : "#3182ce");
+    try { localStorage.setItem("panchal_theme", mode); } catch (e) {}
+  }
+  try {
+    var savedTheme = localStorage.getItem("panchal_theme");
+    if (savedTheme === "dark" || savedTheme === "light") setTheme(savedTheme);
+  } catch (e) {}
+  if (themeBtn) {
+    themeBtn.addEventListener("click", function() {
+      var cur = root.getAttribute("data-theme") === "dark" ? "dark" : "light";
+      setTheme(cur === "dark" ? "light" : "dark");
+    });
+  }
+
+  function formatINR(num) {
+    return "₹" + Math.round(num).toLocaleString("en-IN");
+  }
+
+  function setTextById(id, text) {
+    var el = document.getElementById(id);
+    if (el) el.textContent = text;
+  }
+
+  function copyTextSafe(text, onDone) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function() { if (onDone) onDone(); }).catch(function() { fallbackCopy(text, onDone); });
+    } else {
+      fallbackCopy(text, onDone);
+    }
+  }
+
+  function fallbackCopy(text, onDone) {
+    try {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.left = "-9999px";
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+      if (onDone) onDone();
+    } catch (e) {}
+  }
+
+  function downloadFileSafe(filename, content, mime) {
+    try {
+      var blob = new Blob([content], { type: mime || "text/plain;charset=utf-8" });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(function() { URL.revokeObjectURL(url); }, 1000);
+    } catch (e) {}
+  }
+
+  var basicEl = document.getElementById("monthlyBasic");
+  var curAgeEl = document.getElementById("currentAge");
+  var retAgeEl = document.getElementById("retirementAge");
+  var existingEl = document.getElementById("existingBalance");
+  var rateEl = document.getElementById("epfRate");
+  var empShareEl = document.getElementById("employeeShare");
+  var hikeEl = document.getElementById("annualHike");
+  var capEpsEl = document.getElementById("capEpsToggle");
+  var errorBox = document.getElementById("errorBox");
+  var errorMsgText = document.getElementById("errorMsgText");
+  var resultDiv = document.getElementById("result");
+  var staleNote = document.getElementById("staleNote");
+  var corpusOutput = document.getElementById("corpusOutput");
+  var corpusSubOutput = document.getElementById("corpusSubOutput");
+  var epsSummaryText = document.getElementById("epsSummaryText");
+  var btnToggleEpsView = document.getElementById("btnToggleEpsView");
+  var scheduleBody = document.getElementById("scheduleBody");
+
+  var lastState = null;
+  var showYearlyEps = false;
+
+  function showError(msg, focusEl) {
+    if (resultDiv) resultDiv.style.display = "none";
+    if (errorMsgText) errorMsgText.textContent = msg;
+    if (errorBox) errorBox.style.display = "block";
+    if (focusEl) { focusEl.classList.add("input-err"); focusEl.focus(); }
+  }
+
+  function clearError() {
+    if (errorBox) errorBox.style.display = "none";
+    [basicEl, curAgeEl, retAgeEl, existingEl, rateEl, empShareEl, hikeEl].forEach(function(el) {
+      if (el) el.classList.remove("input-err");
+    });
+  }
+
+  function setStale(isStale) {
+    if (staleNote && lastState) staleNote.style.display = isStale ? "block" : "none";
+  }
+
+  function renderEpsLine(state) {
+    if (!state) return "";
+    if (showYearlyEps) {
+      var yearly = state.years > 0 ? state.epsTotal / state.years : 0;
+      return "Avg. Yearly EPS Share: " + formatINR(yearly) + "/yr";
+    }
+    return "Total EPS Share: " + formatINR(state.epsTotal);
+  }
+
+  function calculateEPF() {
+    var basic = Number(basicEl && basicEl.value);
+    var curAge = Math.floor(Number(curAgeEl && curAgeEl.value));
+    var retAge = Math.floor(Number(retAgeEl && retAgeEl.value));
+    var balance = Number(existingEl && existingEl.value);
+    var ratePct = Number(rateEl && rateEl.value);
+    var empPct = Number(empShareEl && empShareEl.value);
+    var hikePct = Number(hikeEl && hikeEl.value);
+    var capEps = !!(capEpsEl && capEpsEl.checked);
+
+    if (!isFinite(basic) || basic <= 0) {
+      showError("Please enter a valid monthly basic salary greater than ₹0.", basicEl);
+      return;
+    }
+    if (!isFinite(curAge) || curAge < 18 || curAge > 59) {
+      showError("Current age must be between 18 and 59.", curAgeEl);
+      return;
+    }
+    if (!isFinite(retAge) || retAge <= curAge || retAge > 60) {
+      showError("Retirement age must be greater than current age (up to 60).", retAgeEl);
+      return;
+    }
+    if (!isFinite(balance) || balance < 0) {
+      showError("Existing EPF balance cannot be negative.", existingEl);
+      return;
+    }
+    if (!isFinite(ratePct) || ratePct < 0 || ratePct > 20) {
+      showError("EPF interest rate must be between 0% and 20%.", rateEl);
+      return;
+    }
+    if (!isFinite(empPct) || empPct <= 0 || empPct > 100) {
+      showError("Employee PF share must be between 0% and 100%.", empShareEl);
+      return;
+    }
+    if (!isFinite(hikePct) || hikePct < 0 || hikePct > 50) {
+      showError("Annual salary hike must be between 0% and 50%.", hikeEl);
+      return;
+    }
+
+    clearError();
+
+    var years = retAge - curAge;
+    var rAnnual = ratePct / 100;
+    var currentBasic = basic;
+    var corpus = balance;
+    var employeeTotal = 0;
+    var employerEpfTotal = 0;
+    var epsTotal = 0;
+    var interestTotal = 0;
+    var rows = [];
+
+    for (var y = 1; y <= years; y++) {
+      var yearAdded = 0;
+      var yearInterest = 0;
+      var empRate = empPct / 100;
+      var totalEmployerRate = Math.min(0.12, empRate);
+
+      for (var m = 1; m <= 12; m++) {
+        var empContrib = currentBasic * empRate;
+        var epsBasis = capEps ? Math.min(currentBasic, 15000) : currentBasic;
+        var epsContrib = Math.min(currentBasic * totalEmployerRate, epsBasis * 0.0833);
+        var employerEpf = Math.max(0, (currentBasic * totalEmployerRate) - epsContrib);
+
+        employeeTotal += empContrib;
+        employerEpfTotal += employerEpf;
+        epsTotal += epsContrib;
+        yearAdded += empContrib + employerEpf;
+
+        corpus += empContrib + employerEpf;
+        var monthlyInt = corpus * (rAnnual / 12);
+        yearInterest += monthlyInt;
+        interestTotal += monthlyInt;
+        corpus += monthlyInt;
+      }
+
+      rows.push({
+        year: y,
+        age: curAge + y,
+        added: yearAdded,
+        interest: yearInterest,
+        balance: corpus
+      });
+
+      currentBasic = currentBasic * (1 + hikePct / 100);
+    }
+
+    if (corpusOutput) corpusOutput.textContent = formatINR(corpus);
+    if (corpusSubOutput) {
+      corpusSubOutput.textContent =
+        "Tenure: " + years + " yrs (Age " + curAge + " → " + retAge + ") • " +
+        "Rate: " + ratePct + "% p.a. • Hike: " + hikePct + "%/yr";
+    }
+
+    setTextById("employeeTotalStat", formatINR(employeeTotal));
+    setTextById("employerEpfStat", formatINR(employerEpfTotal));
+    setTextById("interestTotalStat", formatINR(interestTotal));
+    setTextById("epsTotalStat", formatINR(epsTotal));
+
+    if (scheduleBody) {
+      scheduleBody.innerHTML = "";
+      rows.forEach(function(r) {
+        var tr = document.createElement("tr");
+        tr.innerHTML =
+          "<td>Yr " + r.year + "</td>" +
+          "<td>" + r.age + "</td>" +
+          "<td>" + formatINR(r.added) + "</td>" +
+          "<td>" + formatINR(r.balance) + "</td>";
+        scheduleBody.appendChild(tr);
+      });
+    }
+
+    lastState = {
+      basic: basic,
+      curAge: curAge,
+      retAge: retAge,
+      years: years,
+      balance: balance,
+      ratePct: ratePct,
+      empPct: empPct,
+      hikePct: hikePct,
+      capEps: capEps,
+      employeeTotal: employeeTotal,
+      employerEpfTotal: employerEpfTotal,
+      interestTotal: interestTotal,
+      epsTotal: epsTotal,
+      corpus: corpus,
+      summary: "EPF (" + years + " yrs): Corpus " + formatINR(corpus) + " | Interest " + formatINR(interestTotal) + " | EPS " + formatINR(epsTotal) + " | " + window.location.href
+    };
+
+    setTextById("printMetaStamp", "• Tenure: " + years + " yrs • Rate: " + ratePct + "%");
+    if (epsSummaryText) epsSummaryText.textContent = renderEpsLine(lastState);
+    setStale(false);
+    if (resultDiv) resultDiv.style.display = "block";
+  }
+
+  document.querySelectorAll(".preset-chip").forEach(function(chip) {
+    chip.addEventListener("click", function() {
+      var b = chip.getAttribute("data-basic");
+      var h = chip.getAttribute("data-hike");
+      if (b && basicEl) basicEl.value = b;
+      if (h && hikeEl) hikeEl.value = h;
+      calculateEPF();
+    });
+  });
+
+  [basicEl, curAgeEl, retAgeEl, existingEl, rateEl, empShareEl, hikeEl, capEpsEl].forEach(function(el) {
+    if (!el) return;
+    el.addEventListener("input", function() { clearError(); setStale(true); });
+    el.addEventListener("change", function() { clearError(); setStale(true); });
+    el.addEventListener("keydown", function(e) { if (e.key === "Enter") calculateEPF(); });
+  });
+
+  var btnCalc = document.getElementById("btnCalculate");
+  if (btnCalc) btnCalc.addEventListener("click", calculateEPF);
+
+  if (btnToggleEpsView) {
+    btnToggleEpsView.addEventListener("click", function() {
+      showYearlyEps = !showYearlyEps;
+      btnToggleEpsView.textContent = showYearlyEps ? "Show Total EPS" : "Show Yearly EPS";
+      if (lastState && epsSummaryText) epsSummaryText.textContent = renderEpsLine(lastState);
+    });
+  }
+
+  var subtabBtns = Array.prototype.slice.call(document.querySelectorAll(".subtab-btn"));
+  subtabBtns.forEach(function(tab) {
+    tab.addEventListener("click", function() {
+      var targetId = tab.getAttribute("data-subtab");
+      subtabBtns.forEach(function(b) { b.classList.remove("active"); b.setAttribute("aria-selected", "false"); });
+      document.querySelectorAll(".subtab-panel").forEach(function(p) { p.classList.remove("active"); });
+      tab.classList.add("active");
+      tab.setAttribute("aria-selected", "true");
+      var panel = document.getElementById(targetId);
+      if (panel) panel.classList.add("active");
+    });
+  });
+
+  var btnReset = document.getElementById("btnResetForm");
+  if (btnReset) {
+    btnReset.addEventListener("click", function() {
+      if (basicEl) basicEl.value = "25000";
+      if (curAgeEl) curAgeEl.value = "27";
+      if (retAgeEl) retAgeEl.value = "58";
+      if (existingEl) existingEl.value = "100000";
+      if (rateEl) rateEl.value = "8.25";
+      if (empShareEl) empShareEl.value = "12";
+      if (hikeEl) hikeEl.value = "5";
+      if (capEpsEl) capEpsEl.checked = true;
+      showYearlyEps = false;
+      if (btnToggleEpsView) btnToggleEpsView.textContent = "Show Yearly EPS";
+      lastState = null;
+      setStale(false);
+      clearError();
+      if (resultDiv) resultDiv.style.display = "none";
+    });
+  }
+
+  var btnPrint = document.getElementById("btnPrintReport");
+  if (btnPrint) {
+    btnPrint.addEventListener("click", function() {
+      if (!lastState) { showError("Calculate EPF first to print the slip.", basicEl); return; }
+      window.print();
+    });
+  }
+
+  var btnCopySummary = document.getElementById("btnCopySummary");
+  if (btnCopySummary) {
+    btnCopySummary.addEventListener("click", function() {
+      if (!lastState) return;
+      copyTextSafe(lastState.summary, function() {
+        var orig = btnCopySummary.textContent;
+        btnCopySummary.textContent = "Copied! ✓";
+        setTimeout(function() { btnCopySummary.textContent = orig; }, 1600);
+      });
+    });
+  }
+
+  var btnDownloadTxt = document.getElementById("btnDownloadTxt");
+  if (btnDownloadTxt) {
+    btnDownloadTxt.addEventListener("click", function() {
+      if (!lastState) return;
+      var txt =
+        "Panchal Tools - EPF Projection Report\n" +
+        "------------------------------------\n" +
+        "Starting Basic: " + formatINR(lastState.basic) + "\n" +
+        "Ages: " + lastState.curAge + " to " + lastState.retAge + " (" + lastState.years + " yrs)\n" +
+        "Opening Balance: " + formatINR(lastState.balance) + "\n" +
+        "Employee Contrib.: " + formatINR(lastState.employeeTotal) + "\n" +
+        "Employer EPF Share: " + formatINR(lastState.employerEpfTotal) + "\n" +
+        "Interest Earned: " + formatINR(lastState.interestTotal) + "\n" +
+        "Total EPS Share: " + formatINR(lastState.epsTotal) + "\n" +
+        "Estimated Corpus: " + formatINR(lastState.corpus) + "\n";
+      downloadFileSafe("epf-projection-" + lastState.years + "yr.txt", txt, "text/plain;charset=utf-8");
+    });
+  }
+
+  var btnCopyJson = document.getElementById("btnCopyJson");
+  if (btnCopyJson) {
+    btnCopyJson.addEventListener("click", function() {
+      if (!lastState) return;
+      copyTextSafe(JSON.stringify(lastState, null, 2), function() {
+        var orig = btnCopyJson.textContent;
+        btnCopyJson.textContent = "Copied! ✓";
+        setTimeout(function() { btnCopyJson.textContent = orig; }, 1600);
+      });
+    });
+  }
+
+  var btnShareWa = document.getElementById("btnShareWaResult");
+  if (btnShareWa) {
+    btnShareWa.addEventListener("click", function() {
+      if (!lastState) return;
+      window.open("https://api.whatsapp.com/send?text=" + encodeURIComponent(lastState.summary), "_blank", "noopener,noreferrer");
+    });
+  }
+
+  document.querySelectorAll(".share-btn[data-platform]").forEach(function(btn) {
+    btn.addEventListener("click", function(e) {
+      e.preventDefault();
+      var p = btn.getAttribute("data-platform");
+      var url = encodeURIComponent(window.location.href);
+      var title = encodeURIComponent(document.title);
+      var shareUrl = "";
+      if (p === "whatsapp") shareUrl = "https://api.whatsapp.com/send?text=" + title + "%20" + url;
+      else if (p === "facebook") shareUrl = "https://www.facebook.com/sharer/sharer.php?u=" + url;
+      else if (p === "twitter") shareUrl = "https://twitter.com/intent/tweet?text=" + title + "&url=" + url;
+      else if (p === "telegram") shareUrl = "https://t.me/share/url?url=" + url + "&text=" + title;
+      else if (p === "linkedin") shareUrl = "https://www.linkedin.com/sharing/share-offsite/?url=" + url;
+      if (shareUrl) window.open(shareUrl, "_blank", "noopener,noreferrer,width=600,height=450");
+    });
+  });
+
+  var btnCopyLink = document.getElementById("btnCopyPageLink");
+  if (btnCopyLink) {
+    btnCopyLink.addEventListener("click", function() {
+      copyTextSafe(window.location.href, function() {
+        var orig = btnCopyLink.textContent;
+        btnCopyLink.textContent = "Copied! ✓";
+        setTimeout(function() { btnCopyLink.textContent = orig; }, 1600);
+      });
+    });
+  }
+
+  var relatedWa = document.getElementById("relatedWhatsAppShare");
+  if (relatedWa) {
+    relatedWa.addEventListener("click", function(e) {
+      e.preventDefault();
+      window.open("https://api.whatsapp.com/send?text=" + encodeURIComponent(document.title + " - " + window.location.href), "_blank", "noopener,noreferrer");
+    });
+  }
+
+  var embedTarget = document.getElementById("auto-embed-generator");
+  if (embedTarget) {
+    var cleanHref = window.location.href.split("#")[0].split("?")[0];
+    var domainUrl = (window.location.origin && window.location.origin !== "null") ? window.location.origin : "https://panchaltools.com";
+    var basePath = cleanHref.substring(0, cleanHref.lastIndexOf("/") + 1);
+    var embedSnippet =
+      '<div class="tool-embed-box" data-tool-url="' + cleanHref + '" data-height="540px" data-brand-name="EPF Calculator — Panchal Tools" data-brand-url="' + domainUrl + '"></div>\n' +
+      '<script src="' + basePath + '../iframe.js" defer><\/script>';
+    embedTarget.innerHTML =
+      '<div style="margin-top: 22px; padding: 14px; border: 1px dashed var(--control-border); border-radius: 8px; background: var(--surface-alt); text-align: left;">' +
+        '<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">' +
+          '<strong style="font-size: 13px; color: var(--body);">💻 Embed this tool on your website:</strong>' +
+          '<button type="button" id="autoCopyBtn" style="padding: 6px 12px; background: var(--primary); color: #fff; border: none; border-radius: 6px; cursor: pointer; font-size: 12px; font-weight: 600;">Copy Embed Code</button>' +
+        '</div>' +
+        '<textarea id="autoEmbedText" readonly style="width: 100%; height: 65px; font-size: 12px; font-family: monospace; padding: 8px; border: 1px solid var(--control-border); border-radius: 6px; resize: none; background: var(--surface); color: var(--muted);"></textarea>' +
+      '</div>';
+    var ta = document.getElementById("autoEmbedText");
+    if (ta) ta.value = embedSnippet;
+    var copyBtn = document.getElementById("autoCopyBtn");
+    if (copyBtn && ta) {
+      copyBtn.addEventListener("click", function() {
+        copyTextSafe(ta.value, function() {
+          copyBtn.textContent = "Copied! ✓";
+          setTimeout(function() { copyBtn.textContent = "Copy Embed Code"; }, 1600);
+        });
+      });
+    }
+  }
+})();
+</script>
+
+<!-- All Pre-existing Shared Scripts Preserved -->
+<script src="../translator.js" defer></script>
+<script src="../share-buttons.js" defer></script>
+<script src="../schema.js" defer></script>
+<script src="../tool-embed.js" defer></script>
+<script src="../coffee.js" defer></script>
+<script src="../trust-badge.js" defer></script>
+</body>
+</html>
