@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://theaihub-tools.github.io/all-tools/sitemap.xml
+Sitemap: https://panchaltools.com/sitemap.xml
