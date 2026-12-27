@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self' https: data: blob: 'unsafe-inline' 'unsafe-eval'; img-src 'self' https: data: blob:; connect-src 'self' https:;">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' https: data: blob: 'unsafe-inline'; img-src 'self' https: data: blob:; connect-src 'self' https:;">
   <meta name="theme-color" content="#1d4ed8">
   
   <title>JWT Decoder Pro - Enterprise JWT Debugger, RSA/ECDSA Verifier, Security Lab & Generator | The AI Hub Tools</title>
@@ -15,22 +15,21 @@
   <link rel="canonical" href="https://panchaltools.com/jwt-decoder.html">
 
   <!-- Open Graph / Facebook / WhatsApp -->
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="The AI Hub Tools">
-<meta property="og:title" content="JWT Decoder Pro - Decode, Verify & Debug JSON Web Tokens | The AI Hub Tools">
-<meta property="og:description" content="World's most advanced 100% client-side JWT Studio. Decode JWTs, verify HMAC/RSA/ECDSA/JWKS signatures, and inspect security claims instantly in your browser.">
-<meta property="og:url" content="https://panchaltools.com/jwt-decoder.html">
-<meta property="og:image" content="https://panchaltools.com/jwt-decoder-banner.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="The AI Hub Tools">
+  <meta property="og:title" content="JWT Decoder Pro - Decode, Verify & Debug JSON Web Tokens | The AI Hub Tools">
+  <meta property="og:description" content="World's most advanced 100% client-side JWT Studio. Decode JWTs, verify HMAC/RSA/ECDSA/JWKS signatures, and inspect security claims instantly in your browser.">
+  <meta property="og:url" content="https://panchaltools.com/jwt-decoder.html">
+  <meta property="og:image" content="https://panchaltools.com/jwt-decoder-banner.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
 
-<!-- Twitter Meta -->
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:url" content="https://panchaltools.com/jwt-decoder.html">
-<meta name="twitter:title" content="JWT Decoder Pro - Enterprise JWT Debugger | The AI Hub Tools">
-<meta name="twitter:description" content="Decode, verify, and debug JSON Web Tokens instantly. 100% free, fast, and client-side secure with zero server uploads.">
-<meta name="twitter:image" content="https://panchaltools.com/jwt-decoder-banner.jpg">
-
+  <!-- Twitter Meta -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:url" content="https://panchaltools.com/jwt-decoder.html">
+  <meta name="twitter:title" content="JWT Decoder Pro - Enterprise JWT Debugger | The AI Hub Tools">
+  <meta name="twitter:description" content="Decode, verify, and debug JSON Web Tokens instantly. 100% free, fast, and client-side secure with zero server uploads.">
+  <meta name="twitter:image" content="https://panchaltools.com/jwt-decoder-banner.jpg">
 
   <!-- Google Analytics 4 -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-MEQE82X4L0"></script>
@@ -124,6 +123,13 @@
     .mini-btn:hover { border-color: var(--primary); color: var(--primary); }
     .mini-btn.danger { color: var(--danger); }
 
+    /* Edge-Case Test Presets Bar */
+    .preset-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 10px; padding: 8px 10px; background: var(--bg); border: 1px dashed var(--border); border-radius: 8px; }
+    .preset-label { font-size: 11.5px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.3px; margin-right: 4px; }
+    .preset-btn { padding: 5px 10px; font-size: 11.5px; font-weight: 600; background: var(--card-bg); border: 1px solid var(--border); border-radius: 6px; color: var(--text); cursor: pointer; }
+    .preset-btn:hover { border-color: var(--primary); color: var(--primary); }
+    .preset-btn.warn { border-color: rgba(245, 158, 11, 0.5); color: var(--warning); }
+
     textarea.jwt-input { width: 100%; height: 120px; padding: 14px; font-family: 'Courier New', Courier, monospace; font-size: 13.5px; font-weight: 600; border: 2px solid var(--border); border-radius: 10px; background: var(--code-bg); color: var(--text); resize: vertical; outline: none; word-break: break-all; line-height: 1.5; }
     textarea.jwt-input:focus { border-color: var(--primary); }
 
@@ -140,6 +146,11 @@
     .status-expired { background: rgba(239, 68, 68, 0.12); border: 1px solid rgba(239, 68, 68, 0.35); color: var(--danger); }
     .status-warn { background: rgba(245, 158, 11, 0.12); border: 1px solid rgba(245, 158, 11, 0.35); color: var(--warning); }
 
+    /* Claim & Clock-Skew Bar */
+    .claims-tools-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 10px; padding: 10px 12px; background: var(--bg); border: 1px solid var(--border); border-radius: 10px; font-size: 12.5px; }
+    .claims-tools-bar input { width: 170px; padding: 6px 9px; font-size: 12px; border: 1px solid var(--border); border-radius: 6px; background: var(--card-bg); color: var(--text); font-family: monospace; }
+    .claims-tools-bar select { width: auto; padding: 6px 8px; font-size: 12px; }
+
     /* Security Audit Alerts */
     #securityAlerts { margin-top: 10px; display: flex; flex-direction: column; gap: 6px; }
     .sec-alert { padding: 8px 12px; border-radius: 8px; font-size: 12.5px; font-weight: 600; background: rgba(239, 68, 68, 0.1); border-left: 4px solid var(--danger); color: var(--danger); }
@@ -151,7 +162,7 @@
     @media (max-width: 768px) { .decoded-grid { grid-template-columns: 1fr; } }
 
     .json-panel { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 14px; display: flex; flex-direction: column; }
-    .panel-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; padding-bottom: 6px; border-bottom: 1px solid var(--border); gap: 6px; }
+    .panel-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; padding-bottom: 6px; border-bottom: 1px solid var(--border); gap: 6px; flex-wrap: wrap; }
     .panel-title { font-size: 12.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.4px; }
     pre.json-out { margin: 0; padding: 12px; background: var(--code-bg); border-radius: 8px; font-family: 'Courier New', Courier, monospace; font-size: 13px; overflow-x: auto; white-space: pre-wrap; word-break: break-word; color: var(--text); flex: 1; min-height: 150px; }
 
@@ -164,10 +175,14 @@
     .verify-panel { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 16px; margin-top: 16px; }
     .verify-grid { display: grid; grid-template-columns: 180px 1fr auto; gap: 10px; margin-top: 10px; align-items: start; }
     @media (max-width: 720px) { .verify-grid { grid-template-columns: 1fr; } }
-    input[type="text"], select, textarea.edit-json { width: 100%; padding: 10px 12px; font-size: 13px; border: 1px solid var(--border); border-radius: 8px; outline: none; background: var(--card-bg); color: var(--text); font-family: monospace; }
+    .secret-wrap { display: flex; gap: 6px; align-items: center; }
+    input[type="text"], input[type="password"], select, textarea.edit-json { width: 100%; padding: 10px 12px; font-size: 13px; border: 1px solid var(--border); border-radius: 8px; outline: none; background: var(--card-bg); color: var(--text); font-family: monospace; }
     .btn-primary { padding: 10px 16px; background: var(--primary); color: #fff; border: none; border-radius: 8px; font-weight: 700; font-size: 13px; cursor: pointer; white-space: nowrap; }
     .btn-primary:hover { background: var(--primary-hover); }
     .btn-warn { padding: 10px 14px; background: var(--warning); color: #fff; border: none; border-radius: 8px; font-weight: 700; font-size: 13px; cursor: pointer; }
+
+    /* JWKS Cache Inspector */
+    .jwks-cache-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-top: 10px; padding: 8px 10px; background: var(--code-bg); border: 1px solid var(--border); border-radius: 8px; font-size: 12px; color: var(--muted); }
 
     /* Code Snippet & Diff Panels */
     .code-snippet-box { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 14px; margin-top: 16px; }
@@ -280,9 +295,19 @@
         <div class="toolbar-btns">
           <button type="button" class="mini-btn" onclick="pasteFromClipboard()">📋 Paste</button>
           <button type="button" class="mini-btn" onclick="loadSampleJwt()">🧪 Sample JWT</button>
+          <button type="button" class="mini-btn" onclick="copyBearerToken(this)">🔑 Copy Bearer</button>
           <button type="button" class="mini-btn" onclick="sendDecodedToGenerator()">✏️ Edit in Generator</button>
           <button type="button" class="mini-btn danger" onclick="clearJwtInput()">✕ Clear</button>
         </div>
+      </div>
+
+      <!-- Edge-Case & Key Rotation Presets Bar -->
+      <div class="preset-bar">
+        <span class="preset-label">🧪 Test Presets:</span>
+        <button type="button" class="preset-btn" onclick="loadPreset('expired')">⏰ Expired Token</button>
+        <button type="button" class="preset-btn" onclick="loadPreset('kid-mismatch')">🔑 kid Mismatch</button>
+        <button type="button" class="preset-btn" onclick="loadPreset('rotation-ok')">🔄 Key Rotation (OK)</button>
+        <button type="button" class="preset-btn warn" onclick="loadPreset('partial-rollout')">⚠️ Partial Rollout / Stale Key</button>
       </div>
 
       <textarea id="jwtInput" class="jwt-input" placeholder="Paste your eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9... token here" oninput="decodeJwtLive()"></textarea>
@@ -294,6 +319,19 @@
       <div id="statusBanner">
         <span id="statusText">Token Status</span>
         <span id="countdownText" style="font-family: monospace;"></span>
+      </div>
+
+      <!-- Clock Skew & Claim Validator Bar -->
+      <div class="claims-tools-bar">
+        <label style="font-weight:700;">Clock Skew:</label>
+        <select id="clockSkewSelect" onchange="decodeJwtLive()">
+          <option value="0">0s (Strict)</option>
+          <option value="60" selected>±60s</option>
+          <option value="300">±300s (5m)</option>
+        </select>
+        <input type="text" id="expectedIssInput" placeholder="Expected iss (optional)" oninput="decodeJwtLive()">
+        <input type="text" id="expectedAudInput" placeholder="Expected aud (optional)" oninput="decodeJwtLive()">
+        <span id="claimCheckBadge" style="font-weight:700;"></span>
       </div>
 
       <!-- Automated Security Audit Warnings -->
@@ -312,7 +350,10 @@
         <div class="json-panel">
           <div class="panel-head">
             <span class="panel-title" style="color: var(--jwt-payload);">2. Payload (Claims & Timestamps)</span>
-            <button type="button" class="mini-btn" onclick="copyElementText('payloadOutput', this)">Copy</button>
+            <div style="display:flex; gap:6px;">
+              <button type="button" class="mini-btn" id="payloadFormatBtn" onclick="togglePayloadFormat()">Minify</button>
+              <button type="button" class="mini-btn" onclick="copyElementText('payloadOutput', this)">Copy</button>
+            </div>
           </div>
           <pre id="payloadOutput" class="json-out">{}</pre>
           <table class="claims-table" id="claimsTable"></table>
@@ -333,10 +374,20 @@
             <option value="jwks-json">JWKS JSON / Endpoint URL</option>
           </select>
           <div>
-            <input type="text" id="secretInput" placeholder="Enter HMAC secret key..." oninput="verifyJwtSignature()">
-            <textarea id="publicKeyInput" class="edit-json" style="display:none; height:105px;" placeholder="Paste -----BEGIN PUBLIC KEY----- PEM, JWK JSON, or https://domain.com/.well-known/jwks.json"></textarea>
+            <div class="secret-wrap" id="secretWrap">
+              <input type="password" id="secretInput" placeholder="Enter HMAC secret key..." oninput="verifyJwtSignature()">
+              <button type="button" class="mini-btn" onclick="toggleSecretVisibility('secretInput', this)">Show</button>
+              <button type="button" class="mini-btn" onclick="copySecretValue('secretInput', this)">Copy</button>
+            </div>
+            <textarea id="publicKeyInput" class="edit-json" style="display:none; height:105px;" placeholder="Paste -----BEGIN PUBLIC KEY----- PEM, JWK JSON, or https://domain.com/.well-known/jwks.json" oninput="verifyJwtSignature()"></textarea>
           </div>
           <button type="button" class="btn-primary" onclick="verifyJwtSignature()">✓ Verify</button>
+        </div>
+
+        <!-- JWKS kid Cache Inspector -->
+        <div class="jwks-cache-bar">
+          <span id="jwksCacheInfo">JWKS Cache: 0 keys cached</span>
+          <button type="button" class="mini-btn" onclick="clearJwksCache()">Clear kid Cache</button>
         </div>
       </div>
 
@@ -389,8 +440,10 @@
 
       <div class="verify-panel">
         <label style="display:block; font-size:12.5px; font-weight:700; margin-bottom:6px;">HMAC Signing Secret Key:</label>
-        <div style="display:grid; grid-template-columns:1fr auto; gap:10px;">
-          <input type="text" id="genSecretInput" value="super-secret-dev-key-2026" placeholder="Enter secret key">
+        <div style="display:grid; grid-template-columns:1fr auto auto auto; gap:8px; align-items:center;">
+          <input type="password" id="genSecretInput" value="super-secret-dev-key-2026" placeholder="Enter secret key">
+          <button type="button" class="mini-btn" onclick="toggleSecretVisibility('genSecretInput', this)">Show</button>
+          <button type="button" class="mini-btn" onclick="copySecretValue('genSecretInput', this)">Copy</button>
           <button type="button" class="btn-primary" onclick="generateSignedJwt()">⚡ Sign & Generate JWT</button>
         </div>
       </div>
@@ -398,7 +451,10 @@
       <div style="margin-top:14px;">
         <div class="toolbar-row">
           <strong style="font-size:13.5px; color:var(--success);">Generated Signed JWT Token:</strong>
-          <button type="button" class="mini-btn" onclick="copyGeneratedToken(this)">📋 Copy Token</button>
+          <div class="toolbar-btns">
+            <button type="button" class="mini-btn" onclick="copyGeneratedBearer(this)">🔑 Copy Bearer</button>
+            <button type="button" class="mini-btn" onclick="copyGeneratedToken(this)">📋 Copy Token</button>
+          </div>
         </div>
         <textarea id="genTokenOutput" class="jwt-input" readonly placeholder="Your signed JWT will appear here..."></textarea>
       </div>
@@ -409,7 +465,7 @@
       <p style="font-size:13.5px; color:var(--muted); margin-top:0;">Test your backend API resilience against common JWT authentication vulnerabilities using your currently loaded token:</p>
       
       <div class="verify-panel" style="margin-top:0;">
-        <strong style="font-size:14px; color:var(--danger);">1. Weak HMAC Secret Strength Auditor (Top 50 Common Secrets Dictionary):</strong>
+        <strong style="font-size:14px; color:var(--danger);">1. Weak HMAC Secret Strength Auditor (Top Common Secrets Dictionary):</strong>
         <p style="font-size:12.5px; color:var(--muted); margin:4px 0 10px;">Checks locally in milliseconds if your loaded HS256/384/512 token was signed with a weak/default secret like <code>secret</code>, <code>123456</code>, <code>password</code>, etc.</p>
         <button type="button" class="btn-warn" onclick="runWeakSecretAudit()">🔍 Run Weak Secret Audit Now</button>
         <div id="weakAuditResult" style="margin-top:10px; font-size:13px; font-weight:700;"></div>
@@ -513,7 +569,7 @@
 
     <h3>How to Use JWT Decoder Pro in 3 Simple Steps</h3>
     <ol>
-      <li><strong>Paste Any Encoded JWT:</strong> Paste a single token (with or without <code>Bearer </code>) in the Decoder tab, or paste dozens of tokens at once inside the <strong>Batch Decoder</strong> tab.</li>
+      <li><strong>Paste Any Encoded JWT:</strong> Paste a single token (with or without <code>Bearer </code>) in the Decoder tab, try one of the <strong>Test Presets</strong> (Expired, <code>kid</code> Mismatch, Key Rotation, or Partial Rollout), or paste dozens of tokens inside the <strong>Batch Decoder</strong> tab.</li>
       <li><strong>Verify HMAC, RSA/ECDSA PEM, or JWKS Signatures:</strong> Select your key type (UTF-8 Secret, Base64 Secret, PEM Public Key, or JWKS JSON/URL) to cryptographically validate authenticity inside your browser.</li>
       <li><strong>Audit Security, Compare Tokens & Export Code:</strong> Check live expiration countdowns, run the <strong>Security Lab</strong> weak-secret auditor, compare two tokens side-by-side, or copy ready-to-run Node.js, Python, Go, PHP, and cURL code snippets.</li>
     </ol>
@@ -618,7 +674,9 @@
         const swBlob = new Blob([swCode], { type: 'application/javascript' });
         navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(() => {});
       }
-    } catch (e) {}
+    } catch (e) {
+      console.warn('PWA init skipped:', e);
+    }
   })();
 
   // Domain Guard & Anti-Tamper Security
@@ -655,11 +713,71 @@
   let countdownInterval = null;
   let activeSnippetLang = 'curl';
   let batchExportRows = [];
+  let cachedPresetJwks = null;
+  let payloadMinified = false;
+  const jwksKidCache = new Map();
+
+  function updateJwksCacheInfo(extraMsg) {
+    const el = document.getElementById('jwksCacheInfo');
+    if (!el) return;
+    const kids = Array.from(jwksKidCache.keys());
+    const base = `JWKS Cache: ${kids.length} key(s)${kids.length ? ` [${kids.join(', ')}]` : ''}`;
+    el.innerText = extraMsg ? `${base} • ${extraMsg}` : base;
+  }
+
+  function clearJwksCache() {
+    jwksKidCache.clear();
+    cachedPresetJwks = null;
+    updateJwksCacheInfo('Cleared');
+  }
+
+  function toggleSecretVisibility(inputId, btn) {
+    const inp = document.getElementById(inputId);
+    if (!inp) return;
+    const isPass = inp.type === 'password';
+    inp.type = isPass ? 'text' : 'password';
+    btn.innerText = isPass ? 'Hide' : 'Show';
+  }
+
+  function copySecretValue(inputId, btn) {
+    const val = document.getElementById(inputId).value;
+    if (!val) return;
+    navigator.clipboard.writeText(val);
+    const prev = btn.innerText;
+    btn.innerText = '✓';
+    setTimeout(() => btn.innerText = prev, 1400);
+  }
+
+  function copyBearerToken(btn) {
+    if (!currentCleanToken) { alert('Decode a JWT first.'); return; }
+    navigator.clipboard.writeText(`Bearer ${currentCleanToken}`);
+    const prev = btn.innerText;
+    btn.innerText = '✓ Bearer';
+    setTimeout(() => btn.innerText = prev, 1600);
+  }
+
+  function copyGeneratedBearer(btn) {
+    const val = document.getElementById('genTokenOutput').value;
+    if (!val) return;
+    navigator.clipboard.writeText(`Bearer ${val}`);
+    const prev = btn.innerText;
+    btn.innerText = '✓ Bearer';
+    setTimeout(() => btn.innerText = prev, 1600);
+  }
+
+  function togglePayloadFormat() {
+    if (!currentPayloadObj) return;
+    payloadMinified = !payloadMinified;
+    document.getElementById('payloadOutput').innerText = payloadMinified
+      ? JSON.stringify(currentPayloadObj)
+      : JSON.stringify(currentPayloadObj, null, 2);
+    document.getElementById('payloadFormatBtn').innerText = payloadMinified ? 'Format' : 'Minify';
+  }
 
   // Panic Wipe All Sensitive Data from RAM
   function panicWipeMemory() {
     if (countdownInterval) clearInterval(countdownInterval);
-    ['jwtInput', 'secretInput', 'publicKeyInput', 'genSecretInput', 'genTokenOutput', 'exploitTokenOut', 'diffTokenA', 'diffTokenB', 'batchJwtInput'].forEach(id => {
+    ['jwtInput', 'secretInput', 'publicKeyInput', 'genSecretInput', 'genTokenOutput', 'exploitTokenOut', 'diffTokenA', 'diffTokenB', 'batchJwtInput', 'expectedIssInput', 'expectedAudInput'].forEach(id => {
       const el = document.getElementById(id);
       if (el) el.value = '';
     });
@@ -667,6 +785,9 @@
     currentPayloadObj = null;
     currentCleanToken = '';
     batchExportRows = [];
+    jwksKidCache.clear();
+    cachedPresetJwks = null;
+    updateJwksCacheInfo('Wiped');
     decodeJwtLive();
     document.getElementById('diffOutputWrap').innerHTML = '';
     document.getElementById('batchResultsWrap').innerHTML = '';
@@ -686,7 +807,7 @@
   function toggleVerifyInputMode() {
     const mode = document.getElementById('keyTypeSelect').value;
     const isHmac = mode.startsWith('hmac');
-    document.getElementById('secretInput').style.display = isHmac ? 'block' : 'none';
+    document.getElementById('secretWrap').style.display = isHmac ? 'flex' : 'none';
     document.getElementById('publicKeyInput').style.display = isHmac ? 'none' : 'block';
     verifyJwtSignature();
   }
@@ -754,6 +875,86 @@
     decodeJwtLive();
   }
 
+  // Generate reusable ECDSA P-256 keypairs in browser RAM for realistic JWKS rotation presets
+  async function ensurePresetJwks() {
+    if (cachedPresetJwks) return cachedPresetJwks;
+    const kpOld = await crypto.subtle.generateKey({ name: 'ECDSA', namedCurve: 'P-256' }, true, ['sign', 'verify']);
+    const kpNew = await crypto.subtle.generateKey({ name: 'ECDSA', namedCurve: 'P-256' }, true, ['sign', 'verify']);
+
+    const jwkOld = await crypto.subtle.exportKey('jwk', kpOld.publicKey);
+    const jwkNew = await crypto.subtle.exportKey('jwk', kpNew.publicKey);
+    jwkOld.kid = 'key-2026-v1';
+    jwkOld.use = 'sig';
+    jwkOld.alg = 'ES256';
+    jwkOld.status = 'retired';
+
+    jwkNew.kid = 'key-2026-v2';
+    jwkNew.use = 'sig';
+    jwkNew.alg = 'ES256';
+    jwkNew.status = 'active';
+
+    cachedPresetJwks = { kpOld, kpNew, jwkOld, jwkNew };
+    return cachedPresetJwks;
+  }
+
+  async function signEcdsaJwt(headerObj, payloadObj, privateKey) {
+    const encHeader = base64UrlEncodeStr(JSON.stringify(headerObj));
+    const encPayload = base64UrlEncodeStr(JSON.stringify(payloadObj));
+    const signingInput = `${encHeader}.${encPayload}`;
+    const sigBuffer = await crypto.subtle.sign(
+      { name: 'ECDSA', hash: 'SHA-256' },
+      privateKey,
+      new TextEncoder().encode(signingInput)
+    );
+    return `${signingInput}.${base64UrlEncodeBytes(new Uint8Array(sigBuffer))}`;
+  }
+
+  // Ready-Made Edge-Case & Key Rotation Presets
+  async function loadPreset(type) {
+    const now = Math.floor(Date.now() / 1000);
+
+    if (type === 'expired') {
+      const header = { alg: 'HS256', typ: 'JWT', kid: 'hmac-demo-1' };
+      const payload = { sub: 'usr_expired_01', iss: 'https://auth.example.com', iat: now - 7200, exp: now - 1800, role: 'user' };
+      const secret = 'aihub-demo-secret-key';
+      document.getElementById('keyTypeSelect').value = 'hmac-utf8';
+      toggleVerifyInputMode();
+      document.getElementById('secretInput').value = secret;
+      const token = await signHmacJwt(header, payload, new TextEncoder().encode(secret), 'HS256');
+      document.getElementById('jwtInput').value = token;
+      decodeJwtLive();
+      return;
+    }
+
+    const { kpOld, kpNew, jwkOld, jwkNew } = await ensurePresetJwks();
+    document.getElementById('keyTypeSelect').value = 'jwks-json';
+    toggleVerifyInputMode();
+
+    if (type === 'kid-mismatch') {
+      const header = { alg: 'ES256', typ: 'JWT', kid: 'key-unknown-999' };
+      const payload = { sub: 'svc_billing', iss: 'https://auth.example.com', iat: now, exp: now + 3600 };
+      const jwks = { keys: [jwkNew] };
+      document.getElementById('publicKeyInput').value = JSON.stringify(jwks, null, 2);
+      document.getElementById('jwtInput').value = await signEcdsaJwt(header, payload, kpNew.privateKey);
+      decodeJwtLive();
+    } else if (type === 'rotation-ok') {
+      const header = { alg: 'ES256', typ: 'JWT', kid: 'key-2026-v2' };
+      const payload = { sub: 'svc_orders', iss: 'https://auth.example.com', iat: now, exp: now + 3600, note: 'Signed with new active key after rotation' };
+      const jwkGrace = Object.assign({}, jwkOld, { status: 'grace' });
+      const jwks = { keys: [jwkNew, jwkGrace] };
+      document.getElementById('publicKeyInput').value = JSON.stringify(jwks, null, 2);
+      document.getElementById('jwtInput').value = await signEcdsaJwt(header, payload, kpNew.privateKey);
+      decodeJwtLive();
+    } else if (type === 'partial-rollout') {
+      const header = { alg: 'ES256', typ: 'JWT', kid: 'key-2026-v1' };
+      const payload = { sub: 'svc_legacy_worker', iss: 'https://auth.example.com', iat: now, exp: now + 3600, warning: 'Rotation succeeded, but this service is still signing with retired key-2026-v1' };
+      const jwks = { keys: [jwkNew, jwkOld] };
+      document.getElementById('publicKeyInput').value = JSON.stringify(jwks, null, 2);
+      document.getElementById('jwtInput').value = await signEcdsaJwt(header, payload, kpOld.privateKey);
+      decodeJwtLive();
+    }
+  }
+
   function sendDecodedToGenerator() {
     if (!currentHeaderObj || !currentPayloadObj) {
       alert('Decode a valid JWT first.');
@@ -762,6 +963,27 @@
     document.getElementById('genHeaderInput').value = JSON.stringify(currentHeaderObj, null, 2);
     document.getElementById('genPayloadInput').value = JSON.stringify(currentPayloadObj, null, 2);
     switchJwtTab('encode', document.getElementById('tab-encode'));
+  }
+
+  function evaluateClaimValidator(payload) {
+    const badge = document.getElementById('claimCheckBadge');
+    const expIss = (document.getElementById('expectedIssInput').value || '').trim();
+    const expAud = (document.getElementById('expectedAudInput').value || '').trim();
+    if (!expIss && !expAud) { badge.innerText = ''; return; }
+
+    const issues = [];
+    if (expIss && payload.iss !== expIss) issues.push('iss mismatch');
+    if (expAud) {
+      const audMatch = Array.isArray(payload.aud) ? payload.aud.includes(expAud) : payload.aud === expAud;
+      if (!audMatch) issues.push('aud mismatch');
+    }
+    if (issues.length) {
+      badge.style.color = 'var(--danger)';
+      badge.innerText = `❌ ${issues.join(', ')}`;
+    } else {
+      badge.style.color = 'var(--success)';
+      badge.innerText = '✅ Claims match';
+    }
   }
 
   function decodeJwtLive() {
@@ -782,6 +1004,7 @@
       snippetPanel.style.display = 'none';
       secAlerts.innerHTML = '';
       claimsTable.innerHTML = '';
+      document.getElementById('claimCheckBadge').innerText = '';
       document.getElementById('headerOutput').innerText = '{}';
       document.getElementById('payloadOutput').innerText = '{}';
       document.getElementById('sigVerifyResult').innerText = '';
@@ -811,9 +1034,12 @@
       currentPayloadObj = payloadJson;
 
       document.getElementById('headerOutput').innerText = JSON.stringify(headerJson, null, 2);
-      document.getElementById('payloadOutput').innerText = JSON.stringify(payloadJson, null, 2);
+      document.getElementById('payloadOutput').innerText = payloadMinified
+        ? JSON.stringify(payloadJson)
+        : JSON.stringify(payloadJson, null, 2);
 
       renderClaimsTable(payloadJson);
+      evaluateClaimValidator(payloadJson);
       runSecurityAudit(headerJson, payloadJson, parts[2]);
       updateExpirationStatus(payloadJson);
 
@@ -857,6 +1083,7 @@
     const banner = document.getElementById('statusBanner');
     const statusText = document.getElementById('statusText');
     const countdownText = document.getElementById('countdownText');
+    const skewSec = parseInt(document.getElementById('clockSkewSelect').value || '0', 10) || 0;
     banner.style.display = 'flex';
 
     if (!payload.exp || typeof payload.exp !== 'number') {
@@ -868,10 +1095,11 @@
 
     const tick = () => {
       const nowSec = Math.floor(Date.now() / 1000);
-      const diff = payload.exp - nowSec;
+      const effectiveExp = payload.exp + skewSec;
+      const diff = effectiveExp - nowSec;
       if (diff > 0) {
         banner.className = 'status-valid';
-        statusText.innerText = '✅ Active Token (Not Expired)';
+        statusText.innerText = skewSec ? `✅ Active Token (incl. ±${skewSec}s skew)` : '✅ Active Token (Not Expired)';
         countdownText.innerText = `Expires in: ${formatDuration(diff)}`;
       } else {
         banner.className = 'status-expired';
@@ -924,7 +1152,7 @@
     }
   }
 
-  // Universal Crypto Verifier (HMAC UTF-8/Base64 + RSA/ECDSA PEM + JWKS)
+  // Universal Crypto Verifier (HMAC UTF-8/Base64 + RSA/ECDSA PEM + JWKS with strict kid, cache & partial-rollout detection)
   async function signHmacJwt(headerObj, payloadObj, keyBytes, alg) {
     const hashMap = { HS256: 'SHA-256', HS384: 'SHA-384', HS512: 'SHA-512' };
     const hashAlg = hashMap[alg] || 'SHA-256';
@@ -952,6 +1180,7 @@
     const keyType = document.getElementById('keyTypeSelect').value;
     const alg = (currentHeaderObj.alg || '').toUpperCase();
     const parts = currentCleanToken.split('.');
+    if (parts.length !== 3) { resEl.innerText = ''; return; }
     const signingInputBytes = new TextEncoder().encode(`${parts[0]}.${parts[1]}`);
     const sigBytes = base64UrlDecodeBytes(parts[2]);
 
@@ -1011,22 +1240,66 @@
         }
         const parsed = JSON.parse(rawJwks);
         const keys = parsed.keys ? parsed.keys : [parsed];
-        const jwk = currentHeaderObj.kid ? (keys.find(k => k.kid === currentHeaderObj.kid) || keys[0]) : keys[0];
+        if (!keys.length) {
+          resEl.style.color = 'var(--danger)';
+          resEl.innerText = '❌ JWKS contains no keys';
+          return;
+        }
 
+        keys.forEach((k, i) => {
+          const cacheKey = k.kid || `key-${i}`;
+          jwksKidCache.set(cacheKey, { status: k.status || 'unknown', updatedAt: Date.now() });
+        });
+        updateJwksCacheInfo(`Checked kid "${currentHeaderObj.kid || 'default'}"`);
+
+        // Strict kid matching (no silent fallback to keys[0])
+        let jwk = null;
+        if (currentHeaderObj.kid) {
+          jwk = keys.find(k => k.kid === currentHeaderObj.kid) || null;
+          if (!jwk) {
+            resEl.style.color = 'var(--danger)';
+            resEl.innerText = `❌ kid Mismatch: "${currentHeaderObj.kid}" not found in JWKS`;
+            return;
+          }
+        } else {
+          jwk = keys[0];
+        }
+
+        const effectiveAlg = alg || (jwk.alg || '').toUpperCase();
         let importParams, verifyParams;
         if (jwk.kty === 'RSA') {
-          const h = 'SHA-' + (alg.slice(2) || '256');
+          const h = 'SHA-' + ((effectiveAlg.startsWith('RS') ? effectiveAlg.slice(2) : '256') || '256');
           importParams = { name: 'RSASSA-PKCS1-v1_5', hash: h };
           verifyParams = { name: 'RSASSA-PKCS1-v1_5' };
         } else if (jwk.kty === 'EC') {
           const hashMap = { 'P-256': 'SHA-256', 'P-384': 'SHA-384', 'P-521': 'SHA-512' };
           importParams = { name: 'ECDSA', namedCurve: jwk.crv || 'P-256' };
           verifyParams = { name: 'ECDSA', hash: hashMap[jwk.crv] || 'SHA-256' };
+        } else {
+          resEl.style.color = 'var(--warning)';
+          resEl.innerText = `⚠️ Unsupported JWK kty: ${jwk.kty || 'unknown'}`;
+          return;
         }
+
         const pubKey = await crypto.subtle.importKey('jwk', jwk, importParams, false, ['verify']);
         const ok = await crypto.subtle.verify(verifyParams, pubKey, sigBytes, signingInputBytes);
-        resEl.style.color = ok ? 'var(--success)' : 'var(--danger)';
-        resEl.innerText = ok ? `✅ JWK Verified (kid: ${jwk.kid || 'default'})` : '❌ Invalid JWK Signature';
+
+        if (!ok) {
+          resEl.style.color = 'var(--danger)';
+          resEl.innerText = `❌ Invalid JWK Signature (kid: ${jwk.kid || 'default'})`;
+          return;
+        }
+
+        // Partial Rollout / Stale Key Detection
+        const activeKey = keys.find(k => (k.status || '').toLowerCase() === 'active');
+        const isRetired = (jwk.status || '').toLowerCase() === 'retired' || (jwk.status || '').toLowerCase() === 'stale';
+        if (isRetired || (activeKey && activeKey.kid && jwk.kid !== activeKey.kid && (jwk.status || '').toLowerCase() !== 'grace')) {
+          resEl.style.color = 'var(--warning)';
+          resEl.innerText = `⚠️ Partial Rollout / Stale Key: Valid signature, but signed with retired kid "${jwk.kid}"${activeKey ? ` (active: "${activeKey.kid}")` : ''}`;
+        } else {
+          resEl.style.color = 'var(--success)';
+          resEl.innerText = `✅ JWK Verified (kid: ${jwk.kid || 'default'})`;
+        }
       }
     } catch (e) {
       resEl.style.color = 'var(--danger)';
@@ -1120,8 +1393,13 @@
     if (!rawA || !rawB) { wrap.innerHTML = ''; return; }
 
     try {
-      const pA = JSON.parse(base64UrlDecode(rawA.split('.')[1]));
-      const pB = JSON.parse(base64UrlDecode(rawB.split('.')[1]));
+      const partsA = rawA.split('.');
+      const partsB = rawB.split('.');
+      if (partsA.length !== 3 || partsB.length !== 3) {
+        throw new Error('Invalid JWT structure');
+      }
+      const pA = JSON.parse(base64UrlDecode(partsA[1]));
+      const pB = JSON.parse(base64UrlDecode(partsB[1]));
       const allKeys = Array.from(new Set([...Object.keys(pA), ...Object.keys(pB)]));
 
       let html = `<table class="diff-table"><thead><tr><th>Claim Key</th><th>Token A (Original)</th><th>Token B (New)</th><th>Status</th></tr></thead><tbody>`;
@@ -1156,6 +1434,7 @@
     lines.forEach((tok, idx) => {
       try {
         const parts = tok.split('.');
+        if (parts.length !== 3) throw new Error('Invalid');
         const h = JSON.parse(base64UrlDecode(parts[0]));
         const p = JSON.parse(base64UrlDecode(parts[1]));
         const expStr = p.exp ? new Date(p.exp * 1000).toLocaleString() : 'Never';
@@ -1330,11 +1609,16 @@
       if (['decode', 'encode', 'attack', 'diff', 'batch'].includes(mode)) {
         switchJwtTab(mode, document.getElementById('tab-' + mode));
       }
-    } catch (e) {}
+    } catch (e) {
+      console.warn('Deep-link init skipped:', e);
+    }
   });
 
   // Social Share Bar Logic with UTM Campaign Tracking
   (function () {
+    if (window.__aihubInlineShareBound) return;
+    window.__aihubInlineShareBound = true;
+
     const baseCleanUrl = window.location.origin + window.location.pathname;
     const rawTitle = "JWT Decoder Pro - Enterprise Client-Side JWT & Crypto Studio | The AI Hub Tools";
     const pageTitle = encodeURIComponent(rawTitle);
